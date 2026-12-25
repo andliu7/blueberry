@@ -1407,10 +1407,12 @@
 }
 .path-side__soon-count {
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .path-side__soon-word {
   font-size: 0.625rem;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -1476,8 +1478,9 @@
 }
 .path-soon-note {
   display: block;
+  font-family: var(--font-display);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--bb-muted-foreground);
 }
 
@@ -1611,9 +1614,11 @@
   gap: 0.4rem;
   min-width: 0;
   color: var(--bb-foreground);
-  /* 13px, up from 11.52 (g7): the name is the only thing a node is called. */
+  /* 13px, up from 11.52 (g7): the name is the only thing a node is called.
+     The rounded chrome face, like every other name and key on the path (owner, 25 Dec 2026). */
+  font-family: var(--font-display);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.25;
   text-align: left;
   pointer-events: none;
@@ -1809,6 +1814,7 @@
   display: block;
   margin-top: 0.2rem;
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
   opacity: 0.85;
@@ -1967,6 +1973,7 @@
   line-height: 1.3;
 }
 .path-mention__name {
+  font-family: var(--font-display);
   font-weight: 700;
 }
 /* Why a browsed unit is shut, at the top of its page. It rode the deleted
@@ -2307,6 +2314,14 @@
   text-transform: uppercase;
   color: var(--bb-primary-ink);
 }
+/* "Flashcards for this section" opens a popup now, so it is a button. */
+.path-sectioncards {
+  cursor: pointer;
+}
+.path-sectioncards:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
 .path-divider__title {
   font-family: var(--font-display);
   font-size: 1.0625rem;
@@ -2574,6 +2589,7 @@
   margin: 0.25rem 0 0;
   padding: 0 0.25rem;
   font-size: 0.875rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }

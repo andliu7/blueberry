@@ -56,7 +56,7 @@ function mountElement(element: ReturnType<typeof createElement>): { container: H
 }
 
 /** The one line an idle student is shown (session.ts idleNudge). */
-const IDLE_LINE = "Tap an answer.";
+const IDLE_LINE = "Tap an answer, then press Check.";
 
 /** Every Bloom on screen is a Berry root ([data-state]) with a face (.bb-eyes[data-mood]). */
 const blooms = (root: ParentNode) => [...root.querySelectorAll("[data-state] .bb-eyes")];
@@ -71,6 +71,8 @@ function answerRight(container: HTMLElement, beat: McqBeat): void {
   const buttons = [...container.querySelectorAll<HTMLButtonElement>('[aria-label="Answer options"] button')];
   const index = beat.options.findIndex((o) => o.id === beat.correctOptionId);
   act(() => buttons[index]!.click());
+  // Select, then Check (owner, 25 Dec 2026): a tap alone grades nothing.
+  act(() => [...container.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent?.trim() === "Check")?.click());
 }
 
 /* ------------------------------------------ 1. one Bloom on rung 0 -- */

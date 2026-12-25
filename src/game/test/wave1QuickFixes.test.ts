@@ -114,7 +114,7 @@ describe("4. Bloom on the path is a button", () => {
   const html = renderToStaticMarkup(createElement(PathMascot, { children: () => createElement("i", { "data-berry": "" }) }));
 
   it("renders a real, named button around the berry, with a live region for his line", () => {
-    expect(html).toMatch(/<button type="button" class="path-mascot__btn" aria-label="Bloom, your blueberry. Say hi"><i data-berry=""><\/i><\/button>/);
+    expect(html).toMatch(/<button type="button" class="path-mascot__btn" aria-label="Bloom, your blueberry. Say hi"[^>]*><i data-berry=""><\/i><\/button>/);
     expect(html).toContain('role="status"');
     expect(html).not.toContain("aria-hidden");
   });

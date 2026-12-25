@@ -648,6 +648,7 @@ button.ns-card--go .ns-chip__face {
   gap: 0.5rem;
 }
 .ns-difficulty__band {
+  font-family: var(--font-display);
   font-weight: 700;
   white-space: nowrap;
   /* A2 round 3: full ink. The muted ink measured 3.36:1 on the white card
@@ -894,6 +895,30 @@ button.ns-card--go .ns-chip__face {
   background: var(--path-done-face);
   color: var(--path-done-ink);
 }
+/* The unit on screen: the pale selected look the rail's current tab wears, with
+   a tick and words, so it is never colour alone. */
+.path-unitmenu__row--here {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  outline: 3px solid var(--bb-primary);
+  outline-offset: -3px;
+}
+.path-unitmenu__row--here:focus-visible {
+  outline-offset: 2px;
+}
+.path-unitmenu__here {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
 @media (prefers-reduced-motion: no-preference) {
   .path-unitmenu > li {
     animation: path-unitmenu-in 320ms cubic-bezier(0.19, 1, 0.22, 1) both;
@@ -1112,6 +1137,7 @@ html[data-motion="reduced"] .path-unitmenu > li {
   border: 0;
   background: var(--warn-soft-solid);
   color: var(--warn-ink-strong);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -1204,6 +1230,7 @@ html[data-motion="reduced"] .path-unitmenu > li {
   --gb-cap-ink: color-mix(in srgb, var(--bb-foreground) 84%, var(--tab-active));
   margin-bottom: 0.25rem;
   color: var(--gb-cap-ink);
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1267,6 +1294,7 @@ html[data-motion="reduced"] .path-unitmenu > li {
 }
 .gb-strip__n {
   flex: none;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 /* Wide art scrolls inside its own box; the page never scrolls sideways. */

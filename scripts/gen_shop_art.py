@@ -40,7 +40,10 @@ ART: dict[str, tuple[str, str, str]] = {
     "set:u10": ("CCN(CC)CC", "[NX3;H0;!$(NC=O)]([#6])([#6])[#6]", "tertiary amine"),
     # 10 Dec 2026 (orgo2-dec04, units-10-13): Unit 13 has section decks now. Each SMILES is copied from the
     # RDKit-derived products in src/game/cards/sections/u13.generated.ts (scripts/u13_pools.py, names read by OPSIN).
+    "set:u11": ("Oc1ccccc1", "[OX2H]c", "phenol"),
+    "set:u12": ("C1=CCCCC1", "[CX3;R]=[CX3;R]", "cyclohexene (the ring a Diels-Alder reaction makes)"),
     "set:u13": ("OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O", "[OX2H][CX4;R][OX2;R]", "cyclic hemiacetal (beta-D-glucopyranose)"),
+    "set:u14": ("NC(C)C(=O)O", "[NX3H2][CX4][CX3](=O)[OX2H1]", "amino acid (alanine)"),
     # Section decks.
     "section-u1-1": ("C=C[CH2+]", "[CH2+]C=C", "allyl cation"),
     "section-u1-2": ("BrCC=CCBr", "BrCC=C", "allylic bromide"),
@@ -100,10 +103,14 @@ ART: dict[str, tuple[str, str, str]] = {
     "section-u10-3": ("N#[N+]c1ccccc1", "c[N+]#N", "diazonium"),
     "section-u10-4": ("Brc1cc(Br)cc(Br)c1", "Brc1cc(Br)cc(Br)c1", "1,3,5-tribromobenzene (aniline, then the diazonium removed)"),
     "section-u10-side": ("CC(=O)Nc1ccccc1", "[CX3](=O)[NH]c", "anilide"),
+    "section-u11-1": ("O=[N+]([O-])c1ccc(O)cc1", "Oc1ccc([N+](=O)[O-])cc1", "para-nitrophenol (a stronger acid than phenol)"),
+    "section-u12-1": ("O=C1OC(=O)C2CC=CCC12", "O=C1OC(=O)C2CC=CCC12", "a Diels-Alder product (butadiene and maleic anhydride)"),
+    "section-u12-side": ("C1CCC1", "C1CCC1", "cyclobutane (a [2+2] product)"),
     "section-u13-1": ("O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO", "[CX3H1](=O)[CX4][OX2H]", "aldose, open chain (D-glucose)"),
     "section-u13-2": ("CO[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O", "[CH3][OX2][CX4;R][OX2;R]", "glycoside (methyl beta-D-glucopyranoside)"),
     "section-u13-3": ("OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)CO", "[CH2]([OX2H])[CX4]([OX2H])", "alditol (D-glucitol)"),
     "section-u13-side": ("OC[C@@H](O)[C@@H](O)[C@H](O)C(C=NNc1ccccc1)=NNc1ccccc1", "[CX3](=N[NH]c)[CX3]=N[NH]c", "osazone (from D-glucose)"),
+    "section-u14-1": ("CC(NC(=O)OC(C)(C)C)C(=O)O", "[NX3][CX3](=O)OC(C)(C)C", "Boc-protected amino acid (Boc-alanine)"),
 }
 
 PATH_RE = re.compile(r"<path (?:class='([^']*)' )?d='([^']*)' (?:style='([^']*)'|fill='([^']*)')", re.S)

@@ -128,9 +128,8 @@
  * Every cell is the same object: a 44px box, one hairline edge on the card
  * ground, one square mark, one number. Nothing else. hud.css owns the geometry
  * and names the three differences that survived and what each one now means.
- * The only cell-level difference is `data-rank`, which (since round six)
- * scales the number alone in two steps, and it is set from importance rather than from
- * which readout it happens to be: the streak leads, the other two are peers.
+ * The three numbers share one font, size and weight (owner, 25 Dec); only the
+ * colour differs, and each number takes its own mark's.
  *
  * WHAT WENT, and each one closes one of the critic's counts:
  *
@@ -254,20 +253,9 @@ function useLiveEconomy(): EconomySnapshot {
   return useMemo(() => deriveEconomy(journal, new Date().toISOString(), economyOptions(course)), [journal, course, tick]);
 }
 
-/**
- * Where a readout sits on the header's one ladder.
- *
- * NOT A SIZE AND NOT A COLOUR: a rank. hud.css turns it into a number size, in
- * one step, and that is the only property any cell is allowed to differ on. The
- * mark is never on the ladder: round six measured that as the second anatomy. Writing it as a rank rather than as `big` is what stops
- * the next round adding a third value because a particular chip looked thin.
- */
-type HudRank = "lead" | "peer";
-
 interface ItemProps {
   readonly id: HudButtonId;
   readonly label: string;
-  readonly rank: HudRank;
   /** Whether this readout's popup is the one open: `aria-expanded`. */
   readonly expanded: boolean;
   /** The id of the popup this readout controls: `aria-controls`. */
@@ -300,7 +288,7 @@ const HUD_NAME: Readonly<Record<HudButtonId, string>> = { streak: "Streak", diam
  * no frame and no ground, one mark, one number, one gap, one padding, all of
  * it declared once in hud.css. No cell carries a class of its
  * own and none takes a `className`, because a per-cell hook is how the row grew
- * three anatomies in the first place. The only thing that varies is `rank`.
+ * three anatomies in the first place. Only the number's colour varies.
  *
  * THE CUT EDGE IS GONE FROM ALL THREE, round six, and that reverses round
  * five's reading of sticker rule 3 on purpose. The rule is about objects that
@@ -315,13 +303,12 @@ const HUD_NAME: Readonly<Record<HudButtonId, string>> = { streak: "Streak", diam
  * A second press on the same readout closes its popup (owner, 1 Dec 2026: no
  * more "focusing in"; the readout opens a small card under itself).
  */
-function HudButton({ id, label, rank, expanded, popupId, onToggle, streak, children }: ItemProps) {
+function HudButton({ id, label, expanded, popupId, onToggle, streak, children }: ItemProps) {
   return (
     <button
       type="button"
       title={HUD_NAME[id]}
       data-hud={id}
-      data-rank={rank}
       data-streak={streak}
       // THE CHEST'S LANDING SPOT. Diamonds won from a chest fly into this
       // counter; hudTargets.ts finds it by this attribute (HUD_DIAMONDS_ATTR)
@@ -634,16 +621,9 @@ export function Hud() {
             energy bar: charge is a plain number like its neighbours. */}
         <XpStage stage={stage} reducedMotion={reducedMotion} />
         {/*
-          THE LEAD READOUT. `rank="lead"` is the row's whole size hierarchy:
-          the streak's NUMBER steps up one size, and nothing else about the
-          cell changes. Round five stepped the mark too and that was the 20
-          against 24 a critic counted as two anatomies. It is also FIRST in
-          the row, as the bar orders its own header, and its flame inks the
-          most of its box (HudIcons.tsx, HeaderFlame). A critic measured the
-          emphasis running backwards, with diamonds loudest and the streak quietest, and named
-          it the bigger of its two findings. The header exists for the thing
-          the retention model rests on, so that thing is the biggest object in
-          it, and the two supporting balances are peers.
+          The streak comes FIRST in the row, and its flame fills the most of
+          its box (HudIcons.tsx, HeaderFlame). Its number is the same size as
+          the other two.
 
           ONE NUMBER, like its neighbours. The goal is drawn as the flame's
           level rather than written as a second line, and the exact fraction is
@@ -651,7 +631,7 @@ export function Hud() {
           file carries why that swap is a gain rather than a loss of the
           legibility an earlier round bought.
         */}
-        <HudButton id="streak" label={`${streak.label}. ${xp.label}`} rank="lead" streak={streak.state} expanded={openId === "streak"} popupId={popupId} onToggle={toggleItem}>
+        <HudButton id="streak" label={`${streak.label}. ${xp.label}`} streak={streak.state} expanded={openId === "streak"} popupId={popupId} onToggle={toggleItem}>
           {/* THE FLAME SAYS WHICH OF FOUR STATES THE RUN IS IN, AS A SHAPE.
               hudModel derives `streak.state` once; FlameMark draws each one
               differently (grey outline; orange outline with a lit core; the
@@ -676,7 +656,7 @@ export function Hud() {
           </span>
         </HudButton>
 
-        <HudButton id="diamonds" label={diamonds.label} rank="peer" expanded={openId === "diamonds"} popupId={popupId} onToggle={toggleItem}>
+        <HudButton id="diamonds" label={diamonds.label} expanded={openId === "diamonds"} popupId={popupId} onToggle={toggleItem}>
           {/* THE ONE CELL WITH A GROUND, coin gauntlet, Nov 2026. Rounds five and
               six ruled every cell bare; the owner's coin brief asks for a stored
               treasury in this cell, so the rail lives on a child (the cell itself
@@ -692,7 +672,7 @@ export function Hud() {
           />
         </HudButton>
 
-        <HudButton id="charge" label={charge.label} rank="peer" expanded={openId === "charge"} popupId={popupId} onToggle={toggleItem}>
+        <HudButton id="charge" label={charge.label} expanded={openId === "charge"} popupId={popupId} onToggle={toggleItem}>
           <ChargeReading charge={charge} />
         </HudButton>
       </div>

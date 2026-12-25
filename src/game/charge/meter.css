@@ -370,6 +370,7 @@
      rule 8's display-face floor at this size. */
   color: var(--bb-card-foreground);
   font-size: var(--text-scale-sm);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 

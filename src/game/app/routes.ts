@@ -216,6 +216,12 @@ export type Route =
    */
   | { readonly kind: "admin"; readonly node: string | null }
   /**
+   * Classrooms (owner, 25 Dec 2026): "#/app/classes" lists yours, "/new" makes
+   * one, "/<id>" is one class. Joining has no page of its own: it is a sheet
+   * over the Feed, opened by "#/app/feed?join=CODE" (classes/model.ts).
+   */
+  | { readonly kind: "classes"; readonly view: "list" | "new" | "class"; readonly classId: string | null }
+  /**
    * The paywall test preview: "#/app/pro/offer". It renders only on a dev
    * server on this machine (app/previewGate.ts). Everywhere else the route
    * still resolves and App.tsx sends it to the path.
@@ -278,6 +284,11 @@ export function parseHash(hash: string): Route {
     return { kind: "sandbox", mode, id: named ? (parts[2] ?? null) : null };
   }
   if (head === "admin") return { kind: "admin", node: parts[1] ?? null };
+  if (head === "classes") {
+    const id = parts[1];
+    if (id === undefined) return { kind: "classes", view: "list", classId: null };
+    return id === "new" ? { kind: "classes", view: "new", classId: null } : { kind: "classes", view: "class", classId: id };
+  }
   if (head === "pro") return { kind: "pro", step: parts[1] ?? "offer" };
   if (head !== undefined && TAB_IDS.has(head)) {
     return { kind: "tab", tab: head as TabId, rest: parts.slice(1) };
@@ -446,6 +457,19 @@ export function hrefForShop(): string {
   return `#/${BASE}/shop`;
 }
 
+/** Your classes, the make-a-class form ("new"), or one class by its id. */
+export function hrefForClasses(id?: string): string {
+  return id === undefined ? `#/${BASE}/classes` : `#/${BASE}/classes/${encodeURIComponent(id)}`;
+}
+
+/** The class code an invite link carries, inside the hash for the reason hashParam gives. */
+export const JOIN_PARAM = "join";
+
+/** The Feed with the join sheet open and this code typed in. */
+export function hrefForJoin(code: string): string {
+  return `${hrefForTab("feed")}?${JOIN_PARAM}=${encodeURIComponent(code)}`;
+}
+
 /** One step of the paywall test preview (offer, plans, checkout, done, cancelled). */
 export function hrefForPro(step: string): string {
   return `#/${BASE}/pro/${encodeURIComponent(step)}`;
@@ -513,6 +537,8 @@ export const BAR_ITEMS: readonly BarItem[] = Object.freeze([
  */
 export function barItemOf(route: Route): BarItemId | null {
   if (route.kind === "sandbox") return "sandbox";
+  // Classes are reached from the Feed, so the Feed stays lit.
+  if (route.kind === "classes") return "feed";
   if (route.kind !== "tab") return null;
   if (route.tab === "focus" && route.rest[0] === "sandbox") return "sandbox";
   const parent = tabDefinition(route.tab).parent;

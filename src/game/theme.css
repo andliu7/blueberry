@@ -909,6 +909,14 @@
   font-weight: 800;
   letter-spacing: -0.01em;
 }
+/* BOLD IS THE DISPLAY FACE (owner, 25 Dec: "that's a different font and I don't
+   know why that keeps happening"). The page's default is the system font, for
+   sentences, so every bold label had to ask for Nunito by hand and one that
+   forgot sat beside its heading in another font. A bold utility now brings the
+   face with it. test/boldIsDisplay.test.ts holds the stylesheets to the same rule. */
+.bb-game :where(.font-bold, .font-extrabold, .font-black):not(strong, b) {
+  font-family: var(--font-display);
+}
 .bb-h-display,
 .bb-h1,
 .bb-h2,
@@ -923,16 +931,18 @@
 .bb-game h1.text-scale-2xl {
   font-size: var(--h-display);
   line-height: 1.1;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.02em;
 }
-.bb-h-display { font-size: var(--h-display); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
-.bb-h1 { font-size: var(--h-1); line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
-.bb-h2 { font-size: var(--h-2); line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
-.bb-h3 { font-size: var(--h-3); line-height: 1.3; font-weight: 800; }
+.bb-h-display { font-size: var(--h-display); line-height: 1.1; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.02em; }
+.bb-h1 { font-size: var(--h-1); line-height: 1.2; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.015em; }
+.bb-h2 { font-size: var(--h-2); line-height: 1.25; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+.bb-h3 { font-size: var(--h-3); line-height: 1.3; font-family: var(--font-display); font-weight: 800; }
 .bb-eyebrow {
   font-size: var(--h-eyebrow);
   line-height: 1.2;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1516,6 +1526,7 @@
   padding: 0.3rem 0.6rem;
   text-align: center;
   font-size: var(--text-scale-xs);
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

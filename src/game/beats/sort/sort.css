@@ -109,6 +109,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -159,6 +160,7 @@
   width: 1.75rem;
   padding-top: 0.7rem;
   font-size: 0.875rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
   font-variant-numeric: tabular-nums;
@@ -331,6 +333,7 @@ div.sort-card {
 .sort-card__pka {
   flex: 0 0 auto;
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--bb-primary-ink);

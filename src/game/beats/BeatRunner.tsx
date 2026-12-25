@@ -71,10 +71,11 @@ import { sortContentById } from "./sort";
 // The authored ladders' card drawings sit in the same generated tables as the pool ladders' (u8's acyl sort).
 import { sortFiguresFor } from "./sortFigures";
 import { synthesisGapsForNode } from "./synthesis";
-import type { Receipt } from "@blueberry/economy";
+import { DIAMONDS_FLAWLESS, flawlessBonusOpen, type Receipt } from "@blueberry/economy";
 import { Berry } from "../mascot/Berry";
 import { bloomLookForNode } from "./BloomVerdictBerry";
 import { BloomLessonComplete } from "../mascot/progression/BloomLessonComplete";
+import { wrapReport } from "../mascot/transitions/lessonBeats";
 import { costumeForNode } from "../mascot/berryCostume";
 import { isFirstResonance, markResonanceSeen, readResonanceSeen, stateForNode } from "../mascot/berryTopicState";
 import { checkpointUnitFor, isSectionFinal, pathwayNode, PATHWAY_UNITS, unitNumber } from "../demo/pathwayMap";
@@ -89,6 +90,7 @@ import { ExitMark, GemMark } from "./chromeIcons";
 import { RecipeStrip } from "./RecipeStrip";
 import { LessonBar } from "./LessonBar";
 import { LessonPreview } from "./LessonPreview";
+import { PartChoice } from "./parts/PartChoice";
 import { fadeFirst } from "../content/u1/workedFade";
 import { U1_POOLS } from "../content/u1";
 import { isSayWhyId, withSayWhy } from "./sayWhy";
@@ -124,13 +126,13 @@ import {
   startRun,
   type LessonRun,
 } from "./template";
-import { browserStorage, clearSave, loadLesson, resumePool, saveLesson, savedCount, type LessonResume, type McqSave, type PoolSave } from "../resume/lessonSave";
+import { browserStorage, clearSave, loadLesson, loadParts, resumePool, saveLesson, savedCount, type LessonResume, type McqSave, type PoolSave } from "../resume/lessonSave";
 import { ResumePrompt } from "../resume/ResumePrompt";
 import { skipAheadTestId, unitIdForNode, type LessonRating, type Pace } from "./pace";
 import { hashParam, hrefForLesson, hrefForReview, hrefForTab } from "../app/routes";
 import { guideParam } from "../guide/guideLink";
 import { QuestionHelp } from "./QuestionHelp";
-import { partsFor } from "./parts/plan";
+import { partsFor, skipOffer, startingSkips, type PartSkips } from "./parts/plan";
 import "./beat-chrome.css";
 
 // The resolution API lives in template.ts now: one table and one ordering
@@ -203,6 +205,8 @@ export interface BeatRunnerProps {
    * authored lesson.
    */
   readonly pace?: Pace;
+  /** The student has cleared this node before, so a lesson with parts may open on Practice alone. */
+  readonly clearedBefore?: boolean;
 }
 
 /**
@@ -222,10 +226,12 @@ export function BeatRunner(props: BeatRunnerProps) {
   const parts = props.challenge === true || asBefore ? null : partsFor(props.node);
   if (parts !== null) {
     return (
-      <PartsIntro key={props.node} node={props.node} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit}>
-        <Suspense fallback={<p role="status">Loading the lesson.</p>}>
-          <PartsLesson key={props.node} node={props.node} parts={parts} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
-        </Suspense>
+      <PartsIntro key={props.node} node={props.node} pace={props.pace ?? 0} clearedBefore={props.clearedBefore ?? false} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit}>
+        {(skips) => (
+          <Suspense fallback={<p role="status">Loading the lesson.</p>}>
+            <PartsLesson key={props.node} node={props.node} parts={parts} skips={skips} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
+          </Suspense>
+        )}
       </PartsIntro>
     );
   }
@@ -238,11 +244,19 @@ export function BeatRunner(props: BeatRunnerProps) {
  * guess and the map, so this is the intro alone, under the same rule as the
  * slot runner's preview: once per node per session, never on a Challenge
  * (a parts lesson is never a Challenge: that plays the slot runner).
+ *
+ * It is also where a student may leave parts out (owner, 25 Dec 2026): a
+ * finished lesson opens on Practice alone, and two lessons in a row without a
+ * miss earn the choice on a new one. A visit with that choice always shows the
+ * intro, even twice in a session, because the choice is on it.
  */
-function PartsIntro({ node, reducedMotion, onExit, children }: { readonly node: string; readonly reducedMotion: boolean; readonly onExit: () => void; readonly children: ReactNode }) {
-  const [open, setOpen] = useState(() => opensOnPreview(node, { challenge: false, seenThisSession: primedThisSession(node) }));
+function PartsIntro({ node, pace, clearedBefore, reducedMotion, onExit, children }: { readonly node: string; readonly pace: Pace; readonly clearedBefore: boolean; readonly reducedMotion: boolean; readonly onExit: () => void; readonly children: (skips: PartSkips) => ReactNode }) {
+  // Read once, when the lesson opens: this lesson's own clear must not change the offer under it.
+  const [offer] = useState(() => skipOffer({ clearedBefore, pace, resuming: loadParts(browserStorage(), node) !== null }));
+  const [skips, setSkips] = useState(() => startingSkips(offer));
+  const [open, setOpen] = useState(() => offer !== null || opensOnPreview(node, { challenge: false, seenThisSession: primedThisSession(node) }));
   const intro = introFor(node);
-  if (!open || intro === null) return <>{children}</>;
+  if (!open || intro === null) return <>{children(skips)}</>;
   return (
     <LessonPreview
       node={node}
@@ -251,6 +265,8 @@ function PartsIntro({ node, reducedMotion, onExit, children }: { readonly node: 
       strip={<LessonBar fraction={0} label="Lesson progress" reducedMotion={reducedMotion} />}
       reducedMotion={reducedMotion}
       onExit={onExit}
+      choose={offer === null ? null : <PartChoice offer={offer} skips={skips} onChange={setSkips} />}
+      startLabel={skips.learn && skips.starter ? "Start practice" : "Start lesson"}
       onStart={() => {
         markPrimed(node);
         setOpen(false);
@@ -312,6 +328,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     readonly streak: Receipt | null;
     /** The one celebration page this clear earned (lesson/celebrationLive.ts). */
     readonly celebration: Celebration | null;
+    /** Coins a perfect clear of this lesson would still add, 0 once earned. */
+    readonly coinsOpen: number;
   } | null>(null);
   /** The celebration page is up, after the reward (and the streak screen) and before the ending. */
   const [celebrateOpen, setCelebrateOpen] = useState(false);
@@ -561,6 +579,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
           xp: receipt.xp.reduce((sum, line) => sum + line.amount, 0),
           streak: firstToday ? receipt : null,
           celebration,
+          coinsOpen: flawlessBonusOpen(afterClear.journal, node) ? DIAMONDS_FLAWLESS : 0,
         });
       }
       if (live) setBanked(diamonds);
@@ -1130,6 +1149,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             pace={pace}
             banked={banked}
             xp={clearNote?.xp ?? null}
+            coinsOpen={clearNote?.coinsOpen ?? 0}
             reducedMotion={reducedMotion}
             onExit={clearNote?.streak != null && clearNote.celebration?.id !== "first" ? () => setStreakOpen(true) : afterReward}
             offerSlot={
@@ -1284,6 +1304,7 @@ function RewardSlot({
   pace,
   banked,
   xp,
+  coinsOpen,
   reducedMotion,
   onExit,
   offerSlot,
@@ -1296,6 +1317,8 @@ function RewardSlot({
   readonly banked: number | null;
   /** XP the receipt paid, or null while the clear is landing. */
   readonly xp: number | null;
+  /** Coins a perfect clear would still add, 0 once earned or while the clear is landing. */
+  readonly coinsOpen: number;
   readonly reducedMotion: boolean;
   readonly onExit: () => void;
   /** The held mistake-to-card offer, laid under the summary card. */
@@ -1305,6 +1328,15 @@ function RewardSlot({
   const played = run.totalBeats;
   const stillRough = run.recycled ? run.recycleTotal - run.recycleCleared : 0;
   const outcome = challengeOutcome(run);
+  const hinted = run.hintedBeats ?? 0;
+  const report = wrapReport({
+    perfect: runFlawless(run),
+    tries: 0,
+    wrong: Math.max(0, played - run.clearedBeats - hinted),
+    hints: hinted,
+    score: { right: run.clearedBeats, asked: played },
+    coinsOpen,
+  });
   const mapNode = pathwayNode(node);
   const lessonNode = mapNode === null ? null : { ...mapNode, final: isSectionFinal(mapNode) };
   if (outcome !== null) {
@@ -1360,31 +1392,17 @@ function RewardSlot({
     // what the header leaves, so the frame has a subject.
     <div className="flex min-h-0 w-full flex-1 flex-col">
       <div className="flex min-h-0 flex-1 flex-col justify-center gap-4">
-      <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-bb-border bg-bb-card p-6 text-center">
-        {/* BLOOM'S LESSON COMPLETE (BLOOM-STATES-SPEC.md, C): he enters from
-            below into cheer and celebrate, "+N XP" pops off him, the lines
-            below reveal one by one, and once Continue is live a diamond drops
-            onto his head and flies into the "+N" counter beside him.
-
-            THE NUMBERS THE STORE PAID, not ones this screen worked out. Both
-            are null until the clear has actually landed, and a null draws no
-            chip and plays no catch: "+0 diamonds" while a dynamic import is
-            still in flight would be a wrong number shown confidently. The
-            catch is the diamond receipt now, so the old "+N diamonds" line
-            is gone rather than said twice. */}
-        <BloomLessonComplete reducedMotion={reducedMotion} xp={xp} diamonds={banked} costume={costumeForNode(lessonNode)}>
-          <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Lesson complete</h2>
-          {/* Plain numbers a student reads in one go (A2 round 5; the old line
-              "brought back 0 of the 1 that slipped past" needed a second read). */}
-          <p className="text-scale-base text-bb-foreground">
-            {/* First-try count, so a recycled miss is not counted twice ("3 of 3 right, 1 of 1 fixed"); CHANGED 2026-10-17. */}
-            {run.clearedBeats} of {played} right
-            {(run.hintedBeats ?? 0) > 0 ? `, ${run.hintedBeats} with a hint` : ""}
-            {run.recycled ? `, ${run.recycleCleared} of ${run.recycleTotal} fixed on the second try.` : "."}
-          </p>
-          {stillRough > 0 ? (
-            <p className="text-scale-sm text-bb-muted-foreground">
-              {stillRough === 1 ? "One question gets" : `${stillRough} questions get`} another look next time.
+      <div className="flex flex-col items-center gap-3 text-center">
+        {/* THE SAME CELEBRATION A LESSON WITH PARTS ENDS ON (BloomLessonComplete).
+            The numbers are the ones the store paid, null until the clear has
+            landed: a tile waits empty rather than showing a wrong 0. The score
+            is first-try right over questions asked, so a question fixed on the
+            second pass is not counted twice. */}
+        <BloomLessonComplete reducedMotion={reducedMotion} xp={xp} diamonds={banked} title="Lesson cleared!" report={report} score={{ right: run.clearedBeats, asked: played }} costume={costumeForNode(lessonNode)}>
+          {run.recycled ? (
+            <p className="bloom-lc-note">
+              {run.recycleCleared} of {run.recycleTotal} fixed on the second try.
+              {stillRough > 0 ? ` ${stillRough === 1 ? "One question gets" : `${stillRough} questions get`} another look next time.` : ""}
             </p>
           ) : null}
         </BloomLessonComplete>

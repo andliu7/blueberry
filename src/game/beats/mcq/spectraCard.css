@@ -33,6 +33,7 @@
 }
 
 .spectra-card__formula {
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
 }
@@ -113,6 +114,7 @@
 .spectra-card__label {
   fill: currentColor;
   font-size: 9.5px;
+  font-family: var(--font-display);
   font-weight: 700;
   text-anchor: middle;
 }
@@ -166,6 +168,7 @@
   border: 1.5px solid var(--bb-primary);
   background: transparent;
   color: var(--bb-primary);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.875rem;
 }

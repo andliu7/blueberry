@@ -798,6 +798,7 @@ body:has(.ct-crumbs) [data-header-label] { display: none; }
 .ct-fold__label {
   padding-right: 1.25rem;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -946,6 +947,7 @@ body:has(.ct-crumbs) [data-header-label] { display: none; }
   border-radius: 999px;
   background: var(--bb-foreground);
   color: var(--bb-background);
+  font-family: var(--font-display);
   font-weight: 700;
   transform: translateX(-50%);
   white-space: nowrap;
@@ -979,11 +981,11 @@ body:has(.ct-crumbs) [data-header-label] { display: none; }
 }
 
 .ct-term--big,
-.ct-def--big { font-size: 1.25rem; font-weight: 700; }
+.ct-def--big { font-size: 1.25rem; font-family: var(--font-display); font-weight: 700; }
 .ct-term--small,
 .ct-def--small { font-size: 0.9375rem; align-items: flex-start; text-align: left; }
 .ct-term--plain,
-.ct-def--plain { font-weight: 700; }
+.ct-def--plain { font-family: var(--font-display); font-weight: 700; }
 /* A reaction term in the list keeps its stack centred, so the arrow and the
    "What forms?" blank sit under the molecule rather than against the edge. */
 .ct-term--small:not(.ct-term--plain) { align-items: center; }
@@ -1008,12 +1010,12 @@ body:has(.ct-crumbs) [data-header-label] { display: none; }
   max-height: 9rem;
 }
 
-.ct-mol__name { font-weight: 800; overflow-wrap: anywhere; }
+.ct-mol__name { font-family: var(--font-display); font-weight: 800; overflow-wrap: anywhere; }
 /* The answer's name keeps the card's ink: green is a fill, never text. */
 .ct-mol__name--answer { color: var(--bb-foreground); }
 
-.ct-rxn-name { margin: 0; font-weight: 800; color: var(--bb-muted-foreground); }
-.ct-reagents { color: var(--bb-primary-ink); font-weight: 800; }
+.ct-rxn-name { margin: 0; font-family: var(--font-display); font-weight: 800; color: var(--bb-muted-foreground); }
+.ct-reagents { color: var(--bb-primary-ink); font-family: var(--font-display); font-weight: 800; }
 .ct-formula { color: var(--bb-muted-foreground); font-size: 0.9375rem; }
 .ct-temp { font-size: 0.8125rem; color: var(--bb-muted-foreground); }
 
@@ -1223,7 +1225,7 @@ body:has(.ct-crumbs) [data-header-label] { display: none; }
   color: var(--bb-muted-foreground);
 }
 
-.ct-option__label { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.ct-option__label { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; overflow-wrap: anywhere; }
 
 /* A drawn option: the drawing takes the row and the label sits under it. */
 .ct-options--drawn .ct-option { flex-wrap: wrap; }
@@ -1707,6 +1709,7 @@ html[data-motion="reduced"] .ct-peek[open] .ct-peek__panel {
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   cursor: pointer;
 }
@@ -1783,7 +1786,7 @@ html[data-motion="reduced"] .ct-peek[open] .ct-peek__panel {
   font-size: 0.9375rem;
 }
 .ct-lsaid dt { font-family: var(--font-display); font-weight: 800; color: var(--bb-muted-foreground); }
-.ct-lsaid dd { margin: 0; font-weight: 700; color: var(--bb-foreground); overflow-wrap: anywhere; }
+.ct-lsaid dd { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--bb-foreground); overflow-wrap: anywhere; }
 .ct-lsaid--inline { display: block; margin: 0; }
 .ct-lsaid--inline span { font-family: var(--font-display); font-weight: 800; color: var(--bb-muted-foreground); margin-right: 0.35rem; }
 
@@ -1794,7 +1797,7 @@ html[data-motion="reduced"] .ct-peek[open] .ct-peek__panel {
 .ct-lring .ct-ring__track,
 .ct-lring .ct-ring__fill { stroke-width: 7; }
 .ct-lring__num { position: relative; font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; }
-.ct-lend__stats { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; text-align: left; font-weight: 700; }
+.ct-lend__stats { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; text-align: left; font-family: var(--font-display); font-weight: 700; }
 .ct-lend__stats strong { font-family: var(--font-display); margin-left: 0.25rem; }
 .ct-lend__round { font-size: 0.875rem; color: var(--bb-muted-foreground); font-weight: 600; }
 .ct-lend__dot { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; border-radius: 999px; vertical-align: 0.05em; }
@@ -1875,7 +1878,7 @@ html[data-motion="reduced"] .ct-peek[open] .ct-peek__panel {
 .ct-reagents > .ct-linked + .ct-linked { margin-left: 0.45em; }
 
 /* ui round 2 Dec: the one-line why on a miss, figured options, and the round-end's step dots. */
-.ct-tray__why { color: var(--bb-foreground); font-weight: 700; overflow-wrap: anywhere; }
+.ct-tray__why { color: var(--bb-foreground); font-family: var(--font-display); font-weight: 700; overflow-wrap: anywhere; }
 .ct-options--drawn .ct-option__fig { display: flex; flex: 1 1 8rem; min-width: 0; justify-content: center; pointer-events: none; }
 .ct-option__fig .ct-secfig { margin: 0; }
 .ct-lend__dot--up { background: var(--bb-primary-bright); }
@@ -1910,3 +1913,24 @@ html[data-motion="reduced"] .ct-peek[open] .ct-peek__panel {
 .ct-rxtypes__back:hover { background: var(--btn-ghost-hover, var(--bb-muted)); }
 .ct-rxtypes__back:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
 .ct-rxtypes h1 { margin: 0; }
+
+/* A section deck's way back to its exact place on the path. */
+.ct-topath {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--bb-primary-ink);
+  text-decoration: none;
+}
+.ct-topath:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; border-radius: 8px; }
+.ct-topath__chev { flex: none; width: 1.25rem; height: 1.25rem; transform: rotate(180deg); }
+
+/* How long a deck takes, beside its card count, and the key that puts it in the plan. */
+.ct-time::before { content: "·"; margin-inline-end: 0.5rem; }
+.ct-plankey { margin-top: 0.5rem; }
+.ct-plankey[aria-pressed="true"] { --ct-face: var(--bb-primary); --ct-ink: var(--bb-primary-foreground); --ct-rim: transparent; --ct-lip: var(--bb-primary-lip); }

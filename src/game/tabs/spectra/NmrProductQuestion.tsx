@@ -21,6 +21,7 @@ import { useRef, useState } from "react";
 import "./spectra.css";
 import { AnswerTray, TrayWhy } from "../../beats/AnswerTray";
 import { useTapGuard } from "../../beats/tapGuard";
+import { ChipPress } from "../../beats/ChipPress";
 import type { BeatResult, MasteryLevel } from "../../beats/types";
 import { irAid, peakRows } from "./spectraModel";
 import { StructureView } from "./StructureView";
@@ -45,7 +46,7 @@ export function nmrProductWhy(q: Question): string {
 
 export function NmrProductQuestion({ question, level = 1, onResult, onContinue, onAnswer }: NmrProductQuestionProps) {
   const [picked, setPicked] = useState<number | null>(null);
-  const checked = picked !== null;
+  const [checked, setChecked] = useState(false);
   const tapGuard = useTapGuard();
   const [showIr, setShowIr] = useState(false);
   const [hover, setHover] = useState<readonly number[]>([]);
@@ -53,10 +54,11 @@ export function NmrProductQuestion({ question, level = 1, onResult, onContinue, 
   const rows = peakRows(question.product.h1);
   const right = question.options[question.answer];
 
-  // One tap answers it (owner, 25 Dec 2026). A second tap finds an answer already in and does nothing.
-  const answer = (pick: number) => {
-    if (picked !== null) return;
-    setPicked(pick);
+  // A tap selects; Check grades, once (owner, 25 Dec 2026).
+  const check = () => {
+    if (checked || picked === null) return;
+    const pick = picked;
+    setChecked(true);
     const ok = pick === question.answer;
     onAnswer?.(ok);
     const base = { beatId: question.id, level, elapsedMs: Date.now() - started.current, at: new Date().toISOString() } as const;
@@ -120,7 +122,7 @@ export function NmrProductQuestion({ question, level = 1, onResult, onContinue, 
             aria-pressed={picked === i}
             disabled={checked}
             data-state={checked ? (i === question.answer ? "right" : picked === i ? "wrong" : undefined) : undefined}
-            onClick={() => answer(i)}
+            onClick={() => setPicked(picked === i ? null : i)}
             aria-label={`Option ${i + 1}, formula ${o.formula}`}
           >
             <span dangerouslySetInnerHTML={{ __html: o.svg }} />
@@ -143,7 +145,11 @@ export function NmrProductQuestion({ question, level = 1, onResult, onContinue, 
             </div>
           )}
         </AnswerTray>
-      ) : null}
+      ) : (
+        <ChipPress className="w-full" disabled={picked === null} onClick={check}>
+          Check
+        </ChipPress>
+      )}
     </div>
   );
 }

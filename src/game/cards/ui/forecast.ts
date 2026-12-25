@@ -18,7 +18,7 @@
 import type { SavedMistake } from "../../tabs/trainer/mistakes";
 import { endOfLocalDay } from "../scheduler";
 import type { DeckSnapshot } from "../types";
-import { isSuspended } from "../types";
+import { isSuspended, plannedCards } from "../types";
 import { reviewQueue } from "./landing";
 
 export interface ForecastDay {
@@ -37,6 +37,7 @@ export function dueForecast(
   now: Date,
   days: number = FORECAST_DAYS,
 ): readonly ForecastDay[] {
+  const planned = plannedCards(snapshot);
   const out: ForecastDay[] = [{ label: "Today", count: reviewQueue(snapshot, mistakes, now).length }];
   for (let offset = 1; offset < days; offset += 1) {
     // The local Date constructor, so a day is a calendar day even across a
@@ -46,7 +47,7 @@ export function dueForecast(
     const end = endOfLocalDay(day).getTime();
     let count = 0;
     for (const state of Object.values(snapshot.review)) {
-      if (snapshot.cards[state.cardId] === undefined || isSuspended(state)) continue;
+      if (!planned.has(state.cardId) || snapshot.cards[state.cardId] === undefined || isSuspended(state)) continue;
       const due = Date.parse(state.dueAt);
       if (due > start && due <= end) count += 1;
     }

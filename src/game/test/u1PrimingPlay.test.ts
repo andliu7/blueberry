@@ -104,15 +104,16 @@ function click(target: HTMLElement) {
   act(() => target.click());
 }
 
-describe("one tap answers the guess (owner, 25 Dec 2026)", () => {
-  it("shows right or wrong with the why at once, takes no second tap, and hands the pick to START", () => {
+describe("pick a guess, then Check (owner, 25 Dec 2026)", () => {
+  it("grades nothing until Check, then shows right or wrong with the why, and hands the pick to START", () => {
     const guess = guessFor("u1-x2")!;
     const wrong = guess.options.find((option) => option.id !== guess.correctOptionId)!;
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     const onStart = vi.fn();
     open("u1-x2", onStart);
-    expect(() => button("Check")).toThrow();
     click(button(wrong.text));
+    expect(host.querySelector("[data-answer-tray]")).toBeNull();
+    click(button("Check"));
 
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("wrong");
@@ -216,6 +217,7 @@ describe("the recap closes the loop", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     recap("u1-x2", wrong.id);
     click(agree("Yes, I still agree"));
+    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("wrong");
     expect(tray?.textContent).toContain("Not quite");
@@ -241,6 +243,7 @@ describe("the recap closes the loop", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     recap("u1-x2", wrong.id);
     click(agree("No, I changed my mind"));
+    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("right");
     expect(tray?.textContent).toContain("Right to change your mind");
@@ -256,6 +259,7 @@ describe("the recap closes the loop", () => {
     const guess = guessFor("u1-kvt")!;
     recap("u1-kvt", guess.correctOptionId);
     click(agree("Yes, I still agree"));
+    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("right");
     expect(tray?.textContent).toContain("You called it");
@@ -268,6 +272,7 @@ describe("the recap closes the loop", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     recap("u1-kvt", guess.correctOptionId);
     click(agree("No, I changed my mind"));
+    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("wrong");
     expect(tray?.textContent).toContain("Your first call was right");
@@ -282,6 +287,7 @@ describe("the recap closes the loop", () => {
     const bar = () => host.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow");
     expect(bar()).toBe("0");
     click(agree("Yes, I still agree"));
+    click(button("Check"));
     expect(bar()).toBe("50");
     click(button("Continue"));
     for (const idea of priming.ideas) click(button(idea.label));

@@ -13,7 +13,7 @@ import { useDisplayName } from "../../app/useDisplayName";
 import { decks } from "../../cards/store";
 import { useDeckSnapshot } from "../../cards/ui/useDeck";
 import { dueTodayCount } from "../../cards/scheduler";
-import { isSuspended } from "../../cards/types";
+import { isSuspended, plannedCards } from "../../cards/types";
 import { PATHWAY_UNITS, pathwayNode } from "../../demo/pathwayMap";
 import { deriveMapPathway } from "../pathway/pathwayState";
 import { clearedIdsOf } from "../pathway/sectionStarts";
@@ -37,8 +37,8 @@ export function useStudyState() {
   }, [snapshot.course, snapshot.journal, syllabus]);
   const nextLesson = nextLessonId === null ? null : (pathwayNode(nextLessonId)?.title ?? null);
   const cardsDue = useMemo(
-    () => dueTodayCount(Object.values(deckSnapshot.review).filter((state) => !isSuspended(state)), new Date()),
-    [deckSnapshot.review],
+    () => dueTodayCount(Object.values(deckSnapshot.review).filter((state) => plannedCards(deckSnapshot).has(state.cardId) && !isSuspended(state)), new Date()),
+    [deckSnapshot],
   );
   const input: NudgeInput = {
     name,

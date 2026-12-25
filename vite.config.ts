@@ -121,27 +121,31 @@ function budgetSubjects(): Plugin {
 
 /**
  * DEV ONLY: the Unit 1 sign-off page (#/signoff, src/game/signoff/) keeps its
- * verdicts in documentation/unit1-signoff.json, so the next agent reads them
- * from disk instead of from a browser it cannot see. A page cannot write a
+ * verdicts in documentation/unit1-signoff.json, and the guide review page
+ * (#/signoff/guides) keeps its ticks and notes in documentation/guide-review.json,
+ * so the next agent reads them from disk instead of from a browser it cannot see. A page cannot write a
  * file, so this middleware does it: GET returns the file (or {} before the
  * first verdict), PUT replaces it with the page's whole table.
  *
  * `apply: 'serve'` keeps it out of `vite build` and `vite preview`; the page
  * itself is cut from the build by `import.meta.env.DEV` in src/App.tsx.
- * The row shape is checked by the page (parseVerdicts); this only refuses
+ * The row shape is checked by the page (parseVerdicts, parseNotes); this only refuses
  * a body that is not a JSON object, so a bad request cannot blank the file.
  */
-const SIGNOFF_FILE = path.resolve(import.meta.dirname, 'documentation/unit1-signoff.json')
+const REVIEW_FILES = {
+  '/__signoff': path.resolve(import.meta.dirname, 'documentation/unit1-signoff.json'),
+  '/__guide-review': path.resolve(import.meta.dirname, 'documentation/guide-review.json'),
+}
 
 function signoffStore(): Plugin {
   return {
     name: 'blueberry-signoff-store',
     apply: 'serve',
     configureServer(server) {
-      server.middlewares.use('/__signoff', (req, res) => {
+      for (const [address, file] of Object.entries(REVIEW_FILES)) server.middlewares.use(address, (req, res) => {
         if (req.method === 'GET') {
           res.setHeader('content-type', 'application/json')
-          res.end(fs.existsSync(SIGNOFF_FILE) ? fs.readFileSync(SIGNOFF_FILE, 'utf8') : '{}')
+          res.end(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}')
           return
         }
         if (req.method !== 'PUT') {
@@ -168,8 +172,8 @@ function signoffStore(): Plugin {
           // throwing inside this callback, which would take the dev server down; the
           // page then keeps a browser copy and says so.
           try {
-            fs.writeFileSync(`${SIGNOFF_FILE}.tmp`, `${JSON.stringify(table, null, 2)}\n`)
-            fs.renameSync(`${SIGNOFF_FILE}.tmp`, SIGNOFF_FILE)
+            fs.writeFileSync(`${file}.tmp`, `${JSON.stringify(table, null, 2)}\n`)
+            fs.renameSync(`${file}.tmp`, file)
             res.statusCode = 204
           } catch {
             res.statusCode = 500
@@ -217,7 +221,13 @@ export default defineConfig(({ mode }) => ({
    * `strictPort` turns that into an error on startup, which names the problem
    * instead of hiding it behind a broken sign-in half an hour later.
    */
-  server: { port: 5173, strictPort: true },
+  server: {
+    port: 5173,
+    strictPort: true,
+    // Scripts, notes and scratch files are not part of the page. The styles plugin watches every text
+    // file it finds, so a chemistry script's temp file reloaded the open page 34 times on 25 Dec 2026.
+    watch: { ignored: ['**/*.txt', '**/*.py', '**/scripts/**', '**/documentation/**', '**/.ship-check/**', '**/supabase/**'] },
+  },
   plugins: [react(), tailwindcss(), budgetSubjects(), signoffStore()],
   resolve: {
     alias: {

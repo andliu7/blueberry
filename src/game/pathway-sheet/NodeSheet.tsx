@@ -56,6 +56,7 @@ import { pressClassName } from "../app/ui/Press";
 import { browserStorage, nodeOfHref, savedCount } from "../resume/lessonSave";
 import "../resume/resume.css";
 import { plural } from "@/lib/helpers";
+import { aboutMinutes, lessonMinutes } from "@/lib/studyPlan/lessonTimes";
 // The practice ladder's mark (gauntlet 1 Dec 2026, piece H): "Got it", or "Revisit due" with a one-tap start.
 import { SkillMarkRow } from "../practice-ladder/SkillSurfaces";
 
@@ -192,6 +193,7 @@ export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, re
   const ref = useRef<HTMLDialogElement>(null);
   const model = node === null ? null : nodeSheetModel(node);
   // A lesson left half done: how many questions its bookmark holds (resume/lessonSave.ts), or null.
+  const minutes = node === null ? null : lessonMinutes(node.id);
   const savedNode = node?.practiceHref == null ? null : nodeOfHref(node.practiceHref);
   const saved = savedNode === null ? null : savedCount(browserStorage(), savedNode);
 
@@ -278,6 +280,7 @@ export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, re
               {/* A checkpoint's stakes: how many questions, and where a pass
                   goes. Null on a lesson, which keeps its two rows. */}
               {model.practiceDetail === null ? null : <p className="ns-note text-scale-sm">{model.practiceDetail}</p>}
+              {model.practice.enabled && minutes !== null ? <p className="ns-note text-scale-sm">Takes {aboutMinutes(minutes)}</p> : null}
               {model.practice.enabled && saved !== null ? (
                 // Saved progress is said before the tap, and the key says what it does.
                 <p className="resume-prompt__saved ns-saved">

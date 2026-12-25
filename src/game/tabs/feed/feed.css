@@ -68,6 +68,7 @@
    height to a 390 pt screen lands on. */
 .feed-heading {
   font-size: var(--text-scale-xl);
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.15;
   color: var(--bb-foreground);
@@ -130,6 +131,7 @@
 }
 .feed-quest-label {
   font-size: 1.0625rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
   color: var(--bb-foreground);
@@ -239,6 +241,7 @@
 .feed-post-when {
   margin-top: 0.15rem;
   font-size: 0.875rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -317,28 +320,28 @@
 .fd-card { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 22px; border: 1px solid var(--quest-rim); background: var(--quest-card); color: var(--bb-foreground); }
 .fd-card--small { gap: 10px; padding: 14px; }
 .fd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.fd-text { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--bb-foreground); }
+.fd-text { margin: 0; font-size: 1.0625rem; font-family: var(--font-display); font-weight: 700; line-height: 1.35; color: var(--bb-foreground); }
 .fd-quiet { margin: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--bb-muted-foreground); }
-.fd-streak { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, #ffa60e 22%, var(--quest-card)); font-size: 0.875rem; font-weight: 800; }
-.fd-lead { margin: 0; font-size: 1.1875rem; font-weight: 800; }
+.fd-streak { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, #ffa60e 22%, var(--quest-card)); font-size: 0.875rem; font-family: var(--font-display); font-weight: 800; }
+.fd-lead { margin: 0; font-size: 1.1875rem; font-family: var(--font-display); font-weight: 800; }
 .fd-lead b { margin-right: 4px; font-family: var(--font-display); font-size: 2.75rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .fd-counts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 1rem; font-weight: 600; color: var(--bb-muted-foreground); }
 .fd-counts b { font-weight: 900; color: var(--bb-foreground); font-variant-numeric: tabular-nums; }
 .fd-week { display: flex; justify-content: space-between; gap: 4px; max-width: 26rem; }
 .fd-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.fd-day-letter { font-size: 0.8125rem; font-weight: 800; color: var(--bb-muted-foreground); }
+.fd-day-letter { font-size: 0.8125rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-muted-foreground); }
 .fd-day-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--quest-track); }
 .fd-day[data-kind="future"] .fd-day-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--quest-divider); }
 .fd-day[data-kind="active"] .fd-day-dot { background: var(--progress); }
 .fd-day[data-today="true"] .fd-day-dot { box-shadow: 0 0 0 2px var(--quest-card), 0 0 0 4px var(--bb-primary-ink); }
 .fd-day[data-today="true"] .fd-day-letter { color: var(--bb-foreground); }
 .fd-day-dot svg { width: 20px; height: 20px; fill: none; stroke: var(--progress-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.fd-link-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0 -18px -18px; padding: 0 18px; border-top: 1px solid var(--quest-divider); font-size: 1rem; font-weight: 800; color: var(--bb-primary-ink); }
+.fd-link-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0 -18px -18px; padding: 0 18px; border-top: 1px solid var(--quest-divider); font-size: 1rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-primary-ink); }
 
 .fd-timeline { display: flex; flex-direction: column; gap: 14px; }
 .fd-dayblock { display: flex; flex-direction: column; padding: 12px 0 4px; }
 .fd-dayblock + .fd-dayblock { border-top: 1px solid var(--quest-divider); }
-.fd-dayname { margin: 0; font-size: 0.9375rem; font-weight: 800; color: var(--bb-muted-foreground); }
+.fd-dayname { margin: 0; font-size: 0.9375rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-muted-foreground); }
 .fd-card--list, .fd-wins, .fd-rows { gap: 0; margin: 0; list-style: none; }
 .fd-wins { padding: 0; }
 .fd-card--list { padding: 2px 8px 4px 16px; }
@@ -348,16 +351,16 @@
 .fd-win > .fd-text { flex: 1; min-width: 0; font-size: 1rem; padding: 8px 0; }
 .fd-win-art { flex: none; width: 32px; height: 32px; }
 .fd-heart { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--bb-muted-foreground); }
-.fd-more { align-self: center; min-height: 44px; padding: 0 16px; font-weight: 800; color: var(--bb-primary-ink); }
+.fd-more { align-self: center; min-height: 44px; padding: 0 16px; font-family: var(--font-display); font-weight: 800; color: var(--bb-primary-ink); }
 
 .fd-due { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 .fd-due-main { display: flex; flex-direction: column; min-width: 0; }
-.fd-due-title { font-size: 1.0625rem; font-weight: 800; }
-.fd-due-when { flex: none; max-width: 45%; text-align: right; font-size: 0.9375rem; font-weight: 700; }
+.fd-due-title { font-size: 1.0625rem; font-family: var(--font-display); font-weight: 800; }
+.fd-due-when { flex: none; max-width: 45%; text-align: right; font-size: 0.9375rem; font-family: var(--font-display); font-weight: 700; }
 .fd-due[data-done="true"] { color: var(--bb-muted-foreground); }
 
 .fd-tip { padding: 0 4px; }
-.fd-tip-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 800; color: var(--bb-primary-ink); text-decoration: underline; text-underline-offset: 3px; }
+.fd-tip-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-primary-ink); text-decoration: underline; text-underline-offset: 3px; }
 .fd-rival { display: flex; align-items: center; gap: 10px; }
 .fd-rival-avatar { flex: none; width: 40px; height: 40px; }
 .fd-rival-avatar > svg { width: 100%; height: 100%; }

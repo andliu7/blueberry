@@ -55,6 +55,7 @@
 .chances-table tbody tr:last-child > * { border-bottom: 0; }
 .chances-table thead th {
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -67,6 +68,7 @@
 .chances-sub {
   margin-top: 0.75rem;
   font-size: 1.125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-foreground);
 }

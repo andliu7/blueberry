@@ -18,9 +18,10 @@ import { pathwayNode } from "../demo/pathwayMap";
 import { StructureFigure } from "../onboarding/StructureFigure";
 import { McqVisualCard, captionRuns } from "./mcq/McqVisualCard";
 import { mcqVisualFor } from "./mcq/mcqFigures";
-import { cardCaption, mcqOptionCards } from "./mcq/moleculeCards";
+import { afterCardTap, bothOptionId, cardCaption, cardPicked, mcqOptionCards } from "./mcq/moleculeCards";
 import { OptionMark } from "./mcq/OptionMark";
 import { useTapGuard } from "./tapGuard";
+import { PenEntry } from "./whiteboard/PenEntry";
 import { mapPoolOrder, viaWords, type LessonPriming } from "./priming";
 
 /**
@@ -94,8 +95,8 @@ export function GuessOptions({
   readonly named?: boolean;
   /** What a screen reader calls the group. */
   readonly label?: string;
-  /** A tap on an answer. The caller grades it at once. */
-  readonly onPick?: (optionId: string) => void;
+  /** A tap on an answer: the new pick, or null when it was taken back. The caller grades it when Check is pressed. */
+  readonly onPick?: (optionId: string | null) => void;
 }) {
   const tapGuard = useTapGuard();
   // Drawn answers when the question has them, as on the question screen.
@@ -105,11 +106,16 @@ export function GuessOptions({
   );
   const visual = showVisual && drawn?.replacesVisual !== true ? mcqVisualFor(questionId) : null;
   const cards = options.filter((option) => drawn?.cards[option.id] !== undefined);
-  const words = options.filter((option) => drawn?.cards[option.id] === undefined);
+  // Two molecules that can both be picked (moleculeCards.ts bothOptionId). Not in a list that shows only some answers.
+  const both = bothOptionId(options, drawn);
+  const words = options.filter((option) => drawn?.cards[option.id] === undefined && option.id !== both);
   const button = (option: { readonly id: string; readonly text: string }, index: number) => {
-    const out = missed.includes(option.id);
-    const state = out && !checked ? "chosen" : optionState(checked, option.id === correctOptionId, picked === option.id);
     const card = drawn?.cards[option.id];
+    const pair = card === undefined ? null : both;
+    const on = cardPicked(option.id, picked, pair);
+    // With two cards that can both be picked, a card tried alone may still be half of "both", so it is not crossed out.
+    const out = pair === null && missed.includes(option.id);
+    const state = out && !checked ? "chosen" : optionState(checked, cardPicked(option.id, correctOptionId, pair), on);
     // Letters until the answer is in, unless the question itself names what it compares (moleculeCards.ts named).
     const caption = card === undefined ? "" : cardCaption(card, option.text, index, named || checked || drawn?.named === true);
     return (
@@ -117,9 +123,10 @@ export function GuessOptions({
         key={option.id}
         type="button"
         onClick={() => {
-          if (!locked && !out) onPick?.(option.id);
+          if (locked || out) return;
+          onPick?.(pair !== null ? afterCardTap(option.id, picked, pair, cards.map((one) => one.id)) : picked === option.id ? null : option.id);
         }}
-        aria-pressed={picked === option.id}
+        aria-pressed={on}
         aria-disabled={locked || out || undefined}
         // The option's own words are its name: the drawing and the short caption are for the eye.
         aria-label={card === undefined ? undefined : option.text}
@@ -142,6 +149,8 @@ export function GuessOptions({
   };
   return (
     <>
+      {/* The pen on the left edge, on an iPad or a computer. Not on a recap or a preview, where nothing is being answered. */}
+      {onPick === undefined ? null : <PenEntry inkKey={questionId} />}
       {visual !== null ? <McqVisualCard visual={visual} /> : showVisual && drawn?.replacesVisual !== true ? <EnergyVisualCard beatId={questionId} /> : null}
       {/* aria-pressed buttons, the same pattern as the question screen's options. */}
       <div role="group" aria-label={label} className="primer-guess__options" data-count={options.length} {...tapGuard}>

@@ -98,6 +98,7 @@
   border-radius: 1rem;
   background: var(--bb-card);
   font-size: 1rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -131,6 +132,7 @@
 .sr-group__title {
   margin: 0 0 0.5rem;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -180,6 +182,7 @@
 .sr-count {
   margin: 0;
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-muted-foreground);
 }
@@ -201,6 +204,7 @@
 .sr-card__name {
   margin: 0;
   font-size: 1.1875rem;
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -227,6 +231,7 @@
   background: var(--ic-blue);
   color: var(--sr-on-bright);
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -245,6 +250,7 @@
 }
 .sr-fact dt {
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -264,6 +270,7 @@
   border: 2px solid var(--btn-line);
   border-radius: 0.5rem;
   background: var(--bb-background, var(--bb-card));
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .sr-hit {
@@ -275,6 +282,7 @@
 .sr-token__role {
   margin-right: 0.25rem;
   color: var(--bb-muted-foreground);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .sr-note {

@@ -201,6 +201,14 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
           // button with five entries for one deck.
           onMode={(next) => window.location.replace(hrefForTab("cards", "deck", deckId, next))}
           onLearn={startRun}
+          onPlan={(inPlan) => {
+            // The mistakes deck is assembled from the journal, so it is stored first.
+            if (isMistakes) {
+              source.createDeck({ id: MISTAKES_DECK_ID, title: MISTAKES_DECK_TITLE, kind: "personal", cardIds: [] });
+              adoptMistakeDrafts(source, mistakeDeckCards(snapshot, journal));
+            }
+            source.setInPlan(deckId, inPlan);
+          }}
           // Learn's got it rates through the same seam the review run uses, once a day (learnModel.ts).
           onGotIt={(card) => {
             adoptMistakeDrafts(source, [card]);

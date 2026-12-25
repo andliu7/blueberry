@@ -2418,7 +2418,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "In para attack the + visits the carbon holding the tert-butyl group. There it is a tertiary cation, the steadiest kind on Unit 1's ladder, so that form counts most and para attack is fast.",
+      "explanation": "In para attack the + visits the carbon holding the tert-butyl group. There it is a tertiary cation, the steadiest kind on Unit 1's ladder, so it is the major contributor and para attack is fast.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on tert-butylbenzene, para attack: carbon neighbours of each + carbon [2, 2, 3]. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -18582,10 +18582,10 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "y2": 54.0
         },
         {
-          "x1": 54.1,
-          "y1": 55.1,
-          "x2": 60.6,
-          "y2": 57.7
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 41.8,
+          "y2": 48.5
         }
       ],
       "labels": [
@@ -18602,8 +18602,8 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 65.3,
-          "y": 63.5,
+          "x": 36.6,
+          "y": 49.5,
           "t": "H",
           "size": 11
         }
@@ -18660,10 +18660,10 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "y2": 54.0
         },
         {
-          "x1": 54.1,
-          "y1": 55.1,
-          "x2": 60.6,
-          "y2": 57.7
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 41.8,
+          "y2": 48.5
         }
       ],
       "labels": [
@@ -18680,8 +18680,8 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 65.3,
-          "y": 63.5,
+          "x": 36.6,
+          "y": 49.5,
           "t": "H",
           "size": 11
         }
@@ -18738,10 +18738,10 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "y2": 54.0
         },
         {
-          "x1": 54.1,
-          "y1": 55.1,
-          "x2": 60.6,
-          "y2": 57.7
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 41.8,
+          "y2": 48.5
         }
       ],
       "labels": [
@@ -18758,8 +18758,8 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 65.3,
-          "y": 63.5,
+          "x": 36.6,
+          "y": 49.5,
           "t": "H",
           "size": 11
         }
@@ -18816,10 +18816,10 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "y2": 54.0
         },
         {
-          "x1": 54.1,
-          "y1": 55.1,
-          "x2": 60.6,
-          "y2": 57.7
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 41.8,
+          "y2": 48.5
         }
       ],
       "labels": [
@@ -18836,8 +18836,8 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 65.3,
-          "y": 63.5,
+          "x": 36.6,
+          "y": 49.5,
           "t": "H",
           "size": 11
         }
@@ -18894,10 +18894,10 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "y2": 54.0
         },
         {
-          "x1": 54.1,
-          "y1": 55.1,
-          "x2": 60.6,
-          "y2": 57.7
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 41.8,
+          "y2": 48.5
         }
       ],
       "labels": [
@@ -18914,8 +18914,8 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 65.3,
-          "y": 63.5,
+          "x": 36.6,
+          "y": 49.5,
           "t": "H",
           "size": 11
         }

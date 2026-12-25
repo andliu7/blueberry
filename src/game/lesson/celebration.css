@@ -24,6 +24,7 @@
   padding: 0 0.875rem;
   border-radius: 999px;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-muted-foreground);
   background: var(--bb-muted);
@@ -67,6 +68,7 @@
   margin: 0 0 0.5rem;
   font-size: 1.75rem;
   line-height: 1.15;
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--bb-primary-ink);
 }
@@ -105,6 +107,7 @@
   padding: 0.25rem;
   text-align: center;
   font-size: 0.6875rem;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -115,6 +118,7 @@
   padding: 0.75rem 0.25rem;
   text-align: center;
   font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--t);
 }
@@ -186,6 +190,7 @@
   padding: 0.3rem 0.95rem;
   border-radius: 999px;
   font-size: 1.375rem;
+  font-family: var(--font-display);
   font-weight: 900;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -204,10 +209,9 @@
 .ch-arc { fill: none; stroke: var(--bb-primary); stroke-width: 14; stroke-linecap: round; transform: rotate(-90deg); transform-box: view-box; transform-origin: 128px 128px; stroke-dashoffset: 12; animation: ch-arc 1.1s cubic-bezier(0.3, 0.8, 0.3, 1) 0.4s backwards; }
 @keyframes ch-arc { from { stroke-dashoffset: 100; } }
 
-.ch-rays path { fill: color-mix(in srgb, var(--gold) 26%, transparent); }
-.ch-rays { transform-box: view-box; transform-origin: 128px 128px; animation: ch-spin 40s linear infinite, ch-fade 0.8s ease-out 0.3s backwards; }
-@keyframes ch-spin { to { transform: rotate(360deg); } }
-@keyframes ch-fade { from { opacity: 0; } }
+.ch-glow-stop { stop-color: var(--gold); }
+.ch-glow { transform-box: view-box; transform-origin: 128px 128px; animation: ch-fade 0.9s ease-out 0.3s backwards; }
+@keyframes ch-fade { from { opacity: 0; transform: scale(0.6); } }
 .ch-gold-ring { fill: none; stroke: var(--gold); stroke-width: 12; }
 .ch-crown { fill: var(--gold); stroke: var(--gold-deep); stroke-width: 4; stroke-linejoin: round; transform: translateY(6px); animation: ch-drop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.9s backwards; }
 @keyframes ch-drop { from { opacity: 0; transform: translateY(-70px) rotate(-14deg); } }
@@ -236,6 +240,7 @@
   top: 39%;
   translate: -50% -50%;
   font-size: 4.25rem;
+  font-family: var(--font-display);
   font-weight: 900;
   line-height: 1;
   color: var(--bb-primary);

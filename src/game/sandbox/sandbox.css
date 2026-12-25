@@ -64,6 +64,7 @@
 }
 .sbx__title {
   font-size: 1.5rem;
+  font-family: var(--font-display);
   font-weight: 800;
   margin: 0;
   flex: 1;
@@ -159,6 +160,7 @@
   flex: none;
   align-self: center;
   font-size: 0.78rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
   padding-right: 2px;

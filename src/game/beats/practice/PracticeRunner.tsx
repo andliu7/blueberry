@@ -135,7 +135,12 @@ export interface PracticeLesson {
   readonly flawlessLost: boolean;
   /** The lesson's own progress bar, given the counted answers so far. */
   readonly bar: (counted: number) => ReactNode;
-  readonly onMiss: () => void;
+  /** A wrong answer: how many questions have been asked with this one, and how many were right. */
+  readonly onMiss: (run: { readonly asked: number; readonly right: number }) => void;
+  /** A right answer that used the hint. It counts toward the clear, and the score is no longer perfect. */
+  readonly onHint: () => void;
+  /** Every answer, by question id, for the score on the lesson's last screen. */
+  readonly onAnswer?: (id: string, answer: "right" | "wrong" | "hint") => void;
   readonly onEnd: (end: PracticeLessonEnd) => void;
 }
 
@@ -281,9 +286,12 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     firstResult.current = null;
     setJudged(null);
     setWhyOwed(null);
-    // In a lesson a hinted answer is not a first pick, so it is a miss like any other.
-    const right = result !== null && (lesson !== undefined ? rightFirstTry(result) : clearsBeat(result));
-    if (!right) lesson?.onMiss();
+    // A right answer after the hint moves the lesson on, as it does everywhere else (owner, 25 Oct and 25 Dec).
+    const right = result !== null && clearsBeat(result);
+    if (!right) lesson?.onMiss({ asked: state.answered + 1, right: state.counted?.length ?? 0 });
+    else if (!rightFirstTry(result)) lesson?.onHint();
+    const answeredId = currentProblem(state);
+    if (answeredId !== null) lesson?.onAnswer?.(answeredId, !right ? "wrong" : rightFirstTry(result) ? "right" : "hint");
     if (!laddered) {
       setState((live) => answerProblem(live, right, counts));
       return;
@@ -579,6 +587,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
               beats={[graded(state.missed.includes(entry.id) ? rotated(item.beat) : fade ? withFirstStep(node, item.beat) : item.beat)]}
               onExit={onExit}
               reducedMotion={reducedMotion}
+              hints={parts}
               progressSlot={<RunStatus {...status} />}
               onProgress={(progress) => {
                 if (progress.answered > 0) setJudged(progress.cleared > 0);
@@ -586,7 +595,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
               onDone={(results) => {
                 const result = results[0] ?? null;
                 // Two options: a right first pick owes its say-why before it may count. With none to ask, it does not count.
-                if (lesson !== undefined && item.beat.options.length === 2 && result !== null && rightFirstTry(result) && !state.missed.includes(entry.id)) {
+                if (lesson !== undefined && item.beat.options.length === 2 && result !== null && clearsBeat(result) && !state.missed.includes(entry.id)) {
                   if (sayWhyBeatFor(entry, U1_POOLS[node] ?? pool, Object.values(U1_POOLS).flat()) !== null) setWhyOwed({ key, result });
                   else answer(result, false);
                   return;

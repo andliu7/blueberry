@@ -721,7 +721,7 @@ export const U4_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Of the complex's resonance forms, the one with the minus on a nitro O counts most.",
+          "prompt": "The complex's major resonance structure has the minus on a nitro O.",
           "correctOptionId": "o",
           "options": [
             {
@@ -742,7 +742,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A negative charge is steadiest on the most electronegative atom it can reach. In this complex that is a nitro oxygen, so the form with O⁻ counts most.",
+      "explanation": "A negative charge is steadiest on the most electronegative atom it can reach. In this complex that is a nitro oxygen, so the structure with O⁻ is the major contributor.",
       "provenance": "scripts/u4_pools.py: Rule 4 walk: exactly one form puts the moving pair on O; the electronegativity reason is the taught one. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -15500,7 +15500,7 @@ export const U4_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Three forms of the complex from 1-chloro-2-nitrobenzene and ⁻OCH₃. One counts most.",
+          "prompt": "1-Chloro-2-nitrobenzene and ⁻OCH₃ form a complex. Pick its major resonance structure.",
           "correctOptionId": "o",
           "options": [
             {
@@ -15511,7 +15511,7 @@ export const U4_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "Minus on the para carbon",
-              "why": "A real form, but the charge sits on carbon. The one with it on oxygen counts most."
+              "why": "This structure contributes, but its charge is on carbon. Oxygen holds it better."
             },
             {
               "id": "o",
@@ -15521,7 +15521,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Of the complex's forms, the one with the minus on a nitro oxygen counts most, because oxygen holds a negative charge best. Draw that one.",
+      "explanation": "The major resonance structure has the minus on a nitro oxygen, because oxygen holds a negative charge better than carbon. Draw that one.",
       "provenance": "scripts/u4_pools.py: Rule 4 walk on 1-chloro-2-nitrobenzene: one form each with the pair on O, on the nitro carbon and on the para carbon. The plan's MCQ fallback for u4-qc-mech. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },

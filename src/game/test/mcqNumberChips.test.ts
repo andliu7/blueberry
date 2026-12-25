@@ -66,17 +66,18 @@ const liveCheck = (container: HTMLElement) =>
   [...container.querySelectorAll("button")].find((b) => (b.textContent ?? "").trim() === "Check" && b.getAttribute("aria-hidden") !== "true");
 
 describe("a number question", () => {
-  it("draws one chip per number and offers no Check", () => {
+  it("draws one chip per number, with Check waiting for a pick", () => {
     const { container } = mount(numberBeat);
     expect(options(container).map((b) => b.textContent)).toEqual(["5", "6", "7"]);
-    expect(liveCheck(container)).toBeUndefined();
+    expect(liveCheck(container)?.disabled).toBe(true);
     expect(container.querySelector("[data-answer-tray]")).toBeNull();
   });
 
-  it("grades on the tap: one tap brings the tray, and the answer is recorded once", () => {
+  it("a tap selects, Check brings the tray, and the answer is recorded once", () => {
     const { container, commits } = mount(numberBeat);
     const index = numberBeat.options.findIndex((o) => o.id === numberBeat.correctOptionId);
     act(() => options(container)[index]!.click());
+    act(() => liveCheck(container)!.click());
     expect(container.querySelector('[data-answer-tray="right"]')).not.toBeNull();
     expect(commits).toHaveLength(1);
     // A second tap on another chip changes nothing: the answer is in.
@@ -85,29 +86,32 @@ describe("a number question", () => {
     expect(container.querySelector('[data-answer-tray="right"]')).not.toBeNull();
   });
 
-  it("a wrong tap brings the red tray, marks the right chip and the wrong one", () => {
+  it("a wrong pick brings the red tray, marks the right chip and the wrong one", () => {
     const { container } = mount(numberBeat);
     const wrong = numberBeat.options.findIndex((o) => o.id !== numberBeat.correctOptionId);
     act(() => options(container)[wrong]!.click());
+    act(() => liveCheck(container)!.click());
     expect(container.querySelector('[data-answer-tray="wrong"]')).not.toBeNull();
     expect(options(container).map((b) => b.dataset.state).sort()).toEqual(["answer", "chosen", "other"]);
   });
 
-  it("keeps Hint and still has no Check when hints are on", () => {
+  it("keeps Hint beside Check when hints are on", () => {
     const { container } = mount(numberBeat, { hints: true });
     expect([...container.querySelectorAll("button")].some((b) => (b.textContent ?? "").includes("Hint"))).toBe(true);
-    expect(liveCheck(container)).toBeUndefined();
+    expect(liveCheck(container)?.disabled).toBe(true);
   });
 });
 
 describe("a word question", () => {
-  it("grades on the tap too, with no Check, and records one attempt", () => {
+  it("a tap grades nothing, and two quick Check presses record one attempt", () => {
     const { container, commits } = mount(base);
-    expect(liveCheck(container)).toBeUndefined();
-    // Two taps inside one frame, before the screen redraws, are still one attempt.
+    expect(liveCheck(container)?.disabled).toBe(true);
+    // Two presses inside one frame, before the screen redraws, are still one attempt.
+    act(() => options(container)[0]!.click());
+    expect(container.querySelector("[data-answer-tray]")).toBeNull();
     act(() => {
-      options(container)[0]!.click();
-      options(container)[0]!.click();
+      liveCheck(container)!.click();
+      liveCheck(container)!.click();
     });
     expect(container.querySelector("[data-answer-tray]")).not.toBeNull();
     act(() => options(container)[1]!.click());
@@ -118,6 +122,7 @@ describe("a word question", () => {
     const { container } = mount(base);
     const index = base.options.findIndex((o) => o.id === base.correctOptionId);
     act(() => options(container)[index]!.click());
+    act(() => liveCheck(container)!.click());
     expect(container.querySelector("[data-answer-tray] h2")!.textContent).toBe("Nice");
   });
 });

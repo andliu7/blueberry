@@ -483,6 +483,7 @@
   background: var(--bb-primary);
   color: var(--bb-primary-foreground);
   font-size: 0.6875rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.25rem;
   text-align: center;

@@ -10,11 +10,12 @@ import { pathwayNode, PATHWAY_UNITS, unitName, unitNumber, type PathwayNode, typ
 import { hrefForDrill, hrefForLesson, hrefForTab } from "@/game/app/routes";
 import { drillUnits } from "@/game/cards/drill/units";
 import { sectionDeckHref, sectionDeckId } from "@/game/cards/sections/sectionRoute";
-import { sectionDecksFor } from "@/game/cards/sections/sectionDecks";
+import { sectionDecksFor, sectionDeckSize } from "@/game/cards/sections/sectionDecks";
 import type { DeckSnapshot } from "@/game/cards/types";
 import type { BankedMistake } from "@/game/mistakes/mistakeBank";
 import { branchSection, coveredSideQuests, sectionKey, type SyllabusPlan } from "@/game/syllabus/syllabusPlan";
 import { TEST_OUT_UNITS, UNIT_EXAM_SIZE, unitExamId, unitSections } from "@/game/tabs/pathway/testOuts";
+import { cardsMinutes, lessonMinutes } from "./lessonTimes";
 import type { StudyItem, StudyWork } from "./plan";
 
 /* -------------------------------------------------------------- minutes */
@@ -117,12 +118,11 @@ function lessonsOf(unit: PathwayUnit, syllabus: SyllabusPlan | null, side: Reado
 export function buildWork(unitIds: readonly string[], facts: GameFacts, syllabus: SyllabusPlan | null): StudyWork[] {
   const units = PATHWAY_UNITS.filter((unit) => unitIds.includes(unit.id));
   const side = coveredSideQuests(syllabus);
-  const lessonMinutes = facts.lessonMinutes ?? QUEST_MINUTES_PER_ACTIVITY;
   const lesson = (unit: PathwayUnit, node: PathwayNode, why: string | null, again: boolean): StudyWork => ({
     id: `lesson:${node.id}`,
     kind: "lesson",
     title: node.title,
-    minutes: lessonMinutes,
+    minutes: lessonMinutes(node.id, facts.lessonMinutes) ?? QUEST_MINUTES_PER_ACTIVITY,
     why,
     ...(again ? { again } : {}),
     ref: { unit: unit.id, node: node.id },
@@ -165,7 +165,7 @@ export function buildWork(unitIds: readonly string[], facts: GameFacts, syllabus
         id: `cards:${unit.id}/${deck.key}`,
         kind: "cards",
         title: `Flashcards: ${deck.title.replace(/^Section \d+: /, "")}`,
-        minutes: QUEST_MINUTES_PER_ACTIVITY,
+        minutes: cardsMinutes(sectionDeckSize(deck)),
         why: null,
         ref: { unit: unit.id, deck: deck.key },
       });

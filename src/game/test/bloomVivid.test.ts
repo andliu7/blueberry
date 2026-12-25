@@ -315,11 +315,17 @@ describe("the numbers are the reference's", () => {
     expect(Math.min(...frames("spin").map((s) => s.x))).toBeCloseTo(-0.2, 2);
   });
 
-  it("flinch: a small squash, a look down held past 600 ms, a sad face, then plain open eyes, never the blush smile", () => {
+  it("flinch: a slight dip, a shake of the head, a look down held past 600 ms, a sad face, then plain open eyes, never the blush smile", () => {
     const run = frames("flinch");
     const squash = Math.min(...run.map((s) => s.sy));
-    expect(squash).toBeGreaterThanOrEqual(0.84);
-    expect(squash).toBeLessThanOrEqual(0.9);
+    expect(squash).toBeCloseTo(0.94, 2);
+    // Owner, 25 Dec: a slight head down and a shake. The face crosses the middle at least three times, each swing smaller.
+    const sides = [6, 9, 12, 15].map((n) => sampleVivid("flinch", f(n)).eyeX);
+    expect(sides.map(Math.sign)).toEqual([-1, 1, -1, 1]);
+    expect(Math.abs(sides[3]!)).toBeLessThan(Math.abs(sides[2]!));
+    expect(Math.abs(sides[2]!)).toBeLessThan(Math.abs(sides[1]!));
+    // The head is down for the whole shake.
+    for (const n of [6, 9, 12, 15]) expect(sampleVivid("flinch", f(n)).eyeY).toBeGreaterThanOrEqual(0.09);
     expect(sampleVivid("flinch", 0).eyes).toBe("down");
     // Round 9: the look down wears the sad face (brows, a mouth turned down). Round 10: from the frame of the hit.
     expect(sampleVivid("flinch", f(1)).eyes).toBe("sad");
@@ -568,11 +574,9 @@ describe("round 2: what the critic called worse than nothing is gone", () => {
         }
       }
     }
-    // The 36 px hop, flinch and poke in screen pixels.
+    // The 36 px hop in screen pixels.
     const hop = Math.max(...Array.from({ length: 30 }, (_, i) => sampleVivid("hop", i * 20, 36).y)) * bodyPxFor(36);
     expect(hop).toBeGreaterThanOrEqual(6 - 0.05);
-    const flinch = Math.min(...Array.from({ length: 30 }, (_, i) => sampleVivid("flinch", i * 10, 36).sy));
-    expect(flinch).toBeLessThanOrEqual(0.805);
     // A large berry is drawn exactly as the table says.
     expect(sampleVivid("poke", f(2), 160).sy).toBeCloseTo(sampleVivid("poke", f(2)).sy, 5);
     expect(VIVID_SMALL.sparklesFromPx).toBe(64);
@@ -1043,7 +1047,7 @@ describe("round 4: gaze you can see, an eased spin, escalation, held life, soft 
       // Round 11: the first poke is in again. It still hits once with no wobble, but one slow breath runs under its wince.
       return name !== "leave" && (spec.holdEnd || spec.durationMs - spec.bodyDoneMs >= 300);
     });
-    expect(holds).toEqual(expect.arrayContaining(["poke", "poke2", "hint", "think", "rest", "hop", "flinch", "spin"]));
+    expect(holds).toEqual(expect.arrayContaining(["poke", "poke2", "hint", "think", "rest", "hop", "spin"]));
     for (const name of holds) {
       const spec = VIVID[name];
       expect(spec.breath, `${name} breathes`).toBeDefined();
@@ -1184,7 +1188,7 @@ describe("round 5: a twist of its own, holds that move, a body that turns, a ber
       // Not the first poke: nothing but one slow breath moves under its wince (rounds 10 and 11).
       return name !== "leave" && name !== "poke" && (spec.holdEnd || spec.durationMs - spec.bodyDoneMs >= 300);
     });
-    expect(holds).toEqual(expect.arrayContaining(["poke2", "think", "hop", "rest", "hint", "flinch", "triumph", "twist", "dizzy", "spin"]));
+    expect(holds).toEqual(expect.arrayContaining(["poke2", "think", "hop", "rest", "hint", "triumph", "twist", "dizzy", "spin"]));
     for (const name of holds) {
       const spec = VIVID[name];
       expect(spec.beats, `${name} has a beat`).toBeDefined();
@@ -2592,8 +2596,6 @@ describe("round 9: one spiral, a poke that holds, a miss that reads as a miss, a
 
   it("a wrong answer wears a sad face from the frame of the hit (33 ms) until its colour has gone (780 ms), and does not smile until the eyes are back up", () => {
     const run = at60("flinch", 160);
-    // The three-frame squash, a little deeper since round 10 (0.85).
-    expect(Math.min(...run.map((s) => s.sy))).toBeCloseTo(0.85, 2);
     for (const s of run) {
       if (s.t >= 34 && s.t < 780) expect(s.eyes, `at ${Math.round(s.t)} ms`).toBe("sad");
       // The brows never leave while any tint worth the name is left.

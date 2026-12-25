@@ -972,11 +972,17 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
         x, y = at(i)
         rings.append({"x": r1(x), "y": r1(y), "r": 7})
     for i in h_on or []:
-        th = gap_angle(i)
-        # Two groups on an sp3 ring carbon: the H goes on the other side of the gap from the E.
-        x1, y1 = out(i, 3, th + 0.9)
-        x2, y2 = out(i, 10, th + 0.9)
-        hx, hy = out(i, 15, th + 0.9)
+        # Two groups on an sp3 ring carbon: the H goes OUTSIDE the ring, halfway between the E and a
+        # ring bond (25 Dec 2026: the widest gap is the inside of the ring, and the H landed on a bond).
+        x0, y0 = at(i)
+        ring = next(r for r in m.GetRingInfo().AtomRings() if i in r)
+        away = math.atan2(y0 - sum(at(k)[1] for k in ring) / len(ring), x0 - sum(at(k)[0] for k in ring) / len(ring))
+        bonded = [math.atan2(at(n.GetIdx())[1] - y0, at(n.GetIdx())[0] - x0) for n in m.GetAtomWithIdx(i).GetNeighbors()]
+        spots = [away + math.radians(d) for d in (-60, 60)]
+        th = max(spots, key=lambda s: (round(min(1 - math.cos(s - b) for b in bonded), 3), -math.sin(s)))
+        x1, y1 = x0, y0
+        x2, y2 = out(i, 11, th)
+        hx, hy = out(i, 17, th)
         bonds.append({"x1": r1(x1), "y1": r1(y1), "x2": r1(x2), "y2": r1(y2)})
         labels.append({"x": r1(hx), "y": r1(hy + 4), "t": "H", "size": 11})
 
@@ -3567,7 +3573,7 @@ def quiz_a() -> None:
          ("next", "The + on a C beside the new C-Br bond", "Each of those carbons has only two carbons bonded to it, so those forms are secondary cations. The alkyl group is not beside them."),
          ("same", "All three forms are equally good", "The forms differ. Only one puts the + where the alkyl group can help it, the way alkyl groups helped cations in Unit 1.")],
         derived, "tert",
-        "In para attack the + visits the carbon holding the tert-butyl group. There it is a tertiary cation, the steadiest kind on Unit 1's ladder, so that form counts most and para attack is fast.",
+        "In para attack the + visits the carbon holding the tert-butyl group. There it is a tertiary cation, the steadiest kind on Unit 1's ladder, so it is the major contributor and para attack is fast.",
         prov(f"sigma complex walk on tert-butylbenzene, para attack: carbon neighbours of each + carbon {sorted(deg.values())}", "16.4"),
         structure(tbb, N("tbubenzene"), "tert-butylbenzene, para attack", marks=[r]),
         level=2, concepts=("resonance_delocalisation", "carbocation_rearrangement"))

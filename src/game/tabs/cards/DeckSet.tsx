@@ -50,6 +50,7 @@ import { readStars, splitSegments, STUDY_MODES, toggled, writeStars, type StudyM
 import { TestMode } from "./TestMode";
 import { WriteMode } from "./WriteMode";
 import { plural } from "@/lib/helpers";
+import { aboutMinutes, cardsMinutes } from "@/lib/studyPlan/lessonTimes";
 
 const UNDO_MS = 5000;
 
@@ -72,6 +73,8 @@ export interface DeckSetProps {
   /** Learn's got it on one card: the caller rates it through learnModel.creditLearn. */
   readonly onGotIt?: (card: Card) => void;
   readonly onRemove: (card: Card) => void;
+  /** Put this deck in the student's plan, or take it out: only planned decks have due cards. */
+  readonly onPlan: (inPlan: boolean) => void;
 }
 
 export function DeckSet({
@@ -86,8 +89,10 @@ export function DeckSet({
   onLearn,
   onGotIt,
   onRemove,
+  onPlan,
 }: DeckSetProps) {
   const now = new Date();
+  const inPlan = snapshot.decks[deckId]?.inPlan === true;
   // useState with a function: localStorage is read once, on mount.
   const [stars, setStars] = useState<ReadonlySet<string>>(() => readStars());
   const [pending, setPending] = useState<Card | null>(null);
@@ -233,8 +238,15 @@ export function DeckSet({
           <DeckCrumbs title={title} />
           <p className="ct-set__meta">
             {plural(visible.length, "card", "cards")}
+            {visible.length > 0 && <span className="ct-time">{aboutMinutes(cardsMinutes(visible.length))}</span>}
             {due.length > 0 && <span className="ct-due">{due.length} due</span>}
           </p>
+          {/* Cards come due only once the student asks for it here (owner, 25 Dec). */}
+          {visible.length > 0 && (
+            <button type="button" className="ct-btn ct-btn--small ct-btn--outline ct-plankey" aria-pressed={inPlan} onClick={() => onPlan(!inPlan)}>
+              {inPlan ? "In my plan" : "Add to my plan"}
+            </button>
+          )}
         </div>
         <MoreMenu
           answerWith={answerWith}

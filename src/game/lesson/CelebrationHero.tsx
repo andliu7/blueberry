@@ -1,6 +1,6 @@
 /**
  * The milestone itself, drawn as an object around Bloom. One per celebration:
- * a progress ring with a bolt, a crown over gold spotlight rays, a unit badge
+ * a progress ring with a bolt, a crown over a soft gold light, a unit badge
  * with its padlock lifting, a sunrise, a level medal, a streak flame, a stack
  * of review cards. Pure SVG, no assets. Bloom is placed by the page.
  */
@@ -42,11 +42,14 @@ function Back({ c }: { readonly c: Celebration }) {
     case "crown":
       return (
         <svg viewBox="0 0 256 256" className="ch-svg" aria-hidden>
-          <g className="ch-rays">
-            {RAYS.map((i) => (
-              <path key={i} d="M128 128 L116 8 L140 8 Z" transform={`rotate(${i * 30} 128 128)`} />
-            ))}
-          </g>
+          <defs>
+            <radialGradient id="ch-crown-glow">
+              <stop offset="0" className="ch-glow-stop" stopOpacity="0.5" />
+              <stop offset="0.55" className="ch-glow-stop" stopOpacity="0.22" />
+              <stop offset="1" className="ch-glow-stop" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="128" cy="128" r="190" fill="url(#ch-crown-glow)" className="ch-glow" />
           <circle cx="128" cy="128" r="104" className="ch-gold-ring" />
         </svg>
       );

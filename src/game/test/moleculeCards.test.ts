@@ -63,7 +63,7 @@ describe("the molecule card table", () => {
   });
 
   it("an answer that is not a molecule stays a word row under the cards", () => {
-    const beat = [...byId.values()].find((one) => MOLECULE_CARDS[one.id] !== undefined && one.options.length > Object.keys(MOLECULE_CARDS[one.id]!).length)!;
+    const beat = [...byId.values()].find((one) => MOLECULE_CARDS[one.id] !== undefined && one.options.length > Object.keys(MOLECULE_CARDS[one.id]!).length && one.options.some((option) => /^neither/i.test(option.text)))!;
     const html = renderToStaticMarkup(
       createElement(McqBeatView, {
         beat,
@@ -80,7 +80,6 @@ describe("the molecule card table", () => {
     );
     expect(html.match(/class="option-tile"/g)).toHaveLength(2);
     expect(html.match(/class="option-card /g)).toHaveLength(beat.options.length - 2);
-    expect(html).not.toContain(">Check<");
   });
 });
 

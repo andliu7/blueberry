@@ -46,6 +46,9 @@ const TITLES: Record<string, string> = {
   "app/pathway/shop": "Shop",
   "app/pathway/challenges": "Challenges",
   "app/mistakes": "Mistakes",
+  // Classrooms (25 Dec 2026); one class rides on the prefix below.
+  "app/classes": "Your classes",
+  "app/classes/new": "Make a class",
   "app/pro": "Pro",
   "app/admin": "Lesson Viewer",
   "app/admin/home": "Admin Home",
@@ -74,7 +77,7 @@ const TITLES: Record<string, string> = {
   // Bloom's vivid reactions and their contact sheets (gauntlet 14 Dec), a dev gallery.
   "app/gallery/bloom-motion": "Bloom in motion",
   // Dev only, like the page itself (src/App.tsx): in a build #/signoff is a 404 and titles itself so.
-  ...(import.meta.env.DEV ? { signoff: "Unit 1 Sign-off" } : {}),
+  ...(import.meta.env.DEV ? { signoff: "Unit 1 Sign-off", "signoff/guides": "Guide Review" } : {}),
 };
 
 /** Prefixed routes, longest first so `lessons/x/y` does not match `lessons`. */
@@ -85,6 +88,7 @@ const PREFIXES: [string, string][] = [
   ["app/naming/draw/", "Draw from the name"],
   ["app/admin/", "Lesson Viewer"],
   ["app/pro/", "Pro"],
+  ["app/classes/", "Class"],
   ["app/sandbox/", "Sandbox"],
   ["app/cards/drill/", "Reaction drill"],
   ["app/cards/revisit/", "Revisit"],

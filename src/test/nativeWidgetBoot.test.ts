@@ -36,9 +36,10 @@ describe('widget boot, against the real stores', () => {
     // Same numbers after a reset of an empty store: throttled read, no redundant write.
     expect(writes.length).toBe(1)
 
-    // A saved card is due at once: the widget's count follows within the throttle window.
+    // A saved card in a planned deck is due at once: the widget's count follows within the throttle window.
     const card = { id: 'c-widget-test', front: 'q', back: 'a', why: '', tags: [], source: { kind: 'mistake', beatId: 'b' } }
     decks.saveCard(card as unknown as Parameters<typeof decks.saveCard>[0], PERSONAL_DECK_ID)
+    decks.setInPlan(PERSONAL_DECK_ID, true)
     await vi.advanceTimersByTimeAsync(6_000)
     expect(writes.length).toBe(2)
     expect(JSON.parse(writes[1]).cardsDue).toBe(data.cardsDue + 1)

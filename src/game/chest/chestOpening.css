@@ -549,6 +549,7 @@
   margin: 0.25rem 0 0;
   color: var(--chest-quiet);
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -807,6 +808,7 @@
   /* Still words, not a button (owner, 31 Oct: the whole screen is the one
      control), but big enough to read as the next step, and breathing. */
   font-size: 1.375rem;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: 0.02em;
 }
@@ -830,6 +832,7 @@
   background: rgb(255 255 255 / 0.95);
   box-shadow: 0 4px 0 rgb(29 29 31 / 0.18);
   font-size: 1.125rem;
+  font-family: var(--font-display);
   font-weight: 900;
   color: #1e3a91;
 }

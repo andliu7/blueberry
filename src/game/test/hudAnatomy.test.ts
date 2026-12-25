@@ -61,10 +61,11 @@ describe("the header cells are one anatomy", () => {
     }
   });
 
-  it("moves only the number on the rank ladder, never the mark", () => {
-    const lead = rules(HUD_CSS, '[data-rank="lead"]');
-    expect(lead.length).toBe(1);
-    expect(props(lead[0]?.body ?? "").sort()).toEqual(["--hud-value-size", "--hud-value-weight"]);
+  it("sets every number in one face, one size and one weight, with no cell a step up", () => {
+    expect(rules(HUD_CSS, "data-rank")).toEqual([]);
+    const sized = rules(HUD_CSS, "").filter((r) => props(r.body).includes("--hud-value-size"));
+    expect(sized.length).toBe(1);
+    expect(rules(HUD_CSS, ".hud-value").some((r) => /font-family:\s*var\(--font-display\)/.test(r.body))).toBe(true);
   });
 
   it("draws every mark at one fixed square size, set in one place", () => {

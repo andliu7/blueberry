@@ -55,7 +55,7 @@ import { COURSE_LABEL } from "../courses/courseCopy";
 import { ArrowStyleSetting } from "../../settings/ArrowStyleSetting";
 import { GroundSetting } from "../../settings/GroundSetting";
 import { FocusSetting } from "../../settings/FocusSetting";
-import { TourSettingRow } from "../../tour/TourSettingRow";
+import { PathTourSettingRow, TourSettingRow } from "../../tour/TourSettingRow";
 import { FeedbackButton } from "@/components/FeedbackButton";
 import { ChestInventory } from "../../chest/ChestInventory";
 import { PaneIcon, SectionPanes, type PaneSection } from "./SectionPanes";
@@ -875,6 +875,7 @@ function SettingsScreen() {
             <GroundSetting />
             <FocusSetting />
             <TourSettingRow />
+            <PathTourSettingRow />
             {/* The same feedback panel the website footer opens (owner, 24 Dec: feedback everywhere). */}
             <FeedbackButton
               title="How's Blueberry working for you?"

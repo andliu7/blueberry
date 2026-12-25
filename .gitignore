@@ -55,3 +55,5 @@ docs/
 
 # Blind-judge screenshots. Regenerated per round, never reviewed as source.
 .gauntlet/
+# Written and removed by the name-to-structure tool (py2opsin) wherever it runs
+py2opsin_temp_input.txt

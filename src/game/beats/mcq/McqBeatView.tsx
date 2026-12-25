@@ -15,18 +15,13 @@
  *
  * THE THREE THINGS THE REFERENCE CAPTURES SHOW AND THE FIRST ATTEMPT MISSED.
  *
- *   1. ONE TAP ANSWERS (owner, 25 Dec 2026: "no more lock in choices. it
- *      should give you feedback when you guess at first"). There is no Check
- *      here: a tap on an answer grades it, the tray says right or wrong with
- *      the explanation, and CONTINUE is the only button. A drag or a scroll
- *      that ends on an answer does not count (tapGuard.ts), which is the
- *      mis-tap the old Check press was there to catch.
- *      Four shapes of answer share that one rule: square cards with the
- *      molecule drawn on them (moleculeCards.ts), rows of words, a row of
- *      number chips (session.ts isNumberChips), and glass markers on the
- *      atoms of a drawing (AtomPickCard.tsx, session.ts isAtomPick). The
- *      atoms are the exception: they are small, so a tap selects one and a
- *      Check key in the bottom bar grades it (owner, 25 Dec 2026).
+ *   1. PICK, THEN CHECK (owner, 25 Dec 2026). A tap selects an answer and can
+ *      be changed or taken back; the Check key in the bottom bar grades it.
+ *      Four shapes of answer share that rule: cards with the molecule drawn on
+ *      them (moleculeCards.ts), rows of words, a row of number chips
+ *      (session.ts isNumberChips), and markers on the atoms of a drawing
+ *      (AtomPickCard.tsx, session.ts isAtomPick). Where a question compares
+ *      two drawn molecules, both cards can be picked to say they are equal.
  *
  *   2. THE BUTTON DOES NOT MOVE. "short explanation.png" puts CONTINUE in the
  *      same full bleed slot at the bottom of the sheet every time, after an
@@ -102,7 +97,7 @@
  * not a molecule. This file only asks that table.
  */
 
-import { Suspense, lazy, useEffect, useRef, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Berry } from "../../mascot/Berry";
 import { BloomHintRing, BloomStage } from "../../mascot/BloomStage";
@@ -118,9 +113,11 @@ import { LessonBar } from "../LessonBar";
 import { ToolRail } from "../../app/ui/ToolRail";
 import { McqVisualCard, captionRuns } from "./McqVisualCard";
 import { mcqVisualFor } from "./mcqFigures";
-import { cardCaption, mcqOptionCards } from "./moleculeCards";
+import { PICK_BOTH_LINE, afterCardTap, bothOptionId, cardCaption, cardPicked, mcqOptionCards } from "./moleculeCards";
+import { HintMark } from "./HintMark";
 import { useTapGuard } from "../tapGuard";
 import { StructureFigure } from "../../onboarding/StructureFigure";
+import { PenEntry } from "../whiteboard/PenEntry";
 import { type McqReveal } from "./grade";
 import { AnswerTray, TrayWhy } from "../AnswerTray";
 import { BloomVerdictBerry } from "../BloomVerdictBerry";
@@ -128,8 +125,10 @@ import { OptionMark } from "./OptionMark";
 import { EnergyVisualCard } from "../../energy/EnergyVisualCard";
 import { RETRY_LABEL, idleNudge, isNumberChips, type McqProgress } from "./session";
 import { AtomPickCard } from "./AtomPickCard";
+import { CarbonPickCard } from "./CarbonPickCard";
+import { carbonPick, carbonWords, optionForCarbons, toggleCarbon } from "./carbonPick";
 import { HintAnimationSheet } from "./HintAnimationSheet";
-import { hintLadderFor, type HintRung } from "./hint";
+import { hiddenAdvice, hintLadderFor, type HintRung } from "./hint";
 import { atomChoices, atomLabel } from "./atomPick";
 import { U1_BEAT_MODELS } from "../../content/u1/beatModels";
 import "../beat-chrome.css";
@@ -187,9 +186,9 @@ export interface McqBeatViewProps {
   readonly progress: McqProgress;
   /** Move on, once the answer is in. */
   readonly onContinue: () => void;
-  /** A tap on an answer. It grades at once, unless onCheck is given. */
-  readonly onAnswer: (optionId: string) => void;
-  /** Grade the selection. Given on a tap-the-atom question only, and it is what puts Check in the bar. */
+  /** A tap on an answer: the new pick, or null when it was taken back. */
+  readonly onAnswer: (optionId: string | null) => void;
+  /** Grade the selection. It is what puts Check in the bar. */
   readonly onCheck?: () => void;
   /** The X. Leaves the run without recording anything for this beat. */
   readonly onExit: () => void;
@@ -227,16 +226,6 @@ export interface McqBeatViewProps {
   readonly topicState?: BerryState;
   /** What it wears for this lesson (berryCostume.ts costumeForNode). */
   readonly costume?: BerryCostume;
-}
-
-/** A small bulb, the Hint key's glyph. Decorative: the key says "Hint" in words. */
-function HintMark() {
-  return (
-    <svg className="mcq-hint__mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden>
-      <path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2V12h4v-1.1c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5Z" fill="currentColor" />
-      <path d="M6 13.5h4M6.8 15h2.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
 }
 
 /** Two arrows chasing each other, beside the "again" label. Decorative. */
@@ -296,7 +285,18 @@ export function McqBeatView({
   // question (atomPick.ts): null for every other question.
   const visual = mcqVisualFor(beat.id);
   const atoms = atomChoices(beat, visual);
-  const nudge = showHowTo !== false && !answered && idle === "thinking" ? idleNudge(atoms !== null) : null;
+  // PICK THE CARBONS (carbonPick.ts): the tapped set lives here, and the option that explains it is what gets graded.
+  const carbons = carbonPick(beat, visual);
+  const [tappedFor, setTapped] = useState<{ readonly id: string; readonly set: readonly number[] }>({ id: beat.id, set: [] });
+  const tapped = tappedFor.id === beat.id ? tappedFor.set : [];
+  const tapCarbon = (carbon: number) => {
+    if (answered || carbons === null) return;
+    const set = toggleCarbon(tapped, carbon);
+    setTapped({ id: beat.id, set });
+    onAnswer(optionForCarbons(beat, carbons.spots, set));
+  };
+  const nudge =
+    showHowTo !== false && !answered && idle === "thinking" ? (carbons !== null ? "Tap every carbon that fits, then press Check." : idleNudge(atoms !== null)) : null;
   // The atom under the student's finger, for the line under the question.
   const pickedAtom = atoms?.find((choice) => choice.optionId === selectedId)?.target;
   const pickedLabel = pickedAtom === undefined ? null : atomLabel(pickedAtom);
@@ -308,7 +308,7 @@ export function McqBeatView({
   const hintSpent = hint !== undefined && hint.used && !showMe;
   const choose = (optionId: string) => {
     if (answered || optionId === ruledOut) return;
-    onAnswer(optionId);
+    onAnswer(optionId === selectedId ? null : optionId);
   };
   const tapGuard = useTapGuard();
   const checkKey =
@@ -349,7 +349,15 @@ export function McqBeatView({
         beat.options.map((option) => option.id),
       );
   const cardOptions = beat.options.filter((option) => drawn?.cards[option.id] !== undefined);
-  const wordOptions = beat.options.filter((option) => drawn?.cards[option.id] === undefined);
+  // Two molecules that can both be picked: the "they tie" answer is both cards on, not a row of words.
+  const both = bothOptionId(beat.options, drawn);
+  const wordOptions = beat.options.filter((option) => drawn?.cards[option.id] === undefined && option.id !== both);
+  const tapCard = (id: string) => {
+    if (both === null) choose(id);
+    else if (!answered) onAnswer(afterCardTap(id, selectedId, both, cardOptions.map((option) => option.id)));
+  };
+  // Advice waits behind the flashlight; a line the question needs stays in sight (hint.ts isAdvice).
+  const brief = hint !== undefined && hiddenAdvice(beat) !== null ? undefined : beat.brief;
 
   return (
     // `min-h-0 flex-1` rather than `h-full max-h-full`: percentages resolve
@@ -435,9 +443,8 @@ export function McqBeatView({
             </p>
           ) : null}
           <h1 className="bb-h2 text-bb-foreground">{beat.prompt}</h1>
-          {beat.brief !== undefined ? (
-            <p className="mt-2 text-scale-sm text-bb-muted-foreground">{beat.brief}</p>
-          ) : null}
+          {brief !== undefined ? <p className="mt-2 text-scale-sm text-bb-muted-foreground">{brief}</p> : null}
+          {both !== null ? <p className="mt-2 text-scale-sm text-bb-muted-foreground">{PICK_BOTH_LINE}</p> : null}
           {/* THE SELECTED ATOM, on a tap-the-atom question only: "Carbon 5",
               "The OH on carbon 4". The row is always there at one height, so
               nothing moves when the first atom is tapped. The number is its
@@ -459,6 +466,11 @@ export function McqBeatView({
               )}
             </p>
           ) : null}
+          {carbons !== null ? (
+            <p className="atom-label" role="status">
+              {tapped.length === 0 && !answered ? "Tap every one that fits" : carbonWords(tapped)}
+            </p>
+          ) : null}
           {/* THE IDLE NUDGE'S ROW. Always rendered and a fixed height, empty
               until the student has been idle, so the pictures underneath do
               not move when the words fade in. A polite status, so a screen
@@ -473,7 +485,18 @@ export function McqBeatView({
             which case the question falls back to its words and
             test/mcqFigures.test.ts fails; see mcqFigures.ts for why that
             fallback exists and what stops a student ever seeing it. */}
-        {atoms !== null && visual !== null && visual.kind === "structure" ? (
+        {carbons !== null && visual !== null && visual.kind === "structure" ? (
+          <CarbonPickCard
+            figure={visual.figure}
+            name={visual.name}
+            pick={carbons}
+            tapped={tapped}
+            phase={answered ? "graded" : "asking"}
+            onTap={tapCarbon}
+            drawKey={beat.id}
+            reducedMotion={reducedMotion}
+          />
+        ) : atoms !== null && visual !== null && visual.kind === "structure" ? (
           // TAP THE ATOM. The molecule IS the answer list: a marker on each
           // atom, in the group the option rows would have been, so there is
           // nothing under the drawing but the foot row.
@@ -517,7 +540,7 @@ export function McqBeatView({
             group shorter than its own rows, and the rows then drew on top
             of the tools and the report link underneath (measured at 375 by
             667 on u1-hx-dienes). Without it the column scrolls instead. */}
-        {atoms !== null ? null : (
+        {atoms !== null || carbons !== null ? null : (
           <div
             role="group"
             aria-label="Answer options"
@@ -529,7 +552,7 @@ export function McqBeatView({
               <ul className="option-tiles option-cards shrink-0" data-count={cardOptions.length}>
                 {cardOptions.map((option, index) => {
                   const card = drawn!.cards[option.id]!;
-                  const state = optionState(answered, option.id === beat.correctOptionId, selectedId === option.id);
+                  const state = optionState(answered, cardPicked(option.id, beat.correctOptionId, both), cardPicked(option.id, selectedId, both));
                   // Letters until the answer is in, then the names: "Pick the thiol" over a card captioned
                   // "ethanethiol" was answered by reading (audit 23 Oct, top-25 #11). A question that already
                   // names the two molecules it compares may caption them from the start (moleculeCards.ts named).
@@ -538,9 +561,9 @@ export function McqBeatView({
                     <li key={option.id}>
                       <button
                         type="button"
-                        onClick={() => choose(option.id)}
+                        onClick={() => tapCard(option.id)}
                         aria-disabled={answered || option.id === ruledOut || undefined}
-                        aria-pressed={selectedId === option.id}
+                        aria-pressed={cardPicked(option.id, selectedId, both)}
                         data-state={state}
                         data-out={option.id === ruledOut ? "true" : undefined}
                         className="option-tile"
@@ -688,7 +711,7 @@ export function McqBeatView({
                   the moment Hint is pressed without losing its place. */}
               {hint.nudge !== null ? (
                 <p className="mcq-hint__nudge" role="status">
-                  <HintMark />
+                  <HintMark lit />
                   <span>{hint.nudge}</span>
                 </p>
               ) : null}
@@ -706,7 +729,9 @@ export function McqBeatView({
                         ? "Hint used"
                         : onLadder
                           ? "Hint: the question in other words, and one wrong option grayed out"
-                          : "Hint: one line of help, and one wrong option grayed out"
+                          : hiddenAdvice(beat) !== null
+                            ? "Hint: one line on how to think about it"
+                            : "Hint: one line of help, and one wrong option grayed out"
                   }
                   aria-haspopup={showMe ? "dialog" : undefined}
                   aria-disabled={hintSpent || undefined}
@@ -714,7 +739,7 @@ export function McqBeatView({
                   data-rung={hint.rung}
                   onClick={showMe ? hint.onShowMe : hint.used ? undefined : hint.onHint}
                 >
-                  <HintMark />
+                  <HintMark lit={hint.used} />
                   {showMe ? "Show me" : hint.used ? "Used" : "Hint"}
                   <BloomHintRing ringKey={hint.ringKey} reducedMotion={reducedMotion} />
                 </ChipPress>
@@ -724,6 +749,8 @@ export function McqBeatView({
           )}
         </div>
       )}
+      {/* On an iPad or a computer: the pen on the left edge, to write over the question (whiteboard/PenPanel.tsx). */}
+      <PenEntry inkKey={beat.id} scroller={scrollRef} />
       {/* The hint animation's sheet. Always mounted beside a Hint key (shut until "Show me"), so opening it
           never remounts the question underneath. */}
       {hint === undefined || hint.onCloseAnimation === undefined ? null : (

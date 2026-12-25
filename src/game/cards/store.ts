@@ -310,6 +310,14 @@ export function createLocalDecks(options: LocalDeckOptions = {}): LocalDeckSourc
       commitSnapshot(withDeck(stored.snapshot, deck.id, deck));
     },
 
+    setInPlan(deckId, inPlan) {
+      const deck = stored.snapshot.decks[deckId];
+      if (deck === undefined || (deck.inPlan === true) === inPlan) return;
+      // Taking a deck out deletes the flag, so it is identical to one never planned.
+      const { inPlan: _was, ...rest } = deck;
+      commitSnapshot({ ...stored.snapshot, decks: { ...stored.snapshot.decks, [deckId]: inPlan ? { ...rest, inPlan: true } : rest } });
+    },
+
     importCards(deckId, cards) {
       if (cards.length === 0) return;
 

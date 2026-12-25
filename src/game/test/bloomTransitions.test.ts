@@ -28,7 +28,7 @@ import { REDUCED_CROSSFADE_MS, TRANSITION } from "../mascot/bloomMotion";
 import { BIBLE_ROWS } from "../mascot/bloomBible";
 import { BloomTransition, BloomWait, CUE_DOCK_BELOW, cueDockTop } from "../mascot/transitions/BloomTransition";
 import { TRANSITIONS, TRANSITION_IDS, blocks, faceAt, lookFor, settledFace, type TransitionId } from "../mascot/transitions/bloomTransitions";
-import { HOOK_MAX, beatForScreen, dailyGoalLine, partOrder, partWords, retryWords, ruleHook, startWords, wrapReport } from "../mascot/transitions/lessonBeats";
+import { HOOK_MAX, beatForScreen, dailyGoalLine, partOrder, partWords, retryWords, ruleHook, scoreOf, startWords, wrapReport } from "../mascot/transitions/lessonBeats";
 import { keyFrameMs, sampleWords } from "../mascot/transitions/TransitionsGallery";
 import { takeoverSizePx } from "../mascot/transitions/BloomTransition";
 import { U1_LESSON_PARTS } from "../content/u1/lessonParts";
@@ -179,7 +179,7 @@ describe("the beats say something useful", () => {
     expect(w.badge).toBe("2/4");
     expect(partWords(learnFirst, "learn").line).toBe("Part 1 of 4: Learn");
     expect(partWords(starterFirst, "starter").sub).toMatch(/^\d+ guided steps? that lead to the rule\.$/);
-    expect(partWords(starterFirst, "practice").sub).toMatch(/^Clears at [23] right on the first pick\.$/);
+    expect(partWords(starterFirst, "practice").sub).toMatch(/^Get [23] right to clear it\.$/);
   });
 
   it("opens a lesson on its own name, and says what the new try changes", () => {
@@ -350,9 +350,10 @@ describe("a beat, mounted", () => {
 });
 
 describe("the in-between beats' wiring", () => {
-  it("plays the lesson start, next part and fresh try with real words, and Bloom on its waits", () => {
+  it("opens a lesson with no takeover, plays next part and fresh try with real words, and Bloom on its waits", () => {
     const src = read("../beats/parts/PartsLesson.tsx");
-    expect(src).toMatch(/id: "lessonStart", words: startWords\(props\.parts, stage, title\)/);
+    // A 400 ms Bloom over the page read as a glitch (owner, 25 Dec 2026).
+    expect(src).not.toContain('"lessonStart"');
     expect(src).toMatch(/beatForScreen\(was, screen\)/);
     expect(src).toMatch(/retryWords\(props\.parts, tries \+ 1\) : partWords\(props\.parts, stage\)/);
     expect(src).toMatch(/<BloomTransition key=\{beat\.key\} id=\{beat\.id\} line=\{beat\.words\.line\} sub=\{beat\.words\.sub\}[^>]*onDone=\{\(\) => setBeat\(null\)\}/);
@@ -360,10 +361,16 @@ describe("the in-between beats' wiring", () => {
     expect(src.match(/fallback=\{<BloomWait label="Loading the practice set\." tip=\{parts\.takeaway\.text\}/g)?.length).toBe(2);
   });
 
-  it("ends a lesson on stat tiles with a big Bloom, and the buttons are there at once", () => {
-    const src = read("../beats/parts/PartsLesson.tsx");
-    expect(src).toMatch(/<BloomLessonComplete[^>]*sizePx=\{140\}/);
-    expect(src.match(/className="parts-tile"/g)?.length).toBe(3);
+  it("ends a lesson on the celebration and its tiles, and the buttons are there at once", () => {
+    const lesson = read("../beats/parts/PartsLesson.tsx");
+    expect(lesson).toMatch(/<WrapScreen/);
+    const src = read("../beats/parts/WrapScreen.tsx");
+    expect(src).toMatch(/<BloomLessonComplete/);
+    // The keys sit in the frame's foot with no delay and no disabled state.
+    expect(src).toMatch(/onClick=\{onNext\}/);
+    expect(src).not.toMatch(/disabled/);
+    // The other lesson ending wears the same celebration.
+    expect(read("../beats/BeatRunner.tsx")).toMatch(/<BloomLessonComplete[^>]*report=\{report\}/);
   });
 
   it("lists every beat in the moments gallery, lazily", () => {
@@ -410,7 +417,7 @@ describe("round 3: what the judges asked for", () => {
   });
 
   it("a day short of the daily XP goal says so on the end screen, with the real numbers", () => {
-    // The owner's approved wording, for the case that prompted it: one slip in a Unit 1 lesson pays 19 against a goal of 20.
+    // The owner's approved wording, for the case that prompted it: one wrong answer in a Unit 1 lesson pays 19 against a goal of 20.
     expect(dailyGoalLine({ xpToday: 19, goalXp: 20 })).toBe("19 of 20 XP today. One more lesson counts today for your streak.");
     // The numbers are the live ones, whatever the goal is set to.
     expect(dailyGoalLine({ xpToday: 34, goalXp: 50 })).toBe("34 of 50 XP today. One more lesson counts today for your streak.");
@@ -425,20 +432,26 @@ describe("round 3: what the judges asked for", () => {
     expect(dailyGoalLine({ xpToday: 19.9, goalXp: 20 })).toBe("19 of 20 XP today. One more lesson counts today for your streak.");
   });
 
-  it("the end screen reports the learning, by how the clear went", () => {
-    const clean = wrapReport(sample, { tries: 0, flawlessLost: false, hintsUsed: 0 });
-    expect(clean.headline).toBe("No misses");
-    expect(clean.lines[0]).toMatch(/Every first pick right/);
-    const second = wrapReport(sample, { tries: 1, flawlessLost: true, hintsUsed: 2 });
-    expect(second.headline).toBe("Took 2 tries");
-    expect(second.lines[0]).toMatch(/missed an idea on try 1/);
-    expect(second.lines).toContain("Hints used: 2.");
-    const terms = sample.learn.keyWords.slice(0, 3).map((k) => k.term);
-    if (terms.length > 0) expect(second.lines.at(-1)).toBe(`Covered: ${terms.join(", ")}.`);
-    const src = read("../beats/parts/PartsLesson.tsx");
-    expect(src).toMatch(/wrapReport\(parts, \{ tries, flawlessLost, hintsUsed \}\)/);
-    expect(src).toMatch(/<p className="parts-report__tag">\{report\.headline\}<\/p>/);
-    expect(src).toMatch(/className="parts-report"/);
+  it("the end screen says how it went in plain English, and promises coins only while they are open", () => {
+    const base = { perfect: false, tries: 0, wrong: 0, hints: 0, score: { right: 4, asked: 5 }, coinsOpen: 5 };
+    const words = (how: Partial<typeof base>) => wrapReport({ ...base, ...how }).tags.map((tag) => tag.text);
+    expect(words({ wrong: 1 })).toEqual(["You got 1 wrong"]);
+    expect(words({ wrong: 2 })).toEqual(["You got 2 wrong"]);
+    expect(words({ hints: 1 })).toEqual(["You used 1 hint"]);
+    expect(words({ wrong: 1, hints: 2 })).toEqual(["You got 1 wrong", "You used 2 hints"]);
+    expect(words({ tries: 1, wrong: 3 })).toEqual(["Cleared on try 2", "You got 3 wrong"]);
+    expect(words({ tries: 1, wrong: 3, hints: 1 })).toEqual(["Cleared on try 2", "3 wrong, 1 hint"]);
+    const clean = wrapReport({ ...base, perfect: true, score: { right: 4, asked: 4 }, coinsOpen: 0 });
+    expect(clean).toEqual({ perfect: true, tags: [{ kind: "perfect", text: "Perfect score" }], line: "All 4 right the first time." });
+    expect(wrapReport({ ...base, wrong: 1 }).line).toBe("Get a perfect score next time for 5 more coins.");
+    expect(wrapReport({ ...base, wrong: 1, coinsOpen: 0 }).line).toBeNull();
+    // A count that is not known is not said.
+    expect(wrapReport({ ...base, wrong: null as unknown as number }).tags).toEqual([]);
+  });
+
+  it("scores the first answer to each question", () => {
+    expect(scoreOf({ step0: "right", step1: "wrong", a: "hint", b: "right" })).toEqual({ asked: 4, right: 2, wrong: 1 });
+    expect(scoreOf({})).toEqual({ asked: 0, right: 0, wrong: 0 });
   });
 
   it("a cue is a slim card docked under the close X and the progress bar, never on them", () => {

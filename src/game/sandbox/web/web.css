@@ -295,6 +295,7 @@
 }
 .rweb-note a {
   color: var(--bb-primary-ink);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -478,6 +479,7 @@
 }
 .rweb-road__label {
   font-size: 13px;
+  font-family: var(--font-display);
   font-weight: 700;
   text-anchor: middle;
   fill: var(--bb-foreground);
@@ -485,6 +487,7 @@
 .rweb-road__more,
 .rweb-road__way {
   fill: currentColor;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .rweb-road__hit {
@@ -620,6 +623,7 @@
   max-width: 84px;
   text-align: right;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -715,6 +719,7 @@
 }
 .rweb-eq__plus,
 .rweb-eq__count {
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-muted-foreground);
 }
@@ -736,6 +741,7 @@
 }
 .rweb-eq__reagent {
   font-size: 0.9rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }
@@ -797,6 +803,7 @@
   border-radius: 999px;
   background: var(--bb-muted);
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }

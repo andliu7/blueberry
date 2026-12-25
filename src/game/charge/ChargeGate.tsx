@@ -354,6 +354,7 @@ export function ChargeGate({ node, onClose, reducedMotion, onStarted, restartSav
       ref={ref}
       className={`charge-sheet start-pop${place === null ? "" : " sp-anchored"}`}
       data-bloom={place === null ? "r" : place.side}
+      data-phase={phase}
       data-charge-state={model === null ? "closed" : model.state}
       data-charge-phase={phase}
       aria-label={model === null ? "Charge" : model.label}

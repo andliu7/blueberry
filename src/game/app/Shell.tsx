@@ -391,7 +391,7 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
   // The header names the screen that is open, so on Challenges or Shop it
   // says so and not "Path" (the lit rail item and the title must agree).
   const label =
-    section !== null ? section.label : route.kind === "sandbox" ? "Sandbox" : activeTab === null ? "the page" : tabDefinition(activeTab).label;
+    section !== null ? section.label : route.kind === "sandbox" ? "Sandbox" : route.kind === "classes" ? "Classes" : activeTab === null ? "the page" : tabDefinition(activeTab).label;
   const rail = useSyncExternalStore(subscribeRail, readRail);
   // What the lit tab says while a section is open: nothing on the rail, where
   // the section's own item is the current page; "true" on the phone bar, where

@@ -16,6 +16,10 @@
  *      sideways, slides the drawing over the molecule and back.
  *   3. the whiteboard itself, loaded only when it is first opened.
  *
+ * PHONES ONLY (25 Dec 2026). On an iPad or a computer the student draws straight
+ * on the question's page with the pen panel (PenPanel.tsx), so this button is
+ * not shown there. A drawing saved while the window was small keeps its tab.
+ *
  * WHICH CARDS GET IT. The same card is also drawn in help sheets, worked
  * examples and the admin viewer, where drawing makes no sense. So unless the
  * caller says so with `draw`, the card switches this on only when it sits
@@ -41,7 +45,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState, useSyncExternalStore
 
 import { inkBox, inkPath, type InkStroke } from "../../cards/drill/sketch";
 import { drawingFor, saveDrawing, watchDrawings, type DrawingKey } from "./drawings";
-import { COARSE, useMedia } from "./media";
+import { COARSE, ROOMY, useMedia } from "./media";
 import "./entry.css";
 
 // The board is its own download, fetched the first time the draw button is pressed (or hovered or focused, see below).
@@ -94,11 +98,15 @@ export function DrawableCard({
   const [found, setFound] = useState(false);
   useLayoutEffect(() => {
     if (draw !== undefined) return;
-    setFound(root.current?.nextElementSibling?.getAttribute("aria-label") === "Answer options");
+    const label = root.current?.nextElementSibling?.getAttribute("aria-label");
+    // "Your guess" is a Starter step or a warm-up guess, such as "Pick the carbons that share the charge".
+    setFound(label === "Answer options" || label === "Your guess");
   }, [draw]);
   const on = draw ?? found;
   // A finger reads "Tap", a mouse "Click".
   const coarse = useMedia(COARSE);
+  // Room to draw on the page itself: the pen panel takes this button's place.
+  const roomy = useMedia(ROOMY);
 
   // The saved drawing for this question. The card redraws whenever Save writes a new one.
   const saved = useSyncExternalStore(
@@ -149,6 +157,7 @@ export function DrawableCard({
       ref={root}
       className={`${className} wb-card`}
       data-drawing={drawingShown ? "shown" : undefined}
+      data-roomy={roomy ? "true" : undefined}
       data-own-buttons={ownButtons ? "true" : undefined}
       onPointerDown={swipeStart}
       onPointerUp={swipeEnd}
@@ -171,7 +180,7 @@ export function DrawableCard({
       )}
 
       {/* The one way onto the board: a labelled button, not the whole card. */}
-      <button
+      {roomy ? null : <button
         ref={drawButton}
         type="button"
         className="wb-draw"
@@ -188,7 +197,7 @@ export function DrawableCard({
           <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1zM14 7l3 3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {coarse ? "Tap to draw" : "Click to draw"}
-      </button>
+      </button>}
 
       {saved === null ? null : (
         <button

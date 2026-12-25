@@ -201,6 +201,7 @@
    them is what the eye lands on first. */
 .rank-card__eyebrow {
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -209,6 +210,7 @@
 
 .rank-card__name {
   font-size: 1.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.1;
   color: var(--bb-foreground);
@@ -283,6 +285,7 @@
    its chrome job. */
 .rank-bar__score {
   font-size: 1.125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--bb-foreground);
@@ -380,6 +383,7 @@
 .rank-ladder__name {
   display: block;
   font-size: 1rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
   color: var(--bb-foreground);
@@ -451,6 +455,7 @@
 
 .rankup-eyebrow {
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -459,6 +464,7 @@
 
 .rankup-name {
   font-size: 2.5rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.05;
   color: var(--bb-foreground);

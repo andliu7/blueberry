@@ -4,12 +4,16 @@
  * without the two sharing a parent.
  */
 
+/** The app tour (tourModel.ts), or the one that explains the path's nodes (pathTourModel.ts). */
+export type TourKind = "app" | "path";
+
 export interface TourState {
+  readonly tour: TourKind;
   /** The stop on screen, or null when no tour is running. */
   readonly stop: number | null;
 }
 
-let state: TourState = { stop: null };
+let state: TourState = { tour: "app", stop: null };
 const listeners = new Set<() => void>();
 
 function set(next: TourState): void {
@@ -25,14 +29,14 @@ export const tourStore = {
   getState(): TourState {
     return state;
   },
-  start(): void {
-    set({ stop: 0 });
+  start(tour: TourKind = "app"): void {
+    set({ tour, stop: 0 });
   },
   goTo(stop: number): void {
-    set({ stop });
+    set({ ...state, stop });
   },
   stop(): void {
-    set({ stop: null });
+    set({ ...state, stop: null });
   },
 };
 

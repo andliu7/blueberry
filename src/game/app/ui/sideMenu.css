@@ -115,6 +115,7 @@ html[data-motion="reduced"] .side-menu[open] .side-menu__panel {
 .side-menu__title {
   margin: 0;
   font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .side-menu__close {
@@ -159,6 +160,7 @@ html[data-motion="reduced"] .side-menu[open] .side-menu__panel {
   margin: 0.25rem 0.25rem 0;
   color: var(--bb-muted-foreground);
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;

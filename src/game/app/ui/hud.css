@@ -151,7 +151,7 @@
      and nothing else is allowed to. The mark is NOT on the ladder: round six
      took it off after a critic counted 20 against 24 as two anatomies. */
   --hud-value-size: var(--text-scale-base);
-  --hud-value-weight: 700;
+  --hud-value-weight: 800;
 
   /* THE ROW'S OWN COLOURS, light. A critic read the light row as "three black
      numbers": the theme's -ink tokens are navy, rust and forest, chosen for
@@ -200,12 +200,13 @@
   outline: 2px solid var(--bb-primary);
   outline-offset: 1px;
 }
-/* THE LEAD. One step up on the number and nothing else: same mark, same gap,
-   same padding, same (absent) edge. Set from importance rather than from an
-   id, which is why the attribute is called rank. */
-.hud-item[data-rank="lead"] {
-  --hud-value-size: var(--text-scale-lg);
-  --hud-value-weight: 800;
+/* ONE NUMBER, THREE TIMES (owner, 25 Dec: "why wasn't the font on the gold coins
+   consistent with the font of the energy and streak?"). The streak used to be a
+   size up and the coins had no colour of their own, so the row read as three
+   fonts. Size and weight are the same for all three now, and each number wears
+   its own mark's colour. */
+.hud-ink-diamond {
+  color: var(--hud-ink-diamond);
 }
 /* The mark box. Square, never shrinking, identical in kind across the three.
    `flex: none` is load bearing: a mark allowed to shrink in a flex row is how
@@ -372,6 +373,7 @@
 .hud-pop-title {
   margin: 0;
   font-size: var(--text-scale-lg);
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.2;
   color: var(--bb-foreground);
@@ -385,6 +387,7 @@
 .hud-pop-best {
   margin: 0;
   font-size: var(--text-scale-sm);
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--hud-ink-streak, var(--bb-foreground));
 }
@@ -501,6 +504,7 @@
 }
 .hud-day-letter {
   font-size: 0.625rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -518,6 +522,7 @@
  * which is the pair the panel's own headline already uses. */
 .hud-week-goal {
   font-size: var(--text-scale-sm);
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -831,6 +836,7 @@
   background: var(--bb-card);
   color: var(--hud-ink-diamond);
   box-shadow: 0 0 0 1px var(--coin-line);
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.8125rem;
   line-height: 1;
@@ -936,6 +942,7 @@ html[data-motion="reduced"] .treasury-stack {
 }
 .hud-charge-fact dd {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }

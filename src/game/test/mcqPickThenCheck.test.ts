@@ -3,11 +3,9 @@
  * held here in a node test because they live in beats/mcq/session.ts and not
  * in JSX:
  *
- * 1. Tap to grade. Every question is answered by one tap (owner, 25 Dec 2026;
- *    until then only bare-number questions were). Bare numbers still decide
- *    whether the answers draw as number chips.
- * 2. The idle nudge's wording, which never mentions Check, because there is
- *    none, and never tells the student they can change their mind.
+ * 1. Pick, then Check (owner, 25 Dec 2026): a tap grades nothing. Two drawn
+ *    molecules can both be picked, and advice waits behind the flashlight.
+ * 2. The idle nudge's wording.
  * 3. The "again" label: a question is marked as a retry only when it was
  *    missed before and has come back (the lesson's recycle pass).
  */
@@ -24,10 +22,9 @@ import {
   isNumberChips,
   selectOption,
   startMcqSession,
-  takeHint,
-  ruledOutId,
-  tapToGrade,
 } from "../beats/mcq/session";
+import { hiddenAdvice, hintNudge, hintOptionId, isAdvice } from "../beats/mcq/hint";
+import { afterCardTap, bothOptionId, cardPicked, mcqOptionCards } from "../beats/mcq/moleculeCards";
 import type { McqBeat } from "../beats/types";
 
 const AT = { at: "2026-12-13T09:00:00.000Z", elapsedMs: 1200 };
@@ -65,48 +62,62 @@ describe("isNumberChips", () => {
   });
 });
 
-describe("tapToGrade", () => {
-  it("picks and grades in one act on a number question", () => {
-    const session = startMcqSession([numbers], "declared");
-    const done = tapToGrade(session, numbers.correctOptionId, AT);
-    expect(done).not.toBeNull();
-    expect(done!.reveal.chosenId).toBe(numbers.correctOptionId);
-    expect(done!.reveal.matchedAnswer).toBe(true);
-    expect(done!.session.results).toHaveLength(1);
-    // The same result the two-step road gives.
-    const twoStep = commitPick(selectOption(session, numbers.correctOptionId), AT);
-    expect(done!.session.results).toEqual(twoStep!.session.results);
+describe("pick, then Check", () => {
+  it("grades nothing on a pick, and lets the pick move or be taken back", () => {
+    const first = selectOption(startMcqSession([words], "declared"), wrongId(words));
+    expect(first.reveal).toBeNull();
+    expect(first.results).toHaveLength(0);
+    expect(selectOption(first, words.correctOptionId).selectedId).toBe(words.correctOptionId);
+    const none = selectOption(first, null);
+    expect(none.selectedId).toBeNull();
+    expect(commitPick(none, AT)).toBeNull();
   });
 
-  it("grades a wrong tap as a miss, with its card offer decided by the same door", () => {
-    const session = startMcqSession([numbers], "declared");
-    const done = tapToGrade(session, wrongId(numbers), AT);
-    const twoStep = commitPick(selectOption(session, wrongId(numbers)), AT);
-    expect(done!.reveal.matchedAnswer).toBe(false);
-    expect(done!.offer).toEqual(twoStep!.offer);
+  it("grades the pick once, and freezes it", () => {
+    const done = commitPick(selectOption(startMcqSession([numbers], "declared"), numbers.correctOptionId), AT)!;
+    expect(done.reveal.matchedAnswer).toBe(true);
+    expect(done.session.results).toHaveLength(1);
+    expect(commitPick(done.session, AT)).toBeNull();
+    expect(selectOption(done.session, wrongId(numbers)).selectedId).toBe(numbers.correctOptionId);
+    expect(selectOption(done.session, null).selectedId).toBe(numbers.correctOptionId);
   });
+});
 
-  it("grades a word question on the tap too, once", () => {
-    const session = startMcqSession([words], "declared");
-    const done = tapToGrade(session, words.correctOptionId, AT);
-    expect(done!.reveal.matchedAnswer).toBe(true);
-    expect(done!.session.results).toHaveLength(1);
-    expect(tapToGrade(done!.session, wrongId(words), AT)).toBeNull();
+describe("two molecules that can both be picked", () => {
+  const cards = ["a", "b"];
+  it("switches each card on and off, and calls both on the 'both' answer", () => {
+    expect(afterCardTap("a", null, "tie", cards)).toBe("a");
+    expect(afterCardTap("b", "a", "tie", cards)).toBe("tie");
+    expect(afterCardTap("a", "tie", "tie", cards)).toBe("b");
+    expect(afterCardTap("a", "a", "tie", cards)).toBeNull();
+    expect(cardPicked("a", "tie", "tie")).toBe(true);
+    expect(cardPicked("a", "tie", null)).toBe(false);
   });
+  it("is offered on a tie question and not where the last answer is 'Neither'", () => {
+    const of = (id: string, options: readonly { id: string; text: string }[]) => bothOptionId(options, mcqOptionCards(id, options.map((option) => option.id)));
+    expect(of("u1-cat-allyl-vs-2", [{ id: "crotyl", text: "x" }, { id: "ipr", text: "y" }, { id: "tie", text: "They are about as stable as each other" }])).toBe("tie");
+    expect(of("u9-qd-space-aldol", [{ id: "ester", text: "x" }, { id: "ald", text: "y" }, { id: "none", text: "Neither, since enolates add only to ketones" }])).toBeNull();
+  });
+});
 
-  it("grades nothing twice, nothing unknown, and nothing Hint ruled out", () => {
-    const session = startMcqSession([numbers], "declared");
-    const done = tapToGrade(session, numbers.correctOptionId, AT)!;
-    expect(tapToGrade(done.session, wrongId(numbers), AT)).toBeNull();
-    expect(tapToGrade(session, "no-such-option", AT)).toBeNull();
-    const hinted = takeHint(session);
-    expect(tapToGrade(hinted, ruledOutId(hinted)!, AT)).toBeNull();
+describe("the flashlight hint", () => {
+  const withBrief = (brief: string): McqBeat => ({ ...words, brief });
+  it("hides advice and gives it as the hint, with nothing ruled out", () => {
+    const beat = withBrief("Count the substitution on each charged carbon, then look for resonance.");
+    expect(hiddenAdvice(beat)).toBe(beat.brief);
+    expect(hintNudge(beat).text).toBe(beat.brief);
+    expect(hintOptionId(beat)).toBeNull();
+  });
+  it("leaves a line the student needs in sight", () => {
+    for (const line of ["pKa: acetic acid 5, water 15.7.", "Draw the organic product only.", "The circled carbons carry the hydrogen in question.", "Protect = Ac₂O. Brominate = Br₂.", "Fumarate's esters are trans."]) {
+      expect(isAdvice(line), line).toBe(false);
+    }
   });
 });
 
 describe("idleNudge", () => {
-  it("says to tap, and names Check only on the question that has one", () => {
-    expect(idleNudge()).toBe("Tap an answer.");
+  it("says to tap, then press Check", () => {
+    expect(idleNudge()).toBe("Tap an answer, then press Check.");
     expect(idleNudge(true)).toBe("Tap an atom, then press Check.");
   });
   it("never tells the student they can change their mind", () => {
@@ -124,9 +135,9 @@ describe("isRetryOfMiss", () => {
   });
   it("is true when the same run already missed it, and false if it was answered right", () => {
     const twice = startMcqSession([numbers, numbers], "declared");
-    const missed = advance(tapToGrade(twice, wrongId(numbers), AT)!.session);
+    const missed = advance(commitPick(selectOption(twice, wrongId(numbers)), AT)!.session);
     expect(isRetryOfMiss(missed)).toBe(true);
-    const right = advance(tapToGrade(twice, numbers.correctOptionId, AT)!.session);
+    const right = advance(commitPick(selectOption(twice, numbers.correctOptionId), AT)!.session);
     expect(isRetryOfMiss(right)).toBe(false);
   });
   it("has a label with no exclamation mark", () => {

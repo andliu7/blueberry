@@ -402,6 +402,15 @@ export interface PartsSave {
   readonly hintsUsed: number;
 }
 
+/** The first answer to each question of a lesson. It feeds the score on its last screen and pays nothing. */
+export type FirstAnswers = Readonly<Record<string, "right" | "wrong" | "hint">>;
+
+/** The saved first answers, keeping only entries that are one of the three words. */
+function readFirsts(raw: unknown): FirstAnswers {
+  if (raw === null || typeof raw !== "object") return {};
+  return Object.fromEntries(Object.entries(raw).filter((entry): entry is [string, "right" | "wrong" | "hint"] => entry[1] === "right" || entry[1] === "wrong" || entry[1] === "hint"));
+}
+
 /**
  * What a parts lesson reads back. The bookmark is the student's own
  * localStorage, so every field is read as a claim: `part` is handed on as
@@ -414,10 +423,13 @@ export interface PartsMark {
   readonly starterDone: boolean;
   readonly flawlessLost: boolean;
   readonly hintsUsed: number;
+  /** The student chose to skip the Starter, so it is not paid for. */
+  readonly starterSkipped?: boolean;
+  readonly firsts?: FirstAnswers;
 }
 
-export function saveParts(storage: SaveStorage | null, node: string, mark: { readonly part: SavedPart; readonly starterDone: boolean; readonly flawlessLost: boolean; readonly hintsUsed: number }, now: Date = new Date()): void {
-  write(storage, node, { v: 1, kind: "parts", node, savedAt: now.toISOString(), part: mark.part, starterDone: mark.starterDone, flawlessLost: mark.flawlessLost, hintsUsed: mark.hintsUsed });
+export function saveParts(storage: SaveStorage | null, node: string, mark: { readonly part: SavedPart; readonly starterDone: boolean; readonly flawlessLost: boolean; readonly hintsUsed: number; readonly starterSkipped?: boolean; readonly firsts?: FirstAnswers }, now: Date = new Date()): void {
+  write(storage, node, { v: 1, kind: "parts", node, savedAt: now.toISOString(), part: mark.part, starterDone: mark.starterDone, flawlessLost: mark.flawlessLost, hintsUsed: mark.hintsUsed, ...(mark.starterSkipped === true ? { starterSkipped: true } : {}), ...(mark.firsts !== undefined && Object.keys(mark.firsts).length > 0 ? { firsts: mark.firsts } : {}) });
 }
 
 /**
@@ -429,9 +441,9 @@ export function saveParts(storage: SaveStorage | null, node: string, mark: { rea
 export function loadParts(storage: SaveStorage | null, node: string): PartsMark | null {
   const saved = read(storage, node);
   if (saved === null || typeof saved !== "object") return null;
-  const raw = saved as { kind?: unknown; part?: unknown; starterDone?: unknown; flawlessLost?: unknown; hintsUsed?: unknown };
+  const raw = saved as { kind?: unknown; part?: unknown; starterDone?: unknown; flawlessLost?: unknown; hintsUsed?: unknown; starterSkipped?: unknown; firsts?: unknown };
   if (raw.kind === "lesson" || raw.kind === "practice") return { part: undefined, starterDone: true, flawlessLost: false, hintsUsed: 0 };
   if (raw.kind !== "parts") return null;
   const hints = typeof raw.hintsUsed === "number" && Number.isFinite(raw.hintsUsed) && raw.hintsUsed > 0 ? Math.floor(raw.hintsUsed) : 0;
-  return { part: raw.part, starterDone: raw.starterDone === true, flawlessLost: raw.flawlessLost !== false || hints > 0, hintsUsed: hints };
+  return { part: raw.part, starterDone: raw.starterDone === true, flawlessLost: raw.flawlessLost !== false || hints > 0, hintsUsed: hints, ...(raw.starterSkipped === true ? { starterSkipped: true } : {}), ...(raw.firsts !== undefined ? { firsts: readFirsts(raw.firsts) } : {}) };
 }

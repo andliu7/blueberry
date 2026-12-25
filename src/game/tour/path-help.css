@@ -1,0 +1,46 @@
+/* The "?" beside the unit's progress bar. A 44px target round a small face; the
+   negative margins keep the bar's row the height it was. */
+/* The progress bar and the "?" share a line; the bar takes what is left. */
+.path-helprow {
+  display: flex;
+  align-items: center;
+}
+.path-helprow > .path-unitprog {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.path-help {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.75rem -0.625rem -0.75rem -0.375rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.path-help__face {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  font: 900 0.875rem/1 var(--font-display);
+}
+.path-help:hover .path-help__face {
+  border-color: var(--bb-primary);
+}
+.path-help:active .path-help__face {
+  transform: translateY(1px);
+}
+.path-help:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: -6px;
+  border-radius: 999px;
+}

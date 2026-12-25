@@ -1,8 +1,8 @@
 /**
  * A tap is an answer; a drag or a scroll that ends on an answer is not.
  *
- * Since 25 Dec 2026 one tap grades a question (no Check press), so a finger
- * that only meant to move the page must never count. Browsers already drop the
+ * A tap picks an answer and Check grades it, but a finger that only meant to
+ * move the page should not change the pick either. Browsers already drop the
  * tap when a touch scrolls, but a mouse drag, or a page that moves under a
  * still finger, can still end in a click. This remembers where the pointer
  * went down and swallows the click when it, or the card under it, has moved.

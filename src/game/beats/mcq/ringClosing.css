@@ -159,6 +159,7 @@
   background: var(--good-soft);
   color: var(--good-ink);
   font-size: var(--text-scale-sm);
+  font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   visibility: hidden;
@@ -193,6 +194,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0 0.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .ring-film__key--main {
@@ -206,6 +208,7 @@
 .ring-film__step {
   min-width: 6.5rem;
   text-align: center;
+  font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

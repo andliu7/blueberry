@@ -35,9 +35,9 @@ const LAND_MS = 420;
 const GAIN_MS = 1700;
 const GAIN_STILL_MS = 2000;
 
-/** A balance with its thousands split by a thin space, the way the bar reads. */
+/** A balance with a comma between thousands: "1,995". A thin space read as two numbers in a different font (owner, 25 Dec). */
 export function formatCoins(amount: number): string {
-  return String(Math.max(0, Math.round(amount))).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return String(Math.max(0, Math.round(amount))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 /** Balances at which the sheet's shelf gains a stack. Length is the stack count. */

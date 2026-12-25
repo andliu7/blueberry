@@ -25,6 +25,7 @@ import { Berry } from "../../mascot/Berry";
 import { ChevronIcon, FlashcardsIcon, PlusIcon } from "./StudyIcons";
 import { splitSegments } from "./studyModel";
 import { plural } from "@/lib/helpers";
+import { aboutMinutes, cardsMinutes } from "@/lib/studyPlan/lessonTimes";
 // Skills due for a revisit (gauntlet 1 Dec 2026, piece H), under the card count.
 import { RevisitHeroRow } from "../../practice-ladder/SkillSurfaces";
 // The way into the reaction wheel (wheel gauntlet 3 Dec, piece D): only built groups, from the registry.
@@ -54,6 +55,7 @@ export function CardsShelf({
   const now = new Date();
   const hero = heroModel(snapshot, journal, now);
   const forecast = dueForecast(snapshot, journal, now);
+  const planned = Object.values(snapshot.decks).some((deck) => deck.inPlan === true);
   const peak = Math.max(1, ...forecast.map((day) => day.count));
   const mine = myDeckTiles(snapshot, journal);
   const lessons = lessonDeckTiles(snapshot);
@@ -83,8 +85,8 @@ export function CardsShelf({
             <h2 id="ct-hero-title" className="ct-hero__eyebrow">
               Today's review
             </h2>
-            <p className="ct-hero__num">{hero.due}</p>
-            <p className="ct-hero__sub">{hero.due === 0 ? "Nothing to review today." : hero.subline}</p>
+            {planned ? <p className="ct-hero__num">{hero.due}</p> : null}
+            <p className="ct-hero__sub">{hero.due > 0 ? hero.subline : planned ? "Nothing to review today." : "Open a deck and press Add to my plan. Its cards then come back here on the right days."}</p>
           </div>
           <Berry mood={hero.due === 0 ? "cheer" : "curious"} sizePx={72} reducedMotion={reducedMotion} className="ct-hero__berry" />
         </div>
@@ -171,7 +173,8 @@ function DeckRow({
             {due > 0 && <span className="ct-due">{due} due</span>}
           </span>
           <span className="ct-deck__meta">
-            {plural(count, "card", "cards")} · {percent}% mastered
+            {plural(count, "card", "cards")}
+            {count > 0 ? `, ${aboutMinutes(cardsMinutes(count))}` : ""} · {percent}% mastered
           </span>
           <span className="ct-split ct-split--thin" aria-hidden="true">
             {segments.length === 0 ? (

@@ -1,0 +1,165 @@
+/*
+ * THE NAME BESIDE EVERY NODE (owner, 25 Dec 2026). The words are in
+ * pathNames.ts. The live lesson keeps its bordered card (.path-label in
+ * pathway.css); everything else wears this: small text on a plain solid card,
+ * solid because the stars run behind it.
+ *
+ * It sits where the live lesson's name sits, on the side the chip leaned away
+ * from, level with the chip, so it never meets the road: the road leaves a
+ * chip from its top and bottom, not its side.
+ */
+.path-name {
+  display: block;
+  max-width: 100%;
+  color: var(--bb-muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  /* The exact height Nunito paints behind a line, so two lines' cards meet without covering a letter. */
+  line-height: 1.364;
+  text-wrap: balance;
+  pointer-events: none;
+}
+/* The card follows the words, line by line, so a name on two lines has no empty end. */
+.path-name__text {
+  padding: 0 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--bb-card);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Nothing hangs between a quiet name and its chip, so it can stand closer than START does. */
+.path-row__name--quiet {
+  --path-name-gap: 0.375rem;
+}
+
+/* A SIDE QUEST'S NAME hangs under its small chip, inside the side lane. */
+.path-side__item > .path-name {
+  max-width: calc(var(--path-mascot-lane) + 0.375rem);
+  margin: 0.125rem -0.1875rem 0;
+  text-align: center;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+}
+.path-side__item > .path-name > .path-name__text {
+  padding: 0 0.1875rem;
+}
+/* The chip, the gap and two lines of name, always: a pair of side quests stays evenly spaced about its branch line. */
+.path-side__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 4.65rem;
+}
+/* One side quest: its chip, not chip and name together, is level with the lesson it leaves. */
+.path-side:has(> :only-child:not(.path-side__soon)) {
+  transform: translateY(-0.9375rem);
+}
+.path-side:has(> :only-child:not(.path-side__soon))::before {
+  top: calc(50% - 0.9375rem - 1.5px);
+}
+/* The +N marker next to a named side quest is given the same height, so the branch line stays between them. */
+.path-side__item + .path-side__soon {
+  margin-bottom: 1.875rem;
+}
+.path-side {
+  --side-gap: 0.25rem;
+}
+/* Two lessons in a row with two side quests each, on the same side: the lists would meet, so the second row steps down. */
+.path-row--name-left:has(.path-side__item + .path-side__item) + .path-row--name-left:has(.path-side__item + .path-side__item),
+.path-row--name-right:has(.path-side__item + .path-side__item) + .path-row--name-right:has(.path-side__item + .path-side__item) {
+  margin-top: 2.5rem;
+}
+/*
+ * HOW FAR A CHIP MAY SWING, by what hangs off it. pathway.css caps every row by
+ * the widest thing that can hang there (Bloom). A named side quest is a little
+ * wider, so its row swings a little less: 44px of chip, the lane's 8px gap,
+ * half the lane and half a name is 126px, less the 12px of margin it may use.
+ * A row with neither has only its own chip to keep in, so on the narrowest
+ * phones it swings further, which is what gives its name room.
+ */
+.path-track > .path-row:has(.path-side__item) {
+  --wind-step: min(26px, 6.6vw, max(0px, calc((50cqi - 114px) / 1.7)));
+}
+.path-track > .path-row:not(:has(.path-side, .path-row__mascot)) {
+  --wind-step: min(26px, 6.6vw);
+}
+
+@media (min-width: 48rem) {
+  .path-name {
+    font-size: 0.8125rem;
+    max-width: 10.5rem;
+  }
+  .path-row__name--quiet {
+    --path-name-gap: 0.625rem;
+  }
+}
+
+/* A PHONE. The name may use the page's own margin, which nothing else is in. */
+@media (max-width: 47.99rem) {
+  .path-row--name-left .path-row__name {
+    left: -0.875rem;
+  }
+  .path-row--name-right .path-row__name {
+    right: -0.875rem;
+  }
+}
+
+/*
+ * THE NARROWEST PHONES (a road under 296px, so a screen of about 380 or less).
+ * The live lesson has Bloom on one side and START with its name on the other,
+ * and 320 has no room to swing as well, so the chip stands at one fixed place:
+ * as far toward Bloom's side as he can go. His box has clear air round the
+ * drawing, so it may sit 8px into the chip's side and the page's edge. That is
+ * half the road, plus the 12px he may use of the margin and those two 8s, less his 72px and
+ * half the chip.
+ */
+@container (max-width: 18.5rem) {
+  .path-track > .path-row:has(.path-row__mascot) {
+    --wind-step: min(44px, calc(50cqi - 88px - var(--row-chip-extra, 0px)));
+    --path-name-gap: 0.625rem;
+  }
+  .path-track > .path-row--name-left:has(.path-row__mascot) {
+    --wind: 1 !important;
+  }
+  .path-track > .path-row--name-right:has(.path-row__mascot) {
+    --wind: -1 !important;
+  }
+  .path-row--name-left .path-row__mascot {
+    left: calc(100% - 8px);
+  }
+  .path-row--name-right .path-row__mascot {
+    right: calc(100% - 8px);
+  }
+  .path-row__name .path-start {
+    padding-inline: 0.375rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+  }
+  .path-row__name .path-label {
+    font-size: 0.75rem;
+  }
+  .path-row__name .path-label__text {
+    padding: 0.25rem 0.3125rem;
+  }
+  .path-name__text {
+    padding-inline: 0.25rem;
+  }
+  .path-row:has(.path-side__item) .path-name__text {
+    padding-inline: 0.125rem;
+  }
+  .path-row:has(.path-side__item) .path-name {
+    font-size: 0.6875rem;
+  }
+  /* A side quest stands closer to its lesson, which gives the lesson's own name the difference. */
+  .path-side {
+    --side-off: 0.3125rem;
+  }
+  .path-track > .path-row:has(.path-side__item) {
+    --wind-step: min(26px, max(0px, calc((50cqi - 111px) / 1.7)));
+  }
+  /* Two named side quests reach a little below their row: a present may be next, with its TEST OUT tag on top. */
+  .path-track > .path-row:has(.path-side__item + .path-side__item) {
+    margin-bottom: 0.5rem;
+  }
+}

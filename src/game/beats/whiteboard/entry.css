@@ -27,7 +27,7 @@
 
 /* A strip along the top for the draw button, so the button never sits on an atom. Written twice
    over so it wins against the card's own padding, whichever sheet loads first. */
-.wb-card.wb-card {
+.wb-card.wb-card:not([data-roomy]) {
   padding-top: 40px;
 }
 

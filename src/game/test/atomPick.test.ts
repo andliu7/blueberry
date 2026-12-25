@@ -151,7 +151,7 @@ describe("tap an atom, then Check (owner, 25 Dec 2026)", () => {
 
   it("says where the answers are in the idle line", () => {
     expect(idleNudge(true)).toBe("Tap an atom, then press Check.");
-    expect(idleNudge()).toBe("Tap an answer.");
+    expect(idleNudge()).toBe("Tap an answer, then press Check.");
   });
 });
 

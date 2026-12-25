@@ -22,12 +22,14 @@
 .nm-h {
   margin: 0 0 0.5rem;
   font-size: 1.375rem;
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--bb-primary-ink);
 }
 .nm-h3 {
   margin: 1.25rem 0 0.375rem;
   font-size: 1.0625rem;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .nm-p {
@@ -44,6 +46,7 @@
   border-radius: 1rem;
   background: var(--bb-card);
   color: var(--bb-card-foreground);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -78,6 +81,7 @@
   height: 1.5rem;
   border-radius: 50%;
   background: var(--bb-muted);
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 0.875rem;
 }
@@ -153,6 +157,7 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.875rem;
   color: var(--bb-muted-foreground);
@@ -165,10 +170,12 @@
   border-radius: 999px;
   background: var(--bb-muted);
   color: var(--bb-foreground);
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .nm-group__name {
   margin: 0.125rem 0 0.25rem;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.25rem;
   line-height: 1.2;
@@ -216,6 +223,7 @@
 .nm-rule__name {
   margin: 0;
   text-align: center;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 
@@ -249,11 +257,13 @@
   max-width: 100%;
 }
 .nm-eq__name {
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.875rem;
   text-align: center;
 }
 .nm-eq__op {
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.25rem;
   color: var(--bb-muted-foreground);
@@ -265,6 +275,7 @@
   color: var(--bb-muted-foreground);
 }
 .nm-eq__over {
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.75rem;
 }

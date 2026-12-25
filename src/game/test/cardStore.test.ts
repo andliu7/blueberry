@@ -102,7 +102,10 @@ describe("saving a card", () => {
     const state = snapshot.review["card-1"];
     expect(state?.ease).toBe(STARTING_EASE);
     expect(state && isDue(state, NOON)).toBe(true);
-    expect(dueInDeck(snapshot, PERSONAL_DECK_ID, NOON)).toBe(1);
+    // A deck owes nothing until the student plans it (owner, 25 Dec 2026).
+    expect(dueInDeck(snapshot, PERSONAL_DECK_ID, NOON)).toBe(0);
+    store.setInPlan(PERSONAL_DECK_ID, true);
+    expect(dueInDeck(store.getSnapshot(), PERSONAL_DECK_ID, NOON)).toBe(1);
   });
 
   it("replaces the snapshot object rather than mutating it", () => {

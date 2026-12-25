@@ -155,6 +155,7 @@ export function PathMascot({ children }: { readonly children: (move: BloomMove) 
         // starts on press and is only a picture. The line and the hop below
         // are what a tap commits, and they stay on the click.
         {...lively.pokeHandlers}
+        data-own-tap=""
         onClick={() => {
           const next = taps + 1;
           setTaps(next);

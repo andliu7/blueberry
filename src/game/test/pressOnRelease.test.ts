@@ -56,6 +56,7 @@ const ALLOWED: Readonly<Record<string, number>> = {
   "sandbox/sketch/SketchPad.tsx": 1, // the Sandbox's Draw pad: a pen stroke starts on pointer down (gauntlet 21 Dec)
   "beats/whiteboard/Whiteboard.tsx": 1, // the lesson whiteboard's paper: a pen line, or two fingers moving and zooming it (13 Dec; the floating molecule's drags went on 17 Dec)
   "beats/whiteboard/WhiteboardEntry.tsx": 1, // swipe the saved drawing over the molecule card; it only records where the finger landed. Only the draw button opens the board, on click (17 Dec)
+  "beats/whiteboard/InkLayer.tsx": 1, // the pen panel's sheet over a question: a pen line starts on pointer down (25 Dec)
   "cards/ui/Run.tsx": 1, // swipe to grade
   "tabs/spectra/SpectrumSimulator.tsx": 2, // drag a range on the spectrum, drag or calibrate on the student image
   "tabs/spectra/RangeChart.tsx": 1, // drag an edge of a range box

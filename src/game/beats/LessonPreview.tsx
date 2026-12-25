@@ -3,8 +3,8 @@
  * "priming"). Round 4:
  *
  *   1. GUESS. Bloom asks the lesson's question in one line, then one real
- *      question from this lesson, with its drawing. A tap answers it and the
- *      tray says right or wrong with the lesson's own explanation, then
+ *      question from this lesson, with its drawing. The student picks, presses
+ *      Check, and the tray says right or wrong with the lesson's own explanation, then
  *      CONTINUE (owner, 25 Dec 2026: "no more lock in choices. it should give
  *      you feedback when you guess at first"). It used to lock the guess in
  *      and keep the verdict for the end of the lesson. It still does not
@@ -27,11 +27,12 @@
  * question screen's option cards and tiles, and the docked footer with the
  * same keys as the question screen.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { Berry } from "../mascot/Berry";
 import { LOOK_AHEAD } from "../mascot/berryMood";
 import { pathwayNode } from "../demo/pathwayMap";
+import { bounceIn } from "../tabs/pathway/pathFollow";
 import { ChipPress } from "./ChipPress";
 import { ExitMark } from "./chromeIcons";
 import { AnswerTray, TrayWhy } from "./AnswerTray";
@@ -53,11 +54,18 @@ export interface LessonPreviewProps {
   /** START. `guess` is the option the student tapped, or null if they skipped. */
   readonly onStart: (guess: string | null) => void;
   readonly onExit: () => void;
+  /** Switches that leave Learn or the Starter out, for a student who may choose (parts/plan.ts skipOffer). */
+  readonly choose?: ReactNode;
+  /** The start key's words. "Start lesson" unless the choice above changes what starts. */
+  readonly startLabel?: string;
 }
+
+/** How far above his spot he starts, and how far to the right: he leapt off the Start card, which is up there. */
+const DROP = { x: 70, y: -170 } as const;
 
 type Phase = "guess" | "answered" | "intro";
 
-export function LessonPreview({ node, priming, intro, strip, reducedMotion, onStart, onExit }: LessonPreviewProps) {
+export function LessonPreview({ node, priming, intro, strip, reducedMotion, onStart, onExit, choose, startLabel = "Start lesson" }: LessonPreviewProps) {
   const title = pathwayNode(node)?.title ?? "";
   const guess = priming === null ? null : guessFor(node);
 
@@ -72,6 +80,22 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
 
   const stageRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLButtonElement>(null);
+  const bloomRef = useRef<HTMLSpanElement>(null);
+
+  // He drops in and bounces to his place, and his bubble opens as he lands
+  // (preview.css). He used to blink into an empty page, tiny, for a moment
+  // before anything else was there. Once, when the screen opens.
+  useLayoutEffect(() => {
+    const el = bloomRef.current;
+    if (reducedMotion || el === null || typeof el.animate !== "function") return undefined;
+    const frames = bounceIn(DROP, { x: 0, y: 0 });
+    const total = frames.at(-1)!.ms;
+    const run = el.animate(
+      frames.map((f) => ({ offset: f.ms / total, transform: `translate(${f.x}px, ${f.y}px) scale(${f.sx}, ${f.sy})` })),
+      { duration: total, easing: "linear" },
+    );
+    return () => run.cancel();
+  }, []);
 
   // The "more below" cue: re-measured on scroll, on resize and on each phase.
   // Only for a real amount: a cue over the last 30px reads as clutter.
@@ -122,7 +146,9 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
         <section className="lesson-preview__body" aria-labelledby="lesson-preview-idea">
           <div className="lesson-preview__coach">
             {/* While he is talking he looks at the student and stays there; he still blinks (owner, 17 Dec). */}
+            <span ref={bloomRef} className="lesson-preview__bloom">
             <Berry mood={payoff?.right === true ? "cheer" : "curious"} behaviour="idle" lookAt={LOOK_AHEAD} vivid={phase === "answered" ? "nod" : undefined} sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
+            </span>
             <div className="lesson-preview__bubble">
               {/* r3 (critic r2): on the intro the lesson's name is the heading, not small grey text. */}
               {phase === "intro" ? (
@@ -154,16 +180,14 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
                 locked={phase === "answered"}
                 checked={phase === "answered"}
                 showVisual
-                onPick={(id) => {
-                  setPicked(id);
-                  setPhase("answered");
-                }}
+                onPick={setPicked}
               />
             </section>
           ) : null}
 
           {phase === "intro" ? (
             <section className="lesson-intro" aria-label="About this lesson">
+              {choose}
               {intro.pic === undefined ? null : <IntroScheme node={node} pic={intro.pic} />}
               <div className="lesson-intro__part">
                 <h3 id="lesson-intro-learn" className="lesson-preview__label">
@@ -238,11 +262,14 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
             <ChipPress variant="quiet" className="primer-foot__skip" onClick={() => setPhase("intro")}>
               Skip
             </ChipPress>
+            <ChipPress className="mcq-hint__check" disabled={picked === null} onClick={() => setPhase("answered")}>
+              Check
+            </ChipPress>
           </div>
         ) : (
           <div className="mx-auto w-full max-w-[33rem]">
             <ChipPress ref={startRef} className="w-full" data-track="lesson.preview_start" data-cta onClick={() => onStart(picked)}>
-              Start lesson
+              {startLabel}
             </ChipPress>
           </div>
         )}

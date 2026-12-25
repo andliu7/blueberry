@@ -1,0 +1,54 @@
+/* The section flashcards popup (SectionCardsSheet.tsx) and the key that opens it.
+   The sheet itself is charge.css's; only what is inside it is here. */
+.section-cards {
+  align-items: stretch;
+  gap: 0.6rem;
+  text-align: left;
+}
+.section-cards__eyebrow,
+.section-cards__sub,
+.section-cards__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.section-cards__eyebrow {
+  font-size: 0.8125rem;
+  color: var(--bb-primary-ink);
+}
+.section-cards__sub {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  color: var(--bb-foreground);
+}
+.section-cards__list {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 6rem;
+  max-height: 38dvh;
+  margin: 0;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.section-cards__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.section-cards__name {
+  font-size: 0.9375rem;
+  color: var(--bb-foreground);
+}
+.section-cards__idea {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--bb-muted-foreground);
+}
+.section-cards__keys {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}

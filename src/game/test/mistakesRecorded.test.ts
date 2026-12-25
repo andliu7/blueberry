@@ -14,6 +14,7 @@
  * The pure tests pin the helpers; the two mounted tests play the real runner
  * over a real (jsdom) localStorage and read the bank before any ending.
  */
+import { asksForCarbons } from "../beats/mcq/carbonPick";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -164,7 +165,10 @@ describe("the runners save a miss before the lesson ends", () => {
     const beat = mcqs.find((one) => host.textContent?.includes(one.prompt) === true);
     expect(beat, `a multiple-choice question on screen: ${(host.textContent ?? "").slice(0, 300)}`).toBeDefined();
     const wrong = beat!.options.find((option) => option.id !== beat!.correctOptionId)!;
-    await press(wrong.text);
+    // "Pick the carbons" is answered on the drawing: one carbon is never the whole set, so it is a miss.
+    if (asksForCarbons(beat!)) await press("Carbon 1");
+    else await press(wrong.text);
+    await press("check");
     await settle(() => banked().includes(beat!.id));
     return beat!.id;
   }
@@ -193,11 +197,13 @@ describe("the runners save a miss before the lesson ends", () => {
     // The meet question cannot fail ("First tries don't count"), so any pick then Continue.
     await settle(() => buttons("Ring B").length > 0);
     await press("Ring B");
+    await press("check");
     await press("continue");
-    // The first graded question: a wrong number chip submits on the tap.
+    // The first graded question: a wrong number chip, then Check.
     await settle(() => host.textContent?.includes(ringSize!.prompt) === true);
     const wrong = ringSize!.options.find((option) => option.id !== ringSize!.correctOptionId)!;
     await press(wrong.text);
+    await press("check");
     await settle(() => banked().includes("u13-hc-ringsize"));
     expect(banked()).toContain("mcq:u13-hc-ringsize");
   }, 40_000);

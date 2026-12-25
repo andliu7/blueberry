@@ -16,9 +16,16 @@ import { Suspense, lazy, useState, type ReactNode } from "react";
 
 import { U1_POOLS, U1_SHOWN } from "../../content/u1";
 import type { PoolEntry } from "../../content/u1/types";
+import { useBerryReactions } from "../../mascot/useBerryReactions";
 import { AnswerTray, firstSentence } from "../AnswerTray";
+import { BloomVerdictBerry, bloomLookForNode } from "../BloomVerdictBerry";
 import { ChipPress } from "../ChipPress";
+import { CarbonPickCard } from "../mcq/CarbonPickCard";
+import { carbonPick, carbonWords, optionForCarbons, toggleCarbon } from "../mcq/carbonPick";
+import { mcqVisualFor } from "../mcq/mcqFigures";
 import { McqVisualCard } from "../mcq/McqVisualCard";
+import { hiddenAdvice } from "../mcq/hint";
+import { HintMark } from "../mcq/HintMark";
 import { GuessOptions, halogenSubscripts } from "../primerParts";
 import { sayWhyBeatFor } from "../sayWhy";
 import type { McqBeat } from "../types";
@@ -53,7 +60,12 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
   const [picked, setPicked] = useState<string | null>(null);
   /** Wrong options already tried in this step. */
   const [tried, setTried] = useState<readonly string[]>([]);
+  /** The carbons tapped so far, on a step that asks for them (mcq/carbonPick.ts). */
+  const [tapped, setTapped] = useState<readonly number[]>([]);
   const [hintsShown, setHintsShown] = useState(0);
+  // Bloom stands in the answer panel here too, so a right or wrong warm-up gets the same reaction as Practice.
+  const bloom = useBerryReactions(reducedMotion, "leanIn");
+  const look = bloomLookForNode(node);
   const [hintPressed, setHintPressed] = useState(false);
 
   const step = steps[at];
@@ -70,6 +82,11 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     );
   }
 
+  const visual = mcqVisualFor(beat.id);
+  const carbons = carbonPick(beat, visual);
+  // One name per try: the option, or on a carbons step the exact set, so a different set can always be checked.
+  const tryKey = carbons === null ? picked : tapped.length === 0 ? null : carbonWords(tapped);
+
   const hints = step.hints.filter((hint): hint is string => typeof hint === "string");
   const next = () => {
     if (last) {
@@ -79,6 +96,7 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     setAt(at + 1);
     setPhase("ask");
     setPicked(null);
+    setTapped([]);
     setTried([]);
     setHintsShown(0);
     setHintPressed(false);
@@ -90,28 +108,35 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     else if (last && tried.length > 0) setPhase("takeaway");
     else next();
   };
-  // One tap is the answer (owner, 25 Dec 2026): it grades here, with no Check press.
-  const answer = (id: string) => {
-    setPicked(id);
+  // Check grades the pick (owner, 25 Dec 2026: select, think, then check).
+  const check = () => {
+    const id = picked;
+    if (id === null || tryKey === null || phase !== "ask" || tried.includes(tryKey)) return;
     if (id === beat.correctOptionId) {
       onStep(tried.length === 0 && !hintPressed);
+      bloom.react("correct");
       setPhase("right");
       return;
     }
     onLost("miss");
+    bloom.react(tried.length === 0 ? "wrong" : "wrongAgain");
     // A wrong pick in the Starter is a real miss, so it is saved to Mistakes
     // now, once per step (15 Dec: Unit 1 lessons saved none at all).
     if (entry !== undefined && tried.length === 0) recordNewMisses([missedFromPoolEntry(entry, node)], new Set());
-    setTried([...tried, id]);
+    setTried([...tried, tryKey]);
     setHintsShown(Math.min(hints.length, Math.max(hintsShown, tried.length + 1)));
     setPhase("wrong");
   };
+  // The flashlight: one per step. It shows the question's own advice line, or the step's first hint.
+  const advice = hiddenAdvice(beat);
+  const hintSpent = hintPressed || (advice === null && hintsShown >= hints.length);
   const showHint = () => {
-    if (hintsShown >= hints.length) return;
+    if (hintSpent) return;
     onLost("hint");
     setHintPressed(true);
-    setHintsShown(hintsShown + 1);
+    if (advice === null) setHintsShown(hintsShown + 1);
   };
+  const shownHints = [...(hintPressed && advice !== null ? [advice] : []), ...hints.slice(0, hintsShown)];
 
   if (phase === "why" && sayWhy !== null) {
     return (
@@ -143,7 +168,9 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     );
   }
 
-  const pickedText = beat.options.find((option) => option.id === tried[tried.length - 1])?.text ?? "";
+  const lastTry = tried[tried.length - 1] ?? "";
+  const pickedText = carbons !== null ? lastTry : (beat.options.find((option) => option.id === lastTry)?.text ?? "");
+  const mascot = <BloomVerdictBerry bloom={bloom} state={look.state} costume={look.costume} reducedMotion={reducedMotion} />;
   const why = firstSentence(entry.explanation).first;
   // What the right answer looks like when it happens (generated, content/u1 U1_SHOWN), when the question has one.
   const shown = U1_SHOWN[entry.id] ?? null;
@@ -155,16 +182,20 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
         title="Not yet"
         actionLabel="Try again"
         onAction={() => {
-          setPicked(null);
+          // The right carbons stay tapped, so the next try starts from what was right.
+          const kept = carbons === null ? [] : tapped.filter((n) => carbons.answer.includes(n));
+          setTapped(kept);
+          setPicked(carbons === null ? null : optionForCarbons(beat, carbons.spots, kept));
           setPhase("ask");
         }}
+        mascot={mascot}
       >
         <p>
           You picked "{pickedText}". {hints[Math.min(tried.length, hints.length) - 1] ?? ""}
         </p>
       </AnswerTray>
     ) : phase === "right" ? (
-      <AnswerTray tone="right" title="Yes" actionLabel="Continue" onAction={afterRight}>
+      <AnswerTray tone="right" title="Yes" actionLabel="Continue" onAction={afterRight} mascot={mascot}>
         <p>{why}</p>
         {shown !== null ? (
           <div className="parts-shown">
@@ -190,12 +221,16 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
                     variant="quiet"
                     block={false}
                     className="mcq-hint__key"
-                    aria-label={hintsShown >= hints.length ? "No more hints" : "Hint. Using one loses the flawless bonus"}
-                    aria-disabled={hintsShown >= hints.length || undefined}
-                    data-used={hintsShown >= hints.length ? "true" : undefined}
+                    aria-label={hintSpent ? "Hint used" : "Hint. Using one loses the flawless bonus"}
+                    aria-disabled={hintSpent || undefined}
+                    data-used={hintSpent ? "true" : undefined}
                     onClick={showHint}
                   >
-                    Hint
+                    <HintMark lit={hintSpent} />
+                    {hintSpent ? "Used" : "Hint"}
+                  </ChipPress>
+                  <ChipPress className="mcq-hint__check" disabled={picked === null || tryKey === null || tried.includes(tryKey)} onClick={check}>
+                    Check
                   </ChipPress>
                 </div>
               ),
@@ -206,10 +241,10 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
           Starter, step {at + 1} of {steps.length}
         </p>
         <h2 className="primer-guess__q">{halogenSubscripts(beat.prompt)}</h2>
-        {beat.brief !== undefined ? <p className="parts-brief">{beat.brief}</p> : null}
-        {hintsShown > 0 ? (
+        {beat.brief !== undefined && advice === null ? <p className="parts-brief">{beat.brief}</p> : null}
+        {shownHints.length > 0 ? (
           <ul className="parts-hints" aria-label="Hints" aria-live="polite">
-            {hints.slice(0, hintsShown).map((hint) => (
+            {shownHints.map((hint) => (
               <li key={hint}>
                 <span className="parts-hints__tag">Hint</span>
                 <span>{hint}</span>
@@ -217,17 +252,40 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
             ))}
           </ul>
         ) : null}
-        <GuessOptions
-          questionId={beat.id}
-          options={beat.options}
-          correctOptionId={beat.correctOptionId}
-          picked={picked}
-          locked={phase !== "ask"}
-          checked={phase === "right"}
-          showVisual
-          missed={tried}
-          onPick={answer}
-        />
+        {carbons !== null && visual !== null && visual.kind === "structure" ? (
+          <>
+            <p className="atom-label" role="status">
+              {tapped.length === 0 ? "Tap every one that fits" : carbonWords(tapped)}
+            </p>
+            <CarbonPickCard
+              figure={visual.figure}
+              name={visual.name}
+              pick={carbons}
+              tapped={tapped}
+              phase={phase === "right" ? "graded" : phase === "wrong" ? "missed" : "asking"}
+              onTap={(carbon) => {
+                const set = toggleCarbon(tapped, carbon);
+                setTapped(set);
+                setPicked(optionForCarbons(beat, carbons.spots, set));
+              }}
+              drawKey={beat.id}
+              reducedMotion={reducedMotion}
+              label="Your guess"
+            />
+          </>
+        ) : (
+          <GuessOptions
+            questionId={beat.id}
+            options={beat.options}
+            correctOptionId={beat.correctOptionId}
+            picked={picked}
+            locked={phase !== "ask"}
+            checked={phase === "right"}
+            showVisual
+            missed={tried}
+            onPick={setPicked}
+          />
+        )}
       </PartsFrame>
   );
 }

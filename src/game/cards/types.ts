@@ -364,6 +364,13 @@ export interface Deck {
   readonly title: string;
   readonly kind: "lesson" | "personal" | "dat";
   readonly cardIds: readonly CardId[];
+  /**
+   * The student put this deck in their plan (owner, 25 Dec: "flashcards
+   * shouldn't be "due" unless a user actually makes it a part of their plan").
+   * Only a deck with this set has due cards. Absent means no, so saving a card,
+   * browsing a deck or using Learn never starts a debt by itself.
+   */
+  readonly inPlan?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -501,6 +508,8 @@ export interface DeckSource {
    */
   setSuspended(cardId: CardId, suspended: boolean): void;
   createDeck(deck: Deck): void;
+  /** Put a deck in the student's plan, or take it out. Taking it out keeps every card's schedule. */
+  setInPlan(deckId: DeckId, inPlan: boolean): void;
   /** The import path. Cards carrying a known externalId update rather than duplicate. */
   importCards(deckId: DeckId, cards: readonly Card[]): void;
   removeCard(cardId: CardId): void;
@@ -523,6 +532,23 @@ export function cardsIn(snapshot: DeckSnapshot, deckId: DeckId): readonly Card[]
   return cards;
 }
 
+const plannedCache = new WeakMap<DeckSnapshot, ReadonlySet<CardId>>();
+
+/** Every card in a deck the student put in their plan. Nothing else can be due. */
+export function plannedCards(snapshot: DeckSnapshot): ReadonlySet<CardId> {
+  const held = plannedCache.get(snapshot);
+  if (held !== undefined) return held;
+  const ids = new Set(Object.values(snapshot.decks).flatMap((deck) => (deck.inPlan === true ? deck.cardIds : [])));
+  plannedCache.set(snapshot, ids);
+  return ids;
+}
+
+/** The schedules of planned cards only, for a surface that counts from `review` itself. */
+export function plannedReview(snapshot: DeckSnapshot): DeckSnapshot["review"] {
+  const planned = plannedCards(snapshot);
+  return Object.fromEntries(Object.entries(snapshot.review).filter(([id]) => planned.has(id)));
+}
+
 /**
  * How many cards in this deck are due. What the deck icon's badge shows.
  * Suspended cards are not counted: a number that includes cards the student
@@ -530,7 +556,9 @@ export function cardsIn(snapshot: DeckSnapshot, deckId: DeckId): readonly Card[]
  */
 export function dueInDeck(snapshot: DeckSnapshot, deckId: DeckId, now: Date): number {
   let count = 0;
+  const planned = plannedCards(snapshot);
   for (const card of cardsIn(snapshot, deckId)) {
+    if (!planned.has(card.id)) continue;
     const state = snapshot.review[card.id];
     if (state !== undefined && isDue(state, now) && !isSuspended(state)) count += 1;
   }
@@ -539,8 +567,9 @@ export function dueInDeck(snapshot: DeckSnapshot, deckId: DeckId, now: Date): nu
 
 /** Every due card across every deck, soonest due first. Suspended cards skip. */
 export function dueEverywhere(snapshot: DeckSnapshot, now: Date): readonly Card[] {
+  const planned = plannedCards(snapshot);
   const states = Object.values(snapshot.review).filter(
-    (state) => isDue(state, now) && !isSuspended(state),
+    (state) => planned.has(state.cardId) && isDue(state, now) && !isSuspended(state),
   );
   states.sort((a, b) => Date.parse(a.dueAt) - Date.parse(b.dueAt));
   const cards: Card[] = [];

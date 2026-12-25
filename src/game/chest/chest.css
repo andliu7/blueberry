@@ -80,6 +80,7 @@
 }
 .chest-inv__line {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }

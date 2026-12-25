@@ -45,6 +45,7 @@
  * NO WALL CLOCK, no state, no React. Pure data and two pure functions.
  */
 
+import { inked, inkPoints, textWidth } from "./houseStyle";
 import { withStereoRule } from "./stereoRule";
 
 /* ------------------------------------------------------------------ */
@@ -170,9 +171,10 @@ export interface FigureRing {
 
 /**
  * A curved electron-pushing arrow (ADDED 3 Nov, Unit 1 review suggestion 9):
- * a quadratic curve from (x1, y1), the electrons' start, bowed through the
- * control point (cx, cy), with its head at (x2, y2), where they go. Only the
- * generators write one, from the bond orders RDKit gives the two contributors.
+ * from (x1, y1), the atom or the middle of the pi bond whose electrons move, to
+ * (x2, y2), the atom or bond that gets them. Only the generators write one, from
+ * the bond orders RDKit gives the two contributors. houseStyle.ts decides how it
+ * bends and where it stops; (cx, cy) is the bow it falls back on.
  */
 export interface FigureCurve {
   readonly x1: number;
@@ -206,7 +208,7 @@ export type StereoShape =
   | { readonly kind: "wedge"; readonly points: readonly (readonly [number, number])[] }
   | { readonly kind: "hash"; readonly rungs: readonly (readonly [number, number, number, number])[] };
 
-export function stereoShape(bond: FigureBond & { readonly stereo: "wedge" | "hash" }): StereoShape {
+export function stereoShape(bond: FigureBond & { readonly stereo: "wedge" | "hash" }, half: number = WEDGE_HALF): StereoShape {
   const { x1, y1, x2, y2 } = bond;
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -218,8 +220,8 @@ export function stereoShape(bond: FigureBond & { readonly stereo: "wedge" | "has
       kind: "wedge",
       points: [
         [x1, y1],
-        [x2 + nx * WEDGE_HALF, y2 + ny * WEDGE_HALF],
-        [x2 - nx * WEDGE_HALF, y2 - ny * WEDGE_HALF],
+        [x2 + nx * half, y2 + ny * half],
+        [x2 - nx * half, y2 - ny * half],
       ],
     };
   }
@@ -228,7 +230,7 @@ export function stereoShape(bond: FigureBond & { readonly stereo: "wedge" | "has
     rungs: HASH_STEPS.map((t) => {
       const cx = x1 + dx * t;
       const cy = y1 + dy * t;
-      const w = WEDGE_HALF * t;
+      const w = half * t;
       return [cx + nx * w, cy + ny * w, cx - nx * w, cy - ny * w] as const;
     }),
   };
@@ -257,7 +259,8 @@ const MAX_RING = 18;
  * Returns 1 or -1 along the bond's left normal (-dy, dx), or 0 for "centre
  * both lines on the axis", which stays the drawing for a bond with nothing on
  * either side (ethene, CO2) or the same on both (a ketone's or an ester's
- * C=O, isobutylene), because that is how the textbook draws those too.
+ * C=O, isobutylene), because that is how the textbook draws those too. The one
+ * exception, a pull from both ends (trans-2-butene), is settled in houseStyle.ts.
  *
  * The figure is plain line segments, so atoms are found by matching bond
  * ends. 1. A bond in a ring (a path of other bonds joins its two ends) takes
@@ -328,26 +331,6 @@ export function doubleBondSide(bonds: readonly BondLine[], index: number): 1 | -
   return vote > 0 ? 1 : vote < 0 ? -1 : 0;
 }
 
-/**
- * Whether each end of a bond, (x1, y1) then (x2, y2), meets another bond.
- * A double bond's shorter line is trimmed hard only where it would run into a
- * neighbour; at a free end (propene's CH2, or the O of a C=O, whose bond
- * already stops short of the letter) it runs nearly to the end, or a short
- * C=O keeps only a stub of its second line.
- */
-export function bondEndsJoined(bonds: readonly BondLine[], index: number): readonly [boolean, boolean] {
-  const bond = bonds[index];
-  if (bond === undefined) return [false, false];
-  const joined = (x: number, y: number) =>
-    bonds.some(
-      (other, i) =>
-        i !== index &&
-        other.arrow !== true &&
-        (Math.hypot(other.x1 - x, other.y1 - y) < SAME_ATOM || Math.hypot(other.x2 - x, other.y2 - y) < SAME_ATOM),
-    );
-  return [joined(bond.x1, bond.y1), joined(bond.x2, bond.y2)];
-}
-
 /** The one viewBox every figure is drawn in. */
 export const FIGURE_WIDTH = 120;
 export const FIGURE_HEIGHT = 84;
@@ -387,6 +370,7 @@ const FIT_MIN_H = FIGURE_HEIGHT / 2;
 function inkBounds(drawn: Figure): { left: number; top: number; right: number; bottom: number } | null {
   // Measure the figure as StructureFigure.tsx draws it, after the stereo rule (stereoRule.ts) has moved any H off a wedge.
   const figure = withStereoRule(drawn);
+  const ink = inked(drawn);
   let left = Infinity;
   let top = Infinity;
   let right = -Infinity;
@@ -402,14 +386,15 @@ function inkBounds(drawn: Figure): { left: number; top: number; right: number; b
   }
   for (const ring of figure.rings ?? []) take(ring.x - ring.r, ring.y - ring.r, ring.x + ring.r, ring.y + ring.r);
   // A curve never reaches its control point; its midpoint is the furthest it bows.
-  for (const c of figure.curves ?? []) {
+  for (const [x, y] of ink === null ? [] : inkPoints(ink)) take(x, y, x, y);
+  for (const c of ink === null ? (figure.curves ?? []) : []) {
     const mx = 0.25 * c.x1 + 0.5 * c.cx + 0.25 * c.x2;
     const my = 0.25 * c.y1 + 0.5 * c.cy + 0.25 * c.y2;
     take(Math.min(c.x1, c.x2, mx), Math.min(c.y1, c.y2, my), Math.max(c.x1, c.x2, mx), Math.max(c.y1, c.y2, my));
   }
-  for (const label of figure.labels ?? []) {
+  for (const label of ink?.labels ?? figure.labels ?? []) {
     const size = label.size ?? 15;
-    const width = formulaRuns(label.t).reduce((sum, run) => sum + run.text.length * 0.6 * size * (run.level === 0 ? 1 : 0.68), 0);
+    const width = ink !== null ? textWidth(label.t, size) : formulaRuns(label.t).reduce((sum, run) => sum + run.text.length * 0.6 * size * (run.level === 0 ? 1 : 0.68), 0);
     const start = label.anchor === "start" ? label.x : label.anchor === "end" ? label.x - width : label.x - width / 2;
     // The text sits on its baseline: cap height above, a little descent below.
     take(start, label.y - size * 0.8, start + width, label.y + size * 0.25);

@@ -46,6 +46,7 @@ export const MOLECULE_CARDS: Readonly<Record<string, Readonly<Record<string, Car
   "u0-pv-u14": { glycine: "a", alanine: "b" },
   "u0-prime-ch4": { hcl: "a", water: "b" },
   "u1-cat-major": { sec: "a", pri: "b" },
+  "u1-cat-allyl-vs-2": { crotyl: "a", ipr: "b" },
   "u1-cat-3allyl-vs-3": { allyl: "a", tbu: "b" },
   "u1-cat-tbu-vs-allyl": { tbu: "a", allyl: "b" },
   "u1-ani-flip": { tbu: "a", me: "b" },
@@ -171,6 +172,37 @@ export function cardCaption(card: NamedFigure, text: string, index: number, show
   const name = card.name !== undefined && card.name.length > 1 ? card.name : null;
   return showName ? (name ?? text) : String.fromCharCode(65 + index);
 }
+
+/**
+ * PICK BOTH WHEN THEY ARE EQUAL (owner, 25 Dec 2026). When a question draws
+ * exactly two molecules and its one answer in words says they are the same
+ * ("They tie", "Both of them"), the student picks both cards instead of
+ * reading a third option. This returns that word option's id, or null when the
+ * question is not of that shape ("Neither" stays a row of its own).
+ */
+export function bothOptionId(options: readonly { readonly id: string; readonly text: string }[], drawn: OptionCards | null): string | null {
+  if (drawn === null) return null;
+  const words = options.filter((option) => drawn.cards[option.id] === undefined);
+  if (words.length !== 1 || options.length !== 3) return null;
+  return /^(neither|none)\b/i.test(words[0]!.text) ? null : words[0]!.id;
+}
+
+/** Whether a card shows as picked: it is the pick, or the pick is "both". */
+export function cardPicked(cardId: string, selectedId: string | null, both: string | null): boolean {
+  return selectedId === cardId || (both !== null && selectedId === both);
+}
+
+/**
+ * The answer after a tap on one of the two cards. Each card switches on and
+ * off by itself: both on is the "both" answer, both off is no answer (null).
+ */
+export function afterCardTap(tapped: string, selectedId: string | null, both: string, cards: readonly string[]): string | null {
+  const on = cards.filter((id) => (id === tapped) !== cardPicked(id, selectedId, both));
+  return on.length === 0 ? null : on.length === 1 ? on[0]! : both;
+}
+
+/** Said under a question whose two cards can both be picked. */
+export const PICK_BOTH_LINE = "Pick both if they are equal.";
 
 /** The answer cards for a question, or null when its answers are words. */
 export function mcqOptionCards(beatId: string, optionIds: readonly string[]): OptionCards | null {

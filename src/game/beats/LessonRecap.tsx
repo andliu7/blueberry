@@ -71,9 +71,9 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
   // Whether the revisit can run at all: a prediction was made and it is one of the guess's options.
   const canRevisit = picked !== null && revisitVerdict(node, picked, true) !== null;
   const [phase, setPhase] = useState<Phase>(canRevisit ? "guess" : "map");
-  // The student's yes or no, null until they tap one. The tap marks it.
+  // The student's yes or no, null until they tap one. Check marks it.
   const [agree, setAgree] = useState<boolean | null>(null);
-  const checked = agree !== null;
+  const [checked, setChecked] = useState(false);
   const tapGuard = useTapGuard();
   const [built, setBuilt] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -83,7 +83,7 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
     stageRef.current?.scrollTo({ top: 0 });
   }, [phase]);
 
-  const verdict = picked !== null && agree !== null ? revisitVerdict(node, picked, agree) : null;
+  const verdict = picked !== null && agree !== null && checked ? revisitVerdict(node, picked, agree) : null;
 
   // Before the tap only the student's own prediction is shown, unmarked, so
   // "Still agree?" is a real question. After it, their pick and the answer
@@ -224,10 +224,15 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
         </AnswerTray>
       ) : (
         <div className="lesson-end__foot beat-action-bar foot-bleed pb-safe shrink-0 border-t-2 border-bb-border bg-bb-card px-4 pt-3 pb-3 md:px-6">
-          <div className="mx-auto w-full max-w-xl">
-            <ChipPress variant="quiet" className="w-full" onClick={phase === "guess" ? () => setPhase("map") : onDone}>
+          <div className="primer-foot mx-auto flex w-full max-w-xl gap-3">
+            <ChipPress variant="quiet" className={phase === "guess" ? "primer-foot__skip" : "w-full"} onClick={phase === "guess" ? () => setPhase("map") : onDone}>
               Skip
             </ChipPress>
+            {phase === "guess" ? (
+              <ChipPress className="mcq-hint__check" disabled={agree === null} onClick={() => setChecked(true)}>
+                Check
+              </ChipPress>
+            ) : null}
           </div>
         </div>
       )}

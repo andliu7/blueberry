@@ -26,8 +26,8 @@
 .elx-vial[data-tier="empty"] .elx-level { visibility: hidden; }
 .elx-vial[data-motion="still"] .elx-level { transition: none; }
 .elx-vial[data-motion="still"] .elx-roll, .elx-vial[data-motion="still"] .elx-roll-back, .elx-vial[data-motion="still"] .elx-bubble { animation: none; }
-.elx-count { font-weight: 900; font-size: 1.7rem; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 var(--elx-ink); }
-.elx-count span { color: var(--elx-hi); font-weight: 800; font-size: 1.2rem; }
+.elx-count { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 var(--elx-ink); }
+.elx-count span { color: var(--elx-hi); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
 @keyframes elx-roll { to { transform: translateX(-80px); } }
 @keyframes elx-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(-60px); opacity: 0; } }
 
@@ -52,7 +52,8 @@
 .elx-bar[data-motion="still"] .elx-bar-fill { transition: none; }
 .elx-bar[data-motion="still"] .elx-bar-fill::after { animation: none; display: none; }
 .elx-bar-num {
-  position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 1.3rem;
+  position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display);
+ font-weight: 900; font-size: 1.3rem;
   color: #fff; -webkit-text-stroke: 5px var(--elx-ink); paint-order: stroke fill;
   font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
 }
@@ -96,7 +97,7 @@
 }
 :is(.elx-stage, .elx-sheet-elixir)[data-motion="still"] .elx-bloom[data-tired="yes"]::after, .elx-bloom[data-tired="yes"][data-still]::after { animation: none; }
 @keyframes elx-sweat { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
-.elx-zzz { position: absolute; top: 0; right: -6px; font-weight: 900; font-size: 1.9rem; color: #fff; text-shadow: 0 2px 0 #060e2c, 0 0 10px #92a8ff; pointer-events: none; }
+.elx-zzz { position: absolute; top: 0; right: -6px; font-family: var(--font-display); font-weight: 900; font-size: 1.9rem; color: #fff; text-shadow: 0 2px 0 #060e2c, 0 0 10px #92a8ff; pointer-events: none; }
 .elx-zzz i { position: absolute; font-style: normal; opacity: 0; animation: elx-z 3s ease-in-out infinite; }
 .elx-zzz i:nth-child(2) { animation-delay: 1s; }
 .elx-zzz i:nth-child(3) { animation-delay: 2s; }
@@ -140,6 +141,7 @@
 @keyframes elx-flash { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
 
 .elx-gain { position: absolute; left: 50%; top: 42%; margin: 0; pointer-events: none; opacity: 0; transform: translate(-50%, 0);
+  font-family: var(--font-display);
   font-weight: 900; font-size: 4rem; line-height: 1; color: #fff; -webkit-text-stroke: 9px var(--elx-ink); paint-order: stroke fill;
   text-shadow: 0 0 30px var(--elx-1); font-variant-numeric: tabular-nums; z-index: 3; }
 :is(.elx-stage, .elx-sheet-elixir)[data-phase="drinking"] .elx-gain { animation: elx-gain 1.8s cubic-bezier(0.2, 1.2, 0.3, 1) 0.8s 1 both; }
@@ -161,14 +163,15 @@
 
 .elx-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .elx-btn {
-  min-height: 48px; padding: 0 22px; border-radius: 16px; font-weight: 800; border: 2px solid var(--elx-line);
+  min-height: 48px; padding: 0 22px; border-radius: 16px; font-family: var(--font-display);
+ font-weight: 800; border: 2px solid var(--elx-line);
   background: var(--elx-1); color: #fff; box-shadow: 0 4px 0 var(--elx-edge); cursor: pointer;
   text-shadow: 0 1px 0 var(--elx-ink);
 }
 .elx-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--elx-edge); }
 .elx-btn[data-quiet] { background: #fff; color: #131e63; text-shadow: none; }
 .elx-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.elx-note { margin: 0; min-height: 1.6em; text-align: center; max-width: 36ch; color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.4; text-shadow: 0 1px 0 rgba(6, 14, 44, 0.7); }
+.elx-note { margin: 0; min-height: 1.6em; text-align: center; max-width: 36ch; color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.4; text-shadow: 0 1px 0 rgba(6, 14, 44, 0.7); }
 
 /* Compact bar: sheets and small headers. */
 .elx-bar--compact { width: 100%; }

@@ -1,14 +1,12 @@
 // @vitest-environment jsdom
 
 /**
- * The lesson-complete diamond catch when the diamond count lands AFTER the
- * beat mounted (BloomLessonComplete.tsx; BeatRunner passes `banked`, which is
- * null until the store's receipt arrives). Before 25 Oct the face beats were
- * scheduled once at mount, so a late count drew the diamond but Bloom never
- * went wide-eyed or bounced for it.
+ * The lesson-end tiles when the numbers land AFTER the screen mounted
+ * (StatTiles.tsx; BeatRunner passes `banked`, which is null until the store's
+ * receipt arrives). A tile must wait empty rather than show a wrong 0, then
+ * count up when the number comes, and Bloom's beats must not wait for it.
  *
- * Berry is stubbed to a probe that records the behaviour it was handed, since
- * the explicit cheer mood hides the behaviour from the DOM.
+ * Berry is stubbed to a probe that records the behaviour it was handed.
  */
 
 import { act, createElement } from "react";
@@ -23,15 +21,16 @@ vi.mock("../mascot/Berry", () => ({
   },
 }));
 
+import { LESSON_COMPLETE } from "../mascot/bloomMotion";
 import { BloomLessonComplete } from "../mascot/progression/BloomLessonComplete";
-import { LESSON_CATCH_START_MS, catchBeats } from "../mascot/progression/progression";
+import { wrapReport } from "../mascot/transitions/lessonBeats";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 let root: Root | null = null;
 let container: HTMLElement | null = null;
 beforeEach(() => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "requestAnimationFrame", "cancelAnimationFrame", "performance", "Date"] });
   behaviours.length = 0;
 });
 afterEach(() => {
@@ -42,62 +41,55 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const render = (diamonds: number | null) =>
-  act(() => root!.render(createElement(BloomLessonComplete, { reducedMotion: false, xp: 10, diamonds })));
-
-function mount(diamonds: number | null): void {
+const score = { right: 4, asked: 5 };
+const report = wrapReport({ perfect: false, tries: 0, wrong: 1, hints: 0, score, coinsOpen: 5 });
+const render = (xp: number | null, diamonds: number | null) =>
+  act(() => root!.render(createElement(BloomLessonComplete, { reducedMotion: false, xp, diamonds, title: "Lesson cleared!", report, score })));
+function mount(xp: number | null, diamonds: number | null): void {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
-  render(diamonds);
+  render(xp, diamonds);
 }
-
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
-const last = () => behaviours[behaviours.length - 1];
+const value = (tone: string) => (container!.querySelector(`[data-tone="${tone}"] .stat-tile__value`)?.textContent ?? "").trim();
+const flyers = () => container!.querySelectorAll(".stat-tile__flyer").length;
+const status = () => container!.querySelector('[role="status"]')!.textContent;
 
-describe("BloomLessonComplete diamond catch", () => {
-  it("plays the catch face when the count is there at mount", () => {
-    mount(5);
-    const beats = catchBeats(LESSON_CATCH_START_MS);
-    advance(beats.fallAt);
-    expect(last()).toBe("wideEyed");
-    advance(beats.landAt - beats.fallAt);
-    expect(last()).toBe("bounce");
+describe("the lesson-end tiles and late numbers", () => {
+  it("lands, then cheers, whatever the numbers are doing", () => {
+    mount(null, null);
+    advance(LESSON_COMPLETE.landAtMs);
+    expect(behaviours.at(-1)).toBe("squash");
+    advance(LESSON_COMPLETE.cheerAtMs - LESSON_COMPLETE.landAtMs);
+    expect(behaviours.at(-1)).toBe("celebrate");
   });
 
-  it("plays it when the count arrives after mount, still before the catch's beat", () => {
-    mount(null);
-    advance(300);
-    expect(container!.querySelector(".bloom-catch")).toBeNull();
-    render(5);
-    expect(container!.querySelector(".bloom-catch")).not.toBeNull();
-    const beats = catchBeats(LESSON_CATCH_START_MS);
-    // The catch keeps its usual beat, measured from the screen opening.
-    advance(beats.fallAt - 300 - 1);
-    expect(behaviours).not.toContain("wideEyed");
-    advance(1);
-    expect(last()).toBe("wideEyed");
-    advance(beats.landAt - beats.fallAt);
-    expect(last()).toBe("bounce");
+  it("counts every number up to what was paid by the end", () => {
+    mount(19, 30);
+    expect(value("xp")).toBe("+0");
+    expect(flyers()).toBe(2 * LESSON_COMPLETE.flyers);
+    advance(LESSON_COMPLETE.doneMs);
+    expect([value("xp"), value("coins"), value("score")]).toEqual(["+19", "+30", "80%"]);
   });
 
-  it("plays it at once when the count arrives after the catch's beat has passed", () => {
-    mount(null);
-    advance(LESSON_CATCH_START_MS + 2000);
-    expect(behaviours).not.toContain("wideEyed");
-    render(3);
-    const beats = catchBeats(0);
-    advance(beats.fallAt);
-    expect(last()).toBe("wideEyed");
-    advance(beats.landAt - beats.fallAt);
-    expect(last()).toBe("bounce");
+  it("waits empty, never at a wrong 0, then counts when the number lands late", () => {
+    mount(null, null);
+    advance(LESSON_COMPLETE.doneMs + 1000);
+    expect([value("xp"), value("coins")]).toEqual(["", ""]);
+    expect(flyers()).toBe(0);
+    expect(status()).toBe("");
+    render(19, 30);
+    expect(flyers()).toBe(2 * LESSON_COMPLETE.flyers);
+    advance(LESSON_COMPLETE.flyMs + LESSON_COMPLETE.countUpMs + 50);
+    expect([value("xp"), value("coins")]).toEqual(["+19", "+30"]);
   });
 
-  it("plays no catch when the count arrives as 0", () => {
-    mount(null);
-    render(0);
-    advance(LESSON_CATCH_START_MS + 5000);
-    expect(behaviours).not.toContain("wideEyed");
-    expect(container!.querySelector(".bloom-catch")).toBeNull();
+  it("says it once to a screen reader, with the final numbers and not the counting", () => {
+    mount(19, 30);
+    expect(status()).toBe("Lesson cleared. You got 1 wrong. 19 XP earned. 30 coins earned. 4 of 5 right the first time");
+    const before = status();
+    advance(LESSON_COMPLETE.doneMs);
+    expect(status()).toBe(before);
   });
 });

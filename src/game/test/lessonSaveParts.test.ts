@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { openingStage, stageAfter } from "../beats/parts/plan";
+import { NO_SKIPS, clearAtFor, firstStage, fixedSteps, nextStage, offersStarter, openingStage, skipOffer, stageAfter, startingSkips, stepsPlayed } from "../beats/parts/plan";
 import type { LessonParts } from "../beats/parts/types";
 import { U1_LESSON_PARTS } from "../content/u1/lessonParts";
 import { clearSave, loadParts, saveKey, saveParts, type SaveStorage } from "../resume/lessonSave";
@@ -133,5 +133,55 @@ describe("where a visit opens", () => {
     expect(openingStage(starterFirst, { part: "learn", starterDone: false })).toBe("starter");
     expect(openingStage(starterFirst, { part: "learn", starterDone: true })).toBe("learn");
     expect(openingStage(learnFirst, { part: "learn", starterDone: false })).toBe("learn");
+  });
+});
+
+describe("skipping Learn and the Starter (owner, 25 Dec 2026)", () => {
+  it("offers the choice after a clear or a good run, and never over a lesson left half way", () => {
+    expect(skipOffer({ clearedBefore: false, pace: 0, resuming: false })).toBeNull();
+    expect(skipOffer({ clearedBefore: false, pace: 1, resuming: false })).toBe("earned");
+    expect(skipOffer({ clearedBefore: true, pace: -1, resuming: false })).toBe("finished");
+    expect(skipOffer({ clearedBefore: true, pace: 1, resuming: true })).toBeNull();
+    // A finished lesson opens on Practice; an earned choice starts with everything on.
+    expect(startingSkips("finished")).toEqual({ learn: true, starter: true });
+    expect(startingSkips("earned")).toEqual(NO_SKIPS);
+    expect(startingSkips(null)).toEqual(NO_SKIPS);
+  });
+
+  it("plays only the parts left on, in the lesson's own order", () => {
+    const both = { learn: true, starter: true };
+    for (const row of [starterFirst, learnFirst]) {
+      expect(firstStage(row, both)).toBe("practice");
+      expect(firstStage(row, NO_SKIPS)).toBe(row === learnFirst ? "learn" : "starter");
+      expect(firstStage(row, { learn: true, starter: false })).toBe("starter");
+      expect(nextStage(row, "starter", { learn: true, starter: false })).toBe("practice");
+      expect(firstStage(row, { learn: false, starter: true })).toBe("learn");
+      expect(nextStage(row, "learn", { learn: false, starter: true })).toBe("practice");
+    }
+  });
+
+  it("keeps the first answers for the end screen's score, and drops anything that is not one", () => {
+    const storage = memory();
+    saveParts(storage, NODE, { part: "practice", starterDone: true, flawlessLost: true, hintsUsed: 0, firsts: { step0: "right", step1: "wrong" } });
+    expect(loadParts(storage, NODE)?.firsts).toEqual({ step0: "right", step1: "wrong" });
+    storage.setItem(saveKey(NODE), JSON.stringify({ v: 1, kind: "parts", node: NODE, savedAt: new Date().toISOString(), part: "practice", starterDone: true, flawlessLost: false, hintsUsed: 0, firsts: { step0: "right", step1: 7, x: "perfect" } }));
+    expect(loadParts(storage, NODE)?.firsts).toEqual({ step0: "right" });
+  });
+
+  it("does not pay for a skipped Starter, and remembers the skip in the bookmark", () => {
+    expect(stepsPlayed(starterFirst, false)).toBe(fixedSteps(starterFirst));
+    expect(stepsPlayed(starterFirst, true)).toBe(clearAtFor(starterFirst));
+    const storage = memory();
+    saveParts(storage, NODE, { part: "practice", starterDone: true, flawlessLost: false, hintsUsed: 0, starterSkipped: true });
+    expect(loadParts(storage, NODE)?.starterSkipped).toBe(true);
+  });
+
+  it("offers the Starter once, after the first two answers are both wrong", () => {
+    const run = { starterSkipped: true, offered: false, asked: 2, right: 0 };
+    expect(offersStarter(run)).toBe(true);
+    expect(offersStarter({ ...run, offered: true })).toBe(false);
+    expect(offersStarter({ ...run, asked: 1 })).toBe(false);
+    expect(offersStarter({ ...run, right: 1 })).toBe(false);
+    expect(offersStarter({ ...run, starterSkipped: false })).toBe(false);
   });
 });

@@ -442,6 +442,7 @@ describe("rendered", () => {
           mode = m;
         },
         onLearn: () => {},
+        onPlan: () => {},
         onRemove: () => {},
       });
     // jsdom has neither ResizeObserver nor Element.scrollIntoView.

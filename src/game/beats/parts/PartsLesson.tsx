@@ -20,71 +20,39 @@
  */
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import type { Receipt } from "@blueberry/economy";
+import { DIAMONDS_FLAWLESS, flawlessBonusOpen, type Receipt } from "@blueberry/economy";
 import { hrefForLesson, hrefForTab } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import { ChargeGate } from "../../charge/ChargeGate";
 import type { ChargeGateNode } from "../../charge/chargeGateModel";
-import { economyKindFor, isSectionFinal, pathwayNode } from "../../demo/pathwayMap";
+import { economyKindFor, pathwayNode } from "../../demo/pathwayMap";
 import { CelebrationPage } from "../../lesson/CelebrationPage";
 import type { Celebration } from "../../lesson/celebrations";
 import { daysSince, liveCelebration } from "../../lesson/celebrationLive";
 import { Berry } from "../../mascot/Berry";
-import { costumeForNode } from "../../mascot/berryCostume";
 import { BloomTransition, BloomWait } from "../../mascot/transitions/BloomTransition";
-import { beatForScreen, dailyGoalLine, partWords, retryWords, startWords, wrapReport, type BeatWords } from "../../mascot/transitions/lessonBeats";
-import { BloomLessonComplete } from "../../mascot/progression/BloomLessonComplete";
+import { beatForScreen, partWords, retryWords, scoreOf, type BeatWords, type FirstAnswer } from "../../mascot/transitions/lessonBeats";
 import { browserStorage, clearSave, loadParts, saveParts } from "../../resume/lessonSave";
 import { ChipPress } from "../ChipPress";
 import type { Pace } from "../pace";
 import type { PracticeLesson, PracticeLessonEnd } from "../practice/PracticeRunner";
-import { LearnPart, QuestionPicture } from "./LearnPart";
-import { PartsBar, PartsFrame, Takeaway } from "./PartsFrame";
-import { clearAtFor, fixedSteps, lessonFraction, lessonRule, mixQueue, openingStage, stageAfter, type LessonStage, type MixItem } from "./plan";
+import { LearnPart } from "./LearnPart";
+import { PartsBar, PartsFrame } from "./PartsFrame";
+import { NO_SKIPS, clearAtFor, firstStage, lessonFraction, lessonRule, mixQueue, nextStage, offersStarter, openingStage, stepsPlayed, type LessonStage, type MixItem, type PartSkips } from "./plan";
 import { earlierQuestionFor, nextLessonAfter, partsPool } from "./pool";
 import { StarterPart } from "./StarterPart";
 import type { LessonParts } from "./types";
+import { WrapScreen, type WrapPay } from "./WrapScreen";
 
 const PracticeRunner = lazy(() => import("../practice/PracticeRunner").then((m) => ({ default: m.PracticeRunner })));
 const StreakScreen = lazy(() => import("../../lesson/StreakScreen").then((m) => ({ default: m.StreakScreen })));
-const PaceRow = lazy(() => import("../BeatRunner").then((m) => ({ default: m.PaceRow })));
 
-/** 134 -> "2:14". */
-function clock(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${s < 10 ? "0" : ""}${s}`;
-}
+type Screen = LessonStage | "offerStarter" | "wrap" | "notCleared" | "more" | "streak" | "celebrate";
 
-type Screen = LessonStage | "wrap" | "notCleared" | "more" | "streak" | "celebrate";
-
-interface ClearNote {
-  readonly xp: number;
-  readonly coins: number;
-  /** How long the lesson took, start to clear, in seconds. */
-  readonly seconds: number;
+interface ClearNote extends WrapPay {
   /** The receipt, when this clear made today count for the first time. */
   readonly streak: Receipt | null;
   readonly celebration: Celebration | null;
-  /** Today's XP with this lesson's pay in it, and the student's daily goal, as the store has them after the clear. */
-  readonly xpToday: number;
-  readonly goalXp: number;
-}
-
-/**
- * The line under the receipt on a day still short of the daily goal: "19 of
- * 20 XP today. One more lesson counts today for your streak." A lesson can be
- * cleared and the streak not move (one slip in a Unit 1 lesson pays 19 against
- * a goal of 20), and this is the only place that says why. Nothing is drawn
- * once the goal is met: the streak screen tells that story.
- */
-export function DailyGoalNote({ xpToday, goalXp }: { readonly xpToday: number; readonly goalXp: number }) {
-  const line = dailyGoalLine({ xpToday, goalXp });
-  return line === null ? null : (
-    <p className="parts-end__next" data-daily-goal role="status">
-      {line}
-    </p>
-  );
 }
 
 export interface PartsLessonProps {
@@ -93,21 +61,22 @@ export interface PartsLessonProps {
   readonly pace: Pace;
   readonly reducedMotion: boolean;
   readonly onExit: () => void;
+  /** The parts the student left out on the intro screen (plan.ts skipOffer). */
+  readonly skips?: PartSkips;
 }
 
 /**
  * The lesson with Bloom's in-between beats (mascot/transitions/), round 2:
  *
- *   opens       a 400 ms takeover: a big Bloom over a see-through scrim, the
- *               lesson's name and "Part 1 of 4: Starter". The lesson is already
- *               drawn behind him, and a tap ends it.
+ *   opens       nothing. A big Bloom used to cover the screen for 400 ms, too
+ *               short to read, so it looked like a glitch (owner, 25 Dec 2026).
  *   next part   a cue docked at the top corner: Bloom with the part's number,
  *               "Part 2 of 4: Learn" and what it asks. It never blocks.
  *   fresh try   a cue: "Try 2" and what the new try changes. It never blocks.
  *
  * The words come from lessonBeats.ts, so a test pins them.
  */
-type LessonBeat = { readonly id: "lessonStart" | "nextPart" | "retry"; readonly words: BeatWords; readonly key: number };
+type LessonBeat = { readonly id: "nextPart" | "retry"; readonly words: BeatWords; readonly key: number };
 
 export default function PartsLesson(props: PartsLessonProps) {
   const [beat, setBeat] = useState<LessonBeat | null>(null);
@@ -116,12 +85,7 @@ export default function PartsLesson(props: PartsLessonProps) {
     const was = last.current;
     last.current = screen;
     const stage = screen === "starter" || screen === "learn" || screen === "practice" ? screen : null;
-    if (was === null) {
-      if (stage === null) return;
-      const title = pathwayNode(props.node)?.title ?? null;
-      setBeat({ id: "lessonStart", words: startWords(props.parts, stage, title), key: 0 });
-      return;
-    }
+    if (was === null) return;
     const next = beatForScreen(was, screen);
     if (next === null || stage === null) return;
     const words = next === "retry" ? retryWords(props.parts, tries + 1) : partWords(props.parts, stage);
@@ -137,7 +101,7 @@ export default function PartsLesson(props: PartsLessonProps) {
   );
 }
 
-function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }: PartsLessonProps & { readonly onScreen: (screen: Screen, tries: number) => void }) {
+function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_SKIPS, onScreen }: PartsLessonProps & { readonly onScreen: (screen: Screen, tries: number) => void }) {
   const pool = useMemo(() => partsPool(node), [node]);
   const earlier = useMemo(() => earlierQuestionFor(node), [node]);
   const next = useMemo(() => nextLessonAfter(node), [node]);
@@ -145,13 +109,26 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
   const [mark] = useState(() => loadParts(browserStorage(), node));
 
   const steps = parts.starter.steps.length;
-  const [screen, setScreen] = useState<Screen>(() => openingStage(parts, mark));
-  const [starterDone, setStarterDone] = useState(mark?.starterDone === true);
+  const [screen, setScreen] = useState<Screen>(() => (mark === null ? firstStage(parts, skips) : openingStage(parts, mark)));
+  // A skipped Starter counts as behind them, and the clear pays for the steps they played (plan.ts stepsPlayed).
+  const [starterSkipped, setStarterSkipped] = useState(mark === null ? skips.starter : mark.starterSkipped === true);
+  const starterOffered = useRef(false);
+  const [starterDone, setStarterDone] = useState(mark?.starterDone === true || (mark === null && skips.starter));
   const [starterSteps, setStarterSteps] = useState(mark?.starterDone === true ? steps : 0);
   // Starter steps right on the first pick this visit. A resumed Starter claims none.
   const starterRight = useRef(0);
   const [flawlessLost, setFlawlessLost] = useState(mark?.flawlessLost === true);
   const [hintsUsed, setHintsUsed] = useState(mark?.hintsUsed ?? 0);
+  /**
+   * The first answer to every question so far, for the score on Wrap: "step0"
+   * for a Starter step, the question's id for a Practice one. A later answer to
+   * the same question never improves it. Only a hint can still become a wrong.
+   */
+  const [firsts, setFirsts] = useState<Readonly<Record<string, FirstAnswer>>>(mark?.firsts ?? {});
+  const countFirst = (key: string, answer: FirstAnswer) =>
+    setFirsts((all) => (all[key] === undefined || (all[key] === "hint" && answer === "wrong") ? { ...all, [key]: answer } : all));
+  /** The Starter step on screen, for the key above. */
+  const starterAt = useRef(0);
   /** Which try of Practice this is. Each new try reshuffles the queue. */
   const [tries, setTries] = useState(0);
   /** The idea the last try missed, for the next queue to open on. */
@@ -169,8 +146,8 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
   // clear (the lesson is done then, and the bookmark is removed).
   useEffect(() => {
     if (screen !== "starter" && screen !== "learn" && screen !== "practice" && screen !== "notCleared") return;
-    saveParts(browserStorage(), node, { part: screen === "notCleared" ? "practice" : screen, starterDone, flawlessLost, hintsUsed });
-  }, [screen, starterDone, flawlessLost, hintsUsed, node]);
+    saveParts(browserStorage(), node, { part: screen === "notCleared" ? "practice" : screen, starterDone, flawlessLost, hintsUsed, starterSkipped, firsts });
+  }, [screen, starterDone, flawlessLost, hintsUsed, starterSkipped, firsts, node]);
 
   const items: readonly MixItem[] = useMemo(() => pool.map((entry) => ({ id: entry.id, kind: entry.item.kind })), [pool]);
   const practice: PracticeLesson = useMemo(() => {
@@ -180,11 +157,23 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
       pool: earlier === null ? pool : [...pool, earlier],
       queue,
       rule: lessonRule(parts, queue, items, earlierItem),
-      fixedSteps: fixedSteps(parts),
+      fixedSteps: stepsPlayed(parts, starterSkipped),
       starterRight: starterRight.current,
       flawlessLost,
-      bar: (counted) => <PartsBar parts={parts} current="practice" fraction={lessonFraction(parts, steps, counted)} reducedMotion={reducedMotion} />,
-      onMiss: () => setFlawlessLost(true),
+      bar: (counted) => <PartsBar parts={parts} current="practice" fraction={starterSkipped ? Math.min(1, counted / clearAtFor(parts)) : lessonFraction(parts, steps, counted)} reducedMotion={reducedMotion} />,
+      onMiss: (run) => {
+        setFlawlessLost(true);
+        // Two wrong to open with, and no Starter: offer it. Nothing right is lost, because nothing was right yet.
+        if (offersStarter({ starterSkipped, offered: starterOffered.current, ...run })) {
+          starterOffered.current = true;
+          setScreen("offerStarter");
+        }
+      },
+      onHint: () => {
+        setFlawlessLost(true);
+        setHintsUsed((n) => n + 1);
+      },
+      onAnswer: countFirst,
       onEnd: (end: PracticeLessonEnd) => {
         if (!end.cleared || end.clear === null) {
           setOpenOn(end.missedIdea);
@@ -196,7 +185,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
         const receipt = after.lastReceipt;
         const lastDay = before.economy.streak.lastCountedDay;
         const firstToday = receipt !== null && !before.economy.streak.todayCounted && receipt.streak.counted;
-        const total = fixedSteps(parts);
+        const total = stepsPlayed(parts, starterSkipped);
         setNote({
           xp: receipt === null ? 0 : receipt.xp.reduce((sum, line) => sum + line.amount, 0),
           coins: diamonds,
@@ -204,6 +193,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
           streak: firstToday ? receipt : null,
           xpToday: after.economy.xp.today,
           goalXp: after.economy.xp.goalXp,
+          coinsOpen: flawlessBonusOpen(after.journal, node) ? DIAMONDS_FLAWLESS : 0,
           celebration:
             receipt === null
               ? null
@@ -227,12 +217,12 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
     };
     // flawlessLost is read when the run ends (PracticeRunner reads lesson.flawlessLost then), so a miss must not rebuild the queue.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, pool, earlier, parts, tries, openOn, steps, reducedMotion, node]);
+  }, [items, pool, earlier, parts, tries, openOn, steps, reducedMotion, node, starterSkipped]);
   // The live value, for the run to read at its end without rebuilding the queue.
   const live = useMemo(() => ({ ...practice, flawlessLost }), [practice, flawlessLost]);
 
   const bar = (current: "starter" | "learn" | "practice" | "wrap", done: number, counted = 0) => (
-    <PartsBar parts={parts} current={current} fraction={lessonFraction(parts, done, counted)} reducedMotion={reducedMotion} />
+    <PartsBar parts={parts} current={current} fraction={starterSkipped ? Math.min(1, counted / clearAtFor(parts)) : lessonFraction(parts, done, counted)} reducedMotion={reducedMotion} />
   );
   const toPath = () => navigate(hrefForTab("pathway"));
   // Where the screens after Wrap end: the path, or, after "Next lesson", Wrap again with the next lesson's start sheet open.
@@ -270,16 +260,21 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
         reducedMotion={reducedMotion}
         onStep={(firstPick) => {
           setStarterSteps((n) => n + 1);
-          if (firstPick) starterRight.current += 1;
+          if (firstPick) {
+            starterRight.current += 1;
+            countFirst(`step${starterAt.current}`, "right");
+          }
+          starterAt.current += 1;
         }}
         onLost={(why) => {
           setFlawlessLost(true);
+          countFirst(`step${starterAt.current}`, why === "hint" ? "hint" : "wrong");
           if (why === "hint") setHintsUsed((n) => n + 1);
         }}
         onDone={() => {
           setStarterDone(true);
           setStarterSteps(steps);
-          setScreen(stageAfter(parts, "starter") ?? "practice");
+          setScreen(nextStage(parts, "starter", skips));
         }}
         onExit={onExit}
       />
@@ -288,7 +283,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
 
   if (screen === "learn") {
     // "See the idea again" comes here with the Starter done: Learn then leads back to Practice.
-    const after: LessonStage = starterDone ? "practice" : (stageAfter(parts, "learn") ?? "practice");
+    const after: LessonStage = starterDone ? "practice" : nextStage(parts, "learn", skips);
     return <LearnPart node={node} parts={parts} bar={bar("learn", starterSteps)} next={after} reducedMotion={reducedMotion} onDone={() => setScreen(after)} onExit={onExit} />;
   }
 
@@ -306,6 +301,45 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
       <Suspense fallback={<BloomWait label="Loading the practice set." tip={parts.takeaway.text} reducedMotion={reducedMotion} />}>
         <PracticeRunner key={`${node}:more`} node={node} onExit={() => setScreen("wrap")} reducedMotion={reducedMotion} free={{ pool, onEnd: () => setScreen("wrap") }} />
       </Suspense>
+    );
+  }
+
+  if (screen === "offerStarter") {
+    return (
+      <PartsFrame
+        node={node}
+        part="practice"
+        bar={bar("practice", 0)}
+        reducedMotion={reducedMotion}
+        onExit={onExit}
+        foot={
+          <div className="parts-foot">
+            <ChipPress
+              className="w-full"
+              data-cta
+              onClick={() => {
+                setStarterSkipped(false);
+                setStarterDone(false);
+                setStarterSteps(0);
+                setScreen("starter");
+              }}
+            >
+              Do the Starter
+            </ChipPress>
+            <ChipPress variant="quiet" className="w-full" onClick={() => setScreen("practice")}>
+              Keep practicing
+            </ChipPress>
+          </div>
+        }
+      >
+        <div className="parts-end" role="status">
+          <Berry mood="reading" behaviour="idle" sizePx={96} reducedMotion={reducedMotion} />
+          <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Want to warm up first?</h2>
+          <p className="parts-end__next">
+            The Starter has {steps} short {steps === 1 ? "step" : "steps"} on the same ideas. Practice will be here when you finish.
+          </p>
+        </div>
+      </PartsFrame>
     );
   }
 
@@ -339,7 +373,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
           <Berry mood="focused" behaviour="idle" sizePx={80} reducedMotion={reducedMotion} />
           <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Not cleared yet</h2>
           <p className="parts-end__next">
-            This lesson clears at {clearAtFor(parts)} right on the first pick, across 2 ideas. No XP yet.
+            Get {clearAtFor(parts)} right, on 2 different ideas, to clear this lesson. No XP yet.
           </p>
           <p className="parts-end__next">Your Starter stays done. The next try opens on the idea you missed.</p>
         </div>
@@ -359,75 +393,24 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
   }
 
   // WRAP. Reached only from the live clear above, never from a bookmark.
-  const mapNode = pathwayNode(node);
-  // What the clear says about the learning, not only the pay (round 3).
-  const report = wrapReport(parts, { tries, flawlessLost, hintsUsed });
+  const counted = scoreOf(firsts);
+  // Known only when every Starter step was counted too, or skipped: a bookmark from before this was counted has none.
+  const known = starterSkipped || Array.from({ length: steps }, (_, i) => firsts[`step${i}`]).every((one) => one !== undefined);
   return (
-    <PartsFrame
+    <WrapScreen
       node={node}
-      part="wrap"
-      bar={bar("wrap", steps, clearAtFor(parts))}
+      parts={parts}
+      next={next}
+      pace={pace}
+      pay={note}
+      how={{ perfect: !flawlessLost, tries, wrong: known || counted.wrong > 0 ? counted.wrong : null, hints: hintsUsed, score: known ? counted : null }}
       reducedMotion={reducedMotion}
       onExit={toPath}
-      foot={
-        <div className="parts-foot">
-          {next !== null ? (
-            <ChipPress className="w-full" data-cta onClick={() => afterWrap(true)}>
-              Next lesson
-            </ChipPress>
-          ) : null}
-          <div className="parts-foot__row">
-            <ChipPress variant={next !== null ? "quiet" : "check"} onClick={() => afterWrap(false)}>
-              Back to path
-            </ChipPress>
-            <ChipPress variant="quiet" onClick={() => setScreen("more")}>
-              Practice more
-            </ChipPress>
-          </div>
-        </div>
-      }
+      onNext={() => afterWrap(true)}
+      onBack={() => afterWrap(false)}
+      onMore={() => setScreen("more")}
     >
-      <div className="parts-end">
-        <BloomLessonComplete reducedMotion={reducedMotion} xp={note?.xp ?? null} diamonds={note?.coins ?? null} costume={costumeForNode(mapNode === null ? null : { ...mapNode, final: isSectionFinal(mapNode) })} sizePx={140}>
-          <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Lesson cleared</h2>
-          <p className="parts-report__tag">{report.headline}</p>
-        </BloomLessonComplete>
-        {/* The receipt, in the numbers the store paid. Nothing is drawn until the clear has landed. */}
-        {note !== null ? (
-          <ul className="parts-receipt" aria-label="This lesson">
-            <li className="parts-tile">
-              <span className="parts-tile__label">XP</span>
-              <strong className="parts-tile__value">+{note.xp}</strong>
-            </li>
-            <li className="parts-tile">
-              <span className="parts-tile__label">{note.coins === 1 ? "Coin" : "Coins"}</span>
-              <strong className="parts-tile__value">+{note.coins}</strong>
-            </li>
-            <li className="parts-tile">
-              <span className="parts-tile__label">Time</span>
-              <strong className="parts-tile__value">{clock(note.seconds)}</strong>
-            </li>
-          </ul>
-        ) : null}
-        {/* Under the XP line, only on a day still short of the goal: why the streak has not moved yet. */}
-        {note !== null ? <DailyGoalNote xpToday={note.xpToday} goalXp={note.goalXp} /> : null}
-        <ul className="parts-report" aria-label="How it went">
-          {report.lines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-        <Takeaway text={parts.takeaway.text} small />
-        <QuestionPicture id={parts.learn.figure} />
-        {next !== null ? (
-          <p className="parts-end__next">
-            <strong>Next: {next.title}.</strong> {next.opens ?? ""}
-          </p>
-        ) : null}
-        <Suspense fallback={null}>
-          <PaceRow node={node} pace={pace} />
-        </Suspense>
-      </div>
       <ChargeGate node={gate} onClose={() => setGate(null)} reducedMotion={reducedMotion} />
-    </PartsFrame>
+    </WrapScreen>
   );
 }

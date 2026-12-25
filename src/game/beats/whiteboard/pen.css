@@ -1,0 +1,223 @@
+/*
+ * The pen panel: the pen button on the left edge, the slim column of keys
+ * it opens, the clear sheet of ink over the question, and the squared paper.
+ * Colours are the theme's own, so all of it is right in day and night.
+ *
+ * Loaded only with PenPanel.tsx, on an iPad or a computer.
+ * Used by: PenPanel.tsx, InkLayer.tsx.
+ */
+
+/* The four inks, by name. Every line and every colour key reads its colour from here. */
+[data-ink] {
+  --pen-ink: var(--bb-foreground);
+}
+[data-ink="blue"] {
+  --pen-ink: var(--bb-primary-bright);
+}
+[data-ink="red"] {
+  --pen-ink: var(--bb-destructive);
+}
+[data-ink="green"] {
+  --pen-ink: var(--good);
+}
+
+/* The sheet. Under every pop-up and drawer in the game, over the question. */
+.pen-layer {
+  position: fixed;
+  z-index: 24;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pen-layer path {
+  fill: var(--pen-ink);
+}
+/* With a tool on, the sheet takes every press itself and the browser must not scroll or select. */
+.pen-layer[data-tool="pen"],
+.pen-layer[data-tool="eraser"] {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.pen-layer[data-tool="eraser"] {
+  cursor: cell;
+}
+
+/* The pen button: a tab cut into the left edge, like the admin tab on the right one. */
+.pen-dock {
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  top: min(calc(50dvh - 28px), calc(var(--pen-bottom) - 56px));
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 4px;
+  width: calc(52px + env(safe-area-inset-left, 0px));
+  height: 56px;
+  padding: 0 0 0 env(safe-area-inset-left, 0px);
+  border: 1.5px solid var(--bb-border);
+  border-left: 0;
+  border-radius: 0 16px 16px 0;
+  background: var(--bb-card);
+  box-shadow: 0 3px 0 var(--bb-border);
+  color: var(--bb-primary-ink);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pen-dock:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--bb-border);
+}
+
+/* The column of keys. It starts at the same height whether or not the answer tray is up, so no key
+   moves; when the tray leaves too little room the column scrolls. */
+.pen-panel {
+  --pen-start: max(var(--pen-top), calc(50dvh - 300px));
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  top: var(--pen-start);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(60px + env(safe-area-inset-left, 0px));
+  max-height: calc(var(--pen-bottom) - var(--pen-start));
+  padding: 4px 6px 4px calc(4px + env(safe-area-inset-left, 0px));
+  border: 1.5px solid var(--bb-border);
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+  background: var(--bb-card);
+  box-shadow: 0 3px 0 var(--bb-border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: pen-in var(--bb-dur-ui, 200ms) var(--bb-ease-out, cubic-bezier(0.19, 1, 0.22, 1)) both;
+}
+@keyframes pen-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.pen-panel__group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+  border-top: 1.5px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
+}
+
+.pen-key,
+.pen-color {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 48px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pen-key--close,
+.pen-color {
+  height: 44px;
+}
+.pen-dock:hover,
+.pen-key:hover:not([aria-pressed="true"], [aria-disabled="true"], [data-flash="true"]),
+.pen-color:hover {
+  background: color-mix(in srgb, var(--bb-foreground) 8%, var(--bb-card));
+}
+.pen-key:active:not([aria-disabled="true"]) {
+  transform: translateY(2px);
+}
+.pen-key[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--bb-primary) 18%, transparent);
+  color: var(--bb-primary-ink);
+}
+.pen-key[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: default;
+}
+
+/* A colour key: a dot of the ink, with a ring round the one in use. */
+.pen-color span {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--pen-ink);
+}
+.pen-color[aria-pressed="true"] span {
+  outline: 2.5px solid var(--pen-ink);
+  outline-offset: 3px;
+}
+.pen-dock:focus-visible,
+.pen-key:focus-visible,
+.pen-color:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: -2px;
+}
+
+/* An answer was tapped with the pen on: the Answer key fills, and blinks twice. */
+.pen-key[data-flash="true"] {
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  animation: pen-flash 400ms ease-in-out 2;
+}
+@keyframes pen-flash {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Squared paper behind the question. Cards keep their own fill, so no line runs through words or a molecule. */
+[data-pen-grid] {
+  --pen-line: color-mix(in srgb, var(--bb-foreground) 11%, transparent);
+  background-image: linear-gradient(to right, var(--pen-line) 1px, transparent 1px), linear-gradient(to bottom, var(--pen-line) 1px, transparent 1px);
+  background-position: var(--pen-grid-at, 0 0);
+  background-size: var(--pen-grid, 20px) var(--pen-grid, 20px);
+}
+
+/* Read by a screen reader only. */
+.pen-said {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html[data-motion="reduced"] :is(.pen-panel, .pen-key) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pen-panel,
+  .pen-key {
+    animation: none;
+  }
+}

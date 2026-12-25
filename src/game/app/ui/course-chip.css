@@ -63,6 +63,7 @@
   background: var(--chip-face);
   color: var(--chip-edge);
   font-size: var(--text-scale-xs);
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -216,6 +217,7 @@
   margin: 0 0 0.5rem;
   /* A2 round 3: a sheet title sits on the h2 step (20px) of the scale. */
   font-size: var(--h-2);
+  font-family: var(--font-display);
   font-weight: 800;
 }
 
@@ -321,6 +323,7 @@
   background: var(--bb-card);
   color: var(--bb-muted-foreground);
   font-size: var(--text-scale-xs);
+  font-family: var(--font-display);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -345,6 +348,7 @@
 .course-row__tick {
   margin-left: auto;
   color: var(--chip-ink);
+  font-family: var(--font-display);
   font-weight: 800;
 }
 

@@ -132,6 +132,7 @@
   width: 100%;
   border-color: var(--bb-border);
   box-shadow: 0 3px 0 0 var(--bb-border);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .ac-chip--card:active {

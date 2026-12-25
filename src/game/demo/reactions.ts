@@ -2507,7 +2507,7 @@ export const TRAINER_REACTIONS: readonly TrainerReaction[] = [
     id: "phenoxide-alkylation",
     title: "Phenoxide Williamson",
     brief: "The ring made this alkoxide cheap to form; the SN2 it does is the same one you already know.",
-    successLine: "Phenoxide's oxygen took the methyl carbon and bromide left: anisole by Williamson. The aromatic ring is why plain NaOH was enough to make this nucleophile, and it is the same delocalisation that makes phenol a hundred thousand times more acidic than cyclohexanol.",
+    successLine: "Phenoxide's oxygen took the methyl carbon and bromide left: anisole by Williamson. The aromatic ring is why plain NaOH was enough to make this nucleophile, and it is the same delocalisation that makes phenol about a million times more acidic than cyclohexanol.",
     step: PHENOXIDE_ALKYLATION,
     fromHints: {
       pc1: { x: -1.3, y: 0.0 },

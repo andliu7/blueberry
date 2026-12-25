@@ -92,7 +92,7 @@
 
 /* Peak labels and the expanded multiplets */
 .sp-int { font: 800 14px var(--font-display); }
-.sp-int-sub { font-size: 12px; font-weight: 700; }
+.sp-int-sub { font-size: 12px; font-family: var(--font-display); font-weight: 700; }
 .sp-leader { stroke: color-mix(in srgb, var(--bb-muted-foreground) 45%, transparent); stroke-width: 1; stroke-dasharray: 2 3; }
 .sp-label[data-hit="true"] .sp-int { fill: var(--bb-primary); }
 .sp-label[data-hit="true"] .sp-leader { stroke: var(--bb-primary); }

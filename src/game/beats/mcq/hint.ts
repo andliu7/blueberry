@@ -6,7 +6,12 @@
  *   - it is free: no diamonds, no energy, nothing in the economy moves;
  *   - it shows ONE line of nudge, taken from words already written for this
  *     question (below), never the answer and never a new line of chemistry;
- *   - it greys out ONE wrong option, always the same one for a question, so a
+ *   - THE FLASHLIGHT (owner, 25 Dec 2026: "use hint should be a flashlight
+ *     where you get one and then it shows that bottom sentence"): when the
+ *     question has a line of advice under it ("Count the substitution...",
+ *     isAdvice below), that line stays hidden until the press and IS the hint,
+ *     and nothing is greyed out;
+ *   - on any other question it greys out ONE wrong option, always the same one for a question, so a
  *     reload or a second visit never rules out a different option;
  *   - the answer that follows still clears the question, but it was not right
  *     on the first try (types.ts rightFirstTry), so the lesson is not flawless.
@@ -42,6 +47,7 @@
  * ladder table imported, so the node suite holds it.
  */
 
+import { asksForCarbons } from "./carbonPick";
 import { firstSentence } from "../AnswerTray";
 import type { McqBeat } from "../types";
 import { U13_HINT_LADDERS } from "../../content/u13/hintLadders";
@@ -91,6 +97,21 @@ export interface HintNudge {
 /** Said when nothing written for the question is safe to show. Names no chemistry. */
 export const PLAIN_NUDGE = "Read the question again, then weigh the options still in play.";
 
+const ADVICE = /^(first step: )?(count|look|find|compare|check|classify|ask|decide|picture|name the orbital|orbital first|build|draw (every|the contributors|the radical first|both)|start (at|from|by)|follow|number the|go (atom|round)|judge|argue|recall|read|run|walk|think|weigh|use the same)\b/i;
+/** Marks of a line the student needs to answer at all: data, a reagent list, a tool, or what counts as an answer. */
+const FACTS = /pKa|=|\d\s?(kcal|°)|circle|counts\b|only\.|do not need|tool|in brackets|\btap\b/i;
+
+/** Whether a line under a question only advises how to think about it, so it can wait behind the hint. */
+export function isAdvice(brief: string): boolean {
+  return ADVICE.test(brief.trim()) && !FACTS.test(brief);
+}
+
+/** The question's advice line, kept off the screen until the hint is used, or null when its line must stay in sight. */
+export function hiddenAdvice(beat: Pick<McqBeat, "id" | "brief">): string | null {
+  if (beat.brief === undefined || hintLadderFor(beat.id) !== null) return null;
+  return isAdvice(beat.brief) ? beat.brief : null;
+}
+
 /** A small stable hash, so the ruled-out option depends on the question and nothing else. */
 function stableHash(text: string): number {
   let hash = 0;
@@ -104,8 +125,11 @@ function stableHash(text: string): number {
  * rules out the same option.
  */
 export function hintOptionId(beat: McqBeat): string | null {
+  // Tapped carbons have no list to grey an option out of (carbonPick.ts), so the hint there is words.
+  if (hiddenAdvice(beat) !== null || asksForCarbons(beat)) return null;
   const wrong = beat.options.filter((option) => option.id !== beat.correctOptionId);
-  if (wrong.length === 0) return null;
+  // With one wrong option, ruling it out would hand over the answer.
+  if (wrong.length < 2) return null;
   return wrong[stableHash(beat.id) % wrong.length]!.id;
 }
 
@@ -142,6 +166,8 @@ export function nudgeIsSafe(text: string, beat: McqBeat): boolean {
 export function hintNudge(beat: McqBeat, ideas: readonly HintIdea[] = []): HintNudge {
   const ladder = hintLadderFor(beat.id);
   if (ladder !== null) return { text: ladder.question, source: "ladder" };
+  const advice = hiddenAdvice(beat);
+  if (advice !== null) return { text: advice, source: "brief" };
   const out = hintOptionId(beat);
   const slip = beat.options.find((option) => option.id === out)?.why;
   const lesson = ideas.find((idea) => idea.source !== beat.id);

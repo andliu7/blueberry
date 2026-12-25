@@ -1699,12 +1699,12 @@ def meis_more() -> None:
     info = charge_sites(pcnb, c, "[O]C")
     on_o = [k for k, a, f in info["forms"] if f.GetAtomWithIdx(a).GetSymbol() == "O"]
     start = Chem.MolToSmiles(meisenheimer(pcnb, c, "[O]C"))
-    mcq(node, "u4-meis-why-o", "Of the complex's resonance forms, the one with the minus on a nitro O counts most.",
+    mcq(node, "u4-meis-why-o", "The complex's major resonance structure has the minus on a nitro O.",
         [("o", "O holds a minus better than C", "Oxygen is more electronegative than carbon, so a negative charge is steadier on it. That is why the nitro group helps so much."),
          ("bonds", "It has the most bonds", "Every form joins the same atoms in the same way. Only where the pair sits changes."),
          ("arom", "It makes the ring aromatic again", "No form is aromatic while one ring carbon is sp³. The ring only re-forms when chloride leaves.")],
         "o" if len(on_o) == 1 else None, "o",
-        "A negative charge is steadiest on the most electronegative atom it can reach. In this complex that is a nitro oxygen, so the form with O⁻ counts most.",
+        "A negative charge is steadiest on the most electronegative atom it can reach. In this complex that is a nitro oxygen, so the structure with O⁻ is the major contributor.",
         prov("Rule 4 walk: exactly one form puts the moving pair on O; the electronegativity reason is the taught one", sec),
         structure(start, "", "the complex from 1-chloro-4-nitrobenzene", check=False), concepts=MEIS_CONCEPTS)
 
@@ -2657,12 +2657,12 @@ def quiz_c() -> None:
         fail(f"u4-qc-oxygen-form: forms O {len(on_o)}, nitro carbon {len(on_nc)}, para {len(on_para)}")
         on_o, on_nc, on_para = [ocnb], ["C" + ocnb], ["CC" + ocnb]
     fopts = {"o": on_o[0], "c": on_nc[0], "p": on_para[0]}
-    mcq(QC, "u4-qc-oxygen-form", "Three forms of the complex from 1-chloro-2-nitrobenzene and ⁻OCH₃. One counts most.",
+    mcq(QC, "u4-qc-oxygen-form", "1-Chloro-2-nitrobenzene and ⁻OCH₃ form a complex. Pick its major resonance structure.",
         [("o", "Minus on a nitro oxygen", "Oxygen is more electronegative than carbon, so the charge is steadiest there. This is the form the exam wants drawn."),
          ("c", "Minus on the carbon holding NO₂", "This form is one arrow short. The N=O pair can still move the charge onto oxygen."),
-         ("p", "Minus on the para carbon", "A real form, but the charge sits on carbon. The one with it on oxygen counts most.")],
+         ("p", "Minus on the para carbon", "This structure contributes, but its charge is on carbon. Oxygen holds it better.")],
         "o" if fopts["o"] in on_o else None, "o",
-        "Of the complex's forms, the one with the minus on a nitro oxygen counts most, because oxygen holds a negative charge best. Draw that one.",
+        "The major resonance structure has the minus on a nitro oxygen, because oxygen holds a negative charge better than carbon. Draw that one.",
         prov("Rule 4 walk on 1-chloro-2-nitrobenzene: one form each with the pair on O, on the nitro carbon and on the para carbon. The plan's MCQ fallback for u4-qc-mech", sec),
         structure(ocnb, N4("ocnb"), "1-chloro-2-nitrobenzene + ⁻OCH₃"),
         tiles={"o": named(fopts["o"], "", "minus on O", check=False), "c": named(fopts["c"], "", "minus on the NO₂ carbon", check=False),

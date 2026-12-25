@@ -192,8 +192,8 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
           workFor={workFor}
           estimate={
             facts.lessonMinutes === null
-              ? "Times are estimates: about 5 minutes a lesson, the figure your daily quests use."
-              : `Times are estimates. Lessons use your own usual time, about ${minutesText(facts.lessonMinutes)}.`
+              ? "Times are estimates, from how many questions each lesson asks and how many cards each deck holds."
+              : `Times are estimates, matched to your own pace. Your usual lesson takes about ${minutesText(facts.lessonMinutes)}.`
           }
           onDone={create}
           onClose={close}

@@ -44,11 +44,10 @@ export function isRestart(model: ChargeGateModel, questions: string | undefined)
  * diamonds when it is cleared (packages/economy derive.ts, node_cleared),
  * and today's streak counts that XP, so a student leaving part way has
  * banked their place but not those yet. The sheet says so plainly rather
- * than letting "your progress is saved" imply the rewards are in too. A
- * replay pays no diamonds (firstClears), so the line does not promise them.
+ * than letting "your progress is saved" imply the rewards are in too. Since
+ * 25 Dec 2026 a replay pays coins too (DIAMONDS_REPLAY), so one line is true
+ * for both.
  */
-export function leaveRewardLine(clearedBefore: boolean): string {
-  return clearedBefore
-    ? "XP and streak credit land when you finish."
-    : "XP, coins and streak credit land when you finish.";
+export function leaveRewardLine(): string {
+  return "XP, coins and streak credit land when you finish.";
 }

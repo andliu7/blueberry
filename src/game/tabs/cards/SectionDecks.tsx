@@ -22,14 +22,16 @@ import {
   sectionDeckSize,
   type SectionDeckRef,
 } from "../../cards/sections/sectionDecks";
-import { sectionDeckHref } from "../../cards/sections/sectionRoute";
+import { sectionDeckHref, sectionOnPathHref } from "../../cards/sections/sectionRoute";
 import { hrefForDrill, hrefForTab } from "../../app/routes";
 import { drillCount, drillUnits, hasDrill } from "../../cards/drill/units";
 import { DeckSet } from "./DeckSet";
+import { studyPlanStore } from "@/lib/studyPlan/store";
 import { ChevronIcon, FlashcardsIcon } from "./StudyIcons";
 import { isStudyMode, type StudyMode } from "./studyModel";
 import { creditLearn } from "./learnModel";
 import { plural } from "@/lib/helpers";
+import { aboutMinutes, cardsMinutes } from "@/lib/studyPlan/lessonTimes";
 
 /** "Unit 3 · Electrophilic Aromatic Substitution", or Unit 0's own name. */
 export function unitHeading(unitId: string): string {
@@ -57,7 +59,7 @@ export function SectionShelf() {
       <h2 id="ct-premade-title" className="ct-shelf__title">
         Flashcards for every section
       </h2>
-      <p className="ct-deck__meta">One deck per section, made from that unit's lessons. Learn adds the deck to your review.</p>
+      <p className="ct-deck__meta">One deck per section, made from that unit's lessons. Add a deck to your plan and its cards come back on the right days.</p>
       {units.map((unit) => (
         // <details> is the browser's own fold: no state to keep, and it opens from the keyboard.
         <details key={unit.unitId} className="ct-premade">
@@ -75,7 +77,9 @@ export function SectionShelf() {
                   </span>
                   <span className="ct-deck__body">
                     <span className="ct-deck__title">{ref.title}</span>
-                    <span className="ct-deck__meta">{plural(size, "card", "cards")}</span>
+                    <span className="ct-deck__meta">
+                      {plural(size, "card", "cards")}, {aboutMinutes(cardsMinutes(size))}
+                    </span>
                   </span>
                   <ChevronIcon className="ct-deck__chev" />
                 </a>
@@ -164,6 +168,15 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
     };
   }, [ref]);
 
+  // A deck the study calendar gave a day to is in the plan already.
+  useEffect(() => {
+    if (ref === null || cards === null) return;
+    const item = studyPlanStore.getSnapshot()?.items.find((entry) => entry.id === `cards:${ref.unitId}/${ref.key}`);
+    if (item === undefined || source.getSnapshot().decks[ref.id] !== undefined) return;
+    adoptSectionDeck(source, ref, cards);
+    source.setInPlan(ref.id, true);
+  }, [ref, cards, source]);
+
   if (ref === null) {
     return (
       <div className="ct-set">
@@ -184,7 +197,17 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
     );
   }
   const studyMode: StudyMode = isStudyMode(mode) ? mode : "flashcards";
+  // A numbered deck belongs to a section the path draws, so it has a way back to that exact spot.
+  // Unit 0 is not on the path, and a "side" or "all" deck has no one section.
+  const onPath = /^\d+$/.test(deckKey) && PATHWAY_UNITS.some((unit) => unit.id === ref.unitId);
   return (
+    <>
+    {onPath ? (
+      <a className="ct-topath" href={sectionOnPathHref(ref.unitId, deckKey)}>
+        <ChevronIcon className="ct-topath__chev" />
+        Back to {ref.unitLabel}, Section {deckKey} on the path
+      </a>
+    ) : null}
     <DeckSet
       deckId={ref.id}
       title={`${ref.unitLabel} · ${ref.title}`}
@@ -205,6 +228,11 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
         creditLearn(source, card, new Date());
       }}
       onRemove={(card) => source.removeCard(card.id)}
+      onPlan={(inPlan) => {
+        adoptSectionDeck(source, ref, cards);
+        source.setInPlan(ref.id, inPlan);
+      }}
     />
+    </>
   );
 }

@@ -3,6 +3,7 @@
  * What it shows, what it greys out, how a hinted answer is counted, where
  * Bloom's ring sits, and that graded finals never offer it.
  */
+import { asksForCarbons } from "../beats/mcq/carbonPick";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
@@ -13,7 +14,8 @@ import { PATHWAY_UNITS, checkpointNodeId } from "../demo/pathwayMap";
 import { U0_GUIDE } from "../guide/u0Guide";
 import { U1_GUIDE } from "../guide/u1Guide";
 import { MCQ_BEATS } from "../beats/mcq/content";
-import { guideIdeasFor, hintLadderFor, hintNudge, hintOptionId, hintUnitFor, nudgeIsSafe, PLAIN_NUDGE } from "../beats/mcq/hint";
+import { guideIdeasFor, hintLadderFor, hintNudge, hiddenAdvice,
+  hintOptionId, hintUnitFor, nudgeIsSafe, PLAIN_NUDGE } from "../beats/mcq/hint";
 import { McqBeatView, type McqBeatViewProps } from "../beats/mcq/McqBeatView";
 import {
   advance,
@@ -121,6 +123,7 @@ describe("the nudge", () => {
       options: [
         { id: "a", text: "Alpha" },
         { id: "b", text: "Beta", why: "A slip line. The key is the other one." },
+        { id: "c", text: "Gamma", why: "A slip line. The key is the other one." },
       ],
       correctOptionId: "a",
     };
@@ -129,7 +132,7 @@ describe("the nudge", () => {
       { text: "The lesson's key idea.", source: "other" },
     ];
     expect(hintNudge(beat, ideas)).toEqual({ text: "A slip line.", source: "slip" });
-    const noSlip: McqBeat = { ...beat, options: [{ id: "a", text: "Alpha" }, { id: "b", text: "Beta" }] };
+    const noSlip: McqBeat = { ...beat, options: [{ id: "a", text: "Alpha" }, { id: "b", text: "Beta" }, { id: "c", text: "Gamma" }] };
     expect(hintNudge(noSlip, ideas)).toEqual({ text: "The lesson's key idea.", source: "lesson" });
     expect(hintNudge(noSlip, [ideas[0]!]).text).not.toContain("The rule this question tests");
   });
@@ -139,6 +142,12 @@ describe("the greyed option", () => {
   it("is never the key, and is the same every time", () => {
     for (const beat of everyBeat()) {
       const out = hintOptionId(beat);
+      // Nothing is greyed out when the hint is the question's own advice, when the answer is tapped carbons and not a list,
+      // or when one wrong option is all there is.
+      if (hiddenAdvice(beat) !== null || asksForCarbons(beat) || beat.options.length < 3) {
+        expect(out, beat.id).toBeNull();
+        continue;
+      }
       expect(out, beat.id).not.toBe(beat.correctOptionId);
       expect(beat.options.some((option) => option.id === out), beat.id).toBe(true);
       expect(hintOptionId(beat)).toBe(out);
@@ -217,10 +226,9 @@ function view(extra: Partial<McqBeatViewProps>) {
 const HINT = { used: false, nudge: null, ruledOutId: null, onHint: () => {}, ringKey: 0 };
 
 describe("the Hint key on screen", () => {
-  it("is a real, labelled button, and there is no Check beside it", () => {
+  it("is a real, labelled button", () => {
     const { html } = view({ hint: HINT });
     expect(html).toMatch(/<button type="button" aria-label="Hint: [^"]+" class="[^"]*mcq-hint__key/);
-    expect(html).not.toContain(">Check<");
   });
 
   it("wears Bloom's hint ring when one is offered, and the tray's Why? no longer does", () => {
@@ -261,9 +269,11 @@ describe("graded finals stay hint-free", () => {
 
   it("test-outs, unit exams and review stops never turn it on, and McqRunner defaults it off", () => {
     const src = (path: string) => readFileSync(resolve(__dirname, path), "utf8");
-    for (const file of ["../tabs/pathway/TestOutRun.tsx", "../beats/practice/PracticeRunner.tsx", "../tabs/pathway/ReviewRun.tsx"]) {
+    for (const file of ["../tabs/pathway/TestOutRun.tsx", "../tabs/pathway/ReviewRun.tsx"]) {
       expect(src(file), file).not.toMatch(/\bhints[={]/);
     }
+    // Practice has the hint inside a lesson only: an exam and a Challenge run through the same file without one.
+    expect(src("../beats/practice/PracticeRunner.tsx").match(/\bhints=\{[^}]*\}/g)).toEqual(["hints={parts}"]);
     expect(src("../beats/mcq/McqRunner.tsx")).toContain("hints = false");
     // BeatRunner passes it only through the rule above.
     for (const match of src("../beats/BeatRunner.tsx").matchAll(/hints=\{([^}]*)\}/g)) {

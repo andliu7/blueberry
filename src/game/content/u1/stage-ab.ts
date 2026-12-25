@@ -87,7 +87,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c1",
               "text": "C1 only",
-              "why": "That is only one of the contributors. Push the C2=C3 pi electrons toward C1 to see the charge appear on C3. The real ion is a blend of both pictures."
+              "why": "That is only one of the contributors. Pushing the C2=C3 pi electrons toward C1 moves the charge from C1 to C3. The real ion is a blend of both pictures."
             },
             {
               "id": "c13",
@@ -131,7 +131,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c2",
               "text": "C2 only",
-              "why": "That is only one of the contributors. Push the C3=C4 pi electrons toward C2 to see the charge appear on C4. The real ion is a blend of both pictures."
+              "why": "That is only one of the contributors. Pushing the C3=C4 pi electrons toward C2 moves the charge from C2 to C4. The real ion is a blend of both pictures."
             },
             {
               "id": "c24",
@@ -463,7 +463,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Compare these two cations. Pick the closest statement.",
+          "prompt": "Pick the more stable cation.",
           "brief": "Count the substitution on each charged carbon, then look for resonance.",
           "correctOptionId": "crotyl",
           "options": [
@@ -503,28 +503,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "One cation, two contributors. Pick the one that counts for more.",
+          "prompt": "This cation has two resonance structures. Pick the major one.",
           "correctOptionId": "sec",
           "options": [
             {
               "id": "equal",
-              "text": "Both count equally",
-              "why": "Both are real, but they are not equal. A contributor that puts the charge where more carbons can help it weighs more."
+              "text": "They contribute equally",
+              "why": "They don't contribute equally. The major one puts the charge on the more substituted carbon."
             },
             {
               "id": "sec",
               "text": "The one with + on the 2° carbon",
-              "why": "That carbon has two carbon neighbours to donate into its empty orbital. Their help lowers this picture's energy, which is why it counts for more."
+              "why": "Two neighbouring carbons donate into the empty orbital here. That lowers the energy, so this is the major contributor."
             },
             {
               "id": "pri",
               "text": "The one with + on the 1° carbon",
-              "why": "This contributor puts the charge where fewer carbons help it. It still matters (it is why a nucleophile can attack there), but it is the smaller share."
+              "why": "Fewer carbons stabilize the charge here, so this is the minor contributor. A nucleophile can still attack this carbon."
             }
           ]
         }
       },
-      "explanation": "Contributors are not equal. The one with the charge on the more substituted carbon counts for more. More carbons there donate into the empty orbital.",
+      "explanation": "The major contributor puts the + on the more substituted carbon. More carbons there donate into the empty orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms the two drawings are one ion; substitution counted at each charge position. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -548,7 +548,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "C1 and C3",
-              "why": "You picked two carbons, which is one arrow push. The C=C that push made can push again. That carries the charge on to C5."
+              "why": "That is part of the set. The first arrow push moves the charge from C1 to C3. A second push carries it on to C5."
             },
             {
               "id": "five",
@@ -1394,7 +1394,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "One anion, two contributors. Pick the one that counts for more.",
+          "prompt": "This anion has two resonance structures. Pick the major one.",
           "correctOptionId": "pri",
           "options": [
             {
@@ -1405,17 +1405,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "pri",
               "text": "The one with − on the 1° carbon",
-              "why": "The end carbon has no alkyl group donating onto it, so a negative charge sits there more comfortably. That picture counts for more."
+              "why": "No alkyl group pushes electron density onto this carbon, so it holds the negative charge better. This is the major contributor."
             },
             {
               "id": "equal",
-              "text": "Both count equally",
-              "why": "Both are real, but they are not equal. The methyl makes one end a worse home for a negative charge."
+              "text": "They contribute equally",
+              "why": "They don't contribute equally. The methyl destabilizes a negative charge on its carbon."
             }
           ]
         }
       },
-      "explanation": "For an anion, the better contributor puts the charge on the LESS substituted carbon. That is the reverse of a cation. Alkyl groups now crowd a lone pair instead of filling an empty orbital.",
+      "explanation": "For an anion, the major contributor puts the charge on the less substituted carbon, the reverse of a cation. Alkyl groups push electron density toward the lone pair and destabilize it.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms the two drawings are one ion; alkyl groups counted at each charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2431,28 +2431,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "One radical, two contributors. Pick the one that counts for more.",
+          "prompt": "This radical has two resonance structures. Pick the major one.",
           "correctOptionId": "sec",
           "options": [
             {
               "id": "pri",
               "text": "The one with the dot on the 1° carbon",
-              "why": "Fewer carbons help the odd electron there. That picture is real, but it is the smaller share."
+              "why": "Fewer carbons stabilize the odd electron here, so this is the minor contributor."
             },
             {
               "id": "sec",
               "text": "The one with the dot on the 2° carbon",
-              "why": "Two carbon neighbours feed that half-filled orbital. That lowers the energy of this drawing. Radicals follow the cation pattern here."
+              "why": "Two neighbouring carbons donate into the half-filled orbital, so this is the major contributor. Radicals follow the same pattern as cations."
             },
             {
               "id": "equal",
-              "text": "Both count equally",
-              "why": "Both are real. Still, the methyl makes one end the better home for the odd electron."
+              "text": "They contribute equally",
+              "why": "They don't contribute equally. The methyl stabilizes the odd electron on its carbon."
             }
           ]
         }
       },
-      "explanation": "As for cations, the contributor with the odd electron on the more substituted carbon counts for more. More carbons there donate into the half-filled orbital.",
+      "explanation": "The major contributor puts the odd electron on the more substituted carbon, the same as for a cation. More carbons there donate into the half-filled orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms one species through the cation analogue; substitution counted at each position. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3002,28 +3002,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "One cation, two contributors. Pick the one that counts for more.",
+          "prompt": "This cation has two resonance structures. Pick the major one.",
           "correctOptionId": "ter",
           "options": [
             {
               "id": "pri",
               "text": "The one with + on the 1° carbon",
-              "why": "One carbon neighbour helps there. The other end has two methyls helping, so this end takes the smaller share."
+              "why": "Only one neighbouring carbon stabilizes the charge here. The other end has three, so this is the minor contributor."
             },
             {
               "id": "equal",
-              "text": "Both count equally",
-              "why": "Both are real, but only one puts the charge where three carbons help it."
+              "text": "They contribute equally",
+              "why": "They don't contribute equally. Only one puts the charge on a carbon with three carbon neighbours."
             },
             {
               "id": "ter",
               "text": "The one with + on the 3° carbon",
-              "why": "Three carbon neighbours feed that empty orbital. That lowers the energy of this picture, so it counts for more."
+              "why": "Three neighbouring carbons donate into the empty orbital. That lowers the energy, so this is the major contributor."
             }
           ]
         }
       },
-      "explanation": "For a cation, the better contributor puts the charge on the MORE substituted carbon. More neighbours there donate into the empty orbital.",
+      "explanation": "For a cation, the major contributor puts the charge on the more substituted carbon. More carbons there donate into the empty orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms one ion; substitution counted at each charge position. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3042,28 +3042,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "This is the same skeleton as an anion. Pick the contributor that counts for more.",
+          "prompt": "Same carbon skeleton, now an anion. Pick the major resonance structure.",
           "correctOptionId": "pri",
           "options": [
             {
               "id": "ter",
               "text": "The one with − on the 3° carbon",
-              "why": "A cation would want this end. Its two methyls push density onto it, more than a negative charge wants."
+              "why": "A cation would prefer this carbon. Its two methyls push electron density toward the negative charge and destabilize it."
             },
             {
               "id": "pri",
               "text": "The one with − on the 1° carbon",
-              "why": "No alkyl group pushes density onto the end carbon. So the negative charge sits there more easily."
+              "why": "No alkyl group pushes electron density onto this carbon, so it holds the negative charge better. This is the major contributor."
             },
             {
               "id": "equal",
-              "text": "Both count equally",
-              "why": "Both are real. The two methyls make one end a much worse home for a negative charge, though."
+              "text": "They contribute equally",
+              "why": "They don't contribute equally. The two methyls destabilize a negative charge on their carbon."
             }
           ]
         }
       },
-      "explanation": "For an anion, the better contributor puts the charge on the LESS substituted carbon. Alkyl groups push density onto a lone pair.",
+      "explanation": "For an anion, the major contributor puts the charge on the less substituted carbon. Alkyl groups push electron density toward the lone pair and destabilize it.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms one ion; alkyl groups counted at each charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3215,7 +3215,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "C1, C3 and C5",
-              "why": "You stopped at three carbons. After two pushes, the third C=C can push once more. That carries the charge on to C7."
+              "why": "That is part of the set. Each C=C can push once, so there are three pushes. They carry the charge from C1 to C3, then C5, then C7."
             },
             {
               "id": "four",
@@ -3225,7 +3225,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "seven",
               "text": "All seven carbons",
-              "why": "You picked all seven. The even-numbered carbons keep four bonds in every contributor. So they carry none of the charge."
+              "why": "The even-numbered carbons keep four bonds in every contributor. So they carry none of the charge."
             }
           ]
         }
@@ -7528,10 +7528,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 68.7,
             "y1": 44.0,
-            "cx": 60.0,
-            "cy": 31.0,
-            "x2": 51.4,
-            "y2": 44.1
+            "cx": 59.1,
+            "cy": 23.3,
+            "x2": 42.7,
+            "y2": 39.1
           }
         ]
       },
@@ -7738,10 +7738,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 77.3,
             "y1": 44.0,
-            "cx": 68.7,
-            "cy": 31.0,
-            "x2": 60.0,
-            "y2": 44.0
+            "cx": 67.8,
+            "cy": 23.3,
+            "x2": 51.3,
+            "y2": 39.0
           }
         ]
       },
@@ -7893,21 +7893,21 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^+",
             "size": 14
@@ -8139,21 +8139,21 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -8198,20 +8198,20 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "curves": [
           {
-            "x1": 54.2,
-            "y1": 34.9,
-            "cx": 46.1,
-            "cy": 46.4,
+            "x1": 51.3,
+            "y1": 39.0,
+            "cx": 49.2,
+            "cy": 52.7,
             "x2": 60.0,
             "y2": 44.0
           },
           {
             "x1": 77.3,
             "y1": 44.0,
-            "cx": 88.3,
-            "cy": 54.0,
-            "x2": 91.0,
-            "y2": 39.4
+            "cx": 88.1,
+            "cy": 52.8,
+            "x2": 86.0,
+            "y2": 39.0
           }
         ]
       },
@@ -8258,22 +8258,22 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "C^−",
             "size": 14
@@ -8286,21 +8286,21 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -8330,22 +8330,22 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH^−",
             "size": 14
@@ -8358,21 +8358,21 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -8897,10 +8897,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "curves": [
           {
-            "x1": 54.2,
-            "y1": 34.9,
-            "cx": 46.1,
-            "cy": 46.4,
+            "x1": 51.3,
+            "y1": 39.0,
+            "cx": 49.2,
+            "cy": 52.7,
             "x2": 60.0,
             "y2": 44.0,
             "half": true
@@ -8917,10 +8917,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 77.3,
             "y1": 44.0,
-            "cx": 88.3,
-            "cy": 54.0,
-            "x2": 91.0,
-            "y2": 39.4,
+            "cx": 88.1,
+            "cy": 52.8,
+            "x2": 86.0,
+            "y2": 39.0,
             "half": true
           }
         ]
@@ -9218,10 +9218,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 68.7,
             "y1": 44.0,
-            "cx": 61.7,
-            "cy": 58.0,
+            "cx": 90.5,
+            "cy": 50.5,
             "x2": 77.3,
-            "y2": 59.0
+            "y2": 69.0
           }
         ]
       },
@@ -9309,20 +9309,20 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "curves": [
           {
-            "x1": 55.0,
-            "y1": 48.6,
-            "cx": 66.0,
-            "cy": 58.6,
+            "x1": 60.0,
+            "y1": 49.0,
+            "cx": 70.9,
+            "cy": 57.8,
             "x2": 68.7,
             "y2": 44.0
           },
           {
             "x1": 77.3,
             "y1": 29.0,
-            "cx": 91.5,
-            "cy": 24.4,
-            "x2": 80.1,
-            "y2": 14.9
+            "cx": 90.3,
+            "cy": 24.0,
+            "x2": 77.3,
+            "y2": 19.0
           }
         ]
       },
@@ -12413,10 +12413,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 42.7,
             "y1": 44.0,
-            "cx": 51.3,
-            "cy": 31.0,
-            "x2": 60.0,
-            "y2": 44.0
+            "cx": 52.2,
+            "cy": 23.3,
+            "x2": 68.7,
+            "y2": 39.0
           }
         ]
       },
@@ -12604,10 +12604,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 42.7,
             "y1": 44.0,
-            "cx": 51.3,
-            "cy": 31.0,
-            "x2": 60.0,
-            "y2": 44.0
+            "cx": 52.2,
+            "cy": 23.3,
+            "x2": 68.7,
+            "y2": 39.0
           }
         ]
       },
@@ -13472,10 +13472,10 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 86.0,
             "y1": 44.0,
-            "cx": 77.3,
-            "cy": 31.0,
-            "x2": 68.7,
-            "y2": 44.0
+            "cx": 76.5,
+            "cy": 23.3,
+            "x2": 60.0,
+            "y2": 39.0
           }
         ]
       },
@@ -14553,22 +14553,22 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH^+",
             "size": 14
@@ -14645,22 +14645,22 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH^+",
             "size": 14
@@ -14673,21 +14673,21 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^+",
             "size": 14
@@ -14785,21 +14785,21 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^+",
             "size": 14
@@ -14848,22 +14848,22 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH^−",
             "size": 14
@@ -14939,22 +14939,22 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH•",
             "size": 14
@@ -15052,21 +15052,21 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2•",
             "size": 14
@@ -15413,21 +15413,21 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -19354,21 +19354,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^+",
             "size": 14
@@ -19498,21 +19498,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^+",
             "size": 14
@@ -19859,21 +19859,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -19948,22 +19948,22 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "C^−",
             "size": 14
@@ -19976,22 +19976,22 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH^−",
             "size": 14
@@ -20004,21 +20004,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -20148,21 +20148,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -20399,21 +20399,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2•",
             "size": 14
@@ -20705,21 +20705,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^+",
             "size": 14
@@ -20734,22 +20734,22 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "C^−",
             "size": 14
@@ -20762,22 +20762,22 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_2",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH^−",
             "size": 14
@@ -20803,21 +20803,21 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
       "figure": {
         "bonds": [
           {
-            "x1": 51,
+            "x1": 52,
             "y1": 42,
-            "x2": 69,
+            "x2": 68,
             "y2": 42
           }
         ],
         "labels": [
           {
-            "x": 38.0,
+            "x": 46.0,
             "y": 47,
             "t": "CH_3",
             "size": 14
           },
           {
-            "x": 82.0,
+            "x": 74.0,
             "y": 47,
             "t": "CH_2^−",
             "size": 14
@@ -20905,10 +20905,10 @@ export const STAGE_AB_SHOWN: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 51.3,
             "y1": 44.0,
-            "cx": 42.7,
-            "cy": 31.0,
-            "x2": 34.0,
-            "y2": 44.0
+            "cx": 34.9,
+            "cy": 59.7,
+            "x2": 25.4,
+            "y2": 39.0
           }
         ]
       },
@@ -20986,10 +20986,10 @@ export const STAGE_AB_SHOWN: Readonly<Record<string, McqVisual>> = {
           {
             "x1": 86.0,
             "y1": 44.0,
-            "cx": 77.3,
-            "cy": 31.0,
-            "x2": 68.7,
-            "y2": 44.0
+            "cx": 76.5,
+            "cy": 23.3,
+            "x2": 60.0,
+            "y2": 39.0
           }
         ]
       },

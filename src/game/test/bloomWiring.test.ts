@@ -108,6 +108,10 @@ function pick(container: HTMLElement, beat: McqBeat, optionId: string): void {
   const button = buttons[index];
   if (button === undefined) throw new Error(`no option button ${optionId}`);
   act(() => button.click());
+  // A pick grades nothing until Check (owner, 25 Dec 2026).
+  const check = [...container.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Check");
+  if (check === undefined) throw new Error("no Check button");
+  act(() => check.click());
 }
 
 /** Every Bloom on screen is a Berry root ([data-state]) with a face (.bb-eyes[data-mood]). */
@@ -146,7 +150,7 @@ describe("McqRunner reacts on the grade", () => {
   it("calls react in the commit handler, before the session update it batches with", () => {
     const src = read("../beats/mcq/McqRunner.tsx");
     // `settle` is the one handler every graded answer goes through:
-    // one tap on an answer (25 Dec 2026).
+    // Check, after a pick (25 Dec 2026).
     const start = src.indexOf("const settle = (committed");
     expect(start).toBeGreaterThan(-1);
     const commit = src.slice(start, src.indexOf("const report = () =>"));

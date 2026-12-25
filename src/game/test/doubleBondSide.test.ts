@@ -8,7 +8,7 @@
  * on each SMILES with RDKit, so the geometry is what a student sees.
  */
 import { describe, expect, it } from "vitest";
-import { bondEndsJoined, doubleBondSide, type BondLine } from "../onboarding/figures";
+import { doubleBondSide, type BondLine } from "../onboarding/figures";
 
 type Row = readonly [number, number, number, number, number];
 const bonds = (rows: readonly Row[]): BondLine[] => rows.map(([x1, y1, x2, y2, order]) => ({ x1, y1, x2, y2, order }));
@@ -96,15 +96,5 @@ describe("doubleBondSide", () => {
       { x1: 60, y1: 40, x2: 80, y2: 50, arrow: true },
     ];
     expect(doubleBondSide(list, 0)).toBe(0);
-  });
-});
-
-describe("bondEndsJoined", () => {
-  it("propene's CH2 end is free and its CH end is joined", () => {
-    const list = bonds([
-      [42.7, 39.1, 60.0, 49.0, 2],
-      [60.0, 49.0, 77.3, 39.0, 1],
-    ]);
-    expect(bondEndsJoined(list, 0)).toEqual([false, true]);
   });
 });

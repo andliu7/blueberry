@@ -164,6 +164,7 @@ describe("suspension is a real scheduler act", () => {
     source.createDeck({ id: "d", title: "Deck", kind: "personal", cardIds: [] });
     source.saveCard(card("c1"), "d");
     source.saveCard(card("c2"), "d");
+    source.setInPlan("d", true);
 
     // Both are new, so both are due right now.
     expect(dueEverywhere(source.getSnapshot(), NOON)).toHaveLength(2);
@@ -222,6 +223,7 @@ describe("suspension is a real scheduler act", () => {
     source.createDeck({ id: "d", title: "Deck", kind: "personal", cardIds: [] });
     source.saveCard(card("c1"), "d");
     source.saveCard(card("c2"), "d");
+    source.setInPlan("d", true);
     source.setSuspended("c1", true);
 
     const snapshot = source.getSnapshot();

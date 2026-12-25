@@ -215,9 +215,6 @@ export function SynthesisGapBeat({
     [problem, result],
   );
 
-  // One piece is the whole answer unless a reason is asked for too, so a tap on
-  // it grades (owner, 25 Dec 2026). Typing and piece-plus-reason keep Check.
-  const tapGrades = banked && !needsReason;
   const tapGuard = useTapGuard();
 
   const check = () => {
@@ -315,12 +312,7 @@ export function SynthesisGapBeat({
                 key={option.id}
                 option={option}
                 used={option.id === pickedId}
-                onPick={() => {
-                  if (tapGrades) {
-                    setPickedId(option.id);
-                    grade({ mode: "picked", optionId: option.id, reasonId: null });
-                  } else setPickedId(option.id === pickedId ? null : option.id);
-                }}
+                onPick={() => setPickedId(option.id === pickedId ? null : option.id)}
               />
             ))}
           </div>
@@ -387,7 +379,7 @@ export function SynthesisGapBeat({
           S3 judge's carry: before an answer exists this goes flat grey with
           its bottom edge gone, so "nothing chosen yet" is a visible fact
           rather than a dimmed guess. */}
-      {explanation === null ? tapGrades ? null : (
+      {explanation === null ? (
         <ChipPress onClick={check} disabled={!answered} className="w-full">
           Check
         </ChipPress>

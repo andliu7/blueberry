@@ -48,6 +48,7 @@
   gap: 10px;
   margin: 0 0 8px;
   font-size: 1rem;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .mch-rows {
@@ -98,6 +99,7 @@
   flex-direction: column;
 }
 .mch-row__title {
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .mch-row__sub {
@@ -107,6 +109,7 @@
 
 .mch-back {
   align-self: flex-start;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-primary-ink, var(--bb-primary));
   text-decoration: none;
@@ -119,12 +122,14 @@
 .mch-head__long {
   margin: 0;
   font-size: 0.85rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
 .mch-head__title {
   margin: 0;
   font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 
@@ -181,6 +186,7 @@
   align-items: center;
   gap: 8px;
   margin: 6px 0 0;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .mch-cond {
@@ -213,6 +219,7 @@
   padding: 0 6px;
   border-radius: 8px;
   background: var(--bb-muted);
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .mch-quiet {
@@ -230,6 +237,7 @@
 .mch-refresh__ask {
   margin: 0 0 6px;
   font-size: 0.85rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -264,6 +272,7 @@
   font-size: 0.92rem;
 }
 .mch-refresh__line a {
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-primary-ink, var(--bb-primary));
 }
@@ -288,6 +297,7 @@
   gap: 10px;
 }
 .mch-next {
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-primary-ink, var(--bb-primary));
 }
@@ -390,6 +400,7 @@
 }
 .mch-goal__cond {
   margin: 4px 0 0;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.85rem;
   color: var(--bb-muted-foreground);

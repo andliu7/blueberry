@@ -42,15 +42,15 @@
  * Where you see it: the "Tap to draw" (or "Click to draw") button on a lesson
  * question's molecule, for example at #/app/lesson/u13-hemiacetal.
  * Points to: board.ts (the drawing, its tools and the zoom), media.ts (which
- * layout), ../../cards/drill/sketch.ts (turns pen points into ink shapes).
- * Its look is in whiteboard.css.
+ * layout), ../../cards/drill/sketch.ts (turns pen points into ink shapes),
+ * inkInput.ts (reads the pen). Its look is in whiteboard.css.
  * Used by: WhiteboardEntry.tsx.
  * Stored in: nothing. Save hands the lines back to the caller.
  */
 import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-import { inkPath, inkPressure, type InkPoint, type InkStroke } from "../../cards/drill/sketch";
+import { inkPath, type InkPoint, type InkStroke } from "../../cards/drill/sketch";
 import {
   addStroke,
   boxOf,
@@ -72,6 +72,7 @@ import {
   selectAt,
   selectLasso,
   selectNone,
+  sweep,
   toBoard,
   undo,
   wheelIntent,
@@ -83,6 +84,7 @@ import {
   type BoardPoint,
   type BoardView,
 } from "./board";
+import { followInk, startInk } from "./inkInput";
 import { COARSE, TABLET, useMedia, WIDE } from "./media";
 import "./whiteboard.css";
 
@@ -343,36 +345,19 @@ export default function Whiteboard({
     const at = local(event);
     return toBoard(viewRef.current, at.x, at.y);
   };
-  /** The same, with a pressure: the pen's own, or the hand's speed standing in for it. */
-  const inkPoint = (event: globalThis.PointerEvent): InkPoint => {
-    const held = gesture.current!;
-    const { x, y } = place(event);
-    const p = inkPressure(event.pointerType, event.pressure, held.last, x, y, event.timeStamp);
-    held.last = { x, y, t: event.timeStamp, p };
-    return { x, y, p };
-  };
   // Reaches are in CSS px, so they are divided by the zoom to mean the same on screen at any zoom.
   const reach = (px: number) => px / viewRef.current.scale;
 
-  /**
-   * Either eraser, from where the pointer last was to where it is now. The ground in between is
-   * covered in short steps, so a fast swipe cannot jump over a line. The first change of a gesture
-   * is an Undo step; the rest of the gesture joins it.
-   */
+  /** Either eraser, from where the pointer last was to where it is now. The first change of a gesture is an Undo step; the rest joins it. */
   const erase = (to: BoardPoint) => {
     const held = gesture.current;
     if (held === null) return;
-    const radius = reach(held.kind === "rub" ? RUB_REACH : ERASER_REACH);
-    const steps = Math.max(1, Math.ceil(Math.hypot(to.x - held.at.x, to.y - held.at.y) / (radius / 2)));
-    let next = boardRef.current;
-    for (let k = 1; k <= steps; k++) {
-      const at = { x: held.at.x + ((to.x - held.at.x) * k) / steps, y: held.at.y + ((to.y - held.at.y) * k) / steps };
-      const after = held.kind === "rub" ? rubAt(next, at, radius, held.erased) : eraseAt(next, at, radius, held.erased);
-      if (after !== next) held.erased = true;
-      next = after;
-    }
+    const rubbing = held.kind === "rub";
+    const next = sweep(boardRef.current, held.at, to, reach(rubbing ? RUB_REACH : ERASER_REACH), rubbing ? rubAt : eraseAt, held.erased);
     held.at = to;
-    if (next !== boardRef.current) apply(next);
+    if (next === boardRef.current) return;
+    held.erased = true;
+    apply(next);
   };
 
   /** Drop the drawing gesture without keeping its line or loop (it turned out to be a palm, or the start of a pinch). */
@@ -414,7 +399,7 @@ export default function Whiteboard({
     const next = { pointer: event.pointerId, type: event.pointerType, kind: "pen" as GestureKind, start: at, at, screen: local(event), points: [] as InkPoint[], erased: false, last: null };
     gesture.current = next;
     if (tool === "pen") {
-      next.points.push(inkPoint(event.nativeEvent));
+      startInk(next, event.nativeEvent, place);
       setLive([...next.points]);
       if (boardRef.current.selected.length > 0) apply(selectNone(boardRef.current));
     } else if (tool === "eraser" || tool === "rub") {
@@ -440,18 +425,7 @@ export default function Whiteboard({
     if (held === null || held.pointer !== event.pointerId) return;
     held.screen = local(event);
     if (held.kind === "pen") {
-      // A fast pen reports several positions per frame. Using all of them is what keeps a quick curve round.
-      const samples = event.nativeEvent.getCoalescedEvents?.() ?? [];
-      for (const sample of samples.length > 0 ? samples : [event.nativeEvent]) {
-        const previous = held.points[held.points.length - 1]!;
-        const before = held.last;
-        const point = inkPoint(sample);
-        if (Math.hypot(point.x - previous.x, point.y - previous.y) < reach(1.2)) {
-          held.last = before; // barely moved: jitter, not shape
-          continue;
-        }
-        held.points.push(point);
-      }
+      followInk(held, event.nativeEvent, place, reach(1.2));
       setLive([...held.points]);
       return;
     }

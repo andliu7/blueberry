@@ -9,16 +9,23 @@
  *
  * Where you see it: the whiteboard that opens from a question's molecule card.
  * Points to: ../../cards/drill/sketch.ts, for the shape of a pen point only.
- * Used by: Whiteboard.tsx (the screen), drawings.ts (what Save keeps) and
+ * Used by: Whiteboard.tsx (the screen), InkLayer.tsx and PenPanel.tsx (the pen
+ * panel, straight over a question), drawings.ts (what is kept) and
  * src/game/test/whiteboardBoard.test.ts.
  * Stored in: nothing.
  */
 import type { InkPoint, InkStroke } from "../../cards/drill/sketch";
 
+/** The pen panel's four colours, by name. Each name has a light and a dark value in pen.css. */
+export const INK_COLORS = ["ink", "blue", "red", "green"] as const;
+export type InkColor = (typeof INK_COLORS)[number];
+
 /** One pen line with a number of its own, so it can be selected, moved and erased. */
 export interface BoardStroke {
   readonly id: number;
   readonly points: InkStroke;
+  /** Absent means the page's own ink, which is all the whiteboard draws with. */
+  readonly color?: InkColor;
 }
 
 /** The whole whiteboard at one moment. */
@@ -70,9 +77,10 @@ function amend(board: Board, strokes: readonly BoardStroke[], selected: readonly
 }
 
 /** Pen up: add the finished line. An empty line changes nothing. */
-export function addStroke(board: Board, points: InkStroke): Board {
+export function addStroke(board: Board, points: InkStroke, color?: InkColor): Board {
   if (points.length === 0) return board;
-  return commit(board, [...board.strokes, { id: board.nextId, points }], [], board.nextId + 1);
+  const stroke: BoardStroke = color === undefined ? { id: board.nextId, points } : { id: board.nextId, points, color };
+  return commit(board, [...board.strokes, stroke], [], board.nextId + 1);
 }
 
 /** How far a point is from the straight piece between two others. */
@@ -166,11 +174,26 @@ export function rubAt(board: Board, at: BoardPoint, radius: number, sameGesture 
     if (pieces.length === 1 && pieces[0] === stroke.points) return [stroke];
     changed = true;
     gone.push(stroke.id);
-    return pieces.map((points) => ({ id: nextId++, points }));
+    return pieces.map((points) => ({ ...stroke, id: nextId++, points }));
   });
   if (!changed) return board;
   const selected = board.selected.filter((id) => !gone.includes(id));
   return sameGesture ? { ...amend(board, strokes, selected), nextId } : commit(board, strokes, selected, nextId);
+}
+
+/**
+ * Drag an eraser from one place to another. The ground in between is covered in
+ * short steps, so a fast swipe cannot jump over a line. `rub` is eraseAt or
+ * rubAt; `sameGesture` is as there. The same board back means nothing was hit.
+ */
+export function sweep(board: Board, from: BoardPoint, to: BoardPoint, radius: number, rub: typeof eraseAt, sameGesture: boolean): Board {
+  const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / (radius / 2)));
+  let next = board;
+  for (let k = 1; k <= steps; k++) {
+    const at = { x: from.x + ((to.x - from.x) * k) / steps, y: from.y + ((to.y - from.y) * k) / steps };
+    next = rub(next, at, radius, sameGesture || next !== board);
+  }
+  return next;
 }
 
 /** Select: a tap picks the top stroke under the finger, a tap on empty board lets go of the selection. */
@@ -208,7 +231,7 @@ export function selectNone(board: Board): Board {
 export function moveSelected(board: Board, dx: number, dy: number): Board {
   if (board.selected.length === 0 || (dx === 0 && dy === 0)) return board;
   const shift = (point: InkPoint): InkPoint => ({ x: point.x + dx, y: point.y + dy, p: point.p });
-  const strokes = board.strokes.map((stroke) => (board.selected.includes(stroke.id) ? { id: stroke.id, points: stroke.points.map(shift) } : stroke));
+  const strokes = board.strokes.map((stroke) => (board.selected.includes(stroke.id) ? { ...stroke, points: stroke.points.map(shift) } : stroke));
   return commit(board, strokes, board.selected);
 }
 

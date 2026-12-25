@@ -494,6 +494,10 @@
     transform 60ms var(--bb-ease-out, ease-out),
     border-color var(--bb-dur-ui, 200ms) var(--bb-ease-out, ease-out);
 }
+.dr-option[aria-pressed="true"] {
+  border-color: var(--bb-primary);
+  box-shadow: 0 0 0 2px var(--bb-primary);
+}
 .dr-option:hover {
   transform: translateY(-1px);
 }
@@ -621,6 +625,7 @@
   background: var(--bb-card);
   color: var(--bb-muted-foreground);
   font-size: 0.85rem;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .dr-result__sketch .dr-pen__view {
@@ -655,6 +660,7 @@
   font-size: 1.15rem;
 }
 .dr-result__why {
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .dr-result__stereo {

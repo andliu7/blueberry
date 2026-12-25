@@ -197,6 +197,7 @@
 }
 .skm__brief--warn {
   color: var(--bb-destructive);
+  font-family: var(--font-display);
   font-weight: 700;
   white-space: normal;
 }
@@ -231,6 +232,7 @@
   border-radius: 999px;
   background: var(--bb-primary);
   color: var(--bb-primary-foreground);
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .skp-chip:active {
@@ -441,9 +443,11 @@
 }
 .skm__line--warn {
   color: var(--bb-destructive);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .skm__link {
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-primary-ink);
 }
@@ -460,6 +464,7 @@
 }
 .skm__tag {
   font-size: 0.74rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--bb-muted-foreground);
@@ -492,6 +497,7 @@
 }
 .skm__arrows .is-warn {
   color: var(--bb-destructive);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 

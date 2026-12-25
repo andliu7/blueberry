@@ -31,7 +31,6 @@ import { Press } from "../app/ui/Press";
 import { browserStorage, savedCount } from "./lessonSave";
 import { LeaveNow } from "./leaveNow";
 import { leaveRewardLine } from "./restartCopy";
-import { progress } from "../app/progress";
 import "../charge/charge.css";
 import "./resume.css";
 import { plural } from "@/lib/helpers";
@@ -90,7 +89,7 @@ export function LessonLeave({ node, saves, reducedMotion, onLeave, children }: L
             </h2>
             <p className="resume-prompt__saved" data-leave="saved">
               <span>
-                {plural(saved, "question", "questions")} completed. <span data-leave="rewards">{leaveRewardLine(progress.getSnapshot().economy.firstClears[node] === true)}</span>
+                {plural(saved, "question", "questions")} completed. <span data-leave="rewards">{leaveRewardLine()}</span>
               </span>
             </p>
             <Press block size="lg" onClick={stay} data-leave="stay">

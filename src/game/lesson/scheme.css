@@ -218,6 +218,24 @@
 .option-cards[data-count="4"] {
   max-width: 27rem;
 }
+/* On a phone, two or three cards stack one under the other, wide and short
+   (owner, 25 Dec 2026). Four stay two by two so they fit one screen. */
+@media (max-width: 559px) {
+  .option-cards:is([data-count="2"], [data-count="3"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .option-cards:is([data-count="2"], [data-count="3"]) > li {
+    grid-column: auto;
+    width: 100%;
+  }
+  .option-cards:is([data-count="2"], [data-count="3"]) .option-tile {
+    aspect-ratio: auto;
+    height: 9.5rem;
+  }
+  .option-cards[data-count="3"] .option-tile {
+    height: 7.75rem;
+  }
+}
 .option-cards[data-count="3"] > :last-child {
   grid-column: 1 / -1;
   justify-self: center;

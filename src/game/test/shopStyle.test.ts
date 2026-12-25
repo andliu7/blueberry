@@ -86,9 +86,7 @@ describe("the shop's type", () => {
 
   it("sets the balance at the header coin's own weight, in the header and in the sheet", () => {
     const HUD = read("../app/ui/hud.css").replace(/\/\*[\s\S]*?\*\//g, "");
-    // The coin is a peer readout in the header (Hud.tsx), so its number takes the
-    // default step of the ladder, not the lead's.
-    expect(read("../app/ui/Hud.tsx")).toMatch(/<HudButton id="diamonds"[^>]*rank="peer"/);
+    // Every number in the header is one size and weight (owner, 25 Dec 2026).
     const peer = block(HUD, ".hud-item {", "--hud-value-weight:").match(/--hud-value-weight:\s*(\d+)/)?.[1];
     expect(peer).toBeDefined();
     expect(block(CSS, ".shop-balance {", "font-weight")).toContain(`font-weight: ${peer}`);

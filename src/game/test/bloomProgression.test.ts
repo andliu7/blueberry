@@ -8,18 +8,17 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { CATCH, EVOLVING, LESSON_COMPLETE, LEVEL_UP, STREAK_FLAME, UNIT_COMPLETE } from "../mascot/bloomMotion";
-import { BloomCatch } from "../mascot/progression/BloomCatch";
-import { BloomLessonComplete, BloomUnitComplete } from "../mascot/progression/BloomLessonComplete";
-import { BloomXpFlyer } from "../mascot/progression/BloomXpFlyer";
+import { EVOLVING, LESSON_COMPLETE, LEVEL_UP, STREAK_FLAME, UNIT_COMPLETE } from "../mascot/bloomMotion";
+import { wrapReport } from "../mascot/transitions/lessonBeats";
+import { BloomLessonComplete, BloomUnitComplete, lessonStats } from "../mascot/progression/BloomLessonComplete";
 import {
-  LESSON_CATCH_START_MS,
-  catchBeats,
+  PARTY_COLOURS,
   celebrationConfetti,
   countUpAt,
   evolvingBeats,
   flameScaleFor,
-  lessonRevealAt,
+  partyPieces,
+  tileAt,
   levelUpBeats,
 } from "../mascot/progression/progression";
 import { shouldPlayEvolving, stageChanged } from "../mascot/progression/levelChange";
@@ -106,31 +105,23 @@ describe("the egg and level-up beats", () => {
   });
 });
 
-describe("catchBeats", () => {
-  it("hangs, falls, rests and flies in the CATCH timings, from any start", () => {
-    expect(catchBeats(0)).toEqual({
-      fallAt: CATCH.hangMs,
-      landAt: CATCH.hangMs + CATCH.fallMs,
-      flyAt: CATCH.hangMs + CATCH.fallMs + CATCH.restMs,
-      arriveAt: CATCH.hangMs + CATCH.fallMs + CATCH.restMs + CATCH.flyMs,
-    });
-    expect(catchBeats(1000).fallAt).toBe(1000 + CATCH.hangMs);
+describe("the lesson end's timing", () => {
+  it("lands the tiles one after another and is over inside doneMs", () => {
+    const T = LESSON_COMPLETE;
+    expect([tileAt(0), tileAt(1), tileAt(2)]).toEqual([T.tilesFromMs, T.tilesFromMs + T.tileStaggerMs, T.tilesFromMs + 2 * T.tileStaggerMs]);
+    // The last number to finish is the third tile's, or the coins after their flight.
+    expect(tileAt(1) + T.flyMs + T.countUpMs).toBeLessThanOrEqual(T.doneMs);
+    expect(T.perfectHopAtMs + 620).toBeLessThanOrEqual(T.doneMs);
+    expect(T.doneMs).toBeLessThanOrEqual(2500);
   });
 
-  it("starts on the lesson screen only once CONTINUE is live, so it never holds the screen", () => {
-    expect(LESSON_CATCH_START_MS).toBe(LESSON_COMPLETE.continueLiveByMs);
-  });
-});
-
-describe("lessonRevealAt", () => {
-  it("puts the headline at 600 and the stats from 800, 120 apart", () => {
-    expect(lessonRevealAt(0)).toBe(LESSON_COMPLETE.headlineAtMs);
-    expect(lessonRevealAt(1)).toBe(LESSON_COMPLETE.statsFromMs);
-    expect(lessonRevealAt(2)).toBe(LESSON_COMPLETE.statsFromMs + LESSON_COMPLETE.statsStaggerMs);
-  });
-
-  it("never reveals a line after CONTINUE is live", () => {
-    for (let i = 0; i < 40; i += 1) expect(lessonRevealAt(i)).toBeLessThanOrEqual(LESSON_COMPLETE.continueLiveByMs);
+  it("sends confetti in two waves, three for a perfect score, all of it gone by doneMs", () => {
+    const plain = partyPieces(false);
+    const perfect = partyPieces(true);
+    expect(perfect.length).toBeGreaterThan(plain.length);
+    expect(partyPieces(true)).toEqual(perfect);
+    expect(new Set(perfect.map((p) => p.colour)).size).toBe(PARTY_COLOURS);
+    for (const p of perfect) expect(p.delayMs + LESSON_COMPLETE.confettiMs).toBeLessThanOrEqual(LESSON_COMPLETE.doneMs);
   });
 });
 
@@ -174,35 +165,33 @@ describe("celebrationConfetti", () => {
 });
 
 describe("the celebration components, as markup", () => {
-  it("lesson complete draws exactly one berry, confetti, the XP chip and the catch", () => {
-    const html = renderToStaticMarkup(
-      createElement(BloomLessonComplete, { reducedMotion: false, xp: 20, diamonds: 5 }, [
-        createElement("h2", { key: "h" }, "Lesson complete"),
-        createElement("p", { key: "p" }, "3 of 3 right."),
-      ]),
-    );
+  const clean = wrapReport({ perfect: true, tries: 0, wrong: 0, hints: 0, score: { right: 4, asked: 4 }, coinsOpen: 0 });
+  const end = { title: "Lesson cleared!", report: clean, score: { right: 4, asked: 4 }, xp: 24, diamonds: 35 };
+
+  it("lesson complete draws exactly one berry, its confetti and three tiles", () => {
+    const html = renderToStaticMarkup(createElement(BloomLessonComplete, { reducedMotion: false, ...end }));
     expect(html.split('aria-label="Bloom, looking').length - 1).toBe(1);
-    expect(count(html, "bloom-pro-flake")).toBe(24);
-    expect(html).toContain("+20 XP");
-    expect(html).toContain("bloom-catch-gem");
-    expect(count(html, "bloom-lc-line")).toBe(2);
+    expect(count(html, "bloom-party-piece")).toBe(partyPieces(true).length);
+    for (const tone of ["xp", "coins", "score"]) expect(html).toContain(`data-tone="${tone}"`);
+    expect(html).toContain("Perfect score");
   });
 
   it("lesson complete under reduced motion is the still frame: no confetti, no flight, final counts", () => {
-    const html = renderToStaticMarkup(createElement(BloomLessonComplete, { reducedMotion: true, xp: 20, diamonds: 5 }));
+    const html = renderToStaticMarkup(createElement(BloomLessonComplete, { reducedMotion: true, ...end }));
     expect(html).toContain('data-reduced="true"');
-    expect(html).not.toContain("bloom-pro-flake");
-    expect(html).not.toContain("bloom-catch-gem");
-    expect(html).toContain("+20 XP");
-    expect(html).toMatch(/\+(<!-- -->)?5</);
+    expect(html).not.toContain("bloom-party");
+    expect(html).not.toContain("bloom-lc-ring");
+    expect(html).not.toContain("stat-tile__flyer");
+    expect(html).not.toContain("animation-delay");
+    const shown = html.replace(/<!-- -->|<[^>]+>/g, " ").replace(/\s+/g, "");
+    for (const n of ["+24", "+35", "100%"]) expect(shown).toContain(n);
   });
 
-  it("draws no chip and no catch when nothing was earned or the payout has not landed", () => {
-    const html = renderToStaticMarkup(createElement(BloomLessonComplete, { reducedMotion: false, xp: 0, diamonds: null }));
-    expect(html).not.toContain("bloom-xp");
-    expect(html).not.toContain("bloom-catch");
-    expect(renderToStaticMarkup(createElement(BloomXpFlyer, { amount: 0, reducedMotion: false }))).toBe("");
-    expect(renderToStaticMarkup(createElement(BloomCatch, { amount: 0, reducedMotion: false }))).toBe("");
+  it("shows the time when the score is not known, and never a made-up score", () => {
+    const stats = lessonStats({ xp: 5, diamonds: 2, score: null, seconds: 134 });
+    expect(stats.map((s) => s.tone)).toEqual(["xp", "coins", "time"]);
+    expect(stats[2]?.text).toBe("2:14");
+    expect(lessonStats({ xp: 5, diamonds: 2, score: { right: 3, asked: 4 }, seconds: 134 })[2]).toMatchObject({ tone: "score", value: 75 });
   });
 
   it("unit complete is one berry in front of a trophy with a 40-piece shower", () => {

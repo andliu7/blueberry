@@ -1,25 +1,12 @@
 /**
  * Playing a run of easy MCQ beats. Pure: no React, no storage, no clock.
  *
- * ONE TAP GRADES (owner, 25 Dec 2026: "no more lock in choices. it should give
- * you feedback when you guess at first"). Every question here takes exactly one
- * answer, so the tap that picks it is the whole answer and `tapToGrade` is what
- * the screen calls. Until that day only bare-number questions worked this way
- * and the rest were pick, then press Check.
- *
- * THE MIS-TAP THIS USED TO GUARD AGAINST IS STILL GUARDED. The Check press was
- * added because a scroll that ended on an option graded it. That is now caught
- * where it happens: tapGuard.ts throws away a click whose finger, or whose card,
- * moved between down and up.
- *
- * ONE KIND OF QUESTION STILL ASKS FOR CHECK: tapping an atom on a drawing
- * (isAtomPick below). Atoms are small and close together, so the tap selects,
- * the student can move the selection, and Check grades it (owner, 25 Dec 2026).
- *
- * Picking and grading are still two functions underneath. `selectOption` never
- * grades and never offers a card; `commitPick` is the only door to grade.ts and
- * the only door to card.ts, and it refuses a second answer to the same question,
- * so one question can only ever record one result.
+ * PICK, THINK, THEN CHECK (owner, 25 Dec 2026: "I still want to be able to
+ * select an option and then think about it and then separately check it"). A
+ * tap on any answer only selects it (`selectOption`) and can be changed or
+ * taken back. The Check key grades it (`commitPick`), which is the only door to
+ * grade.ts and to card.ts and refuses a second answer to the same question, so
+ * one question can only ever record one result.
  *
  * WHY A PLAIN VALUE AND NOT A REDUCER. Every function below takes a session and
  * returns a new session. No class, no useReducer dispatch table, no library.
@@ -48,8 +35,7 @@ import { beatAllowedAt, declaredLevel, type BeatResult, type MasteryLevel, type 
 /**
  * One run over one node's beats.
  *
- * `selectedId` is the option picked and `reveal` is its grade. On screen the two
- * are set by the same tap, so a question is either open or answered.
+ * `selectedId` is the option picked and `reveal` is its grade, set by Check.
  */
 export interface McqSession {
   readonly beats: readonly McqBeat[];
@@ -134,9 +120,8 @@ function isRevealed(session: McqSession): boolean {
 }
 
 /**
- * Pick an option. It grades nothing: commitPick does that. The screen runs the
- * two together through tapToGrade, except on a tap-the-atom question, where the
- * pick can move until Check is pressed.
+ * Pick an option. It grades nothing: commitPick does that. The pick can move, or
+ * be taken back with null, until Check is pressed.
  *
  * After a commit the pick is frozen, because the explanation on screen is about
  * the option they committed and quietly re-pointing it at another one would
@@ -146,8 +131,9 @@ function isRevealed(session: McqSession): boolean {
  * only render the options the beat has, so this is a defence against a stale
  * id surviving a beat swap, not a validation the student can trigger.
  */
-export function selectOption(session: McqSession, optionId: string): McqSession {
+export function selectOption(session: McqSession, optionId: string | null): McqSession {
   if (isRevealed(session)) return session;
+  if (optionId === null) return { ...session, selectedId: null };
   const beat = currentBeat(session);
   if (beat === null) return session;
   if (!beat.options.some((option) => option.id === optionId)) return session;
@@ -440,21 +426,6 @@ export function isNumberChips(beat: McqBeat): boolean {
   );
 }
 
-/**
- * One tap on an answer: pick it and commit it in the same act.
- *
- * Returns null, and grades nothing, when the answer is already in or when the
- * tapped option cannot be picked (Hint greyed it out, or the beat does not
- * carry it). It goes through selectOption and commitPick, so commitPick is
- * still the only door to the grader and to the mistake card.
- */
-export function tapToGrade(session: McqSession, optionId: string, input: McqCommitInput): McqCommit | null {
-  if (currentBeat(session) === null || isRevealed(session)) return null;
-  const picked = selectOption(session, optionId);
-  if (picked.selectedId !== optionId) return null;
-  return commitPick(picked, input);
-}
-
 /* ------------------------------------------------------------------ */
 /* Tap the atom: answers that are atoms on the drawing                 */
 /* ------------------------------------------------------------------ */
@@ -467,10 +438,6 @@ export function tapToGrade(session: McqSession, optionId: string, input: McqComm
  * drawing carries an atom for every option (atomPick.ts has the rule and the
  * reading order). `visual` is the question's drawing, handed in by the caller
  * (mcqFigures.ts mcqVisualFor) so this file stays free of the content tables.
- *
- * It is the one question that keeps Check: the tap selects (selectOption) and
- * Check grades (commitPick). An atom is a small target, and the owner wants to
- * act first and then choose to check it (25 Dec 2026).
  *
  * McqBeatView.tsx reads it to draw the markers in place of the option list.
  */
@@ -490,7 +457,7 @@ export function isAtomPick(beat: McqBeat, visual: McqVisual | null): boolean {
  * says where the answers are: on the drawing.
  */
 export function idleNudge(atomPick = false): string {
-  return atomPick ? "Tap an atom, then press Check." : "Tap an answer.";
+  return atomPick ? "Tap an atom, then press Check." : "Tap an answer, then press Check.";
 }
 
 /** The small label above a question that has come back after a miss. */

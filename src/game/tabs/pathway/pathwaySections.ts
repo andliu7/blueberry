@@ -116,6 +116,7 @@ export const SECTION_ENDS: Readonly<Record<string, string>> = Object.freeze({
   // Unit 13 is cut by its three section quizzes since 1 Dec 2026 (SECTION_TITLES above), so it has no rows here.
   // Unit 10 is cut by its four section quizzes since 1 Dec 2026 (SECTION_TITLES above), so it has no rows here.
   "u11-phenoxide": "Phenol acidity and phenoxide",
+  "u12-claisen": "Pericyclic reactions",
   "u14-orthogonal": "Protecting amino acids",
 });
 

@@ -151,6 +151,7 @@
 }
 .streak-day-letter {
   font-size: var(--text-scale-xs);
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -326,6 +327,7 @@
   color: var(--streak-band-ink);
   padding: 0.2rem 0.55rem;
   font-size: var(--text-scale-xs);
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -343,6 +345,7 @@
   align-items: center;
   gap: 0.25rem;
   font-size: var(--text-scale-base);
+  font-family: var(--font-display);
   font-weight: 700;
   /* The coin beside this number is where the gold lives. */
   color: var(--bb-foreground);
@@ -413,6 +416,7 @@
   background: color-mix(in srgb, var(--ice) 12%, var(--bb-card));
   color: var(--ice-ink);
   font-size: var(--text-scale-sm);
+  font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

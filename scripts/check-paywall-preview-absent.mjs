@@ -27,6 +27,9 @@ const MARKS = [
   "Pretend I backed out",
   "Test purchase done. Nothing was bought.",
   "#/app/pro/checkout",
+  // The made-up classes behind "?classes=" (src/game/classes/devFake.ts). Same
+  // rule: a dev server only, never in a build.
+  "benzene_ben",
 ];
 // The fixture's amounts, in the shapes a bundler can leave them in.
 const PATTERNS = [
@@ -34,7 +37,7 @@ const PATTERNS = [
   /plan:\s*"semester_pass",\s*label:\s*"Semester pass",\s*kind:\s*"pass",\s*amount:/,
   /mode:\s*"test-preview"/,
 ];
-const NAMES = [/PaywallPreview/i, /OfferBridge/i, /testBilling/i];
+const NAMES = [/PaywallPreview/i, /OfferBridge/i, /testBilling/i, /devFake/i];
 const TEXT = new Set([".js", ".mjs", ".css", ".html", ".json", ".map", ".txt"]);
 
 if (!existsSync(dir)) {

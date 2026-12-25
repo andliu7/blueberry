@@ -44,7 +44,6 @@ import { resumeMcqSession } from "../../resume/lessonSave";
 import { useBerryReactions } from "../../mascot/useBerryReactions";
 import { bloomLookForNode } from "../BloomVerdictBerry";
 import { McqBeatView } from "./McqBeatView";
-import { mcqVisualFor } from "./mcqFigures";
 import { lessonUsesSpectra } from "./lessonSpectra";
 import { LessonToolScope } from "../../app/ui/toolAccess";
 import { guideIdeasFor, hintLadderFor, hintNudge, hintUnitFor, type HintGuide } from "./hint";
@@ -52,7 +51,6 @@ import {
   advance,
   commitPick,
   currentBeat,
-  isAtomPick,
   isFinished,
   isReported,
   isRetryOfMiss,
@@ -68,7 +66,6 @@ import {
   takeHint,
   hintRungOf,
   showHintAnimation,
-  tapToGrade,
   type McqCommit,
   type McqProgress,
   type McqReport,
@@ -267,24 +264,16 @@ export function McqRunner({
     }
   };
 
-  // A tap on an option is the answer: it picks and grades at once (session.ts tapToGrade).
-  // On a tap-the-atom question the tap only selects, and Check below grades it.
-  // The ref holds the question state already graded, so two taps that land
-  // before the screen redraws still record one attempt.
+  // A tap selects, and Check grades (session.ts header). The ref holds the
+  // question state already graded, so two presses that land before the screen
+  // redraws still record one attempt.
   const graded = useRef<typeof session | null>(null);
-  const grade = (committed: McqCommit | null) => {
+  const answer = (optionId: string | null) => setSession(selectOption(session, optionId));
+  const check = () => {
+    if (graded.current === session) return;
+    const committed = commitPick(session, { at: now().toISOString(), elapsedMs: Date.now() - startedAt.current });
     if (committed !== null) graded.current = session;
     settle(committed);
-  };
-  const stamp = () => ({ at: now().toISOString(), elapsedMs: Date.now() - startedAt.current });
-  const checked = beat !== null && isAtomPick(beat, mcqVisualFor(beat.id));
-  const answer = (optionId: string) => {
-    if (graded.current === session) return;
-    if (checked) setSession(selectOption(session, optionId));
-    else grade(tapToGrade(session, optionId, stamp()));
-  };
-  const check = () => {
-    if (graded.current !== session) grade(commitPick(session, stamp()));
   };
 
   const report = () => {
@@ -326,7 +315,7 @@ export function McqRunner({
       progress={progress}
       onContinue={goOn}
       onAnswer={answer}
-      onCheck={checked ? check : undefined}
+      onCheck={check}
       retry={isRetryOfMiss(session, missedBefore)}
       onExit={onExit}
       onReport={report}

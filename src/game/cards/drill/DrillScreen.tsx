@@ -187,11 +187,13 @@ function Drill({ data }: { readonly data: DrillUnit }) {
   const [mode, setModeState] = useState<AnswerMode>(readMode);
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [drawing, setDrawing] = useState(false);
+  /** The choice tapped but not checked yet. */
+  const [choice, setChoice] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [strokes, setStrokes] = useState<readonly InkStroke[]>([]);
   const [comparing, setComparing] = useState(false);
   const dock = useRef<HTMLDivElement>(null);
-  // Picking grades on the tap (owner, 25 Dec 2026), so a scroll that ends on a choice must not count.
+  // A scroll that ends on a choice must not pick it.
   const tapGuard = useTapGuard();
 
   // These two change the screen and also save the choice to localStorage (through drill.ts).
@@ -206,6 +208,7 @@ function Drill({ data }: { readonly data: DrillUnit }) {
   // Clear the answer area for a new problem.
   const resetAnswer = () => {
     setAnswered(null);
+    setChoice(null);
     setStrokes([]);
     setComparing(false);
   };
@@ -373,7 +376,8 @@ function Drill({ data }: { readonly data: DrillUnit }) {
                         key={o.key}
                         type="button"
                         className="dr-option"
-                        onClick={() => finish(gradePick(item, o.key), o.key)}
+                        aria-pressed={choice === o.key}
+                        onClick={() => setChoice(choice === o.key ? null : o.key)}
                       >
                         <span className="dr-option__tag">{"ABCD"[i]}</span>
                         <DrillMolecule mol={o.mol} label={`Choice ${"ABCD"[i]}`} size="sm" />
@@ -419,7 +423,18 @@ function Drill({ data }: { readonly data: DrillUnit }) {
                   <button type="button" className="ct-btn dr-dock__main" disabled={strokes.length === 0} onClick={() => setComparing(true)}>
                     Check
                   </button>
-                ) : mode === "pick" ? null : (
+                ) : mode === "pick" ? (
+                  <button
+                    type="button"
+                    className="ct-btn dr-dock__main"
+                    disabled={choice === null}
+                    onClick={() => {
+                      if (choice !== null) finish(gradePick(item, choice), choice);
+                    }}
+                  >
+                    Check
+                  </button>
+                ) : (
                   <button type="button" className="ct-btn dr-dock__main" onClick={() => setDrawing(true)}>
                     Draw and check
                   </button>

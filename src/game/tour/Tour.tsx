@@ -9,9 +9,9 @@
  * Bloom is talking. The card holds focus: Tab cycles its buttons, Escape
  * leaves, the arrow keys step.
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Berry } from "../mascot/Berry";
-import { TOUR_OFFER_BODY, TOUR_OFFER_TITLE, TOUR_STOPS, placeCard, tourKeyAction, tourOnRail, tourStopView, type Box, type CardPlace } from "./tourModel";
+import { TOUR_OFFER_BODY, TOUR_OFFER_TITLE, TOUR_STOPS, placeCard, tourKeyAction, tourOnRail, tourStopView, type Box, type CardPlace, type TourStopView } from "./tourModel";
 import "./tour.css";
 
 /** Space between the control and the edge of its lit window. */
@@ -62,9 +62,33 @@ function holdFocus(event: ReactKeyboardEvent<HTMLElement>) {
   }
 }
 
+/** One stop as TourStops draws it: the app tour's rows, or the path tour's (PathTour.tsx). */
+export interface DrawnStop extends TourStopView {
+  readonly id: string;
+  readonly rail?: TourStopView;
+  /** Light only the first match: the path has many lessons, and one is enough. */
+  readonly firstOnly?: boolean;
+  /** Small drawn copies of what the stop is about, over its sentence. */
+  readonly art?: ReactNode;
+}
+
 /* -------------------------------------------------------------- the ask -- */
 
-export function TourOffer({ reducedMotion, onAccept, onDecline }: { readonly reducedMotion: boolean; readonly onAccept: () => void; readonly onDecline: () => void }) {
+export function TourOffer({
+  title = TOUR_OFFER_TITLE,
+  body = TOUR_OFFER_BODY,
+  decline = "Not now",
+  reducedMotion,
+  onAccept,
+  onDecline,
+}: {
+  readonly title?: string;
+  readonly body?: string;
+  readonly decline?: string;
+  readonly reducedMotion: boolean;
+  readonly onAccept: () => void;
+  readonly onDecline: () => void;
+}) {
   const yes = useRef<HTMLButtonElement>(null);
   useEffect(() => yes.current?.focus(), []);
   useEffect(() => {
@@ -82,10 +106,10 @@ export function TourOffer({ reducedMotion, onAccept, onDecline }: { readonly red
         <Berry className="tour-offer__berry" mood="happy" behaviour="bounce" reducedMotion={reducedMotion} sizePx={88} />
         <div className="tour-bubble tour-bubble--up">
           <h2 className="tour-title" id="tour-offer-title">
-            {TOUR_OFFER_TITLE}
+            {title}
           </h2>
           <p className="tour-body" id="tour-offer-body">
-            {TOUR_OFFER_BODY}
+            {body}
           </p>
         </div>
         <div className="tour-offer__actions">
@@ -93,7 +117,7 @@ export function TourOffer({ reducedMotion, onAccept, onDecline }: { readonly red
             Show me
           </button>
           <button type="button" className="tour-link" onClick={onDecline}>
-            Not now
+            {decline}
           </button>
         </div>
       </section>
@@ -104,23 +128,26 @@ export function TourOffer({ reducedMotion, onAccept, onDecline }: { readonly red
 /* ------------------------------------------------------------- the tour -- */
 
 export function TourStops({
+  stops = TOUR_STOPS,
   stop,
   reducedMotion,
   onStep,
   onSkip,
   onFinish,
 }: {
+  readonly stops?: readonly DrawnStop[];
   readonly stop: number;
   readonly reducedMotion: boolean;
   readonly onStep: (to: number) => void;
   readonly onSkip: () => void;
   readonly onFinish: () => void;
 }) {
-  const stopRow = TOUR_STOPS[stop] ?? TOUR_STOPS[0]!;
+  const stopRow = stops[stop] ?? stops[0]!;
   // A computer or iPad shows some stops differently (the rail holds Shop and Settings).
   const [onRail, setOnRail] = useState(tourOnRail);
   const current = { id: stopRow.id, ...tourStopView(stopRow, onRail) };
-  const last = stop === TOUR_STOPS.length - 1;
+  const firstOnly = stopRow.firstOnly === true;
+  const last = stop === stops.length - 1;
   const [targets, setTargets] = useState<readonly Box[]>([]);
   // The card is placed against the first lit control.
   const target = targets[0] ?? null;
@@ -139,7 +166,8 @@ export function TourStops({
     const update = () => {
       setOnRail(tourOnRail());
       setTargets((was) => {
-        const now = measure(current.target);
+        const all = measure(current.target);
+        const now = firstOnly ? all.slice(0, 1) : all;
         return sameBoxes(was, now) ? was : now;
       });
     };
@@ -152,7 +180,7 @@ export function TourStops({
       window.removeEventListener("resize", update);
       window.removeEventListener("scroll", update, true);
     };
-  }, [current.target]);
+  }, [current.target, firstOnly]);
 
   // Place the card once its own size is known, so it never covers the control.
   useLayoutEffect(() => {
@@ -162,8 +190,10 @@ export function TourStops({
     setPlace(placeCard(target, { width: window.innerWidth, height: window.innerHeight }, size));
   }, [target, stop]);
 
-  // Each new stop puts the keyboard on its main button.
-  useEffect(() => next.current?.focus(), [stop]);
+  // Each new stop puts the keyboard on its main button. Not before the card is
+  // placed: it is hidden until then, and a hidden button cannot take focus.
+  const placed = place !== null;
+  useEffect(() => next.current?.focus(), [stop, placed]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -220,7 +250,7 @@ export function TourStops({
           <Berry className="tour-card__berry" mood={last ? "happy" : "curious"} behaviour="bounce" behaviourKey={stop} reducedMotion={reducedMotion} sizePx={56} />
           <div className="tour-card__words">
             <p className="tour-count" aria-live="polite">
-              {stop + 1} of {TOUR_STOPS.length}
+              {stop + 1} of {stops.length}
             </p>
             <h2 className="tour-title" id="tour-card-title">
               {current.title}
@@ -232,11 +262,12 @@ export function TourStops({
             </svg>
           </button>
         </div>
+        {stopRow.art ?? null}
         <p className="tour-body" id="tour-card-body">
           {current.body}
         </p>
         <ol className="tour-dots" aria-hidden>
-          {TOUR_STOPS.map((one, index) => (
+          {stops.map((one, index) => (
             <li key={one.id} className="tour-dot" data-on={index === stop ? "" : undefined} data-done={index < stop ? "" : undefined} />
           ))}
         </ol>

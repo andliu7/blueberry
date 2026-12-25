@@ -197,6 +197,59 @@ export function openingStage(parts: LessonParts, mark: { readonly part?: unknown
   return starterDone ? "practice" : "starter";
 }
 
+/* ------------------------------------------------------------------ */
+/* Skipping Learn and the Starter (owner, 25 Dec 2026)                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The two parts a student may leave out. Practice is never skipped: it is what
+ * clears the lesson. The choice sits on the intro screen (LessonPreview.tsx)
+ * and only for a student who has earned it (skipOffer).
+ */
+export interface PartSkips {
+  readonly learn: boolean;
+  readonly starter: boolean;
+}
+export const NO_SKIPS: PartSkips = { learn: false, starter: false };
+
+/**
+ * Whether this visit may choose its parts, and what the switches start at.
+ *   finished   the lesson was cleared before: it opens on Practice, and Learn and the Starter can be added back
+ *   earned     the unit's last two lessons went without a miss (pace +1): everything is on, and the student may turn parts off
+ * Null for everyone else, and for a lesson left half way, which picks up where it was.
+ */
+export type SkipOffer = "finished" | "earned";
+export function skipOffer(visit: { readonly clearedBefore: boolean; readonly pace: number; readonly resuming: boolean }): SkipOffer | null {
+  if (visit.resuming) return null;
+  if (visit.clearedBefore) return "finished";
+  return visit.pace >= 1 ? "earned" : null;
+}
+export function startingSkips(offer: SkipOffer | null): PartSkips {
+  return offer === "finished" ? { learn: true, starter: true } : NO_SKIPS;
+}
+
+/** The first part this visit plays, with the skipped ones left out. */
+export function firstStage(parts: LessonParts, skips: PartSkips): LessonStage {
+  const first: LessonStage = parts.order === "learn-first" ? "learn" : "starter";
+  return skips[first] ? nextStage(parts, first, skips) : first;
+}
+
+/** The part after this one that is not skipped. Practice at the latest. */
+export function nextStage(parts: LessonParts, stage: LessonStage, skips: PartSkips): LessonStage {
+  const after = stageAfter(parts, stage) ?? "practice";
+  return after !== "practice" && skips[after] ? nextStage(parts, after, skips) : after;
+}
+
+/** Steps a clear reports. A skipped Starter is not work done, so it is not paid. */
+export function stepsPlayed(parts: LessonParts, starterSkipped: boolean): number {
+  return starterSkipped ? clearAtFor(parts) : fixedSteps(parts);
+}
+
+/** A student who skipped the Starter and got the first two questions wrong is offered it, once. */
+export function offersStarter(run: { readonly starterSkipped: boolean; readonly offered: boolean; readonly asked: number; readonly right: number }): boolean {
+  return run.starterSkipped && !run.offered && run.asked === 2 && run.right === 0;
+}
+
 /** The stage after this one, in the row's order. Null after Practice: Wrap is earned, never stepped to. */
 export function stageAfter(parts: LessonParts, stage: LessonStage): LessonStage | null {
   if (stage === "practice") return null;

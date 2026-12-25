@@ -68,6 +68,7 @@
   color: var(--bb-muted-foreground);
 }
 .rxn-eq__by {
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -81,6 +82,7 @@
 .rxn-eq__over,
 .rxn-eq__under {
   font-size: 0.72rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
   white-space: nowrap;
@@ -185,10 +187,12 @@
   font-size: 0.95rem;
 }
 .rxn-explain__why {
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .rxn-explain__stereo {
   color: var(--bb-primary-ink);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -211,6 +215,7 @@
 }
 .rxn-models__labels {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.92rem;
 }
@@ -256,6 +261,7 @@
   position: fixed;
   inset: auto 0 24px;
   text-align: center;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 

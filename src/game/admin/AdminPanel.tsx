@@ -745,6 +745,13 @@ export default function AdminPanel({
                         <BookOpen size={18} aria-hidden />
                         {tool.label}
                       </a>
+                      {/* Dev only, like the page it opens (src/App.tsx): it saves to a file on this computer. */}
+                      {import.meta.env.DEV ? (
+                        <a className="adm-link" href="#/signoff/guides">
+                          <BookOpen size={18} aria-hidden />
+                          Review every unit guide
+                        </a>
+                      ) : null}
                     </Card>
 
                     <Card id="adm-options" title="Options">

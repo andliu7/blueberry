@@ -229,6 +229,17 @@
   margin: 0;
 }
 
+/* A question with several carbons to tap: smaller rings, and the tick or the
+   cross sits on the carbon itself, so the printed numbers and the + stay clear. */
+.atom-marker--set {
+  --atom-glass: clamp(1.375rem, calc(var(--atom-unit, 4px) * 6), 2rem);
+}
+.atom-marker--set > .option-mark {
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+
 /* ------------------------------------------------------------------ */
 /* The selected-atom line under the question                           */
 /* ------------------------------------------------------------------ */

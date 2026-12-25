@@ -24,6 +24,7 @@
   background: var(--bb-foreground);
   color: var(--bb-background);
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -304,6 +305,7 @@
   width: 3.25rem;
   padding: 0.25rem 0;
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 800;
   text-align: center;
   color: var(--bb-muted-foreground);
@@ -367,6 +369,7 @@
 }
 .pw-idea__label {
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .pw-idea__needs {
@@ -381,6 +384,7 @@
   background: var(--bb-background);
   color: var(--bb-foreground);
   font-size: 0.6875rem;
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.5;
   white-space: nowrap;
@@ -412,6 +416,7 @@
   border-radius: 0 0 0.625rem 0.625rem;
 }
 .pw-table tbody tr[data-pro-only="true"] th {
+  font-family: var(--font-display);
   font-weight: 800;
 }
 
@@ -477,6 +482,7 @@
 .pw-plan__rate {
   margin-top: 0.125rem;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.4;
   color: var(--bb-primary-ink);
@@ -513,11 +519,13 @@
   margin-top: 0.5rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--ob-hairline);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .pw-receipt__kicker {
   margin: 0;
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-muted-foreground);
 }

@@ -360,6 +360,7 @@
 }
 
 .ob-gate__mark {
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -519,6 +520,7 @@
   display: grid;
   place-items: center;
   font-size: 0.6875rem;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--bb-muted-foreground);
@@ -572,6 +574,7 @@
   background: var(--bb-muted);
   color: var(--bb-muted-foreground);
   font-size: 0.5625rem;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1302,6 +1305,7 @@
 
 .ob-tile__caption[data-layout="tile"] {
   font-size: 1.125rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.28;
 }
@@ -1317,6 +1321,7 @@
 
 .ob-tile__caption[data-layout="row"] {
   font-size: 1.0625rem;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -1385,6 +1390,7 @@
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.3;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }
@@ -1491,6 +1497,7 @@
 .ob-substep {
   margin: 0.25rem 0 0 0;
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }
@@ -1618,6 +1625,7 @@
    voice as the headline beside it. It was the regular weight, which read as
    a different, system face next to the heavy title. */
 .ob-bubble {
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -1644,6 +1652,7 @@
   background: transparent;
   color: var(--bb-foreground);
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
@@ -1692,6 +1701,7 @@
   border-radius: 50%;
   border: 2px solid var(--bb-border);
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1701,6 +1711,7 @@
 }
 .ob-strip__part[data-start="true"] {
   color: var(--bb-card-foreground);
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .ob-strip__part[data-start="true"] .ob-strip__dot {
@@ -1715,6 +1726,7 @@
   background: var(--bb-primary);
   color: var(--bb-primary-foreground);
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 800;
   white-space: nowrap;
 }

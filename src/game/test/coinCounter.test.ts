@@ -15,11 +15,11 @@ const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.m
 const HUD_CSS = read("../app/ui/hud.css");
 
 describe("the balance as it is written", () => {
-  it("splits thousands with a thin space and never shows a negative", () => {
+  it("splits thousands with a comma and never shows a negative", () => {
     expect(formatCoins(0)).toBe("0");
     expect(formatCoins(999)).toBe("999");
-    expect(formatCoins(1240)).toBe("1 240");
-    expect(formatCoins(6598529)).toBe("6 598 529");
+    expect(formatCoins(1240)).toBe("1,240");
+    expect(formatCoins(6598529)).toBe("6,598,529");
     expect(formatCoins(-3)).toBe("0");
   });
 });

@@ -395,7 +395,8 @@ def push_arrows(m: Chem.Mol, to: str) -> list[tuple[str, int, int, str, int, int
     is found among m's own, and each bond that gains or loses a pi pair is read
     off index by index. Returns (from kind, i, j, to kind, k, l) per arrow, a
     kind being "bond" (the midpoint of i-j) or "atom" (atom i). A cation moves
-    one pi pair onto the bond to the + carbon; an anion moves its lone pair into
+    one pi pair, its arrow ending at the + carbon (CHANGED 25 Dec 2026, owner:
+    "start from the negative and go to the positive"); an anion moves its lone pair into
     a new pi bond and the old pi pair onto the far carbon. A radical (CHANGED
     3 Nov, so every resonance pair carries its arrows) moves ONE electron per
     arrow, drawn half-headed: one from the odd electron and one from the pi
@@ -434,7 +435,7 @@ def push_arrows(m: Chem.Mol, to: str) -> list[tuple[str, int, int, str, int, int
                 return []
             return [("atom", charged[0], charged[0], "bond", gi, gj, True), ("bond", li, lj, "bond", gi, gj, True), ("bond", li, lj, "atom", far, far, True)]
         if q > 0:
-            return [("bond", li, lj, "bond", gi, gj, False)]
+            return [("bond", li, lj, "atom", charged[0], charged[0], False)]
         return [("atom", charged[0], charged[0], "bond", gi, gj, False), ("bond", li, lj, "atom", far, far, False)]
     return []
 
@@ -464,9 +465,11 @@ def figure(smi: str, marks: list[int] | None = None, numbers: dict[int, str] | N
     if m.GetNumAtoms() == 2:
         # Two carbons drawn as two bare vertices read as nothing (a lone "="),
         # so the smallest species are drawn the way textbooks draw them: each
-        # carbon written out with its hydrogens, the bond between them.
+        # carbon written out with its hydrogens, the bond between them. Each label
+        # is centred on its carbon, a little over a bond apart so the letters
+        # leave room for it; houseStyle.ts turns the left one to H_3C.
         out_labels = []
-        xs2 = [38.0, 82.0]
+        xs2 = [46.0, 74.0]
         for a in m.GetAtoms():
             hs = a.GetTotalNumHs()
             t = a.GetSymbol() + ("H" if hs else "") + (f"_{hs}" if hs > 1 else "")
@@ -478,7 +481,7 @@ def figure(smi: str, marks: list[int] | None = None, numbers: dict[int, str] | N
                 t += DOT
             out_labels.append({"x": xs2[a.GetIdx()], "y": 47, "t": t, "size": 14})
         order = int(m.GetBondWithIdx(0).GetBondTypeAsDouble())
-        bond = {"x1": 51, "y1": 42, "x2": 69, "y2": 42}
+        bond = {"x1": 52, "y1": 42, "x2": 68, "y2": 42}
         if order > 1:
             bond["order"] = order
         fig2 = {"bonds": [bond], "labels": out_labels}
@@ -601,9 +604,10 @@ def figure(smi: str, marks: list[int] | None = None, numbers: dict[int, str] | N
         all_y = sum(at(k)[1] for k in range(m.GetNumAtoms())) / m.GetNumAtoms()
 
         def point(kind: str, i: int, j: int) -> tuple[float, float]:
+            # The atom itself or the middle of the bond: this says WHICH electrons move
+            # and where to. onboarding/houseStyle.ts bends the arrow and stops it short.
             if kind == "atom":
-                # Start or land just off the atom, on its open side, clear of the charge mark.
-                return away(i, 5, 0.6)
+                return at(i)
             (x1, y1), (x2, y2) = at(i), at(j)
             return ((x1 + x2) / 2, (y1 + y2) / 2)
 
@@ -1127,7 +1131,7 @@ def node_allylic() -> None:
     mcq(
         node, "u1-allylic-where", "Pick the carbons that share the + charge in the allyl cation.",
         [
-            ("c1", "C1 only", "That is only one of the contributors. Push the C2=C3 pi electrons toward C1 to see the charge appear on C3. The real ion is a blend of both pictures."),
+            ("c1", "C1 only", "That is only one of the contributors. Pushing the C2=C3 pi electrons toward C1 moves the charge from C1 to C3. The real ion is a blend of both pictures."),
             ("c13", "C1 and C3", "When the pi bond shifts toward C1, C1 gains a bond while C3 loses one. The charge sits on C1 in one contributor, on C3 in the other. The real ion is a blend of the two, with part of the charge at each end."),
             ("c2", "C2, the middle carbon", "C2 is the carbon the pi bond swings across. It has four bonds in both contributors, so it carries none of the charge."),
             ("all", "All three carbons equally", "Only a carbon with three bonds in some contributor carries the charge. C2 has four bonds in both pictures, so the charge does not land there."),
@@ -1149,7 +1153,7 @@ def node_allylic() -> None:
     mcq(
         node, "u1-allylic-where-c4", "Pick the carbons that share the + charge in this cation.",
         [
-            ("c2", "C2 only", "That is only one of the contributors. Push the C3=C4 pi electrons toward C2 to see the charge appear on C4. The real ion is a blend of both pictures."),
+            ("c2", "C2 only", "That is only one of the contributors. Pushing the C3=C4 pi electrons toward C2 moves the charge from C2 to C4. The real ion is a blend of both pictures."),
             ("c24", "C2 and C4", "When the pi bond shifts toward C2, C2 gains a bond while C4 loses one. The charge sits on C2 in one contributor, on C4 in the other. The real ion is a blend of the two."),
             ("c3", "C3, the middle carbon", "C3 is the carbon the pi bond swings across. It has four bonds in both contributors, so it carries none of the charge."),
             ("c12", "C1 and C2", "C1 is a CH3 with four bonds and no pi bond to move. The charge is shared across the C=C, between C2 and C4."),
@@ -1335,7 +1339,7 @@ def node_rank_cation() -> None:
     # scale both say so.
     crotyl_wins = compare(CROTYL_C, IPR_C) == 1 and takeaway_scale(CROTYL_C) > takeaway_scale(IPR_C)
     mcq(
-        node, "u1-cat-allyl-vs-2", "Compare these two cations. Pick the closest statement.",
+        node, "u1-cat-allyl-vs-2", "Pick the more stable cation.",
         [
             ("crotyl", "The but-3-en-2-yl cation is more stable", "Its best charged carbon is secondary, like isopropyl's. On top of that, resonance spreads the charge over a second carbon. With substitution equal, that extra help decides it."),
             ("ipr", "The isopropyl cation is more stable", "Isopropyl's charged carbon is secondary, but so is the but-3-en-2-yl cation's best one. Isopropyl has no C=C next door. Its one carbon holds the whole charge."),
@@ -1351,14 +1355,14 @@ def node_rank_cation() -> None:
     subs = sorted(carbon_neighbours(mol(CROTYL_C), p) for p in positions(CROTYL_C))
     ok = same_ion(CROTYL_C, CROTYL_C_1) and subs == [1, 2]
     mcq(
-        node, "u1-cat-major", "One cation, two contributors. Pick the one that counts for more.",
+        node, "u1-cat-major", "This cation has two resonance structures. Pick the major one.",
         [
-            ("equal", "Both count equally", "Both are real, but they are not equal. A contributor that puts the charge where more carbons can help it weighs more."),
-            ("sec", "The one with + on the 2° carbon", "That carbon has two carbon neighbours to donate into its empty orbital. Their help lowers this picture's energy, which is why it counts for more."),
-            ("pri", "The one with + on the 1° carbon", "This contributor puts the charge where fewer carbons help it. It still matters (it is why a nucleophile can attack there), but it is the smaller share."),
+            ("equal", "They contribute equally", "They don't contribute equally. The major one puts the charge on the more substituted carbon."),
+            ("sec", "The one with + on the 2° carbon", "Two neighbouring carbons donate into the empty orbital here. That lowers the energy, so this is the major contributor."),
+            ("pri", "The one with + on the 1° carbon", "Fewer carbons stabilize the charge here, so this is the minor contributor. A nucleophile can still attack this carbon."),
         ],
         "sec",
-        "Contributors are not equal. The one with the charge on the more substituted carbon counts for more. More carbons there donate into the empty orbital.",
+        "The major contributor puts the + on the more substituted carbon. More carbons there donate into the empty orbital.",
         prov("RDKit confirms the two drawings are one ion; substitution counted at each charge position", OS_14_2),
         {"kind": "pair", "a": named(CROTYL_C, "+ on the 2° carbon", push_to=CROTYL_C_1), "b": named(CROTYL_C_1, "+ on the 1° carbon")},
         derived="sec" if ok else None,
@@ -1368,7 +1372,7 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-pentadienyl", "Pick the carbons that share the charge in this cation.",
         [
-            ("two", "C1 and C3", "You picked two carbons, which is one arrow push. The C=C that push made can push again. That carries the charge on to C5."),
+            ("two", "C1 and C3", "That is part of the set. The first arrow push moves the charge from C1 to C3. A second push carries it on to C5."),
             ("five", "All five carbons", "C2 keeps four bonds in every contributor, as does C4, so neither ever carries the charge. It lands on every other carbon."),
             ("three", "C1, C3 and C5", "Pushing the C2=C3 pi bond toward C1 moves the charge to C3. Pushing C4=C5 toward C3 then moves it to C5. That makes three contributors, with the charge on three carbons."),
         ],
@@ -1656,14 +1660,14 @@ def node_rank_anion() -> None:
     best_end = min(alk, key=alk.get)
     ok = same_ion(CROTYL_A_1, CROTYL_A_2) and alk[best_end] == 0 and carbon_neighbours(m, best_end) == 1
     mcq(
-        node, "u1-ani-major", "One anion, two contributors. Pick the one that counts for more.",
+        node, "u1-ani-major", "This anion has two resonance structures. Pick the major one.",
         [
             ("sec", "The one with − on the 2° carbon", "You picked the end a cation would prefer. For an anion, the methyl on that carbon pushes more density onto the lone pair. So the charge prefers the other end."),
-            ("pri", "The one with − on the 1° carbon", "The end carbon has no alkyl group donating onto it, so a negative charge sits there more comfortably. That picture counts for more."),
-            ("equal", "Both count equally", "Both are real, but they are not equal. The methyl makes one end a worse home for a negative charge."),
+            ("pri", "The one with − on the 1° carbon", "No alkyl group pushes electron density onto this carbon, so it holds the negative charge better. This is the major contributor."),
+            ("equal", "They contribute equally", "They don't contribute equally. The methyl destabilizes a negative charge on its carbon."),
         ],
         "pri",
-        "For an anion, the better contributor puts the charge on the LESS substituted carbon. That is the reverse of a cation. Alkyl groups now crowd a lone pair instead of filling an empty orbital.",
+        "For an anion, the major contributor puts the charge on the less substituted carbon, the reverse of a cation. Alkyl groups push electron density toward the lone pair and destabilize it.",
         prov("RDKit confirms the two drawings are one ion; alkyl groups counted at each charge position", OS_7_9),
         {"kind": "pair", "a": named(CROTYL_A_2, "− on the 2° carbon", push_to=CROTYL_A_1), "b": named(CROTYL_A_1, "− on the 1° carbon")},
         derived="pri" if ok else None,
@@ -1965,14 +1969,14 @@ def node_rank_radical() -> None:
     m = mol(a)
     ok = same_ion(a, b) and sorted(carbon_neighbours(m, p) for p in positions(a)) == [1, 2]
     mcq(
-        node, "u1-rad-major", "One radical, two contributors. Pick the one that counts for more.",
+        node, "u1-rad-major", "This radical has two resonance structures. Pick the major one.",
         [
-            ("pri", "The one with the dot on the 1° carbon", "Fewer carbons help the odd electron there. That picture is real, but it is the smaller share."),
-            ("sec", "The one with the dot on the 2° carbon", "Two carbon neighbours feed that half-filled orbital. That lowers the energy of this drawing. Radicals follow the cation pattern here."),
-            ("equal", "Both count equally", "Both are real. Still, the methyl makes one end the better home for the odd electron."),
+            ("pri", "The one with the dot on the 1° carbon", "Fewer carbons stabilize the odd electron here, so this is the minor contributor."),
+            ("sec", "The one with the dot on the 2° carbon", "Two neighbouring carbons donate into the half-filled orbital, so this is the major contributor. Radicals follow the same pattern as cations."),
+            ("equal", "They contribute equally", "They don't contribute equally. The methyl stabilizes the odd electron on its carbon."),
         ],
         "sec",
-        "As for cations, the contributor with the odd electron on the more substituted carbon counts for more. More carbons there donate into the half-filled orbital.",
+        "The major contributor puts the odd electron on the more substituted carbon, the same as for a cation. More carbons there donate into the half-filled orbital.",
         prov("RDKit confirms one species through the cation analogue; substitution counted at each position", OS_10_5),
         {"kind": "pair", "a": named(a, "dot on the 2° carbon", push_to=b), "b": named(b, "dot on the 1° carbon")},
         derived="sec" if ok else None,
@@ -2154,14 +2158,14 @@ def node_quiz_a() -> None:
     subs = {p: carbon_neighbours(m, p) for p in positions(PRENYL_C_1)}
     ok = same_ion(PRENYL_C_1, PRENYL_C_3) and sorted(subs.values()) == [1, 3]
     mcq(
-        node, "u1-qa-prenyl-cation", "One cation, two contributors. Pick the one that counts for more.",
+        node, "u1-qa-prenyl-cation", "This cation has two resonance structures. Pick the major one.",
         [
-            ("pri", "The one with + on the 1° carbon", "One carbon neighbour helps there. The other end has two methyls helping, so this end takes the smaller share."),
-            ("equal", "Both count equally", "Both are real, but only one puts the charge where three carbons help it."),
-            ("ter", "The one with + on the 3° carbon", "Three carbon neighbours feed that empty orbital. That lowers the energy of this picture, so it counts for more."),
+            ("pri", "The one with + on the 1° carbon", "Only one neighbouring carbon stabilizes the charge here. The other end has three, so this is the minor contributor."),
+            ("equal", "They contribute equally", "They don't contribute equally. Only one puts the charge on a carbon with three carbon neighbours."),
+            ("ter", "The one with + on the 3° carbon", "Three neighbouring carbons donate into the empty orbital. That lowers the energy, so this is the major contributor."),
         ],
         "ter",
-        "For a cation, the better contributor puts the charge on the MORE substituted carbon. More neighbours there donate into the empty orbital.",
+        "For a cation, the major contributor puts the charge on the more substituted carbon. More carbons there donate into the empty orbital.",
         prov("RDKit confirms one ion; substitution counted at each charge position", OS_14_2),
         {"kind": "pair", "a": named(PRENYL_C_1, "+ on the 1° carbon", push_to=PRENYL_C_3), "b": named(PRENYL_C_3, "+ on the 3° carbon")},
         derived="ter" if ok else None,
@@ -2172,14 +2176,14 @@ def node_quiz_a() -> None:
     alk = sorted(alkyl_on(m, p, pos) for p in pos)
     ok = same_ion(a1, a3) and alk == [0, 2]
     mcq(
-        node, "u1-qa-prenyl-anion", "This is the same skeleton as an anion. Pick the contributor that counts for more.",
+        node, "u1-qa-prenyl-anion", "Same carbon skeleton, now an anion. Pick the major resonance structure.",
         [
-            ("ter", "The one with − on the 3° carbon", "A cation would want this end. Its two methyls push density onto it, more than a negative charge wants."),
-            ("pri", "The one with − on the 1° carbon", "No alkyl group pushes density onto the end carbon. So the negative charge sits there more easily."),
-            ("equal", "Both count equally", "Both are real. The two methyls make one end a much worse home for a negative charge, though."),
+            ("ter", "The one with − on the 3° carbon", "A cation would prefer this carbon. Its two methyls push electron density toward the negative charge and destabilize it."),
+            ("pri", "The one with − on the 1° carbon", "No alkyl group pushes electron density onto this carbon, so it holds the negative charge better. This is the major contributor."),
+            ("equal", "They contribute equally", "They don't contribute equally. The two methyls destabilize a negative charge on their carbon."),
         ],
         "pri",
-        "For an anion, the better contributor puts the charge on the LESS substituted carbon. Alkyl groups push density onto a lone pair.",
+        "For an anion, the major contributor puts the charge on the less substituted carbon. Alkyl groups push electron density toward the lone pair and destabilize it.",
         prov("RDKit confirms one ion; alkyl groups counted at each charge position", OS_7_9),
         {"kind": "pair", "a": named(a3, "− on the 3° carbon", push_to=a1), "b": named(a1, "− on the 1° carbon")},
         derived="pri" if ok else None,
@@ -2234,9 +2238,9 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-heptatrienyl", "Pick the carbons that share the charge in this cation.",
         [
-            ("three", "C1, C3 and C5", "You stopped at three carbons. After two pushes, the third C=C can push once more. That carries the charge on to C7."),
+            ("three", "C1, C3 and C5", "That is part of the set. Each C=C can push once, so there are three pushes. They carry the charge from C1 to C3, then C5, then C7."),
             ("four", "C1, C3, C5 and C7", "Three conjugated C=C bonds carry the charge to every odd-numbered carbon, all the way to the end."),
-            ("seven", "All seven carbons", "You picked all seven. The even-numbered carbons keep four bonds in every contributor. So they carry none of the charge."),
+            ("seven", "All seven carbons", "The even-numbered carbons keep four bonds in every contributor. So they carry none of the charge."),
         ],
         "four",
         "In a conjugated chain the charge lands on every other carbon, as far as the pi bonds reach. Each C=C passes it two carbons along.",

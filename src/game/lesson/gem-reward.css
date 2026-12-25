@@ -33,6 +33,7 @@
   justify-content: center;
   gap: 0.5rem;
   font-size: clamp(2.75rem, 15vw, 4rem);
+  font-family: var(--font-display);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -50,6 +51,7 @@
   margin: 1.25rem 0 0;
   max-width: 19rem;
   font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.3;
   color: var(--gr-ink);
@@ -87,19 +89,19 @@
 .gr-tile { --t: var(--gr-xp-ink); --tf: #ffc83a; border-radius: 1rem; border: 2px solid var(--tf); background: #fff; overflow: hidden; }
 .gr-tile--good { --t: #14633a; --tf: #58cc02; }
 .gr-tile--time { --t: #0b5aa3; --tf: #1cb0f6; }
-.gr-tile-top { display: block; padding: 0.3rem 0; background: var(--tf); color: #1f2230; font-size: 0.6875rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
-.gr-tile-body { display: flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem 0.25rem; color: var(--t); font-size: 1.375rem; font-weight: 900; }
+.gr-tile-top { display: block; padding: 0.3rem 0; background: var(--tf); color: #1f2230; font-size: 0.6875rem; font-family: var(--font-display); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.gr-tile-body { display: flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem 0.25rem; color: var(--t); font-size: 1.375rem; font-family: var(--font-display); font-weight: 900; }
 .gr-ti { width: 1.25rem; height: 1.25rem; flex: none; }
 
 /* Streak on orange */
 .gr-flame { margin-top: clamp(1.5rem, 6vh, 3rem); width: 6.5rem; }
 .gr-flame svg { display: block; width: 100%; height: auto; }
-.gr-big { margin-top: 0.25rem; font-size: clamp(7rem, 38vw, 9.5rem); font-weight: 900; line-height: 0.95; color: #ffe27a; text-shadow: 0 6px 0 rgb(122 36 0 / 0.35); }
-.gr-streak-label { margin: 0.25rem 0 0; font-size: 1.75rem; font-weight: 900; color: #fff; }
+.gr-big { margin-top: 0.25rem; font-size: clamp(7rem, 38vw, 9.5rem); font-family: var(--font-display); font-weight: 900; line-height: 0.95; color: #ffe27a; text-shadow: 0 6px 0 rgb(122 36 0 / 0.35); }
+.gr-streak-label { margin: 0.25rem 0 0; font-size: 1.75rem; font-family: var(--font-display); font-weight: 900; color: #fff; }
 .gr-week { list-style: none; display: flex; gap: 0.4rem; margin: 1.75rem 0 0; padding: 0; }
 .gr-day { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: 2.5rem; }
-.gr-day-name { font-size: 0.8125rem; font-weight: 900; color: #fff; }
-.gr-day-dot { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #a73600; color: #a73600; font-weight: 900; }
+.gr-day-name { font-size: 0.8125rem; font-family: var(--font-display); font-weight: 900; color: #fff; }
+.gr-day-dot { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #a73600; color: #a73600; font-family: var(--font-display); font-weight: 900; }
 .gr-day--done .gr-day-dot { background: #ffe27a; color: #d94a06; }
 .gr-day--today .gr-day-dot { background: #fff; color: #d94a06; }
 .gr-share { --b3-face: #fff; --b3-lip: #ffc9a6; --b3-ink: #d94a06; --b3-rim: transparent; }
@@ -108,17 +110,17 @@
 .gr-quiet:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 0.75rem; }
 
 /* Chest reveal */
-.gr-tier { margin: clamp(1.5rem, 6vh, 3rem) 0 0; font-size: 1.5rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; }
+.gr-tier { margin: clamp(1.5rem, 6vh, 3rem) 0 0; font-size: 1.5rem; font-family: var(--font-display); font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; }
 .gr-chestbtn { margin-top: 2rem; padding: 0; border: 0; background: none; cursor: pointer; width: min(86vw, 20rem); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .gr-chestbtn:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 1rem; }
 .gr-chestwrap { position: relative; display: block; }
 .gr-spark { position: absolute; width: 0.7rem; height: 0.7rem; background: #fff; border-radius: 50%; transform: scale(var(--s, 1)); animation: gr-twinkle 1.6s ease-in-out infinite; }
 .gr-spark--star { border-radius: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); width: 1.1rem; height: 1.1rem; }
 .gr-dots { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
-.gr-updot { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(255 255 255 / 0.22); color: #fff; font-size: 1.4rem; font-weight: 900; }
+.gr-updot { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(255 255 255 / 0.22); color: #fff; font-size: 1.4rem; font-family: var(--font-display); font-weight: 900; }
 .gr-updot--on { background: #fff; color: #0b73b8; transform: translateY(-4px); box-shadow: 0 4px 0 rgb(0 0 0 / 0.2); }
 .gr--epic .gr-updot--on { color: #2646d8; }
-.gr-cap { margin: 1rem 0 0; font-size: 1.25rem; font-weight: 800; color: #fff; }
+.gr-cap { margin: 1rem 0 0; font-size: 1.25rem; font-family: var(--font-display); font-weight: 800; color: #fff; }
 .gr--rare .gr-foot .btn3d, .gr--epic .gr-foot .btn3d { --b3-face: #fff; --b3-ink: #1f2230; --b3-lip: rgb(0 0 0 / 0.25); }
 
 /* Motion */
@@ -166,6 +168,7 @@
 }
 .gr-num {
   font-size: clamp(5.5rem, 30vw, 8rem);
+  font-family: var(--font-display);
   font-weight: 900;
   line-height: 0.95;
   color: #fff;
@@ -173,7 +176,7 @@
   text-shadow: 0 6px 0 rgb(6 22 71 / 0.4);
 }
 .gr-num--xp { color: #ffe27a; }
-.gr-unit { display: inline-flex; align-items: center; gap: 0.4rem; font-size: clamp(2rem, 10vw, 2.75rem); font-weight: 900; color: #8ff0e8; }
+.gr-unit { display: inline-flex; align-items: center; gap: 0.4rem; font-size: clamp(2rem, 10vw, 2.75rem); font-family: var(--font-display); font-weight: 900; color: #8ff0e8; }
 .gr-unit--xp { color: #ffe27a; }
 .gr--field .gr-reason { font-size: 1.375rem; color: #fff; margin-top: 0.75rem; max-width: 20rem; }
 
@@ -270,6 +273,7 @@
 }
 .gr-pay-title {
   font-size: 1rem;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -295,6 +299,7 @@
 .gr-pay-unit {
   margin-top: 0.4em;
   font-size: 1.75rem;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: 0.04em;
   color: #3a2a00;
@@ -315,6 +320,7 @@
   margin: 0;
   max-width: 21rem;
   font-size: 1.1875rem;
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.3;
   color: #ffffff;
@@ -382,12 +388,13 @@
   align-items: center;
   gap: 0.2rem;
   font-size: 2rem;
+  font-family: var(--font-display);
   font-weight: 900;
   line-height: 1.1;
   color: #1d1d1f;
   text-shadow: 0 2px 0 rgb(255 255 255 / 0.9);
 }
-.gr-pay-tease span { font-size: 1.125rem; font-weight: 800; color: #5b4a12; }
+.gr-pay-tease span { font-size: 1.125rem; font-family: var(--font-display); font-weight: 800; color: #5b4a12; }
 .gr--pay[data-phase="closed"] .gr-pay-sun { opacity: 0.35; }
 
 /* The prompt while it is shut, and the button only once the last coin is in. */
@@ -398,6 +405,7 @@
   background: rgb(255 255 255 / 0.95);
   box-shadow: 0 4px 0 rgb(29 29 31 / 0.18);
   font-size: 1.125rem;
+  font-family: var(--font-display);
   font-weight: 900;
   color: #1e3a91;
 }

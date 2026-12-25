@@ -469,10 +469,14 @@ describe("round 4: an open field of round buttons", () => {
   const css = read("../tabs/pathway/pathway.css").replace(/\/\*[\s\S]*?\*\//g, " ");
   const upTo = (id: string) => MAIN.slice(0, MAIN.findIndex((node) => node.id === id) + 1).map((node) => clearedEvent(node.id));
 
-  it("writes a node's name beside it only on the current row", () => {
-    const labels = [...tab.matchAll(/<NodeLabel /g)];
-    expect(labels).toHaveLength(1);
-    expect(tab).toContain('{state === "current" ? <NodeLabel label={label} /> : null}');
+  // REWRITTEN 25 Dec 2026, owner: "throughout the pathway there should be labels with the name of the lesson."
+  // Every row is named; only the live one keeps the bordered card (test/pathNames.test.ts checks the names).
+  it("names every row, and keeps the bordered card for the live one", () => {
+    expect([...tab.matchAll(/<NodeLabel /g)]).toHaveLength(1);
+    expect(tab).toContain('{state === "current" ? <NodeLabel label={name} /> : <QuietName name={name} />}');
+    // A side quest and a run of unwritten lessons are named too.
+    expect(tab).toContain("<QuietName name={pathName(node)} />");
+    expect(tab).toContain("<QuietName name={count === 1 ? pathName(row.node) : label} />");
   });
 
   it("starts a fresh road under every divider, so no line runs through a section band", () => {

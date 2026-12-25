@@ -82,6 +82,8 @@ export function reviewQueue(
   now: Date,
 ): readonly Card[] {
   const scheduled = dueEverywhere(snapshot, endOfLocalDay(now));
+  // New mistake cards join today's pile only when the student put that deck in their plan.
+  if (snapshot.decks[MISTAKES_DECK_ID]?.inPlan !== true) return scheduled;
   const unseen = mistakeDeckCards(snapshot, mistakes).filter(
     (card) => snapshot.cards[card.id] === undefined,
   );

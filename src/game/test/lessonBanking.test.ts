@@ -123,7 +123,7 @@ describe("a lesson with parts cannot quietly pay more", () => {
 
   it("passes the fixed step count on the lesson path, not the number of questions asked", () => {
     expect(runner).toMatch(/stepsInOneSitting:\s*lesson !== undefined \? lesson\.fixedSteps : state\.answered/);
-    expect(lesson).toMatch(/fixedSteps:\s*fixedSteps\(parts\)/);
+    expect(lesson).toMatch(/fixedSteps:\s*stepsPlayed\(parts, starterSkipped\)/);
   });
 
   it("still calls clearNode and noteLessonClear from the live Practice clear, and from nowhere in the parts screens", () => {

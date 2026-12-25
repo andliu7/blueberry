@@ -28,7 +28,8 @@
 
 import { DAY_MS, endOfLocalDay } from "../scheduler";
 import type { Card, DeckSnapshot, ReviewState } from "../types";
-import { isDue, isSuspended } from "../types";
+import { isDue, isSuspended, plannedCards } from "../types";
+import { MISTAKES_DECK_ID } from "./landing";
 import { cardSchedulerState, type CardSchedulerState } from "./cardState";
 import { normaliseFormula } from "./formulaText";
 import { intervalLabel } from "./intervalLabel";
@@ -73,7 +74,11 @@ export function stateCounts(cells: readonly CardSchedulerState[]): Readonly<Reco
  */
 export function deckDueCards(snapshot: DeckSnapshot, cards: readonly Card[], now: Date): readonly Card[] {
   const cutoff = endOfLocalDay(now);
+  const planned = plannedCards(snapshot);
+  const mistakesPlanned = snapshot.decks[MISTAKES_DECK_ID]?.inPlan === true;
   return cards.filter((card) => {
+    // Only a deck in the student's plan has due cards.
+    if (!planned.has(card.id) && !(mistakesPlanned && card.source.kind === "mistake")) return false;
     const state = snapshot.review[card.id];
     if (state === undefined) return snapshot.cards[card.id] === undefined && card.source.kind === "mistake";
     return isDue(state, cutoff) && !isSuspended(state);

@@ -10,7 +10,7 @@
  *   2. The resume screen's X opened the "your progress is saved" sheet on top
  *      of a screen that already says so. Now it leaves at once (leaveNow.ts).
  *   3. The leave sheet says the lesson's XP, diamonds and streak credit are
- *      paid on finishing, and does not promise diamonds on a replay.
+ *      paid on finishing (a replay pays coins too since 25 Dec 2026).
  */
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -121,9 +121,7 @@ describe("the resume screen's X leaves at once", () => {
 });
 
 describe("the leave sheet is honest about rewards", () => {
-  it("says XP, coins and streak land on finishing, and drops coins on a replay", () => {
-    expect(leaveRewardLine(false)).toBe("XP, coins and streak credit land when you finish.");
-    expect(leaveRewardLine(true)).not.toContain("coins");
-    expect(leaveRewardLine(true)).toContain("XP");
+  it("says XP, coins and streak land on finishing, on a replay as well: a replay pays coins since 25 Dec 2026", () => {
+    expect(leaveRewardLine()).toBe("XP, coins and streak credit land when you finish.");
   });
 });

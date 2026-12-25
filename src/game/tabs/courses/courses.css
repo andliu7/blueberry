@@ -28,6 +28,7 @@
   margin: 0;
   font-size: 2rem;
   line-height: 1.1;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.02em;
 }
@@ -40,6 +41,7 @@
 .cs-kicker {
   margin: 0.5rem 0 0;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -88,6 +90,7 @@
 }
 .cs-mark {
   font-size: 1rem;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .cs-band__text {
@@ -97,6 +100,7 @@
 .cs-band__over {
   display: block;
   font-size: 0.8125rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -106,6 +110,7 @@
   margin: 0.125rem 0 0;
   font-size: 1.375rem;
   line-height: 1.15;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.01em;
 }
@@ -154,6 +159,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .cs-bar {
@@ -178,6 +184,7 @@
   background: var(--ic-yellow);
   color: var(--cs-on-bright);
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -211,6 +218,7 @@
   border-radius: 0.75rem;
   color: #ffffff;
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 800;
   text-decoration: none;
 }
@@ -292,6 +300,7 @@ a.cs-topic:focus-visible {
   color: #ffffff;
   box-shadow: 0 4px 0 var(--ic-purple-lip);
   font-size: 1.0625rem;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .cs-node--done {
@@ -315,6 +324,7 @@ a.cs-topic:focus-visible {
 .cs-topic__name {
   display: block;
   font-size: 1.0625rem;
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.25;
 }
@@ -322,12 +332,14 @@ a.cs-topic:focus-visible {
   display: block;
   margin-top: 0.125rem;
   font-size: 0.875rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
 .cs-score {
   flex-shrink: 0;
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--good-ink);
 }

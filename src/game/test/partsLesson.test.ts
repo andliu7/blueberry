@@ -19,7 +19,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { progress } from "../app/progress";
 import { BeatRunner } from "../beats/BeatRunner";
-import { DailyGoalNote } from "../beats/parts/PartsLesson";
+import { DailyGoalNote } from "../beats/parts/WrapScreen";
+import { asksForCarbons, carbonPick } from "../beats/mcq/carbonPick";
+import { mcqVisualFor } from "../beats/mcq/mcqFigures";
 import { fixedSteps, partsFor } from "../beats/parts/plan";
 import { partsPool } from "../beats/parts/pool";
 import { introFor, markPrimed } from "../beats/priming";
@@ -130,12 +132,22 @@ async function answer(right: boolean): Promise<boolean> {
   const all = options();
   if (all.length === 0) return false;
   let target = all[0]!;
-  if (beat !== null) {
+  // A "pick the carbons" question is answered on the drawing (mcq/carbonPick.ts): tap all but the last carbon of the
+  // answer, and the last one below. A wrong answer is one carbon that does not belong.
+  const markers = all.filter((b) => b.classList.contains("atom-marker"));
+  const asked = markers.length === 0 ? undefined : partsPool(NODE).map((entry) => (entry.item.kind === "mcq" ? entry.item.beat : null)).find((b) => b !== null && asksForCarbons(b) && text().includes(b.prompt));
+  const pick = asked == null ? null : carbonPick(asked, mcqVisualFor(asked.id));
+  if (pick !== null) {
+    const marker = (n: number) => markers.find((b) => b.getAttribute("aria-label") === `Carbon ${n}`)!;
+    if (right) for (const n of pick.answer.slice(0, -1)) act(() => marker(n).click());
+    target = marker(right ? pick.answer[pick.answer.length - 1]! : pick.spots.find((spot) => !pick.answer.includes(spot.carbon))!.carbon);
+  } else if (beat !== null) {
     const correct = beat.options.find((o) => o.id === beat.correctOptionId)!.text;
     const isRight = (b: Element) => said(b).includes(correct) || b.getAttribute("aria-label") === correct;
     target = (right ? all.find(isRight) : all.find((b) => !isRight(b))) ?? target;
   }
   act(() => target.click());
+  await press("Check");
   await settle(() => host.querySelector("[data-answer-tray]") !== null, 20);
   for (const label of ["Continue", "Try again", "Got it", "Next"]) {
     if (button(label) !== undefined) {
@@ -201,6 +213,9 @@ describe("the Starter counts", () => {
     const right = beat!.options.find((o) => o.id === beat!.correctOptionId)!;
     const wrong = options().find((b) => !said(b).includes(right.text) && b.getAttribute("aria-label") !== right.text)!;
     act(() => wrong.click());
+    // Picking grades nothing: Check does.
+    expect(host.querySelector("[data-answer-tray]")).toBeNull();
+    await press("Check");
     await settle(() => host.querySelector('[data-answer-tray="wrong"]') !== null);
     const tray = said(host.querySelector('[data-answer-tray="wrong"]')!);
     expect(tray).toContain("Not yet");
@@ -289,6 +304,11 @@ describe("Practice ends when it is cleared", () => {
     expect(currentPart()).toBe("Wrap");
     expect(text()).toContain(PARTS.takeaway.text);
     for (const label of ["Next lesson", "Back to path", "Practice more"]) expect(button(label), label).toBeDefined();
+    // Coins are always paid. The bookmark this test starts from counted no Starter, so the time stands in for the score.
+    const tiles = () => [...host.querySelectorAll(".stat-tile")].map((tile) => tile.getAttribute("data-tone"));
+    expect(tiles()).toEqual(["xp", "coins", "time"]);
+    expect(host.querySelector('[data-tone="coins"] .stat-tile__value')?.textContent).toMatch(/^\+[1-9]/);
+    expect(text()).toContain("Perfect score");
     // The streak line is on Wrap exactly when today is still short of the goal, in the store's own numbers.
     const day = progress.getSnapshot().economy.xp;
     const goalNote = host.querySelector("[data-daily-goal]");

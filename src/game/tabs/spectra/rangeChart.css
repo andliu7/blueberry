@@ -163,7 +163,7 @@
 .rc-shift-list li[data-kind="conj"] { --gk: var(--sp-co); }
 .rc-shift-list li > div { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; flex: 1; font: 600 0.8125rem/1.4 var(--font-display); color: var(--bb-foreground); }
 .rc-shift-list b { font-weight: 800; font-size: 0.875rem; }
-.rc-shift-meta { font-weight: 700; font-size: 0.75rem; color: var(--bb-muted-foreground); }
+.rc-shift-meta { font-family: var(--font-display); font-weight: 700; font-size: 0.75rem; color: var(--bb-muted-foreground); }
 .rc-mol--small { width: 5.5rem; height: 3.375rem; flex: none; }
 
 .rc-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid color-mix(in srgb, var(--bb-border) 70%, transparent); }

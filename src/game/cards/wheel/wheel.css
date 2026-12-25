@@ -243,6 +243,7 @@
   stroke-linejoin: round;
 }
 .rxw-lifted .rxw-reagent {
+  font-family: var(--font-display);
   font-weight: 800;
   stroke-width: 4px;
 }
@@ -431,6 +432,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.3;
@@ -466,10 +468,12 @@
   flex-wrap: wrap;
 }
 .rxw-scheme__by > span[aria-hidden] {
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
 .rxw-scheme__none {
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }

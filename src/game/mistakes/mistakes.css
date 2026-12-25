@@ -14,7 +14,7 @@
 .mistakes__row + .mistakes__row { border-top: 2px solid var(--border); }
 .mistakes__row-text { flex: 1; display: grid; gap: 2px; }
 .mistakes__row-kind { font-size: .85rem; color: var(--muted-foreground); margin: 0; }
-.mistakes__row-title { font-weight: 800; }
+.mistakes__row-title { font-family: var(--font-display); font-weight: 800; }
 .mistakes__row-why { font-size: .85rem; color: var(--muted-foreground); font-style: italic; }
 .mistakes__dot { width: 10px; height: 10px; border-radius: 50%; background: #e5484d; flex: none; }
 .mistakes__empty, .mistakes__note { color: var(--muted-foreground); margin: 24px 0; }

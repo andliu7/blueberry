@@ -54,7 +54,8 @@ beforeAll(async () => {
     const guide = await loadSectionGuide(unitId);
     if (guide !== null) guides.set(unitId, guide);
   }
-});
+  // Fifteen units of cards and drawings: over the 10 second default on a busy machine.
+}, 60_000);
 
 const allSeeds = () => [...seeds.values()].flat();
 

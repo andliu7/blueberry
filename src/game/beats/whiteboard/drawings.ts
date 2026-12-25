@@ -9,10 +9,16 @@
  *
  * Where you see it: the tab on a question's molecule card after Save.
  * Points to: ../../cards/drill/sketch.ts, for the shape of a pen line only.
- * Used by: WhiteboardEntry.tsx and src/game/test/whiteboardBoard.test.ts.
+ * It also keeps the ink written straight over a question with the pen
+ * panel. That is a separate board (its places are the question's, not the
+ * whiteboard's), kept whole so its colours and Undo steps come back too.
+ *
+ * Used by: WhiteboardEntry.tsx, PenPanel.tsx, src/game/test/whiteboardBoard.test.ts
+ * and src/game/test/penPanel.test.ts.
  * Stored in: nothing that outlives the page. A reload starts clean.
  */
 import type { InkStroke } from "../../cards/drill/sketch";
+import { emptyBoard, type Board } from "./board";
 
 /** What tells one question's drawing from another's. */
 export type DrawingKey = string | object;
@@ -29,6 +35,20 @@ export function drawingFor(key: DrawingKey): readonly InkStroke[] | null {
 export function saveDrawing(key: DrawingKey, strokes: readonly InkStroke[]): void {
   if (strokes.length === 0) drawings.delete(key);
   else drawings.set(key, strokes);
+  for (const listener of listeners) listener();
+}
+
+const inkBoards = new Map<DrawingKey, Board>();
+const NO_INK = emptyBoard();
+
+/** The ink written over a question with the pen panel. An untouched question has an empty board. */
+export function inkOver(key: DrawingKey): Board {
+  return inkBoards.get(key) ?? NO_INK;
+}
+
+/** Keep the ink written over a question. */
+export function keepInkOver(key: DrawingKey, board: Board): void {
+  inkBoards.set(key, board);
   for (const listener of listeners) listener();
 }
 

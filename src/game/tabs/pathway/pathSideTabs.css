@@ -136,6 +136,7 @@
   display: block;
   text-align: center;
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 900;
   line-height: 1.25rem;
   color: var(--bb-foreground);
@@ -159,6 +160,7 @@
 }
 .pnext__eyebrow {
   font-size: 0.75rem;
+  font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;

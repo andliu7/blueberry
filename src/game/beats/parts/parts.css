@@ -35,6 +35,7 @@
   white-space: nowrap;
 }
 .parts-bar__names > li[data-state="current"] {
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--bb-foreground);
 }
@@ -58,6 +59,7 @@
 .parts-note {
   margin: 0;
   font-size: 0.8rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-primary-ink);
 }
@@ -66,6 +68,7 @@
 .parts-step {
   margin: 0;
   font-size: 0.78rem;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -120,6 +123,7 @@
 }
 .parts-hints__tag {
   flex: none;
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--bb-primary-ink);
 }
@@ -179,6 +183,7 @@
 .parts-count {
   margin: 0;
   font-size: 0.85rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-muted-foreground);
 }
@@ -218,41 +223,6 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.parts-receipt {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* The lesson-end stats, as tiles (gauntlet 30 Nov, piece D round 2). */
-.parts-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-  padding: 0.5rem 0.25rem;
-  border: 2px solid var(--bb-primary);
-  border-bottom-width: 4px;
-  border-radius: 14px;
-  background: var(--bb-card);
-}
-.parts-tile__label {
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--bb-primary-ink);
-}
-.parts-tile__value {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--bb-foreground);
-}
-
 @keyframes parts-rise {
   from {
     opacity: 0;
@@ -270,30 +240,194 @@
   animation: none;
 }
 
-/* The learning report under the tiles (round 3): how it went, what to look over, what it covered. */
-.parts-report {
+/* ---- Wrap: the celebration, then the page's one card. One screen, no scroll ---- */
+[data-part="wrap"] .lesson-preview__body {
+  gap: 0;
+  justify-content: center;
+  padding-block: 0.25rem 0.75rem;
+}
+.parts-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  width: 100%;
+  gap: 0.85rem;
+}
+.parts-wrap__rest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.parts-end__goal {
   margin: 0;
-  padding: 0.6rem 0.85rem;
-  list-style: none;
-  border-radius: 14px;
-  background: var(--bb-muted);
   color: var(--bb-foreground);
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.parts-end__flame {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.2rem 0.3rem -0.1rem 0;
+  vertical-align: middle;
+}
+.parts-wrap__picture {
+  display: none;
+}
+.parts-wrap__next {
+  margin: 0;
+  color: var(--bb-foreground);
+  font-size: 0.95rem;
+}
+/* Bloom hops higher than the space above him. The stage reaches up behind the top bar, so he
+   goes behind it and is not cut off. The bar stays on top, so the X still takes the tap. */
+[data-part="wrap"] > .beat-runner__stage {
+  margin-top: -4.5rem;
+  padding-top: 4.5rem;
+}
+[data-part="wrap"] > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+/* The bar is full here, so the part names under it are only read out. */
+[data-part="wrap"] .parts-bar__names {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* The pace row on one line of three keys. */
+.parts-wrap__pace > div {
+  gap: 0.35rem;
+}
+.parts-wrap__pace [role="group"] button {
+  min-height: 2.5rem;
+}
+@media (min-height: 980px) {
+  .parts-wrap__picture {
+    display: block;
+  }
+}
+@media (max-height: 900px) {
+  .parts-wrap__next {
+    display: none;
+  }
+}
+/* A short phone, or a laptop: tighter gaps and smaller words. */
+@media (max-height: 780px) {
+  .parts-wrap,
+  .parts-wrap__rest {
+    gap: 0.5rem;
+  }
+  .parts-wrap .bloom-lc {
+    gap: 0.35rem;
+  }
+  .parts-wrap .bloom-lc-title {
+    font-size: 1.7rem;
+  }
+  .parts-wrap .bloom-lc-note,
+  .parts-wrap .parts-end__goal {
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+  .parts-wrap .stat-tile__panel {
+    min-height: 3rem;
+  }
+  .parts-wrap .parts-takeaway {
+    padding: 0.5rem 0.8rem;
+    gap: 0.15rem;
+  }
+  .parts-wrap .parts-takeaway__text {
+    font-size: 0.95rem;
+  }
+  [data-part="wrap"] .lesson-preview__body {
+    padding-block: 0 0.35rem;
+  }
+  [data-part="wrap"] .parts-foot {
+    gap: 0.45rem;
+  }
+  [data-part="wrap"] .lesson-end__foot.beat-action-bar.foot-bleed {
+    padding-top: 0.6rem;
+    padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+/* On a short phone the keys say what they ask, so the question above them goes, and so does the takeaway's label. */
+@media (max-height: 780px) and (max-width: 700px) {
+  .parts-wrap .parts-takeaway .parts-step,
+  .parts-wrap__pace > div > p:first-child {
+    display: none;
+  }
+}
+
+/* ---- Which parts to play, on the intro (PartChoice.tsx, 25 Dec 2026) ---- */
+.part-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.part-choice__why {
   font-size: 0.95rem;
   line-height: 1.35;
+  color: var(--bb-foreground);
+}
+.part-choice__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.part-choice__key {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 0.55rem;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-size: 0.92rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
   text-align: left;
 }
-.parts-report__tag {
-  margin: 0.15rem 0 0;
-  display: inline-block;
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
+.part-choice__key small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bb-muted-foreground);
+}
+button.part-choice__key {
+  cursor: pointer;
+}
+button.part-choice__key:active {
+  transform: translateY(2px);
+}
+.part-choice__key[aria-pressed="true"] {
+  border-color: var(--bb-primary);
+}
+.part-choice__key:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+.part-choice__key--fixed {
+  background: transparent;
+  border-style: dashed;
+  border-bottom-width: 2px;
+}
+.part-choice__box {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 6px;
+}
+[aria-pressed="true"] > .part-choice__box,
+.part-choice__key--fixed > .part-choice__box {
+  border-color: var(--bb-primary);
   background: var(--bb-primary);
   color: var(--bb-primary-foreground);
-  font-weight: 800;
-  font-size: 0.9rem;
 }

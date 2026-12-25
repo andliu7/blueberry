@@ -19,6 +19,9 @@ installClickSound()
 // `.gradient-button` on the page, rather than a handler per button.
 installGradientCursor()
 
+// Tapping the blueberry makes it react, on every page. Beside the first screen, not in it.
+void import('@/lib/bloomTap').then((tap) => tap.installBloomTap())
+
 // First-party analytics: one delegated click listener for every `data-track`
 // control, plus screen views and visible time. Sends nothing until the visitor
 // says yes to usage stats, and never under Do Not Track; see lib/analytics.

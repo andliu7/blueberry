@@ -98,8 +98,8 @@ describe("every Unit 1 lesson opens on its preview", () => {
         continue;
       }
       expect(html, node.id).toContain("Guess first");
-      // One tap answers it, so there is no CHECK; SKIP passes the guess.
-      expect(html, node.id).not.toContain(">Check<");
+      // CHECK waits for a pick; SKIP passes the guess.
+      expect(html, node.id).toContain(">Check<");
       expect(html, node.id).toContain(">Skip<");
       // renderToStaticMarkup escapes text, so look for the escaped form.
       const escaped = (text: string) =>

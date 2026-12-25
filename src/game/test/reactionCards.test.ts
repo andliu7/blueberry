@@ -554,12 +554,13 @@ describe("the composer's extras", () => {
 /* ------------------------------------------------------------------ */
 
 describe("saving from #/draw", () => {
-  it("lands in the personal deck, due immediately, in the review queue", () => {
+  it("lands in the personal deck, and in the review queue once that deck is planned", () => {
     const store = createLocalDecks({ now });
     const card = drawCardFor("grignard-addition-ketone", NOON);
     expect(card).not.toBeNull();
     if (card === null) return;
     store.saveCard(card, PERSONAL_DECK_ID);
+    store.setInPlan(PERSONAL_DECK_ID, true);
 
     const snapshot = store.getSnapshot();
     expect(cardsIn(snapshot, PERSONAL_DECK_ID).map((held) => held.id)).toEqual([card.id]);
@@ -619,6 +620,7 @@ describe("migrating blueberry_saved_cards_v1", () => {
     const migrated = migrateLegacySavedCards(store, PERSONAL_DECK_ID, NOON);
     expect(migrated).toBe(2);
     expect(localStorage.getItem(LEGACY_SAVED_CARDS_KEY)).toBeNull();
+    store.setInPlan(PERSONAL_DECK_ID, true);
 
     const snapshot = store.getSnapshot();
     const held = cardsIn(snapshot, PERSONAL_DECK_ID);
@@ -680,14 +682,16 @@ describe("the starter deck seed", () => {
     }
   });
 
-  it("seeds once into an empty store, all cards due today", () => {
+  it("seeds once into an empty store, and owes nothing until the student plans it", () => {
     const store = createLocalDecks({ now });
     expect(seedStarterDeck(store, NOON)).toBe(true);
 
     const snapshot = store.getSnapshot();
     const held = cardsIn(snapshot, STARTER_DECK_ID);
     expect(held).toHaveLength(STARTER_REACTION_IDS.length);
-    expect(dueInDeck(snapshot, STARTER_DECK_ID, NOON)).toBe(STARTER_REACTION_IDS.length);
+    expect(dueInDeck(snapshot, STARTER_DECK_ID, NOON)).toBe(0);
+    store.setInPlan(STARTER_DECK_ID, true);
+    expect(dueInDeck(store.getSnapshot(), STARTER_DECK_ID, NOON)).toBe(STARTER_REACTION_IDS.length);
     expect(localStorage.getItem(SEED_FLAG_KEY)).not.toBeNull();
   });
 

@@ -79,6 +79,7 @@
 .rg-sheet__title {
   margin: 0;
   font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .rg-sheet__back,
@@ -112,6 +113,7 @@
   margin: 0;
   color: var(--bb-muted-foreground);
   font-size: 0.875rem;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -142,6 +144,7 @@
   background: var(--bb-muted);
 }
 .rg-row__short {
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--bb-primary-ink);
   overflow-wrap: anywhere;
@@ -165,6 +168,7 @@
   min-height: var(--hit-min, 2.75rem);
   border-radius: 0.875rem;
   color: var(--bb-primary-ink);
+  font-family: var(--font-display);
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 3px;

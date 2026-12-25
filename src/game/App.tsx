@@ -18,7 +18,7 @@ import { StrictGate } from "./tabs/focus/StrictGate";
 import { lazy, Suspense, useEffect } from "react";
 import { Shell } from "./app/Shell";
 import { useHashRoute, navigate } from "./app/useHashRoute";
-import { CHALLENGE_PARAM, hashParam, hrefForTab, hrefForOnboarding, type Route } from "./app/routes";
+import { CHALLENGE_PARAM, hashParam, hrefForTab, hrefForOnboarding, JOIN_PARAM, type Route } from "./app/routes";
 import { useProgress, useReducedMotion } from "./app/hooks";
 import { TabSkeleton } from "./app/ui/Skeleton";
 import { BootReady, Loader } from "./app/Loader";
@@ -91,6 +91,8 @@ const NameDrawPage = lazy(() => import("./naming/draw/NameDrawPage"));
 const ShopPage = lazy(() => import("./shop/ShopPage"));
 /** The sandbox, at #/app/sandbox. Lazy: its stereo data and (when opened) Ketcher never join the first paint. */
 const SandboxPage = lazy(() => import("./sandbox/SandboxPage"));
+/** Classrooms: your classes, one class, and the make-a-class form (#/app/classes). */
+const ClassesPage = lazy(() => import("./classes/ClassesPage"));
 /** Saved mistakes and their practice run, at #/app/mistakes. */
 const MistakesPage = lazy(() => import("./mistakes/MistakesPage"));
 
@@ -147,8 +149,13 @@ function AppRoutes() {
   // opens it to read lessons, not to take the placement quiz.
   // The paywall test preview is exempt too, where it is allowed to render at all.
   const proPreview = route.kind === "pro" && proPreviewOpen();
+  // A class link opens first. The daily gift waits for the next screen, and so
+  // would the welcome questions if they are switched back on: a student who taps
+  // the link in lecture may never have opened Blueberry, and that redirect would
+  // lose their code.
+  const joiningClass = route.kind === "classes" || (route.kind === "tab" && route.tab === "feed" && hashParam(JOIN_PARAM) !== null);
   const needsOnboarding =
-    !snapshot.onboardingDone && !MEASURING && route.kind !== "gallery" && route.kind !== "admin" && !proPreview;
+    !snapshot.onboardingDone && !MEASURING && route.kind !== "gallery" && route.kind !== "admin" && !proPreview && !joiningClass;
   useEffect(() => {
     if (needsOnboarding && route.kind !== "onboarding") navigate(hrefForOnboarding("welcome"));
   }, [needsOnboarding, route.kind]);
@@ -162,8 +169,8 @@ function AppRoutes() {
   useEffect(() => watchEarnedChests(progress), []);
   useEffect(() => {
     // No gift sheet over the staff viewer either.
-    if (!needsOnboarding && !MEASURING && route.kind !== "gallery" && route.kind !== "admin") claimAppOpenGifts(progress);
-  }, [needsOnboarding, route.kind]);
+    if (!needsOnboarding && !joiningClass && !MEASURING && route.kind !== "gallery" && route.kind !== "admin") claimAppOpenGifts(progress);
+  }, [needsOnboarding, joiningClass, route.kind]);
 
   // THE FRONT DOOR WRAPS EVERY ROUTE. The loader is a fixed layer over the
   // whole app, and the app renders underneath it the whole time, which is what
@@ -374,6 +381,7 @@ function Body({
               challenge={challenge}
               // The unit's pace from the real journal (beats/pace.ts). A Challenge plays the authored lesson.
               pace={challenge ? 0 : adviceForNode(progress.storedJournal(), route.node).pace}
+              clearedBefore={progress.storedJournal().some((event) => event.kind === "node_cleared" && event.nodeId === route.node)}
               reducedMotion={reducedMotion}
               onExit={exit}
             />
@@ -417,6 +425,17 @@ function Body({
           <StrictGate surface="sandbox">
             <SandboxPage mode={route.mode} id={route.id} reducedMotion={reducedMotion} />
           </StrictGate>
+        </Suspense>
+      </Shell>
+    );
+  }
+
+  if (route.kind === "classes") {
+    return (
+      <Shell route={route}>
+        <Suspense fallback={<TabSkeleton label="your classes" />}>
+          <BootReady />
+          <ClassesPage view={route.view} classId={route.classId} />
         </Suspense>
       </Shell>
     );

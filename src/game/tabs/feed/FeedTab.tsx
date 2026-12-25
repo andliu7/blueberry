@@ -104,9 +104,11 @@ import { activityFeed, type ActivityKind } from "./activityModel";
 import { useDueSkills } from "../../practice-ladder/skillJournal";
 import { useClassDue } from "./classDue";
 import { ClassDueCard } from "./ClassDueCard";
+import { FeedClassrooms } from "../../classes/FeedClassrooms";
 import { dailyQuestRows, feedReminders, savedPlace, welcomeCard, welcomesBack, type DailyQuestRow, type WelcomeCard } from "./feedModel";
 import { RivalCard, TipCard, Timeline, WeekCard } from "./PostCards";
 import { nextCardsLine, weekModel } from "./weekModel";
+import { plannedReview } from "../../cards/types";
 import "./feed.css";
 
 /**
@@ -782,7 +784,10 @@ export default function FeedTab() {
             <WelcomeBack card={welcome} bar={lessonId === null ? null : savedBar(storage, lessonId)} note={playedHere ? null : SYNC_NOTE[syncStatus]} />
           )}
 
-          {playedHere ? <WeekCard week={week} streak={economy.streak.current} nextCards={nextCardsLine(cards.review, new Date())} /> : null}
+          {/* Join a classroom, or your classes (owner, 25 Dec). Under the card above so that card keeps the page's one filled button. */}
+          <FeedClassrooms />
+
+          {playedHere ? <WeekCard week={week} streak={economy.streak.current} nextCards={nextCardsLine(plannedReview(cards), new Date())} /> : null}
           <Reminders lines={reminders} />
           <Timeline items={activity} today={study.today} artFor={(kind) => <PostArt kind={kind} />} />
           <BlueberryNotes />

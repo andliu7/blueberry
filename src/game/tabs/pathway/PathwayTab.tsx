@@ -72,6 +72,7 @@ import { PathMascot, PathUnlockContext } from "./PathMascot";
 import { COURSE_LABEL, problemCountForTopic } from "../courses/courseCopy";
 import { closedCourseTag, isCourseOpen } from "../../app/courses";
 import "./pathway.css";
+import "./pathNames.css";
 import "./pathUnlock.css";
 
 export type NodeState = "done" | "current" | "open" | "review" | "locked";
@@ -126,6 +127,8 @@ import { passedTests, sectionTestSize, unitExamId, unitSections, TEST_OUT_UNITS,
 import { PathStars } from "./PathStars";
 import { hexLookOn } from "../../app/ui/hexLook";
 import { HexNodeFace, HexNodeLip } from "./HexNode";
+import { pathName } from "./pathNames";
+import { PathHelpKey } from "../../tour/PathHelpKey";
 import { browserStorage, hasSavedLesson, nodeOfHref, savedBar } from "../../resume/lessonSave";
 import { SavedRing } from "../../resume/SavedRing";
 // The written unit guidebook (src/game/guide), opened from the unit card's GUIDEBOOK key.
@@ -143,6 +146,8 @@ import { AdSlot } from "@/components/ads/AdSlot";
  * reachable from this module.
  */
 const Guidebook = lazy(() => import("../../pathway-sheet/Guidebook").then((m) => ({ default: m.Guidebook })));
+/* What a section's flashcards hold, shown before leaving the path. Fetched on the tap. */
+const SectionCardsSheet = lazy(() => import("./SectionCardsSheet").then((m) => ({ default: m.SectionCardsSheet })));
 const UnitGuidePage = lazy(() => import("../../guide/UnitGuide").then((m) => ({ default: m.UnitGuidePage })));
 export { trackWind, withBreakHints } from "./pathwayLayout";
 
@@ -432,6 +437,19 @@ function MotifGlyph({ badge }: { readonly badge: NodeBadge }) {
   );
 }
 
+/** One node drawn small and unpressable, for the path's tour (tour/PathTour.tsx): the same face, glyph and paints as a real one. */
+export function NodeSample({ state, badge, side = false }: { readonly state: NodeState; readonly badge: NodeBadge; readonly side?: boolean }) {
+  const chip = (
+    <span className={`path-node path-node--${state}`} aria-hidden>
+      <span className="path-node__face">{state === "done" || state === "review" ? <NodeGlyph state={state} /> : <MotifGlyph badge={badge} />}</span>
+    </span>
+  );
+  // The paints that belong to a row (a trophy's, the flag's, a side quest's) are keyed on the row's class.
+  if (side) return <span className="path-side">{chip}</span>;
+  if (badge === "trophy") return <span className="path-row--quiz"><span className="path-row__slab">{chip}</span></span>;
+  return badge === "checkpoint" ? <span className="path-row--check">{chip}</span> : chip;
+}
+
 /**
  * Entering a node costs charge, so a press opens the Charge sheet before the
  * route changes.
@@ -687,6 +705,15 @@ function NodeLabel({ label }: { readonly label: string }) {
   );
 }
 
+/** The quiet name every other node wears: small text on a plain card, so START stays the loudest thing here. */
+function QuietName({ name }: { readonly name: string }) {
+  return (
+    <span className="path-name" aria-hidden>
+      <span className="path-name__text">{withBreakHints(name)}</span>
+    </span>
+  );
+}
+
 /**
  * THE START TAG, AND IT MOVED OUT OF THE NODE LANE.
  *
@@ -832,6 +859,8 @@ function TrackSlab({
     accessible name) and then nothing else: the mascot and the name are both
     aria-hidden because both repeat what the chip already said.
   */
+  // roadId is the map node's id; a topic on another course's track has none and shows its own title.
+  const name = roadId === undefined ? label : pathName({ id: roadId, title: label });
   return (
     <li
       className={`path-row path-row--name-${nameSide(wind)} w-full ${lane === "main" ? "" : `path-row--${lane}`}`}
@@ -933,14 +962,13 @@ function TrackSlab({
         text down the page.
       */}
       {/*
-        ONLY THE CURRENT ROW CARRIES ITS NAME, round 4 of P1. Both blind
-        judges read a name card on every node as "a dense labelled diagram"
-        beside the bar's open field of bare round buttons, so a node's name now
-        shows beside START on the live lesson and, for every other node, in the
-        sheet a tap opens (its title heads it). This supersedes the 2026-09-03
-        "name labels are default and always visible" rule; it is in the build
-        report for the owner. The accessible name is unchanged: every chip
-        still announces its full title.
+        EVERY ROW CARRIES ITS NAME (owner, 25 Dec 2026: "throughout the pathway
+        there should be labels with the name of the lesson"). The live lesson
+        keeps its bordered card under START; every other node has a quiet one
+        (.path-name), so START is still what the eye finds first. This replaces
+        the round 4 rule that only the live lesson was named. A title too long
+        for two lines shows its short name (pathNames.ts); the chip still
+        announces the full title.
       */}
       {/*
         THE START POPOVER, hexagon look only (piece "hex", round 4). One
@@ -950,15 +978,15 @@ function TrackSlab({
       */}
       {hexLookOn() && state === "current" && sheetNode !== null ? (
         <StartPopover label={label} detail={detail} saved={href !== null && hasSavedLesson(browserStorage(), href)} onStart={() => onOpenNode(sheetNode, gateNode)} />
-      ) : state === "current" || (queued && lane === "check") ? (
-        <div className="path-row__name">
+      ) : (
+        <div className={`path-row__name${state === "current" ? "" : " path-row__name--quiet"}`}>
           {state === "current" ? <StartTag saved={href !== null && hasSavedLesson(browserStorage(), href)} /> : null}
-          {state === "current" ? <NodeLabel label={label} /> : null}
+          {state === "current" ? <NodeLabel label={name} /> : <QuietName name={name} />}
           {/* Nothing written behind it: said beside the chip, not only in the
               accessible name (round 3, Unit 2's checkpoint). */}
           {queued && lane === "check" ? <span className="path-soon-note" aria-hidden>Coming soon</span> : null}
         </div>
-      ) : null}
+      )}
     </li>
   );
 }
@@ -1020,10 +1048,8 @@ function SoonRow({ row, aside }: { readonly row: UnitRow; readonly aside: ReactN
           />
         </div>
       </div>
-      <div className="path-row__name" aria-hidden>
-        <span className="path-label">
-          <span className="path-label__text">{withBreakHints(label)}</span>
-        </span>
+      <div className="path-row__name path-row__name--quiet" aria-hidden>
+        <QuietName name={count === 1 ? pathName(row.node) : label} />
         <span className="path-soon-note">{optional ? "Optional, coming soon" : "Coming soon"}</span>
       </div>
     </li>
@@ -1618,7 +1644,7 @@ function hrefForUnit(unitId: string): string {
  * want the pathway to fade out and then the other units to appear under it in
  * rows. the text will reveal by a flip ... the header would stay and on the
  * computer the dashboard on the left will stay too." So the unit bar stays
- * where it is, the road fades out, and every OTHER unit appears under the bar
+ * where it is, the road fades out, and every unit appears under the bar
  * as a row drawn like the bar itself, its title rising letter by letter (the
  * same per-letter rise the bar plays). The app header and the desktop rail
  * never move. It replaced a full-screen overlay.
@@ -1663,8 +1689,9 @@ function UnitMenu({
   return (
     <ul id="path-unitmenu" className="path-unitmenu" aria-label="All units">
       {PATHWAY_UNITS.map((entry, at) => {
-        // The unit on screen is the bar above; the list is every other one.
-        if (at === shownAt) return null;
+        // The unit on screen is in the list too, marked as the one selected
+        // (owner, 25 Dec), as well as in the bar above.
+        const here = at === shownAt;
         const passed = unitStatusPassed(status, entry.id);
         const reachable = status.units.get(entry.id)?.reachable === true;
         // A unit with nothing written is neither open nor locked: it is coming
@@ -1678,8 +1705,9 @@ function UnitMenu({
           <li key={entry.id} style={{ "--row": order } as CSSProperties}>
             <a
               href={hrefForUnit(entry.id)}
-              className={`path-unitmenu__row path-unitmenu__row--${rowState} press`}
-              aria-label={`${unitNumber(entry.title)}, ${unitName(entry.title)}. ${said}`}
+              className={`path-unitmenu__row path-unitmenu__row--${rowState}${here ? " path-unitmenu__row--here" : ""} press`}
+              aria-current={here ? "page" : undefined}
+              aria-label={`${unitNumber(entry.title)}, ${unitName(entry.title)}. ${here ? `You are here. ${said}` : said}`}
               onClick={onClose}
             >
               <span className="path-unitmenu__lines" aria-hidden>
@@ -1703,9 +1731,18 @@ function UnitMenu({
               </span>
               {/* The state in a word, not only in a colour, and it is the
                   chip's own vocabulary so the list and the track agree. */}
-              <span className="path-unitmenu__state" aria-hidden>
-                {said}
-              </span>
+              {here ? (
+                <span className="path-unitmenu__here" aria-hidden>
+                  <svg viewBox="0 0 24 24" width="14" height="14">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  You&apos;re here
+                </span>
+              ) : (
+                <span className="path-unitmenu__state" aria-hidden>
+                  {said}
+                </span>
+              )}
             </a>
           </li>
         );
@@ -1939,6 +1976,8 @@ function OrgoMapTrack({
     // Rebuilt on a page turn, so the last unit's section never lingers.
   }, [unit.id]);
   const [menuOpen, setMenuOpen] = useState(false);
+  /* The section whose flashcards popup is open. */
+  const [cardsFor, setCardsFor] = useState<{ readonly unitId: string; readonly number: number; readonly title: string } | null>(null);
   /* True for the moment the road fades out, before the list replaces it. */
   const [roadLeaving, setRoadLeaving] = useState(false);
   const toggleMenu = () => {
@@ -2099,6 +2138,24 @@ function OrgoMapTrack({
   }, [unit.id, requested]);
 
   /*
+    Back from a section's flashcards: the address names the section
+    ("?unit=u2&section=2"), so the page returns to that exact key, where the
+    student left. On the next task, because the shell puts a new route at the
+    top of the page after this component's own effects have run.
+  */
+  const returnTo = hashParam("section");
+  useEffect(() => {
+    if (returnTo === null) return;
+    const place = window.setTimeout(() => {
+      const target = surfaceRef.current?.querySelector<HTMLElement>(`[data-section-cards="${CSS.escape(returnTo)}"]`) ?? null;
+      if (target === null || typeof target.scrollIntoView !== "function") return;
+      target.scrollIntoView({ block: "center" });
+      target.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(place);
+  }, [returnTo, unit.id]);
+
+  /*
     Bring the celebrated node to the middle of the screen, after the layout
     effect above has placed the page, then end the celebration once it has
     played (2.6s, the length of the longest keyframe), so a later re-measure
@@ -2219,6 +2276,7 @@ function OrgoMapTrack({
           sheetNode={chip.sheetNode}
           gateNode={chip.gateNode}
         />
+        <QuietName name={pathName(node)} />
       </li>
     );
   };
@@ -2421,6 +2479,7 @@ function OrgoMapTrack({
             student goes. Counts main-line lessons, the same count the unit
             checkpoint waits for (pathwayState.ts). */}
         {unitLessons > 0 ? (
+          <div className="path-helprow">
           <div
             className="path-unitprog"
             role="progressbar"
@@ -2436,6 +2495,8 @@ function OrgoMapTrack({
             <span className="path-unitprog__count" aria-hidden>
               {unitDone} / {unitLessons}
             </span>
+          </div>
+          <PathHelpKey />
           </div>
         ) : null}
         {/* THE PRICE, SAID PLAINLY, while the unit list is open (owner, 17 Oct:
@@ -2535,9 +2596,15 @@ function OrgoMapTrack({
                   path loads no deck code; every unit with a guide has decks (cards/sections/sectionRoute.ts). */}
               {hasUnitGuide(unit.id) ? (
                 <div className="flex justify-center">
-                  <a className="path-divider__card path-divider__eyebrow no-underline" href={hrefForTab("cards", "section", unit.id, String(section.number))}>
+                  <button
+                    type="button"
+                    className="path-divider__card path-divider__eyebrow path-sectioncards press"
+                    data-section-cards={section.number}
+                    aria-haspopup="dialog"
+                    onClick={() => setCardsFor({ unitId: unit.id, number: section.number, title: section.title })}
+                  >
                     Flashcards for this section
-                  </a>
+                  </button>
                 </div>
               ) : null}
               <RoadLine version={roadVersion} glow={reducedMotion ? null : glow} />
@@ -2704,6 +2771,11 @@ function OrgoMapTrack({
       <p className="path-pager__hint mx-auto w-full max-w-md" aria-hidden>
         Swipe or use the arrow keys
       </p>
+      {cardsFor === null ? null : (
+        <Suspense fallback={null}>
+          <SectionCardsSheet {...cardsFor} reducedMotion={reducedMotion} onClose={() => setCardsFor(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

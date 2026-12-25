@@ -39,6 +39,7 @@
   color: var(--bb-muted-foreground);
 }
 .scan__with {
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .scan__link {
@@ -115,6 +116,7 @@
   justify-content: center;
   gap: 10px;
   font-size: 0.85rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-muted-foreground);
 }
@@ -177,6 +179,7 @@
   gap: 4px;
   padding: 4px 0 8px;
   background: var(--bb-card, var(--bb-background));
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -282,6 +285,7 @@
 .scan__flag {
   margin: 0;
   font-size: 0.85rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--warn);
 }
@@ -385,6 +389,7 @@
 }
 .scan__tag {
   font-size: 0.8rem;
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-muted-foreground);
 }
@@ -424,6 +429,7 @@
   box-shadow: none;
 }
 .scan__pick-main {
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .scan__pick-sub {

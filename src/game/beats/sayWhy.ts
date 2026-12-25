@@ -80,8 +80,7 @@ export function firstSentence(text: string): string {
 /**
  * The reason a say-why step offers as right: the explanation's first
  * sentence, or its first two when the first is too short to stand alone
- * ("Contributors are not equal." needs "The one with the charge on the more
- * substituted carbon counts for more."). Capped so its length is no hint.
+ * (under 45 characters). Capped so its length is no hint.
  */
 export function reasonOf(text: string): string {
   const first = firstSentence(text);

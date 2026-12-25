@@ -82,8 +82,8 @@ function fixture(): DeckSnapshot {
     ...EMPTY_DECKS,
     cards,
     decks: {
-      a: { id: "a", title: "Ketone reductions", kind: "personal", cardIds: a.map((c) => c.id) },
-      b: { id: "b", title: "Ester reductions", kind: "personal", cardIds: b.map((c) => c.id) },
+      a: { id: "a", title: "Ketone reductions", kind: "personal", cardIds: a.map((c) => c.id), inPlan: true },
+      b: { id: "b", title: "Ester reductions", kind: "personal", cardIds: b.map((c) => c.id), inPlan: true },
     },
     review: {
       [a0!.id]: state(a0!.id, at(0, 20)), // due tonight: counts today

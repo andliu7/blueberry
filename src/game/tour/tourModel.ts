@@ -92,7 +92,7 @@ export function tourOnRail(): boolean {
 }
 
 /** The stop as this screen shows it: its rail version on a computer or iPad, if it has one. */
-export function tourStopView(stop: TourStop, onRail: boolean): TourStopView {
+export function tourStopView(stop: TourStopView & { readonly rail?: TourStopView }, onRail: boolean): TourStopView {
   return onRail && stop.rail !== undefined ? stop.rail : stop;
 }
 
@@ -133,9 +133,9 @@ export function profileKey(userId: string | null | undefined): string {
   return userId ? `user:${userId}` : "device";
 }
 
-function readMap(storage: Pick<Storage, "getItem"> | null): Record<string, TourOutcome> {
+function readMap(storage: Pick<Storage, "getItem"> | null, key: string): Record<string, TourOutcome> {
   try {
-    const raw = storage?.getItem(TOUR_STORAGE_KEY);
+    const raw = storage?.getItem(key);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     return parsed !== null && typeof parsed === "object" ? (parsed as Record<string, TourOutcome>) : {};
@@ -149,9 +149,10 @@ function readMap(storage: Pick<Storage, "getItem"> | null): Record<string, TourO
  * no answer of its own counts the device's answer too: a guest who answered
  * and then signed up is the same person, and is never asked twice.
  * claimDeviceTour then moves the answer to the account.
+ * `key` is which tour: the app's by default, or the path's (pathTourModel.ts).
  */
-export function tourSeen(storage: Pick<Storage, "getItem"> | null, profile: string): boolean {
-  const map = readMap(storage);
+export function tourSeen(storage: Pick<Storage, "getItem"> | null, profile: string, key: string = TOUR_STORAGE_KEY): boolean {
+  const map = readMap(storage, key);
   if (map[profile] !== undefined) return true;
   return profile !== "device" && map.device !== undefined;
 }
@@ -161,13 +162,13 @@ export function tourSeen(storage: Pick<Storage, "getItem"> | null, profile: stri
  * the same rule lesson progress follows (app/progressSync.ts). The device's
  * answer is then cleared, so someone else signing in here later is still asked.
  */
-export function claimDeviceTour(storage: Pick<Storage, "getItem" | "setItem"> | null, profile: string): void {
+export function claimDeviceTour(storage: Pick<Storage, "getItem" | "setItem"> | null, profile: string, key: string = TOUR_STORAGE_KEY): void {
   if (profile === "device") return;
-  const map = readMap(storage);
+  const map = readMap(storage, key);
   if (map.device === undefined) return;
   const { device, ...rest } = map;
   try {
-    storage?.setItem(TOUR_STORAGE_KEY, JSON.stringify(map[profile] === undefined ? { ...rest, [profile]: device } : rest));
+    storage?.setItem(key, JSON.stringify(map[profile] === undefined ? { ...rest, [profile]: device } : rest));
   } catch {
     /* blocked storage: nothing to move */
   }
@@ -177,11 +178,11 @@ export function claimDeviceTour(storage: Pick<Storage, "getItem" | "setItem"> | 
  * Remember how the tour ended. A replay that is skipped never downgrades an
  * earlier "finished": only finishing again changes what is stored.
  */
-export function markTourSeen(storage: Pick<Storage, "getItem" | "setItem"> | null, profile: string, outcome: TourOutcome): void {
+export function markTourSeen(storage: Pick<Storage, "getItem" | "setItem"> | null, profile: string, outcome: TourOutcome, key: string = TOUR_STORAGE_KEY): void {
   try {
-    const map = readMap(storage);
+    const map = readMap(storage, key);
     if (map[profile] === "finished" && outcome !== "finished") return;
-    storage?.setItem(TOUR_STORAGE_KEY, JSON.stringify({ ...map, [profile]: outcome }));
+    storage?.setItem(key, JSON.stringify({ ...map, [profile]: outcome }));
   } catch {
     /* blocked storage: the offer may come back once, which is harmless */
   }

@@ -268,7 +268,7 @@
   --banner-ink: #d6f0e0;
 }
 .focus-banner__body { display: grid; gap: 8px; }
-.focus-banner__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 800; }
+.focus-banner__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-family: var(--font-display); font-weight: 800; }
 .focus-banner__figure { flex: none; font-variant-numeric: tabular-nums; }
 .focus-banner__track { height: 14px; overflow: hidden; border-radius: 999px; background: var(--banner-track); }
 .focus-banner__fill { height: 100%; border-radius: 999px; background: var(--banner-fill); }
@@ -303,8 +303,8 @@
   cursor: pointer;
 }
 .focus-block-pill__icon { color: var(--bb-primary-ink); }
-.focus-block-pill__label { font-weight: 800; }
-.focus-block-pill__value { font-weight: 700; color: var(--bb-primary-ink); }
+.focus-block-pill__label { font-family: var(--font-display); font-weight: 800; }
+.focus-block-pill__value { font-family: var(--font-display); font-weight: 700; color: var(--bb-primary-ink); }
 .focus-block-pill__value::before { content: "\00B7"; margin-right: 8px; color: var(--bb-muted-foreground); }
 
 /* Hold to end: the face fills left to right while held. */

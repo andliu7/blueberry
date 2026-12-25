@@ -151,6 +151,7 @@
   color: var(--good-ink);
 }
 .revisit-rows__title {
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-scale-base);
 }

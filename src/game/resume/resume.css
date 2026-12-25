@@ -31,6 +31,7 @@
 }
 /* The part they stopped in carries the weight; the parts ahead step back. */
 .resume-steps__row[data-state="current"] {
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--bb-primary-ink);
 }

@@ -95,13 +95,22 @@ describe("the hero's number is the queue's length", () => {
   const snapshot = snapshotWith({
     cards: { a: card("a"), b: card("b"), c: card("c") },
     decks: {
-      d1: { id: "d1", title: "EAS", kind: "personal", cardIds: ["a", "b", "c"] },
+      d1: { id: "d1", title: "EAS", kind: "personal", cardIds: ["a", "b", "c"], inPlan: true },
+      [MISTAKES_DECK_ID]: { id: MISTAKES_DECK_ID, title: MISTAKES_DECK_TITLE, kind: "personal", cardIds: [], inPlan: true },
     },
     review: {
       a: due("a", MORNING),
       b: due("b", TONIGHT),
       c: due("c", TOMORROW),
     },
+  });
+
+  it("nothing is due from a deck the student has not put in their plan", () => {
+    const { inPlan: _deck, ...d1 } = snapshot.decks.d1!;
+    const { inPlan: _mistakes, ...slips } = snapshot.decks[MISTAKES_DECK_ID]!;
+    const unplanned = { ...snapshot, decks: { d1, [MISTAKES_DECK_ID]: slips } };
+    expect(reviewQueue(unplanned, [mistake()], MORNING)).toEqual([]);
+    expect(heroModel(unplanned, [mistake()], MORNING).due).toBe(0);
   });
 
   it("counts everything due by the end of the LOCAL day, not by this instant", () => {
@@ -142,7 +151,11 @@ describe("the hero's number is the queue's length", () => {
   });
 
   it("one due card gets the singular subline and a live Review button", () => {
-    const one = snapshotWith({ cards: { a: card("a") }, review: { a: due("a", MORNING) } });
+    const one = snapshotWith({
+      cards: { a: card("a") },
+      decks: { d1: { id: "d1", title: "EAS", kind: "personal", cardIds: ["a"], inPlan: true } },
+      review: { a: due("a", MORNING) },
+    });
     const hero = heroModel(one, [], MORNING);
     expect(hero.due).toBe(1);
     expect(hero.subline).toBe("card ready to review");
@@ -294,5 +307,20 @@ describe("adoptMistakeDrafts", () => {
     adoptMistakeDrafts(source, [card("gone")]);
     expect(source.getSnapshot().cards["gone"]).toBeUndefined();
     expect(source.getSnapshot().decks[MISTAKES_DECK_ID]).toBeUndefined();
+  });
+});
+
+describe("a deck in the plan", () => {
+  it("goes in and out without losing a card's schedule", () => {
+    const source = createLocalDecks({ now: () => MORNING });
+    source.createDeck({ id: "d1", title: "EAS", kind: "personal", cardIds: [] });
+    source.saveCard(card("a"), "d1");
+    expect(reviewQueue(source.getSnapshot(), [], MORNING)).toEqual([]);
+    source.setInPlan("d1", true);
+    expect(reviewQueue(source.getSnapshot(), [], MORNING).map((c) => c.id)).toEqual(["a"]);
+    const before = source.getSnapshot().review.a;
+    source.setInPlan("d1", false);
+    expect(reviewQueue(source.getSnapshot(), [], MORNING)).toEqual([]);
+    expect(source.getSnapshot().review.a).toEqual(before);
   });
 });

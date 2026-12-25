@@ -107,12 +107,11 @@
   display: inline-flex;
   align-items: center;
   font-size: 1.25rem;
-  /* The header counter's own weight: the coin is a peer readout there, and
-     hud.css sets a peer's number at 700. The counter's digits inherit this, so
-     the balance is one weight in the header and in the sheet. A price on a key
-     is a key label and stays at the keys' 800. shopStyle.test.ts reads hud.css
-     and holds the two equal. */
-  font-weight: 700;
+  /* The header counter's own weight, so the balance looks the same in the
+     header and in the sheet. shopStyle.test.ts reads hud.css and holds the
+     two equal. */
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 .shop-balance .coin-counter {
   --cc-h: 1.75rem;
@@ -765,6 +764,7 @@
   max-width: 30rem;
   text-wrap: balance;
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.35;
   color: var(--bb-muted-foreground);
@@ -926,7 +926,7 @@
   font-family: var(--font-display);
   font-size: 1rem;
   /* One weight across the row: "You have" reads with the balance beside it. */
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .shop-slots {
@@ -965,6 +965,7 @@
   margin: 0;
   text-align: center;
   font-size: 1.0625rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-foreground);
 }
