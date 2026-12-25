@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| State | Draft, reviewed once by isolated Goldfish reviewers and revised. Awaiting owner answers (section 14). Nothing is built. No migration applied, no Edge Function deployed |
+| State | Draft, reviewed once by isolated Goldfish reviewers and revised. Awaiting owner answers (section 14). **(24 Dec, Andrew)** his answers to retries, chat default, retention, TAs and late joiners are folded in, each marked; pricing is in `classroom-pricing.md`. These edits have not had a Goldfish pass. Nothing is built. No migration applied, no Edge Function deployed |
 | Written | 17 Dec 2026 (gauntlet dec17, piece classrooms-design). Round 2 folded in the review |
 | Draft SQL | `documentation/designs/classrooms.draft.sql`. A draft, NOT in `supabase/migrations/`, never applied. Split by phase (section 5.8) |
 | Review | `documentation/designs/classrooms.review.md` holds the findings (R1-R30). Section 15 answers each one, plus R31-R32 from the 18 Dec gauntlet critic |
@@ -190,7 +190,7 @@ ever differ, the SQL is the source of truth and `src/test/classroomsSqlMirror.te
 | `class_quiz_questions` | 2 | question | `id`, `quiz_id`, `position`, `kind` ('mcq','number','structure','pka'; Phase 3 adds 'route','mechanism'), `prompt` jsonb (what the student sees), `points` (1-100) |
 | `class_quiz_keys` | 2 | question | PK `question_id`, `key` jsonb. NO student access of any kind; written only by the Edge Function |
 | `class_quiz_attempts` | 2 | student per quiz | `id`, unique (`quiz_id`, `user_id`), `started_at`, `deadline_at`, `order_seed`, `submitted_at` |
-| `class_quiz_responses` | 2 | answer | PK (`attempt_id`, `question_id`): one response per question, ever. `response` jsonb, `correct`, `points_awarded`, `override_points`, `override_note`, `regrade_request` (0-500) |
+| `class_quiz_responses` | 2 | answer | PK (`attempt_id`, `question_id`): one response per question, ever. **(24 Dec, Andrew)** with per-assignment retries the PK gains `try_no` (8.3). `response` jsonb, `correct`, `points_awarded`, `override_points`, `override_note`, `regrade_request` (0-500) |
 | `class_quiz_regrades` | 3 | key change | `question_id`, `by_user`, `at`, `old_key`, `new_key` |
 | `class_messages` | 4 | chat message | `id` bigint identity, `class_id`, `user_id`, `body` (1-1000), `created_at`, `hidden_at`, `hidden_by`, `hidden_reason` |
 | `class_message_reports` | 4 | report | PK (`message_id`, `reporter_id`), `reason` ('rude','spam','cheating','other'), `at` |
@@ -306,6 +306,22 @@ the server when the event syncs.
   who edits their device clock can still claim an early time; that is stated to the teacher.
 - **Joined late**: a student whose `joined_at` is after the effective due date shows
   'joined_late', never 'missing'. Finishing it shows 'late'.
+- **Late joiners and late work (24 Dec, Andrew).** His rules: show work assigned before a student
+  joined and encourage them to do it; late work never reveals answers; the teacher sets late
+  penalties; a student who switched in late can be given full credit, a student who simply did not
+  do the work does not get points back. So:
+  - Work assigned before a student joined shows to them under "Assigned before you joined", open
+    to do, with a short nudge ("Worth doing: it is on your exam"). It is not hidden (the Duolingo
+    choice) and not marked missing.
+  - Doing late work never shows the key or per-question right and wrong while the work is still
+    open to classmates; the quiz rules in 7.5 apply unchanged to late attempts.
+  - Each assignment gains a teacher-set late rule: `late_penalty_pct` (0 to 100, default 0) and
+    `late_until` (null means late work is accepted until the term ends). Proposed columns on
+    `class_assignments`, Phase 2.
+  - **Full credit for late joiners is the teacher's grant, per student**, from the student's row:
+    "Excuse late penalty (joined late)". It is offered only when the student's `joined_at` is after
+    the work's `available_at`; for anyone else the teacher uses an extension (7.6). Every grant is
+    logged with who gave it. A student cannot claim it themselves.
 
 Honesty note shown to the teacher on the grades page: "Lessons, units and reactions are reported by
 each student's app, including when they were done. Quiz scores and times are recorded by
@@ -351,6 +367,11 @@ professor who is not a tutor. One three-column table is the cheapest way to let 
   a teacher can (assign, grade, hide, mute, reset the code, turn joining off) except archive or
   transfer the class. Every role change is logged. The People tab tells the owner, before they
   confirm "Make co-teacher": "Co-teachers see every student's real name."
+- **Professor and TAs (24 Dec, Andrew).** Andrew: "professors are the top ... and then they can
+  have several TAs to help with grading". So a class has one **professor** (the owner) and any
+  number of **TAs** under them, replacing the flat "co-teacher". `class_members.role` becomes
+  ('professor','ta','student'); the owner is always the professor. What a TA can do is section
+  7.8. The real-name warning still shows before "Make TA". Not in the first slice.
 - **Transfer.** `transfer_class_ownership` moves ownership to an existing co-teacher. The old owner
   stays a teacher.
 - **Owner account deletion.** The existing `delete-account` Edge Function gains one check before it
@@ -620,6 +641,63 @@ only; a stale id renders as "This suggestion is no longer available" rather than
 which is acceptable because a suggestion carries no grade. Optional 280-character note. Shown to
 students in the "Your teacher suggests" strip. No completion tracking: a suggestion is not homework.
 
+### 7.8 TAs and split grading (24 Dec, Andrew)
+
+Andrew: "usually for graded assignments TAs get a certain page or part allocated to them and then
+they grade that specific part for many students ... make it easier on the TAs without compromising
+things like privacy and security."
+
+**How Gradescope does it (researched 24 Dec).** Read on Boston University's Gradescope guide
+([bu.edu](https://www.bu.edu/tech/services/teaching/assessment/grading-support-tools/gradescope/services-teaching-assessment-grading-support-tools-gradescope-gradescope-faculty-tutorials/grading-in-gradescope)):
+
+- Grading is **by question, not by student**. A grader opens Grade Submissions, picks a question,
+  and presses Next Ungraded to move to another student's answer to that same question. BU's guide:
+  "Moving to the Next Ungraded submission avoids more than one person grading the same submission at
+  the same time."
+- **Rubrics are shared and live.** Changing a rubric item updates every answer that already got
+  that mark, so a fix made by one TA reaches the answers another TA graded.
+- The **Question Submissions Index** lists each answer's grader, score and whether it is graded;
+  students never see who graded them. All instructors, TAs and readers can see regrade requests.
+- Anonymous grading (names hidden from graders) needs Gradescope's Institutional licence, and then
+  grading by section is turned off (from a Gradescope guide search snippet; the official guide
+  pages refused my fetch with 403, so this point is **not confirmed** on Gradescope's own site).
+- A UBC pilot report found two TAs sometimes graded the same answer and one overwrote the other
+  (search snippet, not opened).
+- Not confirmed: how Gradescope formally assigns a question to a named TA. The guides I could read
+  describe graders choosing a question, not being assigned one.
+
+**What Blueberry does.** Most Blueberry quiz kinds are graded by the server (8.3), so TAs grade
+less than in Gradescope. TA grading is for overrides, regrade requests and any free-text kind added
+later. The design follows Gradescope's shape:
+
+- **Grade by question.** The teacher's quiz page gains "Grade by question": pick a question, see
+  each student's answer to it one at a time, Next ungraded. Names are hidden by default in this
+  view (the answer is what is graded); a "Show name" key reveals it and is logged.
+- **Questions can be assigned to TAs.** The professor may assign each question to one or more TAs
+  (`class_quiz_question_graders`, Phase 3: `question_id`, `user_id`). Assignment is a to-do, not a
+  wall: any TA of the class can still grade any question, because a TA out sick should not block
+  grades. Two TAs on one answer are kept apart by a short claim (`claimed_by`, `claimed_until`, 2
+  minutes) set when the answer opens, which is the overwrite UBC saw.
+- **Per-question progress** on the quiz page: graded, left, and who graded what (the Question
+  Submissions Index idea). Students never see grader names.
+- **What a TA can and cannot do.** Can: see the roster with real names (as co-teachers do today),
+  grade and override points with a note, answer regrade requests, see the Grades grid. Cannot:
+  change a question's key (regrade stays professor-only, because it changes every student's
+  score), release results, change late rules, delete or archive the class, promote anyone, export
+  grades. The professor can widen this later per TA; the first build ships these defaults.
+- **Every override records who made it** (`override_by` beside `override_points`, Phase 2), shown
+  to the professor.
+
+**Canvas (ELMS) without hurting privacy.** The safe first step is the grades CSV (N3): the
+professor downloads it and uploads it to Canvas. TAs do not need a Canvas link at all for that.
+LTI 1.3, which would let Canvas open Blueberry and receive grades directly, waits until a school
+asks and will install it (`feed-and-classrooms-brainstorm.md` 1.6). Nothing here sends student data
+to Canvas without the professor pressing export.
+
+Security: the grader table and the claim columns are written through the `class-quiz` Edge
+Function only; RLS lets a class's professor and TAs read them; students have no select on either.
+The column grant on `class_quiz_responses` gains `override_by` as server-written only.
+
 ## 8. Edge Function: `class-quiz` (Phase 2)
 
 One function, `supabase/functions/class-quiz/index.ts`, JWT verified by Supabase (default
@@ -671,6 +749,23 @@ The database also holds the jsonb type and 8 KB size as a floor.
   match. The student pushes the whole mechanism, then submits once: no per-step feedback.
   A forged key set, like a forged InChI, requires already knowing the answer.
 
+**Retries per assignment (24 Dec, Andrew).** Andrew: "the professor can have more say ... whether
+they get unlimited tries or not. I've seen teachers on pearson textbook homeworks who allow only 5
+attempts and that's pretty good usually." So the professor sets tries **per assignment**:
+
+- `class_quizzes.max_tries`: 1, a number from 2 to 10, or null for unlimited. Default **1 on
+  quizzes**. Assigned practice (lessons, units, reactions) keeps **unlimited** tries and still
+  reports "first try" as its own mark.
+- Optional `try_penalty_pct` (0 to 50, default 0): points taken off per extra try, the "several
+  tries, a small penalty each" model professors know from Achieve and Aktiv.
+- The PK of `class_quiz_responses` changes from (`attempt_id`, `question_id`) to (`attempt_id`,
+  `question_id`, `try_no`), and the `answer` action refuses a try past `max_tries`. The count is
+  enforced in the Edge Function, never in the client.
+- After a wrong try the student is told only "Not yet, N tries left". The key, and per-question
+  right and wrong for the class, stay hidden until the quiz is closed for everyone (7.5), whatever
+  `max_tries` is, so a retry never leaks the answer to a classmate.
+- The score is the last try's points minus the penalties. The Grades grid shows tries used.
+
 `_shared/classQuiz.ts` carries its own copy of the stereo-stripping helper from `beats/draw/grade.ts`
 (about 20 lines). `src/test/classQuizGrade.test.ts` runs both on the same fixture set and asserts
 they agree, and runs the mechanism comparison against `tabs/trainer/grade.ts` on every Unit 0
@@ -696,7 +791,12 @@ Chat tab is absent.
 ### 9.1 Behaviour
 
 - `chat_mode`: 'on' (everyone posts), 'teachers_only' (announcement channel), 'off' (hidden).
-  Default 'on' for classes made by staff or tutors, owner question Q7 for others.
+  ~~Default 'on' for classes made by staff or tutors, owner question Q7 for others.~~
+  **(24 Dec, Andrew)** "it would just be a toggle for the teacher before it starts. whether they
+  want students to post. I feel like default don't allow the students to post." So every new class
+  starts as **'teachers_only'**, whoever made it. The class setup screen shows one toggle, "Let
+  students post in chat", off by default, before the class opens; the teacher can change it later
+  from the class settings. The default is a column default in SQL, not a client choice.
 - Paused during a quiz (gauntlet fix, 18 Dec): every quiz runs closed book (section 7.4), and a chat
   that stays open beside it is the easiest aid of all. From the quiz's `available_at` until
   `quiz_closed()` is true, students cannot post in that class whatever `chat_mode` says; teachers
@@ -746,6 +846,18 @@ In this order, each with its own error the client shows as is:
   branches of the policies on `class_message_reports` and `class_messages`.
 - Retention: messages older than 365 days are deleted by a monthly `pg_cron` job; archived classes'
   chats are deleted 90 days after archive. Q9.
+- **Retention warning and a keep option (24 Dec, Andrew).** "like deleting chat messages after not
+  being used. but warn the user. they can choose to save in settings." So:
+  - Deletion counts from a chat's **last activity**, not a message's age: a class chat with no new
+    message for 365 days (or 90 days after archive) is due for deletion.
+  - **14 days before** deletion, every member sees a banner in the Chat tab and a Feed card: "This
+    chat will be deleted on March 3 because it has not been used. Keep a copy in Settings."
+  - **Keep:** Settings > Chats > "Keep my class chats" lets a member save a copy before deletion: a
+    download of the messages they can already read (plain text or JSON), made by an Edge Function
+    that applies the same RLS. Blueberry does not keep the shared chat longer for one person,
+    because the other members' messages are theirs too. Whether "keep" should instead hold the
+    whole chat on the server for that person is open (Q9).
+  - The warning is sent once; if the chat is used again, the clock restarts and nothing is deleted.
 
 ### 9.4 Safety limits we state plainly
 
@@ -864,19 +976,20 @@ questions are not blocked; they cover the mechanisms the generator has produced,
 | Q1 | Who pays: the teacher (seats that grant Pro to members), the students (each needs Pro for Pro content), or the school? | Students; picker marks Pro items |
 | Q2 | Who may create a class: staff, tutors and a hand-kept teacher list, or anyone signed in? | Staff, tutors, teacher list |
 | Q3 | Price and name of the teacher plan | Not built until answered (Phase 5) |
-| Q4 | Retries: allow up to 3 tries on mcq, number and structure for less credit, or one answer everywhere? | One answer everywhere (built that way) |
+| Q4 | Retries: allow up to 3 tries on mcq, number and structure for less credit, or one answer everywhere? | ~~One answer everywhere~~ **(24 Dec, Andrew)** The professor sets tries per assignment: 1, a set number (often 5), or unlimited. Default 1 on quizzes, unlimited on practice (8.3) |
 | Q5 | Can a teacher see a student's work outside the class (their whole path), with the student's permission? | No |
 | Q6 | Minimum age. High-school tutoring means under-13 users are possible (COPPA) | 13+, stated at join; chat not built until answered |
-| Q7 | Chat default for a new class: on, teachers-only, or off? | On for staff and tutor classes |
+| Q7 | Chat default for a new class: on, teachers-only, or off? | ~~On for staff and tutor classes~~ **(24 Dec, Andrew)** A teacher toggle set before the class starts; default 'teachers_only', students cannot post (9.1) |
 | Q8 | Model moderation for chat later, with a daily cost cap? | No |
-| Q9 | Chat retention: 365 days, the term, or forever? | 365 days, 90 after archive |
+| Q9 | Chat retention: 365 days, the term, or forever? | 365 days, 90 after archive. **(24 Dec, Andrew)** counted from last use, with a 14-day warning and a keep-a-copy option in Settings (9.3). Still open: should keep hold the chat on the server instead of a download? |
 | Q10 | Show the teacher a "left the quiz screen N times" count during closed-book quizzes? It is a weak signal and some will read it as surveillance | No |
 | Q11 | Email shown to teachers in the roster (Classroom does), or name only? | Name only |
-| Q12 | Co-teachers: should a co-teacher also have to be on the teacher list (or a tutor), or may the owner promote any member? | The owner may promote any member; it is logged and the owner is told co-teachers see real names |
+| Q12 | Co-teachers: should a co-teacher also have to be on the teacher list (or a tutor), or may the owner promote any member? | The owner may promote any member; it is logged and the owner is told co-teachers see real names. **(24 Dec, Andrew)** A professor at the top with several TAs; per-question grading split as Gradescope does it (5.7, 7.8) |
 | Q13 | Should the per-class count of students without Pro ever be shown to teachers? It reveals billing status in small classes | No |
 | Q14 | When an owner deletes their account with active classes: refuse until they transfer or archive, or archive automatically? | Refuse |
 | Q15 | Should a Train-tab clear of a reaction also complete a reaction assignment? | No, only the sandbox mechanism counts |
 | Q16 | Is Phase 1's assignable set right: pathway lessons, units, and the sandbox mechanisms that exist today? | Yes |
+| N1 | **(24 Dec, Andrew)** Late joiners: show earlier work as "Assigned before you joined", no answers revealed, teacher-set late penalty, full credit only by the teacher's grant to a student who joined late (5.4) | Answered |
 
 ## 15. Review response
 

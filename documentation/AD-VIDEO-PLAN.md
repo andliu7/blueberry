@@ -34,7 +34,7 @@ voiceover (works muted). Later cut-downs: a 15 s version and a 6 s Bloom clip.
 
 | Time | Shot | On-screen text |
 |---|---|---|
-| 0-3 s | Bloom staring at a messy SN1 mechanism on a page, eyes wide, sweat drop. Hard cut. | "Orgo II exam tomorrow." |
+| 0-3 s | Bloom bounces in beside a calendar showing tomorrow, calm and smiling, and taps "Make a plan". (Decided 24 Dec: Bloom reassures, never panics.) | "Exam tomorrow? Let's make a plan and kill it." |
 | 3-6 s | Bloom grabs the arrow; the screen snaps into the Sandbox trainer. | "Don't memorise it. Push the arrows." |
 | 6-12 s | Screen recording, zoomed: tap the lone pair, draw the curved arrow, the bond breaks, the cation's orange + appears. | "Draw every step yourself." |
 | 12-16 s | The SN1 / E1 fork: pick the route, the player plays the step at 1x. | "See why it goes that way." |
@@ -56,7 +56,7 @@ voiceover (works muted). Later cut-downs: a 15 s version and a 6 s Bloom clip.
 
 ## Questions for Andrew
 
-1. Hook: "exam tomorrow" panic (above), or the a-ha moment first (the arrow
+1. DECIDED 24 Dec: no panic. Bloom reassures ("You got this. Keep it up!"), and a celebration animation closes the video. Was: "exam tomorrow" panic, or the a-ha moment first (the arrow
    drawn, the mechanism finally clicking)?
 2. Music only, or a voiceover too?
 3. Ending: "Start free" plus the current GitHub Pages address, or wait for a
