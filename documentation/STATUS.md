@@ -2,33 +2,36 @@
 
 ## 25 Dec: what is left, in order (keep this list current)
 
-Done 24 Dec, committed locally on `ui/cta-and-background` (eee653e, 553d5a0), NOT pushed: Send feedback in the
-site footer and game Settings, saved to the live `feedback` table (staff read only); localhost shows owner screens;
-the 24 Dec design docs. Nothing since 27 Oct is on the live site until the owner says push.
+Live: main is 5509bc1 (feedback form in the footer and Settings).
+
+Done overnight, committed on `ui/cta-and-background`, NOT pushed (6a94733 to c18ccfd): reaction player (arrows wait for
+Check, Try again, Replay, key, shorter why with refreshers, 14 arrows that had no shaft); sketch Tidy and Close the ring;
+scan Wittig fixes; presents background, tiers, Chances; Feed; feedback list in Admin; Focus banner; Cards > My Cards.
+
+Being built: study scheduler on the Schedule page (`designs/study-scheduler.md`, brief and video frames in
+`grignard/reports/dec25/scheduler/`); molecule choice cards and feedback on the first guess; blueberry-face app icon and
+logo HOME/PAGE hover. Built, waiting on its last check: Bloom follows you on the Path.
 
 Waiting on the owner:
-1. Stripe price IDs: run the `supabase secrets set` command (three STRIPE_PRICE_* values), then the paywall walkthrough.
-2. Push this branch to main (say "put it on the site").
-3. Answers: ad video Q2 music/voice and Q3 ending; refund policy, reserved names, tour "Not now"; the 13 questions in
-   `designs/dec24-brand-billing-classrooms.md`; ask Ryan who builds the Feed (classrooms N5).
+1. Stripe: STRIPE_SECRET_KEY in Supabase holds a Resend key (`re_`). It needs the sandbox `sk_test_` key. All three
+   price IDs are right. Localhost uses `.env.development.local` (127.0.0.1:54321, not running), so checkout cannot be
+   tested there until he says whether it may use the live database.
+2. Random presents? Today every kind pays a fixed amount, so all chances read 100%.
+3. Me page layout A, B or C (`grignard/reports/dec25/me-feedback/me-options.html`).
+4. Scan: should E2, E1 and aldol say "mainly E"? Ad: which references and songs. The 13 questions in
+   `designs/dec24-brand-billing-classrooms.md`; refund policy, reserved names, tour "Not now", ad ending.
 
 Next for Claude, in this order:
-4. Focus green chip -> a progress banner: no outline, pale green ground, normal darker green fill, "12 of 25 min".
-   Show before/after first.
-5. My Cards (your own deck page): breadcrumb "Cards > My Cards" in place of its separate header.
-6. Feedback in the admin dashboard: a list of submissions, newest first.
-7. Website home Settings dashboard: owner dislikes it. Redesign from 21st.dev or our best screens; show options first.
-8. Spot-check the two winners (reaction web, draw from name) myself; mark "checked" vs "claimed".
-9. Fix the three chemistry errors: sketch Tidy E/Z; scan Wittig ylide name; unstabilised ylide shows E, not Z.
-10. Ring-closing confirm popup in sketch / draw from name.
-11. Reaction lessons (watch it / push the arrows, intermediates strip, search jumps to the lesson), then exam prep in
-    Focus with the celebration. Specs: `designs/reaction-lessons.md`, `designs/exam-prep-focus.md`.
-12. Kai's screen: green dot for filmed lessons, a mark for recommended ones.
-13. Logo HOME/PAGE hover; app logo goes to the Path with a leave check; BloomTitle; Dub-style billing page; goals.
-14. Account: delete keeps the account 7 days and offers cancelling the membership first; class member order
-    (teacher, co-teachers, Bloom, TAs, students A-Z).
-15. Ideas to design later: Bloom "on a call" banner (quizzes you, or you ask it; notifications arrive the same way);
-    landing page with blueberries throughout (Mimo); classrooms first slice once N5 is answered.
+5. iPad: a pen at the side opens a tools panel (Notability style); a setting turns the grid on.
+6. Reaction lessons (`designs/reaction-lessons.md`), then exam prep in Focus (`designs/exam-prep-focus.md`).
+7. Rewrite the rest of the sandbox's reaction explanations with the writing skill (Unit 0 is done).
+8. Kai's screen: green dot for filmed lessons, a mark for recommended ones.
+9. Account: delete keeps it 7 days and offers cancelling first; class member order.
+10. Dub-style billing page; more goals; honest trials.
+11. Spot-check the two 21 Dec winners (reaction web, draw from name); mark "checked" against "claimed".
+12. Scan stays staff only: four false reason lines and Hg(OAc)2 are still wrong.
+13. Ideas to design later: Bloom "on a call"; Mimo-style landing; classrooms first slice. Brainstorm only: skipping a
+    lesson's starter for fewer points (he is leaning against it).
 
 Later, only when everything else is ready: Settings > API keys for connecting Claude; terms and privacy pages; domain.
 
