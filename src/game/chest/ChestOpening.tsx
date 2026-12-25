@@ -38,9 +38,14 @@
  * setting and the site's own switch count, html[data-motion="reduced"].
  *
  * JUST THE PRESENT (owner, 31 Oct, said of the chest): an opaque layer over the
- * whole app, no top bar, no Bloom, no buttons. The whole screen is one tap
- * target: it opens the present, and once it has paid it continues. The coins
- * fly to the tally on this layer, since the counter in the top bar is hidden.
+ * whole app, no top bar, no Bloom. The whole screen is one tap target: it opens
+ * the present, and once it has paid it continues. The coins fly to the tally on
+ * this layer, since the counter in the top bar is hidden. The one other control
+ * is Chances (owner, 25 Dec), a popup with what every present pays.
+ *
+ * THE TIER COMES FIRST (owner, 25 Dec). On the tap, before any coin leaves, the
+ * present says Common, Rare or Super rare (presentTiers.ts), and its colour
+ * tints the light. It names what the economy paid; it decides nothing.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { deriveEconomy, type EconomyEvent } from "@blueberry/economy";
@@ -60,6 +65,9 @@ import { ChestWorld } from "./ChestWorld";
 import { GpuWarmup } from "./GpuWarmup";
 import { warmGameAudio } from "./warmAudio";
 import "./chestOpening.css";
+import { ChancesButton, ChancesSheet } from "./PresentChances";
+import { TierTag } from "./TierTag";
+import { bestTier, tierForCoins, type TierId } from "./presentTiers";
 import { TAP_HINT, counterSteps, paidHeadline, type OpenResult, type PlayRequest } from "./chestFlow";
 import { PAYOUT_COIN_MAX, coinFlight, footPoint, launchDelays, readBoxFoot, payoutCoinCount, spillFlight, spillRest, spillThrowFor, type BoxFoot, type PayoutStage } from "./payoutPath";
 
@@ -147,6 +155,8 @@ export default function ChestOpening({
   const [phase, setPhase] = useState<Phase>("tapping");
   const [paid, setPaid] = useState<OpenResult | null>(null);
   const [tally, setTally] = useState(0);
+  const [tier, setTier] = useState<TierId | null>(null);
+  const [chancesOpen, setChancesOpen] = useState(false);
   // The present's size, fixed on arrival: the rig does not change size while it plays.
   const [size] = useState(() => Math.round(rigWidthPx() * PRESENT_SHARE));
 
@@ -212,6 +222,8 @@ export default function ChestOpening({
   // Escape leaves before the present is open (it stays saved) and after.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // With the Chances popup up, Escape closes the popup and not the present.
+      if (chancesOpen) return;
       if (event.key === "Escape" && (phase === "tapping" || phase === "done")) onClose();
     };
     window.addEventListener("keydown", onKey);
@@ -640,6 +652,7 @@ export default function ChestOpening({
     sound.tone(440, 0.12, "triangle", 0.12, 880);
     // The economy write, once, on the tap: from here the coins are the student's.
     const result = request.open();
+    if (result.diamonds > 0) setTier(bestTier(request.sources ?? []) ?? tierForCoins(result.diamonds));
     if (reducedMotion) {
       setPaid(result);
       setPhase("done");
@@ -783,7 +796,7 @@ export default function ChestOpening({
   );
 
   return (
-    <div className="chest-open" role="dialog" aria-modal="true" aria-label="Present" data-chest-phase={phase} data-words={wordsSize}>
+    <div className="chest-open" role="dialog" aria-modal="true" aria-label="Present" data-chest-phase={phase} data-words={wordsSize} data-tier={tier ?? undefined} data-still={reducedMotion ? "" : undefined}>
       {/* The whole screen is the one control. It draws nothing of its own. */}
       <button ref={tapRef} type="button" className="chest-open__tap" data-click-silent onClick={tap} aria-label={tapLabel} aria-disabled={phase === "bursting" || phase === "flying"} />
 
@@ -818,6 +831,11 @@ export default function ChestOpening({
         </span>
       </span>
       <span className="chest-world__foot" aria-hidden />
+
+      {/* The tier, on the tap: it is read, and read out, before the amount. */}
+      <p className="chest-open__tier" role="status">
+        {tier === null ? null : <TierTag tier={tier} className="chest-open__tier-tag" />}
+      </p>
 
       <div className="chest-open__words">
         {phase === "done" && paid !== null ? (
@@ -882,6 +900,9 @@ export default function ChestOpening({
       {spillEls}
       {hitEls}
       {flyerEls}
+
+      {phase === "tapping" || phase === "done" ? <ChancesButton onOpen={() => setChancesOpen(true)} /> : null}
+      {chancesOpen ? <ChancesSheet reducedMotion={reducedMotion} onClose={() => setChancesOpen(false)} /> : null}
     </div>
   );
 }

@@ -1,0 +1,80 @@
+/* The Chances button and its popup (PresentChances.tsx). */
+
+/* Above the screen's one big tap target, in the corner the coin counter does not use. */
+.chances-btn {
+  position: absolute;
+  z-index: 90;
+  left: 0.875rem;
+  top: calc(env(safe-area-inset-top, 0px) + 0.875rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e3a91;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.chances-btn:focus-visible {
+  outline: 3px solid var(--stage-ring);
+  outline-offset: 3px;
+}
+/* On a phone the counter needs the width once coins have landed. */
+@media (max-width: 479px) {
+  .chest-open[data-chest-phase="done"] .chances-btn { padding: 0; }
+  .chest-open[data-chest-phase="done"] .chances-btn__word { display: none; }
+}
+
+.charge-panel.chances {
+  align-items: stretch;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+}
+.chances-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+  color: var(--bb-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.chances-table th,
+.chances-table td {
+  padding: 0.4rem 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--bb-border) 35%, transparent);
+  font-weight: 600;
+}
+.chances-table tbody tr:last-child > * { border-bottom: 0; }
+.chances-table thead th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.chances-table th:first-child { padding-left: 0; }
+.chances-table th:not(:first-child):last-child,
+.chances-table td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.chances-sub {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--bb-foreground);
+}
+/* The table is long on a phone, so the way out stays in reach while it scrolls. */
+.chances-close {
+  position: sticky;
+  bottom: -1.25rem;
+  margin: 0.25rem 0 -1.25rem;
+  padding: 0.75rem 0 1.25rem;
+  background: var(--bb-card);
+}

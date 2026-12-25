@@ -22,7 +22,7 @@ export function ChestInventory({ saved, className = "" }: { readonly saved: read
     });
   };
   const openEvery = () => {
-    playChest({ detail: `From ${count} presents`, open: () => openAll(progress) });
+    playChest({ detail: `From ${count} presents`, open: () => openAll(progress), sources: saved.map((chest) => chest.source) });
   };
 
   return (

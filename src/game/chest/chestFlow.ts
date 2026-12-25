@@ -116,6 +116,8 @@ export interface PlayRequest {
   /** The card under the total, e.g. "From your Daily gift". */
   readonly detail: string;
   readonly open: () => OpenResult;
+  /** What is being opened, when it is more than one present: the tier shown is the best of them, not of the sum. */
+  readonly sources?: readonly ChestSource[];
   /**
    * What the coins move toward, worked out after `open`. Absent, the opening
    * reads the balance from the store and names the next shelf item itself.

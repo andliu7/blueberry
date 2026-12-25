@@ -55,6 +55,8 @@ import { STREAK_FREEZE_COST, type Receipt } from "@blueberry/economy";
 import { Press } from "../app/ui/Press";
 import { Berry } from "../mascot/Berry";
 import { DiamondMark, FlameMark } from "../app/ui/HudIcons";
+import { TierTag } from "../chest/TierTag";
+import { TIER_NAME, tierForStreak } from "../chest/presentTiers";
 import { progress } from "../app/progress";
 import { useProgress } from "../app/hooks";
 import { streakScreenModel, type StreakDayCell, type StreakScreenModel } from "./streakModel";
@@ -257,6 +259,8 @@ function weekLabel(model: StreakScreenModel): string {
 function MilestoneBand({ model }: { readonly model: StreakScreenModel }) {
   const milestone = model.milestone;
   if (milestone === null) return null;
+  // The tier goes by the days, not the coins: every milestone pays the same (chest/presentTiers.ts).
+  const tier = tierForStreak(milestone.day);
   return (
     <div
       className="streak-milestone"
@@ -264,9 +268,9 @@ function MilestoneBand({ model }: { readonly model: StreakScreenModel }) {
          the same number twice on one screen is the hierarchy fault the reward
          moment's round 2 ruling was written about. What this band adds is that
          the day was scarce, and what it paid. */
-      aria-label={`Milestone. ${milestone.line}${milestone.diamonds > 0 ? ` Paid ${milestone.diamonds} coins.` : ""}`}
+      aria-label={`${TIER_NAME[tier]} milestone. ${milestone.line}${milestone.diamonds > 0 ? ` Paid ${milestone.diamonds} coins.` : ""}`}
     >
-      <span className="streak-milestone-band">Milestone</span>
+      <TierTag tier={tier} />
       <span className="streak-milestone-line">{milestone.line}</span>
       {milestone.diamonds > 0 ? (
         <span className="streak-milestone-pay" aria-hidden>

@@ -43,6 +43,7 @@ export default function ChestSheet({
     playChest({
       detail: one ? `From your ${CHEST_COPY[first.source].title.toLowerCase()}` : `From ${chests.length} presents`,
       open: () => openSaved(progress, ids),
+      sources: chests.map((chest) => chest.source),
     });
   };
 

@@ -16,6 +16,8 @@ import { useId, useMemo, useState } from "react";
 import { STREAK_FREEZE_COST, STREAK_MILESTONES } from "@blueberry/economy";
 import { Press } from "../app/ui/Press";
 import { DiamondMark } from "../app/ui/HudIcons";
+import { TierTag } from "../chest/TierTag";
+import { tierForStreak } from "../chest/presentTiers";
 import { progress } from "../app/progress";
 import { useProgress } from "../app/hooks";
 import { streakPageModel, type StreakMonthCell, type StreakPageModel } from "./streakModel";
@@ -269,6 +271,8 @@ function GoalCard({ days }: { readonly days: number }) {
         <div>
           <p className="spage-goal-kicker">{round ? "Next round number" : "Next milestone"}</p>
           <p className="spage-goal-big">{`${next} days`}</p>
+          {/* A round number past the last milestone pays nothing, so it has no tier. */}
+          {round ? null : <TierTag tier={tierForStreak(next)} className="spage-goal-tier" />}
         </div>
         <p className="spage-goal-left">{`${next - days} to go`}</p>
       </div>

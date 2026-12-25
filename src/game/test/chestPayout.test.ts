@@ -234,7 +234,7 @@ describe("the box", () => {
 });
 
 describe("the screen", () => {
-  it("keeps the owner's rule: one tap target, no other button, tap to continue", () => {
+  it("keeps the owner's rule: one tap target (Chances is the only other control), tap to continue", () => {
     expect(source.match(/<button/g)).toHaveLength(1);
     expect(source).toContain('"Tap to continue"');
     expect(css).toMatch(/\.chest-open \{[\s\S]*?position: fixed;[\s\S]*?inset: 0;[\s\S]*?background: var\(--chest-ground\)/);

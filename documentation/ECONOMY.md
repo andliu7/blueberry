@@ -226,6 +226,12 @@ amounts are the builder's proposal except where the owner set them; `CHEST_REWAR
 | Daily gift | The first open of the app in a local day (`chest_earned`, `source: "daily_gift"`) | 5 diamonds | One per local day, read in the zone the student was in |
 | Onboarding gift | The first visit (`chest_earned`, `source: "onboarding_gift"`) | 50 diamonds | Once, ever. The owner set "fixed"; the amount is proposed. Paid 20 XP as well until 2026-11-15 |
 
+**Tiers (owner 2026-12-25).** A tier is a name for what is already paid; it changes no amount and
+no chance. Presents go by coins: Common under 15, Rare from 15, Super rare from 50. Streak
+milestones go by days, since they all pay 75: Common 7, Rare 14, Super rare 30, Epic 60 and 100,
+Legendary 180 and 365. The bands are the builder's proposal. `presentTiers.ts` holds them, and the
+Chances popup is built from it and the reward table above.
+
 Rules the derivation enforces, so no client can mint a chest:
 
 - The chest id is the derivation's, never the client's: `daily-gift:<local date>`,

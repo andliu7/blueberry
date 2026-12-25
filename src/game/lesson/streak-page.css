@@ -919,6 +919,11 @@
   font-weight: 900;
   line-height: 1;
 }
+/* The milestone's tier. A white edge holds it on the orange card. */
+.spage-goal-tier {
+  margin-top: 0.4rem;
+  box-shadow: 0 0 0 2px #fff;
+}
 .spage-goal-left {
   margin-left: auto;
   font-size: 1rem;
