@@ -1,0 +1,102 @@
+/* Classrooms: the Feed card, the join sheet and the class pages.
+   Names, buttons, labels, codes and numbers wear the display face; sentences
+   wear the system font. Colours come from theme.css, so night mode follows. */
+
+/* ------------------------------------------------------------ the words --- */
+.cls-title, .cls-heading, .cls-row-title, .cls-role, .cls-count, .cls-link, .cls-back,
+.cls-field > span, .cls-switch > span, .cls-sees dt, .cls-sees b, .cls-code-box, .cls-big-code, .cls-face {
+  font-family: var(--font-display);
+}
+.cls-title { margin: 0; font-size: var(--text-scale-2xl); font-family: var(--font-display); font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; color: var(--bb-foreground); }
+.cls-heading { margin: 0; font-size: var(--text-scale-xl); font-family: var(--font-display); font-weight: 800; line-height: 1.15; color: var(--bb-foreground); }
+.cls-line { margin: 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.45; color: var(--bb-muted-foreground); overflow-wrap: anywhere; }
+.cls-line b { font-family: var(--font-display); font-weight: 800; color: var(--bb-foreground); }
+.cls-wrap { max-width: 100%; overflow-wrap: anywhere; }
+.cls-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 1rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-primary-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cls-line .cls-link { min-height: 0; padding: 12px 0; margin: -12px 0; }
+.cls-link:focus-visible, .cls-back:focus-visible, .cls-row:focus-visible, .cls-class:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 3px; border-radius: 10px; }
+
+/* An answer that is not a problem with the student: amber and calm, never red. */
+.cls-note { width: 100%; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--warn-soft-solid); font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: left; color: var(--bb-foreground); }
+.cls-note[data-shown="false"] { display: none; }
+
+/* --------------------------------------------------------------- the Feed - */
+.cls-join .cls-line { margin-top: 6px; }
+.cls-actions { display: flex; flex-wrap: wrap; gap: 0 24px; margin: -6px 0 -10px; }
+.cls-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 18px; border: 1px solid var(--quest-rim, var(--btn-line)); border-radius: 22px; background: var(--quest-card, var(--bb-card)); text-align: left; cursor: pointer; }
+.cls-row-main { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+.cls-row-title { font-size: 1.0625rem; font-family: var(--font-display); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; color: var(--bb-foreground); }
+.cls-row-line { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; color: var(--bb-muted-foreground); }
+.cls-chevron { font-size: 1.5rem; line-height: 1; color: var(--bb-muted-foreground); }
+
+.cls-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.cls-list > li + li { border-top: 1px solid color-mix(in srgb, var(--bb-foreground) 13%, var(--bb-card)); }
+.cls-class { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; }
+
+/* -------------------------------------------------------------- the sheet - */
+.cls-sheet .charge-panel { gap: 0.875rem; outline: none; margin-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px) + var(--cls-keyboard, 0px)); max-height: calc(100dvh - 2rem - var(--cls-keyboard, 0px)); }
+@media (min-width: 768px) {
+  .cls-sheet .charge-panel { margin-bottom: 0; }
+}
+.cls-form { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 0.875rem; }
+
+.cls-code { position: relative; width: 100%; }
+.cls-code-input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; font-size: 1.5rem; color: transparent; caret-color: transparent; text-transform: uppercase; cursor: text; }
+.cls-code-input:focus { outline: none; }
+.cls-code-input::selection { background: transparent; }
+.cls-code-boxes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cls-code-box { display: grid; place-items: center; height: 3.5rem; border: 2px solid var(--bb-border); border-radius: 0.875rem; background: var(--bb-background); font-size: 1.75rem; font-family: var(--font-display); font-weight: 900; line-height: 1; color: var(--bb-foreground); }
+.cls-code-input:focus + .cls-code-boxes .cls-code-box[data-next="true"] { border-color: var(--bb-primary-ink); box-shadow: 0 0 0 2px var(--bb-primary-ink); }
+.cls-code[data-wrong="true"] .cls-code-box { border-color: var(--warn); }
+
+.cls-sees { display: flex; width: 100%; flex-direction: column; margin: 0; border: 1px solid var(--btn-line); border-radius: 18px; text-align: left; }
+.cls-sees > div { padding: 12px 16px; }
+.cls-sees > div + div { border-top: 1px solid var(--btn-line); }
+.cls-sees dt { font-size: 0.9375rem; font-family: var(--font-display); font-weight: 700; overflow-wrap: anywhere; color: var(--bb-muted-foreground); }
+.cls-sees dd { display: flex; flex-direction: column; margin: 2px 0 0; }
+.cls-sees b { font-size: 1.25rem; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; color: var(--bb-foreground); }
+.cls-sees dd span { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.4; color: var(--bb-muted-foreground); }
+
+/* -------------------------------------------------------------- the pages - */
+.cls-page { display: flex; width: 100%; max-width: 40rem; flex-direction: column; gap: 1.25rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+@media (min-width: 768px) {
+  .cls-page { padding: 1.5rem 1.5rem 4rem; }
+}
+.cls-back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; font-size: 1rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-primary-ink); }
+.cls-back > span { font-size: 1.5rem; line-height: 1; }
+.cls-head { display: flex; flex-direction: column; gap: 6px; }
+.cls-card { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; border: 1px solid color-mix(in srgb, var(--bb-foreground) 12%, var(--bb-card)); border-radius: 22px; background: var(--bb-card); }
+.cls-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.cls-count { margin-left: 4px; color: var(--bb-muted-foreground); font-variant-numeric: tabular-nums; }
+
+.cls-big-code { margin: 0; font-size: clamp(2.25rem, 11vw, 3.25rem); font-family: var(--font-display); font-weight: 900; line-height: 1.1; letter-spacing: 0.12em; user-select: all; color: var(--bb-foreground); }
+.cls-big-code[data-off="true"] { color: var(--bb-muted-foreground); text-decoration: line-through; text-decoration-thickness: 3px; }
+.cls-said:empty { display: none; }
+
+.cls-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 1.0625rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-foreground); cursor: pointer; }
+.cls-switch input { position: relative; flex: none; width: 52px; height: 32px; margin: 0; appearance: none; border: 2px solid var(--bb-border); border-radius: 999px; background: var(--bb-muted); cursor: pointer; transition: background-color 160ms var(--ease-out); }
+.cls-switch input::before { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 999px; background: var(--bb-border); transition: transform 160ms var(--ease-out); }
+.cls-switch input:checked { border-color: var(--bb-primary); background: var(--bb-primary); }
+.cls-switch input:checked::before { transform: translateX(20px); background: #ffffff; }
+.cls-switch input:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 3px; }
+
+.cls-member { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0; }
+.cls-face { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--bb-secondary); object-fit: cover; font-size: 1.125rem; font-family: var(--font-display); font-weight: 900; color: var(--bb-primary-ink); }
+.cls-role { flex: none; font-size: 0.9375rem; font-family: var(--font-display); font-weight: 700; color: var(--bb-muted-foreground); }
+.cls-you { font-family: var(--font-display); font-weight: 700; color: var(--bb-muted-foreground); }
+.btn3d--ghost.cls-leave { align-self: center; --b3-ink: var(--bb-destructive); }
+
+.cls-field { display: flex; flex-direction: column; gap: 6px; }
+.cls-field > span { font-size: 1rem; font-family: var(--font-display); font-weight: 800; color: var(--bb-foreground); }
+.cls-field input { min-height: 52px; padding: 0 14px; border: 2px solid var(--bb-input); border-radius: 14px; background: var(--bb-card); font-family: var(--font-sans); font-size: 1.0625rem; color: var(--bb-foreground); }
+.cls-field input::placeholder { color: var(--bb-muted-foreground); opacity: 0.8; }
+.cls-field input:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+
+.cls-loading { display: flex; flex-direction: column; gap: 14px; }
+.cls-loading > span:not(.sr-only) { height: 72px; border-radius: 22px; background: var(--bb-muted); }
+.cls-loading > span:nth-child(2) { height: 40px; width: 60%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cls-switch input, .cls-switch input::before { transition: none; }
+}
+html[data-motion="reduced"] .cls-switch input, html[data-motion="reduced"] .cls-switch input::before { transition: none; }
