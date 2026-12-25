@@ -3,6 +3,7 @@ import { CalendarCheck, ChevronLeft, Timer, TriangleAlert } from "lucide-react";
 import { CourseCalendar, type CourseDate, type ScheduleItem } from "@/components/ui/event-manager";
 import { BookingSheet, type SheetState } from "@/components/BookingSheet";
 import { Loader } from "@/components/ui/loader";
+import { StudyPlanner } from "@/components/study/StudyPlanner";
 import { SyllabusImportTicket } from "@/components/ui/syllabus-import-ticket";
 import { StaffSignInNotice } from "@/components/ui/staff-signin-notice";
 import { PageHeader } from "@/components/ui/page-header";
@@ -325,18 +326,23 @@ export default function SchedulePage() {
           {datesLoading && showDates ? (
             <CalendarSkeleton />
           ) : (
-          <CourseCalendar
-            dates={showDates ? dates : []}
-            items={items}
-            onOpenItem={openItem}
-            showMine={canBook}
-            canEdit={isStaff}
-            onCreate={(d) => void saveDate({ ...d, id: "" })}
-            onUpdate={(id, d) => void saveDate({ ...d, id })}
-            onDelete={(id) => void removeDate(id)}
-            dayDock={dayDock}
-            onPickDay={() => setDayOpen(true)}
-          />
+            <StudyPlanner courseDates={showDates ? dates : []}>
+              {(study) => (
+                <CourseCalendar
+                  dates={showDates ? dates : []}
+                  items={items}
+                  onOpenItem={openItem}
+                  showMine={canBook}
+                  canEdit={isStaff}
+                  onCreate={(d) => void saveDate({ ...d, id: "" })}
+                  onUpdate={(id, d) => void saveDate({ ...d, id })}
+                  onDelete={(id) => void removeDate(id)}
+                  dayDock={dayDock}
+                  onPickDay={() => setDayOpen(true)}
+                  study={study}
+                />
+              )}
+            </StudyPlanner>
           )}
         </section>
 
@@ -393,6 +399,11 @@ export default function SchedulePage() {
   );
 }
 
+/** The browser's own words for "no connection" mean nothing to a student, and differ by browser. */
+export function plainError(error: string): string {
+  return /failed to fetch|networkerror|load failed/i.test(error) ? "We can't reach the course calendar right now. Check your connection and try again." : error;
+}
+
 function StatusLine({
   error,
   saving,
@@ -406,7 +417,7 @@ function StatusLine({
     return (
       <p role="alert" className="mt-3 flex items-start gap-2 rounded-xl bg-[var(--bb-warn-wash)] px-3 py-2 text-sm font-semibold text-[var(--bb-warn-ink)]">
         <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
-        {error}
+        {plainError(error)}
       </p>
     );
   if (notice)

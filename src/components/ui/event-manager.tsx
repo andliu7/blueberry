@@ -11,6 +11,7 @@ import {
   Clock,
   FileText,
   FlaskConical,
+  ListTodo,
   PencilLine,
   Plus,
   Search,
@@ -49,6 +50,9 @@ import {
   nothingLine,
 } from "@/lib/calendarCells";
 import { plural } from "@/lib/helpers";
+import { isoOf } from "@/lib/studyPlan/plan";
+import { DRAG_TYPE, ExamFlag, StudyCell, StudyColumn, StudyRows, WeekStrip, type StudyLayer } from "@/components/study/StudyLayer";
+import { useSlide } from "@/components/study/useSlide";
 
 /**
  * The course calendar: what is due, what is examined, and when.
@@ -123,7 +127,7 @@ const isScheduleKind = (k: CalendarKind): k is ScheduleKind => k === "open-slot"
  * word, the chip text is the same dark ink on every kind, and on a phone a
  * deadline's bar is hollow where the others are filled.
  */
-export type Category = "exam" | "due" | "class" | "hours" | "mine";
+export type Category = "exam" | "due" | "class" | "hours" | "mine" | "study";
 
 const KINDS: Record<CalendarKind, { label: string; Icon: typeof AlertTriangle; cat: Category }> = {
   exam: { label: "Exam", Icon: AlertTriangle, cat: "exam" },
@@ -153,6 +157,8 @@ const CATEGORIES: { id: Category; label: string; kinds: CalendarKind[]; Icon: ty
   { id: "hours", label: "Office hours", kinds: ["office-hours", "open-slot"], Icon: Clock },
   { id: "mine", label: "My sessions", kinds: ["my-session"], Icon: CalendarCheck },
 ];
+/** A sixth chip, only while a study plan is drawn on the calendar. */
+const STUDY_CATEGORY = { id: "study" as const, label: "Study plan", kinds: [] as CalendarKind[], Icon: ListTodo };
 const DAY_MS = 86_400_000;
 
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -225,6 +231,8 @@ export interface CourseCalendarProps {
   dayDock?: HTMLElement | null;
   /** Called when a day is pressed, so the page can show `dayDock`. */
   onPickDay?: (day: Date) => void;
+  /** The student's study plan, drawn as one more layer. Null or absent: no plan, or it is hidden. */
+  study?: StudyLayer | null;
   className?: string;
 }
 
@@ -247,9 +255,14 @@ export function CourseCalendar({
   defaultView = "month",
   dayDock = null,
   onPickDay,
+  study = null,
   className,
 }: CourseCalendarProps) {
-  const [view, setView] = useState<View>(defaultView);
+  const narrow = useMedia(NARROW);
+  // Null until the student picks a view. A phone with a study plan opens on the
+  // week strip, because a month of assignments does not fit 390px.
+  const [pickedView, setView] = useState<View | null>(null);
+  const view = pickedView ?? (study !== null && narrow ? "week" : defaultView);
   const [anchor, setAnchor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
   const [query, setQuery] = useState("");
@@ -265,7 +278,7 @@ export function CourseCalendar({
   const gridRef = useRef<HTMLDivElement>(null);
   const dayListRef = useRef<HTMLElement>(null);
   // From 1024px the day's list goes into the page's side column, if it gave one.
-  const docked = useWide() && dayDock !== null;
+  const docked = useMedia(WIDE) && dayDock !== null;
 
   /**
    * How many chip rows a month cell holds, measured rather than assumed, so a
@@ -274,7 +287,12 @@ export function CourseCalendar({
    * the only thing the cells read. Where there is no ResizeObserver (tests),
    * the design height stands in.
    */
-  const [capacity, setCapacity] = useState(() => chipCapacity(CELL_ROW_PX));
+  const [measured, setCapacity] = useState(() => chipCapacity(CELL_ROW_PX));
+  // With a study plan the rows grow to fit it, so a cell's height says nothing about its room.
+  const capacity = study === null ? measured : chipCapacity(CELL_ROW_PX);
+  useSlide(gridRef, study?.slideKey);
+  /** The day a dragged study item is over, as "YYYY-MM-DD". */
+  const [dropDay, setDropDay] = useState<string | null>(null);
   useEffect(() => {
     const cell = gridRef.current?.firstElementChild;
     if (!cell || typeof ResizeObserver === "undefined") return;
@@ -288,7 +306,7 @@ export function CourseCalendar({
     const shown = new Set(CATEGORIES.filter((c) => cats.includes(c.id)).flatMap((c) => c.kinds));
     return [...dates, ...scheduleItems]
       .filter((d: Item) => {
-        if (shown.size > 0 && !shown.has(d.kind)) return false;
+        if (cats.length > 0 && !shown.has(d.kind)) return false;
         if (!q) return true;
         return (
           d.title.toLowerCase().includes(q) ||
@@ -310,10 +328,36 @@ export function CourseCalendar({
     return map;
   }, [filtered]);
 
+  /** The study items on show, by day: the same search and chips as everything else. */
+  const studyByDay = useMemo(() => {
+    const map = new Map<string, StudyLayer["items"][number][]>();
+    if (study === null || (cats.length > 0 && !cats.includes("study"))) return map;
+    const q = query.trim().toLowerCase();
+    for (const item of study.items) {
+      if (q && !item.title.toLowerCase().includes(q)) continue;
+      const list = map.get(item.date);
+      if (list) list.push(item);
+      else map.set(item.date, [item]);
+    }
+    return map;
+  }, [study, cats, query]);
+  const studyOn = (day: Date) => studyByDay.get(isoOf(day)) ?? [];
+
   const agenda = useMemo(() => {
     const today = startOfDay(new Date()).getTime();
     return showPast ? filtered : filtered.filter((d) => startOfDay(d.start).getTime() >= today);
   }, [filtered, showPast]);
+
+  /** The list view's days: every day with a course date, a session or a study item. */
+  const agendaDays = (() => {
+    const days = new Map<number, Item[]>(groupByDay(agenda));
+    const today = isoOf(new Date());
+    for (const iso of studyByDay.keys()) {
+      const key = startOfDay(new Date(`${iso}T12:00`)).getTime();
+      if ((showPast || iso >= today) && !days.has(key)) days.set(key, []);
+    }
+    return [...days.entries()].sort((a, b) => a[0] - b[0]);
+  })();
 
   const selectedDayDates = byDay.get(selectedDay.getTime()) ?? [];
   const filtersActive = cats.length > 0 || query.trim() !== "";
@@ -459,7 +503,7 @@ export function CourseCalendar({
       >
         <Search className="size-4" />
       </IconButton>
-      {CATEGORIES.filter((c) => showMine || c.id !== "mine").map((c) => {
+      {[...CATEGORIES.filter((c) => showMine || c.id !== "mine"), ...(study === null ? [] : [STUDY_CATEGORY])].map((c) => {
         const on = cats.includes(c.id);
         return (
           <button
@@ -478,7 +522,13 @@ export function CourseCalendar({
                 : "bg-card text-[var(--site-quiet)] ring-[var(--site-border)] hover:bg-[var(--bb-wash)]",
             )}
           >
-            <c.Icon aria-hidden data-cat={c.id} className="sch-mark size-4" strokeWidth={2.5} />
+            <c.Icon
+              aria-hidden
+              data-cat={c.id === "study" ? undefined : c.id}
+              data-study={c.id === "study" ? "lesson" : undefined}
+              className={cn(c.id === "study" ? "study-mark" : "sch-mark", "size-4")}
+              strokeWidth={2.5}
+            />
             {c.label}
           </button>
         );
@@ -514,19 +564,35 @@ export function CourseCalendar({
           month: "long",
         })}
       </h3>
-      {selectedDayDates.length === 0 ? (
-        <Empty>Nothing scheduled.</Empty>
+      {study?.exam?.date === isoOf(selectedDay) && (
+        <div className="mb-2">
+          <ExamFlag title={study.exam.title} />
+        </div>
+      )}
+      {selectedDayDates.length === 0 && studyOn(selectedDay).length === 0 ? (
+        <Empty>{study?.isOff(isoOf(selectedDay)) ? "A day off. Enjoy it." : "Nothing scheduled."}</Empty>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {selectedDayDates.map((item) => (
-            <DateRow
-              key={item.id}
-              item={item}
-              openable={isOpenable(item)}
-              onOpen={() => openItem(item)}
-            />
-          ))}
-        </ul>
+        <div className="flex flex-col gap-2">
+          {selectedDayDates.length > 0 && (
+            <ul className="flex flex-col gap-2">
+              {selectedDayDates.map((item) => (
+                <DateRow
+                  key={item.id}
+                  item={item}
+                  openable={isOpenable(item)}
+                  onOpen={() => openItem(item)}
+                />
+              ))}
+            </ul>
+          )}
+          {study !== null && <StudyRows items={studyOn(selectedDay)} layer={study} />}
+        </div>
+      )}
+      {study !== null && study.canAdd(isoOf(selectedDay)) && (
+        <button type="button" className="sch-ghost mt-3" onClick={() => study.onAdd(isoOf(selectedDay))}>
+          <Plus aria-hidden className="size-4" />
+          Add your own
+        </button>
       )}
     </section>
   );
@@ -651,7 +717,10 @@ export function CourseCalendar({
             <div
               ref={gridRef}
               onKeyDown={onGridKeyDown}
-              className="grid auto-rows-[56px] grid-cols-7 sm:auto-rows-[116px]"
+              className={cn(
+                "grid auto-rows-[56px] grid-cols-7",
+                study === null ? "sm:auto-rows-[116px]" : "sm:auto-rows-[minmax(116px,auto)]",
+              )}
             >
               {monthGrid(anchor).map((day) => {
                 const key = startOfDay(day).getTime();
@@ -669,7 +738,18 @@ export function CourseCalendar({
                 // important two first.
                 const bars = fitChips(entries.length, 3);
 
-                return (
+                const iso = isoOf(day);
+                const studied = studyOn(day);
+                // The cell's edge, ground and selected ring. With a study plan a
+                // wrapper carries them, because the plan's own buttons cannot sit
+                // inside the day's button.
+                const shell = cn(
+                  "border-b border-r border-[var(--site-hairline)] transition-colors duration-200",
+                  !inMonth && "bg-[color-mix(in_srgb,var(--site-ground)_70%,var(--card))]",
+                  isSelected && "bg-[var(--bb-wash)] shadow-[inset_0_0_0_2px_var(--site-primary)]",
+                );
+
+                const cell = (
                   <button
                     key={key}
                     type="button"
@@ -682,12 +762,11 @@ export function CourseCalendar({
                       weekday: "long",
                       day: "numeric",
                       month: "long",
-                    })}, ${items.length === 0 ? "nothing scheduled" : `${items.length} scheduled`}`}
+                    })}, ${items.length === 0 ? "nothing scheduled" : `${items.length} scheduled`}${studied.length > 0 ? `, ${studied.length} on your study plan` : ""}`}
                     className={cn(
-                      "sch-cell flex min-h-0 min-w-0 cursor-pointer flex-col gap-0.5 overflow-hidden border-b border-r border-[var(--site-hairline)] p-1 text-left transition-colors duration-200",
-                      !inMonth && "bg-[color-mix(in_srgb,var(--site-ground)_70%,var(--card))]",
-                      isSelected && "bg-[var(--bb-wash)] shadow-[inset_0_0_0_2px_var(--site-primary)]",
-                      !isSelected && "hover:bg-[var(--bb-wash)]",
+                      "sch-cell flex min-h-0 min-w-0 cursor-pointer flex-col gap-0.5 overflow-hidden p-1 text-left",
+                      study === null && shell,
+                      study === null && !isSelected && "hover:bg-[var(--bb-wash)]",
                     )}
                   >
                     <span
@@ -745,6 +824,39 @@ export function CourseCalendar({
                     </span>
                   </button>
                 );
+                if (study === null) return cell;
+                return (
+                  <div
+                    key={key}
+                    data-off={study.isOff(iso) || undefined}
+                    data-drop={dropDay === iso || undefined}
+                    className={cn("study-cell relative flex min-w-0 flex-col", shell)}
+                    // The rest of the cell picks the day too. The keyboard has the day's own button.
+                    onClick={(e) => e.target === e.currentTarget && pickDay(day, 0)}
+                    // A browser only drops where both entering and staying were accepted.
+                    onDragEnter={(e) => {
+                      if (e.dataTransfer.types.includes(DRAG_TYPE)) e.preventDefault();
+                    }}
+                    onDragOver={(e) => {
+                      if (!e.dataTransfer.types.includes(DRAG_TYPE)) return;
+                      e.preventDefault();
+                      setDropDay(iso);
+                    }}
+                    onDragLeave={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropDay(null);
+                    }}
+                    onDrop={(e) => {
+                      const id = e.dataTransfer.getData(DRAG_TYPE);
+                      setDropDay(null);
+                      if (!id) return;
+                      e.preventDefault();
+                      study.onMove(id, iso);
+                    }}
+                  >
+                    {cell}
+                    <StudyCell iso={iso} items={studied} layer={study} onMore={() => pickDay(day, 1)} />
+                  </div>
+                );
               })}
             </div>
           </div>
@@ -753,22 +865,35 @@ export function CourseCalendar({
 
           {!docked && daySection}
         </>
+      ) : view === "week" && study !== null && narrow ? (
+        <>
+          <WeekStrip
+            days={weekDays}
+            selected={isoOf(selectedDay)}
+            layer={{ ...study, items: [...studyByDay.values()].flat() }}
+            dated={(day) => (byDay.get(startOfDay(day).getTime()) ?? []).length}
+            onPick={(day) => pickDay(day, 0)}
+          />
+          {daySection}
+        </>
       ) : view === "week" ? (
         <WeekView
           days={weekDays}
           byDay={byDay}
           isOpenable={isOpenable}
           onOpen={openItem}
+          study={study}
+          studyOn={studyOn}
         />
       ) : (
         <section>
-          {agenda.length === 0 ? (
+          {agendaDays.length === 0 ? (
             <Empty>
               {filtersActive ? "Nothing matches those filters." : "Nothing coming up."}
             </Empty>
           ) : (
             <ul className="flex flex-col gap-4">
-              {groupByDay(agenda).map(([key, items]) => (
+              {agendaDays.map(([key, items]) => (
                 <li key={key}>
                   <h3 className="mb-2 text-sm font-semibold text-[var(--bb-deep)]">
                     {new Date(key).toLocaleDateString(undefined, {
@@ -787,6 +912,11 @@ export function CourseCalendar({
                       />
                     ))}
                   </ul>
+                  {study !== null && (
+                    <div className={cn(items.length > 0 && "mt-2")}>
+                      <StudyRows items={studyOn(new Date(key))} layer={study} />
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -881,14 +1011,18 @@ function WeekView({
   byDay,
   isOpenable,
   onOpen,
+  study,
+  studyOn,
 }: {
   days: Date[];
   byDay: Map<number, Item[]>;
   isOpenable: (item: Item) => boolean;
   onOpen: (item: Item) => void;
+  study: StudyLayer | null;
+  studyOn: (day: Date) => StudyLayer["items"];
 }) {
   const listFor = (d: Date) => byDay.get(startOfDay(d).getTime()) ?? [];
-  const empty = days.every((d) => listFor(d).length === 0);
+  const empty = days.every((d) => listFor(d).length === 0 && studyOn(d).length === 0);
   const items = (list: Item[]) =>
     list.map((item) =>
       item.kind === "open-slot" ? (
@@ -951,6 +1085,7 @@ function WeekView({
             >
               <DayHeading day={d} big />
               {items(listFor(d))}
+              {study !== null && <StudyColumn items={studyOn(d)} layer={study} />}
             </section>
           ))}
         </div>
@@ -1251,21 +1386,23 @@ function ViewTab({
 }
 
 /**
- * True from 1024px (the page's two-column layout). `useSyncExternalStore` is
+ * Whether a media query holds (WIDE is the page's two-column layout). `useSyncExternalStore` is
  * React's hook for reading a value that lives outside React, here the
  * browser's media query, and re-rendering when it changes. No matchMedia
  * (jsdom) reads as a phone.
  */
 const WIDE = "(min-width: 1024px)";
-function useWide() {
+/** Below 640px, where the month's cells hold bars and not chips. */
+const NARROW = "(max-width: 639.98px)";
+function useMedia(query: string) {
   return useSyncExternalStore(
     (onChange) => {
       if (typeof window.matchMedia !== "function") return () => {};
-      const mq = window.matchMedia(WIDE);
+      const mq = window.matchMedia(query);
       mq.addEventListener("change", onChange);
       return () => mq.removeEventListener("change", onChange);
     },
-    () => typeof window.matchMedia === "function" && window.matchMedia(WIDE).matches,
+    () => typeof window.matchMedia === "function" && window.matchMedia(query).matches,
     () => false,
   );
 }
