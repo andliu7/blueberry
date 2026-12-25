@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* A stale full copy of the project some machines have. Scanning it doubled the wait on every dev reload. */
+@source not "../.ship-check";
 
 /* Real webfonts, self-hosted from node_modules. No CDN, no external request, no
    JS, and they work offline.
