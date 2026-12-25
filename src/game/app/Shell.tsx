@@ -79,7 +79,7 @@ import { PullToSearch } from "./ui/PullToSearch";
 import { isFlagOn } from "./flags";
 import { TabSkeleton, skeletonVariantFor } from "./ui/Skeleton";
 import { BootReady } from "./Loader";
-import { BrandMark } from "./ui/BrandMark";
+import { BrandLink } from "./ui/BrandLink";
 import { useReducedMotion } from "./hooks";
 import { CourseChip } from "./ui/CourseChip";
 import { Hud } from "./ui/Hud";
@@ -451,7 +451,9 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
             also be a link to the home or the website, for now while it's on
             the website"). It goes to #/, the site's home, a destination nothing
             else on the rail offers, so the round two objection below (two
-            adjacent controls for one place) does not apply to it.
+            adjacent controls for one place) does not apply to it. In the
+            phone app a tap goes to the Path instead, and it asks first when
+            something would be lost (owner, 24 Dec; app/brandLeave.ts).
 
             Earlier history: round two demoted it from a link to a label. It used to be an anchor to #/pathway, which
             is exactly where the Path tab immediately below it goes: two
@@ -482,9 +484,7 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
             without spending the character, and the character is then worth
             something when it appears. Same argument as rule 3, where the bar's
             nodes are fake extrusions and ours are outlines. */}
-        <a href="#/" className="tabbar-brand" aria-label="Blueberry website" title="Back to the Blueberry website">
-          <BrandMark />
-        </a>
+        <BrandLink inCards={immersive} />
         {/* On a computer or an iPad: the rail in its grouped order
             (app/railOrder.ts), then Settings at the bottom. On a phone: the
             five bar items in the bar's own order, then the rail-only items,

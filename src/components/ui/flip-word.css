@@ -1,0 +1,46 @@
+/*
+ * One word that rolls, letter by letter, to another (flip-word.tsx). The link
+ * around it wears `flip-host`; hover or keyboard focus on that link starts it,
+ * and letting go rolls it back. Both words share one grid cell, so the box is
+ * always as wide as the wider word and nothing beside it moves.
+ */
+.flip-word {
+  display: inline-grid;
+  vertical-align: bottom;
+  /* The clip is what hides the word that is waiting. The padding keeps the
+     tail and the right edge of a "y" inside it; the margin gives that space back. */
+  overflow: hidden;
+  padding: 0 0.08em 0.24em 0;
+  margin: 0 -0.08em -0.24em 0;
+  line-height: 1;
+}
+.flip-word__side {
+  grid-area: 1 / 1;
+  white-space: pre;
+}
+.flip-word__letter {
+  display: inline-block;
+  white-space: pre;
+  transition: transform 500ms cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 18ms);
+}
+.flip-word__side--to .flip-word__letter {
+  transform: translateY(130%);
+}
+.flip-host:focus-visible .flip-word__side--from .flip-word__letter {
+  transform: translateY(-130%);
+}
+.flip-host:focus-visible .flip-word__side--to .flip-word__letter {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .flip-host:hover .flip-word__side--from .flip-word__letter {
+    transform: translateY(-130%);
+  }
+  .flip-host:hover .flip-word__side--to .flip-word__letter {
+    transform: none;
+  }
+}
+/* Less motion: the words still swap, with no roll. */
+html[data-motion="reduced"] .flip-word__letter {
+  transition: none;
+}
