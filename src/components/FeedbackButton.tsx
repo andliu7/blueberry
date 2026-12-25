@@ -3,8 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import { MessageSquare } from "lucide-react";
 import { FeedbackWidget } from "@/components/ui/feedback-widget";
-import { postToAppsScript } from "@/lib/appsScript";
-import { getSupabase } from "@/lib/supabase";
+import { sendFeedback } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 
 /**
@@ -12,50 +11,10 @@ import { cn } from "@/lib/utils";
  *
  * Lifted out of the study view so the hub and folder pages can carry it too.
  * It was written inline there, and copying it to two more pages would have
- * meant three places to change the endpoint or the copy.
+ * meant three places to change the endpoint or the copy. Sending is lib/feedback.ts.
+ * The panel stays open after a send: it says whether the words arrived, and
+ * closing it is the reader's move.
  */
-
-const FEEDBACK_KEY = "grignard_lcta_feedback_v1";
-
-/**
- * Keeps a local copy always, and additionally POSTs to the Apps Script backend
- * when one is configured. With no endpoint set nothing leaves the browser, so a
- * default checkout transmits nothing.
- */
-async function saveFeedback(entry: {
-  rating: "helpful" | "not-helpful";
-  comment: string;
-}) {
-  const record = { ...entry, at: new Date().toISOString() };
-
-  try {
-    const raw = localStorage.getItem(FEEDBACK_KEY);
-    const all = raw ? JSON.parse(raw) : [];
-    all.push(record);
-    localStorage.setItem(FEEDBACK_KEY, JSON.stringify(all));
-  } catch {
-    /* ignore */
-  }
-
-  // The feedback table (24 Dec) is where the owner reads it. Staff only can
-  // read it back; the sender's id is filled in by the database, not here.
-  // Failures are swallowed: the local copy above is the fallback, and a
-  // failed send should never stop the panel from closing.
-  try {
-    const supabase = await getSupabase();
-    if (supabase) {
-      await supabase.from("feedback").insert({
-        rating: entry.rating,
-        comment: entry.comment.slice(0, 2000),
-        page: location.hash.slice(0, 200) || "/",
-      });
-    }
-  } catch {
-    /* ignore */
-  }
-  // Still sent to the older Apps Script endpoint while it exists.
-  await postToAppsScript("feedback", record);
-}
 
 export function FeedbackButton({
   title = "How's this study guide?",
@@ -85,10 +44,7 @@ export function FeedbackButton({
         <FeedbackWidget
           title={title}
           placeholder={placeholder}
-          onSubmit={async (entry) => {
-            await saveFeedback(entry);
-            setOpen(false);
-          }}
+          onSubmit={sendFeedback}
           onClose={() => setOpen(false)}
         />
       )}
@@ -127,19 +83,7 @@ export function FeedbackButton({
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <FeedbackWidget
-            title={title}
-            placeholder={placeholder}
-            onSubmit={async (entry) => {
-              await saveFeedback(entry);
-              setOpen(false);
-            }}
-            onClose={() => setOpen(false)}
-          />
-        )}
-      </AnimatePresence>
+      {panel}
     </>
   );
 }

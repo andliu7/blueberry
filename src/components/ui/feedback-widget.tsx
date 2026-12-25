@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ThumbsUp, ThumbsDown, X, Loader2 } from "lucide-react";
+import { Check, ThumbsUp, ThumbsDown, X, Loader2 } from "lucide-react";
+import { FEEDBACK_MAX, type FeedbackEntry } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,10 +18,8 @@ import { cn } from "@/lib/utils";
 export interface FeedbackWidgetProps {
   title?: string;
   placeholder?: string;
-  onSubmit: (feedback: {
-    rating: "helpful" | "not-helpful";
-    comment: string;
-  }) => Promise<void>;
+  /** Resolves true only when the feedback really arrived. */
+  onSubmit: (feedback: FeedbackEntry) => Promise<boolean>;
   onClose: () => void;
   submitText?: string;
   cancelText?: string;
@@ -49,7 +48,7 @@ const textAreaVariants = {
 };
 
 const baseBtn =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-3 h-9 text-sm font-semibold cursor-pointer outline-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#7992df]";
+  "inline-flex items-center justify-center gap-2 rounded-lg px-3 h-11 text-sm font-semibold cursor-pointer outline-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#7992df]";
 
 export const FeedbackWidget = ({
   title = "Help us improve",
@@ -62,6 +61,13 @@ export const FeedbackWidget = ({
   const [rating, setRating] = useState<"helpful" | "not-helpful" | null>(null);
   const [comment, setComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [outcome, setOutcome] = useState<"sent" | "failed" | null>(null);
+
+  // The button that was pressed is gone once it is sent, so the keyboard moves to Done.
+  const doneRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (outcome === "sent") doneRef.current?.focus();
+  }, [outcome]);
 
   const handleRatingClick = (selected: "helpful" | "not-helpful") => {
     setRating((current) => (current === selected ? null : selected));
@@ -70,17 +76,18 @@ export const FeedbackWidget = ({
   const handleSubmit = async () => {
     if (!rating || isSubmitting) return;
     setIsSubmitting(true);
-    try {
-      await onSubmit({ rating, comment });
-    } finally {
-      setIsSubmitting(false);
-    }
+    setOutcome(null);
+    // A failure keeps the rating and the words, so trying again is one press.
+    const arrived = await onSubmit({ rating, comment }).catch(() => false);
+    setOutcome(arrived ? "sent" : "failed");
+    setIsSubmitting(false);
   };
 
   const choice = (value: "helpful" | "not-helpful", icon: React.ReactNode, label: string) => (
     <button
       type="button"
       onClick={() => handleRatingClick(value)}
+      disabled={isSubmitting}
       aria-pressed={rating === value}
       className={cn(
         baseBtn,
@@ -113,12 +120,28 @@ export const FeedbackWidget = ({
             type="button"
             onClick={onClose}
             aria-label="Close feedback"
-            className="h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-stone-400 dark:hover:bg-stone-800 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#7992df]"
+            className="h-11 w-11 -mr-2 inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-stone-400 dark:hover:bg-stone-800 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#7992df]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
+        {outcome === "sent" ? (
+          <div className="flex items-center justify-between gap-3 p-4 pt-0">
+            <p role="status" className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-stone-200">
+              <Check aria-hidden className="h-4 w-4 shrink-0" />
+              Thanks, we got it.
+            </p>
+            <button
+              ref={doneRef}
+              type="button"
+              onClick={onClose}
+              className={cn(baseBtn, "bg-[#2742a5] text-white hover:bg-[#203789]")}
+            >
+              Done
+            </button>
+          </div>
+        ) : (
         <div className="p-4 pt-0">
           <div className="grid grid-cols-2 gap-2">
             {choice("helpful", <ThumbsUp className="h-4 w-4" />, "Helpful")}
@@ -140,12 +163,20 @@ export const FeedbackWidget = ({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   rows={3}
+                  maxLength={FEEDBACK_MAX}
+                  readOnly={isSubmitting}
                   aria-label="Feedback comment"
                   className="mt-4 flex min-h-[80px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#7992df] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500"
                 />
               </motion.div>
             )}
           </AnimatePresence>
+
+          {outcome === "failed" ? (
+            <p role="alert" className="mt-3 text-sm font-medium text-rose-700 dark:text-rose-300">
+              That could not be sent. Your words are still here, so you can try again.
+            </p>
+          ) : null}
 
           <div className="mt-4 flex justify-end gap-2">
             <button
@@ -165,11 +196,12 @@ export const FeedbackWidget = ({
                 "bg-yellow-400 text-yellow-900 hover:bg-yellow-500/90 dark:bg-yellow-500 dark:text-yellow-950 dark:hover:bg-yellow-500/90",
               )}
             >
-              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              {submitText}
+              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : null}
+              {isSubmitting ? "Sending" : outcome === "failed" ? "Try again" : submitText}
             </button>
           </div>
         </div>
+        )}
       </div>
     </motion.div>
   );

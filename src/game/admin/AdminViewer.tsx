@@ -27,6 +27,7 @@
  *   home       the admin home          tasks      the task board
  *   settings   admin settings          stats      the learner boards
  *   activity   the activity view       bloom      the mascot gallery
+ *   feedback   what people sent from "Send feedback"
  *   lessons    the lessons list        any other  that lesson's slides
  *   (nothing)  sends you to home
  */
@@ -52,6 +53,8 @@ export type ViewMode = "admin" | "student";
 // The activity view (#/app/admin/activity) reads Supabase, so it is its own
 // lazy chunk: opening a lesson here never downloads it.
 const AdminActivity = lazy(() => import("./AdminActivity"));
+// What people wrote in "Send feedback" (#/app/admin/feedback), lazy for the same reason.
+const AdminFeedback = lazy(() => import("./AdminFeedback"));
 // The two statistics boards (#/app/admin/stats), lazy for the same reason.
 const BoardsPage = lazy(() => import("./BoardsPage"));
 // The admin home (#/app/admin/home): the page the owner lands on.
@@ -775,6 +778,8 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
         page("stats", "Loading the boards...", <BoardsPage />)
       ) : node === "activity" ? (
         page("activity", "Loading activity...", <AdminActivity />)
+      ) : node === "feedback" ? (
+        page("feedback", "Loading feedback...", <AdminFeedback />)
       ) : node === "bloom" ? (
         page(
           "bloom",

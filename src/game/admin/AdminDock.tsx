@@ -15,7 +15,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Activity, BookOpen, ExternalLink, Flower2, Home, ListChecks, Moon, MoreHorizontal, Settings, Sun, Users } from "lucide-react";
+import { Activity, BookOpen, ExternalLink, Flower2, Home, ListChecks, MessageSquare, Moon, MoreHorizontal, Settings, Sun, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import { hrefForAdmin, hrefForTab } from "../app/routes";
@@ -40,6 +40,7 @@ export const DOCK_MAIN: readonly DockItem[] = [
 /** The links inside the More sheet. The last one leaves the admin and opens the student app. */
 export const DOCK_MORE: readonly DockItem[] = [
   { id: "activity", label: "Activity", href: hrefForAdmin("activity"), Icon: Activity },
+  { id: "feedback", label: "Feedback", href: hrefForAdmin("feedback"), Icon: MessageSquare },
   { id: "bloom", label: "Bloom", href: hrefForAdmin("bloom"), Icon: Flower2 },
   { id: "settings", label: "Settings", href: hrefForAdmin("settings"), Icon: Settings },
   { id: "app", label: "Open the app", href: hrefForTab("pathway"), Icon: ExternalLink },

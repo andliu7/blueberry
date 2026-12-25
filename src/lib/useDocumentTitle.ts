@@ -52,6 +52,7 @@ const TITLES: Record<string, string> = {
   "app/admin/tasks": "Admin Tasks",
   "app/admin/stats": "Admin Stats",
   "app/admin/activity": "Admin Activity",
+  "app/admin/feedback": "Admin Feedback",
   "app/admin/bloom": "Admin Bloom",
   "app/admin/settings": "Admin Settings",
   // Account settings (gauntlet 17 Dec, account piece), in the game and on the site.

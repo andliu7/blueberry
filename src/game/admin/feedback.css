@@ -1,0 +1,99 @@
+/*
+ * The admin feedback page (AdminFeedback.tsx). Its frame, notes and rating pill are the
+ * activity page's (activity.css); this is only the list. Game tokens, so dark mode is free.
+ */
+
+.av-page .af-refresh {
+  min-height: 44px;
+}
+.af-filter {
+  align-self: flex-start;
+}
+.af-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--bb-border);
+  border-radius: 0.875rem;
+  background: var(--bb-card);
+  list-style: none;
+}
+.af-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.af-item + .af-item {
+  border-top: 1px solid var(--bb-border);
+}
+.af-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-size: var(--text-scale-sm);
+}
+.af-meta time,
+.af-page {
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+}
+/* Their line breaks are kept. A very long one scrolls in place instead of burying the rest. */
+.af-comment {
+  max-width: 70ch;
+  max-height: 20rem;
+  margin: 0;
+  overflow-y: auto;
+  color: var(--bb-foreground);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.af-comment.is-blank {
+  color: var(--bb-muted-foreground);
+}
+.af-page {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.af-problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.af-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.af-foot p {
+  margin: 0;
+}
+.af-more {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 0.75rem;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.af-more:hover:not(:disabled) {
+  background: var(--bb-muted);
+}
+.af-more:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.af-more:disabled {
+  color: var(--bb-muted-foreground);
+  cursor: default;
+}

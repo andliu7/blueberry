@@ -153,6 +153,7 @@ function Icon({ name }: { name: string }) {
     clock: "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
     flag: "M6 21V4m0 0h11l-2 4 2 4H6",
     flame: "M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2 2 2 0-3-1-5 1-8z",
+    chat: "M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
     mail: "M4 6h16v12H4zM4 7l8 6 8-6",
     plus: "M12 5v14M5 12h14",
     gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4.9a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.5a7 7 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-.9a7 7 0 0 0 2 1.2L10 21h4l.5-2.5a7 7 0 0 0 2-1.2l2.4.9 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",
@@ -235,6 +236,7 @@ export function SideNav({ current = "home" }: { current?: string; onPage?: reado
     { id: "home", label: "Home", icon: "home", href: hrefForAdmin("home") },
     { id: "stats", label: "Learners", icon: "people", href: hrefForAdmin("stats") },
     { id: "activity", label: "Activity", icon: "pulse", href: hrefForAdmin("activity") },
+    { id: "feedback", label: "Feedback", icon: "chat", href: hrefForAdmin("feedback") },
     { id: "lessons", label: "Lessons", icon: "book", href: hrefForAdmin("lessons") },
     { id: "tasks", label: "Tasks", icon: "check", href: hrefForAdmin("tasks") },
   ];

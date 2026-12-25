@@ -42,7 +42,7 @@ describe("admin navigation", () => {
 
   it("mounts every sidebar page inside the shell that holds Home", () => {
     const viewer = read("../admin/AdminViewer.tsx");
-    for (const node of ["stats", "activity", "bloom", "lessons", "settings"]) {
+    for (const node of ["stats", "activity", "feedback", "bloom", "lessons", "settings"]) {
       expect(viewer).toMatch(new RegExp(`page\\(\\s*"${node}",`));
     }
   });

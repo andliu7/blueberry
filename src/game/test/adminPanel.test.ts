@@ -124,7 +124,7 @@ describe("the admin side panel", () => {
   });
 
   it("links every page of the full admin board, which stays at its own address", () => {
-    expect(PANEL_PAGES.map((p) => p.id)).toEqual(["home", "stats", "activity", "lessons", "tasks", "bloom", "settings"]);
+    expect(PANEL_PAGES.map((p) => p.id)).toEqual(["home", "stats", "activity", "feedback", "lessons", "tasks", "bloom", "settings"]);
     for (const p of PANEL_PAGES) expect(parseHash(hrefForAdmin(p.id))).toEqual({ kind: "admin", node: p.id });
     const html = renderToStaticMarkup(createElement(AdminPanel, { route: parseHash("#/app/pathway"), defaultOpen: true }));
     for (const p of PANEL_PAGES) expect(html).toContain(`href="${hrefForAdmin(p.id)}"`);

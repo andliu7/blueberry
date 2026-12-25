@@ -201,7 +201,7 @@ const SIGN_IN_COPY: Record<FailReason | "checking", { title: string; body: strin
  * place of the whole grid, like Stripe's empty lists. It names the cause, carries one
  * filled action, and lists what the page shows once it can read. No figure, no dash.
  */
-export function SignInState({ reason, onRetry, title, preview }: { reason: FailReason | "ok" | null | undefined; onRetry?: () => void; title?: string; preview: readonly PreviewLine[] }) {
+export function SignInState({ reason, onRetry, title, body, preview }: { reason: FailReason | "ok" | null | undefined; onRetry?: () => void; title?: string; /** Words of the page's own for the signed-out line. */ body?: string; preview: readonly PreviewLine[] }) {
   const key: FailReason | "checking" = reason == null || reason === "ok" ? "checking" : reason;
   const c = SIGN_IN_COPY[key];
   const heading = key === "signed-out" && title ? title : c.title;
@@ -216,7 +216,7 @@ export function SignInState({ reason, onRetry, title, preview }: { reason: FailR
       <h2 id="ah-signin-h" className="ah-signin__title">
         {heading}
       </h2>
-      <p className="ah-signin__body">{c.body}</p>
+      <p className="ah-signin__body">{key === "signed-out" && body ? body : c.body}</p>
       {c.action === "account" ? (
         <a className="ah-primary ah-signin__act" href={hrefForSettingsFromAdmin()}>
           {c.label}
