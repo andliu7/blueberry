@@ -177,6 +177,7 @@ function PokeCard({ reduced }: { readonly reduced: boolean }) {
               data-poke={size}
               aria-label="Bloom. Tap to poke"
               {...which.pokeHandlers}
+              data-own-tap=""
               onClick={tell(which)}
               className="grid min-h-11 min-w-11 place-items-end justify-items-center rounded-full bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
               style={{ touchAction: "manipulation" }}

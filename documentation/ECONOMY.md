@@ -127,10 +127,11 @@ Scale unchanged from v1. Every diamond still traces to a learning event.
 
 | Event | Diamonds | Why this and not more |
 |---|---|---|
-| Node first-clear, spine or branch | 10 | The core loop. Once per node forever, so grinding earns nothing |
+| Node first-clear, spine or branch | 10 | The core loop. Once per node forever |
+| Replay of a cleared lesson | 2 | Owner 2026-12-25, "always reward" (was 0). Every replay, not quizzes or review drills, which have their own rows. A replay costs 3 charge to enter and shop items cost 50 to 300, so it cannot be farmed. `DIAMONDS_REPLAY` |
 | Spine node bonus | +5 | The spine is the course; the map's classification does the weighting |
 | Sequence completed in one sitting | +5 per step past the first | Endurance is the exam skill |
-| Flawless clear | +5 | Visible before starting, never shamed after |
+| Flawless clear | +5 | Once per node: on the first clear when it is flawless, otherwise on the first flawless replay (owner 2026-12-25) |
 | Resonance find | 8 | Hunting supplements, never replaces |
 | Unit cleared | 50 + unit badge | The big celebratory moment, full-bleed |
 | Boss, multistep synthesis | 200 | Gated on five units. The endgame paycheck |
@@ -291,7 +292,7 @@ is the entire forgiveness budget this system can absorb. Do not add a fourth.
 
 - Every balance is a **derived column**: `f(attempt history, spend history)`. Recomputable from
   scratch. A mismatch is an incident, not a support ticket.
-- First-clear flags live server side keyed by (user, node). Replays earn zero, silently.
+- First-clear flags live server side keyed by (user, node). A replay earns the replay rate (2), and the flawless bonus once per node.
 - Charge regeneration is computed from server time on read, never accumulated by a client tick.
 - Streak days are derived from attempt timestamps in the user's stored timezone, so a client clock
   cannot manufacture one.

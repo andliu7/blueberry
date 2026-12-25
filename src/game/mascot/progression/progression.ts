@@ -10,7 +10,7 @@
  * duration of its own except where it is derived from those.
  */
 
-import { CATCH, EVOLVING, LESSON_COMPLETE, LEVEL_UP, STREAK_FLAME } from "../bloomMotion";
+import { EVOLVING, LESSON_COMPLETE, LEVEL_UP, STREAK_FLAME } from "../bloomMotion";
 
 /* ------------------------------------------------------------- the streak -- */
 
@@ -55,50 +55,12 @@ export function levelUpBeats(): { readonly growAt: number; readonly badgeAt: num
   return { growAt, badgeAt, doneAt };
 }
 
-/* ---------------------------------------------------------- diamond catch -- */
-
-/** When the diamond's beats land, in ms after the catch starts. */
-export interface CatchBeats {
-  /** The diamond leaves the top: Bloom goes wide eyed. */
-  readonly fallAt: number;
-  /** The diamond lands on Bloom's head: Bloom hops. */
-  readonly landAt: number;
-  /** It leaves the head for the counter. */
-  readonly flyAt: number;
-  /** It reaches the counter, which starts counting up. */
-  readonly arriveAt: number;
-}
-
-export function catchBeats(startMs = 0): CatchBeats {
-  const fallAt = startMs + CATCH.hangMs;
-  const landAt = fallAt + CATCH.fallMs;
-  const flyAt = landAt + CATCH.restMs;
-  return { fallAt, landAt, flyAt, arriveAt: flyAt + CATCH.flyMs };
-}
-
 /* -------------------------------------------------------- lesson complete -- */
 
-/**
- * When the i-th summary line reveals, in ms from the screen opening. The
- * headline is line 0 and lands at headlineAtMs; the stats follow from
- * statsFromMs, one stagger apart. Nothing waits past CONTINUE's 1500ms: a long
- * summary reveals its tail at the cap rather than holding the screen.
- */
-export function lessonRevealAt(index: number): number {
-  if (index <= 0) return LESSON_COMPLETE.headlineAtMs;
-  const at = LESSON_COMPLETE.statsFromMs + (index - 1) * LESSON_COMPLETE.statsStaggerMs;
-  return Math.min(LESSON_COMPLETE.continueLiveByMs, at);
+/** When the i-th stat tile pops in, in ms from the screen opening. */
+export function tileAt(index: number): number {
+  return LESSON_COMPLETE.tilesFromMs + Math.max(0, index) * LESSON_COMPLETE.tileStaggerMs;
 }
-
-/**
- * When the lesson-complete diamond catch starts: the moment CONTINUE is live,
- * so it is a bonus that plays on a screen the student can already leave, and
- * it does not cut into the celebrate hop or the XP chip before it.
- */
-export const LESSON_CATCH_START_MS = LESSON_COMPLETE.continueLiveByMs;
-
-/** When the "+N XP" chip pops off the berry: as the celebrate hop leaves the ground. */
-export const LESSON_XP_AT_MS = LESSON_COMPLETE.entryMs + LESSON_COMPLETE.landMs + 120;
 
 /* ----------------------------------------------------------------- counts -- */
 
@@ -160,4 +122,60 @@ export function celebrationConfetti(count: number, spreadMs = 300): readonly Cel
       colour: i % CELEBRATION_COLOURS,
     };
   });
+}
+
+/** One piece of the lesson-end confetti. Positions are percents of the screen. */
+export interface PartyPiece {
+  readonly x0: number;
+  readonly y0: number;
+  /** The top of its flight. */
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+  readonly spin: number;
+  readonly delayMs: number;
+  readonly colour: number;
+  /** 0 a strip, 1 a dot, 2 a square, 3 a pair of dots (a lone pair). */
+  readonly shape: number;
+}
+
+export const PARTY_COLOURS = 6;
+
+/**
+ * The lesson-end confetti, in waves: a burst out from Bloom as he lands, two
+ * cannons from the sides as the tiles arrive and, for a perfect score only, a
+ * shower from the top. The same pieces every time, so a capture repeats.
+ */
+export function partyPieces(perfect: boolean): readonly PartyPiece[] {
+  let seed = 0x2f6e2b1;
+  const roll = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const T = LESSON_COMPLETE;
+  const out: PartyPiece[] = [];
+  const push = (p: Omit<PartyPiece, "spin" | "colour" | "shape">) =>
+    out.push({ ...p, spin: Math.round((roll() - 0.5) * 1100), colour: out.length % PARTY_COLOURS, shape: Math.floor(roll() * 4) });
+  const burst = perfect ? 26 : 22;
+  for (let i = 0; i < burst; i += 1) {
+    const angle = (i / burst) * Math.PI * 2 + roll() * 0.3;
+    const reach = 26 + roll() * 26;
+    const x1 = 50 + Math.cos(angle) * reach;
+    const y1 = 22 + Math.sin(angle) * reach * 0.62 - 6;
+    push({ x0: 50, y0: 22, x1, y1, x2: x1 + (roll() - 0.5) * 8, y2: y1 + 24 + roll() * 22, delayMs: T.burstAtMs + Math.round(roll() * 60) });
+  }
+  for (let i = 0; i < 18; i += 1) {
+    const side = i % 2 === 0 ? 0 : 1;
+    const inward = 10 + roll() * 34;
+    const x1 = side === 0 ? inward : 100 - inward;
+    push({ x0: side === 0 ? -4 : 104, y0: 66, x1, y1: 8 + roll() * 34, x2: x1 + (side === 0 ? 1 : -1) * (4 + roll() * 10), y2: 62 + roll() * 24, delayMs: T.cannonsAtMs + Math.round(roll() * 180) });
+  }
+  if (perfect) {
+    for (let i = 0; i < 20; i += 1) {
+      const x = 3 + (i / 19) * 94;
+      push({ x0: x, y0: -6, x1: x + (roll() - 0.5) * 6, y1: 24 + roll() * 12, x2: x + (roll() - 0.5) * 12, y2: 74 + roll() * 20, delayMs: T.rainAtMs + Math.round(roll() * 50) });
+    }
+  }
+  return out;
 }

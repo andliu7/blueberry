@@ -120,12 +120,26 @@ export const DEFAULT_DAILY_GOAL: DailyGoalTier = "regular";
 
 /* ------------------------------------------------------------ DIAMONDS ---- */
 
-/** Node first clear, spine or branch. Once per node forever, so grinding earns nothing. */
+/** Node first clear, spine or branch. Once per node forever. A replay pays DIAMONDS_REPLAY instead. */
 export const DIAMONDS_NODE_FIRST_CLEAR = 10;
 /** The spine is the course; the map's classification does the weighting. */
 export const DIAMONDS_SPINE_BONUS = 5;
 export const DIAMONDS_SEQUENCE_PER_EXTRA_STEP = 5;
-/** Visible before starting, never shamed after. */
+/**
+ * A replay of a cleared lesson (any kind but a quiz or a review drill, which
+ * have their own rows). Owner, 25 Dec 2026: "always reward", finishing a lesson
+ * must never pay 0 coins. It was 0 before.
+ *
+ * It cannot be farmed: a replay costs 3 charge to enter (CHARGE_COST.concept)
+ * out of a cap of 20, and shop items cost 50 to 300, so 2 coins at a time is a
+ * thank-you and not an income. A passed Challenge still pays more (5).
+ */
+export const DIAMONDS_REPLAY = 2;
+/**
+ * No misses and no hints. Paid ONCE per node: on the first clear when that one
+ * is flawless, otherwise on the first flawless replay (owner, 25 Dec 2026), so
+ * a student who got one wrong has a real reason to come back.
+ */
 export const DIAMONDS_FLAWLESS = 5;
 /** Hunting supplements, never replaces. */
 export const DIAMONDS_RESONANCE = 8;
@@ -145,7 +159,7 @@ export const DIAMONDS_REVIEW_CLEARED = 5;
  * DECISION. ECONOMY.md has no Challenge row. The closest documented row is
  * "Review drill cleared, 12 XP and 5 diamonds, the one repeatable earner":
  * both are re-practice of cleared work, and both must pay more than a plain
- * replay (5 XP, 0 diamonds) or the harder run is a worse deal than the easy
+ * replay (5 XP, 2 diamonds) or the harder run is a worse deal than the easy
  * one. The difference that keeps it from being a farm is the entry: a review
  * drill is free, a Challenge spends the node's own charge on `node_started`,
  * so at most about six fit in a full meter. The owner sets the real numbers.

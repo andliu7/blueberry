@@ -47,6 +47,32 @@ const recorded = JSON.parse(
 // equal text means equal values down to the last digit.
 const asText = (value: unknown): string => JSON.stringify(value);
 
+/**
+ * The one rule that has changed since the recording: a lesson replay paid 0
+ * coins then, and pays 2 now, plus the 5 flawless coins once per node (owner,
+ * 25 Dec 2026). Those coins are counted here by hand, straight from the journal,
+ * and added to the recorded coin totals. Every other number must match as saved.
+ */
+function replayCoins(journal: readonly EconomyEvent[]): number {
+  const cleared = new Set<string>();
+  const flawless = new Set<string>();
+  let coins = 0;
+  for (const event of [...journal].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
+    if (event.kind !== "node_cleared" || event.nodeKind === "quiz") continue;
+    const replay = cleared.has(event.nodeId) && event.nodeKind !== "review";
+    if (replay) coins += 2;
+    if (replay && event.flawless && !flawless.has(event.nodeId)) coins += 5;
+    if (event.flawless) flawless.add(event.nodeId);
+    cleared.add(event.nodeId);
+  }
+  return coins;
+}
+
+function withReplayCoins(snapshot: unknown, coins: number): unknown {
+  const then = snapshot as { diamonds: { balance: number; earned: number; spent: number } };
+  return { ...then, diamonds: { ...then.diamonds, balance: then.diamonds.balance + coins, earned: then.diamonds.earned + coins } };
+}
+
 describe("the day walk matches the full walk it replaced", () => {
   it("covers the journals it promises to", () => {
     const names = recorded.cases.map((item) => item.name).join("\n");
@@ -59,7 +85,7 @@ describe("the day walk matches the full walk it replaced", () => {
     it(`snapshot: ${item.name}`, () => {
       const journal = recorded.journals[item.journal] as readonly EconomyEvent[];
       const snapshot = deriveEconomy(journal, item.now, item.options ?? undefined);
-      expect(asText(snapshot)).toBe(asText(item.snapshot));
+      expect(asText(snapshot)).toBe(asText(withReplayCoins(item.snapshot, replayCoins(journal))));
     });
   }
 

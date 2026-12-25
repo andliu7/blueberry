@@ -26,6 +26,7 @@ import {
   DAILY_GOAL_XP,
   DIAMONDS_BOSS,
   DIAMONDS_FLAWLESS,
+  DIAMONDS_REPLAY,
   DIAMONDS_NODE_FIRST_CLEAR,
   DIAMONDS_RESONANCE,
   DIAMONDS_REVIEW_CLEARED,
@@ -105,6 +106,7 @@ describe("the diamond table", () => {
     expect(DIAMONDS_SPINE_BONUS).toBe(5);
     expect(DIAMONDS_SEQUENCE_PER_EXTRA_STEP).toBe(5);
     expect(DIAMONDS_FLAWLESS).toBe(5);
+    expect(DIAMONDS_REPLAY).toBe(2);
     expect(DIAMONDS_RESONANCE).toBe(8);
     expect(DIAMONDS_UNIT_CLEARED).toBe(50);
     expect(DIAMONDS_BOSS).toBe(200);

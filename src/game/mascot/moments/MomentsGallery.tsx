@@ -23,6 +23,9 @@ const ChestMoment = lazy(() => import("./ChestMoment"));
 // The in-between beats (gauntlet 30 Nov, piece D): "t-all" and one chip per beat.
 const TransitionsGallery = lazy(() => import("../transitions/TransitionsGallery"));
 
+// The end of a lesson with parts, on made-up receipts.
+const WrapMoment = lazy(() => import("./WrapMoment"));
+
 const IDS = [
   "lesson",
   "perfect",
@@ -30,6 +33,10 @@ const IDS = [
   "streak",
   "chest",
   "welcome",
+  "wrapPerfect",
+  "wrapWrong",
+  "wrapTries",
+  "wrapReplay",
   "t-all",
   "t-lessonStart",
   "t-nextPart",
@@ -48,6 +55,10 @@ const CHIP: Record<MomentId, string> = {
   streak: "Streak",
   chest: "Present",
   welcome: "Welcome",
+  wrapPerfect: "Wrap: perfect",
+  wrapWrong: "Wrap: 1 wrong",
+  wrapTries: "Wrap: 2 tries",
+  wrapReplay: "Wrap: replay",
   "t-all": "In-betweens",
   "t-lessonStart": "Lesson start",
   "t-nextPart": "Next part",
@@ -115,6 +126,10 @@ export default function MomentsGallery() {
       <Suspense fallback={null}>
         {id.startsWith("t-") ? (
           <TransitionsGallery which={id === "t-all" ? "all" : (id.slice(2) as TransitionId)} reduced={reduced} run={run} />
+        ) : id === "wrapPerfect" || id === "wrapWrong" || id === "wrapTries" || id === "wrapReplay" ? (
+          <div key={key} style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column" }}>
+            <WrapMoment id={id} reducedMotion={reduced} onReplay={replay} />
+          </div>
         ) : id === "lesson" || id === "perfect" ? (
           <LessonClearedMoment
             key={key}

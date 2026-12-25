@@ -1,15 +1,13 @@
 /*
- * Bloom's progression beats: the lesson and unit celebrations, the diamond
- * catch, the XP chip and the level up with its easter egg.
+ * Bloom's progression beats: the lesson and unit celebrations and the level up
+ * with its easter egg.
  *
  * Imported only by the files in this folder, which load with the lesson,
  * exam and level-up chunks, so none of it is on the #/app first paint.
  *
  * NO TIMING LIVES HERE. Every delay and duration is written inline by the
  * component from bloomMotion.ts, and the curves are bloom-motion.css's tokens,
- * so these keyframes only say WHERE things go. A part with two beats (the
- * catch: fall, bob, fly) is nested wrappers with one animation each rather
- * than one keyframe list with percentages that would drift from the constants.
+ * so these keyframes only say WHERE things go.
  * Transform and opacity only, except the egg's silhouette filter, which is set
  * once per phase and never animated.
  *
@@ -108,39 +106,312 @@
 }
 
 /* -------------------------------------------------- lesson complete ---- */
-
+/* The hero: Bloom in a soft light, a headline, a few small tags, then
+   the stat tiles (stat-tiles.css). */
 .bloom-lc {
+  /* How far above a tile Bloom's middle sits, for the coins and stars that fly down. */
+  --fly-from: calc(var(--lc-size, 150px) / 2 + 7.5rem);
   display: flex;
   width: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  text-align: center;
 }
-/* The entry: up from below with the big overshoot, once. The berry sits above
-   the confetti, so the burst passes behind it. */
+.bloom-lc-stage {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--lc-size, 150px);
+  height: var(--lc-size, 150px);
+  line-height: 0;
+}
+/* A soft round light behind him, and one thin ring that opens out as he lands. */
+.bloom-lc-glow,
+.bloom-lc-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.bloom-lc-glow {
+  --glow: var(--bb-primary-bright);
+  width: 230%;
+  height: 230%;
+  margin: -115% 0 0 -115%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 42%, transparent) 0%,
+    color-mix(in srgb, var(--glow) 32%, transparent) 30%,
+    color-mix(in srgb, var(--glow) 15%, transparent) 58%,
+    color-mix(in srgb, var(--glow) 4%, transparent) 82%,
+    transparent 100%
+  );
+  animation: bloom-lc-glow 900ms var(--bloom-ease-out) both;
+}
+.bloom-lc[data-perfect="true"] .bloom-lc-glow {
+  --glow: var(--ic-yellow);
+}
+.bloom-lc-ring {
+  width: 200%;
+  height: 200%;
+  margin: -100% 0 0 -100%;
+  border: 3px solid var(--bb-primary-bright);
+  opacity: 0;
+  /* Held at the end only: before the landing it must not show at all. */
+  animation: bloom-lc-ring 780ms var(--bloom-ease-out) forwards;
+}
+.bloom-lc[data-perfect="true"] .bloom-lc-ring {
+  border-color: var(--ic-yellow);
+}
+.bloom-lc-shadow {
+  position: absolute;
+  left: 22%;
+  bottom: 1%;
+  width: 56%;
+  height: 8%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bb-foreground) 20%, transparent);
+  animation-name: bloom-lc-shadow;
+  animation-timing-function: var(--bloom-ease-fall);
+  animation-fill-mode: both;
+}
+/* He falls faster and faster, as a heavy thing does. The squash is Berry's own. */
 .bloom-lc-enter {
   position: relative;
   z-index: 1;
   display: block;
-  animation-name: bloom-lc-enter;
-  animation-timing-function: var(--bloom-ease-pop);
+  animation-name: bloom-lc-drop;
+  animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.5);
   animation-fill-mode: both;
 }
-@keyframes bloom-lc-enter {
+/* His drawing carries a soft shadow filter. Redrawing it as he hops stalled the graphics chip for
+   about half a second (measured 25 Dec 2026). He stands on a shadow of his own here, so it goes. */
+.bloom-lc-enter .berry-origin svg {
+  filter: none;
+}
+.bloom-lc-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--bb-primary-ink);
+}
+/* Each letter hops in, one just after the other. */
+.bloom-lc-letter {
+  display: inline-block;
+  white-space: pre;
+  animation: bloom-lc-pop 560ms linear both;
+}
+.bloom-lc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bloom-lc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ic-orange) 26%, var(--bb-card));
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: bloom-lc-pop 580ms linear both;
+}
+.bloom-lc-tag svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--ic-orange-lip);
+}
+.bloom-lc-tag[data-kind="perfect"] {
+  background: var(--ic-yellow);
+  color: #3a2500;
+}
+.bloom-lc-tag[data-kind="perfect"] svg {
+  color: #8a5200;
+}
+.bloom-lc-tag[data-kind="hint"] {
+  background: color-mix(in srgb, var(--ic-blue) 24%, var(--bb-card));
+}
+.bloom-lc-tag[data-kind="hint"] svg {
+  color: var(--ic-blue-lip);
+}
+.bloom-lc-tag[data-kind="try"] {
+  background: color-mix(in srgb, var(--progress) 38%, var(--bb-card));
+}
+.bloom-lc-tag[data-kind="try"] svg {
+  color: var(--progress-edge);
+}
+.bloom-lc-note {
+  margin: 0;
+  color: var(--bb-foreground);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Anything that only needs to arrive: the line under the tags and the page below the tiles. */
+.bloom-lc-line {
+  animation: bloom-lc-line 620ms var(--bloom-ease-out) both;
+}
+
+/* The confetti covers the screen and is clipped to it, so it can never make the page scroll. */
+.bloom-party {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bloom-party-piece {
+  --confetti: var(--ic-yellow);
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  /* Up and down is one property and sideways with the spin is another. Two plain animations on one
+     small element can run off the main thread; adding two on the same property cannot. */
+  animation-name: bloom-party-y, bloom-party-x;
+  animation-fill-mode: both;
+}
+.bloom-party-piece::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--confetti);
+}
+.bloom-party-piece[data-s="0"]::before {
+  inset: 3px -1px;
+  border-radius: 1px;
+}
+.bloom-party-piece[data-s="1"]::before {
+  border-radius: 50%;
+}
+.bloom-party-piece[data-s="3"]::before {
+  inset: 2px auto 2px -1px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 8px 0 0 var(--confetti);
+}
+.bloom-party-piece[data-c="1"] {
+  --confetti: var(--bb-primary-bright);
+}
+.bloom-party-piece[data-c="2"] {
+  --confetti: var(--progress);
+}
+.bloom-party-piece[data-c="3"] {
+  --confetti: var(--ic-red);
+}
+.bloom-party-piece[data-c="4"] {
+  --confetti: var(--ic-blue);
+}
+.bloom-party-piece[data-c="5"] {
+  --confetti: var(--ic-orange);
+}
+/* Sideways it slows down; up and down it is thrown, hangs, then falls. */
+@keyframes bloom-party-x {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    animation-timing-function: var(--bloom-ease-out);
+  }
+  45% {
+    transform: translateX(var(--x1)) rotate(calc(var(--cspin) * 0.55));
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translateX(var(--x2)) rotate(var(--cspin));
+  }
+}
+@keyframes bloom-party-y {
   0% {
     opacity: 0;
-    transform: translateY(var(--bloom-entry-from, 40%));
+    translate: 0 0;
+    animation-timing-function: var(--bloom-ease-out);
   }
-  30% {
+  3% {
+    opacity: 1;
+  }
+  45% {
+    translate: 0 var(--y1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+  }
+  78% {
     opacity: 1;
   }
   100% {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0;
+    translate: 0 var(--y2);
   }
 }
-.bloom-lc-line {
-  animation: bloom-lc-line var(--bloom-dur-base) var(--bloom-ease-out) both;
+@keyframes bloom-lc-drop {
+  0% {
+    transform: translateY(-150%) scale(0.94, 1.1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes bloom-lc-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bloom-lc-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+@keyframes bloom-lc-ring {
+  from {
+    opacity: 0.75;
+    transform: scale(0.42);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+/* The bounce is drawn as keyframes, with a plain ease on each leg. Safari on a phone runs sampled
+   springs, and curves that overshoot, on the page's own thread, where they drop frames. */
+@keyframes bloom-lc-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+    animation-timing-function: var(--bloom-ease-out);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.07);
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    transform: scale(0.98);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes bloom-lc-line {
   from {
@@ -150,182 +421,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* --------------------------------------------------------- XP chip ---- */
-
-.bloom-xp {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  z-index: 3;
-  transform: translate(-50%, -100%);
-  line-height: 1;
-  pointer-events: none;
-}
-/* The still frame: the chip stands to the berry's left, level with the
-   diamond counter on its right, rather than over the card's top edge. */
-.bloom-xp[data-reduced="true"] {
-  left: auto;
-  right: calc(100% + 8px);
-  top: 50%;
-  transform: translateY(-50%);
-}
-.bloom-xp-pop {
-  display: block;
-  animation-name: bloom-xp-pop;
-  animation-timing-function: var(--bloom-ease-out);
-  animation-fill-mode: both;
-}
-.bloom-xp-chip {
-  display: block;
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-  background: var(--ic-purple);
-  box-shadow: 0 2px 0 var(--ic-purple-lip);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 800;
-  white-space: nowrap;
-  animation-name: bloom-xp-rise;
-  animation-timing-function: var(--bloom-ease-out);
-  animation-fill-mode: both;
-}
-@keyframes bloom-xp-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes bloom-xp-rise {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(var(--bloom-xp-rise, -32px));
-  }
-}
-
-/* --------------------------------------------------- diamond catch ---- */
-/* Nested, one animation each: fly > fall > bob > the diamond. Every wrapper
-   is the berry's box, so percentages are of the berry. */
-.bloom-catch {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.bloom-catch-fly,
-.bloom-catch-fall,
-.bloom-catch-bob {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-.bloom-catch-fly {
-  animation-name: bloom-catch-fly;
-  animation-timing-function: var(--bloom-ease-out);
-  animation-fill-mode: both;
-}
-.bloom-catch-fall {
-  animation-name: bloom-catch-show, bloom-catch-fall;
-  animation-timing-function: linear, var(--bloom-ease-fall);
-  animation-fill-mode: both;
-}
-.bloom-catch-bob {
-  animation-name: bloom-catch-bob;
-  animation-timing-function: var(--bloom-ease-settle);
-  animation-fill-mode: both;
-}
-/* Resting on the head: the body's top is 17% down the box. */
-.bloom-catch-gem {
-  position: absolute;
-  left: 50%;
-  top: -12%;
-  width: max(16px, 28%);
-  height: max(16px, 28%);
-  transform: translateX(-50%);
-  filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--diamond) 45%, transparent));
-}
-@keyframes bloom-catch-show {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes bloom-catch-fall {
-  from {
-    transform: translateY(-60%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes bloom-catch-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-8%);
-  }
-}
-/* To the counter's diamond: half the box plus the gap and half the icon
-   across, half the box down. */
-@keyframes bloom-catch-fly {
-  from {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-  85% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translate(calc(50% + 17px), 50%) scale(0.5);
-  }
-}
-.bloom-catch-count {
-  position: absolute;
-  left: calc(100% + 8px);
-  top: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  color: var(--diamond);
-  font-size: 1rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  white-space: nowrap;
-  transform: translateY(-50%);
-  animation: bloom-catch-count 300ms var(--bloom-ease-pop) both;
-}
-.bloom-catch-count-gem {
-  width: 18px;
-  height: 18px;
-}
-@keyframes bloom-catch-count {
-  from {
-    opacity: 0;
-    transform: translateY(-50%) scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
   }
 }
 
@@ -553,9 +648,10 @@
    from travelling. Only a crossfade is left: none here needs one. */
 [data-reduced="true"] .bloom-lc-enter,
 [data-reduced="true"] .bloom-lc-line,
-[data-reduced="true"] .bloom-xp-pop,
-[data-reduced="true"] .bloom-xp-chip,
-[data-reduced="true"] .bloom-catch-count,
+[data-reduced="true"] .bloom-lc-glow,
+[data-reduced="true"] .bloom-lc-shadow,
+[data-reduced="true"] .bloom-lc-letter,
+[data-reduced="true"] .bloom-lc-tag,
 [data-reduced="true"] .bloom-trophy,
 [data-reduced="true"] .bloom-hat,
 .bloom-lvl[data-reduced="true"] .bloom-lvl-ring,
@@ -568,16 +664,18 @@
 }
 
 html[data-motion="reduced"] .bloom-pro-flake,
-html[data-motion="reduced"] .bloom-catch-fly,
+html[data-motion="reduced"] .bloom-party,
+html[data-motion="reduced"] .bloom-lc-ring,
 html[data-motion="reduced"] .bloom-lvl-ring,
 html[data-motion="reduced"] .bloom-lvl-flash {
   display: none;
 }
 html[data-motion="reduced"] .bloom-lc-enter,
 html[data-motion="reduced"] .bloom-lc-line,
-html[data-motion="reduced"] .bloom-xp-pop,
-html[data-motion="reduced"] .bloom-xp-chip,
-html[data-motion="reduced"] .bloom-catch-count,
+html[data-motion="reduced"] .bloom-lc-glow,
+html[data-motion="reduced"] .bloom-lc-shadow,
+html[data-motion="reduced"] .bloom-lc-letter,
+html[data-motion="reduced"] .bloom-lc-tag,
 html[data-motion="reduced"] .bloom-trophy,
 html[data-motion="reduced"] .bloom-hat {
   animation: none;
@@ -589,16 +687,18 @@ html[data-motion="reduced"] .bloom-lvl-badge-track {
 
 @media (prefers-reduced-motion: reduce) {
   .bloom-pro-flake,
-  .bloom-catch-fly,
+  .bloom-party,
+  .bloom-lc-ring,
   .bloom-lvl-ring,
   .bloom-lvl-flash {
     display: none;
   }
   .bloom-lc-enter,
   .bloom-lc-line,
-  .bloom-xp-pop,
-  .bloom-xp-chip,
-  .bloom-catch-count,
+  .bloom-lc-glow,
+  .bloom-lc-shadow,
+  .bloom-lc-letter,
+  .bloom-lc-tag,
   .bloom-trophy,
   .bloom-hat {
     animation: none;

@@ -5,7 +5,7 @@
  * face that persists: eyes, mouth, blush, where the head points. A behaviour
  * (`berryBehaviour.ts`) is a motion with a lifecycle: it starts, plays its
  * keyframes, and either loops or returns to idle. Neither of those can say
- * "the berry is charred" or "the berry is two translucent copies of itself",
+ * "the berry is charred" or "the berry is a hybrid of two copies of itself",
  * because charring is not an expression and doubling is not a pose. Those are
  * transforms of the drawing itself: a filter, a halo, a second copy, a split.
  * A state composes with any mood and any behaviour exactly the way mood and
@@ -31,7 +31,7 @@ export type BerryState =
   | "carbocation"
   /** One whole berry, jittery, one shimmering unpaired-electron dot. Radical halogenation. */
   | "radical"
-  /** Two translucent copies trading opacity, never one. Delocalization. */
+  /** One solid berry with a faint copy behind each shoulder: a hybrid and its two contributors. */
   | "resonance"
   /** Ring halo, sway forced to zero. Aromaticity and Huckel. */
   | "aromatic"
@@ -166,8 +166,8 @@ export const STATE_SHAPE: Record<BerryState, StateShape> = {
   // carries ONE shimmering dot. No split, no badge (a second dot reads as a lone pair).
   radical: { ...plain, haloKind: "unpaired", haloStrength: 0.9, jitterPx: 2.4 },
 
-  // Two copies and NEVER one: the CSS trades their opacity so at no frame is
-  // the berry a single solid drawing. That is the whole lesson.
+  // One solid berry, the hybrid, with a faint copy leaning out on each side for
+  // its contributors. He never flips between them (mascot.css).
   resonance: { ...plain, ghostCount: 2 },
 
   aromatic: { ...plain, haloKind: "ring", haloStrength: 1, swayOverride: 0 },
@@ -187,7 +187,7 @@ export const STATE_SHAPE: Record<BerryState, StateShape> = {
   // shake. The photon and the glow live on the halo element.
   excitedState: { ...plain, haloKind: "glow", haloStrength: 1, jitterPx: 0.8 },
 
-  // Two solid copies, unlike resonance's two translucent ones: the CSS mirrors
+  // Two solid copies, unlike resonance's faint ones: the CSS mirrors
   // the second with scaleX(-1) and pins both opaque. Both sit under the one
   // pose transform, so the mirror image copies the motion for free.
   enantiomers: { ...plain, ghostCount: 2 },

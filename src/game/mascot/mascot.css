@@ -333,36 +333,49 @@
 
 /* ---------------------------------------------------------- resonance ---- */
 /*
- * Two copies trading opacity, and NEVER one: neither keyframe reaches 1, so at
- * no frame is the berry a single solid drawing. That is the entire lesson, so
- * it is a property of the numbers rather than a note in a comment.
+ * One solid Bloom, the hybrid, with a faint copy behind each shoulder, the two
+ * contributors. The copies lean out in turn, left then right, and he never
+ * fades: two see-through faces trading places read as a glitch (owner, 25 Dec
+ * 2026), and a hybrid does not flip between its structures anyway.
  */
-.berry-ghost {
-  transform: translateX(6%);
+.berry-origin[data-state="resonance"] .berry-stack {
+  isolation: isolate;
 }
-.berry-origin[data-ghosts="2"] .berry-face {
-  animation: berry-resonate-a 1900ms ease-in-out infinite;
+.berry-origin[data-state="resonance"] .berry-ghost {
+  --lean: -1;
+  z-index: -1;
+  opacity: 0.36;
+  transform: translateX(calc(15% * var(--lean))) scale(0.94);
+  animation: berry-resonate 3200ms ease-in-out infinite;
 }
-.berry-origin[data-ghosts="2"] .berry-ghost {
-  animation: berry-resonate-b 1900ms ease-in-out infinite;
+.berry-origin[data-state="resonance"] .berry-ghost--right {
+  --lean: 1;
+  animation-delay: -1600ms;
 }
-@keyframes berry-resonate-a {
+@keyframes berry-resonate {
   0%,
   100% {
-    opacity: 0.85;
+    opacity: 0.2;
+    transform: translateX(calc(8% * var(--lean))) scale(0.94);
   }
   50% {
-    opacity: 0.32;
+    opacity: 0.5;
+    transform: translateX(calc(21% * var(--lean))) scale(0.94);
   }
 }
-@keyframes berry-resonate-b {
-  0%,
-  100% {
-    opacity: 0.32;
-  }
-  50% {
-    opacity: 0.85;
-  }
+/* The word under him, where he stands on a question's bottom bar. He steps up so the word clears the bar's line. */
+.berry-anchor--bar:has(.berry-origin[data-state="resonance"]) {
+  margin-bottom: 15px;
+}
+.berry-anchor--bar .berry-origin[data-state="resonance"]::after {
+  content: "resonance";
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--bb-muted-foreground);
+  font: 700 11px/11px var(--font-display);
+  white-space: nowrap;
 }
 
 /* -------------------------------------------------------------- split ---- */
@@ -530,12 +543,11 @@
  */
 @media (prefers-reduced-motion: reduce) {
   /* The selectors below MATCH the specificity of the rules they are turning
-     off. `.berry-face { animation: none }` alone loses to
-     `.berry-origin[data-ghosts="2"] .berry-face`, which is three classes to
+     off. `.berry-ghost { animation: none }` alone loses to
+     `.berry-origin[data-state="resonance"] .berry-ghost`, which is three classes to
      one, and the state would keep animating for the one person who asked it
      not to. */
-  .berry-origin[data-ghosts="2"] .berry-face,
-  .berry-origin[data-ghosts="2"] .berry-ghost,
+  .berry-origin[data-state="resonance"] .berry-ghost,
   .berry-origin[data-halo="unpaired"] .berry-halo,
   .berry-fishhook .berry-fishhook-target,
   .berry-fishhook .berry-fishhook-arc,
@@ -545,13 +557,6 @@
   .berry-spark,
   .berry-puff {
     animation: none;
-  }
-  /* Resonance: both copies visible, neither solid. */
-  .berry-origin[data-ghosts="2"] .berry-face {
-    opacity: 0.78;
-  }
-  .berry-origin[data-ghosts="2"] .berry-ghost {
-    opacity: 0.5;
   }
   /* Radical: one whole berry, one steady dot, the hook fully drawn. */
   /* Carbocation and charred: one frame of each, mid flight and visible. */

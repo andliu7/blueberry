@@ -38,7 +38,7 @@ export function partAsk(parts: LessonParts, stage: LessonStage): string {
     return `${n} guided ${n === 1 ? "step" : "steps"} that lead to the rule.`;
   }
   if (stage === "learn") return parts.learn.worked === undefined ? "The rule, its picture and the key words." : "The rule, its picture and a worked example.";
-  return `Clears at ${clearAtFor(parts)} right on the first pick.`;
+  return `Get ${clearAtFor(parts)} right to clear it.`;
 }
 
 export interface BeatWords {
@@ -84,30 +84,67 @@ export function ruleHook(text: string): string | null {
   return `${clause}.`;
 }
 
+/** What the student's FIRST answer to a question was. A hinted right answer is its own thing. */
+export type FirstAnswer = "right" | "wrong" | "hint";
+
+export interface EndScore {
+  readonly right: number;
+  readonly asked: number;
+}
+
+/** One small tag under "Lesson cleared!", with its own icon and colour. */
+export interface EndTag {
+  readonly kind: "perfect" | "try" | "wrong" | "hint";
+  readonly text: string;
+}
+
 export interface WrapReport {
-  /** A short tag under "Lesson cleared", by how the clear went. */
-  readonly headline: string;
-  /** What the clear says about the learning: how it went, what to look over, what the lesson covered. */
-  readonly lines: readonly string[];
+  readonly perfect: boolean;
+  readonly tags: readonly EndTag[];
+  /** One line under the tiles, or null when there is nothing true and useful to add. */
+  readonly line: string | null;
 }
 
 /**
- * Round 3 (judges): the end screen reported speed only. It now reports the
- * learning, from what the lesson itself knows: how many tries, whether a pick
- * was missed or a hint used, and the lesson's own key words. Nothing chemical
- * is written here; the key words are the author's.
+ * How the lesson went, in plain English (owner, 25 Dec 2026: "one slip on the
+ * way feels like a very unconventional way of saying I got one wrong"). Every
+ * number is counted, never guessed: `wrong` is null when it is not known (a
+ * bookmark from before this was counted), and then nothing is said about it.
+ *
+ * `coinsOpen` is what a perfect clear of this lesson would still add
+ * (packages/economy flawlessBonusOpen), 0 when it is already earned. The line
+ * about coming back is only said while it is true.
  */
-export function wrapReport(parts: LessonParts, how: { readonly tries: number; readonly flawlessLost: boolean; readonly hintsUsed: number }): WrapReport {
-  const clean = how.tries === 0 && !how.flawlessLost;
-  const headline = clean ? "No misses" : how.tries > 0 ? `Took ${how.tries + 1} tries` : "One slip on the way";
-  const lines: string[] = [];
-  if (clean) lines.push("Every first pick right.");
-  else if (how.tries > 0) lines.push(`You missed an idea on try ${how.tries}, then got it. Read the takeaway once more.`);
-  else lines.push("You missed a pick or took a hint, then cleared. Read the takeaway once more.");
-  if (how.hintsUsed > 0) lines.push(`Hints used: ${how.hintsUsed}.`);
-  const words = parts.learn.keyWords.slice(0, 3).map((k) => k.term);
-  if (words.length > 0) lines.push(`Covered: ${words.join(", ")}.`);
-  return { headline, lines };
+export function wrapReport(how: {
+  readonly perfect: boolean;
+  readonly tries: number;
+  readonly wrong: number | null;
+  readonly hints: number;
+  readonly score: EndScore | null;
+  readonly coinsOpen: number;
+}): WrapReport {
+  if (how.perfect) {
+    const asked = how.score?.asked ?? 0;
+    return { perfect: true, tags: [{ kind: "perfect", text: "Perfect score" }], line: asked > 1 ? `All ${asked} right the first time.` : null };
+  }
+  const tags: EndTag[] = [];
+  if (how.tries > 0) tags.push({ kind: "try", text: `Cleared on try ${how.tries + 1}` });
+  const hints = `${how.hints} ${how.hints === 1 ? "hint" : "hints"}`;
+  const wrong = how.wrong ?? 0;
+  // Two tags fit one line of a phone. With a second try, a wrong answer and a hint, the last two share a tag.
+  if (how.tries > 0 && wrong > 0 && how.hints > 0) {
+    tags.push({ kind: "wrong", text: `${wrong} wrong, ${hints}` });
+  } else {
+    if (wrong > 0) tags.push({ kind: "wrong", text: `You got ${wrong} wrong` });
+    if (how.hints > 0) tags.push({ kind: "hint", text: `You used ${hints}` });
+  }
+  return { perfect: false, tags, line: how.coinsOpen > 0 ? `Get a perfect score next time for ${how.coinsOpen} more coins.` : null };
+}
+
+/** The first answers of a lesson, counted: how many were asked, right first time, and wrong. */
+export function scoreOf(firsts: Readonly<Record<string, FirstAnswer>>): EndScore & { readonly wrong: number } {
+  const all = Object.values(firsts);
+  return { asked: all.length, right: all.filter((a) => a === "right").length, wrong: all.filter((a) => a === "wrong").length };
 }
 
 /**
@@ -115,7 +152,7 @@ export function wrapReport(parts: LessonParts, how: { readonly tries: number; re
  * (owner approved, 16 Dec; reports/mistakes-streaks-dec15.md, finding 6).
  *
  * Why it exists. A day counts for the streak only once today's XP reaches the
- * goal. A Unit 1 lesson with one slip pays 19 XP against a goal of 20, so the
+ * goal. A Unit 1 lesson with one wrong answer pays 19 XP against a goal of 20, so the
  * student clears a lesson and the streak does not move, and until now nothing
  * on the end screen said why. This line says it with the real numbers, under
  * the XP line. Once the goal is met it returns null: the streak screen already

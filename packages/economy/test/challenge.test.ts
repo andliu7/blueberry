@@ -27,6 +27,7 @@ import {
   XP_CHALLENGE_PASSED,
   XP_NODE_FIRST_CLEAR,
   XP_REPLAY,
+  DIAMONDS_REPLAY,
 } from "../src/rules.ts";
 import { at, cleared, started, TZ } from "./helpers.ts";
 
@@ -46,8 +47,9 @@ describe("the Challenge's price and payout", () => {
     expect(XP_CHALLENGE_PASSED).toBe(12);
     expect(DIAMONDS_CHALLENGE_PASSED).toBe(DIAMONDS_REVIEW_CLEARED);
     expect(DIAMONDS_CHALLENGE_PASSED).toBe(5);
-    // A replay pays 5 XP and no diamonds. The harder run must beat the easy one.
+    // A replay pays 5 XP and 2 diamonds. The harder run must beat the easy one.
     expect(XP_CHALLENGE_PASSED).toBeGreaterThan(XP_REPLAY);
+    expect(DIAMONDS_CHALLENGE_PASSED).toBeGreaterThan(DIAMONDS_REPLAY);
   });
 
   it("charges the node's own price on entry, from the run's node_started", () => {

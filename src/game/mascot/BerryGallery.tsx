@@ -214,13 +214,18 @@ export default function BerryGallery({ reducedMotion }: { readonly reducedMotion
           <ReactionLab reduced={reduced} />
         </Panel>
 
-        <Panel title="Progression" note="Lesson complete (with the XP chip and the coin catch), unit complete, and the level up with its hat.">
+        <Panel title="Progression" note="Lesson complete (with its stat tiles), unit complete, and the level up with its hat.">
           <div className="flex flex-wrap items-start gap-10">
             <div className="flex flex-col items-center gap-3">
-              <BloomLessonComplete key={lessonKey} reducedMotion={reduced} xp={15} diamonds={3}>
-                <p className="text-scale-lg font-bold text-bb-foreground">Lesson complete</p>
-                <p className="text-scale-sm text-bb-foreground">5 of 6 right.</p>
-              </BloomLessonComplete>
+              <BloomLessonComplete
+                key={lessonKey}
+                reducedMotion={reduced}
+                xp={24}
+                diamonds={35}
+                title="Lesson cleared!"
+                report={{ perfect: true, tags: [{ kind: "perfect", text: "Perfect score" }], line: "All 4 right the first time." }}
+                score={{ right: 4, asked: 4 }}
+              />
               <button type="button" className={BUTTON} onClick={() => setLessonKey((k) => k + 1)}>
                 Replay lesson complete
               </button>

@@ -1,52 +1,50 @@
 /**
  * Bloom at the end of a lesson and at the end of a unit (BLOOM-STATES-SPEC.md,
- * C; Duolingo 9 and 10). Two celebrations that share one confetti layer, so
- * they share a file.
+ * C; Duolingo 9 and 10).
  *
- * LESSON COMPLETE. Bloom enters from below with one overshoot, lands into
- * cheer + celebrate, confetti bursts behind, "+N XP" pops off the berry, the
- * summary lines the caller passes as children reveal one by one, and once
- * CONTINUE is live (1500ms) a diamond drops onto Bloom's head and flies into
- * a "+N" counter beside it. Continue is never held: the catch is a bonus that
- * plays after it is already live.
+ * LESSON COMPLETE (rebuilt 25 Dec 2026, owner: "more of a celebration"). Bloom
+ * drops in with weight, squashes and cheers in a soft light, the headline
+ * pops, small tags say how it went in plain words, and the stat tiles land one
+ * by one with their stars and coins flying in (StatTiles.tsx). Confetti goes
+ * off in two waves, three for a perfect score. All done in LESSON_COMPLETE.doneMs,
+ * and it never holds a button.
  *
  * UNIT COMPLETE. proud + celebrate (MASCOT.md's row), a trophy rising behind
  * the berry and a 40-piece shower. ExamEnd mounts it on a passed quiz.
  *
- * ONE BERRY. Each component renders exactly one <Berry>; the catch and the XP
- * chip are drawn beside it (BloomCatch, BloomXpFlyer) and this file changes
- * the berry's behaviour on their beats, so the face and the diamond agree.
+ * ONE BERRY. Each component renders exactly one <Berry>.
  *
  * HOW THE BEATS RUN. A handful of setTimeouts, one per behaviour change (four
  * at most), each setting state once; everything that moves between them is CSS
  * with inline delays from bloomMotion.ts. Not a rAF loop: the berry already has
  * one, and nothing here changes per frame.
  *
- * REDUCED MOTION: no entry, no confetti, no diamond flight, no timers. Bloom
- * holds the cheer (or proud) face, the trophy stands, "+N XP" and the counter
- * are drawn at their final values and every summary line is already there.
+ * REDUCED MOTION: no entry, no confetti, no flight, no timers. Bloom holds the
+ * cheer (or proud) face, the trophy stands and every number is at its final value.
  */
 
-import { Children, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Berry } from "../Berry";
 import type { BerryBehaviour } from "../berryBehaviour";
 import type { BerryCostume } from "../berryCostume";
 import type { BerryMood } from "../berryMood";
 import { LESSON_COMPLETE, UNIT_COMPLETE } from "../bloomMotion";
-import { BloomCatch } from "./BloomCatch";
-import { BloomXpFlyer } from "./BloomXpFlyer";
-import {
-  LESSON_CATCH_START_MS,
-  LESSON_XP_AT_MS,
-  catchBeats,
-  celebrationConfetti,
-  lessonRevealAt,
-  type CelebrationPiece,
-} from "./progression";
+import { HintMark } from "../../beats/mcq/HintMark";
+import type { EndScore, EndTag, WrapReport } from "../transitions/lessonBeats";
+import { StarMark, StatTiles, type Stat } from "./StatTiles";
+import { celebrationConfetti, partyPieces, type CelebrationPiece } from "./progression";
+import { plural } from "@/lib/helpers";
 import "./bloom-progression.css";
 
 /** Built once at module load: the bursts are deterministic. */
-const LESSON_BURST = celebrationConfetti(24);
+const LESSON_PARTY = partyPieces(false);
+const PERFECT_PARTY = partyPieces(true);
+/** Bloom's drawn size when the caller gives none: as big as the screen's height leaves room for. */
+function bloomPxFor(height: number, perfect: boolean): number {
+  const px = height < 690 ? 88 : height < 780 ? 108 : height < 950 ? 140 : 176;
+  // A perfect score says less under the tiles, so he can stand bigger.
+  return perfect ? px + 16 : px;
+}
 const UNIT_BURST = celebrationConfetti(UNIT_COMPLETE.confettiPieces, 600);
 
 /** One piece's fall, as wide as the layer and as long as the layer is tall. */
@@ -97,72 +95,163 @@ interface Motion {
 
 /* -------------------------------------------------------- lesson complete -- */
 
+function Party({ perfect }: { readonly perfect: boolean }) {
+  return (
+    <span className="bloom-party" aria-hidden>
+      {(perfect ? PERFECT_PARTY : LESSON_PARTY).map((p, i) => (
+        <span
+          key={i}
+          className="bloom-party-piece"
+          data-c={p.colour}
+          data-s={p.shape}
+          style={
+            {
+              left: `${p.x0}%`,
+              top: `${p.y0}%`,
+              "--x1": `${(p.x1 - p.x0).toFixed(1)}vw`,
+              "--y1": `${(p.y1 - p.y0).toFixed(1)}vh`,
+              "--x2": `${(p.x2 - p.x0).toFixed(1)}vw`,
+              "--y2": `${(p.y2 - p.y0).toFixed(1)}vh`,
+              "--cspin": `${p.spin}deg`,
+              animationDelay: `${p.delayMs}ms`,
+              animationDuration: `${LESSON_COMPLETE.confettiMs}ms`,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </span>
+  );
+}
+
+const TAG_ICON: Record<EndTag["kind"], ReactNode> = {
+  perfect: <StarMark />,
+  wrong: (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+      <circle cx="12" cy="12" r="10.5" fill="currentColor" />
+      <path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  ),
+  hint: <HintMark />,
+  try: (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+      <path d="M19.2 12a7.2 7.2 0 1 1-2.4-5.4" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M20.6 2.8v6.4h-6.4z" fill="currentColor" />
+    </svg>
+  ),
+};
+
 export interface BloomLessonCompleteProps {
   readonly reducedMotion: boolean;
-  /** XP the lesson earned, or null while it is unknown. 0 or null shows no chip. */
+  /** XP the store paid, or null while the clear is still landing. */
   readonly xp?: number | null;
-  /** Diamonds the store paid, or null while the clear is landing. 0 or null plays no catch. */
+  /** Coins the store paid, or null while the clear is still landing. */
   readonly diamonds?: number | null;
+  readonly title: string;
+  /** How it went: the tags under the headline and the line under those. */
+  readonly report: WrapReport;
+  /** Questions right first time, and how many were asked. null when that is not known: the time takes its place. */
+  readonly score: EndScore | null;
+  readonly seconds?: number | null;
   readonly costume?: BerryCostume;
   readonly sizePx?: number;
-  /** The summary lines (headline first). Each child reveals on its own beat. */
+  /** Anything else the screen says under the tiles. It arrives once the tiles are in. */
   readonly children?: ReactNode;
+}
+
+/** 134 -> "2:14". */
+function clock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+/** The three tiles: XP, coins, and the score (or the time, when the score is not known). */
+export function lessonStats({ xp, diamonds, score, seconds }: { readonly xp: number | null; readonly diamonds: number | null; readonly score: EndScore | null; readonly seconds: number | null }): readonly Stat[] {
+  const stats: Stat[] = [
+    { tone: "xp", label: "XP", value: xp, prefix: "+", said: xp === null ? "" : `${xp} XP earned` },
+    { tone: "coins", label: "Coins", value: diamonds, prefix: "+", said: diamonds === null ? "" : `${plural(diamonds, "coin", "coins")} earned` },
+  ];
+  if (score !== null && score.asked > 0) {
+    stats.push({ tone: "score", label: "Score", value: Math.round((score.right / score.asked) * 100), suffix: "%", said: `${score.right} of ${score.asked} right the first time` });
+  } else if (seconds !== null) {
+    stats.push({ tone: "time", label: "Time", value: seconds, text: clock(seconds), said: `Time ${clock(seconds)}` });
+  }
+  return stats;
 }
 
 export function BloomLessonComplete({
   reducedMotion,
   xp = null,
   diamonds = null,
+  title,
+  report,
+  score,
+  seconds = null,
   costume,
-  sizePx = 96,
+  sizePx,
   children,
 }: BloomLessonCompleteProps) {
+  const [fitPx] = useState(() => (typeof window === "undefined" ? 148 : bloomPxFor(window.innerHeight, report.perfect)));
+  const px = sizePx ?? fitPx;
+  const perfect = report.perfect;
   const [motion, setMotion] = useState<Motion>({ behaviour: "idle", key: 0 });
   const play = (behaviour: BerryBehaviour) => setMotion((m) => ({ behaviour, key: m.key + 1 }));
-  const paid = diamonds ?? 0;
-  useBeats([[LESSON_COMPLETE.entryMs, () => play("celebrate")]], reducedMotion);
-  // THE CATCH WAITS FOR THE DIAMONDS. The store's receipt can land after this
-  // mounts (diamonds null, then a number), so the catch starts when the count
-  // arrives: on its usual beat if that is still ahead, at once if it is past.
-  // `catchStart` is ms from the catch's own mount, which is this same commit.
-  const [openedAt] = useState(() => performance.now());
-  const [catchStart, setCatchStart] = useState<number | null>(() => (paid > 0 ? LESSON_CATCH_START_MS : null));
-  useEffect(() => {
-    if (paid <= 0 || catchStart !== null) return;
-    setCatchStart(Math.max(0, LESSON_CATCH_START_MS - (performance.now() - openedAt)));
-  }, [paid, catchStart, openedAt]);
-  useEffect(() => {
-    if (reducedMotion || catchStart === null) return;
-    const beats = catchBeats(catchStart);
-    const ids = [
-      window.setTimeout(() => setMotion((m) => ({ behaviour: "wideEyed", key: m.key + 1 })), beats.fallAt),
-      window.setTimeout(() => setMotion((m) => ({ behaviour: "bounce", key: m.key + 1 })), beats.landAt),
-    ];
-    return () => ids.forEach((id) => window.clearTimeout(id));
-  }, [catchStart, reducedMotion]);
-
+  useBeats(
+    [
+      [LESSON_COMPLETE.landAtMs, () => play("squash")],
+      [LESSON_COMPLETE.cheerAtMs, () => play("celebrate")],
+      ...(perfect ? [[LESSON_COMPLETE.perfectHopAtMs, () => play("bounce")] as const] : []),
+    ],
+    reducedMotion,
+  );
+  const at = (ms: number) => (reducedMotion ? undefined : { animationDelay: `${ms}ms` });
+  const stats = lessonStats({ xp, diamonds, score, seconds });
+  const paid = xp !== null && diamonds !== null;
   return (
-    <div className="bloom-lc" data-reduced={reducedMotion ? "true" : undefined}>
-      <span className="bloom-celebrate" style={{ width: sizePx, height: sizePx }}>
-        {reducedMotion ? null : <Confetti pieces={LESSON_BURST} startMs={LESSON_COMPLETE.entryMs} durationMs={1200} />}
-        <span className="bloom-lc-enter" style={{ animationDuration: `${LESSON_COMPLETE.entryMs}ms`, "--bloom-entry-from": `${LESSON_COMPLETE.entryFromPct}%` } as CSSProperties}>
+    <div className="bloom-lc" data-reduced={reducedMotion ? "true" : undefined} data-perfect={perfect ? "true" : undefined} style={{ "--lc-size": `${px}px` } as CSSProperties}>
+      {reducedMotion ? null : <Party perfect={perfect} />}
+      {/* One quiet sentence for a screen reader, once the numbers are in. The counting itself is hidden from it. */}
+      <p className="sr-only" role="status">
+        {paid ? [title.replace(/!$/, ""), ...report.tags.map((tag) => tag.text), ...stats.map((stat) => stat.said)].join(". ") : ""}
+      </p>
+      <span className="bloom-lc-stage">
+        <span className="bloom-lc-glow" style={at(LESSON_COMPLETE.glowAtMs)} />
+        {reducedMotion ? null : <span className="bloom-lc-ring" style={at(LESSON_COMPLETE.ringAtMs)} />}
+        <span className="bloom-lc-shadow" style={{ ...at(20), animationDuration: `${LESSON_COMPLETE.dropMs}ms` }} />
+        <span className="bloom-lc-enter" style={{ animationDuration: `${LESSON_COMPLETE.dropMs}ms` }}>
           <Berry
             mood="cheer"
             behaviour={motion.behaviour}
             behaviourKey={motion.key}
             costume={costume}
-            sizePx={sizePx}
+            sizePx={px}
             reducedMotion={reducedMotion}
           />
         </span>
-        <BloomXpFlyer amount={xp ?? 0} startMs={LESSON_XP_AT_MS} reducedMotion={reducedMotion} />
-        <BloomCatch amount={catchStart === null ? 0 : paid} startMs={catchStart ?? 0} reducedMotion={reducedMotion} />
       </span>
-      {Children.toArray(children).map((child, i) => (
-        <div key={i} className="bloom-lc-line" style={reducedMotion ? undefined : { animationDelay: `${lessonRevealAt(i)}ms` }}>
-          {child}
-        </div>
-      ))}
+      {/* Read as one heading: the letters are only split so each can hop. */}
+      <h2 className="bloom-lc-title" aria-label={title}>
+        {[...title].map((letter, i) => (
+          <span key={i} className="bloom-lc-letter" aria-hidden style={at(LESSON_COMPLETE.headlineAtMs + i * LESSON_COMPLETE.letterStaggerMs)}>
+            {letter}
+          </span>
+        ))}
+      </h2>
+      {report.tags.length > 0 ? (
+        <ul className="bloom-lc-tags" aria-label="How it went">
+          {report.tags.map((tag, i) => (
+            <li key={tag.kind} className="bloom-lc-tag" data-kind={tag.kind} style={at(LESSON_COMPLETE.tagsAtMs + i * 90)}>
+              {TAG_ICON[tag.kind]}
+              {tag.text}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <StatTiles stats={stats} reducedMotion={reducedMotion} />
+      {report.line !== null ? (
+        <p className="bloom-lc-note bloom-lc-line" style={at(LESSON_COMPLETE.restAtMs)}>
+          {report.line}
+        </p>
+      ) : null}
+      {children}
     </div>
   );
 }

@@ -111,31 +111,40 @@ export const REDUCED_PUFF = /* @__PURE__ */ Object.freeze({
   brightnessTo: 1,
 });
 
-export const XP_FLYER = /* @__PURE__ */ Object.freeze({
-  popMs: 240,
-  popPeak: 1.2,
-  risePx: 32,
-  riseFromMs: 240,
-  riseToMs: 900,
-});
-
-export const CATCH = /* @__PURE__ */ Object.freeze({
-  hangMs: 80,
-  fallMs: 600,
-  restMs: 700,
-  flyMs: 500,
-});
-
+/**
+ * The end of a lesson, in ms from the screen opening (owner, 25 Dec 2026: "more
+ * of a celebration"). Bloom drops in and lands, cheers, the headline pops, then
+ * the tiles land one by one while the confetti goes off in waves. Everything is
+ * still by doneMs. The buttons are live from the first frame.
+ */
 export const LESSON_COMPLETE = /* @__PURE__ */ Object.freeze({
-  entryMs: 500,
-  /** translateY the entry starts from, percent of the berry's own height. */
-  entryFromPct: 40,
-  landMs: 120,
-  headlineAtMs: 600,
-  statsFromMs: 800,
-  statsStaggerMs: 120,
-  countUpMs: 600,
-  continueLiveByMs: 1500,
+  dropMs: 380,
+  /** The squash of the landing starts just before contact, so the deepest frame is the contact. */
+  landAtMs: 330,
+  /** The light comes up while he is still falling, and the ring leaves on the contact. */
+  glowAtMs: 240,
+  ringAtMs: 370,
+  cheerAtMs: 620,
+  headlineAtMs: 430,
+  /** Between one letter of the headline and the next. */
+  letterStaggerMs: 20,
+  tagsAtMs: 640,
+  tilesFromMs: 820,
+  tileStaggerMs: 170,
+  flyMs: 460,
+  flyStaggerMs: 45,
+  flyers: 4,
+  countUpMs: 520,
+  restAtMs: 1290,
+  /** Between the line under the tiles and the block below it. */
+  restStaggerMs: 110,
+  /** A perfect score bounces once more, as the third wave falls. */
+  perfectHopAtMs: 1780,
+  burstAtMs: 360,
+  cannonsAtMs: 950,
+  rainAtMs: 1250,
+  confettiMs: 1200,
+  doneMs: 2500,
 });
 
 export const UNIT_COMPLETE = /* @__PURE__ */ Object.freeze({

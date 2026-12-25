@@ -1,0 +1,222 @@
+/*
+ * The end-of-lesson stat tiles (StatTiles.tsx). One solid colour each, a pale
+ * panel inside, a darker lip under. No timing here except each move's length:
+ * the delays are written inline from bloomMotion.ts.
+ */
+.stat-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+.stat-tile {
+  --stat-face: var(--bb-primary);
+  --stat-lip: var(--bb-primary-lip);
+  --stat-head: var(--bb-primary-foreground);
+  --stat-ink: var(--bb-primary-ink);
+  --stat-panel: var(--bb-card);
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 10rem;
+  padding: 0 3px 3px;
+  border-radius: 18px;
+  background: var(--stat-face);
+  box-shadow: 0 4px 0 var(--stat-lip);
+  font-family: var(--font-display);
+  text-align: center;
+  animation: stat-tile-pop 640ms linear both;
+}
+.stat-tile[data-tone="coins"] {
+  --stat-face: var(--ic-yellow);
+  --stat-lip: #c98a00;
+  --stat-head: #3a2500;
+  --stat-ink: var(--diamond-ink);
+}
+.stat-tile[data-tone="score"] {
+  --stat-face: var(--progress);
+  --stat-lip: var(--progress-edge);
+  --stat-head: #12300a;
+  --stat-ink: var(--tray-good-ink);
+}
+.stat-tile[data-tone="time"] {
+  --stat-face: var(--ic-blue);
+  --stat-lip: var(--ic-blue-lip);
+  --stat-head: #05263a;
+  --stat-ink: color-mix(in srgb, var(--ic-blue) 45%, var(--bb-foreground));
+}
+.stat-tile__head {
+  padding: 0.3rem 0 0.28rem;
+  color: var(--stat-head);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.stat-tile__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  border-radius: 15px;
+  background: var(--stat-panel);
+  color: var(--stat-ink);
+}
+.stat-tile__bump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.stat-tile__bump[style] {
+  animation: stat-tile-bump 420ms ease-in-out both;
+}
+.stat-tile__icon {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.stat-tile[data-tone="xp"] .stat-tile__icon {
+  color: var(--bb-primary-bright);
+}
+.stat-tile[data-tone="score"] .stat-tile__icon {
+  color: var(--progress-deep);
+}
+.stat-tile[data-tone="time"] .stat-tile__icon {
+  color: var(--ic-blue);
+}
+.stat-tile[data-tone="coins"] .stat-tile__icon {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+.stat-tile__value {
+  font-size: 1.55rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+/* The final number holds the room, unseen, and the counting one sits on top in a box of its own:
+   the digits can change every frame without the page being laid out again, and nothing shifts. */
+.stat-tile__value {
+  position: relative;
+  display: inline-block;
+}
+.stat-tile__value::before {
+  content: attr(data-final);
+  visibility: hidden;
+}
+.stat-tile__live {
+  position: absolute;
+  inset: 0;
+  contain: strict;
+  overflow: visible;
+  text-align: center;
+  white-space: nowrap;
+}
+/* The number shows only once it starts to count, so nobody reads a 0 they were not paid. */
+.stat-tile__value[style] {
+  animation: stat-tile-show 90ms linear both;
+}
+
+@media (max-width: 400px) {
+  .stat-tile__value {
+    font-size: 1.4rem;
+  }
+  .stat-tile__bump {
+    gap: 0.22rem;
+  }
+}
+
+/* A flyer starts at Bloom (the middle of the row, --fly-from above it) and ends on this tile's icon. */
+.stat-tile__flyer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bb-primary-bright);
+  opacity: 0;
+  pointer-events: none;
+  animation: stat-tile-fly 460ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+/* The overshoot is in the keyframes, not the curve: see bloom-lc-pop. */
+@keyframes stat-tile-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.6);
+    animation-timing-function: var(--bloom-ease-out);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.06);
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    transform: translateY(1px) scale(0.985);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stat-tile-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes stat-tile-bump {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+}
+@keyframes stat-tile-fly {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--from-col) * (100% + 0.6rem) + var(--spread)), calc(-1 * var(--fly-from, 12rem))) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--from-col) * (72% + 0.6rem) + var(--spread) * 3), calc(-1.05 * var(--fly-from, 12rem))) scale(1.15);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+}
+
+.stat-tiles[data-reduced="true"] .stat-tile,
+html[data-motion="reduced"] .stat-tile,
+html[data-motion="reduced"] .stat-tile__value[style],
+html[data-motion="reduced"] .stat-tile__bump[style] {
+  animation: none;
+}
+html[data-motion="reduced"] .stat-tile__flyer {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-tile,
+  .stat-tile__value[style],
+  .stat-tile__bump[style] {
+    animation: none;
+  }
+  .stat-tile__flyer {
+    display: none;
+  }
+}

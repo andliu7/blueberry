@@ -68,11 +68,11 @@ describe("the lines", () => {
     expect(after.xp).toEqual([{ label: "First clear", amount: 10 }]);
   });
 
-  it("hands a replay an empty diamond list, which is what earning zero looks like", () => {
+  it("hands a replay its 2 diamonds and 5 XP", () => {
     const first = cleared("n1", "concept", DAY, { time: "12:00" });
     const replay = cleared("n1", "concept", DAY, { time: "13:00" });
     const receipt = receiptFor([settings(DAY, { dailyGoal: "serious" }), ...FILLER, first], replay, NOW);
-    expect(receipt.diamonds).toEqual([]);
+    expect(receipt.diamonds).toEqual([{ label: "Replay", amount: 2 }]);
     expect(receipt.xp).toEqual([{ label: "Replay", amount: 5 }]);
   });
 

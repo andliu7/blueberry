@@ -65,6 +65,7 @@ import {
   DIAMONDS_CHALLENGE_PASSED,
   DIAMONDS_FLAWLESS,
   DIAMONDS_NODE_FIRST_CLEAR,
+  DIAMONDS_REPLAY,
   DIAMONDS_CHEST,
   DIAMONDS_RESONANCE,
   DIAMONDS_REVIEW_CLEARED,
@@ -236,7 +237,7 @@ export interface EconomySnapshot {
   readonly chests: ChestState;
   /** Today's daily quests. */
   readonly quests: QuestsState;
-  /** Set like: every node id with a first clear. A replay of one of these earns 0. */
+  /** Set like: every node id with a first clear. A replay of one of these earns only the replay rate. */
   readonly firstClears: Readonly<Record<string, true>>;
 }
 
@@ -459,6 +460,8 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   /* --------------------------------- pass one: the walk over the journal --- */
 
   const firstClears: Record<string, true> = {};
+  // Nodes whose flawless coin bonus is already paid. It is paid once per node.
+  const flawlessPaid = new Set<string>();
   const resonanceSeen = new Set<string>();
   const testsPassed = new Set<string>();
   const chestsOpened = new Set<string>();
@@ -550,7 +553,10 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
             if (event.spine) line.diamonds.push({ label: "Spine node", amount: DIAMONDS_SPINE_BONUS });
           }
           if (kind !== "quiz") {
-            if (event.flawless) line.diamonds.push({ label: "Flawless", amount: DIAMONDS_FLAWLESS });
+            if (event.flawless) {
+              flawlessPaid.add(event.nodeId);
+              line.diamonds.push({ label: "Flawless", amount: DIAMONDS_FLAWLESS });
+            }
             if (extraSteps > 0) {
               line.diamonds.push({
                 label: "One sitting",
@@ -564,6 +570,14 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
           line.diamonds.push({ label: "Review drill", amount: DIAMONDS_REVIEW_CLEARED });
         } else {
           line.xp.push({ label: "Replay", amount: XP_REPLAY });
+          // A quiz pays through its own event, on a replay as on a first clear.
+          if (kind !== "quiz") {
+            line.diamonds.push({ label: "Replay", amount: DIAMONDS_REPLAY });
+            if (event.flawless && !flawlessPaid.has(event.nodeId)) {
+              flawlessPaid.add(event.nodeId);
+              line.diamonds.push({ label: "Flawless", amount: DIAMONDS_FLAWLESS });
+            }
+          }
         }
 
         // Charge earned (owner 2026-10-20). A review drill pays back on every
@@ -1245,4 +1259,13 @@ export function canAfford(kind: NodeKind, snapshot: EconomySnapshot, entry?: Cha
 /** The next date after `date`, in the student's civil calendar. Exported for callers building day strips. */
 export function nextDay(date: string): string {
   return addDays(date, 1);
+}
+
+/**
+ * Whether a flawless clear of this lesson would still pay DIAMONDS_FLAWLESS.
+ * The bonus is paid once per node, so it is open until one flawless clear is in
+ * the journal. The end screen reads this before it promises the coins.
+ */
+export function flawlessBonusOpen(journal: readonly EconomyEvent[], nodeId: string): boolean {
+  return !journal.some((event) => event.kind === "node_cleared" && event.nodeId === nodeId && event.nodeKind !== "quiz" && event.flawless);
 }

@@ -1,6 +1,6 @@
 /**
- * Diamonds. The rule that matters most here is the anti-abuse one: "First-clear
- * flags live server side keyed by (user, node). Replays earn zero, silently."
+ * Diamonds. The rule that matters most here is the anti-abuse one: a first clear
+ * pays its full price once per node, and a replay pays the small replay rate.
  *
  * WHY EVERY JOURNAL BELOW OPENS WITH FILLER. Mastery pays 125 diamonds a rank,
  * and Mastery is a fraction whose denominator is every node the student has
@@ -13,8 +13,9 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { deriveEconomy } from "../src/derive.ts";
+import { deriveEconomy, flawlessBonusOpen } from "../src/derive.ts";
 import type { EconomyEvent } from "../src/journal.ts";
+import { DIAMONDS_FLAWLESS, DIAMONDS_REPLAY } from "../src/rules.ts";
 import { at, cleared, settings, spend, started, TZ } from "./helpers.ts";
 
 const DAY = "2026-08-27";
@@ -70,20 +71,36 @@ describe("earning", () => {
   });
 });
 
-describe("first clears, and only first clears", () => {
-  it("pays a replay of a cleared node exactly nothing", () => {
+describe("first clears and replays", () => {
+  it("pays a replay of a cleared node 2, never 0, and the flawless bonus only once", () => {
     const first = cleared("n1", "reaction", DAY, { time: "09:00", spine: true, flawless: true });
     const again = cleared("n1", "reaction", DAY, { time: "10:00", spine: true, flawless: true });
     expect(balance([first])).toBe(20);
-    expect(balance([first, again])).toBe(20);
+    expect(balance([first, again])).toBe(22);
   });
 
-  it("does not pay a second time however many times the node is ground", () => {
+  it("pays the flawless bonus on the first flawless replay when the first clear had a miss", () => {
+    const first = cleared("n1", "concept", DAY, { time: "09:00" });
+    const clean = cleared("n1", "concept", DAY, { time: "10:00", flawless: true });
+    const cleanAgain = cleared("n1", "concept", DAY, { time: "11:00", flawless: true });
+    expect(flawlessBonusOpen([first], "n1")).toBe(true);
+    expect(balance([first, clean])).toBe(10 + DIAMONDS_REPLAY + DIAMONDS_FLAWLESS);
+    expect(flawlessBonusOpen([first, clean], "n1")).toBe(false);
+    expect(balance([first, clean, cleanAgain])).toBe(10 + 2 * DIAMONDS_REPLAY + DIAMONDS_FLAWLESS);
+  });
+
+  it("pays a quiz replay nothing here: a quiz pays through quiz_passed", () => {
+    const first = cleared("q1", "quiz", DAY, { time: "09:00", flawless: true });
+    const again = cleared("q1", "quiz", DAY, { time: "10:00", flawless: true });
+    expect(balance([first, again])).toBe(0);
+  });
+
+  it("pays the first clear once, then only the replay rate, however many times the node is ground", () => {
     const events: EconomyEvent[] = [cleared("n1", "concept", DAY, { time: "08:00" })];
     for (let i = 1; i < 20; i += 1) {
       events.push(cleared("n1", "concept", DAY, { time: `${String(8 + (i % 12)).padStart(2, "0")}:30` }));
     }
-    expect(balance(events)).toBe(10);
+    expect(balance(events)).toBe(10 + 19 * DIAMONDS_REPLAY);
   });
 
   it("records every first cleared node id in firstClears", () => {

@@ -207,6 +207,8 @@ import {
   type VividSample,
   type VividStatus,
 } from "./bloomVivid";
+import { POKE_START, pokeStep, type PokeState } from "./bloomVivid";
+import { BLOOM_TAP } from "@/lib/bloomTap";
 import {
   BEHAVIOURS,
   MODIFIERS,
@@ -1053,6 +1055,27 @@ export function Berry({
     }
   }, [vivid, vividKey, frozen]);
 
+  // A tap on the berry, on any screen (lib/bloomTap.ts sends it): the squash,
+  // a huff on the second quick one, dizzy on the third. The function is kept in
+  // a ref so the listener is added once and always runs the latest one.
+  const pokesRef = useRef<PokeState>(POKE_START);
+  const tapRef = useRef<() => void>(() => undefined);
+  tapRef.current = () => {
+    const step = pokeStep(pokesRef.current, performance.now());
+    pokesRef.current = step.state;
+    if (step.reaction === null) return;
+    fromPoseRef.current = lastPoseRef.current;
+    queueRef.current = [];
+    startVivid(step.reaction, false);
+  };
+  useEffect(() => {
+    const node = nodeRef.current;
+    if (node === null || frozen) return undefined;
+    const onTap = () => tapRef.current();
+    node.addEventListener(BLOOM_TAP, onTap);
+    return () => node.removeEventListener(BLOOM_TAP, onTap);
+  }, [frozen]);
+
   // How far the eyes travel in a look at this size (bloomVivid.ts, VIVID_GAZE),
   // and the face layer's short wait behind the eyes. Written on the element so
   // the stylesheet reads them. The boot loader's berry keeps the stylesheet's
@@ -1894,6 +1917,8 @@ export function Berry({
           <span className="berry-face">{face}</span>
         )}
         {shape.ghostCount === 2 ? <span className="berry-ghost">{face}</span> : null}
+        {/* Resonance has a contributor on each side of the hybrid (mascot.css). */}
+        {state === "resonance" ? <span className="berry-ghost berry-ghost--right">{face}</span> : null}
         {/* The status tint is inside the drawing now, under the crown and the face (BlueberryMark.tsx). */}
       </span>
 

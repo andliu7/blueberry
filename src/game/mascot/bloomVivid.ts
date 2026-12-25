@@ -893,6 +893,18 @@ const FLINCH_SAD_MS = f(1);
 const FLINCH_LIFT_MS = 600 + VIVID_COLOUR.faceLagMs;
 const FLINCH_UP_MS = FLINCH_LIFT_MS + 100;
 const FLINCH_END_MS = 1000;
+/** When the head has stopped shaking and the body is upright again. */
+const FLINCH_SHAKEN_MS = f(22);
+/** A "no": out, across, back and home, 100 ms a swing, each one smaller. `most` is the widest swing. */
+const shake = (most: number): readonly VividKey[] => [
+  [0, 0],
+  [f(3), 0, "linear"],
+  [f(6), -most, "sine"],
+  [f(9), most, "sine"],
+  [f(12), -most * 0.7, "sine"],
+  [f(15), most * 0.4, "sine"],
+  [f(18), 0, "sine"],
+];
 
 /**
  * The poke's clock (round 8). The face lands on the frame the squash does
@@ -1385,46 +1397,37 @@ export const VIVID: Readonly<Record<VividReaction, VividSpec>> = Object.freeze({
   },
 
   /**
-   * A wrong answer. Honest, short, never mocking: a small flinch squash with a
-   * knock back, and the eyes drop to look down for 600 ms. Then the face comes
-   * back up to plain open eyes with a small smile, and hands back to the mood.
-   * Never the closed-eye smile with the blush: after a miss that reads as
-   * pleased the student got it wrong (critic, round 1).
+   * A wrong answer (owner, 25 Dec: "slight head down and shake with a red glow
+   * from below"). The head dips and stays down, shakes no twice, each swing
+   * smaller than the last, then the face comes back up to plain open eyes with
+   * a small smile and hands back to the mood. The red comes from under the
+   * body, where the wrong-answer panel is. Never the closed-eye smile with the
+   * blush: after a miss that reads as pleased the student got it wrong.
    */
   flinch: {
     trigger: "Wrong answer",
-    bar: "19 Gulp (the squash), 26 Recover (ends on a smile)",
+    bar: "19 Gulp (the dip), 26 Recover (ends on a smile)",
     durationMs: FLINCH_END_MS,
-    bodyDoneMs: f(10),
+    bodyDoneMs: FLINCH_SHAKEN_MS,
     holdEnd: false,
-    squashes: true,
-    // Round 10: it flinches from upright, like the poke. A lean left over from the last look (up to 6 degrees
-    // the other way, measured live) was cancelling the recoil.
+    // It shakes about upright, whatever the last look left it leaning at.
     upright: true,
     tracks: {
-      // Round 10: a harder flinch. 1.09 by 0.88 with a 6 px knock on a 160 px berry was too
-      // slight to read as a recoil (critic); now 1.13 by 0.85 on frame 2 and a knock of 0.08.
-      sx: [[0, 1], [f(1), 1.1], [f(2), 1.13, "linear"], [f(3), 1.1, "linear"], [f(6), 0.98], [f(10), 1]],
-      sy: [[0, 1], [f(1), 0.88], [f(2), 0.85, "linear"], [f(3), 0.88, "linear"], [f(6), 1.03], [f(10), 1]],
-      x: [[0, 0], [f(2), -0.08], [f(10), 0, "inOut"]],
-      lean: [[0, 0], [f(2), -4], [f(10), 0, "inOut"]],
-      // The whole face drops with the flinch, like a head bowing, holds, and
-      // lifts back over 100 ms as the eyes open.
-      eyeY: [[0, 0], [f(2), 0.09], [FLINCH_LIFT_MS, 0.09, "linear"], [FLINCH_UP_MS, 0, "sine"]],
+      // The dip is slight: down 6 percent over four frames, held while it shakes.
+      sx: [[0, 1], [f(4), 1.04, "sine"], [FLINCH_LIFT_MS - f(4), 1.04, "linear"], [FLINCH_SHAKEN_MS, 1, "sine"]],
+      sy: [[0, 1], [f(4), 0.94, "sine"], [FLINCH_LIFT_MS - f(4), 0.94, "linear"], [FLINCH_SHAKEN_MS, 1, "sine"]],
+      // The shake: the face turns side to side and the body follows a little.
+      eyeX: shake(0.1),
+      lean: shake(5),
+      x: shake(0.035),
+      // The whole face drops, like a head bowing, holds, and lifts as the eyes open.
+      eyeY: [[0, 0], [f(4), 0.1, "sine"], [FLINCH_LIFT_MS, 0.1, "linear"], [FLINCH_UP_MS, 0, "sine"]],
     },
-    // Round 9: the miss reads as a miss. The eyes drop with the squash, and
-    // from frame 4 (133 ms) to 690 ms the face is the sad one: brows with
-    // their inner ends up, and a mouth that turns down. At 690 the brows go
-    // and the mouth is flat while the eyes lift over three frames; the small
-    // smile comes back only when they are up (790 ms). Round 8 smiled at
-    // 700 with the eyes still on the floor, two feelings at once (critic).
-    // The peach starts to fade at 600 ms and is gone by 780.
-    // Round 10: the brows land with the hit (frame 1) and stay until the peach has gone (780 ms).
+    // The sad face lands with the dip and stays until the red has gone; the
+    // eyes lift, and only then does the small smile come back.
     eyes: [[0, "down"], [FLINCH_SAD_MS, "sad"], [FLINCH_LIFT_MS, "down"], [FLINCH_UP_MS, "open"], [FLINCH_END_MS, null]],
     status: [[0, "wrong"], [600, "none"]],
-    breath: held(f(10), FLINCH_END_MS),
-    // One slow sigh while it looks down: the face sinks a little and lifts.
-    beats: [nodFrom(f(10), 500, 1)],
+    breath: held(FLINCH_SHAKEN_MS, FLINCH_END_MS),
   },
 
   /**

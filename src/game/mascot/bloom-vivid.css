@@ -427,7 +427,7 @@
   --vivid-hue: #4fe0a0;
 }
 .berry-origin[data-vivid-status="wrong"] {
-  --vivid-hue: #ffb072;
+  --vivid-hue: #ff4d61;
 }
 .berry-origin[data-vivid-status="hint"] {
   --vivid-hue: #ffc93d;
@@ -485,7 +485,7 @@
   opacity: calc(0.4 * var(--vivid-level, 1));
 }
 /*
- * The two warm colours (a hint's amber, a wrong answer's peach) are light,
+ * The two warm colours (a hint's amber, a wrong answer's red) are light,
  * not paint (round 8). Painted over the body's blue they mixed to a muddy
  * olive band. Now the wash adds its light to the blue instead of covering it,
  * so the foot of the body glows warm and never goes brown, and most of the
@@ -496,9 +496,13 @@
   mix-blend-mode: screen;
   opacity: calc(0.7 * var(--vivid-level, 1));
 }
-.berry-origin[data-vivid-status="hint"] .berry-vivid-glow,
-.berry-origin[data-vivid-status="wrong"] .berry-vivid-glow {
+.berry-origin[data-vivid-status="hint"] .berry-vivid-glow {
   opacity: calc(0.62 * var(--vivid-level, 1));
+}
+/* A wrong answer's red comes from below, where the wrong-answer panel slides up (owner, 25 Dec). */
+.berry-origin[data-vivid-status="wrong"] .berry-vivid-glow {
+  top: 24%;
+  opacity: calc(0.75 * var(--vivid-level, 1));
 }
 
 /* ------------------------------------------------------------------- badge -- */
