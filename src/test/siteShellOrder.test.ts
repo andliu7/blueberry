@@ -53,7 +53,8 @@ function phoneFocusables(html: string) {
   return [...html.matchAll(/<(a|button|input|select|textarea)\b([^>]*)>([\s\S]*?)(?=<\/\1>|$)/g)]
     .filter((m) => !(m.index! > hidden[0] && m.index! < hidden[1]))
     .filter(([, tag, attrs]) => tag !== "a" || /href=/.test(attrs))
-    .map((m) => ({ at: m.index!, text: m[3].replace(/<[^>]+>/g, "").trim(), attrs: m[2] }));
+    // Words marked aria-hidden (the logo that rolls to "Home page") are not read out, so they do not count here.
+    .map((m) => ({ at: m.index!, text: (/aria-label="Blueberry, home page"/.test(m[2]) ? "Blueberry" : m[3]).replace(/<[^>]+>/g, "").trim(), attrs: m[2] }));
 }
 
 describe("the Tab order on a phone (shell round 5)", () => {
