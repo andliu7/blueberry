@@ -501,10 +501,6 @@
   transform: translateY(3px);
   border-bottom-width: 2px;
 }
-.dr-option.is-chosen {
-  border-color: var(--bb-primary-bright);
-  background: color-mix(in srgb, var(--bb-primary-bright) 8%, var(--bb-card));
-}
 .dr-option__tag {
   align-self: stretch;
   display: grid;
@@ -515,9 +511,6 @@
   font-weight: 900;
   font-size: 0.8rem;
   color: var(--bb-muted-foreground);
-}
-.dr-option.is-chosen .dr-option__tag {
-  color: var(--bb-primary-ink);
 }
 .dr-draw {
   display: flex;

@@ -3,10 +3,11 @@
  * held here in a node test because they live in beats/mcq/session.ts and not
  * in JSX:
  *
- * 1. Tap to grade. A question whose options are all bare numbers is answered
- *    by one tap; every other question keeps pick, then press Check.
- * 2. The idle nudge's wording, which never mentions Check where there is none
- *    and never tells the student they can change their mind.
+ * 1. Tap to grade. Every question is answered by one tap (owner, 25 Dec 2026;
+ *    until then only bare-number questions were). Bare numbers still decide
+ *    whether the answers draw as number chips.
+ * 2. The idle nudge's wording, which never mentions Check, because there is
+ *    none, and never tells the student they can change their mind.
  * 3. The "again" label: a question is marked as a retry only when it was
  *    missed before and has come back (the lesson's recycle pass).
  */
@@ -16,12 +17,11 @@ import { MCQ_BEATS } from "../beats/mcq";
 import {
   RETRY_LABEL,
   advance,
-  canCommit,
   commitPick,
   idleNudge,
   isBareNumber,
   isRetryOfMiss,
-  isTapToGrade,
+  isNumberChips,
   selectOption,
   startMcqSession,
   takeHint,
@@ -54,14 +54,14 @@ describe("isBareNumber", () => {
   });
 });
 
-describe("isTapToGrade", () => {
+describe("isNumberChips", () => {
   it("is true only when every option is a bare number", () => {
-    expect(isTapToGrade(numbers)).toBe(true);
-    expect(isTapToGrade(words)).toBe(false);
+    expect(isNumberChips(numbers)).toBe(true);
+    expect(isNumberChips(words)).toBe(false);
   });
   it("is false for a row too long to sit on one line", () => {
     const six = { ...numbers, options: ["1", "2", "3", "4", "5", "6"].map((text, i) => ({ ...numbers.options[0]!, id: `o${i}`, text })) };
-    expect(isTapToGrade(six)).toBe(false);
+    expect(isNumberChips(six)).toBe(false);
   });
 });
 
@@ -86,13 +86,12 @@ describe("tapToGrade", () => {
     expect(done!.offer).toEqual(twoStep!.offer);
   });
 
-  it("grades nothing on a word question: a tap there only picks", () => {
+  it("grades a word question on the tap too, once", () => {
     const session = startMcqSession([words], "declared");
-    expect(tapToGrade(session, words.correctOptionId, AT)).toBeNull();
-    const picked = selectOption(session, words.correctOptionId);
-    expect(picked.reveal).toBeNull();
-    expect(picked.results).toHaveLength(0);
-    expect(canCommit(picked)).toBe(true);
+    const done = tapToGrade(session, words.correctOptionId, AT);
+    expect(done!.reveal.matchedAnswer).toBe(true);
+    expect(done!.session.results).toHaveLength(1);
+    expect(tapToGrade(done!.session, wrongId(words), AT)).toBeNull();
   });
 
   it("grades nothing twice, nothing unknown, and nothing Hint ruled out", () => {
@@ -106,14 +105,12 @@ describe("tapToGrade", () => {
 });
 
 describe("idleNudge", () => {
-  it("says pick, then Check, on an ordinary question", () => {
-    expect(idleNudge(words)).toBe("Pick an answer, then press Check.");
-  });
-  it("does not mention Check on a tap-to-grade question", () => {
-    expect(idleNudge(numbers)).not.toContain("Check");
+  it("says to tap, and names Check only on the question that has one", () => {
+    expect(idleNudge()).toBe("Tap an answer.");
+    expect(idleNudge(true)).toBe("Tap an atom, then press Check.");
   });
   it("never tells the student they can change their mind", () => {
-    for (const beat of [words, numbers]) expect(idleNudge(beat).toLowerCase()).not.toContain("change your mind");
+    for (const atoms of [true, false]) expect(idleNudge(atoms).toLowerCase()).not.toContain("change your mind");
   });
 });
 
@@ -138,10 +135,10 @@ describe("isRetryOfMiss", () => {
 });
 
 describe("the authored corpus", () => {
-  it("lists which questions are tap-to-grade today, so a content change shows up here", () => {
-    const ids = MCQ_BEATS.filter(isTapToGrade).map((beat) => beat.id);
+  it("lists which questions draw number chips today, so a content change shows up here", () => {
+    const ids = MCQ_BEATS.filter(isNumberChips).map((beat) => beat.id);
     // Not a fixed list (content is being written): only that the rule runs over every beat without throwing.
     expect(Array.isArray(ids)).toBe(true);
-    console.info(`tap-to-grade beats: ${ids.length}`, ids.slice(0, 12));
+    console.info(`number-chip beats: ${ids.length}`, ids.slice(0, 12));
   });
 });

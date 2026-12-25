@@ -88,7 +88,6 @@ function pickWrong(container: HTMLElement, beat: McqBeat): void {
   const option = [...container.querySelectorAll<HTMLButtonElement>('[aria-label="Answer options"] button')][index];
   if (option === undefined) throw new Error("no wrong option button");
   act(() => option.click());
-  act(() => button(container, "Check").click());
 }
 
 /** The tray's own key (CONTINUE, TRY AGAIN): its last button, after any Why? summaries. */

@@ -15,23 +15,22 @@
  *
  * THE THREE THINGS THE REFERENCE CAPTURES SHOW AND THE FIRST ATTEMPT MISSED.
  *
- *   1. PICK, THEN PRESS. "fill in the blank.png" and the how_to capture both
- *      put a full width CHECK under the options, and in the how_to capture it
- *      is visibly inactive because nothing is picked yet. A tap selects; the
- *      button commits. Selecting is free and changeable.
- *      THE ONE EXCEPTION (owner, 13 Dec 2026): a question whose options are
- *      all bare numbers draws one row of big round number chips, and a tap on
- *      a chip picks and grades at once, with no Check. The rule and the
- *      reason it is safe live in session.ts (isTapToGrade).
- *      AND ONE OTHER SHAPE THAT KEEPS THE RULE (owner, 14 Dec 2026): a
- *      tap-the-atom question draws no option list at all. Its options are
- *      glass markers on the atoms of the molecule (AtomPickCard.tsx), a tap
- *      on one selects it, a line under the question names it, and Check
- *      commits. session.ts isAtomPick decides which questions these are.
+ *   1. ONE TAP ANSWERS (owner, 25 Dec 2026: "no more lock in choices. it
+ *      should give you feedback when you guess at first"). There is no Check
+ *      here: a tap on an answer grades it, the tray says right or wrong with
+ *      the explanation, and CONTINUE is the only button. A drag or a scroll
+ *      that ends on an answer does not count (tapGuard.ts), which is the
+ *      mis-tap the old Check press was there to catch.
+ *      Four shapes of answer share that one rule: square cards with the
+ *      molecule drawn on them (moleculeCards.ts), rows of words, a row of
+ *      number chips (session.ts isNumberChips), and glass markers on the
+ *      atoms of a drawing (AtomPickCard.tsx, session.ts isAtomPick). The
+ *      atoms are the exception: they are small, so a tap selects one and a
+ *      Check key in the bottom bar grades it (owner, 25 Dec 2026).
  *
  *   2. THE BUTTON DOES NOT MOVE. "short explanation.png" puts CONTINUE in the
- *      same full bleed slot at the bottom of the sheet that CHECK occupied,
- *      after an explanation that can be several lines. Here that is a sticky
+ *      same full bleed slot at the bottom of the sheet every time, after an
+ *      explanation that can be several lines. Here that is a sticky
  *      action bar rather than the last child of a growing column, so the way
  *      forward is in the same place before and after the answer. `pb-safe` is
  *      theme.css's safe area inset, so it clears the home indicator too.
@@ -62,7 +61,7 @@
  * GREEN RIGHT, RED WRONG (A2 round 4, owner direction 2026-10-15 item 2).
  * This screen used to have no red at all; the owner reversed that. The answer
  * is marked green with a tick, a wrong pick red with a cross, and the verdict
- * is the shared AnswerTray docked where CHECK was.
+ * is the shared AnswerTray docked at the bottom.
  *
  * SELECTION IS SAID WITH FORM, NEVER WITH A WORD. blueberry_r9-lesson-reaction
  * marks the picked candidate by keeping the cream fill and adding an indigo
@@ -97,12 +96,10 @@
  *
  * AND THE ANSWERS ARE PICTURES TOO, WHERE THEY CAN BE. Owner ruling 2 of the
  * same day: "OPTION CARDS ARE PICTURES WITH CAPTIONS, not captions with
- * pictures". A beat whose options are positions or structures renders as the
- * committed frame's 2 by 2 tile grid, drawn from the option-figure table in
- * `mcqFigures.ts`; a beat whose options are RULES keeps the word rows, because
- * a rule is not a molecule and the reference frame draws its own rule answers
- * as words as well. The table decides which, all or nothing per beat, and this
- * file only asks it.
+ * pictures". moleculeCards.ts says which answers are drawn. An answer that is
+ * not a molecule ("They tie") is a word row under the cards, and a question
+ * whose answers are RULES keeps word rows for all of them, because a rule is
+ * not a molecule. This file only asks that table.
  */
 
 import { Suspense, lazy, useEffect, useRef, type ReactNode } from "react";
@@ -119,15 +116,17 @@ import { type MasteryLevel, type McqBeat } from "../types";
 import { ExitMark, FlagMark } from "../chromeIcons";
 import { LessonBar } from "../LessonBar";
 import { ToolRail } from "../../app/ui/ToolRail";
-import { McqVisualCard } from "./McqVisualCard";
-import { mcqOptionTiles, mcqVisualFor } from "./mcqFigures";
+import { McqVisualCard, captionRuns } from "./McqVisualCard";
+import { mcqVisualFor } from "./mcqFigures";
+import { cardCaption, mcqOptionCards } from "./moleculeCards";
+import { useTapGuard } from "../tapGuard";
 import { StructureFigure } from "../../onboarding/StructureFigure";
 import { type McqReveal } from "./grade";
 import { AnswerTray, TrayWhy } from "../AnswerTray";
 import { BloomVerdictBerry } from "../BloomVerdictBerry";
 import { OptionMark } from "./OptionMark";
 import { EnergyVisualCard } from "../../energy/EnergyVisualCard";
-import { RETRY_LABEL, idleNudge, type McqProgress } from "./session";
+import { RETRY_LABEL, idleNudge, isNumberChips, type McqProgress } from "./session";
 import { AtomPickCard } from "./AtomPickCard";
 import { HintAnimationSheet } from "./HintAnimationSheet";
 import { hintLadderFor, type HintRung } from "./hint";
@@ -181,18 +180,17 @@ export interface McqBeatViewProps {
   readonly beat: McqBeat;
   /** The rung this question is graded at. Kept for callers; nothing on screen reads it now. */
   readonly level: MasteryLevel;
-  /** The option under the finger. Not yet an answer. Null before the first tap. */
+  /** The option the student tapped, or null before they answer. */
   readonly selectedId: string | null;
   /** The graded result, or null while the student is still picking. */
   readonly reveal: McqReveal | null;
   readonly progress: McqProgress;
-  /** "Check" before the commit, "Continue" after. From session.commitLabel. */
-  readonly primaryLabel: string;
-  /** Whether the one button is live. Inactive with nothing picked, per the how_to capture. */
-  readonly primaryEnabled: boolean;
-  /** Commit the pick, or move on once it is committed. One slot, one handler. */
-  readonly onPrimary: () => void;
-  readonly onSelect: (optionId: string) => void;
+  /** Move on, once the answer is in. */
+  readonly onContinue: () => void;
+  /** A tap on an answer. It grades at once, unless onCheck is given. */
+  readonly onAnswer: (optionId: string) => void;
+  /** Grade the selection. Given on a tap-the-atom question only, and it is what puts Check in the bar. */
+  readonly onCheck?: () => void;
   /** The X. Leaves the run without recording anything for this beat. */
   readonly onExit: () => void;
   /** The flag. Says this beat reads wrong or unclear. */
@@ -205,11 +203,6 @@ export interface McqBeatViewProps {
    * (It used to switch a boxed how-to line that was always on screen.)
    */
   readonly showHowTo?: boolean;
-  /**
-   * A number-chip question (session.ts isTapToGrade): the options draw as one
-   * row of round chips, `onSelect` grades on the tap, and no Check is drawn.
-   */
-  readonly tapToGrade?: boolean;
   /** This question was missed earlier and is being served again: label it. */
   readonly retry?: boolean;
   readonly reducedMotion?: boolean;
@@ -228,7 +221,7 @@ export interface McqBeatViewProps {
   readonly bloom?: BerryReactions;
   /** Non-zero on a wrong-again tray: the Why? control wears the hint ring (BloomHintRing). */
   readonly hintRingKey?: number;
-  /** The Hint key beside Check. Absent: no Hint (graded finals stay hint-free). */
+  /** The Hint key in the bottom bar. Absent: no Hint (graded finals stay hint-free). */
   readonly hint?: McqHintView;
   /** What the lesson's topic makes the berry (berryTopicState.ts). */
   readonly topicState?: BerryState;
@@ -271,15 +264,13 @@ export function McqBeatView({
   selectedId,
   reveal,
   progress,
-  primaryLabel,
-  primaryEnabled,
-  onPrimary,
-  onSelect,
+  onContinue,
+  onAnswer,
+  onCheck,
   onExit,
   onReport,
   reported,
   showHowTo,
-  tapToGrade = false,
   retry = false,
   reducedMotion = false,
   progressSlot,
@@ -305,7 +296,7 @@ export function McqBeatView({
   // question (atomPick.ts): null for every other question.
   const visual = mcqVisualFor(beat.id);
   const atoms = atomChoices(beat, visual);
-  const nudge = showHowTo !== false && !answered && idle === "thinking" ? idleNudge(beat, atoms !== null) : null;
+  const nudge = showHowTo !== false && !answered && idle === "thinking" ? idleNudge(atoms !== null) : null;
   // The atom under the student's finger, for the line under the question.
   const pickedAtom = atoms?.find((choice) => choice.optionId === selectedId)?.target;
   const pickedLabel = pickedAtom === undefined ? null : atomLabel(pickedAtom);
@@ -317,8 +308,15 @@ export function McqBeatView({
   const hintSpent = hint !== undefined && hint.used && !showMe;
   const choose = (optionId: string) => {
     if (answered || optionId === ruledOut) return;
-    onSelect(optionId);
+    onAnswer(optionId);
   };
+  const tapGuard = useTapGuard();
+  const checkKey =
+    onCheck === undefined ? null : (
+      <ChipPress block={hint === undefined} className={hint === undefined ? "w-full" : "mcq-hint__check"} disabled={selectedId === null} onClick={onCheck}>
+        Check
+      </ChipPress>
+    );
 
   // THE OPTIONS STAY IN SIGHT ABOVE THE TRAY, AND SO DOES THE QUESTION. Once
   // the answer is in, the column scrolls only by as much as the options reach
@@ -343,10 +341,15 @@ export function McqBeatView({
     scroller.scrollBy({ top: Math.min(overlap, Math.max(0, roomAbove)), behavior: reducedMotion ? "auto" : "smooth" });
   }, [answered, reducedMotion]);
 
-  const tiles = mcqOptionTiles(
-    beat.id,
-    beat.options.map((option) => option.id),
-  );
+  const chips = isNumberChips(beat);
+  const drawn = chips
+    ? null
+    : mcqOptionCards(
+        beat.id,
+        beat.options.map((option) => option.id),
+      );
+  const cardOptions = beat.options.filter((option) => drawn?.cards[option.id] !== undefined);
+  const wordOptions = beat.options.filter((option) => drawn?.cards[option.id] === undefined);
 
   return (
     // `min-h-0 flex-1` rather than `h-full max-h-full`: percentages resolve
@@ -388,8 +391,8 @@ export function McqBeatView({
           free space, so that it can fit into one page"). The gaps here are
           12px rather than 16px, the stem is one heading step down (below)
           and the option rows are a little shorter (beat-chrome.css). Measured
-          at 390 by 844: the stem, the picture, the options and Check all sit
-          on the first screen. */}
+          at 390 by 844: the stem, the picture and the options all sit on the
+          first screen. */}
       <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-3 md:px-6">
         {reported ? (
           // Fixed to the bottom, above the action bar, so it never pushes the
@@ -420,7 +423,7 @@ export function McqBeatView({
 
             ONE STEP DOWN ON SIZE as well (bb-h2, 20px, not bb-h1's 24px):
             a long stem at 24px ran to four lines on a phone and alone pushed
-            the last option under the Check bar. It is still the largest text
+            the last option under the bottom bar. It is still the largest text
             on the screen. */}
         <div>
           {/* A missed question, back for its second go. Present from the
@@ -487,7 +490,7 @@ export function McqBeatView({
             drawKey={beat.id}
             reducedMotion={reducedMotion}
           />
-        ) : visual === null ? (
+        ) : drawn?.replacesVisual === true ? null : visual === null ? (
           <EnergyVisualCard beatId={beat.id} />
         ) : (
           <McqVisualCard visual={visual} drawKey={beat.id} />
@@ -497,16 +500,11 @@ export function McqBeatView({
             radiogroup needs roving tabindex and arrow key handling, and this
             list is four items a student taps. Boring beats clever here.
 
-            TWO SHAPES, AND THE CONTENT PICKS. "OPTION CARDS ARE PICTURES WITH
-            CAPTIONS", owner ruling 2, and blueberry_r9-lesson-reaction draws
-            the candidates as a 2 by 2 of tiles carrying a drawn structure over
-            a short name. So a beat whose options are POSITIONS or STRUCTURES
-            gets that grid, from the option-figure table in mcqFigures.ts. A
-            beat whose options are RULES ("activating and meta directing") gets
-            the word rows below it, because a rule is not a molecule and the
-            reference frame draws its own rule answers as words too. The table
-            decides, never this file, and it is all-or-nothing per beat so a
-            comparison is never half drawn.
+            TWO SHAPES, AND THE CONTENT PICKS. An answer that is a molecule is
+            a square card with the structure on it, two across at every width
+            (option-tiles in lesson/scheme.css). An answer in words is a row.
+            moleculeCards.ts decides which, never this file, and a question
+            can have both: two molecules side by side, "They tie" under them.
 
             THE ROWS STRETCH WHILE THE QUESTION IS OPEN, which is the S3
             dead-zone carry applied to this screen: three short options and a
@@ -519,115 +517,74 @@ export function McqBeatView({
             group shorter than its own rows, and the rows then drew on top
             of the tools and the report link underneath (measured at 375 by
             667 on u1-hx-dienes). Without it the column scrolls instead. */}
-        {atoms !== null ? null : tapToGrade ? (
-          // NUMBER CHIPS. Every option is a bare number, so the options are
-          // one row of big round chips and a tap grades at once (session.ts
-          // isTapToGrade has the rule and why a mis-tap is unlikely here: the
-          // chips are large and the row does not scroll). They wear the same
-          // four looks as the word rows, so right is still green with a tick
-          // and a wrong pick red with a cross.
-          <div role="group" aria-label="Answer options" className="number-chips shrink-0">
-            {beat.options.map((option) => {
-              const isAnswer = option.id === beat.correctOptionId;
-              const isSelected = selectedId === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => choose(option.id)}
-                  aria-disabled={answered || option.id === ruledOut || undefined}
-                  aria-pressed={isSelected}
-                  data-state={optionState(answered, isAnswer, isSelected)}
-                  data-out={option.id === ruledOut ? "true" : undefined}
-                  className="option-card number-chip"
-                >
-                  <span>{option.text.trim()}</span>
-                  {option.id === ruledOut ? <OutMark /> : null}
-                  <OptionMark state={optionState(answered, isAnswer, isSelected)} />
-                </button>
-              );
-            })}
-          </div>
-        ) : tiles !== null ? (
-          // `shrink-0`, and NO growth clause. The tiles carry their own aspect
-          // ratio now, so growing the grid could never make them bigger; what
-          // it did instead was let flexbox SHRINK the grid below its rows'
-          // own height, and the second row then overflowed on top of the
-          // explanation panel underneath. Measured after grading: the third
-          // tile drew across the reveal text.
-          <ul className="option-tiles shrink-0" role="group" aria-label="Answer options">
-            {beat.options.map((option, index) => {
-              const isAnswer = option.id === beat.correctOptionId;
-              const isSelected = selectedId === option.id;
-              const tile = tiles[option.id] as NonNullable<(typeof tiles)[string]>;
-              // Every tile question shows A, B, C under the drawings until
-              // Check, then the names: "Pick the thiol" over a tile captioned
-              // "ethanethiol" was answered by reading (audit 23 Oct, top-25 #11).
-              // A first meeting too: the audit's three examples are all L0, and
-              // the names still teach once they appear with the answer.
-              const named = answered;
-              return (
-                <li key={option.id}>
-                  <button
-                    type="button"
-                    onClick={() => choose(option.id)}
-                    aria-disabled={answered || option.id === ruledOut || undefined}
-                    aria-pressed={isSelected}
-                    data-state={optionState(answered, isAnswer, isSelected)}
-                    data-out={option.id === ruledOut ? "true" : undefined}
-                    className="option-tile"
-                  >
-                    <StructureFigure figure={tile.figure} className="option-tile__figure" />
-                    {/* THE NAME SITS UNDER THE PICTURE, small and in the muted
-                        ink, per ruling 2: the name is a label on the thing
-                        rather than the thing. The option's full authored
-                        wording still reaches a screen reader, because the
-                        caption is a short name and the option is a sentence. */}
-                    <span className="option-tile__caption" aria-hidden>
-                      {named ? (tile.name ?? option.text) : String.fromCharCode(65 + index)}
-                    </span>
-                    {/* Kept for a screen reader even before Check: without a
-                        name, a drawing is no option at all to a student who
-                        cannot see it. */}
-                    <span className="sr-only">{option.text}</span>
-                    {option.id === ruledOut ? <OutMark /> : null}
-                    <OptionMark state={optionState(answered, isAnswer, isSelected)} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
+        {atoms !== null ? null : (
           <div
             role="group"
             aria-label="Answer options"
-            className={`flex flex-col gap-2 ${answered ? "shrink-0" : "flex-1"}`}
+            // The rows share the free height while the question is open; cards and chips keep their own size.
+            className={`flex flex-col gap-2.5 ${answered || drawn !== null || chips ? "shrink-0" : "flex-1"}`}
+            {...tapGuard}
           >
-            {beat.options.map((option) => {
-              const isAnswer = option.id === beat.correctOptionId;
-              const isSelected = selectedId === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => choose(option.id)}
-                  aria-disabled={answered || option.id === ruledOut || undefined}
-                  aria-pressed={isSelected}
-                  data-state={optionState(answered, isAnswer, isSelected)}
-                  data-out={option.id === ruledOut ? "true" : undefined}
-                  className={`option-card text-scale-base font-normal ${
-                    answered ? "" : "max-h-36 flex-1"
-                  }`}
-                >
-                  {/* The lift says picked and the fill says answer, and since
-                      the graded states also carry a mark neither fact is told
-                      by colour alone. See OptionMark. */}
-                  <span>{option.text}</span>
-                  {option.id === ruledOut ? <OutMark /> : null}
-                  <OptionMark state={optionState(answered, isAnswer, isSelected)} />
-                </button>
-              );
-            })}
+            {cardOptions.length === 0 ? null : (
+              <ul className="option-tiles option-cards shrink-0" data-count={cardOptions.length}>
+                {cardOptions.map((option, index) => {
+                  const card = drawn!.cards[option.id]!;
+                  const state = optionState(answered, option.id === beat.correctOptionId, selectedId === option.id);
+                  // Letters until the answer is in, then the names: "Pick the thiol" over a card captioned
+                  // "ethanethiol" was answered by reading (audit 23 Oct, top-25 #11). A question that already
+                  // names the two molecules it compares may caption them from the start (moleculeCards.ts named).
+                  const caption = cardCaption(card, option.text, index, drawn!.named || answered);
+                  return (
+                    <li key={option.id}>
+                      <button
+                        type="button"
+                        onClick={() => choose(option.id)}
+                        aria-disabled={answered || option.id === ruledOut || undefined}
+                        aria-pressed={selectedId === option.id}
+                        data-state={state}
+                        data-out={option.id === ruledOut ? "true" : undefined}
+                        className="option-tile"
+                      >
+                        <StructureFigure figure={card.figure} box={drawn!.boxes[option.id]!} className="option-tile__figure" />
+                        <span className="option-tile__caption" aria-hidden>
+                          {captionRuns(caption)}
+                        </span>
+                        {/* The answer in words, for a screen reader, even before the answer is in: without
+                            it a drawing is no option at all to a student who cannot see it. */}
+                        <span className="sr-only">{option.text}</span>
+                        {option.id === ruledOut ? <OutMark /> : null}
+                        <OptionMark state={state} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <div className={chips ? "number-chips shrink-0" : "contents"}>
+              {wordOptions.map((option) => {
+                const state = optionState(answered, option.id === beat.correctOptionId, selectedId === option.id);
+                // The stretch: three short answers and a screenful of empty page become three big rows.
+                const shape = chips
+                  ? "number-chip"
+                  : `text-scale-base font-normal ${answered || drawn !== null ? "" : "max-h-36 flex-1"}`;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => choose(option.id)}
+                    aria-disabled={answered || option.id === ruledOut || undefined}
+                    aria-pressed={selectedId === option.id}
+                    data-state={state}
+                    data-out={option.id === ruledOut ? "true" : undefined}
+                    className={`option-card ${shape}`}
+                  >
+                    <span>{option.text.trim()}</span>
+                    {option.id === ruledOut ? <OutMark /> : null}
+                    <OptionMark state={state} />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -651,21 +608,20 @@ export function McqBeatView({
         </div>
       </div>
 
-      {/* The one slot the way forward always lives in. Before the answer it
-          holds CHECK (a flat grey slab until something is picked, green once
-          it is live). After the answer the SAME slot becomes the answer tray,
-          green or red, with CONTINUE in the tray's colour (AnswerTray.tsx).
-          Sticky as well as last in a flex column, so it stays put whether this
-          sheet has a bounded height of its own or scrolls with the page. */}
+      {/* The one slot the way forward always lives in. While the question is
+          open it holds the Hint key and Bloom; once an answer is tapped the
+          SAME slot becomes the answer tray, green or red, with CONTINUE in the
+          tray's colour (AnswerTray.tsx). Sticky as well as last in a flex
+          column, so it stays put whether this sheet has a bounded height of
+          its own or scrolls with the page. */}
       {reveal !== null ? (
         <AnswerTray
           tone={reveal.matchedAnswer ? "right" : "wrong"}
           title={reveal.matchedAnswer ? "Nice" : "Not quite"}
           combo={combo}
           badge={!reveal.matchedAnswer && reveal.firstMeeting ? "First tries don't count" : undefined}
-          actionLabel={primaryLabel}
-          onAction={onPrimary}
-          actionDisabled={!primaryEnabled}
+          actionLabel="Continue"
+          onAction={onContinue}
           mascot={
             // ONE BERRY FOR THE VERDICT. The bar berry above unmounts with
             // the action bar, and this one takes its place in the tray, so
@@ -722,21 +678,10 @@ export function McqBeatView({
               />
             </BloomStage>
           </span>
-          {/* ON A NUMBER-CHIP QUESTION THERE IS NO CHECK, because the tap
-              grades. The key is still laid out, hidden and inert, so the bar
-              is exactly the height it is on every other question and the
-              bottom of the screen does not jump from one question to the
-              next. A hidden key is out of the tab order and unseen by a
-              screen reader. */}
+          {/* The bar keeps one height with or without the Hint key, so the
+              bottom of the screen does not jump when the tray arrives. */}
           {hint === undefined ? (
-            <ChipPress
-              className={tapToGrade ? "invisible w-full" : "w-full"}
-              disabled={tapToGrade || !primaryEnabled}
-              aria-hidden={tapToGrade || undefined}
-              onClick={tapToGrade ? undefined : onPrimary}
-            >
-              {primaryLabel}
-            </ChipPress>
+            (checkKey ?? <div className="min-h-13" />)
           ) : (
             <>
               {/* The nudge is a polite status, so a screen reader hears it
@@ -773,14 +718,7 @@ export function McqBeatView({
                   {showMe ? "Show me" : hint.used ? "Used" : "Hint"}
                   <BloomHintRing ringKey={hint.ringKey} reducedMotion={reducedMotion} />
                 </ChipPress>
-                <ChipPress
-                  className={tapToGrade ? "mcq-hint__check invisible" : "mcq-hint__check"}
-                  disabled={tapToGrade || !primaryEnabled}
-                  aria-hidden={tapToGrade || undefined}
-                  onClick={tapToGrade ? undefined : onPrimary}
-                >
-                  {primaryLabel}
-                </ChipPress>
+                {checkKey}
               </div>
             </>
           )}

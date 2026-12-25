@@ -2729,7 +2729,7 @@ describe("round 9: one spiral, a poke that holds, a miss that reads as a miss, a
     expect(run.some((s) => s.eyes === "arch")).toBe(true);
     // The lesson's start sheet asks for it when the guess is locked.
     const preview = readFileSync(new URL("../beats/LessonPreview.tsx", import.meta.url), "utf8");
-    expect(preview).toMatch(/vivid=\{phase === "locked" \? "nod" : undefined\}/);
+    expect(preview).toMatch(/vivid=\{phase === "answered" \? "nod" : undefined\}/);
   });
 });
 

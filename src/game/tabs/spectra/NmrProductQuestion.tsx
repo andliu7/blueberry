@@ -10,7 +10,7 @@
  *
  * No NMR tool is offered while this runs: in a challenge or test the reference tools are
  * hidden (app/ui/toolAccess.tsx), and the peak table here is the whole of the data. There is
- * no calculator. After the check, the right structure is drawn and each signal row rings the
+ * no calculator. After the answer, the right structure is drawn and each signal row rings the
  * atoms it comes from, so the student sees WHY the spectrum fits.
  *
  * It is a lesson/practice/challenge item (pool kind "nmrProduct"), played by PoolItemsStep
@@ -20,6 +20,7 @@
 import { useRef, useState } from "react";
 import "./spectra.css";
 import { AnswerTray, TrayWhy } from "../../beats/AnswerTray";
+import { useTapGuard } from "../../beats/tapGuard";
 import type { BeatResult, MasteryLevel } from "../../beats/types";
 import { irAid, peakRows } from "./spectraModel";
 import { StructureView } from "./StructureView";
@@ -44,20 +45,22 @@ export function nmrProductWhy(q: Question): string {
 
 export function NmrProductQuestion({ question, level = 1, onResult, onContinue, onAnswer }: NmrProductQuestionProps) {
   const [picked, setPicked] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
+  const checked = picked !== null;
+  const tapGuard = useTapGuard();
   const [showIr, setShowIr] = useState(false);
   const [hover, setHover] = useState<readonly number[]>([]);
   const started = useRef(Date.now());
   const rows = peakRows(question.product.h1);
   const right = question.options[question.answer];
 
-  const check = () => {
-    if (picked === null) return;
-    setChecked(true);
-    const ok = picked === question.answer;
+  // One tap answers it (owner, 25 Dec 2026). A second tap finds an answer already in and does nothing.
+  const answer = (pick: number) => {
+    if (picked !== null) return;
+    setPicked(pick);
+    const ok = pick === question.answer;
     onAnswer?.(ok);
     const base = { beatId: question.id, level, elapsedMs: Date.now() - started.current, at: new Date().toISOString() } as const;
-    const chosen = question.options[picked];
+    const chosen = question.options[pick];
     onResult?.(
       ok
         ? { ...base, kind: "correct", cause: "matches_requested_route" }
@@ -108,7 +111,7 @@ export function NmrProductQuestion({ question, level = 1, onResult, onContinue, 
           IR hint
         </button>
       )}
-      <div className="nq-options" role="group" aria-label="Choose the product">
+      <div className="nq-options" role="group" aria-label="Choose the product" {...tapGuard}>
         {question.options.map((o, i) => (
           <button
             key={o.smiles}
@@ -117,18 +120,13 @@ export function NmrProductQuestion({ question, level = 1, onResult, onContinue, 
             aria-pressed={picked === i}
             disabled={checked}
             data-state={checked ? (i === question.answer ? "right" : picked === i ? "wrong" : undefined) : undefined}
-            onClick={() => setPicked(i)}
+            onClick={() => answer(i)}
             aria-label={`Option ${i + 1}, formula ${o.formula}`}
           >
             <span dangerouslySetInnerHTML={{ __html: o.svg }} />
           </button>
         ))}
       </div>
-      {checked ? null : (
-        <button type="button" className="pt-btn" disabled={picked === null} onClick={check}>
-          Check
-        </button>
-      )}
       {checked ? (
         <AnswerTray
           tone={picked === question.answer ? "right" : "wrong"}

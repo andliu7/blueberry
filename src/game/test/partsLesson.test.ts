@@ -125,7 +125,7 @@ function onScreen() {
 
 /** Answer the question on screen right or wrong, then pass its feedback. False when no question is up. */
 async function answer(right: boolean): Promise<boolean> {
-  await settle(() => options().length > 1 && button("Check") === undefined && host.querySelector("button") !== null, 40);
+  await settle(() => options().length > 1 && host.querySelector("button") !== null, 40);
   const beat = onScreen();
   const all = options();
   if (all.length === 0) return false;
@@ -136,7 +136,6 @@ async function answer(right: boolean): Promise<boolean> {
     target = (right ? all.find(isRight) : all.find((b) => !isRight(b))) ?? target;
   }
   act(() => target.click());
-  await press("Check");
   await settle(() => host.querySelector("[data-answer-tray]") !== null, 20);
   for (const label of ["Continue", "Try again", "Got it", "Next"]) {
     if (button(label) !== undefined) {
@@ -202,7 +201,6 @@ describe("the Starter counts", () => {
     const right = beat!.options.find((o) => o.id === beat!.correctOptionId)!;
     const wrong = options().find((b) => !said(b).includes(right.text) && b.getAttribute("aria-label") !== right.text)!;
     act(() => wrong.click());
-    await press("Check");
     await settle(() => host.querySelector('[data-answer-tray="wrong"]') !== null);
     const tray = said(host.querySelector('[data-answer-tray="wrong"]')!);
     expect(tray).toContain("Not yet");

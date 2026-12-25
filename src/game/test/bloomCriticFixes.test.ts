@@ -25,7 +25,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { MCQ_BEATS } from "../beats/mcq";
 import { McqRunner } from "../beats/mcq/McqRunner";
-import { isTapToGrade } from "../beats/mcq/session";
+import { isNumberChips } from "../beats/mcq/session";
 import type { McqBeat } from "../beats/types";
 import { BIBLE_ROWS } from "../mascot/bloomBible";
 import { trainerOpening } from "../tabs/trainer/engine/TrainerScreen";
@@ -56,13 +56,13 @@ function mountElement(element: ReturnType<typeof createElement>): { container: H
 }
 
 /** The one line an idle student is shown (session.ts idleNudge). */
-const IDLE_LINE = "Pick an answer, then press Check.";
+const IDLE_LINE = "Tap an answer.";
 
 /** Every Bloom on screen is a Berry root ([data-state]) with a face (.bb-eyes[data-mood]). */
 const blooms = (root: ParentNode) => [...root.querySelectorAll("[data-state] .bb-eyes")];
 
 const wordBeatAt = (level: 0 | 1): McqBeat => {
-  const found = MCQ_BEATS.find((beat) => beat.levels.includes(level) && beat.options.every((o) => o.text.length > 0) && !isTapToGrade(beat));
+  const found = MCQ_BEATS.find((beat) => beat.levels.includes(level) && beat.options.every((o) => o.text.length > 0) && !isNumberChips(beat));
   if (found === undefined) throw new Error(`no rung-${level} word MCQ beat`);
   return found;
 };
@@ -71,8 +71,6 @@ function answerRight(container: HTMLElement, beat: McqBeat): void {
   const buttons = [...container.querySelectorAll<HTMLButtonElement>('[aria-label="Answer options"] button')];
   const index = beat.options.findIndex((o) => o.id === beat.correctOptionId);
   act(() => buttons[index]!.click());
-  const check = [...container.querySelectorAll("button")].find((b) => (b.textContent ?? "").trim() === "Check");
-  act(() => check!.click());
 }
 
 /* ------------------------------------------ 1. one Bloom on rung 0 -- */

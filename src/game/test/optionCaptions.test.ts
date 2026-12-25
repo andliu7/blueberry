@@ -1,6 +1,6 @@
 /**
  * Option captions do not give the answer away (audit 23 Oct, top-25 #11): a
- * graded tile question shows A, B, C under its drawings until Check, and the
+ * graded tile question shows A, B, C under its drawings until the tap, and the
  * names once the answer is in. A first meeting (L0) too: the audit's three
  examples are all L0, so they are checked here by id.
  */
@@ -29,10 +29,8 @@ function captions(level: MasteryLevel, answered: boolean, beat: McqBeat = drawn)
       selectedId: answered ? beat.correctOptionId : null,
       reveal,
       progress: { answered: 0, total: 1, fraction: 0, cleared: 0, clearedFraction: 0 },
-      primaryLabel: "Check",
-      primaryEnabled: false,
-      onPrimary: () => {},
-      onSelect: () => {},
+      onContinue: () => {},
+      onAnswer: () => {},
       onExit: () => {},
       onReport: () => {},
       reported: false,
@@ -46,11 +44,11 @@ describe("tile captions", () => {
     expect(drawn).toBeDefined();
   });
 
-  it("shows letters before Check on a graded question", () => {
+  it("shows letters before the answer on a graded question", () => {
     expect(captions(1, false)).toEqual(drawn.options.map((_, i) => String.fromCharCode(65 + i)));
   });
 
-  it("shows the names after Check", () => {
+  it("shows the names after the answer", () => {
     const tiles = mcqOptionTiles(drawn.id, drawn.options.map((option) => option.id))!;
     expect(captions(1, true)).toEqual(drawn.options.map((option) => tiles[option.id]!.name ?? option.text));
   });
@@ -60,14 +58,14 @@ describe("tile captions", () => {
   const AUDIT_L0 = ["u5-th-meet", "u8-anh-meet", "u1-allylic-pick"];
   const meetBeats = PATHWAY_UNITS.flatMap((unit) => unit.nodes.flatMap((node) => lessonMeetBeats(node.id)));
 
-  it.each(AUDIT_L0)("shows letters before Check on the first meeting %s", (id) => {
+  it.each(AUDIT_L0)("shows letters before the answer on the first meeting %s", (id) => {
     const meet = meetBeats.find((one) => one.id === id);
     expect(meet).toBeDefined();
     expect(mcqOptionTiles(meet!.id, meet!.options.map((option) => option.id))).not.toBeNull();
     expect(captions(0, false, meet)).toEqual(meet!.options.map((_, i) => String.fromCharCode(65 + i)));
   });
 
-  it.each(AUDIT_L0)("names the tiles of %s after Check", (id) => {
+  it.each(AUDIT_L0)("names the tiles of %s after the answer", (id) => {
     const meet = meetBeats.find((one) => one.id === id)!;
     const tiles = mcqOptionTiles(meet.id, meet.options.map((option) => option.id))!;
     expect(captions(0, true, meet)).toEqual(meet.options.map((option) => tiles[option.id]!.name ?? option.text));

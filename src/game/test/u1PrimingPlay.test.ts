@@ -104,26 +104,25 @@ function click(target: HTMLElement) {
   act(() => target.click());
 }
 
-describe("the guess locks in on CHECK, without the answer", () => {
-  it("locks the pick, shows no verdict, and hands the pick to START", () => {
+describe("one tap answers the guess (owner, 25 Dec 2026)", () => {
+  it("shows right or wrong with the why at once, takes no second tap, and hands the pick to START", () => {
     const guess = guessFor("u1-x2")!;
     const wrong = guess.options.find((option) => option.id !== guess.correctOptionId)!;
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     const onStart = vi.fn();
     open("u1-x2", onStart);
-    // CHECK is off until something is picked.
-    expect(button("Check").disabled).toBe(true);
+    expect(() => button("Check")).toThrow();
     click(button(wrong.text));
-    expect(button("Check").disabled).toBe(false);
-    click(button("Check"));
 
-    // Locked in: no tray, and no right or wrong anywhere on the options.
-    expect(host.querySelector("[data-answer-tray]")).toBeNull();
-    expect(host.textContent).toContain("Locked in");
-    expect(button(wrong.text).getAttribute("data-state")).toBe("picked");
-    expect(button(right.text).getAttribute("data-state")).toBe("rest");
+    const tray = host.querySelector("[data-answer-tray]");
+    expect(tray?.getAttribute("data-answer-tray")).toBe("wrong");
+    expect(tray?.textContent).toContain(right.text);
+    expect(tray?.textContent).toContain(firstSentence(guessPayoff("u1-x2", wrong.id)!.why).first);
+    expect(host.textContent).not.toContain("Locked in");
+    expect(button(wrong.text).getAttribute("data-state")).toBe("chosen");
+    expect(button(right.text).getAttribute("data-state")).toBe("answer");
 
-    // Locked: tapping another option now changes nothing.
+    // The answer is in: tapping another option now changes nothing.
     click(button(right.text));
     expect(button(right.text).getAttribute("aria-pressed")).toBe("false");
     expect(button(wrong.text).getAttribute("aria-disabled")).toBe("true");
@@ -140,7 +139,6 @@ describe("the guess locks in on CHECK, without the answer", () => {
     const guess = guessFor("u1-x2")!;
     const onStart = vi.fn();
     open("u1-x2", onStart);
-    click(button(guess.options[0].text));
     click(button("Skip"));
     expect(host.textContent).toContain("Today you'll learn");
     expect(host.querySelector(".primer-guess")).toBeNull();
@@ -198,9 +196,9 @@ describe("the intro replaces the map (owner, 4 Dec 2026)", () => {
 describe("the recap closes the loop", () => {
   // Owner change, queue item 17: two tests here used to expect the verdict
   // tray the moment the recap opened. The recap now asks "Still agree?"
-  // first, so the tray is reached through yes or no and CHECK; the marks they
+  // first, so the tray is reached through one tap on yes or no; the marks they
   // pinned (tray tone, the answer, the two drawn options) are still pinned.
-  it("shows the prediction unmarked, with CHECK off until yes or no is picked", () => {
+  it("shows the prediction unmarked, with no verdict until yes or no is tapped", () => {
     const guess = guessFor("u1-x2")!;
     const wrong = guess.options.find((option) => option.id !== guess.correctOptionId)!;
     recap("u1-x2", wrong.id);
@@ -210,10 +208,6 @@ describe("the recap closes the loop", () => {
     // Only their own pick, and nothing says right or wrong yet.
     expect(host.querySelectorAll(".primer-guess__option").length).toBe(1);
     expect(button(wrong.text).getAttribute("data-state")).toBe("picked");
-    expect(button("Check").disabled).toBe(true);
-    click(agree("Yes, I still agree"));
-    expect(agree("Yes, I still agree").getAttribute("aria-pressed")).toBe("true");
-    expect(button("Check").disabled).toBe(false);
   });
 
   it("standing by a wrong prediction: the tray, the answer and the lesson's why, then on to the map", () => {
@@ -222,7 +216,6 @@ describe("the recap closes the loop", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     recap("u1-x2", wrong.id);
     click(agree("Yes, I still agree"));
-    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("wrong");
     expect(tray?.textContent).toContain("Not quite");
@@ -248,7 +241,6 @@ describe("the recap closes the loop", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     recap("u1-x2", wrong.id);
     click(agree("No, I changed my mind"));
-    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("right");
     expect(tray?.textContent).toContain("Right to change your mind");
@@ -264,7 +256,6 @@ describe("the recap closes the loop", () => {
     const guess = guessFor("u1-kvt")!;
     recap("u1-kvt", guess.correctOptionId);
     click(agree("Yes, I still agree"));
-    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("right");
     expect(tray?.textContent).toContain("You called it");
@@ -277,7 +268,6 @@ describe("the recap closes the loop", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     recap("u1-kvt", guess.correctOptionId);
     click(agree("No, I changed my mind"));
-    click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("wrong");
     expect(tray?.textContent).toContain("Your first call was right");
@@ -292,7 +282,6 @@ describe("the recap closes the loop", () => {
     const bar = () => host.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow");
     expect(bar()).toBe("0");
     click(agree("Yes, I still agree"));
-    click(button("Check"));
     expect(bar()).toBe("50");
     click(button("Continue"));
     for (const idea of priming.ideas) click(button(idea.label));

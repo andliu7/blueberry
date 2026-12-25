@@ -43,6 +43,7 @@ import { Press } from "../../app/ui/Press";
 import { ChipPress } from "../ChipPress";
 import { BloomVerdictBerry, type BloomLook } from "../BloomVerdictBerry";
 import { useBerryReactions } from "../../mascot/useBerryReactions";
+import { useTapGuard } from "../tapGuard";
 import { clearsBeat, type BeatResult, type MasteryLevel } from "../types";
 import { playCorrect } from "../../sound/gameSound";
 import { offerCardForMistake, shouldOfferCard, type GapCardOffer } from "./cards";
@@ -214,11 +215,18 @@ export function SynthesisGapBeat({
     [problem, result],
   );
 
+  // One piece is the whole answer unless a reason is asked for too, so a tap on
+  // it grades (owner, 25 Dec 2026). Typing and piece-plus-reason keep Check.
+  const tapGrades = banked && !needsReason;
+  const tapGuard = useTapGuard();
+
   const check = () => {
-    if (result !== null || !answered) return;
-    const submission: GapSubmission = banked
-      ? { mode: "picked", optionId: pickedId ?? "", reasonId }
-      : { mode: "typed", text };
+    if (!answered) return;
+    grade(banked ? { mode: "picked", optionId: pickedId ?? "", reasonId } : { mode: "typed", text });
+  };
+
+  const grade = (submission: GapSubmission) => {
+    if (result !== null) return;
     const at = now();
     const graded = gradeSynthesisGap({
       problem,
@@ -301,13 +309,18 @@ export function SynthesisGapBeat({
           <p className="text-scale-xs font-semibold uppercase tracking-wide text-bb-muted-foreground">
             Tap the piece that belongs in the blank
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" {...tapGuard}>
             {problem.bank.map((option) => (
               <Chip
                 key={option.id}
                 option={option}
                 used={option.id === pickedId}
-                onPick={() => setPickedId(option.id === pickedId ? null : option.id)}
+                onPick={() => {
+                  if (tapGrades) {
+                    setPickedId(option.id);
+                    grade({ mode: "picked", optionId: option.id, reasonId: null });
+                  } else setPickedId(option.id === pickedId ? null : option.id);
+                }}
               />
             ))}
           </div>
@@ -374,13 +387,13 @@ export function SynthesisGapBeat({
           S3 judge's carry: before an answer exists this goes flat grey with
           its bottom edge gone, so "nothing chosen yet" is a visible fact
           rather than a dimmed guess. */}
-      {explanation === null ? (
+      {explanation === null ? tapGrades ? null : (
         <ChipPress onClick={check} disabled={!answered} className="w-full">
           Check
         </ChipPress>
       ) : (
         <div className="flex flex-col gap-4">
-          <div className={`rounded-2xl border p-4 ${TONE_CLASS[explanation.tone]}`}>
+          <div role="status" className={`rounded-2xl border p-4 ${TONE_CLASS[explanation.tone]}`}>
             <div className="flex items-start justify-between gap-3">
               <p className={`text-scale-base font-semibold ${TONE_INK[explanation.tone]}`}>
                 {explanation.headline}

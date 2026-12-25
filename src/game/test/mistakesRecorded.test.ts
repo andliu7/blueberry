@@ -165,7 +165,6 @@ describe("the runners save a miss before the lesson ends", () => {
     expect(beat, `a multiple-choice question on screen: ${(host.textContent ?? "").slice(0, 300)}`).toBeDefined();
     const wrong = beat!.options.find((option) => option.id !== beat!.correctOptionId)!;
     await press(wrong.text);
-    if (buttons("check").length > 0) await press("check");
     await settle(() => banked().includes(beat!.id));
     return beat!.id;
   }
@@ -194,13 +193,11 @@ describe("the runners save a miss before the lesson ends", () => {
     // The meet question cannot fail ("First tries don't count"), so any pick then Continue.
     await settle(() => buttons("Ring B").length > 0);
     await press("Ring B");
-    await press("check");
     await press("continue");
     // The first graded question: a wrong number chip submits on the tap.
     await settle(() => host.textContent?.includes(ringSize!.prompt) === true);
     const wrong = ringSize!.options.find((option) => option.id !== ringSize!.correctOptionId)!;
     await press(wrong.text);
-    if (buttons("check").some((b) => !b.disabled)) await press("check");
     await settle(() => banked().includes("u13-hc-ringsize"));
     expect(banked()).toContain("mcq:u13-hc-ringsize");
   }, 40_000);

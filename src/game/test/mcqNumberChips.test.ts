@@ -15,7 +15,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { MCQ_BEATS } from "../beats/mcq";
 import { McqRunner } from "../beats/mcq/McqRunner";
-import { RETRY_LABEL, isTapToGrade } from "../beats/mcq/session";
+import { RETRY_LABEL, isNumberChips } from "../beats/mcq/session";
 import type { BeatResult, McqBeat } from "../beats/types";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -31,7 +31,7 @@ afterEach(() => {
 
 /** A real authored three-option beat, so the tray has real reasons to show. */
 const base = (() => {
-  const found = MCQ_BEATS.find((beat) => beat.options.length === 3 && !isTapToGrade(beat));
+  const found = MCQ_BEATS.find((beat) => beat.options.length === 3 && !isNumberChips(beat));
   if (found === undefined) throw new Error("no three-option word beat");
   return found;
 })();
@@ -101,15 +101,16 @@ describe("a number question", () => {
 });
 
 describe("a word question", () => {
-  it("still needs Check: a tap only picks", () => {
+  it("grades on the tap too, with no Check, and records one attempt", () => {
     const { container, commits } = mount(base);
-    act(() => options(container)[0]!.click());
-    expect(container.querySelector("[data-answer-tray]")).toBeNull();
-    expect(commits).toHaveLength(0);
-    const check = liveCheck(container);
-    expect(check).toBeDefined();
-    act(() => check!.click());
+    expect(liveCheck(container)).toBeUndefined();
+    // Two taps inside one frame, before the screen redraws, are still one attempt.
+    act(() => {
+      options(container)[0]!.click();
+      options(container)[0]!.click();
+    });
     expect(container.querySelector("[data-answer-tray]")).not.toBeNull();
+    act(() => options(container)[1]!.click());
     expect(commits).toHaveLength(1);
   });
 
@@ -117,7 +118,6 @@ describe("a word question", () => {
     const { container } = mount(base);
     const index = base.options.findIndex((o) => o.id === base.correctOptionId);
     act(() => options(container)[index]!.click());
-    act(() => liveCheck(container)!.click());
     expect(container.querySelector("[data-answer-tray] h2")!.textContent).toBe("Nice");
   });
 });

@@ -14,9 +14,12 @@
 import { useState, useSyncExternalStore } from "react";
 import { Press } from "../app/ui/Press";
 import { hrefForTab } from "../app/routes";
+import { GuessOptions } from "../beats/primerParts";
 import { PoolItemsStep } from "../beats/PoolItemsStep";
 import { WHY_OPTIONS, mistakeBank, whyLabel, type WhyId } from "./mistakeBank";
 import { canMoveOn, lessonTitle, mistakeTitle, practiceQueue, requeueOnMiss, type Playable } from "./practiceModel";
+import "../beats/beat-chrome.css";
+import "../beats/preview.css";
 import "./mistakes.css";
 
 const leave = () => {
@@ -116,7 +119,7 @@ function Run({
 }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false);
+  const checked = picked !== null;
   /** The draw step reports its own result; null while it is still being played. */
   const [drawMissed, setDrawMissed] = useState<boolean | null>(null);
   const [why, setWhy] = useState<WhyId | null>(null);
@@ -146,7 +149,6 @@ function Run({
     }
     setIndex(index + 1);
     setPicked(null);
-    setChecked(false);
     setDrawMissed(null);
     setWhy(null);
   };
@@ -171,30 +173,20 @@ function Run({
             <p className="mistakes__row-kind">{lessonTitle(current.mistake.node)}</p>
             <h2 className="mistakes__q">{current.beat.prompt}</h2>
             {current.beat.brief !== undefined ? <p className="mistakes__brief">{current.beat.brief}</p> : null}
-            <div className="mistakes__options" role="radiogroup" aria-label="Answers">
-              {current.beat.options.map((option) => {
-                const state =
-                  checked && option.id === current.beat.correctOptionId
-                    ? "is-right"
-                    : checked && option.id === picked
-                      ? "is-wrong"
-                      : option.id === picked
-                        ? "is-picked"
-                        : "";
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={option.id === picked}
-                    disabled={checked}
-                    className={`mistakes__option ${state}`}
-                    onClick={() => setPicked(option.id)}
-                  >
-                    {option.text}
-                  </button>
-                );
-              })}
+            {/* One tap answers it (owner, 25 Dec 2026): the same options as the
+                lesson, molecules drawn on cards where the question has them. */}
+            <div className="mistakes__options">
+              <GuessOptions
+                questionId={current.beat.id}
+                options={current.beat.options}
+                correctOptionId={current.beat.correctOptionId}
+                picked={picked}
+                locked={checked}
+                checked={checked}
+                showVisual
+                label="Answers"
+                onPick={setPicked}
+              />
             </div>
             {checked ? (
               <section className="mistakes__explain" role="status">
@@ -216,11 +208,7 @@ function Run({
       </main>
 
       <footer className="mistakes__bar">
-        {current.kind === "mcq" && !checked ? (
-          <Press block size="lg" disabled={picked === null} onClick={() => setChecked(true)}>
-            Check
-          </Press>
-        ) : answered ? (
+        {answered ? (
           <Press block size="lg" disabled={!canMoveOn(missed, why)} onClick={next}>
             {missed && why === null ? "Pick why to go on" : "Continue"}
           </Press>

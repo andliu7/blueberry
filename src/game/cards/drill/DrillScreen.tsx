@@ -36,6 +36,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { hrefForSandbox, hrefForTab } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import type { DrawReader } from "../../beats/draw/DrawEditor";
+import { useTapGuard } from "../../beats/tapGuard";
 import { PATHWAY_UNITS } from "../../demo/pathwayMap";
 import { drawCardFor } from "../reactionCard";
 import { decks, PERSONAL_DECK_ID } from "../store";
@@ -184,13 +185,14 @@ function Drill({ data }: { readonly data: DrillUnit }) {
   const rand = useRef(Math.random);
   const [item, setItem] = useState<DrillItem | null>(() => pickNext(items, START_LADDER, seen.current, null, Math.random));
   const [mode, setModeState] = useState<AnswerMode>(readMode);
-  const [choice, setChoice] = useState<string | null>(null);
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [drawing, setDrawing] = useState(false);
   const [saved, setSaved] = useState(false);
   const [strokes, setStrokes] = useState<readonly InkStroke[]>([]);
   const [comparing, setComparing] = useState(false);
   const dock = useRef<HTMLDivElement>(null);
+  // Picking grades on the tap (owner, 25 Dec 2026), so a scroll that ends on a choice must not count.
+  const tapGuard = useTapGuard();
 
   // These two change the screen and also save the choice to localStorage (through drill.ts).
   const setMode = (m: AnswerMode) => {
@@ -203,7 +205,6 @@ function Drill({ data }: { readonly data: DrillUnit }) {
   };
   // Clear the answer area for a new problem.
   const resetAnswer = () => {
-    setChoice(null);
     setAnswered(null);
     setStrokes([]);
     setComparing(false);
@@ -260,7 +261,7 @@ function Drill({ data }: { readonly data: DrillUnit }) {
     window.scrollTo({ top: 0 });
   };
 
-  // After Check: the same reaction in the sandbox, when its table holds this exact pair.
+  // Once answered: the same reaction in the sandbox, when its table holds this exact pair.
   const [sandboxPair, setSandboxPair] = useState<string | null>(null);
   const isAnswered = answered !== null;
   useEffect(() => {
@@ -366,15 +367,13 @@ function Drill({ data }: { readonly data: DrillUnit }) {
               ) : mode === "pick" ? (
                 <>
                   <p className="dr-ask">Pick the main product.</p>
-                  <div className="dr-options" role="radiogroup" aria-label="Choices">
+                  <div className="dr-options" role="group" aria-label="Choices" {...tapGuard}>
                     {options.map((o, i) => (
                       <button
                         key={o.key}
                         type="button"
-                        role="radio"
-                        aria-checked={choice === o.key}
-                        className={`dr-option${choice === o.key ? " is-chosen" : ""}`}
-                        onClick={() => setChoice(o.key)}
+                        className="dr-option"
+                        onClick={() => finish(gradePick(item, o.key), o.key)}
                       >
                         <span className="dr-option__tag">{"ABCD"[i]}</span>
                         <DrillMolecule mol={o.mol} label={`Choice ${"ABCD"[i]}`} size="sm" />
@@ -420,11 +419,7 @@ function Drill({ data }: { readonly data: DrillUnit }) {
                   <button type="button" className="ct-btn dr-dock__main" disabled={strokes.length === 0} onClick={() => setComparing(true)}>
                     Check
                   </button>
-                ) : mode === "pick" ? (
-                  <button type="button" className="ct-btn dr-dock__main" disabled={choice === null} onClick={() => choice !== null && finish(gradePick(item, choice), choice)}>
-                    Check
-                  </button>
-                ) : (
+                ) : mode === "pick" ? null : (
                   <button type="button" className="ct-btn dr-dock__main" onClick={() => setDrawing(true)}>
                     Draw and check
                   </button>

@@ -17,7 +17,6 @@ import { guideIdeasFor, hintLadderFor, hintNudge, hintOptionId, hintUnitFor, nud
 import { McqBeatView, type McqBeatViewProps } from "../beats/mcq/McqBeatView";
 import {
   advance,
-  canCommit,
   commitPick,
   currentRun,
   ruledOutId,
@@ -154,7 +153,6 @@ describe("the greyed option", () => {
     const hinted = takeHint(picked);
     expect(ruledOutId(hinted)).toBe(out);
     expect(hinted.selectedId).toBeNull();
-    expect(canCommit(hinted)).toBe(false);
     expect(selectOption(hinted, out).selectedId).toBeNull();
   });
 });
@@ -207,10 +205,8 @@ function view(extra: Partial<McqBeatViewProps>) {
     selectedId: null,
     reveal: null,
     progress: { answered: 0, total: 1, fraction: 0, cleared: 0, clearedFraction: 0 },
-    primaryLabel: "Check",
-    primaryEnabled: false,
-    onPrimary: () => {},
-    onSelect: () => {},
+    onContinue: () => {},
+    onAnswer: () => {},
     onExit: () => {},
     onReport: () => {},
     reported: false,
@@ -221,10 +217,10 @@ function view(extra: Partial<McqBeatViewProps>) {
 const HINT = { used: false, nudge: null, ruledOutId: null, onHint: () => {}, ringKey: 0 };
 
 describe("the Hint key on screen", () => {
-  it("is a real, labelled button beside Check", () => {
+  it("is a real, labelled button, and there is no Check beside it", () => {
     const { html } = view({ hint: HINT });
     expect(html).toMatch(/<button type="button" aria-label="Hint: [^"]+" class="[^"]*mcq-hint__key/);
-    expect(html).toContain("mcq-hint__check");
+    expect(html).not.toContain(">Check<");
   });
 
   it("wears Bloom's hint ring when one is offered, and the tray's Why? no longer does", () => {

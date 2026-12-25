@@ -90,9 +90,10 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     else if (last && tried.length > 0) setPhase("takeaway");
     else next();
   };
-  const check = () => {
-    if (picked === null) return;
-    if (picked === beat.correctOptionId) {
+  // One tap is the answer (owner, 25 Dec 2026): it grades here, with no Check press.
+  const answer = (id: string) => {
+    setPicked(id);
+    if (id === beat.correctOptionId) {
       onStep(tried.length === 0 && !hintPressed);
       setPhase("right");
       return;
@@ -101,7 +102,7 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     // A wrong pick in the Starter is a real miss, so it is saved to Mistakes
     // now, once per step (15 Dec: Unit 1 lessons saved none at all).
     if (entry !== undefined && tried.length === 0) recordNewMisses([missedFromPoolEntry(entry, node)], new Set());
-    setTried([...tried, picked]);
+    setTried([...tried, id]);
     setHintsShown(Math.min(hints.length, Math.max(hintsShown, tried.length + 1)));
     setPhase("wrong");
   };
@@ -196,9 +197,6 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
                   >
                     Hint
                   </ChipPress>
-                  <ChipPress className="flex-1" disabled={picked === null} onClick={check}>
-                    Check
-                  </ChipPress>
                 </div>
               ),
             }
@@ -227,9 +225,8 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
           locked={phase !== "ask"}
           checked={phase === "right"}
           showVisual
-          onPick={(id) => {
-            if (!tried.includes(id)) setPicked(id);
-          }}
+          missed={tried}
+          onPick={answer}
         />
       </PartsFrame>
   );

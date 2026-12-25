@@ -104,23 +104,28 @@ describe("a tap-the-atom question", () => {
     act(() => marker(container, "OH on carbon 5").click());
     expect(label(container)).toBe("The OH on carbon 5");
     expect(marker(container, "OH on carbon 5").dataset.state).toBe("picked");
-    expect(marker(container, "OH on carbon 5").getAttribute("aria-pressed")).toBe("true");
     expect(container.querySelector("[data-answer-tray]")).toBeNull();
-    expect(commits).toHaveLength(0);
-    expect(check(container)!.disabled).toBe(false);
-
     act(() => marker(container, "OH on carbon 4").click());
     expect(label(container)).toBe("The OH on carbon 4");
     expect(markers(container).filter((b) => b.dataset.state === "picked")).toHaveLength(1);
     expect(commits).toHaveLength(0);
+    expect(check(container)!.disabled).toBe(false);
   });
 
-  it("Check on the right atom: green tray, the atom marked as the answer", () => {
+  it("keeps Check beside Hint when the question has one", () => {
+    const { container } = mount({ hints: true });
+    act(() => marker(container, "OH on carbon 4").click());
+    act(() => check(container)!.click());
+    expect(container.querySelector('[data-answer-tray="right"]')).not.toBeNull();
+  });
+
+  it("Check on the right atom: green tray, the atom named and marked as the answer", () => {
     const { container, commits } = mount();
     act(() => marker(container, "OH on carbon 4").click());
     act(() => check(container)!.click());
     expect(container.querySelector('[data-answer-tray="right"]')).not.toBeNull();
     expect(commits).toHaveLength(1);
+    expect(label(container)).toBe("The OH on carbon 4");
     expect(marker(container, "OH on carbon 4").dataset.state).toBe("answer");
     expect(marker(container, "OH on carbon 4").getAttribute("aria-label")).toBe("OH on carbon 4, correct answer");
     expect(markers(container).filter((b) => b.dataset.state === "other")).toHaveLength(4);

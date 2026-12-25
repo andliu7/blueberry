@@ -42,6 +42,7 @@ import { StructureFigure } from "../../onboarding/StructureFigure";
 import { DrawableCard } from "../whiteboard/WhiteboardEntry";
 import { atomFocusAfter, atomName, type AtomChoice } from "./atomPick";
 import { OptionMark } from "./OptionMark";
+import { useTapGuard } from "../tapGuard";
 import "../../lesson/scheme.css";
 import "./atomPick.css";
 
@@ -102,6 +103,8 @@ export function AtomPickCard({
   // A ref is a handle on the rendered group, used only to move keyboard focus from one marker to the next.
   const group = useRef<HTMLDivElement | null>(null);
 
+  const tapGuard = useTapGuard();
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const markers = [...(group.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
     const next = atomFocusAfter(event.key, markers.indexOf(event.target as HTMLButtonElement), markers.length);
@@ -143,6 +146,7 @@ export function AtomPickCard({
             // The glass on each marker is sized from it (atomPick.css).
             style={{ "--atom-unit": `calc(100cqw / ${box.w})` } as CSSProperties}
             onKeyDown={onKeyDown}
+            {...tapGuard}
           >
             {choices.map(({ optionId, target }, index) => {
               const state = markerState(answered, optionId === correctId, selectedId === optionId);

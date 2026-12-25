@@ -110,21 +110,9 @@
   max-height: 7rem;
 }
 
-/* Locked after CHECK: no press-down on a graded option. */
+/* Once answered: no press-down on a graded option. */
 .primer-guess__option[aria-disabled="true"] {
   cursor: default;
-}
-
-/* Drawn options: two to a row at phone width, so each drawing stays legible
-   (three in a row shrank the Cl labels to about 6px). Three across only when
-   the column is wide enough to carry it. */
-.primer-guess__tiles .option-tile__caption {
-  font-size: 0.75rem;
-}
-@media (min-width: 560px) {
-  .primer-guess__tiles[data-count="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 /* The footer's SKIP: the quiet key, as wide as its word. */
@@ -480,30 +468,6 @@
 }
 
 /* Locked in: the guess waits for the end of the lesson. */
-.primer-locked {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  padding: 0.7rem 0.9rem;
-  border: 2px solid var(--bb-primary);
-  border-radius: 14px;
-  box-shadow: 0 3px 0 var(--bb-primary);
-  background: color-mix(in srgb, var(--bb-primary) 8%, var(--bb-card));
-  font-size: 0.95rem;
-  line-height: 1.4;
-  color: var(--bb-foreground);
-  animation: chip-snap 300ms cubic-bezier(0.35, 1.8, 0.35, 0.83) both;
-}
-.primer-locked > svg {
-  flex: none;
-  margin-top: 0.1rem;
-  color: var(--bb-primary-ink);
-}
-.primer-locked strong {
-  font-weight: 900;
-  color: var(--bb-primary-ink);
-}
-
 /* ---- The recap (LessonRecap.tsx), in the question screen's frame ---- */
 /* The recap reads top down like a question screen, never centred in the
    height: a centred column jumped when the tray docked under it. */

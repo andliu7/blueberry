@@ -37,7 +37,7 @@ import "../../lesson/scheme.css";
  * A caption may carry the figure labels' formula marks ("OCH_3", "ψ_2"): draw
  * them as a real subscript or superscript instead of a literal underscore.
  */
-function captionRuns(name: string) {
+export function captionRuns(name: string) {
   return formulaRuns(name).map((run, index) =>
     run.level === 1 ? <sub key={index}>{run.text}</sub> : run.level === 2 ? <sup key={index}>{run.text}</sup> : run.text,
   );

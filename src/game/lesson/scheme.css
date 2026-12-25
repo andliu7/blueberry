@@ -206,6 +206,36 @@
   min-width: 0;
 }
 
+/* THE MOLECULE CARDS on the question screen and the opening guess: two across
+   at every width, so a comparison is always side by side. Three go in one row
+   where the column is wide enough; on a phone the third sits centred under the
+   first two. Four are held to a narrower column on a wide screen, so two rows
+   of squares and the question still fit one screen. */
+.option-cards {
+  width: 100%;
+  margin-inline: auto;
+}
+.option-cards[data-count="4"] {
+  max-width: 27rem;
+}
+.option-cards[data-count="3"] > :last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 0.3125rem);
+}
+@media (min-width: 560px) {
+  .option-cards[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .option-cards[data-count="3"] > :last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+}
+.option-cards .option-tile__caption {
+  font-size: var(--text-scale-xs);
+}
+
 .option-tile {
   display: flex;
   flex-direction: column;
@@ -213,10 +243,11 @@
   justify-content: center;
   gap: 0.125rem;
   width: 100%;
-  /* WIDER THAN TALL, AND THE SAME SIZE BEFORE AND AFTER THE ANSWER. The ratio
-     lives on the tile rather than on its list item so the grid row is sized BY
-     the tile instead of the other way round. */
-  aspect-ratio: 6 / 5;
+  /* SQUARE (owner, 25 Dec 2026: "each molecule gets a card, like square
+     shape"), AND THE SAME SIZE BEFORE AND AFTER THE ANSWER. The ratio lives on
+     the tile rather than on its list item so the grid row is sized BY the tile
+     instead of the other way round. */
+  aspect-ratio: 1;
   /* The 44 by 44 floor is met many times over, but it is stated rather than
      inferred from the content, because a tile whose figure fails to load must
      still be a legal target. */

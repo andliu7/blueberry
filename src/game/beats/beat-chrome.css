@@ -1151,9 +1151,6 @@ main:has(> * > .lesson-frame) {
   align-items: flex-start;
   gap: 0.75rem;
 }
-.mcq-hint__check {
-  flex: 1 1 auto;
-}
 /* The ring (BloomHintRing) takes the key's own shape and swells to the
    spec's full 1.5: the action bar does not scroll, so nothing clips it. */
 .mcq-hint__key {
@@ -1166,7 +1163,7 @@ main:has(> * > .lesson-frame) {
 }
 /* The stock ring is --bb-primary, which measured near invisible on the dark
    action bar around a quiet key. --bb-primary-ink is the violet that reads on
-   each theme's ground. Raised so the swell passes over Check, not under it. */
+   each theme's ground. Raised so the swell passes over its neighbours, not under them. */
 .mcq-hint__key > .bloom-hint-ring {
   border-color: var(--bb-primary-ink);
   border-width: 3px;
@@ -1278,7 +1275,7 @@ main:has(> * > .lesson-frame) {
 }
 
 /* ------------------------------------------------------------------ */
-/* NUMBER CHIPS (owner, 13 Dec 2026; session.ts isTapToGrade)           */
+/* NUMBER CHIPS (owner, 13 Dec 2026; session.ts isNumberChips)           */
 /*                                                                      */
 /* When every option is a bare number the options are one row of big    */
 /* round chips, and a tap grades at once. The row never wraps and never */

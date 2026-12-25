@@ -33,7 +33,7 @@ describe("the MCQ question fits one phone screen", () => {
   it("never lets the option group shrink below its own rows", () => {
     // With `min-h-0` the rows overflowed the group and drew over the report
     // link underneath (measured at 375 by 667).
-    expect(view).toContain('${answered ? "shrink-0" : "flex-1"}');
+    expect(view).toContain('${answered || drawn !== null || chips ? "shrink-0" : "flex-1"}');
     expect(view).not.toContain('"min-h-0 flex-1"}');
   });
 

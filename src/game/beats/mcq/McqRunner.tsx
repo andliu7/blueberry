@@ -50,15 +50,12 @@ import { LessonToolScope } from "../../app/ui/toolAccess";
 import { guideIdeasFor, hintLadderFor, hintNudge, hintUnitFor, type HintGuide } from "./hint";
 import {
   advance,
-  canCommit,
-  commitLabel,
   commitPick,
   currentBeat,
+  isAtomPick,
   isFinished,
   isReported,
   isRetryOfMiss,
-  isAtomPick,
-  isTapToGrade,
   levelNow,
   markReported,
   mcqReportFor,
@@ -138,16 +135,6 @@ export interface McqRunnerProps {
    * checkpoints and Challenges stay hint-free without saying anything.
    */
   readonly hints?: boolean;
-}
-
-/**
- * Whether one tap grades this question with no Check press: a number-chip
- * question (session.ts isTapToGrade), unless its drawing carries atoms to tap.
- * A tap-the-atom question always keeps pick, then press (session.ts
- * isAtomPick has the reason), whatever its option words look like.
- */
-function gradesOnTap(beat: McqBeat): boolean {
-  return isTapToGrade(beat) && !isAtomPick(beat, mcqVisualFor(beat.id));
 }
 
 export function McqRunner({
@@ -249,21 +236,18 @@ export function McqRunner({
         }
       : undefined;
 
-  const primary = () => {
-    if (session.reveal !== null) {
-      const next = advance(session);
-      setSession(next);
-      startedAt.current = Date.now();
-      if (onProgress !== undefined) onProgress(sessionProgress(next));
-      if (isFinished(next) && onDone !== undefined) onDone(next.results, sessionProgress(next));
-      return;
-    }
-    settle(commitPick(session, { at: now().toISOString(), elapsedMs: Date.now() - startedAt.current }));
+  // The Continue press, once the answer is in.
+  const goOn = () => {
+    if (session.reveal === null) return;
+    const next = advance(session);
+    setSession(next);
+    startedAt.current = Date.now();
+    if (onProgress !== undefined) onProgress(sessionProgress(next));
+    if (isFinished(next) && onDone !== undefined) onDone(next.results, sessionProgress(next));
   };
 
-  // Everything that follows a graded answer, whichever gesture graded it: the
-  // Check press above, or one tap on a number chip below. Null means there was
-  // nothing to grade, and then nothing happens.
+  // Everything that follows a graded answer. Null means there was nothing to
+  // grade (the answer was already in), and then nothing happens.
   const settle = (committed: McqCommit | null) => {
     if (committed === null) return;
     // Which option was picked, per question, for the owner's option-split report (lib/analytics).
@@ -283,15 +267,24 @@ export function McqRunner({
     }
   };
 
-  // A tap on an option. On a number-chip question (session.ts isTapToGrade)
-  // the tap picks and grades at once; on every other question it only picks,
-  // and Check grades.
-  const select = (optionId: string) => {
-    if (beat !== null && gradesOnTap(beat)) {
-      settle(tapToGrade(session, optionId, { at: now().toISOString(), elapsedMs: Date.now() - startedAt.current }));
-      return;
-    }
-    setSession(selectOption(session, optionId));
+  // A tap on an option is the answer: it picks and grades at once (session.ts tapToGrade).
+  // On a tap-the-atom question the tap only selects, and Check below grades it.
+  // The ref holds the question state already graded, so two taps that land
+  // before the screen redraws still record one attempt.
+  const graded = useRef<typeof session | null>(null);
+  const grade = (committed: McqCommit | null) => {
+    if (committed !== null) graded.current = session;
+    settle(committed);
+  };
+  const stamp = () => ({ at: now().toISOString(), elapsedMs: Date.now() - startedAt.current });
+  const checked = beat !== null && isAtomPick(beat, mcqVisualFor(beat.id));
+  const answer = (optionId: string) => {
+    if (graded.current === session) return;
+    if (checked) setSession(selectOption(session, optionId));
+    else grade(tapToGrade(session, optionId, stamp()));
+  };
+  const check = () => {
+    if (graded.current !== session) grade(commitPick(session, stamp()));
   };
 
   const report = () => {
@@ -331,11 +324,9 @@ export function McqRunner({
       selectedId={session.selectedId}
       reveal={session.reveal}
       progress={progress}
-      primaryLabel={commitLabel(session)}
-      primaryEnabled={session.reveal !== null || canCommit(session)}
-      onPrimary={primary}
-      onSelect={select}
-      tapToGrade={gradesOnTap(beat)}
+      onContinue={goOn}
+      onAnswer={answer}
+      onCheck={checked ? check : undefined}
       retry={isRetryOfMiss(session, missedBefore)}
       onExit={onExit}
       onReport={report}

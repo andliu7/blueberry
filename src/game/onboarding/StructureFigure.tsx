@@ -142,8 +142,10 @@ function Bond({
   const trim = Math.max(length * SIDE_TRIM, SIDE_TRIM_MIN);
   const trim1 = joined[0] ? trim : SIDE_TRIM_FREE;
   const trim2 = joined[1] ? trim : SIDE_TRIM_FREE;
-  // A bond too short to keep a real second line keeps the centred drawing.
-  if (order === 2 && side !== 0 && length - trim1 - trim2 > length * 0.4) {
+  // A bond too short to keep a real second line keeps the centred drawing. The
+  // limit is a quarter: at 0.4 the small rings of 3-nitrophenol and 4-methoxyphenol
+  // fell just under it and drew their double bonds outside the ring (25 Dec 2026).
+  if (order === 2 && side !== 0 && length - trim1 - trim2 > length / 4) {
     // The first line where a single bond would be, the second shorter one beside it.
     const o = SIDE_GAP * side;
     const ux = dx / length;

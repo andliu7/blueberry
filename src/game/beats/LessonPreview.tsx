@@ -3,10 +3,12 @@
  * "priming"). Round 4:
  *
  *   1. GUESS. Bloom asks the lesson's question in one line, then one real
- *      question from this lesson, with its drawing. Pick, then CHECK locks the
- *      guess in. It does NOT show the answer: the lesson teaches it, and when
- *      the question comes up there the student meets it as a real attempt.
- *      The verdict comes at the end of the lesson (LessonRecap.tsx).
+ *      question from this lesson, with its drawing. A tap answers it and the
+ *      tray says right or wrong with the lesson's own explanation, then
+ *      CONTINUE (owner, 25 Dec 2026: "no more lock in choices. it should give
+ *      you feedback when you guess at first"). It used to lock the guess in
+ *      and keep the verdict for the end of the lesson. It still does not
+ *      count, and LessonRecap.tsx still brings the guess back at the end.
  *   2. INTRO (owner, 4 Dec 2026, replacing the concept-map "how the lesson
  *      will go" screen): the lesson's name, one skeletal scheme of its
  *      reaction (IntroScheme.tsx, r3), "Today you'll learn" with two or three items, one or
@@ -23,7 +25,7 @@
  *
  * It reuses the lesson chrome: the same X, the lesson bar (at zero), the
  * question screen's option cards and tiles, and the docked footer with the
- * same keys as CHECK and CONTINUE.
+ * same keys as the question screen.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -32,9 +34,10 @@ import { LOOK_AHEAD } from "../mascot/berryMood";
 import { pathwayNode } from "../demo/pathwayMap";
 import { ChipPress } from "./ChipPress";
 import { ExitMark } from "./chromeIcons";
-import { GuessOptions, LockMark, focusWhenLive, halogenSubscripts } from "./primerParts";
+import { AnswerTray, TrayWhy } from "./AnswerTray";
+import { GuessOptions, focusWhenLive, halogenSubscripts } from "./primerParts";
 import { IntroScheme } from "./IntroScheme";
-import { guessFor, type LessonIntro, type LessonPriming } from "./priming";
+import { guessFor, guessPayoff, type LessonIntro, type LessonPriming } from "./priming";
 import "./beat-chrome.css";
 import "./preview.css";
 
@@ -47,12 +50,12 @@ export interface LessonPreviewProps {
   /** The lesson bar, at zero. */
   readonly strip: ReactNode;
   readonly reducedMotion: boolean;
-  /** START. `guess` is the option the student locked in, or null if they skipped. */
+  /** START. `guess` is the option the student tapped, or null if they skipped. */
   readonly onStart: (guess: string | null) => void;
   readonly onExit: () => void;
 }
 
-type Phase = "guess" | "locked" | "intro";
+type Phase = "guess" | "answered" | "intro";
 
 export function LessonPreview({ node, priming, intro, strip, reducedMotion, onStart, onExit }: LessonPreviewProps) {
   const title = pathwayNode(node)?.title ?? "";
@@ -61,9 +64,9 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
   const [phase, setPhase] = useState<Phase>(guess === null ? "intro" : "guess");
   // The "Keep in mind" chip whose refresher is open, or null.
   const [openKeep, setOpenKeep] = useState<string | null>(null);
+  // The guess, or null until one is tapped (a skip leaves it null at START).
   const [picked, setPicked] = useState<string | null>(null);
-  // Whether the guess was locked in with CHECK (a skip leaves it null at START).
-  const [lockedIn, setLockedIn] = useState(false);
+  const payoff = phase === "answered" && picked !== null ? guessPayoff(node, picked) : null;
   // Whether more of the preview sits below the fold: draws the fade and the cue.
   const [moreBelow, setMoreBelow] = useState(false);
 
@@ -118,9 +121,8 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
       >
         <section className="lesson-preview__body" aria-labelledby="lesson-preview-idea">
           <div className="lesson-preview__coach">
-            {/* Locking in a guess gets a small nod: nothing is graded yet, so no colour (mascot/bloomVivid.ts, nod). */}
             {/* While he is talking he looks at the student and stays there; he still blinks (owner, 17 Dec). */}
-            <Berry mood="curious" behaviour="idle" lookAt={LOOK_AHEAD} vivid={phase === "locked" ? "nod" : undefined} sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
+            <Berry mood={payoff?.right === true ? "cheer" : "curious"} behaviour="idle" lookAt={LOOK_AHEAD} vivid={phase === "answered" ? "nod" : undefined} sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
             <div className="lesson-preview__bubble">
               {/* r3 (critic r2): on the intro the lesson's name is the heading, not small grey text. */}
               {phase === "intro" ? (
@@ -149,19 +151,14 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
                 options={guess.options}
                 correctOptionId={guess.correctOptionId}
                 picked={picked}
-                locked={phase === "locked"}
-                checked={false}
+                locked={phase === "answered"}
+                checked={phase === "answered"}
                 showVisual
-                onPick={setPicked}
+                onPick={(id) => {
+                  setPicked(id);
+                  setPhase("answered");
+                }}
               />
-              {phase === "locked" ? (
-                <p className="primer-locked" role="status">
-                  <LockMark />
-                  <span>
-                    <strong>Locked in.</strong> Watch for this one in the lesson. At the end you find out if you called it.
-                  </span>
-                </p>
-              ) : null}
             </section>
           ) : null}
 
@@ -215,6 +212,23 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
         </section>
       </div>
 
+      {payoff !== null ? (
+        <AnswerTray
+          tone={payoff.right ? "right" : "wrong"}
+          title={payoff.right ? "Nice" : "Not quite"}
+          {...(payoff.right ? {} : { badge: "First tries don't count" })}
+          actionLabel="Continue"
+          onAction={() => setPhase("intro")}
+        >
+          {payoff.right ? null : (
+            <>
+              <p className="answer-tray__label">Correct answer:</p>
+              <p className="answer-tray__answer answer-tray__answer--big">{halogenSubscripts(payoff.answer)}</p>
+            </>
+          )}
+          <TrayWhy lead={payoff.why} {...(payoff.right ? {} : { yours: guess?.options.find((option) => option.id === picked)?.why ?? "" })} />
+        </AnswerTray>
+      ) : (
       <div className="lesson-end__foot beat-action-bar foot-bleed pb-safe shrink-0 border-t-2 border-bb-border bg-bb-card px-4 pt-3 pb-3 md:px-6">
         {/* The keys stay in the reading column on a wide screen: 33rem is the
             header's max-w-xl less its md:px-6, so their edges meet the
@@ -224,31 +238,16 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
             <ChipPress variant="quiet" className="primer-foot__skip" onClick={() => setPhase("intro")}>
               Skip
             </ChipPress>
-            <ChipPress
-              className="flex-1"
-              disabled={picked === null}
-              onClick={() => {
-                setLockedIn(true);
-                setPhase("locked");
-              }}
-            >
-              Check
-            </ChipPress>
-          </div>
-        ) : phase === "locked" ? (
-          <div className="mx-auto w-full max-w-[33rem]">
-            <ChipPress className="w-full" onClick={() => setPhase("intro")}>
-              Continue
-            </ChipPress>
           </div>
         ) : (
           <div className="mx-auto w-full max-w-[33rem]">
-            <ChipPress ref={startRef} className="w-full" data-track="lesson.preview_start" data-cta onClick={() => onStart(lockedIn ? picked : null)}>
+            <ChipPress ref={startRef} className="w-full" data-track="lesson.preview_start" data-cta onClick={() => onStart(picked)}>
               Start lesson
             </ChipPress>
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

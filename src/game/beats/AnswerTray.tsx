@@ -1,5 +1,5 @@
 /**
- * The answer tray: what every lesson question says back once CHECK is pressed.
+ * The answer tray: what every lesson question says back once it is answered.
  *
  * ONE COMPONENT FOR EVERY LESSON TYPE (A2 round 4). The MCQ used to answer in
  * a lilac card inside the scrolling column and the ladder used to answer in a
@@ -16,18 +16,21 @@
  * the quieter line that belongs under the title. The drawing and the measured
  * contrast are in beat-chrome.css, at the tray's rules.
  *
- * Accessibility: a right answer is a polite `status`, a wrong one an `alert`,
- * and focus moves to the key when the tray appears, so a keyboard user is one
+ * Accessibility: either verdict is a polite `status` (owner, 25 Dec 2026: a tap
+ * grades at once, so the result must not talk over the screen reader), and focus moves to the key when the tray appears, so a keyboard user is one
  * Enter from moving on and a screen reader hears the verdict. Colour never
  * carries the meaning alone: the icon is a tick or a cross and the title says
  * it in words.
  */
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
 import { ChipPress } from "./ChipPress";
 import "./beat-chrome.css";
 import "./bloom-tray.css";
+
+/** How long after the tray opens a press still counts as the second half of a double tap. */
+const DOUBLE_TAP_MS = 350;
 
 export type TrayTone = "right" | "wrong";
 
@@ -131,17 +134,31 @@ function TrayIcon({ tone }: { readonly tone: TrayTone }) {
 export function AnswerTray({ tone, title, children, actionLabel, onAction, actionDisabled, secondary, combo, badge, mascot }: AnswerTrayProps) {
   const showCombo = tone === "right" && combo !== undefined && combo >= 2;
   const keyRef = useRef<HTMLButtonElement | null>(null);
+  const openedAt = useRef(0);
 
   // Focus the key the frame the tray appears. A ref plus a mount effect is the
   // ordinary React way to touch a DOM node after it renders.
   useEffect(() => {
     keyRef.current?.focus({ preventScroll: true });
+    openedAt.current = performance.now();
   }, []);
+
+  // The tray slides up under the finger that just answered, so the second half
+  // of a double tap can land on its key. A real pointer press (detail above 0)
+  // in the first moments is that second tap, not a decision to move on.
+  const goOn = (event: MouseEvent) => {
+    if (event.detail > 0 && performance.now() - openedAt.current < DOUBLE_TAP_MS) return;
+    onAction?.();
+  };
 
   return (
     <div
       className={`answer-tray answer-tray--${tone} beat-action-bar foot-bleed pb-safe sticky bottom-0 shrink-0`}
-      role={tone === "right" ? "status" : "alert"}
+      role="status"
+      // The key that answered is still down: its repeats would press Continue before the tray is read.
+      onKeyDown={(event) => {
+        if (event.repeat && event.key === "Enter") event.preventDefault();
+      }}
       data-answer-tray={tone}
     >
       <div className="answer-tray__row">
@@ -173,7 +190,7 @@ export function AnswerTray({ tone, title, children, actionLabel, onAction, actio
             ref={keyRef}
             variant={tone === "right" ? "won" : "near"}
             disabled={actionDisabled}
-            onClick={onAction}
+            onClick={goOn}
           >
             {actionLabel}
           </ChipPress>

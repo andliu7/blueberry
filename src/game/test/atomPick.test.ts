@@ -24,7 +24,7 @@ import { describe, expect, it } from "vitest";
 import { MAX_ATOM_OPTIONS, atomChoices, atomFocusAfter, atomLabel, atomName } from "../beats/mcq/atomPick";
 import { MAX_OPTIONS, mcqAuthoringViolations } from "../beats/mcq/authoring";
 import { mcqVisualFor, type AtomTarget, type McqVisual } from "../beats/mcq/mcqFigures";
-import { canCommit, commitPick, idleNudge, isAtomPick, isTapToGrade, selectOption, startMcqSession, tapToGrade } from "../beats/mcq/session";
+import { commitPick, idleNudge, isAtomPick, isNumberChips, selectOption, startMcqSession } from "../beats/mcq/session";
 import type { McqBeat } from "../beats/types";
 import { U13_POOLS, U13_VISUALS } from "../content/u13";
 import { inkBox } from "../onboarding/figures";
@@ -122,26 +122,24 @@ describe("names, the label and the arrow keys", () => {
   });
 });
 
-describe("pick, then press", () => {
+describe("tap an atom, then Check (owner, 25 Dec 2026)", () => {
   const beat = beatOf("u13-hc-which-oh");
   const wrong = beat.options.find((option) => option.id !== beat.correctOptionId)!;
 
-  it("selecting an atom grades nothing, and the selection can move", () => {
-    const start = startMcqSession([beat], "declared");
-    const picked = selectOption(start, wrong.id);
-    expect(picked.selectedId).toBe(wrong.id);
+  it("a tap selects and grades nothing, the selection can move, and Check grades it once", () => {
+    expect(isNumberChips(beat)).toBe(false);
+    const picked = selectOption(startMcqSession([beat], "declared"), wrong.id);
     expect(picked.reveal).toBeNull();
     expect(picked.results).toHaveLength(0);
-    expect(canCommit(picked)).toBe(true);
-    expect(selectOption(picked, beat.correctOptionId).selectedId).toBe(beat.correctOptionId);
+    const moved = selectOption(picked, beat.correctOptionId);
+    expect(moved.selectedId).toBe(beat.correctOptionId);
+    const done = commitPick(moved, AT.input)!;
+    expect(done.reveal.matchedAnswer).toBe(true);
+    expect(done.session.results).toHaveLength(1);
+    expect(commitPick(done.session, AT.input)).toBeNull();
   });
 
-  it("is never graded by the tap alone", () => {
-    expect(isTapToGrade(beat)).toBe(false);
-    expect(tapToGrade(startMcqSession([beat], "declared"), wrong.id, AT.input)).toBeNull();
-  });
-
-  it("Check grades, and a miss shows the reason written for the atom that was picked", () => {
+  it("a miss shows the reason written for the atom that was picked", () => {
     for (const option of beat.options) {
       const committed = commitPick(selectOption(startMcqSession([beat], "declared"), option.id), AT.input);
       expect(committed, option.id).not.toBeNull();
@@ -151,9 +149,9 @@ describe("pick, then press", () => {
     }
   });
 
-  it("says where the answers are in the idle line, and still names Check", () => {
-    expect(idleNudge(beat, true)).toBe("Tap an atom, then press Check.");
-    expect(idleNudge(beat)).toBe("Pick an answer, then press Check.");
+  it("says where the answers are in the idle line", () => {
+    expect(idleNudge(true)).toBe("Tap an atom, then press Check.");
+    expect(idleNudge()).toBe("Tap an answer.");
   });
 });
 

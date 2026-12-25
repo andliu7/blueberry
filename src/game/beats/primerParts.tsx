@@ -16,19 +16,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { pathwayNode } from "../demo/pathwayMap";
 import { StructureFigure } from "../onboarding/StructureFigure";
-import { McqVisualCard } from "./mcq/McqVisualCard";
-import { mcqOptionTiles, mcqVisualFor } from "./mcq/mcqFigures";
+import { McqVisualCard, captionRuns } from "./mcq/McqVisualCard";
+import { mcqVisualFor } from "./mcq/mcqFigures";
+import { cardCaption, mcqOptionCards } from "./mcq/moleculeCards";
 import { OptionMark } from "./mcq/OptionMark";
+import { useTapGuard } from "./tapGuard";
 import { mapPoolOrder, viaWords, type LessonPriming } from "./priming";
-
-/**
- * Captions break between words, never inside a name: a plain hyphen is a line
- * break opportunity, so "1,4-dichlorobut-2-ene" split as "1,4-dichlorobut-2- /
- * ene". U+2011 is a hyphen the browser will not break at.
- */
-function unbrokenName(name: string): string {
-  return name.replace(/-/g, "‑");
-}
 
 /**
  * The pool prompts write "Br2" and "Cl2" in plain text. The preview's own
@@ -71,76 +64,93 @@ function optionState(checked: boolean, isAnswer: boolean, isPicked: boolean): st
 /* The guess's options                                                 */
 /* ------------------------------------------------------------------ */
 
+const NONE: readonly string[] = Object.freeze([]);
+
 export function GuessOptions({
   questionId,
   options,
   correctOptionId,
   picked,
+  missed = NONE,
   locked,
   checked,
   showVisual,
+  named = false,
+  label = "Your guess",
   onPick,
 }: {
   readonly questionId: string;
   readonly options: readonly { readonly id: string; readonly text: string }[];
   readonly correctOptionId: string;
   readonly picked: string | null;
-  /** Taps do nothing: the guess is locked in (preview) or already marked (recap). */
+  /** Wrong answers already tried (the Starter): crossed out, and the right one is not given away. */
+  readonly missed?: readonly string[];
+  /** Taps do nothing: the answer is in. */
   readonly locked: boolean;
-  /** Show right and wrong on the options. Only the recap does. */
+  /** Show right and wrong on the options. */
   readonly checked: boolean;
   readonly showVisual: boolean;
+  /** Name every card from the start (the recap, where the answer is already known). */
+  readonly named?: boolean;
+  /** What a screen reader calls the group. */
+  readonly label?: string;
+  /** A tap on an answer. The caller grades it at once. */
   readonly onPick?: (optionId: string) => void;
 }) {
-  const visual = showVisual ? mcqVisualFor(questionId) : null;
-  // Drawn options when the question has them, as on the question screen.
-  const tiles = mcqOptionTiles(
+  const tapGuard = useTapGuard();
+  // Drawn answers when the question has them, as on the question screen.
+  const drawn = mcqOptionCards(
     questionId,
     options.map((option) => option.id),
   );
+  const visual = showVisual && drawn?.replacesVisual !== true ? mcqVisualFor(questionId) : null;
+  const cards = options.filter((option) => drawn?.cards[option.id] !== undefined);
+  const words = options.filter((option) => drawn?.cards[option.id] === undefined);
+  const button = (option: { readonly id: string; readonly text: string }, index: number) => {
+    const out = missed.includes(option.id);
+    const state = out && !checked ? "chosen" : optionState(checked, option.id === correctOptionId, picked === option.id);
+    const card = drawn?.cards[option.id];
+    // Letters until the answer is in, unless the question itself names what it compares (moleculeCards.ts named).
+    const caption = card === undefined ? "" : cardCaption(card, option.text, index, named || checked || drawn?.named === true);
+    return (
+      <button
+        key={option.id}
+        type="button"
+        onClick={() => {
+          if (!locked && !out) onPick?.(option.id);
+        }}
+        aria-pressed={picked === option.id}
+        aria-disabled={locked || out || undefined}
+        // The option's own words are its name: the drawing and the short caption are for the eye.
+        aria-label={card === undefined ? undefined : option.text}
+        data-state={state}
+        className={card === undefined ? "option-card primer-guess__option text-scale-base" : "option-tile primer-guess__option"}
+      >
+        {card === undefined ? (
+          <span>{option.text}</span>
+        ) : (
+          <>
+            <StructureFigure figure={card.figure} box={drawn!.boxes[option.id]!} className="option-tile__figure" />
+            <span className="option-tile__caption" aria-hidden>
+              {captionRuns(caption)}
+            </span>
+          </>
+        )}
+        <OptionMark state={state} />
+      </button>
+    );
+  };
   return (
     <>
-      {visual !== null ? <McqVisualCard visual={visual} /> : showVisual ? <EnergyVisualCard beatId={questionId} /> : null}
-      {/* aria-pressed buttons, the same pattern as the question screen's
-          options. Once locked, a tap does nothing. */}
-      <div
-        role="group"
-        aria-label="Your guess"
-        className={tiles === null ? "primer-guess__options" : "option-tiles primer-guess__tiles"}
-        data-count={options.length}
-      >
-        {options.map((option) => {
-          const state = optionState(checked, option.id === correctOptionId, picked === option.id);
-          const tile = tiles?.[option.id];
-          return (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => {
-                if (!locked) onPick?.(option.id);
-              }}
-              aria-pressed={picked === option.id}
-              aria-disabled={locked || undefined}
-              // The option's own words are its name; the drawing and the short
-              // caption are for the eye, so nothing is read twice.
-              aria-label={tile === undefined ? undefined : option.text}
-              data-state={state}
-              className={tile === undefined ? "option-card primer-guess__option text-scale-base" : "option-tile primer-guess__option"}
-            >
-              {tile === undefined ? (
-                <span>{option.text}</span>
-              ) : (
-                <>
-                  <StructureFigure figure={tile.figure} className="option-tile__figure" />
-                  <span className="option-tile__caption" aria-hidden>
-                    {unbrokenName(tile.name ?? option.text)}
-                  </span>
-                </>
-              )}
-              <OptionMark state={state} />
-            </button>
-          );
-        })}
+      {visual !== null ? <McqVisualCard visual={visual} /> : showVisual && drawn?.replacesVisual !== true ? <EnergyVisualCard beatId={questionId} /> : null}
+      {/* aria-pressed buttons, the same pattern as the question screen's options. */}
+      <div role="group" aria-label={label} className="primer-guess__options" data-count={options.length} {...tapGuard}>
+        {cards.length === 0 ? null : (
+          <div className="option-tiles option-cards primer-guess__tiles" data-count={cards.length}>
+            {cards.map(button)}
+          </div>
+        )}
+        {words.map(button)}
       </div>
     </>
   );
@@ -321,16 +331,6 @@ function BackMark() {
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 14 4 9l5-5" />
       <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
-    </svg>
-  );
-}
-
-/** A padlock for "locked in". */
-export function LockMark() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="5" y="11" width="14" height="10" rx="2.5" />
-      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
   );
 }
