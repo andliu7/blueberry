@@ -1,5 +1,37 @@
 # Status
 
+## 25 Dec: what is left, in order (keep this list current)
+
+Done 24 Dec, committed locally on `ui/cta-and-background` (eee653e, 553d5a0), NOT pushed: Send feedback in the
+site footer and game Settings, saved to the live `feedback` table (staff read only); localhost shows owner screens;
+the 24 Dec design docs. Nothing since 27 Oct is on the live site until the owner says push.
+
+Waiting on the owner:
+1. Stripe price IDs: run the `supabase secrets set` command (three STRIPE_PRICE_* values), then the paywall walkthrough.
+2. Push this branch to main (say "put it on the site").
+3. Answers: ad video Q2 music/voice and Q3 ending; refund policy, reserved names, tour "Not now"; the 13 questions in
+   `designs/dec24-brand-billing-classrooms.md`; ask Ryan who builds the Feed (classrooms N5).
+
+Next for Claude, in this order:
+4. Focus green chip -> a progress banner: no outline, pale green ground, normal darker green fill, "12 of 25 min".
+   Show before/after first.
+5. My Cards (your own deck page): breadcrumb "Cards > My Cards" in place of its separate header.
+6. Feedback in the admin dashboard: a list of submissions, newest first.
+7. Website home Settings dashboard: owner dislikes it. Redesign from 21st.dev or our best screens; show options first.
+8. Spot-check the two winners (reaction web, draw from name) myself; mark "checked" vs "claimed".
+9. Fix the three chemistry errors: sketch Tidy E/Z; scan Wittig ylide name; unstabilised ylide shows E, not Z.
+10. Ring-closing confirm popup in sketch / draw from name.
+11. Reaction lessons (watch it / push the arrows, intermediates strip, search jumps to the lesson), then exam prep in
+    Focus with the celebration. Specs: `designs/reaction-lessons.md`, `designs/exam-prep-focus.md`.
+12. Kai's screen: green dot for filmed lessons, a mark for recommended ones.
+13. Logo HOME/PAGE hover; app logo goes to the Path with a leave check; BloomTitle; Dub-style billing page; goals.
+14. Account: delete keeps the account 7 days and offers cancelling the membership first; class member order
+    (teacher, co-teachers, Bloom, TAs, students A-Z).
+15. Ideas to design later: Bloom "on a call" banner (quizzes you, or you ask it; notifications arrive the same way);
+    landing page with blueberries throughout (Mimo); classrooms first slice once N5 is answered.
+
+Later, only when everything else is ready: Settings > API keys for connecting Claude; terms and privacy pages; domain.
+
 ## 24 Dec: overnight run of 21 Dec closed (seven pieces, committed locally, not pushed)
 
 Report for the owner: `grignard/reports/gauntlet-dec21/REPORT.md`. It starts with what Stripe still needs from you,
