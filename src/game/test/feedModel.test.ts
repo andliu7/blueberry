@@ -14,7 +14,7 @@
 
 import { describe, expect, it } from "vitest";
 import { DAILY_GOAL_XP, DEFAULT_DAILY_GOAL, type EconomyEvent } from "@blueberry/economy";
-import { feedModel, feedReminders, QUEST_CORRECT_TARGET, welcomeCard, welcomesBack, type QuestMotif } from "../tabs/feed/feedModel";
+import { feedModel, feedReminders, QUEST_CORRECT_TARGET, savedPlace, welcomeCard, welcomesBack, type QuestMotif } from "../tabs/feed/feedModel";
 import { hrefForTab } from "../app/routes";
 
 const TZ = "UTC";
@@ -258,6 +258,21 @@ describe("welcomeCard", () => {
   });
 });
 
+describe("where the student stopped", () => {
+  const base = { name: null, nextLesson: "Alkene addition", hasCourse: true, signedIn: true, playedHere: true } as const;
+
+  it("names the questions done, or the part of a lesson with parts", () => {
+    expect(savedPlace(4, undefined)).toBe("4 questions done, all saved");
+    expect(savedPlace(null, "learn")).toBe("You stopped in Learn");
+    expect(savedPlace(null, undefined)).toBeNull();
+  });
+
+  it("shows only with a bookmark", () => {
+    expect(welcomeCard({ ...base, saved: true, where: "4 questions done, all saved" }).where).toBe("4 questions done, all saved");
+    expect(welcomeCard({ ...base, saved: false, where: "x" }).where).toBeNull();
+  });
+});
+
 describe("welcomesBack", () => {
   it("welcomes a signed-in student on a new device whose local journal is empty", () => {
     expect(welcomesBack({ playedHere: false, signedIn: true })).toBe(true);
@@ -292,7 +307,7 @@ describe("feedReminders", () => {
     });
     expect(lines).toEqual([
       "Exam in 7 days.",
-      "Your streak is at 3 days. One lesson today keeps it going.",
+      "One lesson today makes it a 4 day streak.",
       "2 cards are due for review today.",
       "Your daily study reminder is set for 6 PM.",
     ]);

@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { EconomyEvent } from "@blueberry/economy";
-import { activityFeed } from "../tabs/feed/activityModel";
+import { activityDays, activityFeed } from "../tabs/feed/activityModel";
 
 const TZ = "UTC";
 const NOW = "2026-10-16T14:00:00.000Z";
@@ -56,5 +56,17 @@ describe("activityFeed", () => {
   it("caps the number of posts", () => {
     const journal = Array.from({ length: 20 }, () => cleared(0, "n1"));
     expect(activityFeed(journal, titleFor, NOW, 5)).toHaveLength(5);
+  });
+
+  it("keys a win by its event id, so synced history cannot move a heart to another win", () => {
+    const win = { ...cleared(0, "n1"), id: "e-1" };
+    const before = activityFeed([win], titleFor, NOW)[0]?.key;
+    expect(activityFeed([cleared(5, "u1"), win], titleFor, NOW)[0]?.key).toBe(before);
+  });
+
+  it("groups wins by day, newest day first, with a weekday then a date", () => {
+    const feed = activityFeed([cleared(30, "n1"), cleared(3, "n1"), cleared(0, "n1"), cleared(0, "n1", true)], titleFor, NOW);
+    const days = activityDays(feed, "2026-10-16");
+    expect(days.map((d) => [d.label, d.items.length])).toEqual([["Today", 2], ["Tuesday", 1], ["Sep 16", 1]]);
   });
 });

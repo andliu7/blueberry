@@ -1,4 +1,12 @@
 /**
+ * 25 DEC 2026, "due first" (Andrew's F-1, documentation/designs/
+ * feed-and-classrooms-brainstorm.md 0.5, on FEED-OPTIONS.md Direction A). Top
+ * to bottom: class work due (only when it is real), pick up where you left
+ * off, this week, reminders, the student's wins by day, a study tip. The daily
+ * quests, Bloom's pace and the More rows are the side column on a wide screen
+ * and follow the wins on a phone. A brand-new student gets the first step, the
+ * tip and the quests, and no zeros. The notes below are older; this wins.
+ *
  * ROUND 6 (both judges: "one primary action per screen"): the feed comes
  * first, as the student's own wins or, before any, the one first-win card
  * with the page's only filled button. The quests follow under a plain
@@ -73,7 +81,7 @@
  * berries, drawn small and flat, never the imported mark.
  */
 
-import { Fragment, useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { isFlagOn } from "../../app/flags";
 import { useProgress } from "../../app/hooks";
 import { useReducedMotionPref } from "@/lib/motionPref";
@@ -83,16 +91,22 @@ import type { BerryMood } from "../../mascot/berryMood";
 import { hrefForLesson, hrefForTab } from "../../app/routes";
 import { useDisplayName } from "../../app/useDisplayName";
 import { PATHWAY_UNITS, pathwayNode } from "../../demo/pathwayMap";
-import { browserStorage, hasSavedLesson } from "../../resume/lessonSave";
+import { getSyncStatus, subscribeSyncStatus, type SyncStatus } from "../../app/syncStatus";
+import { decks } from "../../cards/store";
+import { useDeckSnapshot } from "../../cards/ui/useDeck";
+import { browserStorage, hasSavedLesson, loadParts, savedBar, savedCount } from "../../resume/lessonSave";
+import { changelogWindow } from "@/data/changelog";
 import { firstNameOf } from "@/lib/accountName";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { useStudyState } from "../social/useStudyState";
 import "../social/social.css";
 import { activityFeed, type ActivityKind } from "./activityModel";
 import { useDueSkills } from "../../practice-ladder/skillJournal";
-import { dailyQuestRows, feedModel, feedReminders, welcomeCard, welcomesBack, type DailyQuestRow, type WelcomeCard } from "./feedModel";
-import { NudgeCard, PostCard, RivalCard, TipCard, WeekCard, useCheers } from "./PostCards";
-import { weekModel } from "./weekModel";
+import { useClassDue } from "./classDue";
+import { ClassDueCard } from "./ClassDueCard";
+import { dailyQuestRows, feedReminders, savedPlace, welcomeCard, welcomesBack, type DailyQuestRow, type WelcomeCard } from "./feedModel";
+import { RivalCard, TipCard, Timeline, WeekCard } from "./PostCards";
+import { nextCardsLine, weekModel } from "./weekModel";
 import "./feed.css";
 
 /**
@@ -391,14 +405,14 @@ function BlackberryAvatar() {
 
 /* --------------------------------------------------------------- the rows -- */
 
-function QuestRow({ quest }: { readonly quest: DailyQuestRow }) {
+function QuestRow({ quest, fresh }: { readonly quest: DailyQuestRow; readonly fresh: boolean }) {
   return (
     <li
       className="feed-quest"
       data-quest={quest.id}
       data-motif={quest.motif}
       data-done={quest.done ? "true" : "false"}
-      aria-label={`${quest.label}: ${quest.reading}${quest.done ? ", done" : ""}`}
+      aria-label={fresh ? quest.label : `${quest.label}: ${quest.reading}${quest.done ? ", done" : ""}`}
     >
       {/* Only the flask reads the fraction. The other two are motifs and say
           WHICH quest this is; the bar beneath says how it is going. */}
@@ -414,7 +428,8 @@ function QuestRow({ quest }: { readonly quest: DailyQuestRow }) {
       <div className="feed-quest-body">
         <div className="feed-quest-top">
           <span className="feed-quest-label">{quest.label}</span>
-          <span className="feed-quest-reading">{quest.reading}</span>
+          {/* Nothing to report before a first lesson, so no "0 / 3". */}
+          {fresh ? null : <span className="feed-quest-reading">{quest.reading}</span>}
         </div>
         <div className="feed-quest-track" aria-hidden>
           <span className="feed-quest-fill" style={{ width: `${Math.round(quest.fraction * 100)}%` }} />
@@ -446,12 +461,11 @@ const ACTIVITY_BADGE: Readonly<Record<ActivityKind, { readonly face: string; rea
   boss: { face: "#ff9b3d", ink: "#5a2a00", glyph: STAR, solid: true },
 };
 
-/** The big flat picture on a post: the kind's colour disc and glyph, drawn once at card size. */
+/** The flat picture on a win: the kind's colour disc and glyph, drawn once. */
 function PostArt({ kind }: { readonly kind: ActivityKind }) {
   const badge = ACTIVITY_BADGE[kind];
   return (
     <svg viewBox="0 0 24 24" aria-hidden focusable="false">
-      <ellipse cx="12" cy="22.2" rx="7" ry="1.2" fill="currentColor" opacity="0.12" />
       <circle cx="12" cy="12" r="11" fill={badge.face} />
       <path d={badge.glyph} fill={badge.solid ? badge.ink : "none"} stroke={badge.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -543,7 +557,7 @@ function ClockGlyph() {
  * local midnight reset, in one line. The timer ticks once a minute, which is
  * the finest unit it shows.
  */
-function QuestsHeader({ done, total }: { readonly done: number; readonly total: number }) {
+function QuestsHeader({ done, total, fresh }: { readonly done: number; readonly total: number; readonly fresh: boolean }) {
   const [left, setLeft] = useState(() => msToMidnight(new Date()));
   // useEffect with a cleanup: start one interval on mount, stop it on unmount.
   useEffect(() => {
@@ -554,7 +568,7 @@ function QuestsHeader({ done, total }: { readonly done: number; readonly total: 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="feed-heading">
-        Daily quests <span className="text-bb-muted-foreground tabular-nums">{done}/{total}</span>
+        Daily quests {fresh ? null : <span className="text-bb-muted-foreground tabular-nums">{done}/{total}</span>}
       </h2>
       <span className="feed-timer">
         <ClockGlyph />
@@ -573,15 +587,12 @@ function QuestsHeader({ done, total }: { readonly done: number; readonly total: 
  */
 function FirstWin({ lesson, name }: { readonly lesson: string | null; readonly name: string | null }) {
   const first = firstNameOf(name);
+  const reducedMotion = useReducedMotionPref();
   return (
     <div className="feed-first-win flex flex-col items-center gap-2 text-center">
-      <svg viewBox="0 0 64 64" className="size-16" aria-hidden="true" focusable="false">
-        <circle cx="32" cy="34" r="27" fill="#2f7d33" />
-        <circle cx="32" cy="30" r="27" fill="var(--progress)" />
-        <path d="M20 31 28 39 44 22" fill="none" stroke="var(--progress-ink)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M53 8 55 13 60 15 55 17 53 22 51 17 46 15 51 13z" fill="#ffc233" />
-        <path d="M9 44 10.5 47.5 14 49 10.5 50.5 9 54 7.5 50.5 4 49 7.5 47.5z" fill="#ffc233" />
-      </svg>
+      <span aria-hidden>
+        <Berry {...RETURN_GREET} sizePx={72} reducedMotion={reducedMotion} />
+      </span>
       <h2 className="font-display text-2xl leading-tight font-black text-bb-foreground">{first === null ? "Your wins land here" : `${first}, your wins land here`}</h2>
       <p className="max-w-[22rem] text-base font-bold text-bb-foreground">
         {lesson === null ? "Finish a lesson to post your first one." : `Finish ${lesson} to post your first one.`}
@@ -612,7 +623,15 @@ export const RETURN_GREET: { readonly mood: BerryMood; readonly behaviour: Berry
   chain: Object.freeze(["wave"]) as readonly BerryBehaviour[],
 });
 
-function WelcomeBack({ card }: { readonly card: WelcomeCard }) {
+/** A signed-in student with nothing to show yet: say what the account's history is doing. */
+const SYNC_NOTE: Readonly<Record<SyncStatus, string | null>> = {
+  syncing: "Getting your progress from your account.",
+  offline: "We can't reach your account right now. Your past wins show here once we can.",
+  "local-only": null,
+  synced: null,
+};
+
+function WelcomeBack({ card, bar, note }: { readonly card: WelcomeCard; readonly bar: number | null; readonly note: string | null }) {
   const reducedMotion = useReducedMotionPref();
   return (
     <section className="feed-welcome flex flex-col gap-2" aria-labelledby="feed-welcome-title">
@@ -624,7 +643,18 @@ function WelcomeBack({ card }: { readonly card: WelcomeCard }) {
           <Berry {...RETURN_GREET} sizePx={56} reducedMotion={reducedMotion} />
         </span>
       </div>
-      <p className="text-base font-bold text-bb-foreground">{card.line}</p>
+      <p className="text-lg leading-snug font-extrabold text-bb-foreground">{card.line}</p>
+      {card.where !== null ? (
+        <div className="flex flex-col gap-2">
+          {bar !== null ? (
+            <div className="fd-race" aria-hidden="true">
+              <span className="fd-race-fill" style={{ width: `${Math.round(bar * 100)}%` }} />
+            </div>
+          ) : null}
+          <p className="fd-quiet">{card.where}</p>
+        </div>
+      ) : null}
+      {note !== null ? <p className="fd-quiet" role="status">{note}</p> : null}
       <a href={card.href} className="btn3d btn3d--primary mt-1 w-full">
         {card.button}
       </a>
@@ -636,18 +666,41 @@ function WelcomeBack({ card }: { readonly card: WelcomeCard }) {
 function Reminders({ lines }: { readonly lines: readonly string[] }) {
   if (lines.length === 0) return null;
   return (
-    <section aria-label="Reminders" className="flex flex-col gap-3">
+    <section aria-label="Reminders" className="flex flex-col items-start gap-2">
       <h2 className="feed-heading">Reminders</h2>
-      <ul className="social-card flex flex-col gap-2">
+      <ul className="fd-card w-full">
         {lines.map((line) => (
           <li key={line} className="text-[0.9375rem] font-bold text-bb-foreground">
             {line}
           </li>
         ))}
       </ul>
-      <a href={hrefForTab("messages")} className="text-[0.9375rem] font-extrabold text-bb-primary-ink underline underline-offset-2">
+      <a href={hrefForTab("messages")} className="fd-tip-link">
         See them in Messages
       </a>
+    </section>
+  );
+}
+
+/**
+ * What changed in Blueberry, from the site's hand-written changelog
+ * (data/changelog.ts). Only entries from the last two weeks: when that file has
+ * nothing recent, nothing shows, rather than old news dressed as new.
+ */
+function BlueberryNotes() {
+  const news = changelogWindow(14);
+  if (!news.current) return null;
+  return (
+    <section className="fd-card" aria-labelledby="feed-news-title">
+      <h2 id="feed-news-title" className="feed-heading">New in Blueberry</h2>
+      <ul className="flex flex-col gap-3">
+        {news.entries.slice(0, 2).map((entry) => (
+          <li key={entry.title}>
+            <p className="fd-text">{entry.title}</p>
+            <p className="fd-quiet">{entry.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -677,91 +730,77 @@ function MoreRow({ href, color, glyph, title, line }: { readonly href: string; r
 export default function FeedTab() {
   const snapshot = useProgress();
   const study = useStudyState();
-  // Re-read the clock when the journal moves, not on a timer: the bars are
-  // day totals, and the one thing that changes them mid visit is an event.
-  const model = useMemo(() => feedModel(snapshot.journal, new Date().toISOString()), [snapshot.journal]);
-  const week = useMemo(() => weekModel(snapshot.journal, new Date().toISOString()), [snapshot.journal]);
-  const activity = useMemo(() => activityFeed(snapshot.journal, titleFor, new Date().toISOString()), [snapshot.journal]);
+  const { economy, journal } = snapshot;
+  // Re-read the clock when the journal moves, not on a timer: the one thing
+  // that changes these mid visit is an event.
+  const week = useMemo(() => weekModel(journal, new Date().toISOString(), economy.tz), [journal, economy.tz]);
+  const activity = useMemo(() => activityFeed(journal, titleFor, new Date().toISOString(), 60), [journal]);
   // The owner's daily quests (20 Oct), straight from the economy's snapshot.
-  const quests = useMemo(() => dailyQuestRows(snapshot.economy), [snapshot.economy]);
+  const quests = useMemo(() => dailyQuestRows(economy), [economy]);
   const questsDone = quests.filter((quest) => quest.done).length;
   const { signedIn } = useDisplayName();
+  const syncStatus = useSyncExternalStore(subscribeSyncStatus, getSyncStatus);
+  const cards = useDeckSnapshot(decks);
+  const classDue = useClassDue();
   // The same bookmark check as the path's START/CONTINUE tag. Only a beat
   // lesson has a lesson link, and so only a beat lesson can have a bookmark.
   const playable = study.nextLessonId === null ? undefined : pathwayNode(study.nextLessonId)?.playable;
-  const saved = playable?.kind === "beat" && hasSavedLesson(browserStorage(), hrefForLesson(playable.id));
+  const lessonId = playable?.kind === "beat" ? playable.id : null;
+  const storage = browserStorage();
+  const saved = lessonId !== null && hasSavedLesson(storage, hrefForLesson(lessonId));
+  // A half-done first lesson counts as playing, though nothing is cleared yet.
+  const playedHere = activity.length > 0 || saved;
+  const fresh = !welcomesBack({ playedHere, signedIn });
   const welcome = welcomeCard({
     name: study.input.name,
     nextLesson: study.input.nextLesson,
     saved,
+    where: lessonId === null ? null : savedPlace(savedCount(storage, lessonId), loadParts(storage, lessonId)?.part),
     hasCourse: study.input.hasCourse,
     signedIn,
-    playedHere: activity.length > 0,
+    playedHere,
   });
-  // Skills due for a revisit (practice-ladder, piece H) ride beside the card count.
+  // Skills due for a revisit (practice-ladder, piece H). The cards due are in
+  // the week card, so they are left out here rather than said twice.
   const skillsDue = useDueSkills().length;
-  const reminders = feedReminders({ ...study, skillsDue });
-  const [cheers, toggleCheer] = useCheers();
-  const reducedMotion = useReducedMotionPref();
-  const dayIndex = Math.floor(Date.now() / 86_400_000);
-  const tipArt = <Berry mood="happy" behaviour="wave" chain={[]} sizePx={92} reducedMotion={reducedMotion} />;
+  const reminders = feedReminders({ ...study, input: { ...study.input, cardsDue: 0 }, skillsDue });
 
   return (
-    <div
-      className="feed-page"
-      data-feed-done={questsDone}
-      data-feed-streak={model.snapshot.streak.todayCounted ? "true" : "false"}
-    >
+    <div className="feed-page" data-feed-done={questsDone} data-feed-streak={economy.streak.todayCounted ? "true" : "false"}>
       <div className="feed-column social-grid">
         <div className="social-main">
           {/* On desktop the shell header already names the screen, so there this heading is for screen readers only. */}
           <h1 className="font-display text-[1.75rem] font-black text-bb-foreground md:sr-only">Feed</h1>
 
-          {/* A new student gets the first-win card (they are not "back" yet); a
-              returning one, here or signed in on a new device, gets Welcome back
-              first, then their wins, newest first. */}
-          {welcomesBack({ playedHere: activity.length > 0, signedIn }) ? (
-            <WelcomeBack card={welcome} />
-          ) : (
-            <FirstWin lesson={study.input.nextLesson} name={study.input.name} />
-          )}
-          <section aria-label="Your feed" className="flex flex-col">
-            <ul className="fp-stream">
-              <NudgeCard counted={model.snapshot.streak.todayCounted} streak={model.snapshot.streak.current} week={week} />
-              <RivalCard xpToday={model.snapshot.xp.today} avatar={<BlueberryAvatar />} />
-              <WeekCard week={week} />
-              {activity.length === 0 ? <TipCard dayIndex={dayIndex} art={tipArt} /> : null}
-              {activity.map((item, index) => (
-                <Fragment key={item.key}>
-                  <PostCard
-                    item={item}
-                    name={firstNameOf(study.input.name) ?? "You"}
-                    avatar={<BlueberryAvatar />}
-                    art={<PostArt kind={item.kind} />}
-                    liked={cheers.has(item.key)}
-                    onToggle={toggleCheer}
-                  />
-                  {index === 0 ? <TipCard dayIndex={dayIndex} art={tipArt} /> : null}
-                </Fragment>
-              ))}
-            </ul>
-          </section>
+          <ClassDueCard items={classDue} />
 
+          {/* A new student gets the first-win card (they are not "back" yet); a
+              returning one, here or signed in on a new device, gets Welcome back. */}
+          {fresh ? (
+            <FirstWin lesson={study.input.nextLesson} name={study.input.name} />
+          ) : (
+            <WelcomeBack card={welcome} bar={lessonId === null ? null : savedBar(storage, lessonId)} note={playedHere ? null : SYNC_NOTE[syncStatus]} />
+          )}
+
+          {playedHere ? <WeekCard week={week} streak={economy.streak.current} nextCards={nextCardsLine(cards.review, new Date())} /> : null}
           <Reminders lines={reminders} />
+          <Timeline items={activity} today={study.today} artFor={(kind) => <PostArt kind={kind} />} />
+          <BlueberryNotes />
+          <TipCard dayIndex={Math.floor(Date.now() / 86_400_000)} />
 
           <AdSlot placement="feed" />
+        </div>
 
-          <section aria-label={`Daily quests, ${questsDone} of ${quests.length} done`} className="flex flex-col gap-3">
-            <QuestsHeader done={questsDone} total={quests.length} />
+        <aside className="social-rail" aria-label="Daily quests and more">
+          <section aria-label={fresh ? "Daily quests" : `Daily quests, ${questsDone} of ${quests.length} done`} className="flex flex-col gap-3">
+            <QuestsHeader done={questsDone} total={quests.length} fresh={fresh} />
             <ul className="feed-quests !mt-0">
               {quests.map((quest) => (
-                <QuestRow key={quest.id} quest={quest} />
+                <QuestRow key={quest.id} quest={quest} fresh={fresh} />
               ))}
             </ul>
           </section>
-        </div>
-
-        <aside className="social-rail" aria-label="Friends and more">
+          {fresh ? null : <RivalCard xpToday={economy.xp.today} avatar={<BlueberryAvatar />} />}
           <section className="flex flex-col gap-3" aria-label="More">
             <h2 className="feed-heading">More</h2>
             <ul className="flex flex-col gap-2">

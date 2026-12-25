@@ -245,6 +245,8 @@ export interface WelcomeCard {
   readonly heading: string;
   readonly button: string;
   readonly line: string;
+  /** Where inside that lesson the student stopped, or null with no bookmark. */
+  readonly where: string | null;
   readonly href: string;
   /** Signed out: offer a quiet sign-in link so the name is remembered. */
   readonly askSignIn: boolean;
@@ -256,6 +258,8 @@ export function welcomeCard(input: {
   readonly nextLesson: string | null;
   /** True when that lesson has a bookmark, the same check as the path's CONTINUE tag. */
   readonly saved: boolean;
+  /** The bookmark in words, from savedPlace below. */
+  readonly where?: string | null;
   readonly hasCourse: boolean;
   readonly signedIn: boolean;
   /**
@@ -274,9 +278,21 @@ export function welcomeCard(input: {
     heading: first === null ? "Welcome back!" : `Welcome back, ${first}!`,
     button: input.playedHere ? "Pick up where you left off" : "Start a lesson",
     line,
+    where: input.saved && input.nextLesson !== null ? (input.where ?? null) : null,
     href: hrefForTab("pathway"),
     askSignIn: !input.signedIn,
   };
+}
+
+/**
+ * A lesson bookmark in words. A lesson with parts remembers which part, any
+ * other remembers how many questions are done. Null when it holds neither.
+ */
+export function savedPlace(questionsDone: number | null, part: unknown): string | null {
+  if (questionsDone !== null) return `${plural(questionsDone, "question", "questions")} done, all saved`;
+  if (part === "starter") return "You stopped in the Starter";
+  if (part === "learn") return "You stopped in Learn";
+  return part === "practice" ? "You stopped in Practice" : null;
 }
 
 /**
@@ -309,7 +325,8 @@ export function feedReminders(study: {
     else if (left === 0) lines.push("Exam day. Good luck!");
   }
   if (study.input.streak > 0 && !study.input.todayCounted) {
-    lines.push(`Your streak is at ${plural(study.input.streak, "day", "days")}. One lesson today keeps it going.`);
+    // Said as something to gain. No line on the Feed warns about losing a streak.
+    lines.push(`One lesson today makes it a ${study.input.streak + 1} day streak.`);
   }
   if (study.input.cardsDue > 0) lines.push(`${plural(study.input.cardsDue, "card is", "cards are")} due for review today.`);
   if ((study.skillsDue ?? 0) > 0) lines.push(`${plural(study.skillsDue ?? 0, "skill is", "skills are")} due for a revisit.`);
