@@ -35,6 +35,7 @@ import { clampZoom, SandboxModel3D, type Mark, type Turn } from "./SandboxModel3
 import type { Product3D, SandboxMechanism } from "./mechanismTypes";
 import { findMechanism, playbackFor, questionFromMechanism, reactingAtoms, SANDBOX_MECHANISMS, targetCarbons, UNIT_NAMES } from "./mechanismQuestion";
 import { markProgress, readProgress, type MechProgress } from "./mechanismProgress";
+import { explanationFor, reviewHref, reviewTopics } from "./mechanismReview";
 import { mechanismColorVars } from "../render/mechanismColors";
 import "./reactions.css";
 import "./mechanism-mode.css";
@@ -337,8 +338,12 @@ function MechanismScreen({
   const [solved, setSolved] = useState(false);
   // Bumped by the player's "Next step" button: presses the drawing screen's Continue (TrainerScreen continueSignal).
   const [continueSignal, setContinueSignal] = useState(0);
+  // Bumped by "Try again": wipes the step on the drawing screen (TrainerScreen retrySignal).
+  const [retrySignal, setRetrySignal] = useState(0);
   const n = mech.steps.length;
   const status = progress.byId[mech.id]?.status;
+  const explanation = explanationFor(mech.id);
+  const finished = solved || status === "done";
   const index = SANDBOX_MECHANISMS.findIndex((m) => m.id === mech.id);
   const next = SANDBOX_MECHANISMS[(index + 1) % SANDBOX_MECHANISMS.length]!;
 
@@ -367,32 +372,46 @@ function MechanismScreen({
           <section className="sbx-card mch-start" aria-label="Starting materials">
             <div className="mch-start__top">
               <p className="mch-label">Start</p>
-              <p className="mch-legend">
-                <span className="mch-key mch-key--pos">+ δ+</span>
-                <span className="mch-key mch-key--neg">− δ−</span>
-                <span className="mch-key mch-key--lp">lone pair</span>
+              <p className="mch-arrowline">
+                <span className="mch-reagent">{reagentLine(mech)}</span>
+                <svg className="mch-rxnarrow" viewBox="0 0 64 14" width="48" height="11" role="img" aria-label="gives">
+                  <path d="M1 7 H58 M51 2 L60 7 L51 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </p>
             </div>
             <StartDrawing mech={mech} />
-            <p className="mch-arrowline">
-              <span className="mch-reagent">{reagentLine(mech)}</span>
-              <svg className="mch-rxnarrow" viewBox="0 0 64 14" width="64" height="14" role="img" aria-label="gives">
-                <path d="M1 7 H58 M51 2 L60 7 L51 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </p>
+            <Legend />
           </section>
 
           <section className="sbx-card mch-actions" aria-live="polite">
-            <p className="mch-brief">{solved ? mech.successLine : mech.brief}</p>
+            {finished ? <p className="mch-label">What happened</p> : null}
+            {finished && explanation !== null ? (
+              <ol className="mch-why">
+                {explanation.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            ) : (
+              <p className="mch-brief">{finished ? mech.successLine : mech.brief}</p>
+            )}
+            {finished ? <Refresher family={mech.family} /> : null}
+            {/* One button before the student has drawn it: the reaction plays once the arrows are locked in, so a second
+                big "play" button beside this one was confusing (owner, 25 Dec). Watching first is the quiet way out. */}
             <div className="mch-buttons">
               <button type="button" className={pressClassName({ variant: "primary" })} onClick={() => setDrawing(true)}>
-                {solved || status === "done" ? "Push the arrows again" : "Push the arrows"}
+                {finished ? "Try again" : "Draw the arrows"}
               </button>
-              <button type="button" className={pressClassName({ variant: "secondary" })} onClick={watchAll}>
-                Play the reaction
-              </button>
+              {finished ? (
+                <button type="button" className={pressClassName({ variant: "secondary" })} onClick={watchAll}>
+                  Replay
+                </button>
+              ) : (
+                <button type="button" className="mch-quiet" onClick={watchAll}>
+                  Not sure? Watch it first
+                </button>
+              )}
             </div>
-            {solved ? (
+            {finished ? (
               <a className="mch-next" href={hrefForSandbox("mechanism", next.id)}>
                 Next reaction: {next.title}
               </a>
@@ -416,6 +435,7 @@ function MechanismScreen({
               headerEnd={<GoalChip mech={mech} />}
               recordMistakes={false}
               continueSignal={continueSignal}
+              retrySignal={retrySignal}
               onStepWon={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
               onWatch={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
               onGiveUp={(k) => {
@@ -448,7 +468,65 @@ function MechanismScreen({
                 }
               : undefined
           }
+          onRetry={
+            player.won === true
+              ? () => {
+                  setPlayer(null);
+                  setRetrySignal((c) => c + 1);
+                }
+              : undefined
+          }
         />
+      ) : null}
+    </div>
+  );
+}
+
+/** The drawing's key. Each mark sits in its own box with its meaning beside it, so "δ+" never runs into the next one. */
+function Legend() {
+  return (
+    <ul className="mch-legend" aria-label="Key">
+      <li>
+        <span className="mch-key mch-key--pos" aria-hidden>δ+</span>
+        <span>partly positive</span>
+      </li>
+      <li>
+        <span className="mch-key mch-key--neg" aria-hidden>δ−</span>
+        <span>partly negative</span>
+      </li>
+      <li>
+        <span className="mch-key mch-key--lp" aria-hidden>
+          <svg viewBox="0 0 16 8" width="16" height="8">
+            <circle cx="4" cy="4" r="2.6" fill="currentColor" />
+            <circle cx="12" cy="4" r="2.6" fill="currentColor" />
+          </svg>
+        </span>
+        <span>lone pair</span>
+      </li>
+    </ul>
+  );
+}
+
+/** The ideas the explanation leans on. A press opens one line to read here, with a link to the page that teaches it. */
+function Refresher({ family }: { readonly family: string }) {
+  const topics = reviewTopics(family);
+  const [open, setOpen] = useState<string | null>(null);
+  const shown = topics.find((t) => t.id === open);
+  return (
+    <div className="mch-refresh">
+      <p className="mch-refresh__ask">Need a refresher?</p>
+      <div className="mch-refresh__chips">
+        {topics.map((t) => (
+          <button key={t.id} type="button" className="mch-refresh__chip" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? null : t.id)}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {shown !== undefined ? (
+        <p className="mch-refresh__line">
+          {shown.line}{" "}
+          <a href={reviewHref(shown)}>Open {shown.page}</a>
+        </p>
       ) : null}
     </div>
   );
@@ -648,13 +726,26 @@ export function goalHeight(box: Box): number {
 }
 
 /**
+ * The goal's drawing. Hydrogens on carbon are left off, as a textbook draws a product, except on a very small product:
+ * methanol without its H letters was a lone stick with nothing at its end (owner, 25 Dec). Pure, so a test reads it.
+ */
+export function goalScene(mech: SandboxMechanism): SkeletalScene {
+  const end = endScene(mech);
+  const kept = end.atoms.filter((a) => a.spent !== "gone");
+  if (kept.length > SMALL_PRODUCT_ATOMS) return bareScene(end, true);
+  const still = { ...end, atoms: kept, arrows: [] };
+  const box = endBox(still);
+  return { ...still, box, focus: box };
+}
+const SMALL_PRODUCT_ATOMS = 9;
+
+/**
  * The goal, kept in view while the arrows are drawn (22 Dec critic; the bar is Alchemie, whose puzzles show the
  * product the whole time): a Goal chip at the end of the drawing screen's header opens a drawing of the product, and
  * on a wide screen that drawing stands beside the drawing column the whole time. On a phone it is one tap away.
  */
 function GoalChip({ mech }: { readonly mech: SandboxMechanism }) {
-  // Hydrogens on carbon off, as a textbook draws a product: with them the goal's H letters were about 8 px (24 Dec).
-  const scene = useMemo(() => bareScene(endScene(mech), true), [mech]);
+  const scene = useMemo(() => goalScene(mech), [mech]);
   const box = useMemo(() => padBox(scene.box, 0.7), [scene]);
   const goalH = goalHeight(box);
   const [open, setOpen] = useState(false);
@@ -684,6 +775,7 @@ function StepPlayer({
   reducedMotion,
   onClose,
   onNext,
+  onRetry,
 }: {
   readonly mech: SandboxMechanism;
   readonly playback: WheelMechanism;
@@ -692,6 +784,8 @@ function StepPlayer({
   readonly onClose: () => void;
   /** Present after a won step: closes the player and goes on to the next step in one tap. */
   readonly onNext?: () => void;
+  /** Present after a won step: closes the player and clears the step so it can be drawn again. */
+  readonly onRetry?: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -732,6 +826,11 @@ function StepPlayer({
               {mech.title}
             </h2>
           </div>
+          {onRetry !== undefined ? (
+            <button type="button" className={`${pressClassName({ variant: "secondary" })} mch-player__next`} onClick={onRetry}>
+              Try again
+            </button>
+          ) : null}
           {onNext !== undefined ? (
             <button type="button" className={`${pressClassName({ variant: "primary" })} mch-player__next`} onClick={onNext}>
               {nextLabel(open.startAt, mech.steps.length)}

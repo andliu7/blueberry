@@ -154,7 +154,7 @@
   flex-wrap: wrap;
 }
 .mch-start__top .mch-label,
-.mch-start__top .mch-legend {
+.mch-start__top .mch-arrowline {
   margin: 0;
 }
 .mch-rxnarrow {
@@ -190,10 +190,82 @@
 .mch-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 8px 0 0;
+  gap: 8px 20px;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 2px solid var(--bb-border);
+  list-style: none;
   font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bb-muted-foreground);
+}
+.mch-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.mch-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--bb-muted);
   font-weight: 800;
+}
+.mch-quiet {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--bb-primary-ink, var(--bb-primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.mch-refresh__ask {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.mch-refresh__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mch-refresh__chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--bb-primary-ink, var(--bb-primary));
+  cursor: pointer;
+}
+.mch-refresh__chip[aria-expanded="true"] {
+  border-color: var(--bb-primary-ink, var(--bb-primary));
+  background: var(--bb-muted);
+}
+.mch-quiet:focus-visible,
+.mch-refresh__chip:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.mch-refresh__line {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+}
+.mch-refresh__line a {
+  font-weight: 700;
+  color: var(--bb-primary-ink, var(--bb-primary));
 }
 /* The legend uses the same role colours as the drawing: MechanismMode puts
    render/mechanismColors.ts's values on the page root as custom properties. */
@@ -402,4 +474,21 @@
   font-size: 0.68em;
   vertical-align: -0.28em;
   line-height: 0;
+}
+
+.mch-why {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 6px;
+  list-style: decimal;
+  font-weight: 600;
+}
+
+/* A drag across the drawing used to highlight its letters like text. */
+.mch-start svg,
+.mch-page .push-canvas,
+.mch-page svg {
+  user-select: none;
+  -webkit-user-select: none;
 }

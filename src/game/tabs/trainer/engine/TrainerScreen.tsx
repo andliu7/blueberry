@@ -145,9 +145,10 @@ export interface TrainerScreenProps {
    */
   readonly fill?: boolean;
   /**
-   * Answer by motion (the sandbox, 22 Dec 2026; the bar is Arrow Pusher): the step is graded the moment the last
-   * arrow it needs lands, with no press on Check; a drag that ends on something that cannot take the electrons lets
-   * go of its source, so the next drag starts clean; and Escape drops whatever is picked up.
+   * The sandbox's drawing manners: a drag that ends on something that cannot take the electrons lets go of its
+   * source, so the next drag starts clean; Escape drops whatever is picked up; and the check button reads "Check my arrows".
+   * Until 25 Dec 2026 this also graded the step the moment the last arrow landed. The owner clicked the bond and the
+   * reaction ran before the arrow could be looked at, so now nothing is graded until the student presses it.
    */
   readonly instant?: boolean;
   /** Something small for the end of the header row (the sandbox puts the goal product there). */
@@ -157,6 +158,8 @@ export interface TrainerScreenProps {
    * step takes one tap past the player instead of two (24 Dec critic). Ignored unless the step is won.
    */
   readonly continueSignal?: number;
+  /** Bumped by the host to wipe this step and let the student draw it again (the player's "Try again"). */
+  readonly retrySignal?: number;
 }
 
 /** Room the reagent pill takes at the top of a filled bench, px. */
@@ -209,6 +212,7 @@ export function TrainerScreen({
   instant = false,
   headerEnd,
   continueSignal = 0,
+  retrySignal = 0,
 }: TrainerScreenProps) {
   const lastIndex = question.steps.length - 1;
   const [stepIndex, setStepIndex] = useState(() => Math.min(Math.max(0, startIndex), lastIndex));
@@ -593,20 +597,6 @@ export function TrainerScreen({
     }
   };
 
-  // Answer by motion: when the last arrow the step needs lands, grade it there and then. Fewer arrows than the
-  // step needs is never graded here, so a half-drawn step is not told it is wrong.
-  const onCheckRef = useRef(onCheck);
-  onCheckRef.current = onCheck;
-  const autoGraded = useRef(0);
-  useEffect(() => {
-    const n = mechanism.arrows.length;
-    if (!instant || n === autoGraded.current) return;
-    const grew = n > autoGraded.current;
-    autoGraded.current = n;
-    if (grew && n === step.arrows.length && model.phase !== "won") onCheckRef.current();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mechanism.arrows, instant, step]);
-
   const onUndo = () => {
     // One push per press. The machine pops one entry at a time, and an
     // arming or a missed drag's let-go is an entry too, so a press after a
@@ -684,6 +674,15 @@ export function TrainerScreen({
     // onContinue reads this render's state; the effect runs only when the host bumps the signal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [continueSignal]);
+
+  const lastRetry = useRef(retrySignal);
+  useEffect(() => {
+    if (retrySignal === lastRetry.current) return;
+    lastRetry.current = retrySignal;
+    onRedraw();
+    // Same reason as above: only the host's bump should run this.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [retrySignal]);
 
   const viewing = viewIndex !== null && viewIndex < stepIndex ? viewIndex : null;
   const viewed = viewing !== null ? question.steps[viewing] : undefined;
@@ -1118,9 +1117,14 @@ export function TrainerScreen({
                 </ChipPress>
               ) : null}
               {onWatch !== undefined ? (
-                <ChipPress variant="quiet" className="flex-1" onClick={() => onWatch(stepIndex)}>
-                  Watch
-                </ChipPress>
+                <>
+                  <ChipPress variant="quiet" className="flex-1" onClick={onRedraw}>
+                    Try again
+                  </ChipPress>
+                  <ChipPress variant="quiet" className="flex-1" onClick={() => onWatch(stepIndex)}>
+                    Replay
+                  </ChipPress>
+                </>
               ) : null}
               <ChipPress variant={sheet !== null ? "won" : "check"} className="flex-1" onClick={onContinue}>
                 Continue
@@ -1146,7 +1150,7 @@ export function TrainerScreen({
              * up to the quiet row for the same reason Redraw lives there.
              */
             <ChipPress className="flex-1" disabled={checkDisabled} onClick={onCheck}>
-              Check
+              {instant ? "Check my arrows" : "Check"}
             </ChipPress>
           )}
         </div>

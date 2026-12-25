@@ -63,7 +63,7 @@ import { TaperedArrow } from "./arrow/TaperedArrowSvg";
 import "./push.css";
 import { createDragSmoother, type DragSmoother, type SmoothedArrow } from "./drag/smoothing";
 import { replayArrows, type RecordedStep } from "./screenModel";
-import { committedArrowGeometry, targetAnchorPx, writtenHOnLeft, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
+import { COMMITTED_MIN_CHORD_PX, committedArrowGeometry, targetAnchorPx, writtenHOnLeft, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
 import { mechanismColorVars } from "../../../render/mechanismColors";
 import type { PolarBond, StepStereo, StereoBondMark } from "./question";
 import { fillViewBox, medianBondUnits, type StageSize, type ViewRect } from "./stageArrange";
@@ -922,6 +922,7 @@ function Record({
           away={geometry.away}
           bowMagnitude={geometry.bow}
           sinkRadiusPx={t >= 1 ? geometry.sinkRadiusPx : 0}
+          minChordPx={COMMITTED_MIN_CHORD_PX}
           fill={colour}
           glow={t >= 1}
         />
@@ -1299,8 +1300,20 @@ function SkeletalBody({
         };
         const h = side === "from" ? atom.fromImplicitH : atom.toImplicitH;
         const sign = signs.get(atom.id);
-        const delta = freeAngle(atom.fromCharge === 0 ? takenFrom : [...takenFrom, chargeFrom.angle], atom.from.badgeAngle + Math.PI * 0.45);
-        const deltaR = clearRadius(c, delta.angle, (shownLabel(atom) ? 24 : 20) + (delta.gap < 1.3 ? 16 : 0), ringsOn("from"), PAIR_RING_R + 10);
+        // The side a new bond comes in from is taken too: the student's arrow lands there, and it used to be drawn
+        // straight over the partial charge (owner, 25 Dec).
+        const incoming = scene.bonds
+          .filter((b) => b.phase === "forming" && (b.a === atom.id || b.b === atom.id))
+          .flatMap((b) => {
+            const other = atomById.get(b.a === atom.id ? b.b : b.a);
+            if (other === undefined) return [];
+            const q = posOf(other);
+            return [Math.atan2(-(q.y - c.y), q.x - c.x)];
+          });
+        const deltaTaken = [...takenFrom, ...(sign === undefined ? [] : incoming), ...(atom.fromCharge === 0 ? [] : [chargeFrom.angle])];
+        const delta = freeAngle(deltaTaken, atom.from.badgeAngle + Math.PI * 0.45);
+        // A two-letter symbol (Br, Cl) is wider, so its mark stands further out.
+        const deltaR = clearRadius(c, delta.angle, (shownLabel(atom) ? (atom.element.length > 1 ? 34 : 24) : 20) + (delta.gap < 1.3 ? 16 : 0), ringsOn("from"), PAIR_RING_R + 10);
         // The element's own letter sits on the atom; its hydrogens are written beside it, on the side clear of its bonds.
         const hLeft = writtenHOnLeft(takenOn(side).slice(0, degree(atom.id)), h);
         const letterHalf = SKELETAL_FONT * 0.33 * (atom.element.length > 1 ? 1.7 : 1);

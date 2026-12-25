@@ -180,6 +180,12 @@ const LEAVE_SWING = (80 * Math.PI) / 180;
 /** An arrow re-aimed around an atom in the way lands this far round its target toward the bow. */
 const DETOUR_SWING = (50 * Math.PI) / 180;
 
+/**
+ * The shortest arrow a student's push is drawn with in full (TaperedArrow minChordPx). The module's own floor drew
+ * anything under 34 px as a head with no shaft, which hid 14 arrows across the sandbox's reactions (25 Dec).
+ */
+export const COMMITTED_MIN_CHORD_PX = 16;
+
 /** How a committed push is drawn: the arrow's endpoints, its bend, and the atom it was dropped on. */
 export interface CommittedArrowGeometry {
   /** Where the electrons left: the grabbed lone pair, or just off a bond's middle. */
@@ -327,7 +333,11 @@ export function committedArrowGeometry(
     // bond with no up or down (vertical), away from the molecule.
     const n = sideNormal(axis, (v) => v.y * 1000 + (v.x * (from.x - away.x) + v.y * (from.y - away.y)));
     const tail = along(from, n, 5);
-    const landing = swungRim(centre, tail, r, LEAVE_SWING, n);
+    // The sandbox's drawings have shorter bonds than this file's 72 px, so the bond's middle can sit on or inside the
+    // atom's rim and the arrow has nowhere to go. There, land close to the letter instead (owner, 25 Dec).
+    const reach = len(sub(centre, tail));
+    const cramped = reach < r * 1.25;
+    const landing = swungRim(centre, tail, cramped ? reach * 0.7 : r, LEAVE_SWING, n);
     const chordMid = mix(tail, landing, 0.5);
     return { from: tail, to: landing, sinkRadiusPx: 0, landing, away: along(chordMid, n, -1000), bow: 34, control: along(chordMid, n, 16), targetAtom };
   }

@@ -606,7 +606,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
           <button
             type="button"
             className="ct-btn rxw-mp-key rxw-mp-key--main"
-            aria-label={state.playing ? "Pause" : atTotalEnd ? "Play again" : "Play"}
+            aria-label={state.playing ? "Pause" : atTotalEnd ? "Replay" : "Play"}
             onClick={() => setState((s) => togglePlay(tl, s))}
           >
             {state.playing ? (
@@ -618,7 +618,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
                 <path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
             )}
-            <span>{state.playing ? "Pause" : atTotalEnd ? "Again" : "Play"}</span>
+            <span>{state.playing ? "Pause" : atTotalEnd ? "Replay" : "Play"}</span>
           </button>
           <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Next step" onClick={() => setState((s) => nextStep(tl, s))}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>

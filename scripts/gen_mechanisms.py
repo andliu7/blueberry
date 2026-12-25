@@ -148,7 +148,7 @@ def sn2(eid, sub_name, sub, nu_name, nu, nu_label, inv, pair, success, nodes=())
     return Entry(
         id=eid, name="Sₙ2", long_name="Nucleophilic substitution, bimolecular", family="sn2",
         title=f"{sub_name} and {nu_name}",
-        brief="One step. Push every arrow that moves.",
+        brief="Draw an arrow for each pair of electrons that moves.",
         reactants=[sub, nu], reagent_label=nu_label, conditions="",
         source_ref="OpenStax Organic Chemistry, 11.2 (the SN2 reaction)",
         success_line=success, product_ref=(pair, "sn2"),
@@ -225,20 +225,20 @@ def e2(eid, sub_name, sub, base_name, base, base_label, pair, zaitsev, success):
 
 ENTRIES = [
     sn2("sn2-bromomethane-hydroxide", "Bromomethane", "CBr", "hydroxide", "[OH-]", "NaOH", False, "bromomethane~hydroxide",
-        "One step, two arrows: the C-O bond forms as the C-Br bond breaks, and bromide leaves with the pair."),
+        "Hydroxide's lone pair bonds to the carbon. Carbon can't hold more than 8 electrons, so the C-Br pair leaves with Br."),
     sn2("sn2-2-bromobutane-cyanide", "(R)-2-Bromobutane", "C[C@@H](Br)CC", "cyanide", "[C-]#N", "NaCN", True, "2-bromobutane~cyanide",
-        "One step from the back side: the carbon turns inside out, so R goes in and S comes out. Turn the model to see it."),
+        "Cyanide comes in on the side opposite Br and pushes the other three groups over, so R becomes S. Turn the model to see it."),
     sn1_e1("sn1-tert-butyl-bromide-water", "sn1", "tert-Butyl bromide", "CC(C)(C)Br", "tert-butyl-bromide~water", False),
     sn1_e1("sn1-2-bromo-2-methylbutane-water", "sn1", "2-Bromo-2-methylbutane", "CCC(C)(C)Br", "2-bromo-2-methylbutane~water", True),
     sn1_e1("e1-tert-butyl-bromide-water", "e1", "tert-Butyl bromide", "CC(C)(C)Br", "tert-butyl-bromide~water", False),
     sn1_e1("e1-2-bromo-2-methylbutane-water", "e1", "2-Bromo-2-methylbutane", "CCC(C)(C)Br", "2-bromo-2-methylbutane~water", True),
     e2("e2-2-bromopropane-hydroxide", "2-Bromopropane", "CC(C)Br", "hydroxide", "[OH-]", "NaOH", "2-bromopropane~hydroxide", False,
-       "One step, three arrows: the H, the C=C and the bromide all move together. That is E2."),
+       "Hydroxide takes an H from the carbon next to the one holding Br. That C-H pair becomes the C=C, and Br leaves in the same step."),
     e2("e2-2-bromo-2-methylbutane-methoxide", "2-Bromo-2-methylbutane", "CCC(C)(C)Br", "methoxide", "C[O-]", "NaOCH₃",
        "2-bromo-2-methylbutane~methoxide", True,
        "The base took the H from the CH₂, so the more substituted alkene forms (Zaitsev)."),
     sn2("sn2-bromomethane-methoxide", "Bromomethane", "CBr", "methoxide", "C[O-]", "NaOCH₃", False, "bromomethane~methoxide",
-        "One step, two arrows: the C-O bond forms as the C-Br bond breaks. That is the Williamson ether synthesis.",
+        "Methoxide's lone pair bonds to the carbon as the C-Br pair leaves with Br. Making an ether this way is called the Williamson synthesis.",
         nodes=["u5-williamson"]),
 ]
 
