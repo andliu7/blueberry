@@ -3,9 +3,11 @@
  * mouse. A messy stroke becomes a clean bond on pen up, and the "Undo" chip
  * under the pad puts the raw stroke back.
  *
- * Nothing but the drawing sits on the drawing surface. The chip, the one
- * question and the tap list all appear in a tray under the pad, so none of
- * them can cover the atom you are working on or take a stroke meant for it.
+ * Almost nothing but the drawing sits on the drawing surface. The chip, the
+ * question and the tap list appear in a tray under the pad, so none of them
+ * can cover the atom you are working on or take a stroke meant for it. The one
+ * exception is "Close the ring?" (RingAsk): it is about one spot, so it opens
+ * beside it, clear of the atoms it asks about, and goes away when you draw on.
  * The chip stays beside a question: one tap gets the raw stroke back even
  * while the pad is asking something.
  *
@@ -42,6 +44,7 @@ import {
   tidyUp,
   undo,
   undoSnap,
+  type Question,
   type Reread,
   type Session,
 } from "./session";
@@ -211,6 +214,68 @@ function Atom({ s, a, bad, showPairs }: { readonly s: Sketch; readonly a: SkAtom
   );
 }
 
+/** The size of the "Close the ring?" card, in pixels. sketch.css gives it the same width. */
+const ASK_W = 188;
+const ASK_H = 100;
+
+/**
+ * Where the card goes: beside the gap, on the side where it covers the fewest
+ * atoms. The three atoms the question is about are never covered.
+ */
+export function ringAskSpot(s: Sketch, ring: NonNullable<Question["ring"]>, size: { readonly w: number; readonly h: number }): { readonly left: number; readonly top: number } {
+  const about = [ring.loose, ring.to, ring.from].flatMap((id) => atomById(s, id) ?? []);
+  const gap = about.slice(0, 2);
+  const minX = Math.min(...gap.map((a) => a.x));
+  const maxX = Math.max(...gap.map((a) => a.x));
+  const minY = Math.min(...gap.map((a) => a.y));
+  const maxY = Math.max(...gap.map((a) => a.y));
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const off = 22;
+  const clamp = (v: number, most: number) => Math.max(8, Math.min(v, most - 8));
+  const corners = [
+    { left: maxX + off, top: cy - ASK_H / 2 },
+    { left: minX - off - ASK_W, top: cy - ASK_H / 2 },
+    { left: cx - ASK_W / 2, top: minY - off - ASK_H },
+    { left: cx - ASK_W / 2, top: maxY + off },
+    // The pad's own corners, for a drawing that fills the middle.
+    { left: 0, top: 0 },
+    { left: size.w, top: 0 },
+    { left: 0, top: size.h },
+    { left: size.w, top: size.h },
+  ].map((c) => ({ left: clamp(c.left, size.w - ASK_W), top: clamp(c.top, size.h - ASK_H) }));
+  const near = (c: { left: number; top: number }, a: Pt, gap: number) => a.x > c.left - gap && a.x < c.left + ASK_W + gap && a.y > c.top - gap && a.y < c.top + ASK_H + gap;
+  // Never on an atom it asks about; clear of it by 14 pixels when there is room; then over as few others as can be.
+  const cost = (c: { left: number; top: number }, i: number) =>
+    about.reduce((t, a) => t + (near(c, a, 5) ? 1000 : near(c, a, 14) ? 40 : 0), 0) + s.atoms.filter((a) => near(c, a, 14)).length * 10 + (i > 3 ? 25 : 0);
+  return corners.reduce((best, c, i) => (cost(c, i) < best.cost ? { spot: c, cost: cost(c, i) } : best), { spot: corners[0]!, cost: cost(corners[0]!, 0) }).spot;
+}
+
+/** "Close the ring?" beside the gap. Escape, a tap on the pad or drawing on all mean no. */
+function RingAsk({ s, question, size, onAnswer }: { readonly s: Sketch; readonly question: Question; readonly size: { readonly w: number; readonly h: number }; readonly onAnswer: (choice: string) => void }) {
+  const answerRef = useRef(onAnswer);
+  answerRef.current = onAnswer;
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") answerRef.current("leave");
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  return (
+    <div className="skp-ring" role="group" aria-label={question.text} style={ringAskSpot(s, question.ring!, size)}>
+      <p className="skp-ring__text">{question.text}</p>
+      <div className="skp-ring__keys">
+        {question.choices.map((c) => (
+          <button key={c.id} type="button" className={`skp-ask__key${c.id === "leave" ? " skp-ask__key--quiet" : ""}`} onClick={() => onAnswer(c.id)}>
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type Picker = { readonly kind: "atom"; readonly id: number } | { readonly kind: "bond"; readonly id: number } | { readonly kind: "ink"; readonly id: number } | null;
 
 type Tool = "draw" | "move" | "erase";
@@ -259,6 +324,8 @@ export function SketchPad({
   const [upAt, setUpAt] = useState(0);
   /** The Move tool, mid-drag: which atom, and the drawing as it would be if the pen came up now. */
   const dragging = useRef<{ readonly kind: "atom"; readonly id: number } | { readonly kind: "bond"; readonly id: number; readonly grabbed: number } | null>(null);
+  /** True while the pointer that is down was the one that waved "Close the ring?" away. */
+  const tapAway = useRef(false);
   const tray = useRef<HTMLDivElement | null>(null);
   const [preview, setPreview] = useState<Sketch | null>(null);
 
@@ -304,6 +371,12 @@ export function SketchPad({
       /* drawing still works inside the pad */
     }
     setPicker(null);
+    // Touching the pad while it asks "Close the ring?" means no. A stroke then goes on as usual; a tap does only that.
+    tapAway.current = latest.current.questions[0]?.kind === "closeRing";
+    if (tapAway.current) {
+      latest.current = dismiss(latest.current);
+      onChange(latest.current);
+    }
     setPenDown(true);
     const p = at(e, performance.now());
     drawing.current = { id: e.pointerId, points: [p] };
@@ -355,6 +428,7 @@ export function SketchPad({
       if (g !== null && moved >= 6) onChange(g.kind === "atom" ? moveAtom(s, g.id, end, RULES) : moveBond(s, g.id, g.grabbed, end, RULES));
       return;
     }
+    if (moved < 6 && tapAway.current) return;
     if (moved < 6) {
       // A tap: on an atom, a bond or a stroke left as ink it opens the list; anywhere else it is a dot.
       const atom = nearestAtom(s.sketch, first, 0.3 * B);
@@ -382,7 +456,11 @@ export function SketchPad({
 
   const s = preview ?? session.sketch;
   const bad = new Set(checkSketch(s).problems.map((p) => p.atom));
-  const question = session.questions[0] ?? null;
+  const first = session.questions[0] ?? null;
+  // "Close the ring?" is asked on the pad beside the gap; every other question is asked in the tray.
+  const ringQuestion = first?.kind === "closeRing" && preview === null ? first : null;
+  const question = first?.kind === "closeRing" ? null : first;
+  const ringEnds = ringQuestion?.ring === undefined ? null : ([atomById(s, ringQuestion.ring.loose), atomById(s, ringQuestion.ring.to)] as const);
   const askedInk: readonly RawStroke[] = question?.strokes ?? [];
   const pickedAtom = picker?.kind === "atom" ? (atomById(s, picker.id) ?? null) : null;
   const pickedBond = picker?.kind === "bond" ? (s.bonds.find((b) => b.id === picker.id) ?? null) : null;
@@ -450,9 +528,13 @@ export function SketchPad({
           {askedInk.map((k) => (
             <path key={k.id} d={pathOf(k.points)} className="skp-ink skp-ink--asked" />
           ))}
+          {ringEnds?.[0] !== undefined && ringEnds[1] !== undefined && <path d={pathOf([ringEnds[0], ringEnds[1]])} className="skp-ink skp-ink--asked" />}
           {pickedAt !== null && <circle cx={pickedAt.x} cy={pickedAt.y} r={16} className="skp-picked" />}
           <path ref={live} className="skp-ink" />
         </svg>
+
+        {/* Right after the pad in the page, so Tab reaches it next. */}
+        <div aria-live="polite">{ringQuestion !== null && <RingAsk s={s} question={ringQuestion} size={size} onAnswer={(choice) => onChange(answer(session, choice, RULES))} />}</div>
 
         {empty && <p className="skp__hint">Draw a line. It becomes a bond.</p>}
       </div>

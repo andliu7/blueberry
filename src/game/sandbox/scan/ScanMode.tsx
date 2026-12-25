@@ -786,7 +786,10 @@ function Result({ chem, molecules, conditions, outcome, saved, onPick, onNone }:
   // A wedge the app did not work out is never drawn. When the product has a center or double bond that needs one,
   // the molecules that went in are drawn flat too, so a wedge on the left never sits beside a flat product.
   const flatNote = c.products.some((p) => chem.hasOpenStereo(p.smiles));
-  const wedges = !flatNote && c.products.some((p) => /[@/\\]/.test(p.smiles));
+  // The two halves of that, so the line under the product names only what is missing.
+  const noWedges = c.products.some((p) => chem.openCenters(p.smiles));
+  const noSides = c.products.some((p) => chem.openBonds(p.smiles));
+  const wedges = !flatNote && c.products.some((p) => p.smiles.includes("@"));
   // Other catalogue rows that give this same product from these molecules, by name, each once.
   const also = outcome.kind === "product" ? [...new Set(outcome.same.map((s) => s.name))].filter((name) => name !== c.name) : [];
   // The biggest molecule that went in is the one the product is laid out like.
@@ -817,7 +820,7 @@ function Result({ chem, molecules, conditions, outcome, saved, onPick, onNone }:
             c.products.map((p) => (
               <span key={p.flat} className="scan__product">
                 <Drawing chem={chem} smiles={p.smiles} alignTo={substrate} />
-                {p.label !== "" && <span className="scan__tag">{p.label}</span>}
+                {(p.main ?? p.label) !== "" && <span className="scan__tag">{p.main ?? p.label}</span>}
               </span>
             ))
           )}
@@ -830,7 +833,8 @@ function Result({ chem, molecules, conditions, outcome, saved, onPick, onNone }:
       {outcome.kind === "none" && c.why !== null && <p className="scan__line">{c.why}</p>}
       {outcome.kind === "product" && c.notes.map((n) => <p key={n} className="scan__line">{n}</p>)}
       {outcome.kind === "product" && c.products.length > 1 && <p className="scan__fine">{c.together ? "These form together." : "Our list gives more than one product here and does not rank them."}</p>}
-      {outcome.kind === "product" && flatNote && <p className="scan__fine">Wedges, dashes and cis or trans are not worked out for this reaction, so every molecule is drawn flat.</p>}
+      {outcome.kind === "product" && noWedges && <p className="scan__fine">Wedges and dashes are not worked out for this reaction, so every molecule is drawn without them.</p>}
+      {outcome.kind === "product" && noSides && <p className="scan__fine">A double bond here could be cis or trans. We did not work out which one forms, so do not read it from the drawing.</p>}
       {outcome.kind === "product" && wedges && <p className="scan__fine">The wedges on the product are worked out from the ones you drew.</p>}
       {c.disagree !== null && <p className="scan__fine">{c.disagree}</p>}
       {also.length > 0 && <p className="scan__fine">Also listed as {also.join(", ")}.</p>}

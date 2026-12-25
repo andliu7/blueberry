@@ -41,8 +41,11 @@
  * the product. A few rules then work the wedges out (SN2 inverts; tosylate
  * formation keeps; Lindlar gives cis): the same reaction is run again with
  * wedges kept, and its product is drawn only if it is the same molecule the
- * flat rule gave. Every other product is drawn flat and the page says so.
+ * flat rule gave. A Wittig draws its main E or Z alkene when the ylide's
+ * structure settles it (wittig.ts). Every other product is drawn flat and the
+ * page says so.
  */
+import { isYlide, mainIsomer, ylideLine } from "./wittig";
 import type { Candidate, Chem, EntryDef, Outcome, Product, ScanData, TemplateDef, UnknownReason } from "./types";
 
 /** Workup reagents in a catalogue equation. A student is never asked for these: the reagent line names them. */
@@ -405,7 +408,12 @@ export function findCandidates(chem: Chem, data: ScanData, molecules: readonly s
       continue;
     }
     const f = got.fired;
-    const conditions = fillLine(chem, data, entry.conditions, f.feed, f.base);
+    // The line for a Wittig names the ylide the student used: the catalogue's words for it if it has them, else ours.
+    const ylideAt = f.feed.findIndex((m) => isYlide(chem, m));
+    const ylide = f.feed[ylideAt];
+    const conditions = ylide === undefined ? fillLine(chem, data, entry.conditions, f.feed, f.base) : (data.entries.find((e) => e.rxn === entry.rxn && e.feed.includes(ylide))?.conditions ?? ylideLine(chem, ylide));
+    const asDrawn = (m: string) => drawn.get(m) ?? m;
+    const main = ylide === undefined || f.feed.length !== 2 || f.flats.length !== 1 ? null : mainIsomer(chem, asDrawn(f.feed[1 - ylideAt]!), asDrawn(ylide), f.flats[0]!);
     const key = `${entry.rxn}|${conditions}`;
     // Settled by the student's own input: nothing added, and either a named condition of this reaction, or
     // (for a reaction that needs none) at least two molecules with no co-reactant left out.
@@ -423,8 +431,9 @@ export function findCandidates(chem: Chem, data: ScanData, molecules: readonly s
     // Water read only as a workup counts against a reading unless the student named that reading's condition.
     group.idle &&= f.idle && !(entry.tags.length > 0 && named(entry));
     f.flats.forEach((flat, i) => {
-      if (!group.products.some((p) => p.flat === flat)) group.products.push({ smiles: f.shown[i]!, flat, label: f.flats.length > 1 ? "" : entry.label });
+      if (!group.products.some((p) => p.flat === flat)) group.products.push({ smiles: main?.smiles ?? f.shown[i]!, flat, label: f.flats.length > 1 ? "" : entry.label, ...(main === null ? {} : { main: main.label }) });
     });
+    if (main !== null && !group.notes.includes(main.note)) group.notes.push(main.note);
     for (const n of entry.notes) {
       const mine = f.feed[n.slot];
       if (mine === undefined || !hits(ctx, mine, n.smarts)) continue;
@@ -447,7 +456,7 @@ export function findCandidates(chem: Chem, data: ScanData, molecules: readonly s
       why: null,
       supplied: g.supplied,
       link: data.links[g.entry.rxn] ?? null,
-      disagree: g.entry.disagree !== null && (!g.entry.disagreeStereo || g.products.some((p) => chem.hasOpenStereo(p.smiles))) ? g.entry.disagree : null,
+      disagree: g.entry.disagree !== null && (!g.entry.disagreeStereo || g.products.some((p) => chem.openCenters(p.smiles))) ? g.entry.disagree : null,
       together: g.entry.together,
       notes: g.notes,
       decided: g.decided,

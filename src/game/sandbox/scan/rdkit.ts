@@ -43,6 +43,8 @@ export interface RdModule {
 }
 
 const FLAT = JSON.stringify({ doIsomericSmiles: false });
+/** Puts one double bond's two groups on opposite sides. RDKit drops the mark where the bond has no cis and trans. */
+const ONE_SIDE = "[*:1]-[#6X3,#7X2+0:2]=[#6X3,#7X2+0:3]-[*:4]>>[*:1]/[*:2]=[*:3]/[*:4]";
 /** More outcomes than any rule here gives on a small molecule; a cap so a pathological match cannot hang the page. */
 const MAX_OUTCOMES = 200;
 
@@ -115,6 +117,82 @@ export function chemFrom(rd: RdModule): Chem {
     return queries.get(smarts) ?? null;
   };
 
+  const runStereo: Chem["runStereo"] = (smarts, reactants) => {
+    const rxn = reaction(smarts);
+    if (rxn === null || slots.get(smarts) !== reactants.length) return null;
+    const list = new rd.MolList();
+    const made: RdMol[] = [];
+    try {
+      for (const r of reactants) {
+        const mol = r === "" ? null : rd.get_mol(r);
+        if (mol === null) return null;
+        made.push(mol);
+        list.append(mol);
+      }
+      const outcomes = rxn.run_reactants(list, MAX_OUTCOMES);
+      const found = new Set<string>();
+      try {
+        for (let i = 0; i < outcomes.size(); i++) {
+          const set = outcomes.get(i);
+          if (set === undefined) continue;
+          try {
+            if (set.size() !== 1) return null;
+            const p = set.at(0);
+            if (p === null) continue;
+            let text = "";
+            try {
+              text = p.get_smiles();
+            } catch {
+              text = "";
+            } finally {
+              p.delete();
+            }
+            // Read it back in, as run() does: what RDKit cannot sanitize is not a molecule.
+            const clean = text === "" ? null : withMol<string | null>(text, (m) => m.get_smiles(), null);
+            if (clean !== null) found.add(clean);
+          } finally {
+            set.delete();
+          }
+        }
+      } finally {
+        outcomes.delete();
+      }
+      return [...found].sort();
+    } catch {
+      return [];
+    } finally {
+      list.delete();
+      for (const m of made) m.delete();
+    }
+  };
+  /**
+   * What stereo a molecule could show and does not. RDKit drops a wedge or a cis/trans mark that means nothing, so
+   * the test is to add them and read the molecule back: every unmarked carbon is given a wedge, then each double
+   * bond in turn is set to one side, and a mark that survives was missing. get_stereo_tags alone is not enough. It
+   * says "(?)" for a plain center, but nothing for a double bond with no side, or for cis and trans on a ring.
+   */
+  const gaps = new Map<string, { centers: boolean; bonds: boolean }>();
+  const openStereo = (smiles: string): { centers: boolean; bonds: boolean } => {
+    const known = gaps.get(smiles);
+    if (known !== undefined) return known;
+    const read = (text: string) =>
+      withMol(
+        text,
+        (m) => {
+          const tags = JSON.parse(m.get_stereo_tags()) as { CIP_atoms?: [number, string][]; CIP_bonds?: unknown[] };
+          return { wedges: m.get_smiles().match(/\[C@/g)?.length ?? 0, sides: tags.CIP_bonds?.length ?? 0, unmarked: (tags.CIP_atoms ?? []).some((t) => t[1].includes("?")) };
+        },
+        { wedges: 0, sides: 0, unmarked: false },
+      );
+    const drawn = read(smiles);
+    const marked = withMol(smiles, (m) => m.get_smiles(JSON.stringify({ allHsExplicit: true })).replace(/\[CH\]/g, "[C@H]").replace(/\[C\]/g, "[C@]"), "");
+    const tries = [marked, ...(runStereo(ONE_SIDE, [marked]) ?? [])].map(read);
+    const made = { centers: drawn.unmarked || tries.some((t) => t.wedges > drawn.wedges), bonds: tries.some((t) => t.sides > drawn.sides) };
+    if (gaps.size > 5000) gaps.clear();
+    gaps.set(smiles, made);
+    return made;
+  };
+
   return {
     flat,
     canonical: (smiles) => withMol<string | null>(smiles, (m) => m.get_smiles(), null),
@@ -173,54 +251,7 @@ export function chemFrom(rd: RdModule): Chem {
         for (const m of made) m.delete();
       }
     },
-    runStereo: (smarts, reactants) => {
-      const rxn = reaction(smarts);
-      if (rxn === null || slots.get(smarts) !== reactants.length) return null;
-      const list = new rd.MolList();
-      const made: RdMol[] = [];
-      try {
-        for (const r of reactants) {
-          const mol = r === "" ? null : rd.get_mol(r);
-          if (mol === null) return null;
-          made.push(mol);
-          list.append(mol);
-        }
-        const outcomes = rxn.run_reactants(list, MAX_OUTCOMES);
-        const found = new Set<string>();
-        try {
-          for (let i = 0; i < outcomes.size(); i++) {
-            const set = outcomes.get(i);
-            if (set === undefined) continue;
-            try {
-              if (set.size() !== 1) return null;
-              const p = set.at(0);
-              if (p === null) continue;
-              let text = "";
-              try {
-                text = p.get_smiles();
-              } catch {
-                text = "";
-              } finally {
-                p.delete();
-              }
-              // Read it back in, as run() does: what RDKit cannot sanitize is not a molecule.
-              const clean = text === "" ? null : withMol<string | null>(text, (m) => m.get_smiles(), null);
-              if (clean !== null) found.add(clean);
-            } finally {
-              set.delete();
-            }
-          }
-        } finally {
-          outcomes.delete();
-        }
-        return [...found].sort();
-      } catch {
-        return [];
-      } finally {
-        list.delete();
-        for (const m of made) m.delete();
-      }
-    },
+    runStereo,
     bridgeheads: (smiles) =>
       withMol(
         smiles,
@@ -305,15 +336,9 @@ export function chemFrom(rd: RdModule): Chem {
         },
         null,
       ),
-    hasOpenStereo: (smiles) =>
-      withMol(
-        smiles,
-        (m) => {
-          const tags = JSON.parse(m.get_stereo_tags()) as { CIP_atoms?: [number, string][]; CIP_bonds?: [number, number, string][] };
-          return [...(tags.CIP_atoms ?? []), ...(tags.CIP_bonds ?? [])].some((t) => String(t[t.length - 1]).includes("?"));
-        },
-        false,
-      ),
+    openCenters: (smiles) => openStereo(smiles).centers,
+    openBonds: (smiles) => openStereo(smiles).bonds,
+    hasOpenStereo: (smiles) => openStereo(smiles).centers || openStereo(smiles).bonds,
   };
 }
 

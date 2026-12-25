@@ -51,8 +51,8 @@ export function smallRings(s: Sketch): number[][] {
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
-/** Lay out the atoms in `ids` (one piece of the drawing). Returns new positions by atom id. */
-function layoutPiece(s: Sketch, ids: ReadonlySet<number>, rules: Rules): Map<number, Pt> {
+/** Lay out the atoms in `ids` (one piece of the drawing). An atom in `straightAt` keeps its two bonds in one line. Returns new positions by atom id. */
+function layoutPiece(s: Sketch, ids: ReadonlySet<number>, rules: Rules, straightAt: ReadonlySet<number>): Map<number, Pt> {
   const B = rules.bond;
   const atoms = s.atoms.filter((a) => ids.has(a.id));
   const bonds = s.bonds.filter((b) => ids.has(b.a) && ids.has(b.b));
@@ -110,7 +110,7 @@ function layoutPiece(s: Sketch, ids: ReadonlySet<number>, rules: Rules): Map<num
       return Math.atan2(P.y - here.y, P.x - here.x) - Math.atan2(Q.y - here.y, Q.x - here.x);
     });
     const n = around.length;
-    const straight = n === 2 && (around.some((e) => e.order === 3) || around.every((e) => e.order === 2));
+    const straight = n === 2 && (straightAt.has(a.id) || around.some((e) => e.order === 3) || around.every((e) => e.order === 2));
     // The ring angle between two neighbours that sit next to each other in a ring through this atom.
     const ringGap = (u: number, v: number): number | null => {
       for (const ring of rings) {
@@ -175,6 +175,28 @@ function layoutPiece(s: Sketch, ids: ReadonlySet<number>, rules: Rules): Map<num
     }
   }
 
+  // The springs settle a straight atom to within a few degrees. Finish it: turn everything past it the last bit of the
+  // way, so its two bonds are exactly in line and neither end leans to one side of the double bond.
+  for (const id of straightAt) {
+    const mine = nbrs.get(id);
+    const back = mine?.find((e) => e.order === 2);
+    const on = mine?.find((e) => e.order !== 2);
+    if (mine?.length !== 2 || back === undefined || on === undefined) continue;
+    const past = new Set([on.to]);
+    for (const v of past) for (const e of nbrs.get(v)!) if (e.to !== id) past.add(e.to);
+    if (past.has(back.to)) continue;
+    const o = pos.get(id)!;
+    const b = pos.get(back.to)!;
+    const p = pos.get(on.to)!;
+    const by = Math.atan2(o.y - b.y, o.x - b.x) - Math.atan2(p.y - o.y, p.x - o.x);
+    for (const v of past) {
+      const q = pos.get(v)!;
+      const x = q.x - o.x;
+      const y = q.y - o.y;
+      pos.set(v, { x: o.x + x * Math.cos(by) - y * Math.sin(by), y: o.y + x * Math.sin(by) + y * Math.cos(by) });
+    }
+  }
+
   // Put it back where it was drawn: the best turn (never a mirror) and shift onto the old positions.
   const old = atoms.map((a) => ({ x: a.x, y: a.y }));
   const now = atoms.map((a) => pos.get(a.id)!);
@@ -223,8 +245,11 @@ function layoutPiece(s: Sketch, ids: ReadonlySet<number>, rules: Rules): Map<num
   return out;
 }
 
-/** The drawing laid out again, piece by piece. Pieces with one atom stay put. `only` limits it to the piece holding that atom. */
-export function tidyLayout(s: Sketch, rules: Rules, only?: number): Sketch {
+/**
+ * The drawing laid out again, piece by piece. Pieces with one atom stay put. `only` limits it to the piece holding
+ * that atom. `straightAt` holds the atoms whose two bonds must stay in line (chem.ts straightOn).
+ */
+export function tidyLayout(s: Sketch, rules: Rules, only?: number, straightAt: ReadonlySet<number> = new Set()): Sketch {
   const done = new Set<number>();
   const moved = new Map<number, Pt>();
   for (const a of s.atoms) {
@@ -232,7 +257,7 @@ export function tidyLayout(s: Sketch, rules: Rules, only?: number): Sketch {
     const piece = pieceOf(s, a.id);
     for (const id of piece) done.add(id);
     if (piece.size < 2 || (only !== undefined && !piece.has(only))) continue;
-    for (const [id, p] of layoutPiece(s, piece, rules)) moved.set(id, p);
+    for (const [id, p] of layoutPiece(s, piece, rules, straightAt)) moved.set(id, p);
   }
   if (moved.size === 0) return s;
   return reanchor({ ...s, atoms: s.atoms.map((a) => (moved.has(a.id) ? { ...a, ...moved.get(a.id)! } : a)) });

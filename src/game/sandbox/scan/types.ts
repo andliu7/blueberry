@@ -171,7 +171,11 @@ export interface Chem {
   readonly sites: (smiles: string, smarts: string) => number;
   /** A skeletal drawing as SVG text, or null. */
   readonly svg: (smiles: string, width: number, height: number, alignTo?: string) => string | null;
-  /** True if the molecule has a stereocenter or double bond whose arrangement is not drawn. */
+  /** True if the molecule has a stereocenter with no wedge drawn, cis and trans on a ring included. */
+  readonly openCenters: (smiles: string) => boolean;
+  /** True if the molecule has a double bond with a cis and a trans form, and neither is drawn. */
+  readonly openBonds: (smiles: string) => boolean;
+  /** Either of the two above. */
   readonly hasOpenStereo: (smiles: string) => boolean;
 }
 
@@ -182,6 +186,8 @@ export interface Product {
   /** The same molecule with stereo dropped (what the rule decided). */
   readonly flat: string;
   readonly label: string;
+  /** "mainly E" or "mainly Z", when the other alkene also forms and the structures settle which one leads. */
+  readonly main?: string;
 }
 
 /** One way the catalogue reads the student's molecules: a reaction, its conditions, and what comes out. */

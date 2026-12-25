@@ -373,7 +373,10 @@ export function stereoPicture(s: Sketch): string[] {
     const a = byId.get(d.a)!;
     const b = byId.get(d.b)!;
     const groups = [a, b].map((end) => bondsOf(s, end.id).filter((k) => k.id !== d.id).map((k) => byId.get(k.a === end.id ? k.b : k.a)!));
-    if (groups.some((g) => g.length === 0 || (g.length === 2 && classes.get(g[0]!.id) === classes.get(g[1]!.id)))) continue;
+    // Two groups with the same atoms and bonds leave no cis and trans, unless they differ in their own wedges or sides
+    // (one ring carbon wedged and its twin not). Only groups of a single atom are the same for certain, so any other
+    // pair keeps its sides too: Tidy once gave such a double bond a Z it was never drawn with.
+    if (groups.some((g) => g.length === 0 || (g.length === 2 && classes.get(g[0]!.id) === classes.get(g[1]!.id) && bondsOf(s, g[0]!.id).length === 1))) continue;
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
     const offs: { end: number; to: number; off: number }[] = [];
     [a, b].forEach((end, i) => {
@@ -392,6 +395,19 @@ export function stereoPicture(s: Sketch): string[] {
       return `${end}>${to}${side}${lean}`;
     });
     out.push(`b${d.id}[${sides.join(",")}]`);
+  }
+  return out;
+}
+
+/**
+ * Atoms at the end of a double bond whose one group was drawn straight on from it. Drawn that way the double bond has
+ * no side: it is neither E nor Z. Tidy keeps these straight, since bending them would pick one.
+ */
+export function straightOn(s: Sketch): Set<number> {
+  const out = new Set<number>();
+  for (const entry of stereoPicture(s)) {
+    const sides = [...entry.matchAll(/(\d+)>\d+([-+0])([pm]?)/g)];
+    for (const [, end, side, lean] of sides) if (side === "0" && lean === "" && sides.filter((x) => x[1] === end).length === 1) out.add(Number(end));
   }
   return out;
 }

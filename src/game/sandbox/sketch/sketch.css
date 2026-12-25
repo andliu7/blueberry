@@ -4,7 +4,8 @@
  * a plain card, ink the colour of text, and the brand blue kept for the things
  * the pad did for you (arrows, the Undo chip, a question).
  *
- * Nothing floats over the drawing. The chip, the question and the tap list
+ * Only "Close the ring?" (.skp-ring) floats over the drawing, beside the gap it
+ * asks about and never on the atoms. The chip, the question and the tap list
  * live in the tray under the pad (.skp__tray), which keeps one fixed height
  * for the chip and the question so the tools below it do not jump.
  */
@@ -296,6 +297,48 @@
   background: var(--bb-muted);
 }
 
+/* The quieter of two answers: a plain card key beside the filled one. */
+.skp-ask__key--quiet {
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  border-color: color-mix(in srgb, var(--bb-border) 60%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--bb-border) 60%, transparent);
+}
+
+/* "Close the ring?" beside the gap. SketchPad.tsx places it and counts on this width and a height of 100px. */
+.skp-ring {
+  position: absolute;
+  z-index: 1;
+  width: 188px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 10px 11px;
+  border-radius: 16px;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-primary);
+  box-shadow: 0 3px 0 var(--bb-primary-edge);
+  animation: skp-in 160ms ease-out;
+}
+.skp-ring__text {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.skp-ring__keys {
+  display: flex;
+  gap: 8px;
+}
+.skp-ring .skp-ask__key {
+  flex: 1;
+  padding: 0 4px;
+  font-size: 0.9rem;
+}
+
 /* The tap list for an atom or a bond. */
 .skp-pick {
   flex: 1;
@@ -507,6 +550,7 @@
   .skp-atom__label,
   .skp-chip,
   .skp-ask,
+  .skp-ring,
   .skp-pick {
     animation: none;
   }

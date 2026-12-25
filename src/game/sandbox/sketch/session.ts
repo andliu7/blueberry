@@ -22,7 +22,7 @@
  *
  * Used by: SketchPad.tsx. Tests: src/game/test/sketchSession.test.ts, sketchFixes.test.ts.
  */
-import { checkSketch, elementWord, countWord, factsOf, fixableByPlus, samePicture, stereoPicture, toSmiles, wedgedAtoms } from "./chem";
+import { checkSketch, elementWord, countWord, factsOf, fixableByPlus, samePicture, stereoPicture, straightOn, toSmiles, wedgedAtoms } from "./chem";
 import { classifyStroke, fillOf, readSmallBow, SOFT_FILL, unhooked } from "./classify";
 import { bowOf, boxOf, dist, distToSegment, lineAngleGap, pathLength } from "./geom";
 import { GLYPH_CLOSE, GLYPH_REJECT, GLYPH_SURE, isPlus, recognizeGlyph, type GlyphGuess } from "./glyphs";
@@ -56,12 +56,12 @@ import {
 import { smallRings, tidyLayout, untidiness } from "./tidy";
 import { ELEMENTS, EMPTY_SKETCH, type Element, type Pt, type RawStroke, type Rules, type Sketch } from "./types";
 
-export type QuestionKind = "bondOrArrow" | "ringOrO" | "bondOrMinus" | "cationOrAnion" | "plusCharge" | "lonePairs" | "whichLetter" | "letterOrNot";
+export type QuestionKind = "bondOrArrow" | "ringOrO" | "bondOrMinus" | "cationOrAnion" | "plusCharge" | "lonePairs" | "whichLetter" | "letterOrNot" | "closeRing";
 
 export interface Question {
   readonly kind: QuestionKind;
   readonly text: string;
-  /** Two plain answers. The first is what the pad does if the question is closed. */
+  /** Two plain answers. The first is what the pad does if the question is closed, except for "closeRing", where closing it leaves the ring open. */
   readonly choices: readonly { readonly id: string; readonly label: string }[];
   /** Where on the pad the question is about. */
   readonly at: Pt;
@@ -69,6 +69,8 @@ export interface Question {
   readonly strokes: readonly RawStroke[];
   /** The atom the question is about, for the charge questions. */
   readonly atom?: number;
+  /** For "closeRing": the loose end the stroke made, the atom it hangs from, and the atom it stopped near. */
+  readonly ring?: { readonly loose: number; readonly from: number; readonly to: number };
   /** For a letter seen only on looking back (lookBack): the session before its strokes, which "Yes" goes back to. */
   readonly base?: Session;
 }
@@ -174,6 +176,8 @@ const HISTORY = 100;
 
 /** The chip's words for a circle drawn inside a six ring. */
 const RING_CIRCLE = "Ring double bonds";
+/** The chip's words after "Close it". */
+const RING_CLOSED = "Ring closed";
 
 /** Put a new drawing in place, remember the old one, and offer the chip. */
 function commit(s: Session, sketch: Sketch, strokes: readonly RawStroke[], label: string): Session {
@@ -343,6 +347,7 @@ function keepInk(s: Session, strokes: readonly RawStroke[], note: string): Sessi
 function askAfter(s: Session): Session {
   // A + question waiting about an atom that has since changed is dropped, or reworded for what the atom is now.
   const waiting = s.questions.flatMap((q) => {
+    if (q.kind === "closeRing") return [];
     if (q.kind !== "plusCharge") return [q];
     const atom = q.atom === undefined ? undefined : atomById(s.sketch, q.atom);
     if (atom === undefined || !fixableByPlus(s.sketch, atom)) return [];
@@ -422,8 +427,97 @@ function looksLikeMinus(a: Pt, b: Pt, rules: Rules): boolean {
  * stroke that may be part of a letter waits instead (see `flush`). `now` is
  * the time in milliseconds.
  */
-export function penUp(s0: Session, points: readonly Pt[], now: number, rules: Rules): Session {
-  if (points.length === 0) return s0;
+export function penUp(given: Session, points: readonly Pt[], now: number, rules: Rules): Session {
+  if (points.length === 0) return given;
+  // Drawing on is an answer to "Close the ring?": no.
+  const s0 = noRingQuestion(given);
+  const next = readPenUp(s0, points, now, rules);
+  // A stroke that may still become a letter is asked about once the pause is over (see flush).
+  return next.sketch === s0.sketch || next.tentative !== null || next.pending.length > 0 ? next : askRing(next, rules);
+}
+
+/** The session with any "Close the ring?" question dropped. */
+function noRingQuestion(s: Session): Session {
+  return s.questions.some((q) => q.kind === "closeRing") ? { ...s, questions: s.questions.filter((q) => q.kind !== "closeRing") } : s;
+}
+
+/**
+ * "Close the ring?": the bond just drawn stopped near an atom of its own
+ * piece, close enough that a ring may have been meant and too far to join it.
+ *
+ * The distances are the pad's own. Within `snap` (0.34 of a bond, or
+ * `snapLabel`, 0.46, for a letter) the stroke has already joined the atom.
+ * Beyond `glyphReach` (0.6 of a bond, 34 pixels) it stopped clearly away and
+ * nothing is asked. A stroke whose clean bond lands on the atom has also joined
+ * it. Asked only when the ring would have three to eight atoms and no atom
+ * would end up with too many bonds.
+ *
+ * The bond is already on the pad with its loose end, so No changes nothing.
+ */
+function askRing(s: Session, rules: Rules): Session {
+  const last = s.last;
+  if (last === null || (last.label !== "Bond" && last.label !== "Chain") || last.strokes.length !== 1) return s;
+  const pts = last.strokes[0]!.points;
+  const had = new Set(last.before.atoms.map((a) => a.id));
+  const loose = s.sketch.atoms.filter((a) => !had.has(a.id) && bondsOf(s.sketch, a.id).length === 1);
+  let best: { ring: NonNullable<Question["ring"]>; d: number } | null = null;
+  const hungFrom = (atom: number) => bondsOf(s.sketch, atom).map((k) => (k.a === atom ? k.b : k.a))[0]!;
+  for (const end of [pts[pts.length - 1]!, pts[0]!]) {
+    if (atomAt(last.before, end, rules) !== null) continue;
+    // The loose atom this end of the stroke made: it sits nearer this end than the atom it hangs from does.
+    const n = loose.find((a) => dist(a, end) < dist(atomById(s.sketch, hungFrom(a.id))!, end));
+    if (n === undefined) continue;
+    const from = hungFrom(n.id);
+    for (const t of last.before.atoms) {
+      const d = dist(t, end);
+      if (t.id === from || d > rules.glyphReach * rules.bond || (best !== null && d >= best.d)) continue;
+      const steps = bondsApart(s.sketch, from, t.id);
+      if (steps < 2 || steps > 7) continue;
+      const ring = { loose: n.id, from, to: t.id };
+      const closed = closeRing(s.sketch, ring, rules);
+      if (checkSketch(closed).problems.length > checkSketch(s.sketch).problems.length) continue;
+      best = { ring, d };
+    }
+  }
+  if (best === null) return s;
+  const { ring } = best;
+  const q: Question = {
+    kind: "closeRing",
+    text: "Close the ring?",
+    choices: [
+      { id: "close", label: "Close it" },
+      { id: "leave", label: "Leave it" },
+    ],
+    at: atomById(s.sketch, ring.to)!,
+    strokes: [],
+    ring,
+  };
+  return { ...s, tentative: null, questions: [q, ...s.questions] };
+}
+
+/** How many bonds lie between two atoms by the shortest way, or 0 when they are not joined. */
+function bondsApart(s: Sketch, a: number, b: number): number {
+  const far = new Map<number, number>([[a, 0]]);
+  const queue = [a];
+  for (const v of queue) {
+    if (v === b) return far.get(v)!;
+    for (const k of bondsOf(s, v)) {
+      const w = k.a === v ? k.b : k.a;
+      if (!far.has(w)) queue.push(w);
+      if (!far.has(w)) far.set(w, far.get(v)! + 1);
+    }
+  }
+  return 0;
+}
+
+/** The drawing with the loose end taken off and its bond run to the atom it stopped near, the ring laid out evenly. */
+function closeRing(s: Sketch, ring: NonNullable<Question["ring"]>, rules: Rules): Sketch {
+  const open: Sketch = { ...s, atoms: s.atoms.filter((a) => a.id !== ring.loose), bonds: s.bonds.filter((b) => b.a !== ring.loose && b.b !== ring.loose) };
+  const closed: Sketch = { ...open, bonds: [...open.bonds, { id: open.nextId, a: ring.from, b: ring.to, order: 1, stereo: "none" }], nextId: open.nextId + 1 };
+  return closedRing(open, closed, rules) ?? closed;
+}
+
+function readPenUp(s0: Session, points: readonly Pt[], now: number, rules: Rules): Session {
   // When the stroke began: its pen-up time less how long it took to draw.
   const began = now - Math.max(0, (points[points.length - 1]!.t ?? 0) - (points[0]!.t ?? 0));
   const read = pullToInkEnds(s0, points, rules, began);
@@ -946,7 +1040,7 @@ function closedRing(before: Sketch, after: Sketch, rules: Rules): Sketch | null 
   if (ring === undefined) return null;
   const sides = ring.map((id, i) => dist(atomById(after, id)!, atomById(after, ring[(i + 1) % ring.length]!)!));
   if (Math.max(...sides) <= 1.5 * Math.min(...sides)) return null;
-  return keptTidy(after, tidyLayout(after, rules, bond.a));
+  return keptTidy(after, tidyLayout(after, rules, bond.a, straightOn(after)));
 }
 
 /**
@@ -985,12 +1079,12 @@ function sameMolecule(before: Sketch, after: Sketch): boolean {
  */
 export function tidyUp(s: Session, rules: Rules): Session {
   if (s.sketch.bonds.length === 0) return { ...s, note: "Nothing to tidy yet." };
-  const tidy = keptTidy(s.sketch, tidyLayout(s.sketch, rules));
+  const tidy = keptTidy(s.sketch, tidyLayout(s.sketch, rules, undefined, straightOn(s.sketch)));
   if (tidy === null) return { ...s, last: null, note: "Tidying could change what the wedges or the double bonds show, so the drawing is left as it is." };
   if (untidiness(s.sketch, rules) < 0.02 && s.sketch.atoms.every((a, i) => dist(a, tidy.atoms[i]!) < 1)) return { ...s, note: "Already tidy." };
   const box = boxOf(s.sketch.atoms);
   return {
-    ...s,
+    ...noRingQuestion(s),
     burst: null,
     sketch: tidy,
     past: [...s.past, { sketch: s.sketch, ink: s.ink }].slice(-HISTORY),
@@ -1015,7 +1109,10 @@ export function flushDue(s: Session, rules: Rules): number | null {
  * just drawn in one go (lookBack).
  */
 export function flush(s0: Session, rules: Rules): Session {
-  return lookBack(readPending(s0, rules), rules);
+  const next = lookBack(readPending(s0, rules), rules);
+  // A stroke that was held as a possible letter turned out to be a bond: now it can be asked about.
+  const held = next.tentative !== null && next.tentative.after === next.sketch;
+  return (held || next.sketch !== s0.sketch) && next.questions.length === 0 ? askRing(next, rules) : next;
 }
 
 /** Read the waiting strokes as one mark, with no look back. Used while strokes are still coming. */
@@ -1378,6 +1475,13 @@ export function answer(s0: Session, choice: string, rules: Rules): Session {
       return chosenLetter(s, q, choice, rules);
     case "whichLetter":
       return chosenLetter(s, q, choice, rules);
+    case "closeRing": {
+      if (choice !== "close" || q.ring === undefined) return s;
+      const closed = closeRing(s.sketch, q.ring, rules);
+      const box = boxOf(closed.atoms);
+      // No strokes on the chip: Undo goes back to the open bond, and Undo again takes the bond away.
+      return { ...edit(s, closed), last: { strokes: [], before: s.sketch, label: RING_CLOSED, at: { x: box.maxX, y: box.minY } } };
+    }
   }
 }
 
@@ -1422,7 +1526,7 @@ export function undoSnap(s: Session): Session {
     last: null,
     future: [{ sketch: s.sketch, ink: s.ink }],
     questions: s.questions.filter((q) => q.strokes.length > 0),
-    note: s.last.strokes.length === 0 ? "Back as you drew it. Press Redo to tidy it again." : "Your stroke is back as ink. Tap it to read it again, or press Redo for the clean shape.",
+    note: s.last.label === RING_CLOSED ? "The ring is open again. Press Redo to close it." : s.last.strokes.length === 0 ? "Back as you drew it. Press Redo to tidy it again." : "Your stroke is back as ink. Tap it to read it again, or press Redo for the clean shape.",
   };
 }
 
@@ -1474,7 +1578,7 @@ export function undo(s: Session): Session {
 export function redo(s: Session): Session {
   const frame = s.future[0];
   if (frame === undefined) return s;
-  return { ...s, sketch: frame.sketch, ink: frame.ink, past: [...s.past, { sketch: s.sketch, ink: s.ink }], future: s.future.slice(1), last: null, note: null, burst: null };
+  return { ...noRingQuestion(s), sketch: frame.sketch, ink: frame.ink, past: [...s.past, { sketch: s.sketch, ink: s.ink }], future: s.future.slice(1), last: null, note: null, burst: null };
 }
 
 export const canUndo = (s: Session): boolean => s.past.length > 0 || s.pending.length > 0;
