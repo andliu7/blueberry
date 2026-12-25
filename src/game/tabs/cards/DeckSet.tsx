@@ -2,7 +2,8 @@
  * One deck, laid out like a flashcard set page (rebuilt 1 Dec 2026, gauntlet
  * piece G, against the Quizlet set page):
  *
- *   back · title · count · more menu (answer with term or definition, export)
+ *   Cards > title (DeckCrumbs.tsx, in the top bar on a wide screen)
+ *   count · more menu (answer with term or definition, export)
  *   study modes, Learn first          the chosen mode's panel (Flashcards when none)
  *   Your progress: New · Learning · Known, each a button that starts Learn on those
  *   Learn all | Learn starred
@@ -28,6 +29,7 @@ import { CARD_STATE_LABELS, cardSchedulerState } from "../../cards/ui/cardState"
 import { deckCells, deckDueCards, stateCounts, STATE_ORDER } from "../../cards/ui/deckView";
 import { deckExport, downloadFile, safeFilename, toCsv, toJson } from "../../cards/ui/exportDeck";
 import { DefinitionSide, TermSide } from "./CardSides";
+import { DeckCrumbs } from "./DeckCrumbs";
 import { Flashcards } from "./Flashcards";
 import { LearnMode } from "./LearnMode";
 import {
@@ -43,7 +45,7 @@ import {
 } from "./learnModel";
 import { MatchMode } from "./MatchMode";
 import { GlossaryPeekHost } from "./MoleculeInfo";
-import { BackIcon, BinIcon, ChevronIcon, MODE_ICONS, StarIcon } from "./StudyIcons";
+import { BinIcon, ChevronIcon, MODE_ICONS, StarIcon } from "./StudyIcons";
 import { readStars, splitSegments, STUDY_MODES, toggled, writeStars, type StudyMode } from "./studyModel";
 import { TestMode } from "./TestMode";
 import { WriteMode } from "./WriteMode";
@@ -65,7 +67,6 @@ export interface DeckSetProps {
   readonly mode: StudyMode;
   readonly reducedMotion: boolean;
   readonly onMode: (mode: StudyMode) => void;
-  readonly onBack: () => void;
   /** The spaced review run over these cards (Run.tsx). */
   readonly onLearn: (cards: readonly Card[]) => void;
   /** Learn's got it on one card: the caller rates it through learnModel.creditLearn. */
@@ -82,7 +83,6 @@ export function DeckSet({
   mode,
   reducedMotion,
   onMode,
-  onBack,
   onLearn,
   onGotIt,
   onRemove,
@@ -229,12 +229,8 @@ export function DeckSet({
   return (
     <div className="ct-set">
       <header className="ct-set__head">
-        {/* The same back button the composer wears: 44px, the shared faint disc. */}
-        <button type="button" className="ct-icon-btn press bb-back-disc" onClick={onBack} aria-label="Back to your decks">
-          <BackIcon />
-        </button>
         <div className="ct-set__titles">
-          <h1 className="ct-set__title">{title}</h1>
+          <DeckCrumbs title={title} />
           <p className="ct-set__meta">
             {plural(visible.length, "card", "cards")}
             {due.length > 0 && <span className="ct-due">{due.length} due</span>}

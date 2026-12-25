@@ -248,15 +248,31 @@
 .focus-row__value { font-family: var(--font-display); font-weight: 700; color: var(--bb-primary-ink); }
 .focus-row__chev { color: var(--bb-muted-foreground); }
 
-.focus-summary {
+/* The finished session: a banner as wide as the column, with no outline. */
+.focus-banner {
+  --banner-ground: #e2f3e8;
+  --banner-track: #c2e2ce;
+  --banner-fill: #2e9e5b;
+  --banner-ink: #17452b;
   width: 100%;
-  padding: 10px 14px;
-  border: 2px solid var(--bb-border);
+  padding: 12px 16px;
   border-radius: 16px;
-  background: var(--good-soft, var(--bb-card));
-  color: var(--bb-foreground);
+  background: var(--banner-ground);
+  color: var(--banner-ink);
+  font-family: var(--font-display);
 }
-.focus-summary p { margin: 0; font-family: var(--font-display); font-weight: 800; text-align: center; }
+.dark .focus-banner {
+  --banner-ground: #1a3a2b;
+  --banner-track: #2c5540;
+  --banner-fill: #3fae6c;
+  --banner-ink: #d6f0e0;
+}
+.focus-banner__body { display: grid; gap: 8px; }
+.focus-banner__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 800; }
+.focus-banner__figure { flex: none; font-variant-numeric: tabular-nums; }
+.focus-banner__track { height: 14px; overflow: hidden; border-radius: 999px; background: var(--banner-track); }
+.focus-banner__fill { height: 100%; border-radius: 999px; background: var(--banner-fill); }
+.focus-banner__note { font-size: var(--text-scale-sm); font-weight: 600; line-height: 1.35; }
 
 /* The keys at the foot: Start (or the session's keys), then the blocking pill. */
 .focus-dock {

@@ -146,9 +146,20 @@ export function summaryLine(log: FocusSessionLog): string {
   const first = isOpenEnded(log.plannedMs)
     ? `Focused ${focused} ${focused === 1 ? "minute" : "minutes"}.`
     : `Focused ${focused} of ${planned} minutes.`;
+  return `${first} ${leavesLine(log)}`;
+}
+
+/** The leaves half of the summary: "You left the page twice." */
+export function leavesLine(log: Pick<FocusSessionLog, "leaves">): string {
   const n = log.leaves.length;
-  const second = n === 0 ? "You stayed on the page the whole time." : `You left the page ${TIMES[n] ?? `${n} times`}.`;
-  return `${first} ${second}`;
+  return n === 0 ? "You stayed on the page the whole time." : `You left the page ${TIMES[n] ?? `${n} times`}.`;
+}
+
+/** The end banner's numbers: "12 of 25 min" and how full its bar is, 0 to 1 (null with no limit to fill). */
+export function sessionProgress(log: Pick<FocusSessionLog, "focusedMs" | "plannedMs">): { readonly figure: string; readonly share: number | null } {
+  const focused = Math.round(log.focusedMs / 60_000);
+  if (isOpenEnded(log.plannedMs) || log.plannedMs <= 0) return { figure: `${focused} min`, share: null };
+  return { figure: `${focused} of ${Math.round(log.plannedMs / 60_000)} min`, share: Math.min(1, Math.max(0, log.focusedMs / log.plannedMs)) };
 }
 
 /** The kind line Bloom says when a student comes back mid session. */

@@ -105,14 +105,6 @@ export function ArrowIcon({ direction, className }: IconProps & { readonly direc
   );
 }
 
-export function BackIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? "h-6 w-6"} aria-hidden="true">
-      <path d="M15 5L8 12l7 7" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function ShuffleIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className ?? "h-6 w-6"} aria-hidden="true">

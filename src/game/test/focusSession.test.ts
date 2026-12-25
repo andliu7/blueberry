@@ -26,6 +26,7 @@ import {
   resetFocusSessionForTests,
   scheduleState,
   setPlan,
+  sessionProgress,
   summaryLine,
   welcomeBackLine,
   endSessionNow,
@@ -81,6 +82,9 @@ describe("leaves and the focused figure", () => {
     expect(summaryLine({ ...base, leaves: [{ at: 1, back: 2 }] })).toBe("Focused 23 of 25 minutes. You left the page once.");
     expect(summaryLine({ ...base, leaves: [] })).toBe("Focused 23 of 25 minutes. You stayed on the page the whole time.");
     expect(summaryLine({ ...base, plannedMs: OPEN_MINUTES * MIN, leaves: [] })).toMatch(/^Focused 23 minutes\./);
+    // The end banner says the same numbers, and draws no bar when there is no plan to fill.
+    expect(sessionProgress({ focusedMs: 12 * MIN, plannedMs: 25 * MIN })).toEqual({ figure: "12 of 25 min", share: 12 / 25 });
+    expect(sessionProgress({ focusedMs: 23 * MIN, plannedMs: OPEN_MINUTES * MIN })).toEqual({ figure: "23 min", share: null });
     expect(welcomeBackLine(3 * MIN)).toBe("Welcome back. You were away 3 min.");
     expect(welcomeBackLine(10_000)).toBe("Welcome back. The clock kept going for you.");
   });

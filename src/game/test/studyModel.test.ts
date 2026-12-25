@@ -441,7 +441,6 @@ describe("rendered", () => {
           modes.push(m);
           mode = m;
         },
-        onBack: () => {},
         onLearn: () => {},
         onRemove: () => {},
       });
@@ -452,6 +451,12 @@ describe("rendered", () => {
     };
     Element.prototype.scrollIntoView = () => {};
     mount(render());
+    // One header: Cards links back to the shelf, the deck's name is the page's h1 (25 Dec).
+    const crumbs = q('nav[aria-label="Breadcrumb"]')!;
+    expect(crumbs.querySelector("a")!.getAttribute("href")).toBe("#/app/cards");
+    expect(crumbs.querySelector('h1[aria-current="page"]')!.textContent).toBe("Test deck");
+    expect(host!.querySelectorAll("h1")).toHaveLength(1);
+    expect(q('[aria-label="Deck options"]')).not.toBeNull();
     const known = q('.ct-bucket[data-bucket="known"]') as HTMLButtonElement;
     expect(known.textContent).toContain("1");
     expect((q('.ct-bucket[data-bucket="learning"]') as HTMLButtonElement).disabled).toBe(true);

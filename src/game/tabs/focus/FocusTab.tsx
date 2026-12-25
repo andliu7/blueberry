@@ -47,14 +47,17 @@ import {
   dismissSummary,
   endSessionNow,
   isOpenEnded,
+  leavesLine,
   presetById,
   presetOf,
   scheduleState,
+  sessionProgress,
   setPlan,
   summaryLine,
   useFocusSession,
   type FocusPresetId,
   type FocusSchedule,
+  type FocusSessionLog,
   type InAppSurface,
   type Weekday,
 } from "@/lib/focusSession";
@@ -323,9 +326,7 @@ function TimerScreen() {
       </div>
 
       {showSummary && session.last !== null ? (
-        <div className="focus-summary" role="status" data-focus-summary>
-          <p>{summaryLine(session.last)}</p>
-        </div>
+        <SessionBanner log={session.last} />
       ) : fresh ? (
         <PresetChips
           preset={preset}
@@ -427,6 +428,33 @@ function ShieldIcon() {
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="focus-block-pill__icon">
       <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+/**
+ * The finished session as a progress banner (owner, 25 Dec: "more of a progress
+ * banner"): what was focused, out of what was planned, and a thick bar. The one
+ * sentence a screen reader hears is summaryLine; the drawing is hidden from it.
+ */
+function SessionBanner({ log }: { readonly log: FocusSessionLog }) {
+  const progress = sessionProgress(log);
+  return (
+    <div className="focus-banner" role="status" data-focus-summary>
+      <span className="sr-only">{summaryLine(log)}</span>
+      <div className="focus-banner__body" aria-hidden>
+        <div className="focus-banner__head">
+          <span className="focus-banner__title">Focused this session</span>
+          <span className="focus-banner__figure">{progress.figure}</span>
+        </div>
+        {/* A session with no limit has no plan to fill, so it shows its minutes and no bar. */}
+        {progress.share !== null ? (
+          <div className="focus-banner__track">
+            <div className="focus-banner__fill" style={{ width: `${progress.share * 100}%` }} data-focus-banner-fill />
+          </div>
+        ) : null}
+        <span className="focus-banner__note">{leavesLine(log)}</span>
+      </div>
+    </div>
   );
 }
 

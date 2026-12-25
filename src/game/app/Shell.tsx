@@ -571,8 +571,10 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
             {activeTab === "pathway" ? (
               <h1 className="bb-h1 hidden truncate pr-1 text-bb-foreground lg:block">{label}</h1>
             ) : (
-              <p className="bb-h1 hidden truncate pr-1 text-bb-foreground lg:block">{label}</p>
+              <p data-header-label className="bb-h1 hidden truncate pr-1 text-bb-foreground lg:block">{label}</p>
             )}
+            {/* A deck page draws Cards > deck name here on a wide screen (tabs/cards/DeckCrumbs.tsx). */}
+            <div data-header-crumbs className="min-w-0 empty:hidden" />
             {/* THE COURSE, NOT THE APP'S NAME. See CourseChip.tsx. The page
                 label beside it moved from `md` to `lg` because the two say
                 overlapping things at a glance and the course is the one a

@@ -195,7 +195,6 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
       mode={studyMode}
       reducedMotion={reducedMotion}
       onMode={(next) => window.location.replace(sectionDeckHref(ref.unitId, ref.key, next))}
-      onBack={() => window.history.length > 1 ? window.history.back() : window.location.assign(hrefForTab("cards"))}
       onLearn={(picked) => {
         adoptSectionDeck(source, ref, cards);
         onLearn(picked);

@@ -69,7 +69,7 @@ const DISMISSED_CAP = 200;
  * the same deck.
  */
 export const PERSONAL_DECK_ID: DeckId = "deck-personal";
-export const PERSONAL_DECK_TITLE = "My cards";
+export const PERSONAL_DECK_TITLE = "My Cards";
 
 /**
  * What actually goes into localStorage. It is the snapshot plus one field the

@@ -39,7 +39,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { Card } from "../../cards/types";
 import { cardsIn } from "../../cards/types";
-import { decks, PERSONAL_DECK_ID } from "../../cards/store";
+import { decks, PERSONAL_DECK_ID, PERSONAL_DECK_TITLE } from "../../cards/store";
 import { migrateLegacySavedCards } from "../../cards/migrateSavedCards";
 import { seedStarterDeck } from "../../cards/seed";
 import { adoptMistakeDrafts } from "../../cards/ui/CardsHome";
@@ -191,7 +191,7 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
       body = (
         <DeckSet
           deckId={deckId}
-          title={isMistakes ? MISTAKES_DECK_TITLE : (stored?.title ?? deckId)}
+          title={isMistakes ? MISTAKES_DECK_TITLE : deckId === PERSONAL_DECK_ID ? PERSONAL_DECK_TITLE : (stored?.title ?? deckId)}
           cards={isMistakes ? mistakeDeckCards(snapshot, journal) : cardsIn(snapshot, deckId)}
           snapshot={snapshot}
           exportable={!isMistakes}
@@ -200,7 +200,6 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
           // Replace, not push: switching modes should not fill the back
           // button with five entries for one deck.
           onMode={(next) => window.location.replace(hrefForTab("cards", "deck", deckId, next))}
-          onBack={() => navigate(hrefForTab("cards"))}
           onLearn={startRun}
           // Learn's got it rates through the same seam the review run uses, once a day (learnModel.ts).
           onGotIt={(card) => {

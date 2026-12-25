@@ -625,15 +625,23 @@
   min-width: 0;
 }
 
-.ct-set__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  overflow-wrap: anywhere;
-}
+/* Cards > deck name (DeckCrumbs.tsx). One size for both, so it reads as one line. */
+.ct-crumbs { min-width: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
+.ct-crumbs__list { display: flex; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ct-crumbs__up { display: flex; flex: none; align-items: center; }
+.ct-crumbs__here { min-width: 0; }
+.ct-crumbs__link { display: inline-flex; align-items: center; min-height: 2.75rem; border-radius: 8px; color: var(--bb-primary-ink); text-decoration: none; }
+.ct-crumbs__link:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+@media (hover: hover) { .ct-crumbs__link:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.ct-crumbs__chev { flex: none; width: 1.25rem; height: 1.25rem; margin: 0 0.3rem; color: var(--bb-muted-foreground); }
+.ct-crumbs__title { margin: 0; font: inherit; letter-spacing: inherit; color: var(--bb-foreground); overflow-wrap: anywhere; }
+/* In the top bar a long section name gets two smaller lines, so the bar keeps its height. */
+.ct-crumbs[data-in-bar] .ct-crumbs__title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ct-crumbs[data-in-bar] .ct-crumbs__title[data-long] { font-size: 1rem; letter-spacing: 0; }
+/* When the crumbs open the page, the options key lines up with them, not with the count below. */
+.ct-set__head:has(.ct-crumbs) { align-items: flex-start; }
+/* The crumbs already say Cards, so the bar's own label steps aside on a deck page. */
+body:has(.ct-crumbs) [data-header-label] { display: none; }
 
 .ct-set__meta {
   display: flex;
