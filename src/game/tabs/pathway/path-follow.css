@@ -65,7 +65,27 @@
   transform: rotate(-6deg);
 }
 
-/* ONE NOTE, out of his mouth, up and away on the side he is looking. */
+/* The dance: a sway from foot to foot, up on his toes in the middle of each. */
+.path-follow[data-face="dance"]:not([data-still]) .path-follow__tilt {
+  animation: path-follow-dance 800ms cubic-bezier(0.45, 0, 0.55, 1) 4;
+}
+@keyframes path-follow-dance {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-11deg) translateY(0) scaleY(0.96);
+  }
+  50% {
+    transform: rotate(0deg) translateY(-6px) scaleY(1.03);
+  }
+  75% {
+    transform: rotate(11deg) translateY(0) scaleY(0.96);
+  }
+}
+
+/* A NOTE, out of his mouth, up and away on the side he is looking. */
 .path-follow__note {
   --way: 1;
   position: absolute;

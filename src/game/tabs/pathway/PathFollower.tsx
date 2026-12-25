@@ -2,10 +2,10 @@
  * BLOOM FOLLOWS THE STUDENT DOWN THE PATH (owner, 25 Dec 2026).
  *
  * At rest he is the button beside the current lesson (PathMascot.tsx), and
- * nothing here is drawn. Scroll until that spot is gone and stop, and this
- * second drawing of him takes over: he bounces in from the edge he was left
- * behind, lands beside a lesson near the middle, says "Hm...?", waves, looks
- * away and whistles one note, then settles. Press a lesson and he hops onto the
+ * nothing here is drawn. Scroll until that spot is gone and stay put for four
+ * seconds, and this second drawing of him takes over: he bounces in from the
+ * edge he was left behind, lands beside a lesson near the middle, plays one of
+ * his little acts (pathFollow.ts BEATS), then settles. Press a lesson and he hops onto the
  * top edge of its popup, and back when it closes. Scroll home and he hops home.
  *
  * NEVER TWO OF HIM. While this one is out, `data-out` is on the root, and the
@@ -14,7 +14,8 @@
  * before the track and the popup: the rule reaches forward to later siblings.
  *
  * WHAT RUNS WHEN. The scroll listener only writes down the time. The page is
- * measured once, when it has been still for 0.6 s. The jump is a transform
+ * measured when it has been still for 0.6 s (is his usual spot back?) and again
+ * at four seconds (shall he come along?). The jump is a transform
  * handed to the browser in one go (element.animate), so no code of ours runs
  * per frame. He is placed on the page, not on the screen, so he scrolls with
  * the lessons by himself.
@@ -32,7 +33,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Berry } from "../../mascot/Berry";
 import type { VividReaction } from "../../mascot/bloomVivid";
 import {
-  BEAT,
+  BEATS,
   BLOOM_PX,
   FOLLOW,
   SHORT_BEAT,
@@ -44,6 +45,7 @@ import {
   inView,
   landingSpot,
   perchOn,
+  type Beat,
   type Box,
   type FollowFace,
   type JumpFrame,
@@ -105,6 +107,8 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
   const timersRef = useRef<number[]>([]);
   const movesRef = useRef<Animation[]>([]);
   const lastBeatRef = useRef<number | null>(null);
+  /** Which act is next. */
+  const nextBeatRef = useRef(0);
   /** Where he was before the popup opened, so he can go back. */
   const returnRef = useRef<Place>("home");
   const stillRef = useRef(reducedMotion);
@@ -187,27 +191,34 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
     [goHome, move, quiet],
   );
 
-  const playBeat = useCallback((full: boolean, afterMs: number) => {
-    for (const step of full ? BEAT : SHORT_BEAT) {
+  const playBeat = useCallback((beat: Beat, afterMs: number) => {
+    for (const step of beat) {
       timersRef.current.push(
         window.setTimeout(() => {
           setFace(step.face);
-          if (step.face === "curious") play("hello");
+          if (step.act !== undefined) play(step.act);
+          const here = step.hop && !stillRef.current ? whereNow() : null;
+          if (here !== null) move({ x: here.left, y: here.top }, hopTo({ x: here.left, y: here.top }, { x: here.left, y: here.top }), false);
         }, afterMs + step.atMs),
       );
     }
-  }, [play]);
+  }, [move, play, whereNow]);
 
-  /** The page has been still for a moment: stay, go home, or come and see. */
+  /**
+   * The page is still: stay, go home, or come and see. `longEnough` is whether
+   * it has been still for the full wait. Returns false when he wants to come
+   * but it has not, so the caller asks again later.
+   */
   const settled = useCallback(
-    (movedDown: boolean) => {
+    (movedDown: boolean, longEnough: boolean): boolean => {
       const root = rootRef.current;
-      if (root === null || placeRef.current === "popup" || document.hidden || modalOpen()) return;
+      if (root === null || placeRef.current === "popup" || document.hidden || modalOpen()) return true;
       const view = viewBox(root);
       const home = boxOf(homeEl());
       const spot = placeRef.current === "lesson" ? whereNow() : null;
       const next = followMove(home, spot, view);
-      if (next === "stay") return;
+      if (next === "stay") return true;
+      if (next === "follow" && !longEnough) return false;
       const middle = (view.left + view.right) / 2;
       /** Just past the edge he comes in from, a little toward the middle of the path. */
       const edge = (x: number, last: Box | null): Point => {
@@ -221,13 +232,13 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
       if (next === "home") {
         const to = home!;
         hopHome(inView(spot, view) ? { x: spot!.left, y: spot!.top } : edge(to.left, spot), to);
-        return;
+        return true;
       }
       const lessons = [...document.querySelectorAll(".path-row__slab")].map(boxOf).filter((b): b is Box => b !== null);
       const landing = landingSpot(lessons, blockedBoxes(root, view), view);
       if (landing === null) {
         // Nowhere clear to stand. If he was out he simply is not on screen, which is the honest end of it.
-        return;
+        return true;
       }
       quiet();
       placeRef.current = "lesson";
@@ -239,7 +250,8 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
       const now = performance.now();
       const full = landing.bubbleFits && beatReady(lastBeatRef.current, now);
       if (full) lastBeatRef.current = now;
-      playBeat(full, stillRef.current ? 0 : frames.at(-1)!.ms);
+      playBeat(full ? BEATS[nextBeatRef.current++ % BEATS.length]! : SHORT_BEAT, stillRef.current ? 0 : frames.at(-1)!.ms);
+      return true;
     },
     [hopHome, move, playBeat, quiet, whereNow],
   );
@@ -249,21 +261,33 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
     let lastAt = 0;
     let lastY = window.scrollY;
     let restY = lastY;
+    let down = true;
     let timer: number | undefined;
+    /** The timer now going is the long wait, not the short one. */
+    let long = false;
     const check = () => {
-      const wait = lastAt + FOLLOW.settleMs - performance.now();
-      if (wait > 1) {
-        timer = window.setTimeout(check, wait);
+      const still = performance.now() - lastAt;
+      if (still < FOLLOW.settleMs - 1) {
+        timer = window.setTimeout(check, FOLLOW.settleMs - still);
         return;
       }
       timer = undefined;
-      const down = lastY >= restY;
+      long = false;
+      if (lastY !== restY) down = lastY > restY;
       restY = lastY;
-      settled(down);
+      if (settled(down, still >= FOLLOW.followMs - 1)) return;
+      long = true;
+      timer = window.setTimeout(check, FOLLOW.followMs - still);
     };
     const onScroll = () => {
       lastAt = performance.now();
       lastY = window.scrollY;
+      // Moving again: the long wait starts over.
+      if (long) {
+        window.clearTimeout(timer);
+        timer = undefined;
+        long = false;
+      }
       timer ??= window.setTimeout(check, FOLLOW.settleMs);
     };
     // Another unit's page has its own current lesson, or none: start again from rest.
@@ -377,12 +401,12 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
       }
       // His usual spot is off screen and he had not followed yet: let him, once the popup has gone.
       goHome();
-      timersRef.current.push(window.setTimeout(() => settled(true), 400));
+      timersRef.current.push(window.setTimeout(() => settled(true, true), 400));
     };
     // Only the popup opening and closing may run this.
   }, [popupOpen]);
 
-  const looking = face === "curious" ? { x: lessonSide, y: 0.1 } : face === "away" || face === "whistle" ? { x: -lessonSide, y: -0.6 } : undefined;
+  const looking = face === "curious" ? { x: lessonSide, y: 0.1 } : face === "away" || face === "whistle" || face === "dance" ? { x: -lessonSide, y: -0.6 } : undefined;
 
   return (
     <div ref={rootRef} className="path-follow" data-out={out ? "" : undefined} data-face={face} data-lesson={lessonSide === -1 ? "left" : "right"} data-still={reducedMotion ? "" : undefined} aria-hidden>
@@ -394,7 +418,7 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
             <Berry
               mood={face === "glad" ? "happy" : "curious"}
               lookAt={looking}
-              pursed={face === "whistle"}
+              pursed={face === "whistle" || face === "dance"}
               {...act}
               reducedMotion={reducedMotion}
               sizePx={BLOOM_PX}
@@ -402,13 +426,13 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
           </span>
         ) : null}
       </span>
-      {out && face === "whistle" && !reducedMotion ? (
-        <svg className="path-follow__note" viewBox="0 0 16 20">
+      {out && !reducedMotion ? (face === "dance" ? [0, 1300] : face === "whistle" ? [0] : []).map((lateMs) => (
+        <svg key={`${face}${lateMs}`} className="path-follow__note" viewBox="0 0 16 20" style={{ animationDelay: `${200 + lateMs}ms` }}>
           <path d="M6.2 15.6V3.4l7-1.8v11.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
           <ellipse cx="3.9" cy="15.9" rx="2.9" ry="2.3" fill="currentColor" transform="rotate(-18 3.9 15.9)" />
           <ellipse cx="10.9" cy="13.2" rx="2.9" ry="2.3" fill="currentColor" transform="rotate(-18 10.9 13.2)" />
         </svg>
-      ) : null}
+      )) : null}
     </div>
   );
 }

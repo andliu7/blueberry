@@ -27,10 +27,18 @@ export const BLOOM_PX = 72;
 export const FEET = 0.9;
 
 export const FOLLOW = Object.freeze({
-  /** How long the page must be still before he moves. */
+  /** How long the page must be still before he goes back to his usual spot. */
   settleMs: 600,
-  /** The full "Hm...?" beat plays at most this often. In between he still follows, quietly. */
-  beatGapMs: 15_000,
+  /**
+   * How long it must be still before he comes after the student. Long on
+   * purpose: at 0.6 s he turned up at every pause and was distracting (owner,
+   * 25 Dec 2026). Someone still looking around never sees him move.
+   */
+  followMs: 4000,
+  /** One of his little acts (BEATS) plays at most this often. In between he still follows, with just a nod. */
+  beatGapMs: 30_000,
+  /** This long after he lands, with nothing happening, he settles into a slow breath. */
+  restMs: 20_000,
   /** The gaps to try between a lesson and his box, nearest first. The first is the one the current lesson uses. */
   gaps: [4, 16, 32, 52],
   /** Clear space kept around him. */
@@ -208,13 +216,29 @@ export function hopTo(from: Point, to: Point): readonly JumpFrame[] {
 }
 
 /** What he is doing with his face during the beat, and when each part starts after he lands. */
-export type FollowFace = "idle" | "curious" | "away" | "whistle" | "glad";
+export type FollowFace = "idle" | "curious" | "away" | "whistle" | "glad" | "dance";
 
-export const BEAT: readonly { readonly atMs: number; readonly face: FollowFace }[] = Object.freeze([
-  { atMs: 120, face: "curious" },
-  { atMs: 1900, face: "away" },
-  { atMs: 2450, face: "whistle" },
-  { atMs: 4300, face: "idle" },
+export interface BeatStep {
+  readonly atMs: number;
+  readonly face: FollowFace;
+  /** One of the berry's own animations to start with it (bloomVivid.ts). */
+  readonly act?: "hello" | "nod" | "rest";
+  /** A hop on the spot. */
+  readonly hop?: true;
+}
+export type Beat = readonly BeatStep[];
+
+/** When he has been standing there a while: calm, eyes open, breathing slowly. */
+const REST: BeatStep = { atMs: FOLLOW.restMs, face: "idle", act: "rest" };
+
+/** His acts, played in turn so two visits in a row are never the same. */
+export const BEATS: readonly Beat[] = Object.freeze([
+  // "Hm...?", a wave, a look away and one whistled note.
+  [{ atMs: 120, face: "curious", act: "hello" }, { atMs: 1900, face: "away" }, { atMs: 2450, face: "whistle" }, { atMs: 4300, face: "idle" }, REST],
+  // A little dance: he sways to two notes and ends on a nod.
+  [{ atMs: 300, face: "away" }, { atMs: 800, face: "dance" }, { atMs: 4000, face: "glad", act: "nod" }, { atMs: 5000, face: "idle" }, REST],
+  // Two happy hops on the spot, then a wave.
+  [{ atMs: 250, face: "glad", hop: true }, { atMs: 1050, face: "glad", hop: true }, { atMs: 1950, face: "glad", act: "hello" }, { atMs: 4000, face: "idle" }, REST],
 ]);
-/** The short version during the cooldown: a look at the lesson, then quiet. */
-export const SHORT_BEAT: typeof BEAT = Object.freeze([{ atMs: 0, face: "idle" as const }]);
+/** Between acts: a nod on landing, then quiet. */
+export const SHORT_BEAT: Beat = Object.freeze([{ atMs: 0, face: "idle", act: "nod" } as const, REST]);

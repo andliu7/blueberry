@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BEAT, BLOOM_PX, FOLLOW, beatReady, bounceIn, enterSide, followMove, hopTo, inView, landingSpot, perchOn, type Box } from "../tabs/pathway/pathFollow";
+import { BEATS, BLOOM_PX, FOLLOW, beatReady, bounceIn, enterSide, followMove, hopTo, inView, landingSpot, perchOn, type Box } from "../tabs/pathway/pathFollow";
 
 const view: Box = { left: 0, top: 100, right: 400, bottom: 900 };
 const box = (left: number, top: number, w = 80, h = 72): Box => ({ left, top, right: left + w, bottom: top + h });
@@ -75,8 +75,18 @@ describe("the beat", () => {
     expect(beatReady(1000, 1000 + FOLLOW.beatGapMs - 1)).toBe(false);
     expect(beatReady(1000, 1000 + FOLLOW.beatGapMs)).toBe(true);
   });
-  it("is curious, then away, then one whistle, then quiet", () => {
-    expect(BEAT.map((s) => s.face)).toEqual(["curious", "away", "whistle", "idle"]);
+  it("waits seconds, not a moment, before he comes along", () => {
+    expect(FOLLOW.followMs).toBeGreaterThanOrEqual(3000);
+    expect(FOLLOW.settleMs).toBeLessThan(1000);
+  });
+  it("has more than one act, each in time order, ending quiet and then at rest", () => {
+    expect(BEATS.length).toBeGreaterThan(2);
+    for (const beat of BEATS) {
+      expect(beat.map((s) => s.atMs)).toEqual(beat.map((s) => s.atMs).sort((a, b) => a - b));
+      expect(beat.slice(-2).map((s) => s.face)).toEqual(["idle", "idle"]);
+      expect(beat.at(-1)!.act).toBe("rest");
+      expect(beat.at(-2)!.atMs).toBeLessThan(6000);
+    }
   });
 });
 
