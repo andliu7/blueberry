@@ -399,6 +399,7 @@ export function BlueberryMark({
   vivid = false,
   face = "classic",
   eyeSize = VIVID_FACE.size,
+  pursed = false,
 }: {
   readonly className?: string;
   readonly eyes?: boolean;
@@ -421,6 +422,8 @@ export function BlueberryMark({
   readonly face?: "classic" | "reel";
   /** The game face's eye size (VIVID_FACE.sizes). Only the gallery asks for another; the default is the chosen one. */
   readonly eyeSize?: EyeSize;
+  /** Lips pursed, for a whistle: a small round mouth in place of the smile. */
+  readonly pursed?: boolean;
 }) {
   const reel = vivid && face === "reel";
   // Per instance ids. See CostumeDefs above for the bug this fixes.
@@ -568,14 +571,19 @@ export function BlueberryMark({
             </g>
           ) : null}
           </>}
-          <path
-            className="bb-smile"
-            d={reel ? VIVID_FACE.mouth : "M26.5 42.4 Q32 46.2 37.5 42.4"}
-            fill="none"
-            stroke="#0b0b14"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
+          {pursed ? (
+            // Pursed, whistling: a small round mouth where the smile was. In the face group, so it moves with the eyes.
+            <ellipse className="bb-lips" cx="32" cy="45" rx="2.7" ry="3" fill="#0b0b14" />
+          ) : (
+            <path
+              className="bb-smile"
+              d={reel ? VIVID_FACE.mouth : "M26.5 42.4 Q32 46.2 37.5 42.4"}
+              fill="none"
+              stroke="#0b0b14"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          )}
         </g>
         </SquareFace>
         </g>

@@ -819,6 +819,8 @@ export interface BerryProps {
   readonly reducedMotion: boolean;
   readonly sizePx?: number;
   readonly className?: string;
+  /** Lips pursed, for a whistle: the smile becomes a small round mouth (BlueberryMark.tsx). */
+  readonly pursed?: boolean;
   /** Gallery only: draw the game face's eyes at another of the sizes the owner is choosing between (VIVID_FACE.sizes). */
   readonly eyeSize?: EyeSize;
 }
@@ -865,6 +867,7 @@ export function Berry({
   reducedMotion,
   sizePx = 96,
   className = "",
+  pursed = false,
   eyeSize,
 }: BerryProps) {
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -1826,7 +1829,7 @@ export function Berry({
     "--berry-darken": shape.darken,
   } as CSSProperties;
 
-  // The drawing, remembered between renders (round 10). It only depends on these five things, and
+  // The drawing, remembered between renders (round 10). It only depends on these six things, and
   // a reaction changes none of them, so the render a reaction causes hands React the same drawing
   // back and none of its eighty-odd elements are compared again on the frame the reaction fires.
   const face = useMemo(
@@ -1839,10 +1842,11 @@ export function Berry({
         vivid
         face={onBoot ? "classic" : "reel"}
         eyeSize={eyeSize}
+        pursed={pursed}
         className="h-full w-full drop-shadow-md"
       />
     ),
-    [impliedMood, costume, working, onBoot, eyeSize],
+    [impliedMood, costume, working, onBoot, eyeSize, pursed],
   );
 
   return (

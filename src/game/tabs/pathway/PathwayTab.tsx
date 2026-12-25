@@ -67,6 +67,7 @@ import { lessonNodeId, progress, type ProgressSnapshot } from "../../app/progres
 import { ChargeGate } from "../../charge/ChargeGate";
 import type { ChargeGateNode } from "../../charge/chargeGateModel";
 import { Berry } from "../../mascot/Berry";
+import { PathFollower } from "./PathFollower";
 import { PathMascot, PathUnlockContext } from "./PathMascot";
 import { COURSE_LABEL, problemCountForTopic } from "../courses/courseCopy";
 import { closedCourseTag, isCourseOpen } from "../../app/courses";
@@ -2819,6 +2820,9 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
     // z-index -1 lands behind the path's content and above the shell's ground.
     <div className="relative isolate mx-auto flex max-w-2xl flex-col gap-4 p-4 pb-16 md:p-6 md:pb-6">
       <PathStars />
+      {/* Bloom following the student down the page and onto the popup (PathFollower.tsx). Before the track and the
+          popup on purpose: its stylesheet hides the other drawings of him, and can only reach what comes after it. */}
+      <PathFollower popupOpen={sheet !== null} reducedMotion={reducedMotion} />
       {/*
         THE COURSE BANNER CARD IS GONE, and its absence is the point.
 

@@ -1,0 +1,110 @@
+/*
+ * BLOOM FOLLOWING THE STUDENT (PathFollower.tsx). Placed by a transform from
+ * the top left of the path's column, so moving him never lays the page out
+ * again. He sits over the lessons and under the sticky unit card.
+ */
+.path-follow {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 4;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+  line-height: 0;
+  pointer-events: none;
+}
+.path-follow:not([data-out]) {
+  display: none;
+}
+/* On a popup he is measured from the screen, since that is where the popup is. */
+.path-follow[popover] {
+  position: fixed;
+}
+.path-follow *,
+.path-follow::backdrop {
+  pointer-events: none;
+}
+
+/* ONE BLOOM. While this one is out, the one beside the current lesson and the
+   one peeking under a phone's popup are not drawn, and the popup gives back
+   the empty space it kept at its foot for the peek. */
+.path-follow[data-out] ~ * .path-row__mascot {
+  visibility: hidden;
+}
+.path-follow[data-out] ~ .ns-sheet .ns-peek {
+  display: none;
+}
+.path-follow[data-out] ~ .ns-sheet .ns-panel {
+  padding-bottom: 1.25rem;
+}
+
+/* The squash turns about his feet, and so does the tilt. */
+.path-follow__body,
+.path-follow__tilt {
+  display: block;
+  transform-origin: 50% 90%;
+}
+.path-follow__tilt {
+  transition: transform 260ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.path-follow[data-face="curious"][data-lesson="left"] .path-follow__tilt {
+  transform: rotate(-9deg);
+}
+.path-follow[data-face="curious"][data-lesson="right"] .path-follow__tilt {
+  transform: rotate(9deg);
+}
+.path-follow:is([data-face="away"], [data-face="whistle"])[data-lesson="left"] .path-follow__tilt {
+  transform: rotate(6deg);
+}
+.path-follow:is([data-face="away"], [data-face="whistle"])[data-lesson="right"] .path-follow__tilt {
+  transform: rotate(-6deg);
+}
+
+/* ONE NOTE, out of his mouth, up and away on the side he is looking. */
+.path-follow__note {
+  --way: 1;
+  position: absolute;
+  left: calc(50% - 7px + 10px * var(--way));
+  top: 41px;
+  width: 15px;
+  height: 19px;
+  color: var(--bb-primary);
+  opacity: 0;
+  animation: path-follow-note 1500ms 200ms ease-out both;
+}
+.path-follow[data-lesson="right"] .path-follow__note {
+  --way: -1;
+}
+@keyframes path-follow-note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(calc(15px * var(--way)), -3px) scale(0.8) rotate(calc(8deg * var(--way)));
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(25px * var(--way)), -20px) scale(1) rotate(calc(-7deg * var(--way)));
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate(calc(27px * var(--way)), -40px) scale(1) rotate(calc(8deg * var(--way)));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(34px * var(--way)), -58px) scale(0.95);
+  }
+}
+
+/* Reduced motion: he is simply there, with his bubble. */
+.path-follow[data-still] .path-follow__tilt {
+  transform: none !important;
+  transition: none;
+}
