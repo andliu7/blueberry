@@ -983,16 +983,13 @@ main:has(> * > .lesson-frame) {
   font-weight: 800;
   color: var(--tray-ink);
 }
-/* A2 round 5, the wrong tray in one glance: a small "Correct answer:" label,
-   the answer itself in large heavy type, one sentence of why, the key. */
+/* The wrong tray in one glance: a small "Correct answer:" label with the
+   answer after it on the same line, one paragraph of why, the key. */
 .answer-tray__label {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--text-scale-sm);
   color: var(--tray-ink);
-}
-.answer-tray__body > .answer-tray__label + .answer-tray__answer {
-  margin-top: 0;
 }
 .answer-tray__answer--big {
   font-family: var(--font-display);
@@ -1099,6 +1096,24 @@ main:has(> * > .lesson-frame) {
 @keyframes answer-tray-pulse {
   0% { opacity: 0.9; transform: scale(1); }
   100% { opacity: 0; transform: scale(1.12, 1.5); }
+}
+/* On a phone every line of the wrong panel hides part of a molecule, so its spacing is tighter there. */
+@media (max-width: 767px) {
+  .answer-tray--wrong {
+    padding-top: 0.625rem;
+  }
+  .answer-tray--wrong .answer-tray__row {
+    gap: 0.25rem;
+  }
+  .answer-tray--wrong .answer-tray__body {
+    margin-top: 0.25rem;
+  }
+  .answer-tray--wrong .answer-tray__answer--big {
+    font-size: var(--text-scale-base);
+  }
+  .answer-tray--wrong .answer-tray__more:not(:first-child) {
+    margin-top: 0;
+  }
 }
 @media (min-width: 768px) {
   .answer-tray__row {

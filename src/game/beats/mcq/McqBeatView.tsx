@@ -119,7 +119,7 @@ import { useTapGuard } from "../tapGuard";
 import { StructureFigure } from "../../onboarding/StructureFigure";
 import { PenEntry } from "../whiteboard/PenEntry";
 import { type McqReveal } from "./grade";
-import { AnswerTray, TrayWhy } from "../AnswerTray";
+import { AnswerTray, TrayAnswer, TrayWhy } from "../AnswerTray";
 import { BloomVerdictBerry } from "../BloomVerdictBerry";
 import { OptionMark } from "./OptionMark";
 import { EnergyVisualCard } from "../../energy/EnergyVisualCard";
@@ -331,14 +331,15 @@ export function McqBeatView({
   useEffect(() => {
     if (!answered) return;
     const scroller = scrollRef.current;
-    const group = scroller?.querySelector<HTMLElement>('[aria-label="Answer options"]');
-    if (scroller == null || group == null || scroller.scrollHeight <= scroller.clientHeight) return;
+    if (scroller == null || scroller.scrollHeight <= scroller.clientHeight) return;
+    // The two answers the panel talks about, the right one and the student's own, are what must stay in view.
+    const graded = [...scroller.querySelectorAll<HTMLElement>('[data-state="answer"], [data-state="chosen"]')].map((el) => el.getBoundingClientRect());
+    if (graded.length === 0) return;
     const view = scroller.getBoundingClientRect();
-    const overlap = group.getBoundingClientRect().bottom - (view.bottom - 12);
-    if (overlap <= 0) return;
-    const heading = scroller.querySelector<HTMLElement>("h1");
-    const roomAbove = heading === null ? overlap : heading.getBoundingClientRect().top - view.top;
-    scroller.scrollBy({ top: Math.min(overlap, Math.max(0, roomAbove)), behavior: reducedMotion ? "auto" : "smooth" });
+    const overlap = Math.max(...graded.map((box) => box.bottom)) - (view.bottom - 12);
+    const roomAbove = Math.min(...graded.map((box) => box.top)) - (view.top + 8);
+    const top = Math.min(overlap, roomAbove);
+    if (top > 0) scroller.scrollBy({ top, behavior: reducedMotion ? "auto" : "smooth" });
   }, [answered, reducedMotion]);
 
   const chips = isNumberChips(beat);
@@ -667,15 +668,13 @@ export function McqBeatView({
             </details>
           ) : null}
           {/* A2 round 5: the tray reads in one glance. A wrong answer leads with
-              the labelled correct answer in large type, then ONE sentence of why,
-              then why the student's own pick misses, open (audit 23 Oct, section
-              5 #6). The rest of the author's why is one tap away in "Why?". */}
+              the correct answer, then why the student's own pick misses (audit 23
+              Oct, section 5 #6). Why the right one is right is one tap away. */}
           {reveal.matchedAnswer ? (
             <TrayWhy lead={reveal.chosenWhy} />
           ) : (
             <>
-              <p className="answer-tray__label">Correct answer:</p>
-              <p className="answer-tray__answer answer-tray__answer--big">{reveal.answerText}</p>
+              <TrayAnswer>{reveal.answerText}</TrayAnswer>
               <TrayWhy
                 lead={reveal.answerWhy}
                 yours={reveal.chosenWhy}

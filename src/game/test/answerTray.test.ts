@@ -46,13 +46,13 @@ describe("currentRun", () => {
 describe("TrayWhy", () => {
   // Audit 23 Oct, section 5 #6: on a wrong pick the student sees why their own
   // option misses without hunting for it.
-  it("shows why the student's own pick misses, open, under its own heading", () => {
+  it("shows why the student's own pick misses, and folds why the answer is right", () => {
     const html = renderToStaticMarkup(
       createElement(TrayWhy, { lead: "C1 takes the proton. C2 carries the plus.", yours: "That carbon ends up neutral." }),
     );
-    expect(html).toContain('<details class="answer-tray__more" open=""><summary>Why yours isn');
-    expect(html).toContain("That carbon ends up neutral.");
-    expect(html).toContain("<summary>Why?</summary>");
+    expect(html.indexOf("<p>That carbon ends up neutral.</p>")).toBe(0);
+    expect(html).toContain("<summary>Why it\u2019s right</summary><p>C1 takes the proton. C2 carries the plus.</p>");
+    expect(html).not.toContain("open");
   });
 
   it("adds no extra fold when there is no own pick to explain", () => {

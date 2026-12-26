@@ -35,7 +35,7 @@ import { pathwayNode } from "../demo/pathwayMap";
 import { bounceIn } from "../tabs/pathway/pathFollow";
 import { ChipPress } from "./ChipPress";
 import { ExitMark } from "./chromeIcons";
-import { AnswerTray, TrayWhy } from "./AnswerTray";
+import { AnswerTray, TrayAnswer, TrayWhy } from "./AnswerTray";
 import { GuessOptions, focusWhenLive, halogenSubscripts } from "./primerParts";
 import { IntroScheme } from "./IntroScheme";
 import { guessFor, guessPayoff, type LessonIntro, type LessonPriming } from "./priming";
@@ -245,10 +245,7 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
           onAction={() => setPhase("intro")}
         >
           {payoff.right ? null : (
-            <>
-              <p className="answer-tray__label">Correct answer:</p>
-              <p className="answer-tray__answer answer-tray__answer--big">{halogenSubscripts(payoff.answer)}</p>
-            </>
+            <TrayAnswer>{halogenSubscripts(payoff.answer)}</TrayAnswer>
           )}
           <TrayWhy lead={payoff.why} {...(payoff.right ? {} : { yours: guess?.options.find((option) => option.id === picked)?.why ?? "" })} />
         </AnswerTray>

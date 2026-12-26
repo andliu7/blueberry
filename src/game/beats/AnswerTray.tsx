@@ -72,40 +72,41 @@ export function firstSentence(text: string): { readonly first: string; readonly 
   return { first: match[1], rest: text.slice(match[0].length) };
 }
 
+/** "Correct answer: Aniline" on one line, so the panel stays short and the answer cards above it stay in view. */
+export function TrayAnswer({ children }: { readonly children: ReactNode }) {
+  return (
+    <p className="answer-tray__answer answer-tray__answer--big">
+      <span className="answer-tray__label">Correct answer:</span> {children}
+    </p>
+  );
+}
+
 /**
- * The tray's explanation: the first sentence of `lead` on show, and the rest of
- * it plus `more` behind a native <details>, which opens and closes itself with
- * no React state.
+ * The tray's explanation: one paragraph on show, and the rest behind a native
+ * <details>, which opens and closes itself with no React state.
  *
- * `yours` is why the student's own pick was wrong. Audit 23 Oct, section 5 #6:
- * it was folded under "Why?" and a first-timer never found it, so it now shows
- * by default under "Why yours isn't it" (a <details> rendered open: the
- * student can still fold it, and React only sets `open` on the first render).
+ * With `yours` (why the student's own pick was wrong) that is the paragraph on
+ * show, because it is the one that answers "what did I get wrong?" (audit 23
+ * Oct, section 5 #6), and all of `lead` waits behind "Why it's right". Both used to be
+ * open under their own headings, and on a phone the panel hid the very
+ * molecules it was talking about (26 Dec 2026). Without `yours`, the first
+ * sentence of `lead` shows and the rest is behind "Why?".
  *
  * `ring` is Bloom's hint offer on a wrong-again miss (BLOOM-STATES-SPEC.md, B):
- * the tray has no separate hint key, so the ring goes on its help control,
- * "Why?" when there is more to read, else "Why yours isn't it".
+ * the tray has no separate hint key, so the ring goes on the fold.
  */
 export function TrayWhy({ lead, more = [], yours, ring }: { readonly lead: string; readonly more?: readonly string[]; readonly yours?: string; readonly ring?: ReactNode }) {
   const { first, rest } = firstSentence(lead);
   const ownWhy = yours !== undefined && yours.length > 0 && yours !== lead ? yours : null;
-  const extra = [rest, ...more.filter((part) => part !== lead && part !== ownWhy)].filter((part) => part.length > 0);
+  const shown = ownWhy ?? first;
+  const extra = [ownWhy === null ? rest : lead, ...more.filter((part) => part !== lead && part !== ownWhy)].filter((part) => part.length > 0);
   return (
     <>
-      <p>{first}</p>
-      {ownWhy !== null ? (
-        <details className="answer-tray__more" open>
-          <summary>
-            Why yours isn&rsquo;t it
-            {extra.length === 0 ? ring : null}
-          </summary>
-          <p>{ownWhy}</p>
-        </details>
-      ) : null}
+      <p>{shown}</p>
       {extra.length > 0 ? (
         <details className="answer-tray__more">
           <summary>
-            Why?
+            {ownWhy === null ? "Why?" : "Why it\u2019s right"}
             {ring}
           </summary>
           {extra.map((part) => (

@@ -11,7 +11,7 @@
 import { useEffect, useState } from "react";
 import { Press, type PressSize, type PressVariant } from "./Press";
 import { ChipPress } from "../../beats/ChipPress";
-import { AnswerTray } from "../../beats/AnswerTray";
+import { AnswerTray, TrayAnswer } from "../../beats/AnswerTray";
 import { setTheme, useTheme } from "../hooks";
 
 const VARIANTS: readonly PressVariant[] = ["primary", "success", "secondary", "danger", "ghost"];
@@ -88,8 +88,7 @@ export default function ButtonGallery() {
           <div className="overflow-hidden rounded-2xl">
             <AnswerTray tone="wrong" title="Not quite" actionLabel="Continue" onAction={count}>
               {/* The same words the u1-kvt lesson shows (HBr at -80 degrees). */}
-              <p className="answer-tray__label">Correct answer:</p>
-              <p className="answer-tray__answer answer-tray__answer--big">The 1,2 product</p>
+              <TrayAnswer>The 1,2 product</TrayAnswer>
               <p>Cold locks in whichever product forms fastest, and bromide is captured at the carbon closest to where the cation is born.</p>
             </AnswerTray>
           </div>
