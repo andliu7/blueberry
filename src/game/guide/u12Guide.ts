@@ -178,10 +178,10 @@ const STAGES: readonly GuideStage[] = [
             quote: "The C3-C4 sigma bond breaks, a new C1-C6 bond forms, and the pi bonds shift to C2=C3 and C4=C5.",
           },
           {
-            text: "A Cope needs exactly two sp3 carbons between its two C=C.",
-            mark: "exactly two sp3 carbons",
+            text: "A Cope needs exactly two sp³ carbons between its two C=C.",
+            mark: "exactly two sp³ carbons",
             source: "u12-cope-which",
-            quote: "A Cope needs a 1,5-diene: two C=C with exactly two sp3 carbons between them.",
+            quote: "A Cope needs a 1,5-diene: two C=C with exactly two sp³ carbons between them.",
           },
           {
             text: "The side with the more substituted alkene is favored.",

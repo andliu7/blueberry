@@ -279,7 +279,7 @@ function noteEntries(): NoteEntry[] {
       id: "rule-ewg-edg",
       title: "EWG and EDG: groups on a ring",
       text:
-        "An electron donating group (EDG: OCH3, OH, NH2, alkyl) pushes electrons into the ring. The ring reacts faster " +
+        "An electron donating group (EDG: OCH₃, OH, NH₂, alkyl) pushes electrons into the ring. The ring reacts faster " +
         "in EAS and the new group goes ortho or para. An electron withdrawing group (EWG: NO2, C=O, CN, SO3H) pulls " +
         "electrons out. The ring reacts slower and the new group goes meta. Halogens are the exception: they " +
         "deactivate the ring but still direct ortho and para.",

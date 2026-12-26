@@ -71,9 +71,9 @@ export const ALCOHOL_ETHER_EPOXIDE_PROBLEMS: readonly Problem[] = Object.freeze(
         cause: "reagent_set_does_not_match",
         explanation: {
           whatHappened:
-            "PBr3 does make a good leaving group out of the alcohol, and it makes a bromide by breaking the carbon to oxygen bond.",
+            "PBr₃ does make a good leaving group out of the alcohol, and it makes a bromide by breaking the carbon to oxygen bond.",
           why:
-            "In the PBr3 route the oxygen leaves as part of a phosphorus containing group and " +
+            "In the PBr₃ route the oxygen leaves as part of a phosphorus containing group and " +
             "bromide comes in at the back side of that same carbon, so the carbon inverts during " +
             "the activation itself. The question asked for the route that leaves the carbon alone, " +
             "which is the whole reason sulfonate esters exist alongside the halide reagents.",
@@ -497,7 +497,7 @@ export const ALCOHOL_ETHER_EPOXIDE_PROBLEMS: readonly Problem[] = Object.freeze(
         explanation: {
           whatHappened: "This pairs the alkoxide with an aryl halide.",
           why:
-            "The carbon holding the bromine here is sp2 and part of the ring, and its back side is " +
+            "The carbon holding the bromine here is sp² and part of the ring, and its back side is " +
             "blocked by the ring itself. Ordinary substitution cannot happen at an aryl carbon at " +
             "all. Displacing a halide from a ring needs either a strong electron withdrawing group " +
             "ortho or para to it, or forcing conditions through benzyne.",
@@ -641,7 +641,7 @@ export const ALCOHOL_ETHER_EPOXIDE_PROBLEMS: readonly Problem[] = Object.freeze(
     }),
     solution: {
       whatHappened:
-        "1-Methoxy-2-methylpropan-2-ol. Methoxide bonds to the CH2 end and the oxygen stays behind " +
+        "1-Methoxy-2-methylpropan-2-ol. Methoxide bonds to the CH₂ end and the oxygen stays behind " +
         "as an alkoxide on the more substituted carbon, which the workup protonates.",
       why:
         "With no acid present the epoxide is never protonated, so nothing weakens either carbon to " +
@@ -722,7 +722,7 @@ export const ALCOHOL_ETHER_EPOXIDE_PROBLEMS: readonly Problem[] = Object.freeze(
     answer: createMultipleChoiceAnswer({
       options: [
         { id: "more-substituted", text: "The carbon carrying the two methyl groups" },
-        { id: "less-substituted", text: "The CH2 carbon" },
+        { id: "less-substituted", text: "The CH₂ carbon" },
         { id: "no-reaction", text: "Neither, because methanol is too weak a nucleophile to open a ring" },
         { id: "counterion", text: "Neither, because the sulfate counterion opens the ring instead" },
       ],
@@ -745,7 +745,7 @@ export const ALCOHOL_ETHER_EPOXIDE_PROBLEMS: readonly Problem[] = Object.freeze(
         id: "base-regiochemistry-under-acid",
         state: { kind: "multiple_choice", optionId: "less-substituted" },
         explanation: {
-          whatHappened: "This sends methanol to the CH2 carbon, which is the answer under basic conditions.",
+          whatHappened: "This sends methanol to the CH₂ carbon, which is the answer under basic conditions.",
           why:
             "Sterics decide the outcome only when nothing else does, and under acid something else " +
             "does: the protonated ring puts partial positive charge on the more substituted carbon " +

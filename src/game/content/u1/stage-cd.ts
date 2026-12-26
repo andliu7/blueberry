@@ -152,7 +152,7 @@ function entry(s: Spec): PoolEntry {
 /* C1  u1-nbs  (video: three recognise items so it stands without one) */
 /* ================================================================== */
 
-const NBS_CONDITIONS = "NBS (one equivalent), light (hv), CCl4 solvent.";
+const NBS_CONDITIONS = "NBS (one equivalent), light (hv), CCl₄ solvent.";
 
 const U1_NBS: readonly Spec[] = [
   {
@@ -160,26 +160,26 @@ const U1_NBS: readonly Spec[] = [
     node: "u1-nbs",
     concept: "resonance_delocalisation",
     levels: ONE,
-    prompt: "Cyclohexene gets NBS and light, not a bottle of Br2. Pick the reason.",
+    prompt: "Cyclohexene gets NBS and light, not a bottle of Br₂. Pick the reason.",
     correct: "low",
     options: [
       {
         id: "low",
-        text: "It keeps Br2 so low that addition stalls",
-        why: "NBS turns each HBr into one Br2, so Br2 stays tiny. Addition across the C=C needs plenty of Br2, so it stalls. The radical chain runs on a trace and swaps the allylic H.",
+        text: "It keeps Br₂ so low that addition stalls",
+        why: "NBS turns each HBr into one Br₂, so Br₂ stays tiny. Addition across the C=C needs plenty of Br₂, so it stalls. The radical chain runs on a trace and swaps the allylic H.",
       },
       {
         id: "stronger",
-        text: "NBS brominates harder than Br2 does",
+        text: "NBS brominates harder than Br₂ does",
         why: "NBS is chosen because it lets very little bromine exist at once. A stronger source would make the ionic addition across the C=C worse.",
       },
       {
         id: "cation",
-        text: "NBS hands Br+ to the double bond",
-        why: "Br+ landing on a C=C is the start of ionic addition, the reaction NBS is chosen to avoid. Here the bromine that does the work is a neutral radical, Br with one unpaired electron.",
+        text: "NBS hands Br⁺ to the double bond",
+        why: "Br⁺ landing on a C=C is the start of ionic addition, the reaction NBS is chosen to avoid. Here the bromine that does the work is a neutral radical, Br with one unpaired electron.",
       },
     ],
-    explanation: "NBS holds Br2 at a trace. Addition across the alkene needs a high Br2 level, but the radical chain does not. So the chain swaps the allylic H for Br, and the C=C survives.",
+    explanation: "NBS holds Br₂ at a trace. Addition across the alkene needs a high Br₂ level, but the radical chain does not. So the chain swaps the allylic H for Br, and the C=C survives.",
     conditions: NBS_CONDITIONS,
     provenance: P_NBS,
     visual: scheme("cyclohexene", "cyclohexene", "NBS", "light, CCl_4"),
@@ -196,7 +196,7 @@ const U1_NBS: readonly Spec[] = [
       {
         id: "vinylic",
         text: "On the C=C carbons",
-        why: "You picked a vinylic C-H, one of the strongest C-H bonds here. Removing it leaves the radical in an sp2 orbital at right angles to the pi bond. Nothing can share it there.",
+        why: "You picked a vinylic C-H, one of the strongest C-H bonds here. Removing it leaves the radical in an sp² orbital at right angles to the pi bond. Nothing can share it there.",
       },
       {
         id: "homo",
@@ -231,7 +231,7 @@ const U1_NBS: readonly Spec[] = [
       {
         id: "anti-mark",
         text: "Bromocyclohexane, by anti-Markovnikov addition",
-        why: "That is HBr with peroxide, a different reagent. Here the bromine source is NBS, which keeps Br2 at a trace. The peroxide only starts the same radical chain that light starts.",
+        why: "That is HBr with peroxide, a different reagent. Here the bromine source is NBS, which keeps Br₂ at a trace. The peroxide only starts the same radical chain that light starts.",
       },
       {
         id: "same",
@@ -245,7 +245,7 @@ const U1_NBS: readonly Spec[] = [
       },
     ],
     explanation: "Light and ROOR are interchangeable initiators. Either one starts the same allylic radical chain, so the product does not change.",
-    conditions: "NBS, ROOR (a peroxide initiator), CCl4. Compared with NBS, light, CCl4.",
+    conditions: "NBS, ROOR (a peroxide initiator), CCl₄. Compared with NBS, light, CCl₄.",
     provenance: P_NBS,
     visual: scheme("cyclohexene", "cyclohexene", "NBS", "ROOR, CCl_4"),
     tiles: tiles({
@@ -272,7 +272,7 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "addition",
         text: "trans-1,2-Dibromocyclopentane",
-        why: "You picked Br2 adding across the C=C. That needs a high Br2 level. NBS holds Br2 at a trace, so addition does not get going.",
+        why: "You picked Br₂ adding across the C=C. That needs a high Br₂ level. NBS holds Br₂ at a trace, so addition does not get going.",
       },
       {
         id: "vinyl",
@@ -354,7 +354,7 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
         why: "A primary C-H far from the pi bond is one of the strongest here. Being at the end of the chain does not make it reactive.",
       },
     ],
-    explanation: "An allylic carbon is an sp3 carbon bonded to a C=C carbon. In hex-1-ene that is C3 only, since C4 is one carbon too far from the pi bond.",
+    explanation: "An allylic carbon is an sp³ carbon bonded to a C=C carbon. In hex-1-ene that is C3 only, since C4 is one carbon too far from the pi bond.",
     conditions: NBS_CONDITIONS,
     provenance: P_NBS,
     visual: structure("hex1ene", "hex-1-ene"),
@@ -382,7 +382,7 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "addition",
         text: "1,2-Dibromohexane",
-        why: "That is Br2 adding across the C=C. With NBS the Br2 concentration is too low for addition to compete.",
+        why: "That is Br₂ adding across the C=C. With NBS the Br₂ concentration is too low for addition to compete.",
       },
       {
         id: "shifted",
@@ -411,17 +411,17 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "allylic",
         text: "3-Bromo-2-methylpropene",
-        why: "A methyl H comes off. The radical's two ends are both CH2 groups on the same central carbon. That makes the shifted product the same molecule.",
+        why: "A methyl H comes off. The radical's two ends are both CH₂ groups on the same central carbon. That makes the shifted product the same molecule.",
       },
       {
         id: "vinyl",
         text: "1-Bromo-2-methylpropene",
-        why: "This needs the C-H on the CH2= carbon to break, a vinylic bond. The methyl C-H next to the C=C is far weaker.",
+        why: "This needs the C-H on the CH₂= carbon to break, a vinylic bond. The methyl C-H next to the C=C is far weaker.",
       },
       {
         id: "addition",
         text: "1,2-Dibromo-2-methylpropane",
-        why: "That is addition of Br2 across the alkene. NBS keeps Br2 too dilute for that.",
+        why: "That is addition of Br₂ across the alkene. NBS keeps Br₂ too dilute for that.",
       },
     ],
     explanation: "The six methyl H are allylic and equivalent. The radical's two ends are equivalent too, so one product forms.",
@@ -456,7 +456,7 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "addition",
         text: "2,3-Dibromobutane",
-        why: "That is Br2 adding across the C=C. NBS keeps Br2 at a trace. Addition needs far more Br2 than that to compete.",
+        why: "That is Br₂ adding across the C=C. NBS keeps Br₂ at a trace. Addition needs far more Br₂ than that to compete.",
       },
     ],
     explanation: "Start from where the H left (C1), then move the radical through the pi bond to C3. Since both ends can take Br, you get 3-bromobut-1-ene from C3 and 1-bromobut-2-ene from C1.",
@@ -481,12 +481,12 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "two",
         text: "Two",
-        why: "Br on the CH2 gives 1-bromo-2,3-dimethylbut-2-ene. Br on the tertiary end, with the C=C shifted, gives 3-bromo-2,3-dimethylbut-1-ene.",
+        why: "Br on the CH₂ gives 1-bromo-2,3-dimethylbut-2-ene. Br on the tertiary end, with the C=C shifted, gives 3-bromo-2,3-dimethylbut-1-ene.",
       },
       {
         id: "one",
         text: "One, since every H is the same",
-        why: "You picked one. One kind of H does give one radical. But that radical has two different ends, a 1° CH2 and a 3° carbon. So Br can land in two places.",
+        why: "You picked one. One kind of H does give one radical. But that radical has two different ends, a 1° CH₂ and a 3° carbon. So Br can land in two places.",
       },
       {
         id: "four",
@@ -494,7 +494,7 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
         why: "The four methyls are equivalent by symmetry. They all lead to the same radical. Count radical ends, not methyl groups.",
       },
     ],
-    explanation: "Equivalent H atoms give one radical. The product count depends on whether its two ends differ. Here one end is a CH2 and the other a 3° carbon, so two products form.",
+    explanation: "Equivalent H atoms give one radical. The product count depends on whether its two ends differ. Here one end is a CH₂ and the other a 3° carbon, so two products form.",
     conditions: `${NBS_CONDITIONS} Constitutional products counted.`,
     provenance: P_NBS,
     visual: structure("tetramethylethylene", "2,3-dimethylbut-2-ene"),
@@ -505,26 +505,26 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
     concept: "resonance_delocalisation",
     levels: [2],
     prompt: "Methylenecyclohexane meets NBS and light. Pick the product made at the shifted end.",
-    brief: "The H comes off a ring CH2 next to the C=C.",
+    brief: "The H comes off a ring CH₂ next to the C=C.",
     correct: "shifted",
     options: [
       {
         id: "direct",
-        text: "Br on the ring, CH2= kept",
+        text: "Br on the ring, CH₂= kept",
         why: "This forms too, as 1-bromo-2-methylenecyclohexane, with Br where the H left. The question asks for the other end of the radical.",
       },
       {
         id: "vinyl",
-        text: "Br on the =CH2 carbon",
-        why: "That would mean breaking a vinylic C-H on the =CH2. You reach the shifted end by moving the radical, not by pulling off a vinylic H.",
+        text: "Br on the =CH₂ carbon",
+        why: "That would mean breaking a vinylic C-H on the =CH₂. You reach the shifted end by moving the radical, not by pulling off a vinylic H.",
       },
       {
         id: "shifted",
         text: "1-(Bromomethyl)cyclohexene",
-        why: "The radical moves to the exocyclic CH2 while the C=C moves into the ring. Br on that CH2 gives 1-(bromomethyl)cyclohexene.",
+        why: "The radical moves to the exocyclic CH₂ while the C=C moves into the ring. Br on that CH₂ gives 1-(bromomethyl)cyclohexene.",
       },
     ],
-    explanation: "Move the radical through the pi bond, from the ring carbon to the CH2 outside the ring. The C=C shifts into the ring. That end takes Br to give 1-(bromomethyl)cyclohexene.",
+    explanation: "Move the radical through the pi bond, from the ring carbon to the CH₂ outside the ring. The C=C shifts into the ring. That end takes Br to give 1-(bromomethyl)cyclohexene.",
     conditions: NBS_CONDITIONS,
     provenance: P_NBS,
     visual: scheme("methylenecyclohexane", "methylenecyclohexane", "NBS", "light, CCl_4"),
@@ -544,21 +544,21 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
     options: [
       {
         id: "ring",
-        text: "Only the two ring CH2 carbons",
-        why: "Both ring carbons are allylic, but so is the methyl, an sp3 carbon bonded to a C=C carbon. Missing it misses a product family.",
+        text: "Only the two ring CH₂ carbons",
+        why: "Both ring carbons are allylic, but so is the methyl, an sp³ carbon bonded to a C=C carbon. Missing it misses a product family.",
       },
       {
         id: "vinyl",
         text: "The two C=C carbons",
-        why: "These are the vinylic carbons. Allylic means one bond away from the C=C, on an sp3 carbon.",
+        why: "These are the vinylic carbons. Allylic means one bond away from the C=C, on an sp³ carbon.",
       },
       {
         id: "all",
-        text: "The methyl and both ring CH2 carbons",
-        why: "Each sp3 carbon bonded to C1 or C2 is allylic. That covers the methyl, C3 and C6. With three different allylic sets, this alkene gives a mixture.",
+        text: "The methyl and both ring CH₂ carbons",
+        why: "Each sp³ carbon bonded to C1 or C2 is allylic. That covers the methyl, C3 and C6. With three different allylic sets, this alkene gives a mixture.",
       },
     ],
-    explanation: "An allylic carbon is any sp3 carbon bonded to a C=C carbon, ring or chain. 1-Methylcyclohexene has three such sets (the methyl, C3, C6), so it gives a mixture.",
+    explanation: "An allylic carbon is any sp³ carbon bonded to a C=C carbon, ring or chain. 1-Methylcyclohexene has three such sets (the methyl, C3, C6), so it gives a mixture.",
     provenance: P_NBS,
     visual: structure("methylcyclohexene1", "1-methylcyclohexene"),
     tiles: tiles({
@@ -578,20 +578,20 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "nbs",
         text: "NBS itself",
-        why: "You picked NBS. It does not touch the alkene's C-H. Its job is to turn HBr into Br2 a little at a time.",
+        why: "You picked NBS. It does not touch the alkene's C-H. Its job is to turn HBr into Br₂ a little at a time.",
       },
       {
         id: "br-cat",
-        text: "Br+, carved off NBS",
-        why: "As an electrophile, Br+ would attack the pi bond. That is the ionic addition NBS is there to avoid. What pulls the C-H off is a radical.",
+        text: "Br⁺, carved off NBS",
+        why: "As an electrophile, Br⁺ would attack the pi bond. That is the ionic addition NBS is there to avoid. What pulls the C-H off is a radical.",
       },
       {
         id: "br-rad",
         text: "A bromine radical, Br•",
-        why: "Br• takes the allylic H, which gives HBr and the allylic radical. That radical then takes Br from Br2. That makes the product and a new Br•.",
+        why: "Br• takes the allylic H, which gives HBr and the allylic radical. That radical then takes Br from Br₂. That makes the product and a new Br•.",
       },
     ],
-    explanation: "In propagation, Br• removes the allylic H. HBr meets NBS to make a little Br2. The allylic radical takes Br from Br2, which makes the product and a new Br•, so the chain keeps going.",
+    explanation: "In propagation, Br• removes the allylic H. HBr meets NBS to make a little Br₂. The allylic radical takes Br from Br₂, which makes the product and a new Br•, so the chain keeps going.",
     conditions: NBS_CONDITIONS,
     provenance: P_NBS,
     visual: structure("nbs", "NBS, N-bromosuccinimide"),
@@ -607,20 +607,20 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       {
         id: "trap",
         text: "It traps the allylic radical directly",
-        why: "The radical takes its Br from Br2. NBS only keeps that Br2 topped up at a trace.",
+        why: "The radical takes its Br from Br₂. NBS only keeps that Br₂ topped up at a trace.",
       },
       {
         id: "hbr",
-        text: "It turns HBr into a trace of Br2",
-        why: "Each HBr made in the chain reacts with NBS to give one Br2. Br2 is there but stays dilute, too dilute for addition to keep up.",
+        text: "It turns HBr into a trace of Br₂",
+        why: "Each HBr made in the chain reacts with NBS to give one Br₂. Br₂ is there but stays dilute, too dilute for addition to keep up.",
       },
       {
         id: "start",
         text: "It only starts the chain",
-        why: "You picked starting the chain. That is the initiator's job, light or peroxide. NBS has to be there for every turn of the chain, because it supplies the Br2.",
+        why: "You picked starting the chain. That is the initiator's job, light or peroxide. NBS has to be there for every turn of the chain, because it supplies the Br₂.",
       },
     ],
-    explanation: "NBS is the Br2 store. It uses up the HBr each cycle makes and releases Br2 one molecule at a time. So addition across the C=C does not get enough Br2.",
+    explanation: "NBS is the Br₂ store. It uses up the HBr each cycle makes and releases Br₂ one molecule at a time. So addition across the C=C does not get enough Br₂.",
     conditions: NBS_CONDITIONS,
     provenance: P_NBS,
     visual: structure("nbs", "NBS, N-bromosuccinimide"),
@@ -635,8 +635,8 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
     options: [
       {
         id: "br2",
-        text: "Br2 in CCl4, in the dark",
-        why: "You picked a full equivalent of Br2. It adds across the C=C to give trans-1,2-dibromocyclohexane. No alkene is left.",
+        text: "Br₂ in CCl₄, in the dark",
+        why: "You picked a full equivalent of Br₂. It adds across the C=C to give trans-1,2-dibromocyclohexane. No alkene is left.",
       },
       {
         id: "hbr",
@@ -645,16 +645,16 @@ const U1_NBS_PRACTICE: readonly Spec[] = [
       },
       {
         id: "nbs",
-        text: "NBS with light, in CCl4",
-        why: "NBS keeps Br2 at a trace while light starts the radical chain. Br takes the allylic H's place, and the C=C is left standing.",
+        text: "NBS with light, in CCl₄",
+        why: "NBS keeps Br₂ at a trace while light starts the radical chain. Br takes the allylic H's place, and the C=C is left standing.",
       },
       {
         id: "febr3",
-        text: "Br2 with FeBr3",
-        why: "Br2 with FeBr3 brominates an aromatic ring. Since cyclohexene is not aromatic, the Br2 adds across its C=C instead.",
+        text: "Br₂ with FeBr₃",
+        why: "Br₂ with FeBr₃ brominates an aromatic ring. Since cyclohexene is not aromatic, the Br₂ adds across its C=C instead.",
       },
     ],
-    explanation: "Allylic bromination keeps the C=C and swaps an allylic H for Br. Only NBS with an initiator does that, because only it holds Br2 low enough. Every other bromine reagent here adds across the C=C.",
+    explanation: "Allylic bromination keeps the C=C and swaps an allylic H for Br. Only NBS with an initiator does that, because only it holds Br₂ low enough. Every other bromine reagent here adds across the C=C.",
     conditions: "One equivalent of each reagent set, room temperature.",
     provenance: P_NBS,
     visual: {
@@ -690,7 +690,7 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "ethene",
         text: "Ethene",
-        why: "Ethene has a C=C but no sp3 carbon beside it, so it has no allylic H. Its vinylic C-H bonds are strong.",
+        why: "Ethene has a C=C but no sp³ carbon beside it, so it has no allylic H. Its vinylic C-H bonds are strong.",
       },
     ],
     explanation: "NBS needs an allylic H, because the chain runs through the shared allylic radical. Of these, only cyclohexene has one.",
@@ -753,11 +753,11 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "dibromide",
         text: "Only the 1,2-dibromide forms",
-        why: "Addition needs a high Br2 concentration. Swapping the initiator does not change how much Br2 NBS lets exist.",
+        why: "Addition needs a high Br₂ concentration. Swapping the initiator does not change how much Br₂ NBS lets exist.",
       },
     ],
     explanation: "The initiator only makes the first radicals. So swapping light for peroxide leaves the chain and the products the same.",
-    conditions: "NBS, ROOR, CCl4, compared with NBS, light, CCl4.",
+    conditions: "NBS, ROOR, CCl₄, compared with NBS, light, CCl₄.",
     provenance: P_NBS,
     visual: scheme("hex1ene", "hex-1-ene", "NBS", "ROOR, CCl_4"),
   },
@@ -782,7 +782,7 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "addition",
         text: "1,2-Dibromobutane",
-        why: "That is Br2 addition across the C=C. NBS keeps Br2 too dilute for it.",
+        why: "That is Br₂ addition across the C=C. NBS keeps Br₂ too dilute for it.",
       },
     ],
     explanation: "Both ends of the allylic radical take Br. The shifted end of the but-1-ene radical is C1, which is why 1-bromobut-2-ene forms.",
@@ -806,17 +806,17 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "tertiary",
         text: "Br on the tertiary carbon",
-        why: "Here the radical moved to the tertiary carbon and the C=C moved out to the CH2. That is the shifted product. The H left from a methyl.",
+        why: "Here the radical moved to the tertiary carbon and the C=C moved out to the CH₂. That is the shifted product. The H left from a methyl.",
       },
       {
         id: "dibromide",
         text: "Br on both alkene carbons",
-        why: "That is Br2 addition across the C=C. NBS suppresses it by keeping Br2 dilute.",
+        why: "That is Br₂ addition across the C=C. NBS suppresses it by keeping Br₂ dilute.",
       },
       {
         id: "primary",
-        text: "Br on a former methyl CH2",
-        why: "A methyl H leaves, and the direct product has Br on that CH2 with the C=C where it was. That is 1-bromo-2,3-dimethylbut-2-ene.",
+        text: "Br on a former methyl CH₂",
+        why: "A methyl H leaves, and the direct product has Br on that CH₂ with the C=C where it was. That is 1-bromo-2,3-dimethylbut-2-ene.",
       },
     ],
     explanation: "Track the carbon that lost the H, because Br there gives the direct product. Br at the far end of the radical, with the C=C shifted, gives the other.",
@@ -834,28 +834,28 @@ const U1_QUIZ_C: readonly Spec[] = [
     node: "u1-quiz-c",
     concept: "resonance_delocalisation",
     levels: QUIZ,
-    prompt: "Cyclohexene gets a full equivalent of Br2 and light. Pick the main product.",
-    brief: "There is no NBS this time. The Br2 is all there from the start.",
+    prompt: "Cyclohexene gets a full equivalent of Br₂ and light. Pick the main product.",
+    brief: "There is no NBS this time. The Br₂ is all there from the start.",
     correct: "addition",
     options: [
       {
         id: "addition",
         text: "1,2-Dibromocyclohexane",
-        why: "A high Br2 concentration adds across the C=C faster than the radical chain substitutes. That is the reason NBS exists.",
+        why: "A high Br₂ concentration adds across the C=C faster than the radical chain substitutes. That is the reason NBS exists.",
       },
       {
         id: "allylic",
         text: "3-Bromocyclohexene",
-        why: "Light alone does not make this selective. With Br2 concentrated, ionic addition across the C=C is fast enough to take over. Keeping Br2 at a trace is what NBS adds.",
+        why: "Light alone does not make this selective. With Br₂ concentrated, ionic addition across the C=C is fast enough to take over. Keeping Br₂ at a trace is what NBS adds.",
       },
       {
         id: "sub",
         text: "Bromocyclohexane",
-        why: "Bromocyclohexane would need H and Br added across the C=C. That is a job for HBr. Br2 adds two Br atoms.",
+        why: "Bromocyclohexane would need H and Br added across the C=C. That is a job for HBr. Br₂ adds two Br atoms.",
       },
     ],
-    explanation: "NBS picks the allylic position by keeping Br2 dilute. With Br2 concentrated, addition across the alkene outruns the radical chain.",
-    conditions: "Br2 (one equivalent, concentrated), light, CCl4. No NBS.",
+    explanation: "NBS picks the allylic position by keeping Br₂ dilute. With Br₂ concentrated, addition across the alkene outruns the radical chain.",
+    conditions: "Br₂ (one equivalent, concentrated), light, CCl₄. No NBS.",
     provenance: P_NBS,
     visual: scheme("cyclohexene", "cyclohexene", "Br_2 (1 equiv)", "light, CCl_4"),
     tiles: tiles({
@@ -874,8 +874,8 @@ const U1_QUIZ_C: readonly Spec[] = [
     options: [
       {
         id: "sp2",
-        text: "The allylic carbon is sp2",
-        why: "The allylic carbon is sp3. The C=C carbons beside it are the sp2 ones, whose C-H bonds are stronger.",
+        text: "The allylic carbon is sp²",
+        why: "The allylic carbon is sp³. The C=C carbons beside it are the sp² ones, whose C-H bonds are stronger.",
       },
       {
         id: "shared",
@@ -902,13 +902,13 @@ const U1_QUIZ_C: readonly Spec[] = [
     options: [
       {
         id: "br2",
-        text: "Br2",
-        why: "The allylic radical takes one Br from Br2. That gives the product plus a new Br• that carries the chain on.",
+        text: "Br₂",
+        why: "The allylic radical takes one Br from Br₂. That gives the product plus a new Br• that carries the chain on.",
       },
       {
         id: "nbs",
         text: "NBS, directly",
-        why: "NBS supplies the Br2, but the radical reacts with Br2 itself. NBS's part is converting HBr into that Br2.",
+        why: "NBS supplies the Br₂, but the radical reacts with Br₂ itself. NBS's part is converting HBr into that Br₂.",
       },
       {
         id: "hbr",
@@ -916,7 +916,7 @@ const U1_QUIZ_C: readonly Spec[] = [
         why: "You picked HBr. A radical meeting HBr would take the H and undo the first step. HBr is a by-product here, and NBS uses it up.",
       },
     ],
-    explanation: "In the chain, Br• takes an H, HBr with NBS gives Br2, and the allylic radical takes Br from Br2. That releases a new Br•, so the cycle can start again.",
+    explanation: "In the chain, Br• takes an H, HBr with NBS gives Br₂, and the allylic radical takes Br from Br₂. That releases a new Br•, so the cycle can start again.",
     conditions: NBS_CONDITIONS,
     provenance: P_NBS,
     visual: structure("nbs", "NBS, N-bromosuccinimide"),
@@ -932,12 +932,12 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "two",
         text: "Two",
-        why: "1-Bromo-2-methylenecyclohexane forms at the ring end, 1-(bromomethyl)cyclohexene at the CH2 end.",
+        why: "1-Bromo-2-methylenecyclohexane forms at the ring end, 1-(bromomethyl)cyclohexene at the CH₂ end.",
       },
       {
         id: "one",
         text: "One",
-        why: "One kind of allylic H gives one radical, but its two ends differ. Since one is a ring carbon and the other the outside CH2, each end gives its own product.",
+        why: "One kind of allylic H gives one radical, but its two ends differ. Since one is a ring carbon and the other the outside CH₂, each end gives its own product.",
       },
       {
         id: "four",
@@ -945,7 +945,7 @@ const U1_QUIZ_C: readonly Spec[] = [
         why: "Symmetry makes the four allylic H on C2 and C6 equivalent. All four give the same radical. Count radical ends, not hydrogens.",
       },
     ],
-    explanation: "C2 and C6 are equivalent, so they give one radical. Its ring end differs from its CH2 end, which makes two products.",
+    explanation: "C2 and C6 are equivalent, so they give one radical. Its ring end differs from its CH₂ end, which makes two products.",
     conditions: `${NBS_CONDITIONS} Constitutional products counted.`,
     provenance: P_NBS,
     visual: structure("methylenecyclohexane", "methylenecyclohexane"),
@@ -961,7 +961,7 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "two",
         text: "Two, direct and shifted",
-        why: "Drawing both is right. Here both ends of the radical are CH2 groups on the same central carbon. The two drawings are one molecule.",
+        why: "Drawing both is right. Here both ends of the radical are CH₂ groups on the same central carbon. The two drawings are one molecule.",
       },
       {
         id: "one",
@@ -1289,7 +1289,7 @@ const U1_MO: readonly Spec[] = [
       {
         id: "isolated",
         text: "Penta-1,4-diene",
-        why: "A CH2 sits between its two C=C and stops them conjugating. Each absorbs like a lone alkene.",
+        why: "A CH₂ sits between its two C=C and stops them conjugating. Each absorbs like a lone alkene.",
       },
       {
         id: "mono",
@@ -1297,7 +1297,7 @@ const U1_MO: readonly Spec[] = [
         why: "One C=C has the large ethene-like gap. It absorbs at the shortest wavelength of the three.",
       },
     ],
-    explanation: "Counting C=C is not enough, since they must be conjugated. An sp3 carbon between two C=C breaks the pi system into two ethene-like pieces.",
+    explanation: "Counting C=C is not enough, since they must be conjugated. An sp³ carbon between two C=C breaks the pi system into two ethene-like pieces.",
     provenance: P_MO,
     visual: structure("penta14diene", "penta-1,4-diene"),
     tiles: tiles({
@@ -1506,13 +1506,13 @@ const U1_DIENES: readonly Spec[] = [
     node: "u1-dienes",
     concept: "diels_alder_geometry",
     levels: ONE,
-    prompt: "This locked s-trans diene carries an OCH3 donor. Pick the outcome with maleic anhydride.",
+    prompt: "This locked s-trans diene carries an OCH₃ donor. Pick the outcome with maleic anhydride.",
     correct: "none",
     options: [
       {
         id: "faster",
-        text: "It reacts because OCH3 raises the HOMO",
-        why: "OCH3 does raise the HOMO, and on a diene that can reach s-cis it would help. Here the ends still point apart. No donor can change that.",
+        text: "It reacts because OCH₃ raises the HOMO",
+        why: "OCH₃ does raise the HOMO, and on a diene that can reach s-cis it would help. Here the ends still point apart. No donor can change that.",
       },
       {
         id: "phile",
@@ -1561,7 +1561,7 @@ const U1_DIENOPHILES: readonly Spec[] = [
         why: "Two C=O groups withdraw from the C=C by resonance. That lowers its LUMO toward the diene's HOMO. A smaller gap is a faster reaction.",
       },
     ],
-    explanation: "Withdrawing groups (C=O, CN, NO2) on the dienophile lower its LUMO. That brings it closer to the diene's HOMO and speeds the reaction. A donor on the dienophile slows it.",
+    explanation: "Withdrawing groups (C=O, CN, NO₂) on the dienophile lower its LUMO. That brings it closer to the diene's HOMO and speeds the reaction. A donor on the dienophile slows it.",
     conditions: "The diene and temperature are the same for all three.",
     provenance: P_DA,
     visual: structure("butadiene", "buta-1,3-diene"),
@@ -1619,7 +1619,7 @@ const U1_DIENOPHILES: readonly Spec[] = [
       },
       {
         id: "poor",
-        text: "Poor dienophile because OCH3 donates in",
+        text: "Poor dienophile because OCH₃ donates in",
         why: "The lone pair raises the C=C's LUMO and widens the gap to butadiene's HOMO. It is slower than ethene in a normal-demand reaction.",
       },
     ],
@@ -1645,12 +1645,12 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "right",
         text: "Cyclohex-3-ene-1-carbaldehyde",
-        why: "The CHO carbon is a former dienophile carbon, now sp3. The C=C sits across the ring from it, where the diene's C2-C3 single bond was.",
+        why: "The CHO carbon is a former dienophile carbon, now sp³. The C=C sits across the ring from it, where the diene's C2-C3 single bond was.",
       },
       {
         id: "conj",
         text: "C=C includes the CHO carbon",
-        why: "You kept the C=C where the dienophile's was, next to CHO. In the real product those two carbons become sp3. The new C=C sits across the ring, at the diene's old C2-C3.",
+        why: "You kept the C=C where the dienophile's was, next to CHO. In the real product those two carbons become sp³. The new C=C sits across the ring, at the diene's old C2-C3.",
       },
       {
         id: "wrongene",
@@ -1686,12 +1686,12 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "keepene",
         text: "C=C kept between the C=O carbons",
-        why: "The dienophile's C=C is the bond that reacts. Its two carbons each gain a new sigma bond. Both become sp3, which leaves no C=C there.",
+        why: "The dienophile's C=C is the bond that reacts. Its two carbons each gain a new sigma bond. Both become sp³, which leaves no C=C there.",
       },
       {
         id: "right",
         text: "C=C across the six-ring",
-        why: "The two anhydride carbons are now sp3 ring-fusion carbons. The new C=C sits across the six-ring, at the diene's old C2-C3.",
+        why: "The two anhydride carbons are now sp³ ring-fusion carbons. The new C=C sits across the six-ring, at the diene's old C2-C3.",
       },
       {
         id: "bridged",
@@ -1699,7 +1699,7 @@ const U1_DA_PREDICT: readonly Spec[] = [
         why: "Butadiene is open-chain, and a bridged product needs a cyclic diene. What it gives is a six-ring fused to the anhydride ring.",
       },
     ],
-    explanation: "The dienophile's C=C becomes the two new sp3 carbons. The ring's one C=C sits across from them, at the diene's old C2-C3. The product is fused: two rings that share one bond. Bridged means the rings share three or more atoms, which needs a cyclic diene.",
+    explanation: "The dienophile's C=C becomes the two new sp³ carbons. The ring's one C=C sits across from them, at the diene's old C2-C3. The product is fused: two rings that share one bond. Bridged means the rings share three or more atoms, which needs a cyclic diene.",
     conditions: "Heat.",
     provenance: P_DA,
     visual: pair("butadiene", "buta-1,3-diene", "maleicanhydride", "maleic anhydride"),
@@ -1730,10 +1730,10 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "right",
         text: "Methyls on the ring C=C",
-        why: "The methyl-bearing C2 and C3 become the ring C=C. The CN sits on a former dienophile carbon, now sp3.",
+        why: "The methyl-bearing C2 and C3 become the ring C=C. The CN sits on a former dienophile carbon, now sp³.",
       },
     ],
-    explanation: "Groups on diene C2 and C3 end up on the new ring C=C, since those two carbons become it. Groups on the dienophile end up on the sp3 carbons across from it.",
+    explanation: "Groups on diene C2 and C3 end up on the new ring C=C, since those two carbons become it. Groups on the dienophile end up on the sp³ carbons across from it.",
     conditions: "Heat.",
     provenance: P_DA,
     visual: pair("dimethylbutadiene", "2,3-dimethylbutadiene", "acrylonitrile", "acrylonitrile"),
@@ -1765,7 +1765,7 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "conj",
         text: "Cyclohexa-1,3-diene",
-        why: "You put the two C=C side by side. One is at the old diene C2-C3, the other at the old alkyne carbons. An sp3 carbon sits between them on each side.",
+        why: "You put the two C=C side by side. One is at the old diene C2-C3, the other at the old alkyne carbons. An sp³ carbon sits between them on each side.",
       },
     ],
     explanation: "An alkyne dienophile keeps one pi bond. So the product has two C=C, 1,4 to each other. One comes from the diene and one from the alkyne.",
@@ -1817,7 +1817,7 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "right",
         text: "Butadiene plus acrylonitrile",
-        why: "Cut the two sigma bonds across from the C=C. Butadiene with CH2=CH-CN comes back. Run those forward and you get this ring.",
+        why: "Cut the two sigma bonds across from the C=C. Butadiene with CH₂=CH-CN comes back. Run those forward and you get this ring.",
       },
       {
         id: "cndiene",
@@ -1827,10 +1827,10 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "cyano2",
         text: "2-Cyanobutadiene plus ethene",
-        why: "Run it forward. A CN on diene C2 lands on the new C=C. The target's CN sits on an sp3 carbon.",
+        why: "Run it forward. A CN on diene C2 lands on the new C=C. The target's CN sits on an sp³ carbon.",
       },
     ],
-    explanation: "Find the C=C, then cut the two sigma bonds across from it, since those are the bonds the reaction made. The substituent on an sp3 carbon came from the dienophile.",
+    explanation: "Find the C=C, then cut the two sigma bonds across from it, since those are the bonds the reaction made. The substituent on an sp³ carbon came from the dienophile.",
     provenance: P_RETRO,
     visual: structure("cyclohexenecarbonitrile", "the target"),
     tiles: tiles({
@@ -1853,13 +1853,13 @@ const U1_DA_PREDICT: readonly Spec[] = [
     options: [
       {
         id: "c1",
-        text: "C1, the carbon carrying the OCH3",
+        text: "C1, the carbon carrying the OCH₃",
         why: "C1 cannot end up holding the extra electrons, because the push starts there and its pi pair moves away.",
       },
       {
         id: "c4",
         text: "C4, the far end of the diene",
-        why: "O makes a double bond to C1 while the C1=C2 pair slides to C2-C3. That pushes the C3=C4 pair onto C4. The same Orgo I resonance that makes OCH3 a donor puts δ− on C4.",
+        why: "O makes a double bond to C1 while the C1=C2 pair slides to C2-C3. That pushes the C3=C4 pair onto C4. The same Orgo I resonance that makes OCH₃ a donor puts δ− on C4.",
       },
       {
         id: "none",
@@ -1886,8 +1886,8 @@ const U1_DA_PREDICT: readonly Spec[] = [
     options: [
       {
         id: "ch2",
-        text: "The CH2 end, furthest from the C=O",
-        why: "O takes the C=O pair and the C=C pair slides over to make C=C-O−. The plus charge is left on the CH2. The same resonance that makes C=O a withdrawing group puts δ+ there.",
+        text: "The CH₂ end, furthest from the C=O",
+        why: "O takes the C=O pair and the C=C pair slides over to make C=C-O−. The plus charge is left on the CH₂. The same resonance that makes C=O a withdrawing group puts δ+ there.",
       },
       {
         id: "ch",
@@ -1897,10 +1897,10 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "both",
         text: "Both C=C carbons equally",
-        why: "Only one end loses its share when the pair slides toward the oxygen. Drawing the contributor shows the plus on the CH2 alone.",
+        why: "Only one end loses its share when the pair slides toward the oxygen. Drawing the contributor shows the plus on the CH₂ alone.",
       },
     ],
-    explanation: "A withdrawing group on the dienophile pulls the C=C pair toward itself, which leaves δ+ on the far CH2. That CH2 bonds to the diene's δ− end, because opposite partial charges attract.",
+    explanation: "A withdrawing group on the dienophile pulls the C=C pair toward itself, which leaves δ+ on the far CH₂. That CH₂ bonds to the diene's δ− end, because opposite partial charges attract.",
     conditions: "Heat, one equivalent each.",
     provenance: P_REGIO,
     visual: structure("acrolein", "propenal"),
@@ -1917,20 +1917,20 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "ortho",
         text: "1,2 on the ring (ortho)",
-        why: "The CH3 on C1 donates a little, enough to put δ− on diene C4. The C=O pulls, so δ+ sits on the CH2 end of propenal. Join δ− to δ+ to put CHO next to CH3. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
+        why: "The CH₃ on C1 donates a little, enough to put δ− on diene C4. The C=O pulls, so δ+ sits on the CH₂ end of propenal. Join δ− to δ+ to put CHO next to CH₃. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
       },
       {
         id: "meta",
         text: "1,3 on the ring (meta)",
-        why: "You joined the diene's δ− end, C4, to the CHO carbon instead of the δ+ CH2. That gives the minor product. It puts CHO one carbon further from CH3.",
+        why: "You joined the diene's δ− end, C4, to the CHO carbon instead of the δ+ CH₂. That gives the minor product. It puts CHO one carbon further from CH₃.",
       },
       {
         id: "para",
         text: "1,4 on the ring (para)",
-        why: "You picked para. A C1 group stays on an sp3 carbon next to the C=C. So the CHO ends up only one or two carbons from it. Para needs a group on C2.",
+        why: "You picked para. A C1 group stays on an sp³ carbon next to the C=C. So the CHO ends up only one or two carbons from it. Para needs a group on C2.",
       },
     ],
-    explanation: "Join the diene's δ− end to the dienophile's δ+ end. A 1-substituted diene puts δ− on C4. The dienophile's CH2 bonds there, so its group lands next to C1: the 1,2 product. A 2-substituted diene puts δ− on C1 and gives the 1,4 product. Chemists call these ortho and para, nicknames from benzene.",
+    explanation: "Join the diene's δ− end to the dienophile's δ+ end. A 1-substituted diene puts δ− on C4. The dienophile's CH₂ bonds there, so its group lands next to C1: the 1,2 product. A 2-substituted diene puts δ− on C1 and gives the 1,4 product. Chemists call these ortho and para, nicknames from benzene.",
     conditions: "Heat, one equivalent each.",
     provenance: P_REGIO,
     visual: pair("piperylene", "(E)-penta-1,3-diene", "acrolein", "propenal"),
@@ -1952,12 +1952,12 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "para",
         text: "1,4 on the ring (para)",
-        why: "A little donation from the CH3 on C2 puts δ− on C1. The ester puts δ+ on the acrylate CH2. Joined, they leave the ester 1,4 to the methyl. In orbital terms, C1 carries the biggest HOMO lobe.",
+        why: "A little donation from the CH₃ on C2 puts δ− on C1. The ester puts δ+ on the acrylate CH₂. Joined, they leave the ester 1,4 to the methyl. In orbital terms, C1 carries the biggest HOMO lobe.",
       },
       {
         id: "meta",
         text: "1,3 on the ring (meta)",
-        why: "This forms, as the minor isomer. It joins the δ− end of the diene to the ester carbon instead of to the δ+ CH2.",
+        why: "This forms, as the minor isomer. It joins the δ− end of the diene to the ester carbon instead of to the δ+ CH₂.",
       },
       {
         id: "ortho",
@@ -1965,7 +1965,7 @@ const U1_DA_PREDICT: readonly Spec[] = [
         why: "You picked ortho. That needs the group on the diene's end carbon. Isoprene's methyl is on C2, so it ends up on the ring C=C, away from the ester.",
       },
     ],
-    explanation: "A 2-substituted diene puts δ− on C1, which bonds to the dienophile's δ+ CH2. That gives the 1,4 product on the ring (para). A 1-substituted one gives 1,2 (ortho).",
+    explanation: "A 2-substituted diene puts δ− on C1, which bonds to the dienophile's δ+ CH₂. That gives the 1,4 product on the ring (para). A 1-substituted one gives 1,2 (ortho).",
     conditions: "Heat, one equivalent each.",
     provenance: P_REGIO,
     visual: pair("isoprene", "isoprene", "methylacrylate", "methyl acrylate"),
@@ -1986,20 +1986,20 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "para",
         text: "1,4 on the ring (para)",
-        why: "The OCH3 is on an end carbon. That carbon becomes sp3 next to the C=C. From there the CN can be only one or two carbons away.",
+        why: "The OCH₃ is on an end carbon. That carbon becomes sp³ next to the C=C. From there the CN can be only one or two carbons away.",
       },
       {
         id: "meta",
         text: "1,3 on the ring (meta)",
-        why: "Look at which ends joined. The δ− end of the diene, C4, went to the CN carbon instead of the δ+ CH2. That gives the minor isomer.",
+        why: "Look at which ends joined. The δ− end of the diene, C4, went to the CN carbon instead of the δ+ CH₂. That gives the minor isomer.",
       },
       {
         id: "ortho",
         text: "1,2 on the ring (ortho)",
-        why: "The O lone pair pushes in and puts δ− on C4. The CN pulls and leaves δ+ on the acrylonitrile CH2. Join them to bring OCH3 next to CN. In orbital terms, C4 has the biggest HOMO lobe.",
+        why: "The O lone pair pushes in and puts δ− on C4. The CN pulls and leaves δ+ on the acrylonitrile CH₂. Join them to bring OCH₃ next to CN. In orbital terms, C4 has the biggest HOMO lobe.",
       },
     ],
-    explanation: "A donor on diene C1 puts δ− on C4, and a withdrawing group puts δ+ on the dienophile's CH2. Since δ− bonds to δ+, they give the 1,2 product on the ring (ortho).",
+    explanation: "A donor on diene C1 puts δ− on C4, and a withdrawing group puts δ+ on the dienophile's CH₂. Since δ− bonds to δ+, they give the 1,2 product on the ring (ortho).",
     conditions: "Heat, one equivalent each.",
     provenance: P_REGIO,
     visual: pair("methoxybutadiene1", "1-methoxybutadiene", "acrylonitrile", "acrylonitrile"),
@@ -2020,20 +2020,20 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "ortho",
         text: "1,2 on the ring (ortho)",
-        why: "The OCH3 is on C2. C2 becomes a ring C=C carbon, while the CN goes on an sp3 carbon. Ortho, on adjacent carbons, is not available here.",
+        why: "The OCH₃ is on C2. C2 becomes a ring C=C carbon, while the CN goes on an sp³ carbon. Ortho, on adjacent carbons, is not available here.",
       },
       {
         id: "para",
         text: "1,4 on the ring (para)",
-        why: "The O lone pair on C2 pushes in and puts δ− on C1. When C1 bonds to the δ+ CH2 of acrylonitrile, CN ends up 1,4 to the OCH3.",
+        why: "The O lone pair on C2 pushes in and puts δ− on C1. When C1 bonds to the δ+ CH₂ of acrylonitrile, CN ends up 1,4 to the OCH₃.",
       },
       {
         id: "meta",
         text: "1,3 on the ring (meta)",
-        why: "This pairing puts the δ− end of the diene on the CN carbon. The δ− end should bond to the δ+ CH2, so this one is only the minor regioisomer.",
+        why: "This pairing puts the δ− end of the diene on the CN carbon. The δ− end should bond to the δ+ CH₂, so this one is only the minor regioisomer.",
       },
     ],
-    explanation: "A donor on C2 of the diene puts δ− on C1. C1 bonds to the δ+ CH2, so the product is 1,4 on the ring (para). The OCH3 ends up on the ring C=C.",
+    explanation: "A donor on C2 of the diene puts δ− on C1. C1 bonds to the δ+ CH₂, so the product is 1,4 on the ring (para). The OCH₃ ends up on the ring C=C.",
     conditions: "Heat, one equivalent each.",
     provenance: P_REGIO,
     visual: pair("methoxybutadiene2", "2-methoxybutadiene", "acrylonitrile", "acrylonitrile"),
@@ -2054,12 +2054,12 @@ const U1_DA_PREDICT: readonly Spec[] = [
       {
         id: "pip",
         text: "(E)-Penta-1,3-diene plus acrylonitrile",
-        why: "Run it forward. A methyl on diene C1 stays on an sp3 carbon. The target's methyl is on the ring C=C. It came from C2 of the diene.",
+        why: "Run it forward. A methyl on diene C1 stays on an sp³ carbon. The target's methyl is on the ring C=C. It came from C2 of the diene.",
       },
       {
         id: "meth",
         text: "Butadiene plus methacrylonitrile",
-        why: "Run it forward. Here CH3 and CN both come from the dienophile, on the same sp3 carbon. The target has them 1,4 apart.",
+        why: "Run it forward. Here CH₃ and CN both come from the dienophile, on the same sp³ carbon. The target has them 1,4 apart.",
       },
       {
         id: "iso",
@@ -2067,7 +2067,7 @@ const U1_DA_PREDICT: readonly Spec[] = [
         why: "Cutting across from the C=C gives isoprene with acrylonitrile. A 2-substituted diene gives the 1,4 product on the ring (para) as major.",
       },
     ],
-    explanation: "Read each group by where it sits, because every ring carbon has a known origin. On the ring C=C it came from diene C2 or C3. On an sp3 carbon next to the C=C it came from diene C1 or C4. On the other sp3 carbons it came from the dienophile.",
+    explanation: "Read each group by where it sits, because every ring carbon has a known origin. On the ring C=C it came from diene C2 or C3. On an sp³ carbon next to the C=C it came from diene C1 or C4. On the other sp³ carbons it came from the dienophile.",
     provenance: `${P_RETRO} Major isomer: ${P_REGIO}`,
     visual: structure("paraNitrileMe", "the target, 4-methylcyclohex-3-ene-1-carbonitrile"),
     tiles: tiles({
@@ -2082,23 +2082,23 @@ const U1_DA_PREDICT: readonly Spec[] = [
     concept: "ewg_edg_rubric",
     levels: [2],
     prompt: "Pick the starting pair that gives this product as the major isomer.",
-    brief: "The CH3 sits on an sp3 carbon next to the ring C=C.",
+    brief: "The CH₃ sits on an sp³ carbon next to the ring C=C.",
     correct: "pip",
     options: [
       {
         id: "pip",
         text: "(E)-Penta-1,3-diene plus propenal",
-        why: "A CH3 beside the C=C came from diene C1. A 1-substituted diene gives the 1,2 product on the ring (ortho) as major.",
+        why: "A CH₃ beside the C=C came from diene C1. A 1-substituted diene gives the 1,2 product on the ring (ortho) as major.",
       },
       {
         id: "crot",
         text: "Butadiene plus but-2-enal",
-        why: "Run it forward. Groups from the dienophile land on the two carbons across from the C=C. Here the CH3 is next to the C=C.",
+        why: "Run it forward. Groups from the dienophile land on the two carbons across from the C=C. Here the CH₃ is next to the C=C.",
       },
       {
         id: "iso",
         text: "Isoprene plus propenal",
-        why: "Isoprene's methyl ends up on the ring C=C. Here the CH3 is on an sp3 carbon.",
+        why: "Isoprene's methyl ends up on the ring C=C. Here the CH₃ is on an sp³ carbon.",
       },
     ],
     explanation: "The ring C=C marks the diene's old C2-C3. A group on the C=C was on diene C2 or C3. A group beside it was on C1 or C4, and one across from it came from the dienophile.",
@@ -2197,17 +2197,17 @@ const U1_DA_STEREO: readonly Spec[] = [
       {
         id: "fused",
         text: "Two rings sharing one bond",
-        why: "Two rings sharing one bond make a fused bicycle, the kind a cyclic dienophile gives. Here the ring is on the diene, and its CH2 ends up spanning the new six-ring.",
+        why: "Two rings sharing one bond make a fused bicycle, the kind a cyclic dienophile gives. Here the ring is on the diene, and its CH₂ ends up spanning the new six-ring.",
       },
       {
         id: "seven",
         text: "One seven-membered ring",
-        why: "You picked a seven-membered ring. The new ring has six carbons, four from the diene and two from the dienophile. The diene's CH2 sits outside that ring and bridges across it.",
+        why: "You picked a seven-membered ring. The new ring has six carbons, four from the diene and two from the dienophile. The diene's CH₂ sits outside that ring and bridges across it.",
       },
       {
         id: "bridged",
         text: "A bridged bicycle, norbornene",
-        why: "The diene's CH2 links C1 and C4 of the new six-ring. Two rings that share three atoms make a bridged bicycle.",
+        why: "The diene's CH₂ links C1 and C4 of the new six-ring. Two rings that share three atoms make a bridged bicycle.",
       },
     ],
     explanation: "A cyclic diene gives a bridged bicycle, because its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one.",
@@ -2444,21 +2444,21 @@ const U1_DA_3D: readonly Spec[] = [
     options: [
       {
         id: "under",
-        text: "Toward the C=C, away from the CH2",
+        text: "Toward the C=C, away from the CH₂",
         why: "Endo groups point down, under the two-carbon C=C bridge. That is the side the diene's pi system was on as the bonds formed.",
       },
       {
         id: "ch2",
-        text: "Toward the one-carbon CH2 bridge",
-        why: "That is exo. Exo groups sit on the same side as the CH2 bridge.",
+        text: "Toward the one-carbon CH₂ bridge",
+        why: "That is exo. Exo groups sit on the same side as the CH₂ bridge.",
       },
       {
         id: "plane",
         text: "Flat, in the plane of the ring",
-        why: "Because the ring carbons are sp3, each substituent points to one face or the other. Endo and exo name those two faces.",
+        why: "Because the ring carbons are sp³, each substituent points to one face or the other. Endo and exo name those two faces.",
       },
     ],
-    explanation: "In a norbornene, exo is syn to the CH2 bridge, endo is under the C=C bridge. Each label names a face, since every ring substituent points to one face or the other.",
+    explanation: "In a norbornene, exo is syn to the CH₂ bridge, endo is under the C=C bridge. Each label names a face, since every ring substituent points to one face or the other.",
     provenance: P_STEREO,
     visual: structure("norborneneanhydride", "the cyclopentadiene and maleic anhydride adduct"),
   },
@@ -2484,7 +2484,7 @@ const U1_DA_3D: readonly Spec[] = [
       {
         id: "depends",
         text: "Cis if endo, trans if exo",
-        why: "The right-hand drawing is not the exo adduct. Exo also has both ring bonds on one face. Endo and exo describe where the anhydride points relative to the CH2 bridge. Both keep the junction H cis.",
+        why: "The right-hand drawing is not the exo adduct. Exo also has both ring bonds on one face. Endo and exo describe where the anhydride points relative to the CH₂ bridge. Both keep the junction H cis.",
       },
     ],
     explanation: "A cis ring dienophile gives cis junction H in the endo and the exo product. Both bonds form on one face, so the dienophile's cis is kept.",
@@ -2544,7 +2544,7 @@ const U1_DA_3D: readonly Spec[] = [
       {
         id: "fused",
         text: "Fused, the rings share one bond",
-        why: "The dienophile's ring rides along on the bond that becomes two sp3 carbons. The new six-ring shares that one bond with the anhydride ring.",
+        why: "The dienophile's ring rides along on the bond that becomes two sp³ carbons. The new six-ring shares that one bond with the anhydride ring.",
       },
       {
         id: "spiro",
@@ -2568,7 +2568,7 @@ const U1_DA_3D: readonly Spec[] = [
       {
         id: "cp",
         text: "Cyclopentadiene",
-        why: "Its CH2 joins diene C1 and C4. In the product it bridges across the new six-ring.",
+        why: "Its CH₂ joins diene C1 and C4. In the product it bridges across the new six-ring.",
       },
       {
         id: "dimethylene",
@@ -2727,7 +2727,7 @@ const U1_QUIZ_D: readonly Spec[] = [
       },
       {
         id: "lock",
-        text: "OCH3 locks the diene s-cis",
+        text: "OCH₃ locks the diene s-cis",
         why: "Nothing locks it, since the C2-C3 bond still rotates. Shape decides whether a diene can react at all, and the donor decides how fast.",
       },
     ],
@@ -2780,7 +2780,7 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "iso",
         text: "Cyclohexa-1,4-diene",
-        why: "You picked the diene with CH2 groups between its C=C on both sides. Those two C=C are not conjugated, so they absorb like two lone alkenes.",
+        why: "You picked the diene with CH₂ groups between its C=C on both sides. Those two C=C are not conjugated, so they absorb like two lone alkenes.",
       },
       {
         id: "mono",
@@ -2847,12 +2847,12 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "right",
         text: "Methyls on the ring C=C",
-        why: "C2 and C3 carry the methyls into the new C=C. The anhydride sits across the ring on two sp3 carbons.",
+        why: "C2 and C3 carry the methyls into the new C=C. The anhydride sits across the ring on two sp³ carbons.",
       },
       {
         id: "keep",
         text: "C=C kept at the anhydride",
-        why: "The dienophile's C=C is the one that reacts. Its carbons become sp3. No C=C is left there.",
+        why: "The dienophile's C=C is the one that reacts. Its carbons become sp³. No C=C is left there.",
       },
     ],
     explanation: "Diene C2-C3 becomes the ring C=C, so groups there end up on it. The dienophile's C=C becomes the fusion carbons.",
@@ -2876,7 +2876,7 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "chd",
         text: "Cyclohexa-1,3-diene plus acrylonitrile",
-        why: "Run it forward. A two-carbon bridge gives bicyclo[2.2.2]octene. The target's bridge is one CH2.",
+        why: "Run it forward. A two-carbon bridge gives bicyclo[2.2.2]octene. The target's bridge is one CH₂.",
       },
       {
         id: "cpene",
@@ -2886,7 +2886,7 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "cp",
         text: "Cyclopentadiene plus acrylonitrile",
-        why: "Cut across from the C=C. The one-carbon bridge was cyclopentadiene's CH2. The CN came on the dienophile.",
+        why: "Cut across from the C=C. The one-carbon bridge was cyclopentadiene's CH₂. The CN came on the dienophile.",
       },
     ],
     explanation: "In a bridged product, the bridge was the cyclic diene's extra ring atoms. A one-carbon bridge means cyclopentadiene.",
@@ -2914,12 +2914,12 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "meta",
         text: "Ester 1,3 to the methyl",
-        why: "The diene's δ− end landed on the ester carbon here. The major product pairs δ− with δ+ and joins it to the CH2 instead. This one is the minor product.",
+        why: "The diene's δ− end landed on the ester carbon here. The major product pairs δ− with δ+ and joins it to the CH₂ instead. This one is the minor product.",
       },
       {
         id: "ortho",
         text: "Ester 1,2 to the methyl",
-        why: "The methyl on C1 puts δ− on C4. C4 joins the δ+ CH2 of the acrylate. That gives the 1,2 product (ortho).",
+        why: "The methyl on C1 puts δ− on C4. C4 joins the δ+ CH₂ of the acrylate. That gives the 1,2 product (ortho).",
       },
     ],
     explanation: "Join δ− to δ+, since that sets which ends bond. A 1-substituted diene gives the 1,2 product (ortho), and a 2-substituted diene gives 1,4 (para).",
@@ -2943,7 +2943,7 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "meta",
         text: "Ketone 1,3 to the methyl",
-        why: "Isoprene's δ− end joined the ketone carbon instead of the δ+ CH2, so this regioisomer is the minor one.",
+        why: "Isoprene's δ− end joined the ketone carbon instead of the δ+ CH₂, so this regioisomer is the minor one.",
       },
       {
         id: "ortho",
@@ -2953,7 +2953,7 @@ const U1_QUIZ_D: readonly Spec[] = [
       {
         id: "para",
         text: "Ketone 1,4 to the methyl",
-        why: "Isoprene's methyl on C2 puts δ− on C1. C1 then joins the δ+ CH2 of the ketone. That gives the 1,4 product (para).",
+        why: "Isoprene's methyl on C2 puts δ− on C1. C1 then joins the δ+ CH₂ of the ketone. That gives the 1,4 product (para).",
       },
     ],
     explanation: "Isoprene is 2-substituted, so δ− sits on C1 and the product is 1,4 on the ring (para).",
@@ -3011,16 +3011,16 @@ const U1_QUIZ_D: readonly Spec[] = [
       },
       {
         id: "diene",
-        text: "Faster diene, as OCH3 raises its HOMO",
+        text: "Faster diene, as OCH₃ raises its HOMO",
         why: "It is the diene. The donor raises its HOMO toward acrylonitrile's LUMO, so it reacts faster than butadiene.",
       },
       {
         id: "blocked",
-        text: "Slower diene, as OCH3 blocks it",
+        text: "Slower diene, as OCH₃ blocks it",
         why: "You picked blocked. A group on C2 sits outside the s-cis diene, where it does not get in the way. Its donation also helps.",
       },
     ],
-    explanation: "2-Methoxybutadiene is the diene, and a fast one, because its OCH3 donates and raises its HOMO. Ask the role first, then the reason.",
+    explanation: "2-Methoxybutadiene is the diene, and a fast one, because its OCH₃ donates and raises its HOMO. Ask the role first, then the reason.",
     provenance: P_DA,
     visual: pair("methoxybutadiene2", "2-methoxybutadiene", "acrylonitrile", "acrylonitrile"),
   },
@@ -3105,7 +3105,7 @@ const U1_EXAM_D: readonly Spec[] = [
       {
         id: "cp",
         text: "Cyclopentadiene plus maleic anhydride",
-        why: "The one-carbon bridge was cyclopentadiene's CH2. The anhydride ring came on the dienophile.",
+        why: "The one-carbon bridge was cyclopentadiene's CH₂. The anhydride ring came on the dienophile.",
       },
       {
         id: "bd",
@@ -3115,10 +3115,10 @@ const U1_EXAM_D: readonly Spec[] = [
       {
         id: "chd",
         text: "Cyclohexa-1,3-diene plus maleic anhydride",
-        why: "Run it forward and you get a two-carbon bridge, but the target's bridge is one CH2.",
+        why: "Run it forward and you get a two-carbon bridge, but the target's bridge is one CH₂.",
       },
     ],
-    explanation: "Bridge size names the cyclic diene, since the bridge is that diene's extra ring atoms. One CH2 is cyclopentadiene, two is cyclohexa-1,3-diene.",
+    explanation: "Bridge size names the cyclic diene, since the bridge is that diene's extra ring atoms. One CH₂ is cyclopentadiene, two is cyclohexa-1,3-diene.",
     provenance: P_RETRO,
     visual: structure("norborneneanhydride", "the target"),
     tiles: tiles({
@@ -3137,18 +3137,18 @@ const U1_EXAM_D: readonly Spec[] = [
     options: [
       {
         id: "para",
-        text: "Ester 1,4 to the OCH3",
-        why: "A donor on C2 puts δ− on C1. C1 bonds to the δ+ acrylate CH2. That gives the 1,4 product (para).",
+        text: "Ester 1,4 to the OCH₃",
+        why: "A donor on C2 puts δ− on C1. C1 bonds to the δ+ acrylate CH₂. That gives the 1,4 product (para).",
       },
       {
         id: "meta",
-        text: "Ester 1,3 to the OCH3",
-        why: "Close, but you swapped the ends. Joining the δ− end to the ester carbon instead of the δ+ CH2 gives the minor isomer.",
+        text: "Ester 1,3 to the OCH₃",
+        why: "Close, but you swapped the ends. Joining the δ− end to the ester carbon instead of the δ+ CH₂ gives the minor isomer.",
       },
       {
         id: "ortho",
-        text: "Ester 1,2 to the OCH3",
-        why: "Ortho would need the OCH3 on the diene's end carbon. Here it is on C2 and lands on the ring C=C.",
+        text: "Ester 1,2 to the OCH₃",
+        why: "Ortho would need the OCH₃ on the diene's end carbon. Here it is on C2 and lands on the ring C=C.",
       },
     ],
     explanation: "A 2-substituted diene puts δ− on C1, so it gives the 1,4 product on the ring (para).",

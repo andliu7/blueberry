@@ -103,7 +103,7 @@ const DIRECTING: readonly McqBeat[] = Object.freeze([
       {
         id: "meta",
         text: "Meta",
-        why: "Meta is where the withdrawers send an electrophile: groups like NO2, C=O and CN, whose first atom carries a + or a multiple bond to O or N. Methyl is not one of them. It activates the ring and helps the + at ortho and para, so those positions win.",
+        why: "Meta is where the withdrawers send an electrophile: groups like NO₂, C=O and CN, whose first atom carries a + or a multiple bond to O or N. Methyl is not one of them. It activates the ring and helps the + at ortho and para, so those positions win.",
       },
       {
         id: "methyl",
@@ -119,7 +119,7 @@ const DIRECTING: readonly McqBeat[] = Object.freeze([
     conceptIds: ["ewg_edg_rubric", "resonance_delocalisation"],
     levels: [1],
     prompt: "Brominate anisole, then pick the positions the electrophile takes.",
-    brief: "The OCH3 oxygen has a lone pair sitting next to the ring.",
+    brief: "The OCH₃ oxygen has a lone pair sitting next to the ring.",
     diamonds: 5,
     correctOptionId: "op",
     options: [
@@ -137,7 +137,7 @@ const DIRECTING: readonly McqBeat[] = Object.freeze([
       {
         id: "even",
         text: "All positions about evenly",
-        why: "An even spread is what happens with no substituent at all. OCH3 changes the ring, and the arenium cation it stabilizes is far lower in energy at two of the positions than at the third.",
+        why: "An even spread is what happens with no substituent at all. OCH₃ changes the ring, and the arenium cation it stabilizes is far lower in energy at two of the positions than at the third.",
       },
     ],
   },
@@ -329,7 +329,7 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
       {
         id: "phenol",
         text: "Phenol",
-        why: "Phenol would mean the nitrogen left and an oxygen stayed. Reduction keeps the nitrogen and strips the oxygens off it, so the group that remains is NH2.",
+        why: "Phenol would mean the nitrogen left and an oxygen stayed. Reduction keeps the nitrogen and strips the oxygens off it, so the group that remains is NH₂.",
       },
       {
         id: "aniline",
@@ -356,8 +356,8 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
     options: [
       {
         id: "nabh4",
-        text: "NaBH4 in methanol",
-        why: "NaBH4 delivers hydride to a carbonyl carbon, and a nitro group is not a carbonyl. Nitro reduction is metal chemistry rather than hydride chemistry, which is why the reagent lists look so different.",
+        text: "NaBH₄ in methanol",
+        why: "NaBH₄ delivers hydride to a carbonyl carbon, and a nitro group is not a carbonyl. Nitro reduction is metal chemistry rather than hydride chemistry, which is why the reagent lists look so different.",
         cause: "route_requires_conditions_not_present",
       },
       {
@@ -369,7 +369,7 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
       {
         id: "fe",
         text: "Fe with HCl",
-        why: "Iron with acid is one of the accepted set, alongside hydrogen over palladium, tin with HCl, SnCl2 and zinc with HCl. Any of them takes the nitro group to the amine, so an exam key will accept whichever you write.",
+        why: "Iron with acid is one of the accepted set, alongside hydrogen over palladium, tin with HCl, SnCl₂ and zinc with HCl. Any of them takes the nitro group to the amine, so an exam key will accept whichever you write.",
       },
     ],
   },
@@ -380,14 +380,14 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
     conceptIds: ["ewg_edg_rubric", "oxidation_state_ladder"],
     levels: [2],
     prompt: "Reduce the nitro group on nitrobenzene, then pick what the ring becomes.",
-    brief: "Nitro is one of the strongest deactivators on the ladder. NH2 sits at the other end.",
+    brief: "Nitro is one of the strongest deactivators on the ladder. NH₂ sits at the other end.",
     diamonds: 8,
     correctOptionId: "strong-act",
     options: [
       {
         id: "still-deact",
         text: "Still deactivated",
-        why: "Nitrogen is electronegative, so expecting it to keep pulling is a fair read. The nitrogen in NH2 has a lone pair it can donate into the ring, and that donation beats its induction by a long way.",
+        why: "Nitrogen is electronegative, so expecting it to keep pulling is a fair read. The nitrogen in NH₂ has a lone pair it can donate into the ring, and that donation beats its induction by a long way.",
         cause: "regiochemistry_contradicts_stability",
       },
       {
@@ -456,13 +456,13 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
       },
       {
         id: "lialh4",
-        text: "LiAlH4",
-        why: "LiAlH4 is a strong reducing agent, so the direction is right, and it is a hydride source aimed at carbonyls and their relatives. Aryl nitro reduction is run with metal and acid or with hydrogen and a catalyst instead.",
+        text: "LiAlH₄",
+        why: "LiAlH₄ is a strong reducing agent, so the direction is right, and it is a hydride source aimed at carbonyls and their relatives. Aryl nitro reduction is run with metal and acid or with hydrogen and a catalyst instead.",
         cause: "route_requires_conditions_not_present",
       },
       {
         id: "sncl2",
-        text: "SnCl2",
+        text: "SnCl₂",
         why: "Tin two chloride is a member of the accepted nitro reduction set with iron, tin, zinc and hydrogen over a metal catalyst. All of them get you to the amine.",
       },
       {
@@ -599,12 +599,12 @@ const BLOCKING: readonly McqBeat[] = Object.freeze([
     options: [
       {
         id: "sulfonic",
-        text: "A sulfonic acid, SO3H",
-        why: "Sulfonation is the one electrophilic aromatic substitution that runs backwards. Hot dilute acid with steam takes the SO3H off again, so the group can hold a seat and then give it up. Nothing else on this list leaves.",
+        text: "A sulfonic acid, SO₃H",
+        why: "Sulfonation is the one electrophilic aromatic substitution that runs backwards. Hot dilute acid with steam takes the SO₃H off again, so the group can hold a seat and then give it up. Nothing else on this list leaves.",
       },
       {
         id: "nitro",
-        text: "A nitro group, NO2",
+        text: "A nitro group, NO₂",
         why: "A nitro group would hold the position, but there is no gentle way to take it off the ring again. Reducing it gives an amine and leaves you with a different molecule, not the one you were protecting.",
       },
       {
@@ -700,7 +700,7 @@ const ACETAL_PROTECTION: readonly McqBeat[] = Object.freeze([
       {
         id: "protect-ketone",
         text: "Protect the ketone as an acetal",
-        why: "The ketone is the MORE reactive of the two toward hydride, so left alone it goes first. Hiding it behind an acetal lets LiAlH4 reach the ester, and aqueous acid brings the ketone back afterwards.",
+        why: "The ketone is the MORE reactive of the two toward hydride, so left alone it goes first. Hiding it behind an acetal lets LiAlH₄ reach the ester, and aqueous acid brings the ketone back afterwards.",
       },
       {
         id: "protect-ester",
@@ -893,7 +893,7 @@ const SEQUENCING: readonly McqBeat[] = Object.freeze([
       {
         id: "either",
         text: "Either order, the product is the same",
-        why: "The two groups are the same two groups, which is what makes this tempting. What changes is the ring they arrive at: the second electrophile meets a ring the first group has already committed to a pattern, and Br and NO2 commit it to different ones.",
+        why: "The two groups are the same two groups, which is what makes this tempting. What changes is the ring they arrive at: the second electrophile meets a ring the first group has already committed to a pattern, and Br and NO₂ commit it to different ones.",
       },
     ],
   },
@@ -1018,12 +1018,12 @@ const ALLYLIC_HALOGENATION: readonly McqBeat[] = Object.freeze([
       {
         id: "addition",
         text: "Across the double bond, one Br on each carbon",
-        why: "You picked addition across the C=C. That is what a bottle of Br2 does, and NBS is chosen to avoid it. NBS keeps Br2 too dilute for addition. So the radical swap of the allylic H is what runs.",
+        why: "You picked addition across the C=C. That is what a bottle of Br₂ does, and NBS is chosen to avoid it. NBS keeps Br₂ too dilute for addition. So the radical swap of the allylic H is what runs.",
       },
       {
         id: "ring-only",
         text: "Nothing happens, NBS only brominates rings",
-        why: "You picked the benzene ring. NBS needs a radical position, allylic here and benzylic later, plus light or an initiator. Ring bromination is Br2 with a Lewis acid.",
+        why: "You picked the benzene ring. NBS needs a radical position, allylic here and benzylic later, plus light or an initiator. Ring bromination is Br₂ with a Lewis acid.",
       },
       {
         id: "allylic",

@@ -548,8 +548,8 @@ export const U1_LESSON_PARTS: Readonly<Record<string, LessonParts>> = {
         {
           "source": "u1-cd-nbsp-hexene-site",
           "hints": [
-            "Look at the C=C. Find the sp3 carbon bonded to it.",
-            "An allylic carbon is an sp3 carbon bonded to a C=C carbon."
+            "Look at the C=C. Find the sp³ carbon bonded to it.",
+            "An allylic carbon is an sp³ carbon bonded to a C=C carbon."
           ]
         },
         {
@@ -708,7 +708,7 @@ export const U1_LESSON_PARTS: Readonly<Record<string, LessonParts>> = {
         {
           "source": "u1-cd-pred-dmb-acn",
           "hints": [
-            "Look at the two diene carbons that carry a CH3. Find where they end up in the product.",
+            "Look at the two diene carbons that carry a CH₃. Find where they end up in the product.",
             "Groups on diene C2 and C3 end up on the new ring C=C, since those two carbons become it."
           ]
         },
@@ -716,7 +716,7 @@ export const U1_LESSON_PARTS: Readonly<Record<string, LessonParts>> = {
           "source": "u1-cd-pred-anhydride",
           "hints": [
             "Look at the diene's middle bond, C2-C3. Find it in the new ring.",
-            "The dienophile's C=C becomes the two new sp3 carbons."
+            "The dienophile's C=C becomes the two new sp³ carbons."
           ]
         }
       ]

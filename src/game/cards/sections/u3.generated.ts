@@ -18,7 +18,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Benzene, with Br₂, FeBr₃: what forms?",
     "back": "Sigma complex",
-    "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp3 carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
+    "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
     "fig": 0,
     "reactants": [
       "c1ccccc1"
@@ -33,7 +33,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The sigma complex spreads its + over three carbons, the two ____, because the + moves two carbons at a time along the ring's C=C bonds.",
     "back": "ortho to the sp³ carbon and the one para to it",
-    "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp3 carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon."
+    "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon."
   },
   {
     "id": "sec:u3-arenium:rx1",
@@ -41,7 +41,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Sigma complex, with −H⁺: what forms?",
     "back": "Bromobenzene",
-    "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp3 carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
+    "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
     "fig": 1,
     "reactants": [
       "BrC1C=CC=C[CH+]1"
@@ -56,7 +56,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "One sp³ carbon breaks the ring's loop of p orbitals, so ____",
     "back": "the sigma complex is not aromatic.",
-    "why": "One sp3 carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic."
+    "why": "One sp³ carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic."
   },
   {
     "id": "sec:u3-arenium:idea:u3-aren-rearom",
@@ -64,7 +64,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Losing H⁺ beats adding bromide because ____.",
     "back": "it gets the aromatic stabilisation back",
-    "why": "A base takes the H+ off the sp3 carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H+ wins because it gets the aromatic stabilisation back."
+    "why": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilisation back."
   },
   {
     "id": "sec:u3-arenium:idea:u3-aren-which",
@@ -88,7 +88,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Putting the + on the sp³ carbon in a sigma complex form.",
     "back": "The + walks around the five sp² carbons, so the sp³ carbon never carries it.",
-    "why": "There are three forms because the + walks ortho, para, ortho around the five sp2 carbons. The sp3 carbon never carries it."
+    "why": "There are three forms because the + walks ortho, para, ortho around the five sp² carbons. The sp³ carbon never carries it."
   },
   {
     "id": "sec:u3-directing:rx0",
@@ -308,7 +308,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Letting the weaker activator decide when two groups disagree.",
     "back": "The stronger activator decides. A lone pair helps the sigma complex more than an alkyl group, so OMe beats CH₃.",
-    "why": "OMe beats CH3 because a lone pair helps the sigma complex more than an alkyl group does"
+    "why": "OMe beats CH₃ because a lone pair helps the sigma complex more than an alkyl group does"
   },
   {
     "id": "sec:u3-halo:rx0",
@@ -363,7 +363,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "NO₂ withdraws electrons and ____, because only meta attack keeps the + away from the carbon bonded to N⁺.",
     "back": "directs meta",
-    "why": "NO2 withdraws electrons and directs meta, because only meta attack keeps the + away from the carbon bonded to N+."
+    "why": "NO₂ withdraws electrons and directs meta, because only meta attack keeps the + away from the carbon bonded to N+."
   },
   {
     "id": "sec:u3-halo:slip:u3-halo-vs-nbs",
@@ -371,7 +371,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Brominating the side chain with Br₂ and FeBr₃.",
     "back": "A Lewis acid makes an electrophile, so Br goes on the ring. The benzylic C-H needs radical conditions.",
-    "why": "A Lewis acid makes an electrophile, so the ring's pi electrons attack it and Br lands o/p to CH3. The benzylic C-H needs radical conditions instead."
+    "why": "A Lewis acid makes an electrophile, so the ring's pi electrons attack it and Br lands o/p to CH₃. The benzylic C-H needs radical conditions instead."
   },
   {
     "id": "sec:u3-nitration:rx0",
@@ -379,7 +379,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Methyl benzoate, with HNO₃, H₂SO₄: what forms?",
     "back": "Methyl 3-nitrobenzoate",
-    "why": "The nitronium ion, NO2+, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
+    "why": "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
     "fig": 0,
     "reactants": [
       "COC(=O)c1ccccc1"
@@ -394,7 +394,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The nitronium ion, ____, is the electrophile, because its positive, electron-poor nitrogen is something the ring's pi electrons can attack.",
     "back": "NO₂⁺",
-    "why": "The nitronium ion, NO2+, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it."
+    "why": "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it."
   },
   {
     "id": "sec:u3-nitration:rx1",
@@ -402,7 +402,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Nitrobenzene, with HNO₃, H₂SO₄: what forms?",
     "back": "1,3-Dinitrobenzene",
-    "why": "The nitronium ion, NO2+, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
+    "why": "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
     "fig": 1,
     "reactants": [
       "O=[N+]([O-])c1ccccc1"
@@ -417,7 +417,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Nitration puts NO₂ on the ring, and ____. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks.",
     "back": "benzene gives nitrobenzene",
-    "why": "Nitration puts NO2 on the ring, and benzene gives nitrobenzene. The acid mixture makes NO2+, which is the electrophile the ring attacks."
+    "why": "Nitration puts NO₂ on the ring, and benzene gives nitrobenzene. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks."
   },
   {
     "id": "sec:u3-nitration:idea:u3-nit-stop",
@@ -479,7 +479,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Sulfonation puts SO₃H on the ring through ____, since SO₃ is the electrophile and the ring bonds to its sulfur.",
     "back": "a new C-S bond",
-    "why": "Sulfonation puts SO3H on the ring through a new C-S bond. SO3 is the electrophile, so the ring bonds to its sulfur and all three oxygens stay on S."
+    "why": "Sulfonation puts SO₃H on the ring through a new C-S bond. SO₃ is the electrophile, so the ring bonds to its sulfur and all three oxygens stay on S."
   },
   {
     "id": "sec:u3-sulfo:idea:u3-sul-directs",
@@ -487,7 +487,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "SO₃H is ____, because its sulfur carries two S=O bonds and o/p attack would put a + beside that electron-poor atom.",
     "back": "a meta director and a deactivator",
-    "why": "SO3H is a meta director and a deactivator, the same class as NO2. Its sulfur carries two S=O bonds, so ortho or para attack would park a + on the carbon bonded to that electron-poor atom."
+    "why": "SO₃H is a meta director and a deactivator, the same class as NO₂. Its sulfur carries two S=O bonds, so ortho or para attack would park a + on the carbon bonded to that electron-poor atom."
   },
   {
     "id": "sec:u3-fc-alkyl:rx0",
@@ -575,7 +575,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The acylium ion is the electrophile, which AlCl₃ makes by pulling off the Cl. Its form with C≡O⁺ is why it ____.",
     "back": "never rearranges",
-    "why": "is the electrophile, which AlCl3 makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges."
+    "why": "is the electrophile, which AlCl₃ makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges."
   },
   {
     "id": "sec:u3-fc-acyl:idea:u3-acyl-once",
@@ -591,7 +591,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Friedel-Crafts reactions ____ such as NO₂, because the ring is too electron poor to attack the cation.",
     "back": "fail on rings carrying a strong withdrawer",
-    "why": "Friedel-Crafts acylation and alkylation fail on rings carrying a strong withdrawer such as NO2. The nitro group leaves the ring too electron poor to attack the cation at all"
+    "why": "Friedel-Crafts acylation and alkylation fail on rings carrying a strong withdrawer such as NO₂. The nitro group leaves the ring too electron poor to attack the cation at all"
   },
   {
     "id": "sec:u3-fc-acyl:slip:u3-acyl-fails",
@@ -685,7 +685,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Reducing NO₂ to NH₂ flips the ring ____, because the N goes from carrying a + to carrying a lone pair.",
     "back": "from a meta deactivator to an o/p activator",
-    "why": "Reducing NO2 to NH2 flips the ring from a meta deactivator to an o/p activator. The N on the ring goes from carrying a + to carrying a lone pair, so it stops pulling and starts giving."
+    "why": "Reducing NO₂ to NH₂ flips the ring from a meta deactivator to an o/p activator. The N on the ring goes from carrying a + to carrying a lone pair, so it stops pulling and starts giving."
   },
   {
     "id": "sec:u3-nitro-red:idea:u3-nred-formula",
@@ -701,7 +701,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Keeping NO₂'s meta pattern after it is reduced to NH₂.",
     "back": "The N now carries a lone pair, so the ring is an o/p activator.",
-    "why": "Reducing NO2 to NH2 flips the ring from a meta deactivator to an o/p activator."
+    "why": "Reducing NO₂ to NH₂ flips the ring from a meta deactivator to an o/p activator."
   },
   {
     "id": "sec:u3-c-to-ch2:rx0",
@@ -709,7 +709,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Acetophenone, with Zn(Hg), HCl: what forms?",
     "back": "Ethylbenzene",
-    "why": "The acyl group goes on straight and C=O becomes CH2, because an acylium ion cannot rearrange.",
+    "why": "The acyl group goes on straight and C=O becomes CH₂, because an acylium ion cannot rearrange.",
     "fig": 0,
     "reactants": [
       "CC(=O)c1ccccc1"
@@ -724,7 +724,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Acylate first and then reduce. The acyl group goes on straight, because an acylium ion cannot rearrange, and ____.",
     "back": "C=O then becomes CH₂",
-    "why": "The acyl group goes on straight and C=O becomes CH2, because an acylium ion cannot rearrange."
+    "why": "The acyl group goes on straight and C=O becomes CH₂, because an acylium ion cannot rearrange."
   },
   {
     "id": "sec:u3-c-to-ch2:rx1",
@@ -732,7 +732,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-Phenylpropan-1-one, with H₂NNH₂, KOH, heat: what forms?",
     "back": "Propylbenzene",
-    "why": "The acyl group goes on straight and C=O becomes CH2, because an acylium ion cannot rearrange.",
+    "why": "The acyl group goes on straight and C=O becomes CH₂, because an acylium ion cannot rearrange.",
     "fig": 1,
     "reactants": [
       "CCC(=O)c1ccccc1"
@@ -755,7 +755,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Wolff-Kishner and Clemmensen give the same CH₂ product, since both remove the carbonyl oxygen. ____.",
     "back": "One runs in base and the other in acid",
-    "why": "Wolff-Kishner and Clemmensen give the same CH2 product, since both remove the carbonyl oxygen completely. One runs in base and the other in acid."
+    "why": "Wolff-Kishner and Clemmensen give the same CH₂ product, since both remove the carbonyl oxygen completely. One runs in base and the other in acid."
   },
   {
     "id": "sec:u3-c-to-ch2:slip:u3-ch2-why",
@@ -771,7 +771,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Anisole, with Na, NH₃(l), EtOH: what forms?",
     "back": "1-Methoxycyclohexa-1,4-diene",
-    "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp3 carbon on each side between them.",
+    "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them.",
     "fig": 0,
     "reactants": [
       "COc1ccccc1"
@@ -786,7 +786,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Birch reduction adds H to two para carbons and leaves ____. Only two H go on, so two C=C remain with an sp³ carbon between them on each side.",
     "back": "a nonconjugated 1,4-diene",
-    "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp3 carbon on each side between them."
+    "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them."
   },
   {
     "id": "sec:u3-birch:rx1",
@@ -794,7 +794,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Benzoic acid, with Na, NH₃(l), EtOH: what forms?",
     "back": "Cyclohexa-2,5-diene-1-carboxylic acid",
-    "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp3 carbon on each side between them.",
+    "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them.",
     "fig": 1,
     "reactants": [
       "O=C(O)c1ccccc1"
@@ -809,7 +809,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "A donor's carbon ____, so the sp³ carbons land ortho and meta to it.",
     "back": "stays on a C=C",
-    "why": "OMe is a donor, so its carbon stays on a C=C. The two sp3 carbons land ortho and meta to it"
+    "why": "OMe is a donor, so its carbon stays on a C=C. The two sp³ carbons land ortho and meta to it"
   },
   {
     "id": "sec:u3-birch:idea:u3-bir-conj",
@@ -817,7 +817,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The Birch product has ____, because two sp³ carbons break the ring's p orbital loop.",
     "back": "isolated C=C bonds and no aromaticity",
-    "why": "The Birch product has isolated C=C bonds and no aromaticity. Two sp3 carbons break the ring's p orbital loop, so the pi bonds cannot share one system."
+    "why": "The Birch product has isolated C=C bonds and no aromaticity. Two sp³ carbons break the ring's p orbital loop, so the pi bonds cannot share one system."
   },
   {
     "id": "sec:u3-benzylic-ox:rx0",
@@ -840,7 +840,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Every side chain with a benzylic H is ____, so ethylbenzene ends up as benzoic acid. A side chain with no benzylic H survives.",
     "back": "cut back to COOH",
-    "why": "Every side chain with a benzylic H is cut back to COOH, while a side chain with no benzylic H survives. Ethylbenzene's CH2 is benzylic, so the chain shrinks to one carbon and you get benzoic acid."
+    "why": "Every side chain with a benzylic H is cut back to COOH, while a side chain with no benzylic H survives. Ethylbenzene's CH₂ is benzylic, so the chain shrinks to one carbon and you get benzoic acid."
   },
   {
     "id": "sec:u3-benzylic-ox:idea:u3-box-flip",
@@ -848,7 +848,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Oxidising CH₃ to COOH ____, because COOH has a C=O on its first carbon.",
     "back": "flips o/p to meta",
-    "why": "Oxidising CH3 to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH3 donated."
+    "why": "Oxidising CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated."
   },
   {
     "id": "sec:u3-benzylic-ox:slip:u3-box-tbu-alone",
@@ -856,7 +856,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Oxidising a tert-butyl group with KMnO₄.",
     "back": "A tert-butyl group has no benzylic H, so it survives KMnO₄.",
-    "why": "A tert-butyl group survives KMnO4 because it has no benzylic H."
+    "why": "A tert-butyl group survives KMnO₄ because it has no benzylic H."
   },
   {
     "id": "sec:u3-benzylic-br:rx0",
@@ -879,7 +879,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "NBS and light brominate ____, the sp³ carbon bonded to the ring, because the ring stabilises the radical there.",
     "back": "the benzylic carbon",
-    "why": "NBS and light brominate the benzylic carbon, the sp3 carbon bonded to the ring, whose radical the ring stabilises."
+    "why": "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilises."
   },
   {
     "id": "sec:u3-benzylic-br:idea:u3-bbr-tbu",
@@ -887,7 +887,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "When the carbon bonded to the ring has no H, the radical has nothing to take, so with no benzylic H there is ____.",
     "back": "no benzylic bromination",
-    "why": "The carbon bonded to the ring carries three CH3 groups and no H, so the radical has nothing to take. With no benzylic H there is no benzylic bromination."
+    "why": "The carbon bonded to the ring carries three CH₃ groups and no H, so the radical has nothing to take. With no benzylic H there is no benzylic bromination."
   },
   {
     "id": "sec:u3-sequencing:rx0",
@@ -895,7 +895,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Benzene, with 1. HNO₃, H₂SO₄, 2. Br₂, FeBr₃: what forms?",
     "back": "1-Bromo-3-nitrobenzene",
-    "why": "Put the group that directs where you need on first. NO2 is a meta director, so nitrating first sends the bromine meta",
+    "why": "Put the group that directs where you need on first. NO₂ is a meta director, so nitrating first sends the bromine meta",
     "fig": 0,
     "reactants": [
       "c1ccccc1"
@@ -910,7 +910,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Put the group that directs where you need ____. NO₂ is a meta director, so nitrating first sends a bromine meta.",
     "back": "on first",
-    "why": "Put the group that directs where you need on first. NO2 is a meta director, so nitrating first sends the bromine meta"
+    "why": "Put the group that directs where you need on first. NO₂ is a meta director, so nitrating first sends the bromine meta"
   },
   {
     "id": "sec:u3-sequencing:rx1",
@@ -918,7 +918,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Benzene, with 1. Br₂, FeBr₃, 2. HNO₃, H₂SO₄: what forms?",
     "back": "1-Bromo-4-nitrobenzene",
-    "why": "Put the group that directs where you need on first. NO2 is a meta director, so nitrating first sends the bromine meta",
+    "why": "Put the group that directs where you need on first. NO₂ is a meta director, so nitrating first sends the bromine meta",
     "fig": 1,
     "reactants": [
       "c1ccccc1"
@@ -933,7 +933,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Reduce NO₂ to NH₂ ____, because NH₂ is an o/p director and would steer every step after it.",
     "back": "last",
-    "why": "Reduce NO2 to NH2 last, because NH2 is an o/p director"
+    "why": "Reduce NO₂ to NH₂ last, because NH₂ is an o/p director"
   },
   {
     "id": "sec:u3-sequencing:idea:u3-seq-acyl-first",
@@ -941,7 +941,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Do the Friedel-Crafts step ____, because Friedel-Crafts fails once NO₂ is on the ring.",
     "back": "before any strong withdrawer goes on",
-    "why": "Acylate first and nitrate second, because Friedel-Crafts fails once NO2 is on the ring. Do the Friedel-Crafts step before any strong withdrawer goes on."
+    "why": "Acylate first and nitrate second, because Friedel-Crafts fails once NO₂ is on the ring. Do the Friedel-Crafts step before any strong withdrawer goes on."
   },
   {
     "id": "sec:u3-blocking:rx0",
@@ -949,7 +949,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Toluene, with SO₃, H₂SO₄: what forms?",
     "back": "4-Methylbenzenesulfonic acid",
-    "why": "A blocking group must come off at the end. SO3H qualifies because sulfonation is reversible. Nitration is not",
+    "why": "A blocking group must come off at the end. SO₃H qualifies because sulfonation is reversible. Nitration is not",
     "fig": 0,
     "reactants": [
       "Cc1ccccc1"
@@ -964,7 +964,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "A blocking group ____. SO₃H qualifies because sulfonation is reversible, and nitration is not.",
     "back": "must come off at the end",
-    "why": "A blocking group must come off at the end. SO3H qualifies because sulfonation is reversible. Nitration is not"
+    "why": "A blocking group must come off at the end. SO₃H qualifies because sulfonation is reversible. Nitration is not"
   },
   {
     "id": "sec:u3-blocking:rx1",
@@ -972,7 +972,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "4-Methylbenzenesulfonic acid, with Br₂, FeBr₃: what forms?",
     "back": "3-Bromo-4-methylbenzenesulfonic acid",
-    "why": "A blocking group must come off at the end. SO3H qualifies because sulfonation is reversible. Nitration is not",
+    "why": "A blocking group must come off at the end. SO₃H qualifies because sulfonation is reversible. Nitration is not",
     "fig": 1,
     "reactants": [
       "Cc1ccc(S(=O)(=O)O)cc1"
@@ -987,7 +987,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "With para blocked, CH₃ steers bromine ortho, and SO₃H agrees because ____",
     "back": "that carbon is meta to it.",
-    "why": "With para blocked, CH3 steers bromine ortho, and SO3H agrees because that carbon is meta to it."
+    "why": "With para blocked, CH₃ steers bromine ortho, and SO₃H agrees because that carbon is meta to it."
   },
   {
     "id": "sec:u3-blocking:rx2",
@@ -995,7 +995,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "3-Bromo-4-methylbenzenesulfonic acid, with H₃O⁺, heat: what forms?",
     "back": "1-Bromo-2-methylbenzene",
-    "why": "A blocking group must come off at the end. SO3H qualifies because sulfonation is reversible. Nitration is not",
+    "why": "A blocking group must come off at the end. SO₃H qualifies because sulfonation is reversible. Nitration is not",
     "fig": 2,
     "reactants": [
       "Cc1ccc(S(=O)(=O)O)cc1Br"
@@ -1010,7 +1010,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Hot dilute acid reverses sulfonation and ____, because both act on one equilibrium.",
     "back": "concentrated SO₃ drives it forward",
-    "why": "Hot dilute acid reverses sulfonation and concentrated SO3 drives it forward, because both act on one equilibrium."
+    "why": "Hot dilute acid reverses sulfonation and concentrated SO₃ drives it forward, because both act on one equilibrium."
   },
   {
     "id": "sec:u3-blocking:slip:u3-blk-without",
@@ -1018,7 +1018,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Brominating toluene and expecting the ortho product alone.",
     "back": "CH₃ directs to both ortho and para, so both form. Block para to get ortho cleanly.",
-    "why": "Toluene alone gives ortho and para together, because CH3 directs to both. Blocking para is how you get the ortho product cleanly."
+    "why": "Toluene alone gives ortho and para together, because CH₃ directs to both. Blocking para is how you get the ortho product cleanly."
   },
   {
     "id": "sec:u3-blocking:slip:u3-blk-why-so3h",
@@ -1026,7 +1026,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Using NO₂ as a blocking group.",
     "back": "Reducing NO₂ leaves NH₂ on the ring, so it never comes off.",
-    "why": "Nitration has no reverse step; reducing NO2 only turns it into NH2, which stays on the ring."
+    "why": "Nitration has no reverse step; reducing NO₂ only turns it into NH₂, which stays on the ring."
   },
   {
     "id": "sec:u3-seq-flip:rx0",
@@ -1080,7 +1080,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "CH₃ sends NO₂ para, so ____ and let KMnO₄ make the COOH after.",
     "back": "nitrate first",
-    "why": "CH3 sends NO2 para, so nitrate first, then let KMnO4 turn the CH3 into COOH."
+    "why": "CH₃ sends NO₂ para, so nitrate first, then let KMnO₄ turn the CH₃ into COOH."
   },
   {
     "id": "sec:u3-seq-flip:slip:u3-seq-pnba",
@@ -1088,7 +1088,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Oxidising CH₃ to COOH before nitrating when the target is para.",
     "back": "COOH directs meta. Nitrate first while CH₃ points para, then oxidise.",
-    "why": "CH3 sends the nitro group para (and ortho), then KMnO4 turns CH3 into COOH."
+    "why": "CH₃ sends the nitro group para (and ortho), then KMnO₄ turns CH₃ into COOH."
   },
   {
     "id": "sec:u3-synthesis:rx0",

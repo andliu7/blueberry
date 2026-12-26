@@ -121,13 +121,13 @@ const DISTRACTORS_BY_STEP: Readonly<Record<string, Readonly<Record<string, Train
     "2e lp:o2 -> between:c1+o2": {
       headline: "The methyl carbon is full.",
       what: "You sent the oxygen's lone pair at the methyl carbon.",
-      why: "That builds a bond to C1, the CH3 carbon, which already has four bonds and no room for a fifth. The carbon you want is C2, the carbonyl carbon the two oxygens share: it is the one the pi system runs through, and the only one that can take a pair while handing one on.",
+      why: "That builds a bond to C1, the CH₃ carbon, which already has four bonds and no room for a fifth. The carbon you want is C2, the carbonyl carbon the two oxygens share: it is the one the pi system runs through, and the only one that can take a pair while handing one on.",
       lookAt: "C2, the carbon sitting between the two oxygens.",
     },
     "2e bond:b-co1 -> atom:o2": {
       headline: "That pair can't reach O2.",
       what: "You pushed the C=O pi bond onto the far oxygen.",
-      why: "The pair in that pi bond belongs to C2 and O1, so it can only land on one of those two. Sending it to O2, on the other side of the carbon, would move electrons two positions in one arrow. Drop it onto its own oxygen, O1, and let the other oxygen's lone pair come in to replace it: two arrows, each one step.",
+      why: "The pair in that pi bond belongs to C2 and O1, so it can only land on one of those two. Sending it to O₂, on the other side of the carbon, would move electrons two positions in one arrow. Drop it onto its own oxygen, O1, and let the other oxygen's lone pair come in to replace it: two arrows, each one step.",
       lookAt: "O1, the oxygen at the other end of the pi bond you are pushing.",
     },
     "2e bond:b-co1 -> between:c1+c2": {

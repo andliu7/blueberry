@@ -12,7 +12,7 @@ import type { GuideExample } from "./types";
 
 export const U2_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u2-huckel": {
-    "caption": "Benzene passes all four tests with 6 π electrons. Cyclohexa-1,3-diene fails at its sp3 CH₂ carbons: no p orbital, so the loop breaks.",
+    "caption": "Benzene passes all four tests with 6 π electrons. Cyclohexa-1,3-diene fails at its sp³ CH₂ carbons: no p orbital, so the loop breaks.",
     "panels": [
       {
         "kind": "mol",

@@ -180,7 +180,7 @@ export const U2_POOLS: UnitPools = {
             0
           ],
           "prompt": "Styrene has a C=C outside its ring. Run the four tests on the ring.",
-          "brief": "First step: walk round the ring and find any atom with no p orbital. One sp3 atom ends the test.",
+          "brief": "First step: walk round the ring and find any atom with no p orbital. One sp³ atom ends the test.",
           "correctOptionId": "aromatic",
           "options": [
             {
@@ -196,7 +196,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Nonaromatic needs a failed test. No ring atom is sp3, and the ring is flat, so every test is passed."
+              "why": "Nonaromatic needs a failed test. No ring atom is sp³, and the ring is flat, so every test is passed."
             }
           ]
         }
@@ -231,7 +231,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "porb",
               "text": "A p orbital on every ring atom",
-              "why": "The two circled CH2 carbons are sp3. With no p orbital on them, the pi system breaks there. The ring stops before planarity or counting even matter."
+              "why": "The two circled CH₂ carbons are sp³. With no p orbital on them, the pi system breaks there. The ring stops before planarity or counting even matter."
             },
             {
               "id": "pibond",
@@ -241,7 +241,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Run the four tests in order. The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons. One sp3 carbon breaks the loop, so the ring is nonaromatic.",
+      "explanation": "Run the four tests in order. The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons. One sp³ carbon breaks the loop, so the ring is nonaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: the two CH2 carbons offer no p orbital, first failed gate. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -394,7 +394,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Nonaromatic is for a ring that fails the gate, with an sp3 atom or a bent ring. This one passes all three, so the count gets its say."
+              "why": "Nonaromatic is for a ring that fails the gate, with an sp³ atom or a bent ring. This one passes all three, so the count gets its say."
             }
           ]
         }
@@ -542,7 +542,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "ar",
               "text": "It is really aromatic",
-              "why": "It has sp3 carbons, so it cannot be aromatic. The slip is in the class the student picked instead."
+              "why": "It has sp³ carbons, so it cannot be aromatic. The slip is in the class the student picked instead."
             },
             {
               "id": "none",
@@ -552,7 +552,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "non",
               "text": "It fails a test, so it is nonaromatic",
-              "why": "Its two CH2 carbons are sp3, with no p orbital. A ring that fails the tests before the count is nonaromatic, not antiaromatic."
+              "why": "Its two CH₂ carbons are sp³, with no p orbital. A ring that fails the tests before the count is nonaromatic, not antiaromatic."
             }
           ]
         }
@@ -672,7 +672,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Nonaromatic needs a failed gate, which is an sp3 atom or a bent ring. Every pentalene carbon is sp2. The question also takes it as flat."
+              "why": "Nonaromatic needs a failed gate, which is an sp³ atom or a bent ring. Every pentalene carbon is sp². The question also takes it as flat."
             },
             {
               "id": "antiaromatic",
@@ -704,15 +704,15 @@ export const U2_POOLS: UnitPools = {
         "pairs": [
           {
             "id": "sp3",
-            "left": "A ring with an sp3 CH2",
+            "left": "A ring with an sp³ CH₂",
             "right": "Fails the p orbital test",
-            "why": "An sp3 carbon has no p orbital to offer. The loop has a gap there. Nothing after this test matters."
+            "why": "An sp³ carbon has no p orbital to offer. The loop has a gap there. Nothing after this test matters."
           },
           {
             "id": "tub",
             "left": "An 8 ring folded into a tub",
             "right": "Fails the flat ring test",
-            "why": "Every carbon is sp2, but the bent ring keeps the p orbitals from lining up all the way round."
+            "why": "Every carbon is sp², but the bent ring keeps the p orbitals from lining up all the way round."
           },
           {
             "id": "four",
@@ -724,7 +724,7 @@ export const U2_POOLS: UnitPools = {
             "id": "six",
             "left": "Flat 6 ring, 6 pi electrons",
             "right": "Passes all four tests",
-            "why": "Every carbon is sp2 and the closed ring lies flat. Its 6 pi electrons fit 4n + 2 with n = 1."
+            "why": "Every carbon is sp² and the closed ring lies flat. Its 6 pi electrons fit 4n + 2 with n = 1."
           }
         ]
       },
@@ -803,7 +803,7 @@ export const U2_POOLS: UnitPools = {
                 }
               ]
             },
-            "name": "cyclohexa-1,3-diene, sp3 carbons circled",
+            "name": "cyclohexa-1,3-diene, sp³ carbons circled",
             "large": true
           },
           "answer": {
@@ -855,11 +855,11 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Three C=C bonds round a flat six ring make every carbon sp2, with 6 pi electrons and n = 1.",
+          "why": "Three C=C bonds round a flat six ring make every carbon sp², with 6 pi electrons and n = 1.",
           "lookAt": "Each ring carbon needs to sit in a C=C bond. Alternate single and double bonds all the way round, so that every carbon has a p orbital."
         }
       },
-      "explanation": "Benzene is the six carbon ring that passes every test. It forms a closed, flat ring, every carbon is sp2, and its 6 pi electrons give n = 1, so the count passes too.",
+      "explanation": "Benzene is the six carbon ring that passes every test. It forms a closed, flat ring, every carbon is sp², and its 6 pi electrons give n = 1, so the count passes too.",
       "provenance": "scripts/u2_pools.py: Huckel counter: benzene aromatic; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -965,7 +965,7 @@ export const U2_POOLS: UnitPools = {
             "id": "six",
             "left": "Flat 6 ring, 6 pi electrons",
             "right": "Aromatic, n = 1",
-            "why": "It is flat, every carbon is sp2, and 6 pi electrons is 4n + 2 with n = 1."
+            "why": "It is flat, every carbon is sp², and 6 pi electrons is 4n + 2 with n = 1."
           },
           {
             "id": "four",
@@ -987,7 +987,7 @@ export const U2_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Run the gate first. An sp3 atom or a bent ring means nonaromatic. Only a ring that passed the gate has a count worth reading, so count after that. 4n + 2 is aromatic while 4n is antiaromatic.",
+      "explanation": "Run the gate first. An sp³ atom or a bent ring means nonaromatic. Only a ring that passed the gate has a count worth reading, so count after that. 4n + 2 is aromatic while 4n is antiaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter for each card's ring (benzene, cyclobutadiene, COT, [18]annulene); planarity authored for COT. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md); planarity authored for cot."
     }),
     {
@@ -1059,8 +1059,8 @@ export const U2_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Cyclopropenyl, then cyclopent-2-enyl, then cyclopentadienyl.",
-        "why": "Whether a ring helps, does nothing or hurts comes down to its class. Two pi electrons in a three ring is aromatic, a ring with sp3 carbons gets no ring effect, and four pi electrons in a flat ring is antiaromatic.",
-        "lookAt": "Check every ring atom for a p orbital before you count, because a ring with an sp3 carbon gets no ring effect whatever its count."
+        "why": "Whether a ring helps, does nothing or hurts comes down to its class. Two pi electrons in a three ring is aromatic, a ring with sp³ carbons gets no ring effect, and four pi electrons in a flat ring is antiaromatic.",
+        "lookAt": "Check every ring atom for a p orbital before you count, because a ring with an sp³ carbon gets no ring effect whatever its count."
       },
       "distractors": [
         {
@@ -1102,7 +1102,7 @@ export const U2_POOLS: UnitPools = {
         "direction": "descending",
         "notes": {
           "c3": "Three p orbitals hold 2 pi electrons, which gives n = 0. Zero counts as a whole number. This tiny ring is aromatic.",
-          "c5ene": "The cation is allylic, but the sp3 CH2 carbons in the ring make it nonaromatic. The ring neither helps nor hurts.",
+          "c5ene": "The cation is allylic, but the sp³ CH₂ carbons in the ring make it nonaromatic. The ring neither helps nor hurts.",
           "cp": "Five p orbitals, 4 pi electrons and a flat ring make it antiaromatic, which is worse than an ordinary cation."
         }
       },
@@ -1144,27 +1144,27 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "Atom a, lower right",
-              "why": "Sitting in a C=C bond, this carbon is sp2 with a p orbital. The loop runs through it."
+              "why": "Sitting in a C=C bond, this carbon is sp² with a p orbital. The loop runs through it."
             },
             {
               "id": "b",
               "text": "Atom b, top",
-              "why": "Sitting in a C=C bond, this carbon is sp2 with a p orbital. The loop runs through it."
+              "why": "Sitting in a C=C bond, this carbon is sp² with a p orbital. The loop runs through it."
             },
             {
               "id": "c",
               "text": "Atom c, left",
-              "why": "This is the CH2. It is sp3, with four single bonds and no p orbital. The loop has a gap here, so the ring is nonaromatic."
+              "why": "This is the CH₂. It is sp³, with four single bonds and no p orbital. The loop has a gap here, so the ring is nonaromatic."
             },
             {
               "id": "d",
               "text": "Atom d, upper right",
-              "why": "Sitting in a C=C bond, this carbon is sp2 with a p orbital. The loop runs through it."
+              "why": "Sitting in a C=C bond, this carbon is sp² with a p orbital. The loop runs through it."
             }
           ]
         }
       },
-      "explanation": "Every ring atom needs a p orbital, so go round the ring atom by atom. One sp3 CH2 is enough to make the ring nonaromatic before you ever reach the count.",
+      "explanation": "Every ring atom needs a p orbital, so go round the ring atom by atom. One sp³ CH₂ is enough to make the ring nonaromatic before you ever reach the count.",
       "provenance": "scripts/u2_pools.py: Huckel counter: the atom with no p orbital is the first failed gate. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1183,7 +1183,7 @@ export const U2_POOLS: UnitPools = {
             1
           ],
           "prompt": "Classify cyclooctatetraene in its real shape, a tub.",
-          "brief": "A flat octagon needs 135 degree angles. Its sp2 carbons want 120.",
+          "brief": "A flat octagon needs 135 degree angles. Its sp² carbons want 120.",
           "correctOptionId": "nonaromatic",
           "options": [
             {
@@ -1238,7 +1238,7 @@ export const U2_POOLS: UnitPools = {
             },
             {
               "id": "sp3",
-              "text": "One carbon is sp3",
+              "text": "One carbon is sp³",
               "why": "Every carbon sits in a C=C. All ten have a p orbital."
             }
           ]
@@ -1472,8 +1472,8 @@ export const U2_POOLS: UnitPools = {
             },
             {
               "id": "sp3",
-              "text": "One of its carbons is sp3",
-              "why": "Every carbon in COT sits in a C=C bond. All eight are sp2 with a p orbital."
+              "text": "One of its carbons is sp³",
+              "why": "Every carbon in COT sits in a C=C bond. All eight are sp² with a p orbital."
             }
           ]
         }
@@ -1746,7 +1746,7 @@ export const U2_POOLS: UnitPools = {
           {
             "id": "pyridine",
             "left": "Pyridine N",
-            "right": "sp2 orbital, in the ring plane",
+            "right": "sp² orbital, in the ring plane",
             "why": "With the N in a C=N bond, the pair points out, in the plane."
           },
           {
@@ -1764,8 +1764,8 @@ export const U2_POOLS: UnitPools = {
           {
             "id": "pyrrolidine",
             "left": "Pyrrolidine N",
-            "right": "sp3, no pi system to join",
-            "why": "With no pi bonds in the ring, the N is a plain sp3 amine."
+            "right": "sp³, no pi system to join",
+            "why": "With no pi bonds in the ring, the N is a plain sp³ amine."
           }
         ]
       },
@@ -1826,8 +1826,8 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pyridine takes H+ on its nitrogen. Draw the cation that forms.",
-          "brief": "The N's lone pair sits in the ring plane, free to grab H+. Show the plus on N.",
+          "prompt": "Pyridine takes H⁺ on its nitrogen. Draw the cation that forms.",
+          "brief": "The N's lone pair sits in the ring plane, free to grab H⁺. Show the plus on N.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -1965,11 +1965,11 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The pair that grabbed H+ was never in the pi system. The ring keeps 6 pi electrons and stays aromatic.",
-          "lookAt": "Add one H to the N and give the N a plus charge. The pair that takes H+ was never part of the ring bonds, so they do not move."
+          "why": "The pair that grabbed H⁺ was never in the pi system. The ring keeps 6 pi electrons and stays aromatic.",
+          "lookAt": "Add one H to the N and give the N a plus charge. The pair that takes H⁺ was never part of the ring bonds, so they do not move."
         }
       },
-      "explanation": "Pyridine's lone pair is in an sp2 orbital in the ring plane. Using it for H+ leaves the 6 pi electrons alone, so pyridinium is aromatic.",
+      "explanation": "Pyridine's lone pair is in an sp² orbital in the ring plane. Using it for H⁺ leaves the 6 pi electrons alone, so pyridinium is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: pyridinium aromatic, its N pair in the plane; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1997,18 +1997,18 @@ export const U2_POOLS: UnitPools = {
             },
             {
               "id": "sp2",
-              "text": "In an sp2 orbital, in the ring plane",
-              "why": "The N gives 1 electron to the ring through its C=N pi bond, like a carbon. The pair sits in an sp2 orbital pointing out from the ring, in the plane, and is not counted."
+              "text": "In an sp² orbital, in the ring plane",
+              "why": "The N gives 1 electron to the ring through its C=N pi bond, like a carbon. The pair sits in an sp² orbital pointing out from the ring, in the plane, and is not counted."
             },
             {
               "id": "sp3",
-              "text": "In an sp3 orbital",
-              "why": "The N is part of a flat ring with a C=N bond. That makes it sp2, not sp3."
+              "text": "In an sp³ orbital",
+              "why": "The N is part of a flat ring with a C=N bond. That makes it sp², not sp³."
             }
           ]
         }
       },
-      "explanation": "Pyridine's N is in a C=N bond, so its pair sits in an sp2 orbital in the plane. The ring has 6 pi electrons, like benzene.",
+      "explanation": "Pyridine's N is in a C=N bond, so its pair sits in an sp² orbital in the plane. The ring has 6 pi electrons, like benzene.",
       "provenance": "scripts/u2_pools.py: Huckel counter: N in a ring pi bond gives 1 and keeps its pair in an sp2 orbital. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2031,13 +2031,13 @@ export const U2_POOLS: UnitPools = {
           "options": [
             {
               "id": "sp2",
-              "text": "In an sp2 orbital, in the ring plane",
+              "text": "In an sp² orbital, in the ring plane",
               "why": "You are describing pyridine's N, the one with a C=N bond. Pyrrole's N has an H instead and no ring double bond."
             },
             {
               "id": "sp3",
-              "text": "In an sp3 orbital",
-              "why": "If the N were sp3 the ring would have no p orbital there and would not be aromatic. It rehybridises to sp2 so the pair can join."
+              "text": "In an sp³ orbital",
+              "why": "If the N were sp³ the ring would have no p orbital there and would not be aromatic. It rehybridises to sp² so the pair can join."
             },
             {
               "id": "p",
@@ -2110,7 +2110,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "plane",
               "text": "That pair sits in the ring plane",
-              "why": "The N's p orbital is already in the C=N bond, so its pair sits in an sp2 orbital in the plane. Pyridine has 6."
+              "why": "The N's p orbital is already in the C=N bond, so its pair sits in an sp² orbital in the plane. Pyridine has 6."
             },
             {
               "id": "five",
@@ -2159,7 +2159,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One pair, and the other sits in the plane",
-              "why": "One pair fills the O's p orbital, joining the ring to make 6. The second pair sits in an sp2 orbital in the ring plane and is not counted."
+              "why": "One pair fills the O's p orbital, joining the ring to make 6. The second pair sits in an sp² orbital in the ring plane and is not counted."
             }
           ]
         }
@@ -2272,7 +2272,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "six",
               "text": "Its pair is part of the aromatic six",
-              "why": "The N's pair fills its p orbital and is counted in the ring's 6 pi electrons. Putting H+ on it takes the pair out of the ring, and the ring stops being aromatic."
+              "why": "The N's pair fills its p orbital and is counted in the ring's 6 pi electrons. Putting H⁺ on it takes the pair out of the ring, and the ring stops being aromatic."
             },
             {
               "id": "nh",
@@ -2282,7 +2282,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A lone pair that is counted in the aromatic six is not free to take H+. Using it would cost the ring its aromaticity, so pyrrole's N is a very weak base, unlike pyridine's.",
+      "explanation": "A lone pair that is counted in the aromatic six is not free to take H⁺. Using it would cost the ring its aromaticity, so pyrrole's N is a very weak base, unlike pyridine's.",
       "provenance": "scripts/u2_pools.py: Huckel counter: pyrrole N pair p; N-protonated pyrrole nonaromatic. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2350,12 +2350,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyrroline",
               "text": "2,5-Dihydro-1H-pyrrole",
-              "why": "Its two CH2 carbons are sp3 with no p orbital. The pi system cannot get round the ring."
+              "why": "Its two CH₂ carbons are sp³ with no p orbital. The pi system cannot get round the ring."
             },
             {
               "id": "pyrrolidine",
               "text": "Pyrrolidine",
-              "why": "It has no pi bonds. Every ring carbon is sp3."
+              "why": "It has no pi bonds. Every ring carbon is sp³."
             },
             {
               "id": "pyrrole",
@@ -2365,7 +2365,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "These rings have the same heteroatom and the same size, so saturation decides. One sp3 carbon breaks aromaticity.",
+      "explanation": "These rings have the same heteroatom and the same size, so saturation decides. One sp³ carbon breaks aromaticity.",
       "provenance": "scripts/u2_pools.py: Huckel counter on each ring. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2389,12 +2389,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "They are about as basic",
-              "why": "They are far apart. Pyridine's pair is free to take H+, while pyrrole's belongs to the ring."
+              "why": "They are far apart. Pyridine's pair is free to take H⁺, while pyrrole's belongs to the ring."
             },
             {
               "id": "sextet",
               "text": "Pyrrole's pair is in the aromatic six",
-              "why": "Giving that pair to H+ would break pyrrole's aromatic six, so pyrrole is a very weak base. Pyridine's pair sits outside the ring, and it is the base."
+              "why": "Giving that pair to H⁺ would break pyrrole's aromatic six, so pyrrole is a very weak base. Pyridine's pair sits outside the ring, and it is the base."
             },
             {
               "id": "none",
@@ -2404,7 +2404,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A common mix-up. Ask where the N's lone pair sits. Pyrrole's pair is part of the aromatic six, so it is a very weak base. Pyridine's pair is outside the pi system and free to take H+.",
+      "explanation": "A common mix-up. Ask where the N's lone pair sits. Pyrrole's pair is part of the aromatic six, so it is a very weak base. Pyridine's pair is outside the pi system and free to take H⁺.",
       "provenance": "scripts/u2_pools.py: Huckel counter: pyrrole's N pair is in a p orbital and counted, pyridine's is sp2 and not; basicity follows. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2432,8 +2432,8 @@ export const U2_POOLS: UnitPools = {
             },
             {
               "id": "sp3",
-              "text": "Two sp3 carbons with no p orbital",
-              "why": "The circled CH2 carbons are sp3. With no p orbital there, the ring's pi system has a gap."
+              "text": "Two sp³ carbons with no p orbital",
+              "why": "The circled CH₂ carbons are sp³. With no p orbital there, the ring's pi system has a gap."
             },
             {
               "id": "count",
@@ -2443,7 +2443,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The heteroatom is the same and the saturation differs. Adding two H atoms across one C=C makes two sp3 carbons, so the ring is no longer aromatic.",
+      "explanation": "The heteroatom is the same and the saturation differs. Adding two H atoms across one C=C makes two sp³ carbons, so the ring is no longer aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: first failed gate is the p orbital test. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2467,7 +2467,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyrH",
               "text": "Protonated pyrrole",
-              "why": "Pyrrole's N pair was part of the ring. Used for the proton, the N gets four single bonds and turns sp3. With no p orbital there, the loop has a gap."
+              "why": "Pyrrole's N pair was part of the ring. Used for the proton, the N gets four single bonds and turns sp³. With no p orbital there, the loop has a gap."
             },
             {
               "id": "pyH",
@@ -2477,7 +2477,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyrdH",
               "text": "Protonated pyrrolidine",
-              "why": "Pyrrolidine had no pi bonds to begin with. Every ring carbon was sp3 before the proton arrived, and still is."
+              "why": "Pyrrolidine had no pi bonds to begin with. Every ring carbon was sp³ before the proton arrived, and still is."
             }
           ]
         }
@@ -2512,7 +2512,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "Atom b, upper right",
-              "why": "This is the CH2 opposite N. It is sp3 with no p orbital. The loop stops here, whatever the N does."
+              "why": "This is the CH₂ opposite N. It is sp³ with no p orbital. The loop stops here, whatever the N does."
             },
             {
               "id": "c",
@@ -2527,7 +2527,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "One sp3 ring carbon is enough to make a ring nonaromatic, whatever the heteroatom does, because that carbon has no p orbital.",
+      "explanation": "One sp³ ring carbon is enough to make a ring nonaromatic, whatever the heteroatom does, because that carbon has no p orbital.",
       "provenance": "scripts/u2_pools.py: Huckel counter: first failed gate. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2587,19 +2587,19 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Take H+ off cyclopentadiene's CH2. Count what that carbon now gives the ring.",
+          "prompt": "Take H⁺ off cyclopentadiene's CH₂. Count what that carbon now gives the ring.",
           "brief": "A negative ring carbon holds a lone pair. Ask where that pair sits.",
           "correctOptionId": "pair",
           "options": [
             {
               "id": "pair",
               "text": "2 electrons, a lone pair in a p orbital",
-              "why": "The C-H bond's pair stays on carbon. The carbon flattens to sp2 and its pair sits in the p orbital, so the loop closes with 6 pi electrons."
+              "why": "The C-H bond's pair stays on carbon. The carbon flattens to sp² and its pair sits in the p orbital, so the loop closes with 6 pi electrons."
             },
             {
               "id": "none",
-              "text": "Nothing, it stays sp3",
-              "why": "Before, the CH2 was sp3 and broke the loop. Losing H+ leaves a lone pair on that carbon. To join, the pair needs a p orbital."
+              "text": "Nothing, it stays sp³",
+              "why": "Before, the CH₂ was sp³ and broke the loop. Losing H⁺ leaves a lone pair on that carbon. To join, the pair needs a p orbital."
             },
             {
               "id": "one",
@@ -2609,7 +2609,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Worked example. Cyclopentadiene fails the gate at its CH2. Remove H+ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic.",
+      "explanation": "Worked example. Cyclopentadiene fails the gate at its CH₂. Remove H⁺ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter per atom: the carbanion carbon gives 2. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2642,8 +2642,8 @@ export const U2_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Cyclopentadienyl, then cyclohexadienyl, then cyclopropenyl.",
-        "why": "Aromatic beats nonaromatic, and nonaromatic beats antiaromatic. The six pi five ring is aromatic, the six ring has an sp3 carbon, and the four pi triangle is antiaromatic.",
-        "lookAt": "Look for an sp3 carbon first. If a ring has one, then it is nonaromatic and its count does not matter."
+        "why": "Aromatic beats nonaromatic, and nonaromatic beats antiaromatic. The six pi five ring is aromatic, the six ring has an sp³ carbon, and the four pi triangle is antiaromatic.",
+        "lookAt": "Look for an sp³ carbon first. If a ring has one, then it is nonaromatic and its count does not matter."
       },
       "distractors": [
         {
@@ -2686,7 +2686,7 @@ export const U2_POOLS: UnitPools = {
         "direction": "descending",
         "notes": {
           "cp": "6 pi electrons in a flat five ring make it aromatic, the most stable of the three.",
-          "c6": "The charge spreads over three carbons, but the sp3 CH2 breaks the ring. Being nonaromatic, the ring gives no extra help.",
+          "c6": "The charge spreads over three carbons, but the sp³ CH₂ breaks the ring. Being nonaromatic, the ring gives no extra help.",
           "c3": "4 pi electrons in a flat triangle make it antiaromatic, the least stable."
         }
       },
@@ -2722,7 +2722,7 @@ export const U2_POOLS: UnitPools = {
             0
           ],
           "prompt": "The cation's plus carbon has an empty p orbital. Count what it gives the ring.",
-          "brief": "A positive ring carbon is sp2 with an empty p orbital.",
+          "brief": "A positive ring carbon is sp² with an empty p orbital.",
           "correctOptionId": "none",
           "options": [
             {
@@ -2753,7 +2753,7 @@ export const U2_POOLS: UnitPools = {
       "problemId": "u2-u2-chg-ladder-acid",
       "topic": "aromaticity",
       "difficulty": 1100,
-      "problemPrompt": "Rank cyclopenta-1,3-diene, cyclohexa-1,3-diene and cyclopropene by the acidity of their CH2 hydrogens, most acidic first.",
+      "problemPrompt": "Rank cyclopenta-1,3-diene, cyclohexa-1,3-diene and cyclopropene by the acidity of their CH₂ hydrogens, most acidic first.",
       "criterionText": "most acidic",
       "items": [
         {
@@ -2814,13 +2814,13 @@ export const U2_POOLS: UnitPools = {
           "aromaticity",
           "conjugate_base_stability_argument"
         ],
-        "prompt": "Rank these by acidity at the CH2, most acidic first.",
-        "brief": "Remove H+ from the CH2 and classify the anion left behind.",
+        "prompt": "Rank these by acidity at the CH₂, most acidic first.",
+        "brief": "Remove H⁺ from the CH₂ and classify the anion left behind.",
         "criterion": "acidity",
         "direction": "descending",
         "notes": {
           "cpd": "Its conjugate base has 6 pi electrons and is aromatic, so it is the strongest acid here.",
-          "chd": "Its conjugate base keeps an sp3 CH2, which makes it nonaromatic. The ring neither helps nor hurts.",
+          "chd": "Its conjugate base keeps an sp³ CH₂, which makes it nonaromatic. The ring neither helps nor hurts.",
           "cpe": "Its conjugate base has 4 pi electrons in a flat triangle, antiaromatic. That makes it the weakest acid."
         }
       },
@@ -2872,7 +2872,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Removing H+ turned the sp3 CH2 into a carbon with a lone pair in a p orbital. Now the loop is complete."
+              "why": "Removing H⁺ turned the sp³ CH₂ into a carbon with a lone pair in a p orbital. Now the loop is complete."
             }
           ]
         }
@@ -2895,8 +2895,8 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Cyclopentadiene loses H+ from its CH2. Draw the anion that forms.",
-          "brief": "Put the minus charge on the carbon that lost H+.",
+          "prompt": "Cyclopentadiene loses H⁺ from its CH₂. Draw the anion that forms.",
+          "brief": "Put the minus charge on the carbon that lost H⁺.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -2942,7 +2942,7 @@ export const U2_POOLS: UnitPools = {
                 }
               ]
             },
-            "name": "cyclopentadiene, CH2 circled",
+            "name": "cyclopentadiene, CH₂ circled",
             "large": true
           },
           "answer": {
@@ -3001,11 +3001,11 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The old CH2 carbon keeps a lone pair in a p orbital. Now the ring has five p orbitals and 6 pi electrons, n = 1, and it is aromatic.",
+          "why": "The old CH₂ carbon keeps a lone pair in a p orbital. Now the ring has five p orbitals and 6 pi electrons, n = 1, and it is aromatic.",
           "lookAt": "Only the proton leaves. Its bonding pair stays on carbon as a lone pair, so the charge is minus."
         }
       },
-      "explanation": "Losing H+ turns the sp3 CH2 into a carbon with a lone pair in a p orbital, which closes the loop. With five atoms and 6 pi electrons, the cyclopentadienyl anion is aromatic.",
+      "explanation": "Losing H⁺ turns the sp³ CH₂ into a carbon with a lone pair in a p orbital, which closes the loop. With five atoms and 6 pi electrons, the cyclopentadienyl anion is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: cyclopentadienyl anion aromatic; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3069,7 +3069,7 @@ export const U2_POOLS: UnitPools = {
             2
           ],
           "prompt": "Cycloheptatriene loses hydride, H with both electrons. Draw the cation.",
-          "brief": "The old CH2 carbon keeps one H and is left with an empty p orbital. Put the plus there.",
+          "brief": "The old CH₂ carbon keeps one H and is left with an empty p orbital. Put the plus there.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -3128,7 +3128,7 @@ export const U2_POOLS: UnitPools = {
                 }
               ]
             },
-            "name": "cycloheptatriene, CH2 circled",
+            "name": "cycloheptatriene, CH₂ circled",
             "large": true
           },
           "answer": {
@@ -3198,7 +3198,7 @@ export const U2_POOLS: UnitPools = {
           "lookAt": "Hydride leaves with its pair, so that carbon keeps only three bonds and carries the plus charge."
         }
       },
-      "explanation": "Removing hydride leaves the old CH2 carbon with an empty p orbital, which still closes the loop. With seven atoms and 6 pi electrons, tropylium is aromatic.",
+      "explanation": "Removing hydride leaves the old CH₂ carbon with an empty p orbital, which still closes the loop. With seven atoms and 6 pi electrons, tropylium is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: tropylium aromatic; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3504,7 +3504,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "chd",
               "text": "Cyclohexa-1,3-diene",
-              "why": "Its anion spreads the charge over three carbons, but the ring still has an sp3 CH2. It is nonaromatic, so the ring gives no extra help."
+              "why": "Its anion spreads the charge over three carbons, but the ring still has an sp³ CH₂. It is nonaromatic, so the ring gives no extra help."
             },
             {
               "id": "cht",
@@ -3514,7 +3514,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "cpd",
               "text": "Cyclopenta-1,3-diene",
-              "why": "Losing H+ from the CH2 gives an anion with 6 pi electrons, aromatic. A very stable base means a strong acid."
+              "why": "Losing H⁺ from the CH₂ gives an anion with 6 pi electrons, aromatic. A very stable base means a strong acid."
             }
           ]
         }
@@ -3548,12 +3548,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "There is no slip",
-              "why": "Losing H+ turns nonaromatic cyclopentadiene into an anion with 6 pi electrons. That anion is aromatic."
+              "why": "Losing H⁺ turns nonaromatic cyclopentadiene into an anion with 6 pi electrons. That anion is aromatic."
             },
             {
               "id": "aromatic",
               "text": "A charge can complete 4n + 2",
-              "why": "Taking H+ off the CH2 leaves a lone pair in a p orbital. The anion holds 6 pi electrons and is aromatic, which is why cyclopentadiene gives up that H so easily."
+              "why": "Taking H⁺ off the CH₂ leaves a lone pair in a p orbital. The anion holds 6 pi electrons and is aromatic, which is why cyclopentadiene gives up that H so easily."
             }
           ]
         }
@@ -3583,12 +3583,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "sp",
               "text": "Its C-H bond is on an sp carbon",
-              "why": "The acidic CH2 is sp3. The effect comes from what happens after the proton leaves."
+              "why": "The acidic CH₂ is sp³. The effect comes from what happens after the proton leaves."
             },
             {
               "id": "aro",
               "text": "Its conjugate base is aromatic",
-              "why": "Removing H+ leaves a lone pair in a p orbital, completing a loop of 6 pi electrons. An aromatic base is a stable base."
+              "why": "Removing H⁺ leaves a lone pair in a p orbital, completing a loop of 6 pi electrons. An aromatic base is a stable base."
             },
             {
               "id": "anti",
@@ -3623,7 +3623,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "bond",
               "text": "Its C-Br bond is unusually weak",
-              "why": "It is an ordinary C-Br bond on an sp3 carbon. What differs is what is left behind."
+              "why": "It is an ordinary C-Br bond on an sp³ carbon. What differs is what is left behind."
             },
             {
               "id": "arom",
@@ -3663,7 +3663,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c5ene",
               "text": "3-bromocyclopent-1-ene",
-              "why": "Losing bromide leaves an allylic cation, but the ring keeps two sp3 CH2 carbons. It is nonaromatic, so the ring neither helps nor hurts."
+              "why": "Losing bromide leaves an allylic cation, but the ring keeps two sp³ CH₂ carbons. It is nonaromatic, so the ring neither helps nor hurts."
             },
             {
               "id": "c7",
@@ -3706,7 +3706,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "Three signals",
-              "why": "The two CH3 groups are the same by symmetry, as are the four ring H. That makes two kinds of H."
+              "why": "The two CH₃ groups are the same by symmetry, as are the four ring H. That makes two kinds of H."
             },
             {
               "id": "up",
@@ -3716,12 +3716,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "down",
               "text": "Two signals, ring H at 6.5 to 8 ppm",
-              "why": "Four ring H are one kind and six CH3 H the other. The ring H sit outside an aromatic ring, about 6.5 to 8 ppm."
+              "why": "Four ring H are one kind and six CH₃ H the other. The ring H sit outside an aromatic ring, about 6.5 to 8 ppm."
             }
           ]
         }
       },
-      "explanation": "Worked example. Classify the ring first: it is aromatic, so it has a ring current. Its four H sit outside the ring, where the current deshields them, about 6.5 to 8 ppm. The CH3 H are on carbons bonded to the ring, not on it, so they are not in that band. By symmetry there are 2 kinds of H, so 2 signals.",
+      "explanation": "Worked example. Classify the ring first: it is aromatic, so it has a ring current. Its four H sit outside the ring, where the current deshields them, about 6.5 to 8 ppm. The CH₃ H are on carbons bonded to the ring, not on it, so they are not in that band. By symmetry there are 2 kinds of H, so 2 signals.",
       "provenance": "scripts/u2_pools.py: Huckel counter: ring aromatic; RDKit symmetry classes of the H-bearing carbons: 2; band from the NMR teaching table. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3918,7 +3918,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "alk",
               "text": "About 0.9 to 1.5 ppm",
-              "why": "Every COT carbon is sp2 in a C=C. Alkyl H sit on sp3 carbons."
+              "why": "Every COT carbon is sp² in a C=C. Alkyl H sit on sp³ carbons."
             }
           ]
         }
@@ -4033,7 +4033,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "dhf",
               "text": "2,3-Dihydrofuran",
-              "why": "Its C=C H are vinylic, about 4.5 to 6.5 ppm. The two sp3 CH2 carbons break the loop, so there is no ring current."
+              "why": "Its C=C H are vinylic, about 4.5 to 6.5 ppm. The two sp³ CH₂ carbons break the loop, so there is no ring current."
             },
             {
               "id": "thi",
@@ -4048,7 +4048,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "chd",
               "text": "Cyclohexa-1,3-diene",
-              "why": "Two sp3 CH2 carbons break the loop. Its C=C H are vinylic, about 4.5 to 6.5 ppm."
+              "why": "Two sp³ CH₂ carbons break the loop. Its C=C H are vinylic, about 4.5 to 6.5 ppm."
             }
           ]
         }
@@ -4088,7 +4088,7 @@ export const U2_POOLS: UnitPools = {
           },
           {
             "id": "alkyl",
-            "left": "H on an sp3 carbon",
+            "left": "H on an sp³ carbon",
             "right": "about 0.9 to 1.5 ppm",
             "why": "With no pi bond nearby, plain alkyl H are far upfield."
           },
@@ -4165,7 +4165,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "C3 and C5",
-              "why": "Those are the meta carbons, two bonds from the OCH3 carbon. Because the charge moves in steps of one double bond, it skips them."
+              "why": "Those are the meta carbons, two bonds from the OCH₃ carbon. Because the charge moves in steps of one double bond, it skips them."
             },
             {
               "id": "part",
@@ -4174,18 +4174,18 @@ export const U2_POOLS: UnitPools = {
             },
             {
               "id": "ipso",
-              "text": "C1, the carbon on the OCH3",
+              "text": "C1, the carbon on the OCH₃",
               "why": "C1 keeps four bonds in every form, so it never holds the charge. The charge starts next door to it."
             },
             {
               "id": "op",
               "text": "C2, C4 and C6",
-              "why": "The pair moves a double bond over each time, so the charge lands one bond (ortho) and three bonds (para) from the OCH3 carbon."
+              "why": "The pair moves a double bond over each time, so the charge lands one bond (ortho) and three bonds (para) from the OCH₃ carbon."
             }
           ]
         }
       },
-      "explanation": "A donor like OCH3 or OH puts negative charge on the ortho and para carbons. That is why o and p are the positions that matter.",
+      "explanation": "A donor like OCH₃ or OH puts negative charge on the ortho and para carbons. That is why o and p are the positions that matter.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4223,13 +4223,13 @@ export const U2_POOLS: UnitPools = {
             },
             {
               "id": "ipso",
-              "text": "C1, the carbon on the NO2",
+              "text": "C1, the carbon on the NO₂",
               "why": "C1 keeps four bonds in every form, so the positive charge never lands on it."
             }
           ]
         }
       },
-      "explanation": "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position. The positive charge skips meta, so meta keeps more of its electrons.",
+      "explanation": "An acceptor like NO₂ makes the ortho and para carbons electron poor. Meta is left as the least poor position. The positive charge skips meta, so meta keeps more of its electrons.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4247,7 +4247,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "CH3 donates electrons. Say where nitrating toluene mainly puts NO2.",
+          "prompt": "CH₃ donates electrons. Say where nitrating toluene mainly puts NO₂.",
           "correctOptionId": "op",
           "options": [
             {
@@ -4286,7 +4286,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "NO2 pulls electrons. Pick the main product of brominating nitrobenzene.",
+          "prompt": "NO₂ pulls electrons. Pick the main product of brominating nitrobenzene.",
           "correctOptionId": "m",
           "options": [
             {
@@ -4325,7 +4325,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cl pulls electrons but has lone pairs. Say where nitrating chlorobenzene puts NO2.",
+          "prompt": "Cl pulls electrons but has lone pairs. Say where nitrating chlorobenzene puts NO₂.",
           "correctOptionId": "op",
           "options": [
             {
@@ -4364,8 +4364,8 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A nucleophile replaces Cl only if NO2 can hold the charge. Pick the ring that reacts.",
-          "brief": "NO2 must be ortho or para to the Cl",
+          "prompt": "A nucleophile replaces Cl only if NO₂ can hold the charge. Pick the ring that reacts.",
+          "brief": "NO₂ must be ortho or para to the Cl",
           "correctOptionId": "p",
           "options": [
             {
@@ -4376,12 +4376,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "1-Chloro-4-nitrobenzene",
-              "why": "NO2 sits para to Cl. It can take the negative charge that builds up, so this ring reacts."
+              "why": "NO₂ sits para to Cl. It can take the negative charge that builds up, so this ring reacts."
             },
             {
               "id": "m",
               "text": "1-Chloro-3-nitrobenzene",
-              "why": "Here NO2 sits meta to Cl. The negative charge skips the meta carbon, so NO2 cannot help from there."
+              "why": "Here NO₂ sits meta to Cl. The negative charge skips the meta carbon, so NO₂ cannot help from there."
             }
           ]
         }
@@ -4532,7 +4532,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "aniline",
               "text": "Aniline",
-              "why": "Aniline has NH2 on the ring. This group is OH."
+              "why": "Aniline has NH₂ on the ring. This group is OH."
             },
             {
               "id": "phenol",
@@ -4542,7 +4542,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Phenol is benzene with OH, aniline with NH2, anisole with OCH3.",
+      "explanation": "Phenol is benzene with OH, aniline with NH₂, anisole with OCH₃.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4576,12 +4576,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "ket",
               "text": "Acetophenone",
-              "why": "Acetophenone has CH3 on the carbonyl carbon. This one has an OH."
+              "why": "Acetophenone has CH₃ on the carbonyl carbon. This one has an OH."
             }
           ]
         }
       },
-      "explanation": "COOH on benzene is benzoic acid. Read what sits on the carbonyl carbon. It will be H, CH3 or OH.",
+      "explanation": "COOH on benzene is benzoic acid. Read what sits on the carbonyl carbon. It will be H, CH₃ or OH.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4606,12 +4606,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "The Br para to COOH",
-              "why": "This ring swaps the two groups. The CH3 sits meta to COOH and the Br para, which is 4-bromo-3-methyl."
+              "why": "This ring swaps the two groups. The CH₃ sits meta to COOH and the Br para, which is 4-bromo-3-methyl."
             },
             {
               "id": "b",
-              "text": "The Br meta and the CH3 para to COOH",
-              "why": "COOH carbon is C1. Br is two bonds round at C3 and CH3 is straight across at C4."
+              "text": "The Br meta and the CH₃ para to COOH",
+              "why": "COOH carbon is C1. Br is two bonds round at C3 and CH₃ is straight across at C4."
             },
             {
               "id": "c",
@@ -4644,23 +4644,23 @@ export const U2_POOLS: UnitPools = {
           "options": [
             {
               "id": "c",
-              "text": "NO2 next to the NH2",
-              "why": "Next door to the NH2 carbon is C2, which is 2-nitroaniline."
+              "text": "NO₂ next to the NH₂",
+              "why": "Next door to the NH₂ carbon is C2, which is 2-nitroaniline."
             },
             {
               "id": "b",
-              "text": "NO2 meta to the NH2",
-              "why": "Aniline's NH2 carbon is C1. Two ring bonds round is C3, one carbon between, which is meta."
+              "text": "NO₂ meta to the NH₂",
+              "why": "Aniline's NH₂ carbon is C1. Two ring bonds round is C3, one carbon between, which is meta."
             },
             {
               "id": "a",
-              "text": "NO2 across from the NH2",
-              "why": "Straight across the ring from the NH2 carbon is C4, which is 4-nitroaniline."
+              "text": "NO₂ across from the NH₂",
+              "why": "Straight across the ring from the NH₂ carbon is C4, which is 4-nitroaniline."
             }
           ]
         }
       },
-      "explanation": "Aniline is benzene with NH2. The amine outranks nitro, so it is the parent and its carbon is C1. Nitro is a numbered prefix, and C3 is meta.",
+      "explanation": "Aniline is benzene with NH₂. The amine outranks nitro, so it is the parent and its carbon is C1. Nitro is a numbered prefix, and C3 is meta.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4683,23 +4683,23 @@ export const U2_POOLS: UnitPools = {
           "options": [
             {
               "id": "t4",
-              "text": "Cl across from the CH3",
+              "text": "Cl across from the CH₃",
               "why": "C4 is straight across from the methyl carbon. That ring is 4-chlorotoluene."
             },
             {
               "id": "t2",
-              "text": "Cl next to the CH3",
-              "why": "Toluene's CH3 carbon is C1. The neighbouring carbon is C2, which is ortho."
+              "text": "Cl next to the CH₃",
+              "why": "Toluene's CH₃ carbon is C1. The neighbouring carbon is C2, which is ortho."
             },
             {
               "id": "t3",
-              "text": "Cl one carbon away from the CH3",
-              "why": "C3 has one carbon between it and the CH3 carbon. That ring is 3-chlorotoluene."
+              "text": "Cl one carbon away from the CH₃",
+              "why": "C3 has one carbon between it and the CH₃ carbon. That ring is 3-chlorotoluene."
             }
           ]
         }
       },
-      "explanation": "With toluene as the parent, the CH3 carbon is C1, so C2 is the carbon right next to it.",
+      "explanation": "With toluene as the parent, the CH₃ carbon is C1, so C2 is the carbon right next to it.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4975,7 +4975,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyr",
               "text": "4H-Pyran",
-              "why": "The CH2 across from the O is sp3, with no p orbital. The loop is broken at the first test, so this ring is nonaromatic."
+              "why": "The CH₂ across from the O is sp³, with no p orbital. The loop is broken at the first test, so this ring is nonaromatic."
             },
             {
               "id": "az",
@@ -4985,7 +4985,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Run the four tests in order. 4H-pyran stops at the first one: its sp3 CH2 has no p orbital, so it is nonaromatic. Isoxazole and 1H-azirine pass the gate; isoxazole counts 6 (4n + 2, aromatic) and azirine counts 4 (4n, antiaromatic).",
+      "explanation": "Run the four tests in order. 4H-pyran stops at the first one: its sp³ CH₂ has no p orbital, so it is nonaromatic. Isoxazole and 1H-azirine pass the gate; isoxazole counts 6 (4n + 2, aromatic) and azirine counts 4 (4n, antiaromatic).",
       "provenance": "scripts/u2_pools.py: Huckel counter class of each ring; names checked by OPSIN. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on azirine (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -5004,7 +5004,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pyridine and 3-chloropyridine both take H+ on N. Pick the stronger base.",
+          "prompt": "Pyridine and 3-chloropyridine both take H⁺ on N. Pick the stronger base.",
           "brief": "Same rule as for acids, read on the base. What does Cl do to the N's lone pair.",
           "correctOptionId": "py",
           "options": [
@@ -5016,7 +5016,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "py",
               "text": "Pyridine, with nothing pulling on N",
-              "why": "Nothing pulls on its N's pair. In 3-chloropyridine the Cl pulls density away through the sigma bonds, so that pair is less ready to take H+."
+              "why": "Nothing pulls on its N's pair. In 3-chloropyridine the Cl pulls density away through the sigma bonds, so that pair is less ready to take H⁺."
             },
             {
               "id": "cl_more",
@@ -5091,7 +5091,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c3",
               "text": "Bromocyclopropane",
-              "why": "Its cation keeps two sp3 CH2 carbons, so the ring is nonaromatic and gives no help."
+              "why": "Its cation keeps two sp³ CH₂ carbons, so the ring is nonaromatic and gives no help."
             },
             {
               "id": "c5",
@@ -5164,14 +5164,14 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pyrazole takes H+ at one atom. Pick the basic one.",
+          "prompt": "Pyrazole takes H⁺ at one atom. Pick the basic one.",
           "brief": "Find each N's pair: in the ring's pi system, or in the plane.",
           "correctOptionId": "n",
           "options": [
             {
               "id": "nh",
               "text": "The N that carries the H",
-              "why": "This N's pair is in a p orbital and is part of the aromatic six. Using it on H+ would break the ring's sextet."
+              "why": "This N's pair is in a p orbital and is part of the aromatic six. Using it on H⁺ would break the ring's sextet."
             },
             {
               "id": "c",
@@ -5181,7 +5181,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "n",
               "text": "The N in the ring C=N",
-              "why": "This N is in a ring C=N, so its pair sits in the ring plane, outside the pi system. It is free to take H+."
+              "why": "This N is in a ring C=N, so its pair sits in the ring plane, outside the pi system. It is free to take H⁺."
             }
           ]
         }
@@ -5245,8 +5245,8 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             3
           ],
-          "prompt": "Thiazole takes one H+. Draw the ion it makes.",
-          "brief": "Put the H+ on the atom whose lone pair is free, then give that atom its charge.",
+          "prompt": "Thiazole takes one H⁺. Draw the ion it makes.",
+          "brief": "Put the H⁺ on the atom whose lone pair is free, then give that atom its charge.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -5394,7 +5394,7 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The N's pair sat in the ring plane, so it takes the H+ and the N gains a plus. The ring keeps its six pi electrons and stays aromatic.",
+          "why": "The N's pair sat in the ring plane, so it takes the H⁺ and the N gains a plus. The ring keeps its six pi electrons and stays aromatic.",
           "lookAt": "The N is in a ring C=N. Draw N-H on it with a plus, and leave the S and the ring bonds as they were."
         }
       },
@@ -5422,13 +5422,13 @@ export const U2_NOMEN_CARDS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "NO2+ attacks a ring. Pick the ring that nitrates fastest.",
+          "prompt": "NO₂⁺ attacks a ring. Pick the ring that nitrates fastest.",
           "correctOptionId": "tol",
           "options": [
             {
               "id": "nb",
               "text": "Nitrobenzene",
-              "why": "NO2 pulls electrons out, leaving this ring the poorest at attacking. It nitrates slowest."
+              "why": "NO₂ pulls electrons out, leaving this ring the poorest at attacking. It nitrates slowest."
             },
             {
               "id": "bz",
@@ -5438,7 +5438,7 @@ export const U2_NOMEN_CARDS: UnitPools = {
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "CH3 donates electrons. The ring is richer than benzene and nitrates fastest."
+              "why": "CH₃ donates electrons. The ring is richer than benzene and nitrates fastest."
             }
           ]
         }
@@ -5500,28 +5500,28 @@ export const U2_NOMEN_CARDS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzyl is C6H5CH2. Find benzyl chloride.",
+          "prompt": "Benzyl is C₆H₅CH₂. Find benzyl chloride.",
           "correctOptionId": "bn",
           "options": [
             {
               "id": "cb",
               "text": "Chlorobenzene",
-              "why": "Cl sits straight on the ring here. Benzyl needs a CH2 in between."
+              "why": "Cl sits straight on the ring here. Benzyl needs a CH₂ in between."
             },
             {
               "id": "ct",
               "text": "2-Chlorotoluene",
-              "why": "Cl is on the ring, with the CH3 as a separate group. Benzyl has Cl on the CH2."
+              "why": "Cl is on the ring, with the CH₃ as a separate group. Benzyl has Cl on the CH₂."
             },
             {
               "id": "bn",
               "text": "Benzyl chloride",
-              "why": "The ring carries a CH2 with the Cl on it. Ring plus CH2 is benzyl."
+              "why": "The ring carries a CH₂ with the Cl on it. Ring plus CH₂ is benzyl."
             }
           ]
         }
       },
-      "explanation": "Phenyl is the ring itself as a branch, C6H5. Benzyl is the ring plus one CH2, C6H5CH2.",
+      "explanation": "Phenyl is the ring itself as a branch, C₆H₅. Benzyl is the ring plus one CH₂, C₆H₅CH₂.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5545,17 +5545,17 @@ export const U2_NOMEN_CARDS: UnitPools = {
             {
               "id": "pe",
               "text": "2-Phenylethanol",
-              "why": "Phenyl is the ring as a branch, with two CH2 carbons leading to the OH. That makes ethanol the parent."
+              "why": "Phenyl is the ring as a branch, with two CH₂ carbons leading to the OH. That makes ethanol the parent."
             },
             {
               "id": "bo",
               "text": "Benzyl alcohol",
-              "why": "Benzyl alcohol has only one CH2 between the ring and the OH. This one has two."
+              "why": "Benzyl alcohol has only one CH₂ between the ring and the OH. This one has two."
             },
             {
               "id": "ph",
               "text": "Phenol",
-              "why": "Phenol has OH straight on the ring. Here CH2CH2 sits between them."
+              "why": "Phenol has OH straight on the ring. Here CH₂CH₂ sits between them."
             }
           ]
         }
@@ -5584,17 +5584,17 @@ export const U2_NOMEN_CARDS: UnitPools = {
             {
               "id": "c",
               "text": "2,4-Dinitrophenol",
-              "why": "OH is C1. Count from there and one NO2 is next door at C2, the other straight across at C4."
+              "why": "OH is C1. Count from there and one NO₂ is next door at C2, the other straight across at C4."
             },
             {
               "id": "a",
               "text": "2,5-Dinitrophenol",
-              "why": "The second NO2 is straight across from the OH, which is C4, not C5."
+              "why": "The second NO₂ is straight across from the OH, which is C4, not C5."
             },
             {
               "id": "b",
               "text": "3,5-Dinitrophenol",
-              "why": "Both NO2 would be meta to the OH. The drawing has one right next door."
+              "why": "Both NO₂ would be meta to the OH. The drawing has one right next door."
             }
           ]
         }
@@ -5623,22 +5623,22 @@ export const U2_NOMEN_CARDS: UnitPools = {
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "Toluene has CH3 on the ring. This group has an O between the ring and the CH3."
+              "why": "Toluene has CH₃ on the ring. This group has an O between the ring and the CH₃."
             },
             {
               "id": "ph",
               "text": "Phenol",
-              "why": "Phenol is OH on the ring. This O carries a CH3 where phenol has an H."
+              "why": "Phenol is OH on the ring. This O carries a CH₃ where phenol has an H."
             },
             {
               "id": "an",
               "text": "Anisole",
-              "why": "Methoxy (OCH3) on benzene is anisole."
+              "why": "Methoxy (OCH₃) on benzene is anisole."
             }
           ]
         }
       },
-      "explanation": "Anisole is benzene with OCH3. Phenol has OH, toluene has CH3.",
+      "explanation": "Anisole is benzene with OCH₃. Phenol has OH, toluene has CH₃.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5667,7 +5667,7 @@ export const U2_NOMEN_CARDS: UnitPools = {
             {
               "id": "ket",
               "text": "Acetophenone",
-              "why": "Acetophenone has a CH3 on the carbonyl carbon. This one has an H."
+              "why": "Acetophenone has a CH₃ on the carbonyl carbon. This one has an H."
             },
             {
               "id": "acid",
@@ -5677,7 +5677,7 @@ export const U2_NOMEN_CARDS: UnitPools = {
           ]
         }
       },
-      "explanation": "Read what sits on the carbonyl carbon. H is benzaldehyde, CH3 is acetophenone, OH is benzoic acid.",
+      "explanation": "Read what sits on the carbonyl carbon. H is benzaldehyde, CH₃ is acetophenone, OH is benzoic acid.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5740,22 +5740,22 @@ export const U2_NOMEN_CARDS: UnitPools = {
             {
               "id": "345",
               "text": "3,4,5-Tribromotoluene",
-              "why": "Nothing in this name sits next to the CH3 carbon. The drawing has two Br groups beside it."
+              "why": "Nothing in this name sits next to the CH₃ carbon. The drawing has two Br groups beside it."
             },
             {
               "id": "246",
               "text": "2,4,6-Tribromotoluene",
-              "why": "CH3 carbon is C1. Both neighbours (C2, C6) and the carbon across (C4) carry Br."
+              "why": "CH₃ carbon is C1. Both neighbours (C2, C6) and the carbon across (C4) carry Br."
             },
             {
               "id": "245",
               "text": "2,4,5-Tribromotoluene",
-              "why": "Both carbons beside the CH3 carbon hold Br here. That makes the numbers 2 and 6, where this name says 2 and 5."
+              "why": "Both carbons beside the CH₃ carbon hold Br here. That makes the numbers 2 and 6, where this name says 2 and 5."
             }
           ]
         }
       },
-      "explanation": "Toluene is the parent, so the CH3 carbon is C1. Then number the way that gives the lowest locants, 2,4,6.",
+      "explanation": "Toluene is the parent, so the CH₃ carbon is C1. Then number the way that gives the lowest locants, 2,4,6.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -8555,7 +8555,7 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
           }
         ]
       },
-      "name": "add H2: two sp3 carbons, not aromatic"
+      "name": "add H₂: two sp³ carbons, not aromatic"
     },
     "large": true
   },
@@ -9584,7 +9584,7 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
         {
           "x": 57.0,
           "y": 33.0,
-          "t": "lose H+",
+          "t": "lose H⁺",
           "size": 10
         },
         {
@@ -10894,7 +10894,7 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
         }
       ]
     },
-    "name": "NO2+, the attacking group"
+    "name": "NO₂⁺, the attacking group"
   },
   "u2-nom-snar": {
     "kind": "structure",
@@ -21549,7 +21549,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "flat ring; it fails on the sp3 CH2 before planarity matters",
+    "planarReason": "flat ring; it fails on the sp³ CH₂ before planarity matters",
     "frostLevelsBottomUp": null
   },
   "cp_anion": {
@@ -22258,7 +22258,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": false,
-    "planarReason": "boat; it fails on the sp3 CH2 first anyway",
+    "planarReason": "boat; it fails on the sp³ CH₂ first anyway",
     "frostLevelsBottomUp": null
   },
   "pyridine": {
@@ -22348,7 +22348,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 58.5,
         "element": "N",
         "pi": 1,
-        "orbital": "sp2"
+        "orbital": "sp²"
       },
       {
         "index": 4,
@@ -22573,7 +22573,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 65.8,
         "element": "O",
         "pi": 2,
-        "orbital": "p+sp2"
+        "orbital": "p+sp²"
       },
       {
         "index": 3,
@@ -22682,7 +22682,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 65.8,
         "element": "S",
         "pi": 2,
-        "orbital": "p+sp2"
+        "orbital": "p+sp²"
       },
       {
         "index": 3,
@@ -22809,7 +22809,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 44.5,
         "element": "N",
         "pi": 1,
-        "orbital": "sp2"
+        "orbital": "sp²"
       },
       {
         "index": 3,
@@ -23463,7 +23463,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "near flat; it fails on the two sp3 CH2 groups first",
+    "planarReason": "near flat; it fails on the two sp³ CH₂ groups first",
     "frostLevelsBottomUp": null
   },
   "pyrroline": {
@@ -23557,7 +23557,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 55.2,
         "element": "N",
         "pi": null,
-        "orbital": "sp3"
+        "orbital": "sp³"
       },
       {
         "index": 4,
@@ -23571,7 +23571,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "fails on the sp3 CH2 groups first",
+    "planarReason": "fails on the sp³ CH₂ groups first",
     "frostLevelsBottomUp": null
   },
   "pyrrolidine": {
@@ -23664,7 +23664,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 55.2,
         "element": "N",
         "pi": null,
-        "orbital": "sp3"
+        "orbital": "sp³"
       },
       {
         "index": 4,
@@ -23780,7 +23780,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "fails on the sp3 CH2 groups first",
+    "planarReason": "fails on the sp³ CH₂ groups first",
     "frostLevelsBottomUp": null
   },
   "dihydropyridine": {
@@ -23902,7 +23902,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "fails on the sp3 CH2 first",
+    "planarReason": "fails on the sp³ CH₂ first",
     "frostLevelsBottomUp": null
   },
   "pyridinium": {
@@ -24434,7 +24434,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "fails on the sp3 CH2 first",
+    "planarReason": "fails on the sp³ CH₂ first",
     "frostLevelsBottomUp": null
   },
   "c5_ene_cation": {
@@ -24524,7 +24524,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "fails on the sp3 CH2 groups first",
+    "planarReason": "fails on the sp³ CH₂ groups first",
     "frostLevelsBottomUp": null
   },
   "cyclohexane": {
@@ -24711,7 +24711,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": false,
-    "planarReason": "half chair; it fails on sp3 carbons first",
+    "planarReason": "half chair; it fails on sp³ carbons first",
     "frostLevelsBottomUp": null
   },
   "anthracene": {
@@ -25586,7 +25586,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 65.8,
         "element": "O",
         "pi": 2,
-        "orbital": "p+sp2"
+        "orbital": "p+sp²"
       },
       {
         "index": 3,
@@ -25601,7 +25601,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 18.6,
         "element": "N",
         "pi": 1,
-        "orbital": "sp2"
+        "orbital": "sp²"
       }
     ],
     "pi": 6,
@@ -25909,7 +25909,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 65.8,
         "element": "O",
         "pi": 2,
-        "orbital": "p+sp2"
+        "orbital": "p+sp²"
       },
       {
         "index": 3,
@@ -25917,7 +25917,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 69.4,
         "element": "N",
         "pi": 1,
-        "orbital": "sp2"
+        "orbital": "sp²"
       },
       {
         "index": 4,
@@ -26053,7 +26053,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "fails on the sp3 CH2 first",
+    "planarReason": "fails on the sp³ CH₂ first",
     "frostLevelsBottomUp": null
   },
   "phenanthrene": {
@@ -26363,7 +26363,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 65.8,
         "element": "S",
         "pi": 2,
-        "orbital": "p+sp2"
+        "orbital": "p+sp²"
       },
       {
         "index": 3,
@@ -26378,7 +26378,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 18.6,
         "element": "N",
         "pi": 1,
-        "orbital": "sp2"
+        "orbital": "sp²"
       }
     ],
     "pi": 6,
@@ -26499,7 +26499,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
         "y": 68.3,
         "element": "N",
         "pi": 1,
-        "orbital": "sp2"
+        "orbital": "sp²"
       },
       {
         "index": 4,
@@ -26582,7 +26582,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": null,
     "verdict": "nonaromatic",
     "planar": true,
-    "planarReason": "a triangle is always flat; it fails on the sp3 CH2 groups first",
+    "planarReason": "a triangle is always flat; it fails on the sp³ CH₂ groups first",
     "frostLevelsBottomUp": null
   }
 };

@@ -663,9 +663,9 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
     title: "Unit 14 · Amino Acids, Peptides & Proteins",
     note: "Branches off Units 7 and 8.",
     nodes: [
-      { id: "u14-orthogonal", kind: "spine", title: "Protecting-group orthogonality", blurb: "Boc/TFA, Cbz/H2-Pd, Fmoc/piperidine: three that never touch.", playable: { kind: "beat", id: "u14-orthogonal" } },
+      { id: "u14-orthogonal", kind: "spine", title: "Protecting-group orthogonality", blurb: "Boc/TFA, Cbz/H₂-Pd, Fmoc/piperidine: three that never touch.", playable: { kind: "beat", id: "u14-orthogonal" } },
       { id: "u14-zwitterion", kind: "branch", title: "Zwitterions and pI", blurb: "Titration curves, isoelectric point." },
-      { id: "u14-strecker", kind: "branch", title: "Strecker synthesis", blurb: "Aldehyde + NH3 + HCN, racemic." },
+      { id: "u14-strecker", kind: "branch", title: "Strecker synthesis", blurb: "Aldehyde + NH₃ + HCN, racemic." },
       { id: "u14-sorensen", kind: "branch", title: "Gabriel–malonic (Sorensen)", blurb: "Units 9 and 10 combined." },
       { id: "u14-red-am", kind: "branch", title: "Reductive amination of α-keto acids", blurb: "Unit 10 applied." },
       { id: "u14-coupling", kind: "branch", title: "Peptide coupling", blurb: "DCC or EDC/HOBt; racemization is the risk." },

@@ -72,16 +72,16 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   },
   // Stage B: HX and X2 on dienes. An H+ mix-up stands only against an HX item, a halogen one only against X2.
   "add-inner-proton": {
-    text: "H+ adds to an inner carbon of the diene.",
-    fix: "H+ adds to an end carbon, because only that leaves a cation next to the other C=C, where the charge can spread.",
+    text: "H⁺ adds to an inner carbon of the diene.",
+    fix: "H⁺ adds to an end carbon, because only that leaves a cation next to the other C=C, where the charge can spread.",
   },
   "add-x-on-subst": {
     text: "A halogen on a 3° carbon makes the product more stable, as a 3° carbon steadies a +.",
     fix: "The substitution of the C=C sets which of these products is more stable, and where the halogens sit does not change that.",
   },
   "hx-less-subst-cation": {
-    text: "H+ goes on the end carbon that leaves the less substituted cation.",
-    fix: "H+ goes on the end that leaves the better allylic cation, with more carbons on its charged carbons, since the better cation forms over the lower barrier.",
+    text: "H⁺ goes on the end carbon that leaves the less substituted cation.",
+    fix: "H⁺ goes on the end that leaves the better allylic cation, with more carbons on its charged carbons, since the better cation forms over the lower barrier.",
   },
   "kvt-thermo-is-fast": {
     text: "The thermodynamic product is the one that forms faster.",
@@ -102,8 +102,8 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   },
   // Stage C: NBS.
   "nbs-adds-across": {
-    text: "NBS adds Br across the C=C, as a bottle of Br2 does.",
-    fix: "NBS keeps Br2 at a trace, which is too little for Br2 to add across the C=C.",
+    text: "NBS adds Br across the C=C, as a bottle of Br₂ does.",
+    fix: "NBS keeps Br₂ at a trace, which is too little for Br₂ to add across the C=C.",
   },
   "nbs-vinylic": {
     text: "The vinylic C-H, on a carbon of the C=C, breaks first.",
@@ -111,11 +111,11 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   },
   "nbs-least-crowded": {
     text: "Br• takes the least crowded H, at the far end of the chain.",
-    fix: "Crowding barely matters to Br•. An end CH3 is a poor target since its 1° C-H bonds are the strongest sp3 C-H bonds in the chain.",
+    fix: "Crowding barely matters to Br•. An end CH₃ is a poor target since its 1° C-H bonds are the strongest sp³ C-H bonds in the chain.",
   },
   "nbs-conc-br2": {
-    text: "Concentrated Br2 makes allylic bromination cleaner.",
-    fix: "Allylic selectivity needs Br2 dilute, because concentrated Br2 adds across the C=C.",
+    text: "Concentrated Br₂ makes allylic bromination cleaner.",
+    fix: "Allylic selectivity needs Br₂ dilute, because concentrated Br₂ adds across the C=C.",
   },
   "nbs-hbr-peroxide": {
     text: "HBr with a peroxide works by radicals, so it brominates the allylic C-H.",
@@ -124,7 +124,7 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   // Stage D: Diels-Alder.
   "phile-delta-on-attached": {
     text: "A withdrawing group puts δ+ on the C=C carbon it sits on.",
-    fix: "The pull leaves δ+ on the far CH2 of the dienophile, not on the carbon carrying the group, because the C=C pair slides toward the group.",
+    fix: "The pull leaves δ+ on the far CH₂ of the dienophile, not on the carbon carrying the group, because the C=C pair slides toward the group.",
   },
   "diene-c2-delta-far": {
     text: "A donor on diene C2 sends δ− to the far end, C4.",
@@ -133,11 +133,11 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   // Numbered as the name on screen numbers it: (E)-penta-1,3-diene has its methyl on C4 and its CH2 end at C1.
   "diene-c4-methyl-self": {
     text: "The methyl on diene C4 puts δ− on C4, the carbon it sits on.",
-    fix: "A donor on C4 pushes density through the pi system to the far end, so δ− sits on C1, the CH2 end.",
+    fix: "A donor on C4 pushes density through the pi system to the far end, so δ− sits on C1, the CH₂ end.",
   },
   "st-trans-stabler": {
     text: "The trans product is more stable, so the two esters end up trans.",
-    fix: "Stability does not decide this, because once a ring carbon is sp3, nothing here lets it trade its two groups.",
+    fix: "Stability does not decide this, because once a ring carbon is sp³, nothing here lets it trade its two groups.",
   },
   "st-heat-scramble": {
     text: "Heat flips ring groups between faces after the ring forms, so both relations form.",

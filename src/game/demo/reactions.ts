@@ -2391,7 +2391,7 @@ export const TRAINER_REACTIONS: readonly TrainerReaction[] = [
   {
     id: "decarboxylation",
     title: "Decarboxylation",
-    brief: "A beta-keto acid loses CO2 through a six-membered ring. Four arrows, all at once.",
+    brief: "A beta-keto acid loses CO₂ through a six-membered ring. Four arrows, all at once.",
     successLine: "All four arrows moved together: the ketone oxygen took the proton, the O-H electrons became CO2's second pi bond, the C-C bond became the enol's alkene, and the old carbonyl pi settled onto oxygen. This is why malonic and acetoacetic ester syntheses end with gentle heating: the ring does the work.",
     step: DECARBOXYLATION,
     fromHints: {
@@ -2562,7 +2562,7 @@ export const TRAINER_REACTIONS: readonly TrainerReaction[] = [
   {
     id: "wolff-extrusion",
     title: "Wolff-Kishner, the exit",
-    brief: "The diazenyl anion falls apart: N2 tears itself free and leaves a carbanion holding the ticket.",
+    brief: "The diazenyl anion falls apart: N₂ tears itself free and leaves a carbanion holding the ticket.",
     successLine: "The C-N bond let go because the nitrogen pair could become N2's third bond: gas out, carbanion left behind, and the carbanion grabs a proton from solvent to finish carbonyl-to-CH2. The whole reduction is powered by how badly two nitrogens want to be dinitrogen.",
     step: WOLFF_EXTRUSION,
     fromHints: {

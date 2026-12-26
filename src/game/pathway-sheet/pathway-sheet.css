@@ -523,9 +523,11 @@ body:has(.ns-sheet[open]) .path-start {
   display: flex;
   gap: 0.625rem;
 }
+/* The longer label gets the wider key, so "Push the arrows" stays inside its key on a phone. */
 .ns-reaction__keys > * {
-  flex: 1 1 0;
-  padding-inline: 0.5rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: 0.625rem;
   white-space: nowrap;
 }
 

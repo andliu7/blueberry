@@ -9551,7 +9551,7 @@ export const U8_POOLS: UnitPools = {
               },
               "nacn": {
                 "to": [],
-                "note": "Cyanide swaps by SN2, which in this unit needs a primary halide. This C-Br carbon is not primary."
+                "note": "Cyanide swaps by SN2, which is cleanest on a primary C-Br. This C-Br carbon is more crowded, so E2 competes and some of it becomes an alkene. Look for a route that avoids SN2."
               },
               "cuprate": {
                 "to": [],
@@ -9722,7 +9722,7 @@ export const U8_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Mg turns the C-Br into a Grignard. CO₂ adds the sixth carbon and leaves the carboxylate. H₃O⁺, its own step, protonates it to the acid. Cyanide would need SN2 on a secondary carbon, which this unit does not use.",
+      "explanation": "Mg turns the C-Br into a Grignard. CO₂ adds the sixth carbon and leaves the carboxylate. H₃O⁺, its own step, protonates it to the acid. NaCN is the weaker plan here. Cyanide is also a base, so on a secondary C-Br some of the bromide loses HBr and becomes an alkene (E2) instead of the nitrile.",
       "provenance": "scripts/u8_pools.py: every step run through the Grignard, carbonation and workup steps; NaCN refused on a secondary halide. OpenStax Organic Chemistry ch. 21, section 21.10 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard, its CO2 carboxylate and a Grignard's alkoxide or imine anion wait for H3O+; SN2 with cyanide wants a primary halide, a cuprate adds once to an acyl chloride only, and NH3 with a free acid gives the salt (the unit's flagged conventions). Accepted routes found by the model: 2.",
       "placeholder": true
     },

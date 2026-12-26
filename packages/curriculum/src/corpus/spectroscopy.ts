@@ -25,7 +25,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
     topic: "spectroscopy_ir",
     difficulty: 1100,
     prompt:
-      "A compound of formula C4H8O gives a strong sharp infrared absorption at 1715 reciprocal " +
+      "A compound of formula C₄H₈O gives a strong sharp infrared absorption at 1715 reciprocal " +
       "centimetres and nothing between 3200 and 3600. Which compound is it?",
     answer: createMultipleChoiceAnswer({
       options: [
@@ -101,7 +101,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
     course: "orgo_1",
     topic: "degrees_of_unsaturation",
     difficulty: 750,
-    prompt: "How many degrees of unsaturation does a compound of formula C6H10 have?",
+    prompt: "How many degrees of unsaturation does a compound of formula C₆H₁₀ have?",
     answer: createNumericAnswer({
       text: "2",
       sigFigPolicy: "ignore",
@@ -112,7 +112,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
     }),
     solution: {
       whatHappened:
-        "The saturated formula for six carbons is C6H14, and this compound is four hydrogens short, which is two degrees.",
+        "The saturated formula for six carbons is C₆H₁₄, and this compound is four hydrogens short, which is two degrees.",
       why:
         "Every ring and every pi bond costs a molecule two hydrogens against the saturated " +
         "formula, so the hydrogen deficit divided by two counts them. C6H10 could be a compound " +
@@ -133,7 +133,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
             "The plus 2 is the two chain ends. A six carbon chain carries two hydrogens on each of " +
             "four middle carbons and three on each end carbon, which totals 14 rather than 12.",
           lookAt:
-            "Check the formula against a molecule you know. Hexane is C6H14, and 2n plus 2 has to " +
+            "Check the formula against a molecule you know. Hexane is C₆H₁₄, and 2n plus 2 has to " +
             "return that.",
         },
       },
@@ -147,7 +147,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
             "of the two carbons that join, and forming a pi bond does the same. So the deficit " +
             "counts hydrogens and half of it counts degrees.",
           lookAt:
-            "Test the halving on benzene. C6H6 is eight hydrogens short of C6H14, and benzene has " +
+            "Test the halving on benzene. C₆H₆ is eight hydrogens short of C₆H₁₄, and benzene has " +
             "four degrees, which is three double bonds and one ring.",
         },
       },
@@ -240,7 +240,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
     course: "orgo_2",
     topic: "degrees_of_unsaturation",
     difficulty: 1200,
-    prompt: "How many degrees of unsaturation does a compound of formula C8H9NO2 have?",
+    prompt: "How many degrees of unsaturation does a compound of formula C₈H₉NO₂ have?",
     answer: createNumericAnswer({
       text: "5",
       sigFigPolicy: "ignore",
@@ -267,7 +267,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
         state: { kind: "numeric", text: "4.5", unit: null },
         explanation: {
           whatHappened:
-            "This leaves the nitrogen out of the saturated formula, comparing against C8H18 and getting nine over two.",
+            "This leaves the nitrogen out of the saturated formula, comparing against C₈H₁₈ and getting nine over two.",
           why:
             "A non integer result is the tell that a heteroatom was mishandled, because rings and pi " +
             "bonds each cost exactly two hydrogens and can never produce a half. Adding one " +
@@ -288,7 +288,7 @@ export const SPECTROSCOPY_PROBLEMS: readonly Problem[] = Object.freeze([
             "bonded, so nothing is displaced and no hydrogen is lost. That is why ethanol, C2H6O, " +
             "has the same hydrogen count as ethane and zero degrees of unsaturation.",
           lookAt:
-            "Test the handling of oxygen on ethanol before applying it. C2H6O has to return zero, " +
+            "Test the handling of oxygen on ethanol before applying it. C₂H₆O has to return zero, " +
             "and subtracting for the oxygen would return one.",
         },
       },

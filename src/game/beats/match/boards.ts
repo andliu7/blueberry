@@ -111,7 +111,7 @@ export const ALKENE_OXIDATION_BOARD: MatchBeat = Object.freeze({
       id: "halohydrin",
       text: "One OH and one Br",
       why:
-        "That is Br2 in water, where water reaches the bromonium before bromide does. " +
+        "That is Br₂ in water, where water reaches the bromonium before bromide does. " +
         "Dichloromethane has no water in it, so bromide opens the ring and the product is the " +
         "dibromide.",
     },
@@ -373,7 +373,7 @@ const SEQUENCING_JOBS_BOARD: MatchBeat = Object.freeze({
       id: "bromination",
       text: "Bromine on, ortho para",
       why:
-        "Bromination is a real step and it is not this one. It belongs with Br2 and FeBr3, and " +
+        "Bromination is a real step and it is not this one. It belongs with Br₂ and FeBr₃, and " +
         "the bromine it leaves behind is permanent, so it cannot do the park-and-remove job " +
         "sulfonation was chosen for.",
     },

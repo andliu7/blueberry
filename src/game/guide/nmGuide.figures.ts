@@ -5910,7 +5910,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "nm-ab-ammonium": {
-    "caption": "Ammonia takes a proton and becomes ammonium. H+ is the bare proton that moves; NH4+ is the ion that carries one.",
+    "caption": "Ammonia takes a proton and becomes ammonium. H⁺ is the bare proton that moves; NH₄⁺ is the ion that carries one.",
     "panels": [
       {
         "kind": "mol",
@@ -6933,7 +6933,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "nm-ario-orbital": {
-    "caption": "Orbital: the more s character in the carbon's orbital, the closer the lone pair sits to the nucleus. sp (50% s) beats sp2 (33%) beats sp3 (25%).",
+    "caption": "Orbital: the more s character in the carbon's orbital, the closer the lone pair sits to the nucleus. sp (50% s) beats sp² (33%) beats sp³ (25%).",
     "panels": [
       {
         "kind": "mol",
@@ -6999,7 +6999,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
             }
           ]
         },
-        "name": "sp2 C-H"
+        "name": "sp² C-H"
       },
       {
         "kind": "mol",
@@ -7031,7 +7031,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
             }
           ]
         },
-        "name": "sp3 C-H"
+        "name": "sp³ C-H"
       }
     ],
     "placeholder": true

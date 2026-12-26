@@ -69,11 +69,11 @@ export const U1_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
   ],
   "u1-rank-anion": [
     { title: "Flip the alkyl trend", text: "Alkyl groups push electrons toward the charge. That hurts an anion, which already holds a lone pair, so fewer alkyl groups is better.", source: "u1-ani-why-alkyl", quote: "That helps an electron-poor cation. An anion is already full, so the same push hurts it." },
-    { title: "Check the orbital", text: "More s character in the lone pair's orbital steadies the anion, so sp beats sp2 and sp2 beats sp3.", source: "u1-ani-why-sp", quote: "sp > sp2 > sp3" },
-    { title: "Add resonance last", text: "An allylic C-H is the most acidic sp3 C-H in an alkene. Resonance spreads the charge it leaves.", source: "u1-ani-draw-pentene", quote: "Resonance makes the allylic C-H the most acidic sp3 C-H in an alkene" },
+    { title: "Check the orbital", text: "More s character in the lone pair's orbital steadies the anion, so sp beats sp² and sp² beats sp³.", source: "u1-ani-why-sp", quote: "sp > sp² > sp³" },
+    { title: "Add resonance last", text: "An allylic C-H is the most acidic sp³ C-H in an alkene. Resonance spreads the charge it leaves.", source: "u1-ani-draw-pentene", quote: "Resonance makes the allylic C-H the most acidic sp³ C-H in an alkene" },
   ],
   "u1-12v14": [
-    { title: "Protonate an end carbon", text: "H+ goes to an end carbon of the diene so the cation that is left is allylic.", source: "u1-12v14-protonate", quote: "Protonate an END carbon of the diene. That leaves the charge next to the other C=C." },
+    { title: "Protonate an end carbon", text: "H⁺ goes to an end carbon of the diene so the cation that is left is allylic.", source: "u1-12v14-protonate", quote: "Protonate an END carbon of the diene. That leaves the charge next to the other C=C." },
     { title: "Find both charged carbons", text: "C2 and C4 share the charge, so bromide can bond to either one.", source: "u1-12v14-which-carbon", quote: "You need both contributors, since bromide can bond to either charged carbon. C2 gives the 1,2 product, C4 the 1,4 product." },
     { title: "Write the 1,4 product", text: "H goes on C1 and the nucleophile on C4, which moves the double bond to the middle.", source: "u1-12v14-pick-14", quote: "In 1,4 addition, H goes on C1 and the nucleophile on C4. The double bond moves to C2=C3" },
   ],
@@ -97,7 +97,7 @@ export const U1_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
   ],
   "u1-nbs": [
     { title: "Find the allylic H", text: "The allylic C-H breaks first, because the radical it leaves spreads over two carbons.", source: "u1-cd-nbs-weakest", quote: "The allylic C-H breaks first because the neighbouring pi bond spreads the radical it leaves over two carbons" },
-    { title: "Keep the C=C", text: "NBS holds Br2 at a trace, so the C=C survives while Br takes the place of an allylic H.", source: "u1-cd-nbs-why", quote: "NBS holds Br2 at a trace." },
+    { title: "Keep the C=C", text: "NBS holds Br₂ at a trace, so the C=C survives while Br takes the place of an allylic H.", source: "u1-cd-nbs-why", quote: "NBS holds Br₂ at a trace." },
     { title: "Ignore the initiator choice", text: "Light and ROOR start the same chain, so the product does not change.", source: "u1-cd-nbs-initiator", quote: "Light and ROOR are interchangeable initiators." },
   ],
   "u1-mo": [
@@ -115,8 +115,8 @@ export const U1_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
     { title: "Then look at donors", text: "Donor groups help only if the diene can reach s-cis in the first place.", source: "u1-cd-dienes-edg-locked", quote: "A diene that cannot reach s-cis does not react, whatever its donor groups" },
   ],
   "u1-dienophiles": [
-    { title: "Look for a withdrawing group", text: "C=O, CN or NO2 on the dienophile lowers its LUMO. That brings it closer to the diene's HOMO and speeds the reaction.", source: "u1-cd-phile-fastest", quote: "Withdrawing groups (C=O, CN, NO2) on the dienophile lower its LUMO. That brings it closer to the diene's HOMO and speeds the reaction." },
-    { title: "Place it in the product", text: "The dienophile's groups end up on the sp3 carbons across the ring from the new C=C.", source: "u1-cd-phile-match", quote: "The dienophile's groups sit on the sp3 carbons across the ring." },
+    { title: "Look for a withdrawing group", text: "C=O, CN or NO₂ on the dienophile lowers its LUMO. That brings it closer to the diene's HOMO and speeds the reaction.", source: "u1-cd-phile-fastest", quote: "Withdrawing groups (C=O, CN, NO₂) on the dienophile lower its LUMO. That brings it closer to the diene's HOMO and speeds the reaction." },
+    { title: "Place it in the product", text: "The dienophile's groups end up on the sp³ carbons across the ring from the new C=C.", source: "u1-cd-phile-match", quote: "The dienophile's groups sit on the sp³ carbons across the ring." },
   ],
   "u1-da-predict": [
     { title: "Mark the diene's ends", text: "The ends make the two new sigma bonds, and the middle single bond becomes the ring's C=C.", source: "u1-cd-dienes-draw-dmb", quote: "The diene's ends make the two new sigma bonds, which is why its middle single bond becomes the ring's C=C." },
@@ -136,9 +136,9 @@ export const U1_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
 /** The video lessons' slots. Nothing is filmed; the walk-through is the script. */
 export const U1_VIDEO_SLOTS: Readonly<Record<string, VideoSlot>> = {
   "u1-allylic": { minutes: 2, status: "not-filmed", shows: ["An allyl cation with the pi pair sliding across", "Both contributors side by side", "Where the charge is shared"] },
-  "u1-12v14": { minutes: 3, status: "not-filmed", shows: ["H+ adding to an end carbon of butadiene", "The two bromide attacks from the one cation", "The 1,2 and 1,4 products named"] },
+  "u1-12v14": { minutes: 3, status: "not-filmed", shows: ["H⁺ adding to an end carbon of butadiene", "The two bromide attacks from the one cation", "The 1,2 and 1,4 products named"] },
   "u1-kvt": { minutes: 3, status: "not-filmed", shows: ["One start, two humps, two wells", "When cold, the product over the low hump stays", "When warm, products re-sort to the deep well"] },
-  "u1-nbs": { minutes: 2, status: "not-filmed", shows: ["Trace Br2 held by NBS", "The allylic H leaving", "Why the C=C survives"] },
+  "u1-nbs": { minutes: 2, status: "not-filmed", shows: ["Trace Br₂ held by NBS", "The allylic H leaving", "Why the C=C survives"] },
   "u1-da": { minutes: 3, status: "not-filmed", shows: ["Diene and dienophile approaching", "Two new sigma bonds at once", "The cyclohexene that results"] },
   "u1-dienes": { minutes: 2, status: "not-filmed", shows: ["s-cis against s-trans", "A locked s-cis diene reacting", "A locked s-trans diene that cannot"] },
   "u1-dienophiles": { minutes: 2, status: "not-filmed", shows: ["A withdrawing group lowering the LUMO", "A donor slowing the reaction", "Where the groups land in the product"] },

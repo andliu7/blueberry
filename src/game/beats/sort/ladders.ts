@@ -420,7 +420,7 @@ const NUCLEOPHILICITY_LADDER = sortContent({
         { id: "hydrosulfide", text: "HS minus, hydrosulfide" },
         { id: "hydroxide", text: "HO minus, hydroxide" },
         { id: "fluoride", text: "F minus, fluoride" },
-        { id: "water", text: "H2O, water" },
+        { id: "water", text: "H₂O, water" },
       ],
       correctOrder: ["hydrosulfide", "hydroxide", "fluoride", "water"],
     }),

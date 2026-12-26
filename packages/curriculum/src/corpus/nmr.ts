@@ -92,7 +92,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
     topic: "spectroscopy_nmr",
     difficulty: 950,
     prompt:
-      "In 1-bromopropane, the middle CH2 sits between a methyl group and the CH2 bearing the " +
+      "In 1-bromopropane, the middle CH₂ sits between a methyl group and the CH₂ bearing the " +
       "bromine. What multiplicity does its signal show?",
     answer: createMultipleChoiceAnswer({
       options: [
@@ -105,7 +105,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
     }),
     solution: {
       whatHappened:
-        "A sextet. The middle CH2 has five neighbouring hydrogens, three on the methyl and two on " +
+        "A sextet. The middle CH₂ has five neighbouring hydrogens, three on the methyl and two on " +
         "the CH2Br, and n plus 1 gives six lines.",
       why:
         "Splitting comes from hydrogens on ADJACENT carbons, three bonds away from the one being " +
@@ -129,7 +129,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
             "when counting how many of them align with the field. Zero aligned, one aligned, and so " +
             "on up to all five, which is six arrangements and six lines.",
           lookAt:
-            "Check the rule against a case already known: a CH3 next to a single CH gives a doublet, " +
+            "Check the rule against a case already known: a CH₃ next to a single CH gives a doublet, " +
             "which is one neighbour giving two lines.",
         },
       },
@@ -139,7 +139,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
         explanation: {
           whatHappened: "This counts only the methyl's three hydrogens as neighbours.",
           why:
-            "The methyl is one of two neighbouring groups. The CH2 carrying the bromine is on the " +
+            "The methyl is one of two neighbouring groups. The CH₂ carrying the bromine is on the " +
             "other side of the observed carbon and its two hydrogens are the same three bonds away, " +
             "so they split the signal just as much.",
           lookAt:
@@ -157,7 +157,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
             "splitting at all. Bromine has no hydrogens, and splitting is a count of neighbouring " +
             "HYDROGENS regardless of what else is attached.",
           lookAt:
-            "Separate what shifts a signal from what splits it. The bromine moves the CH2Br signal " +
+            "Separate what shifts a signal from what splits it. The bromine moves the CH₂Br signal " +
             "downfield and contributes nothing to any multiplicity.",
         },
       },
@@ -238,7 +238,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
     topic: "structure_determination",
     difficulty: 1500,
     prompt:
-      "A compound of formula C4H8O2 shows a strong infrared band at 1740 and nothing broad between " +
+      "A compound of formula C₄H₈O₂ shows a strong infrared band at 1740 and nothing broad between " +
       "2500 and 3500. Its proton NMR has three signals: a three hydrogen singlet at 2.0, a two " +
       "hydrogen quartet at 4.1, and a three hydrogen triplet at 1.2. Which structure is it?",
     answer: createMultipleChoiceAnswer({
@@ -261,7 +261,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
         "group, and the quartet at 4.1 is far downfield, which places that CH2 directly on oxygen. " +
         "The lone three hydrogen singlet has no neighbours, so it is the methyl on the carbonyl side.",
       lookAt:
-        "The position of the quartet is what settles this. An ethyl on oxygen puts its CH2 near 4.1, " +
+        "The position of the quartet is what settles this. An ethyl on oxygen puts its CH₂ near 4.1, " +
         "and an ethyl on a carbonyl carbon puts it near 2.3.",
     },
     distractors: [
@@ -286,7 +286,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
         id: "picked-the-acid",
         state: { kind: "multiple_choice", optionId: "butanoic-acid" },
         explanation: {
-          whatHappened: "This picks the carboxylic acid, which also has formula C4H8O2.",
+          whatHappened: "This picks the carboxylic acid, which also has formula C₄H₈O₂.",
           why:
             "A carboxylic acid would put a very broad O-H across 2500 to 3300, and the problem says " +
             "that region is empty. Its carbonyl also sits nearer 1710 than 1740, and its NMR would " +
@@ -303,7 +303,7 @@ export const NMR_PROBLEMS: readonly Problem[] = Object.freeze([
           whatHappened:
             "This picks the cyclic diether, which matches the empty O-H region and nothing else.",
           why:
-            "1,4-Dioxane is C4H8O2 and its one degree of unsaturation is spent on the RING rather " +
+            "1,4-Dioxane is C₄H₈O₂ and its one degree of unsaturation is spent on the RING rather " +
             "than on a pi bond, so it has no carbonyl to produce the 1740 band. It is also fully " +
             "symmetric, which would give a single signal for all eight hydrogens instead of three.",
           lookAt:

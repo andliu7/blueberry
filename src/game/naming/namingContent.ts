@@ -228,8 +228,8 @@ export interface AcidBaseTopic {
 export const ACID_BASE: readonly AcidBaseTopic[] = [
   {
     key: "nm-ab-ammonium",
-    title: "H+ is not ammonium",
-    text: "H+ is a bare proton, the thing an acid hands over. In water it is really H3O+ (pKa {pka:hydronium}). Ammonium, NH4+, is ammonia that has already taken a proton, so it is an acid itself (pKa about {pka:ammonium}) and can hand the proton back. Same charge, different jobs.",
+    title: "H⁺ is not ammonium",
+    text: "H⁺ is a bare proton, the thing an acid hands over. In water it is really H₃O⁺ (pKa {pka:hydronium}). Ammonium, NH₄⁺, is ammonia that has already taken a proton, so it is an acid itself (pKa about {pka:ammonium}) and can hand the proton back. Same charge, different jobs.",
     ask: "Is H+ the same thing as ammonium, NH4+?",
   },
   {
@@ -293,7 +293,7 @@ export const ARIO: readonly AcidBaseTopic[] = [
   {
     key: "nm-ario-orbital",
     title: "O: Orbital. How much s character?",
-    text: "When the charge sits on carbon, the orbital matters. An s orbital is closer to the nucleus than a p orbital, so more s character holds the lone pair better: sp (50% s) beats sp2 (33%) beats sp3 (25%). That is why a terminal alkyne C-H ({pka:terminal_alkyne_ch}) is far more acidic than an alkene or aromatic C-H ({pka:vinylic_or_aromatic_ch}), which beats an alkane C-H ({pka:alkane_ch}).",
+    text: "When the charge sits on carbon, the orbital matters. An s orbital is closer to the nucleus than a p orbital, so more s character holds the lone pair better: sp (50% s) beats sp² (33%) beats sp³ (25%). That is why a terminal alkyne C-H ({pka:terminal_alkyne_ch}) is far more acidic than an alkene or aromatic C-H ({pka:vinylic_or_aromatic_ch}), which beats an alkane C-H ({pka:alkane_ch}).",
     ask: "O: Orbital. Why is an alkyne C-H more acidic than an alkane C-H?",
   },
   {

@@ -48,7 +48,7 @@ export const DIENE_PROBLEMS: readonly Problem[] = Object.freeze([
       correctOptionId: "allylic",
     }),
     solution: {
-      whatHappened: "On the allylic carbon, the sp3 carbon next to the double bond.",
+      whatHappened: "On the allylic carbon, the sp³ carbon next to the double bond.",
       why:
         "N-bromosuccinimide holds the bromine concentration down to a trace, which is too low for " +
         "the ionic addition across the pi bond to compete. What runs instead is a radical chain, and " +
@@ -72,7 +72,7 @@ export const DIENE_PROBLEMS: readonly Problem[] = Object.freeze([
             "bromine concentration at a trace starves the ionic pathway and leaves the radical chain " +
             "as the only thing running.",
           lookAt:
-            "Read the reagent and the concentration together. NBS and Br2 deliver the same atom to " +
+            "Read the reagent and the concentration together. NBS and Br₂ deliver the same atom to " +
             "two completely different positions.",
         },
       },
@@ -82,12 +82,12 @@ export const DIENE_PROBLEMS: readonly Problem[] = Object.freeze([
         explanation: {
           whatHappened: "This replaces a hydrogen on one of the double bond carbons.",
           why:
-            "A vinylic hydrogen sits on an sp2 carbon and its C-H bond is stronger than an sp3 one, " +
+            "A vinylic hydrogen sits on an sp² carbon and its C-H bond is stronger than an sp³ one, " +
             "so abstracting it costs more energy. The radical it would leave behind is also stuck in " +
             "the plane of the ring, at right angles to the pi system, so it gets no delocalisation " +
             "at all. Both facts point the chain away from that position.",
           lookAt:
-            "Mark which carbons are sp2 and which are sp3 before choosing a hydrogen. Allylic means " +
+            "Mark which carbons are sp² and which are sp³ before choosing a hydrogen. Allylic means " +
             "next to the pi bond, not part of it.",
         },
       },

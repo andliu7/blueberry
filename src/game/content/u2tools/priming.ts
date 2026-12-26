@@ -178,10 +178,10 @@ export const U2_PRIMING: Readonly<Record<string, LessonPriming>> = {
         quote: "The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons.",
       },
       {
-        label: "One sp3 carbon breaks the loop",
+        label: "One sp³ carbon breaks the loop",
         via: ", and",
         source: "u2-huckel-meet-gate",
-        quote: "One sp3 carbon breaks the loop, so the ring is nonaromatic.",
+        quote: "One sp³ carbon breaks the loop, so the ring is nonaromatic.",
       },
       {
         label: "4n is antiaromatic",
@@ -208,7 +208,7 @@ export const U2_PRIMING: Readonly<Record<string, LessonPriming>> = {
       { label: "Meta gets the pull only", via: ", while", source: "u2-phen-slip-place", quote: "At meta only induction, the pull through the bonds, is left." },
       { label: "A donor weakens the acid", via: ", so", source: "u2-phen-cresol", quote: "Phenols with a donor on the ring are less acidic" },
     ],
-    bridge: { node: "u2-hetero", text: "You asked where a ring atom's lone pair sits. Now the pair is a charge on an O beside the ring, and the question is where it can go.", source: "u2-het-pyridine-pair", quote: "its pair sits in an sp2 orbital in the plane" },
+    bridge: { node: "u2-hetero", text: "You asked where a ring atom's lone pair sits. Now the pair is a charge on an O beside the ring, and the question is where it can go.", source: "u2-het-pyridine-pair", quote: "its pair sits in an sp² orbital in the plane" },
     placeholder: true,
   },
   "u2-ewg-edg": {
@@ -227,10 +227,10 @@ export const U2_PRIMING: Readonly<Record<string, LessonPriming>> = {
         quote: "A group that pulls through the pi system withdraws by resonance",
       },
       {
-        label: "sp3 group, induction only",
+        label: "sp³ group, induction only",
         via: ", and a group on",
         source: "u2t-ewg-cf3",
-        quote: "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone",
+        quote: "A group on an sp³ carbon cannot reach the pi system, so it works by induction alone",
       },
       {
         label: "Donor speeds, withdrawer slows",
@@ -277,7 +277,7 @@ export const U2_PRIMING: Readonly<Record<string, LessonPriming>> = {
     guess: "u2-het-pyrrole-count",
     ideas: [
       { label: "Does the N have a ring double bond", source: "u2-het-meet-contrast", quote: "whether it already has a ring double bond" },
-      { label: "If yes, the pair stays in the plane", via: ", and if it does", source: "u2-het-pyridine-pair", quote: "its pair sits in an sp2 orbital in the plane" },
+      { label: "If yes, the pair stays in the plane", via: ", and if it does", source: "u2-het-pyridine-pair", quote: "its pair sits in an sp² orbital in the plane" },
       { label: "If no, the pair joins the ring", via: ", but if not", source: "u2-het-pyrrole-pair", quote: "Pyrrole's N lone pair sits in the p orbital and counts toward the total" },
       { label: "A pair outside the ring is a base", via: ", so", source: "u2-het-protonate", quote: "Pyridine is a base because its pair is outside the pi system" },
     ],
@@ -315,22 +315,22 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
         quote: "Substitution keeps the aromatic ring and addition would destroy it",
       },
       {
-        label: "Attack makes one sp3 carbon",
+        label: "Attack makes one sp³ carbon",
         via: ", because",
         source: "u3-aren-sp3",
-        quote: "The attacked carbon goes sp3.",
+        quote: "The attacked carbon goes sp³.",
       },
       {
         label: "The charge is shared",
         via: ", and the cation",
         source: "u3-aren-count",
-        quote: "the + walks ortho, para, ortho around the five sp2 carbons",
+        quote: "the + walks ortho, para, ortho around the five sp² carbons",
       },
       {
         label: "A base restores the ring",
         via: ", then",
         source: "u3-aren-rearom",
-        quote: "A base takes the H+ off the sp3 carbon and the ring is aromatic again.",
+        quote: "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again.",
       },
     ],
     bridge: {
@@ -353,7 +353,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
         label: "Withdrawers send meta",
         via: ", while",
         source: "u3-dir-cf3",
-        quote: "CF3 is a meta director and a deactivator, by induction alone.",
+        quote: "CF₃ is a meta director and a deactivator, by induction alone.",
       },
       {
         label: "Halogens split the job",
@@ -372,7 +372,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
       node: "u3-arenium",
       text: "The sigma complex is a cation, and more resonance forms make it steadier. That is why a group directs.",
       source: "u3-aren-tert",
-      quote: "Meta attack never does, which is why CH3 directs ortho and para.",
+      quote: "Meta attack never does, which is why CH₃ directs ortho and para.",
     },
     placeholder: true,
   },
@@ -392,8 +392,8 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "Why is nitration the reaction you place on purpose in a synthesis?",
     guess: "u3-nit-chloro",
     ideas: [
-      { label: "NO2 replaces a ring H", source: "u3-nit-meet", quote: "Nitration puts NO2 on the ring" },
-      { label: "The electrophile is NO2+", via: ", using", source: "u3-nit-electrophile", quote: "The nitronium ion, NO2+, is the electrophile." },
+      { label: "NO₂ replaces a ring H", source: "u3-nit-meet", quote: "Nitration puts NO₂ on the ring" },
+      { label: "The electrophile is NO₂⁺", via: ", using", source: "u3-nit-electrophile", quote: "The nitronium ion, NO₂⁺, is the electrophile." },
       { label: "It stops at one", via: ", and", source: "u3-nit-stop", quote: "so the mononitro product is less reactive than benzene and the reaction stops at one" },
       { label: "The next group goes meta", via: ", sending", source: "u3-nit-second", quote: "The first nitro group directs the second one meta" },
     ],
@@ -404,9 +404,9 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "Which ring reaction can be undone, and why would you want that?",
     guess: "u3-sul-ptsa",
     ideas: [
-      { label: "SO3H joins the ring", source: "u3-sul-meet", quote: "Sulfonation puts SO3H on the ring" },
+      { label: "SO₃H joins the ring", source: "u3-sul-meet", quote: "Sulfonation puts SO₃H on the ring" },
       { label: "It is reversible", via: ", and", source: "u3-sul-reverse", quote: "sulfonation is reversible" },
-      { label: "It is a meta director", via: ", but while on the ring it is", source: "u3-sul-directs", quote: "SO3H is a meta director and a deactivator" },
+      { label: "It is a meta director", via: ", but while on the ring it is", source: "u3-sul-directs", quote: "SO₃H is a meta director and a deactivator" },
     ],
     bridge: { node: "u3-nitration", text: "Nitration stopped after one group and could not be undone. Sulfonation differs on both counts.", source: "u3-nit-stop", quote: "A nitro group is a deactivator" },
     placeholder: true,
@@ -418,7 +418,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
       { label: "The ring bonds to the cation", source: "u3-alk-meet", quote: "and the ring bonds to that carbon" },
       { label: "A primary cation shifts", via: ", but a", source: "u3-alk-propyl", quote: "The primary cation takes a hydride from the next carbon and becomes secondary." },
       { label: "The product alkylates again", via: ", and", source: "u3-alk-poly", quote: "each alkyl group activates the ring" },
-      { label: "A strong withdrawer stops it", via: ", and nothing happens on a ring with", source: "u3-alk-fails", quote: "Friedel-Crafts fails on rings carrying a strong withdrawer such as NO2." },
+      { label: "A strong withdrawer stops it", via: ", and nothing happens on a ring with", source: "u3-alk-fails", quote: "Friedel-Crafts fails on rings carrying a strong withdrawer such as NO₂." },
     ],
     bridge: { node: "u3-sulfo", text: "Sulfonation could be undone. Alkylation brings a different problem, an electrophile that can move.", source: "u3-sul-reverse", quote: "sulfonation is reversible" },
     placeholder: true,
@@ -439,10 +439,10 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "How do you get only the ortho product from a group that gives both?",
     guess: "u3-blk-anisole",
     ideas: [
-      { label: "An o/p director gives both", source: "u3-blk-without", quote: "CH3 directs both ortho and para, so both form." },
+      { label: "An o/p director gives both", source: "u3-blk-without", quote: "CH₃ directs both ortho and para, so both form." },
       { label: "A blocker must come off", via: ", so use one that", source: "u3-blk-why-so3h", quote: "A blocking group must come off at the end." },
       { label: "Sulfonation reverses", via: ", which sulfonation does because", source: "u3-blk-remove", quote: "Hot dilute acid reverses sulfonation" },
-      { label: "The director does the rest", via: ", and then", source: "u3-blk-step2", quote: "With para blocked, CH3 steers bromine ortho" },
+      { label: "The director does the rest", via: ", and then", source: "u3-blk-step2", quote: "With para blocked, CH₃ steers bromine ortho" },
     ],
     // 30 Nov 2026 (UNIT-3-PLAN): blocking moved after sequencing, so the bridge comes from there.
     bridge: { node: "u3-sequencing", text: "Sequencing picked which group goes on first. Blocking is about getting one position when a group gives two.", source: "u3-seq-mbr", quote: "Put the group that directs where you need on first." },
@@ -452,7 +452,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "What does the ring become when its nitro group is reduced?",
     guess: "u3-nred-acid",
     ideas: [
-      { label: "Each NO2 becomes NH2", source: "u3-nred-mnt", quote: "Nitro reduction turns each ArNO2 into ArNH2" },
+      { label: "Each NO₂ becomes NH₂", source: "u3-nred-mnt", quote: "Nitro reduction turns each ArNO2 into ArNH2" },
       { label: "The ring flips to an activator", via: ", which", source: "u3-nred-flip", quote: "flips the ring from a meta deactivator to an o/p activator" },
       { label: "Oxygen out, hydrogen in", via: ", and the change is", source: "u3-nred-formula", quote: "takes oxygen out and puts hydrogen in, which is a reduction" },
     ],
@@ -464,10 +464,10 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "How do you get a straight alkyl chain without the rearrangement?",
     guess: "u3-ch2-butyro",
     ideas: [
-      { label: "C=O becomes CH2", source: "u3-ch2-meet", quote: "turns the aryl ketone's C=O into CH2" },
+      { label: "C=O becomes CH₂", source: "u3-ch2-meet", quote: "turns the aryl ketone's C=O into CH₂" },
       { label: "Acylate first", via: ", after you", source: "u3-ch2-why", quote: "The acyl group goes on straight" },
       { label: "The director flips", via: ", and", source: "u3-ch2-flip", quote: "from acyl (meta, deactivating) to alkyl (o/p, activating)" },
-      { label: "Either reagent ends at CH2", via: ", and", source: "u3-ch2-wk", quote: "Wolff-Kishner also ends at CH2" },
+      { label: "Either reagent ends at CH₂", via: ", and", source: "u3-ch2-wk", quote: "Wolff-Kishner also ends at CH₂" },
     ],
     bridge: { node: "u3-nitro-red", text: "Reducing a nitro group flipped the director. Reducing a ketone flips it again.", source: "u3-nred-flip", quote: "the place of the reduction in a synthesis decides where the next group goes" },
     placeholder: true,
@@ -476,10 +476,10 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "Which side chains survive an oxidant, and which are cut back?",
     guess: "u3-box-pxylene",
     ideas: [
-      { label: "A benzylic carbon goes to COOH", source: "u3-box-meet", quote: "KMnO4 oxidises the benzylic carbon all the way to COOH." },
+      { label: "A benzylic carbon goes to COOH", source: "u3-box-meet", quote: "KMnO₄ oxidises the benzylic carbon all the way to COOH." },
       { label: "The chain is cut back", via: ", and", source: "u3-box-ethyl", quote: "The whole chain is cut back to one carbon" },
       { label: "Without a benzylic H, nothing reacts", via: ", but", source: "u3-box-tbu-alone", quote: "it has no benzylic H" },
-      { label: "The director flips", via: ", and", source: "u3-box-flip", quote: "Oxidising CH3 to COOH flips o/p to meta." },
+      { label: "The director flips", via: ", and", source: "u3-box-flip", quote: "Oxidising CH₃ to COOH flips o/p to meta." },
     ],
     bridge: { node: "u3-c-to-ch2", text: "Reducing a ketone flipped the director. Oxidising a methyl does the same in the other direction.", source: "u3-ch2-flip", quote: "the order of steps matters in a synthesis" },
     placeholder: true,
@@ -491,7 +491,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
       { label: "Put the right director on first", source: "u3-seq-mbr", quote: "Put the group that directs where you need on first." },
       { label: "Para needs the o/p director first", via: ", so", source: "u3-seq-pbr", quote: "Br is an o/p director, so it has to go on first." },
       { label: "Friedel-Crafts early", via: ", and", source: "u3-seq-acyl-first", quote: "Do the Friedel-Crafts step before any strong withdrawer goes on." },
-      { label: "Reduce last", via: ", then", source: "u3-seq-mbra", quote: "reducing NO2 to NH2 last" },
+      { label: "Reduce last", via: ", then", source: "u3-seq-mbra", quote: "reducing NO₂ to NH₂ last" },
     ],
     bridge: { node: "u3-benzylic-ox", text: "Oxidation flipped a director to meta. Sequencing is deciding when to use each flip.", source: "u3-box-flip", quote: "reach meta patterns that an alkyl group cannot give" },
     placeholder: true,
@@ -500,12 +500,12 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "Why does a side chain brominate where the ring does not?",
     guess: "u3-bbr-propyl",
     ideas: [
-      { label: "The ring stabilises the radical", source: "u3-bbr-meet", quote: "the sp3 carbon bonded to the ring, whose radical the ring stabilises" },
+      { label: "The ring stabilises the radical", source: "u3-bbr-meet", quote: "the sp³ carbon bonded to the ring, whose radical the ring stabilises" },
       { label: "It needs a benzylic H", via: ", so", source: "u3-bbr-tbu", quote: "With no benzylic H there is no benzylic bromination." },
-      { label: "Count the benzylic H", via: ", and", source: "u3-bbr-count", quote: "Only the CH2 bonded to the ring is benzylic" },
+      { label: "Count the benzylic H", via: ", and", source: "u3-bbr-count", quote: "Only the CH₂ bonded to the ring is benzylic" },
     ],
     // 30 Nov 2026 (UNIT-3-PLAN): this side quest hangs beside benzylic oxidation now.
-    bridge: { node: "u3-benzylic-ox", text: "KMnO₄ needed an H on the benzylic carbon. NBS and light need one too, and put a Br there instead.", source: "u3-box-tbu-alone", quote: "A tert-butyl group survives KMnO4 because it has no benzylic H." },
+    bridge: { node: "u3-benzylic-ox", text: "KMnO₄ needed an H on the benzylic carbon. NBS and light need one too, and put a Br there instead.", source: "u3-box-tbu-alone", quote: "A tert-butyl group survives KMnO₄ because it has no benzylic H." },
     placeholder: true,
   },
   "u3-birch": {
@@ -514,16 +514,16 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     ideas: [
       { label: "Two para carbons gain H", source: "u3-bir-meet", quote: "Birch reduction adds H to two para carbons" },
       { label: "The product is not aromatic", via: ", leaving", source: "u3-bir-conj", quote: "The Birch product has isolated C=C bonds and no aromaticity." },
-      { label: "A donor's carbon stays sp2", via: ", and", source: "u3-bir-anisole", quote: "OMe is a donor, and a donor's carbon stays on a C=C." },
-      { label: "A withdrawer's carbon goes sp3", via: ", while", source: "u3-bir-acid", quote: "COOH is a withdrawer, so its carbon goes sp3" },
+      { label: "A donor's carbon stays sp²", via: ", and", source: "u3-bir-anisole", quote: "OMe is a donor, and a donor's carbon stays on a C=C." },
+      { label: "A withdrawer's carbon goes sp³", via: ", while", source: "u3-bir-acid", quote: "COOH is a withdrawer, so its carbon goes sp³" },
     ],
     // 30 Nov 2026 (UNIT-3-PLAN): this side quest hangs beside the C=O reduction now.
-    bridge: { node: "u3-c-to-ch2", text: "Clemmensen reduced a side chain's C=O and left the ring alone. Birch reduces the ring itself.", source: "u3-ch2-meet", quote: "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH2" },
+    bridge: { node: "u3-c-to-ch2", text: "Clemmensen reduced a side chain's C=O and left the ring alone. Birch reduces the ring itself.", source: "u3-ch2-meet", quote: "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH₂" },
     placeholder: true,
   },
   // 30 Nov 2026 (UNIT-3-PLAN): the six lessons added that day. Same contract: every quote is in the lesson's own pool.
   "u3-activation": {
-    bigIdea: "Two rings and one flask of Br2. Which ring reacts first, and why?",
+    bigIdea: "Two rings and one flask of Br₂. Which ring reacts first, and why?",
     guess: "u3-dir-why-fast",
     ideas: [
       { label: "A lone pair speeds the ring", source: "u3-dir-why-fast", quote: "so those cations are steadier and the ring is faster" },
@@ -577,7 +577,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
       { label: "Flip first for meta", via: ", or", source: "u3-seq-mnba", quote: "This time you want meta, so oxidise first." },
     ],
     // 30 Nov 2026 (UNIT-3-PLAN): blocking now sits between sequencing and this lesson.
-    bridge: { node: "u3-blocking", text: "The blocker went on, did its job and came off. A flip keeps the group but changes what it directs.", source: "u3-blk-step3", quote: "Hot dilute acid takes off only the SO3H." },
+    bridge: { node: "u3-blocking", text: "The blocker went on, did its job and came off. A flip keeps the group but changes what it directs.", source: "u3-blk-step3", quote: "Hot dilute acid takes off only the SO₃H." },
     placeholder: true,
   },
   "u3-synthesis": {
@@ -588,7 +588,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
       { label: "Reduce before you nitrate", via: ", then", source: "u3-syn-why-reduce-first", quote: "Reduce first because the class changes with the first atom." },
       { label: "Write reagents and products", via: ", and", source: "u3-syn-exam-rule", quote: "A synthesis answer lists the reagents and the product of each step." },
     ],
-    bridge: { node: "u3-seq-flip", text: "A flip let one group steer and then change. A full route chains several steps like that.", source: "u3-flip-which", quote: "KMnO4 turns o/p CH3 into meta COOH." },
+    bridge: { node: "u3-seq-flip", text: "A flip let one group steer and then change. A full route chains several steps like that.", source: "u3-flip-which", quote: "KMnO₄ turns o/p CH₃ into meta COOH." },
     placeholder: true,
   },
 };

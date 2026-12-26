@@ -19,7 +19,7 @@ export const U1_FIRST_STEPS: Readonly<Record<string, string>> = {
   "u1-rank-anion": "Start by asking what alkyl groups do to a full lone pair. They push in, and that hurts.",
   "u1-rank-radical": "Start by looking for a C=C next to each radical carbon. With none, count the carbons on the radical carbon, as for cations.",
   "u1-energy-diagram": "Start by finding the lower hump and the deeper well. The hump sets speed, the well sets stability.",
-  "u1-hx-dienes": "Start by putting H+ on the end carbon that leaves the more substituted cation.",
+  "u1-hx-dienes": "Start by putting H⁺ on the end carbon that leaves the more substituted cation.",
   "u1-x2": "As with HX, start by putting X+ on C1 and finding the two carbons that share the charge.",
   "u1-nbs-practice": "Start by circling every carbon bonded to a C=C carbon. Those are the allylic carbons.",
   "u1-da-predict": "Start by joining the diene's two end carbons to the dienophile's C=C. If the diene carries a donor, find its δ− end before you join.",

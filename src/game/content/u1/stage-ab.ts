@@ -58,7 +58,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "homo",
               "text": "The + sits two bonds from the C=C",
-              "why": "There is a C=C in the molecule, but it is one carbon too far away. With a CH2 in the way, no arrow can connect the pi bond to the charge. The charge stays put on one carbon."
+              "why": "There is a C=C in the molecule, but it is one carbon too far away. With a CH₂ in the way, no arrow can connect the pi bond to the charge. The charge stays put on one carbon."
             }
           ]
         }
@@ -146,7 +146,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c12",
               "text": "C1 and C2",
-              "why": "C1 is a CH3 with four bonds and no pi bond to move. The charge is shared across the C=C, between C2 and C4."
+              "why": "C1 is a CH₃ with four bonds and no pi bond to move. The charge is shared across the C=C, between C2 and C4."
             }
           ]
         }
@@ -208,13 +208,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "H+ adds to C1 of buta-1,3-diene. Pick the carbon that carries the +.",
+          "prompt": "H⁺ adds to C1 of buta-1,3-diene. Pick the carbon that carries the +.",
           "correctOptionId": "c2",
           "options": [
             {
               "id": "c1",
               "text": "C1, the carbon the H joined",
-              "why": "C1 used the C1=C2 pi pair to bond the H+. That gives it four bonds (three H plus C2), so it carries no charge."
+              "why": "C1 used the C1=C2 pi pair to bond the H⁺. That gives it four bonds (three H plus C2), so it carries no charge."
             },
             {
               "id": "c2",
@@ -229,7 +229,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "H+ bonds to C1 with the C1=C2 pi pair, which leaves C2 with three bonds and the +. A diene is a molecule with two C=C bonds, like buta-1,3-diene. Its other C=C sits right beside C2, so this is an allylic cation.",
+      "explanation": "H⁺ bonds to C1 with the C1=C2 pi pair, which leaves C2 with three bonds and the +. A diene is a molecule with two C=C bonds, like buta-1,3-diene. Its other C=C sits right beside C2, so this is an allylic cation.",
       "provenance": "scripts/u1_pools_ab.py: H+ put on C1 of the mapped diene; the charged carbon read off the result, its contributors from ResonanceMolSupplier (C2 and C4), and the cation checked against diene_addition. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -247,7 +247,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "H+ adds to C1 of buta-1,3-diene. Draw the cation that forms.",
+          "prompt": "H⁺ adds to C1 of buta-1,3-diene. Draw the cation that forms.",
           "brief": "The diene is on the board. Count each carbon's bonds once the H is on. Either contributor counts.",
           "visual": {
             "kind": "scheme",
@@ -343,7 +343,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "With H+ on the end carbon, the + lands on C2, right next to the remaining C=C. That pi bond can shift over to share the charge with C4.",
+          "why": "With H⁺ on the end carbon, the + lands on C2, right next to the remaining C=C. That pi bond can shift over to share the charge with C4.",
           "lookAt": "Put the H on C1, then put the + on the carbon next to it. This end gets protonated because that cation is allylic.",
           "start": "C=CC=C",
           "misses": [
@@ -351,7 +351,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "id": "inner",
               "inchi": "InChI=1S/C4H7/c1-3-4-2/h3H,1-2,4H2/q+1",
               "smiles": "C=CC[CH2+]",
-              "name": "the cation from H+ on C2",
+              "name": "the cation from H⁺ on C2",
               "says": "That + sits on an end carbon with no C=C beside it. Nothing can share it. The prompt puts the H on C1."
             },
             {
@@ -924,7 +924,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Cyclohexadienyl comes first, then cyclohexenyl and cyclohexyl, with cyclohexylmethyl at the bottom.",
-        "why": "Each conjugated C=C next to the charge adds one more carbon that can hold it, so the count goes three, then two, then one. Between the two with no resonance, the secondary ring carbon beats the primary CH2 because it has more carbon neighbours.",
+        "why": "Each conjugated C=C next to the charge adds one more carbon that can hold it, so the count goes three, then two, then one. Between the two with no resonance, the secondary ring carbon beats the primary CH₂ because it has more carbon neighbours.",
         "lookAt": "Draw every contributor of each card and count the carbons that ever carry the +, since more carbons sharing it means a more stable cation."
       },
       "distractors": [
@@ -969,7 +969,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "Cyclohexylmethyl sits above cyclohexyl here.",
-            "why": "With no resonance in either, substitution decides. In cyclohexyl the charge sits on a ring carbon with two carbon neighbours. In cyclohexylmethyl it sits on a CH2 with one.",
+            "why": "With no resonance in either, substitution decides. In cyclohexyl the charge sits on a ring carbon with two carbon neighbours. In cyclohexylmethyl it sits on a CH₂ with one.",
             "lookAt": "Count carbon neighbours on the charged carbon of those two. It is two against one."
           }
         }
@@ -1007,7 +1007,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "More conjugated pi bonds share the charge over more carbons. When there is no resonance at all, substitution decides, so the ring carbon outranks the CH2.",
+      "explanation": "More conjugated pi bonds share the charge over more carbons. When there is no resonance at all, substitution decides, so the ring carbon outranks the CH₂.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -1174,7 +1174,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "H+ adds to 2-methylpropene. Draw the cation that forms.",
+          "prompt": "H⁺ adds to 2-methylpropene. Draw the cation that forms.",
           "brief": "There are two ways to put the H on. Draw the cation each one leaves, then keep one.",
           "visual": {
             "kind": "structure",
@@ -1239,8 +1239,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Putting H+ on the CH2 end leaves the + on the carbon that carries three carbons. Three alkyl groups donate into its empty orbital, so this cation forms much faster than the primary one.",
-          "lookAt": "Put the H on the CH2 end, so the + sits on the central carbon with three carbons around it to stabilise it.",
+          "why": "Putting H⁺ on the CH₂ end leaves the + on the carbon that carries three carbons. Three alkyl groups donate into its empty orbital, so this cation forms much faster than the primary one.",
+          "lookAt": "Put the H on the CH₂ end, so the + sits on the central carbon with three carbons around it to stabilise it.",
           "start": "C=C(C)C",
           "misses": [
             {
@@ -1248,12 +1248,12 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C4H9/c1-4(2)3/h4H,1H2,2-3H3/q+1",
               "smiles": "[CH2+]C(C)C",
               "name": "the primary cation",
-              "says": "That puts the + on the carbon with fewer carbons around it. H+ goes on the end that leaves the more substituted cation."
+              "says": "That puts the + on the carbon with fewer carbons around it. H⁺ goes on the end that leaves the more substituted cation."
             }
           ]
         }
       },
-      "explanation": "H+ adds to the end of the C=C that leaves the more substituted cation. That cation is more stable, so it forms faster.",
+      "explanation": "H⁺ adds to the end of the C=C that leaves the more substituted cation. That cation is more stable, so it forms faster.",
       "provenance": "scripts/u1_pools_ab.py: both protonations built and ranked with the script's cation model (compare). OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1330,12 +1330,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "h",
               "text": "It carries fewer hydrogens",
-              "why": "The hydrogen count does not matter here. Look at the orbital holding the lone pair instead. It is sp here but sp3 in ethyl."
+              "why": "The hydrogen count does not matter here. Look at the orbital holding the lone pair instead. It is sp here but sp³ in ethyl."
             }
           ]
         }
       },
-      "explanation": "The share of s in an orbital is called the s character. It is 50% for sp, about 33% for sp2 and 25% for sp3. More s character in the lone pair's orbital steadies a carbanion. s electrons sit closer to the nucleus. The order is sp > sp2 > sp3.",
+      "explanation": "The share of s in an orbital is called the s character. It is 50% for sp, about 33% for sp² and 25% for sp³. More s character in the lone pair's orbital steadies a carbanion. s electrons sit closer to the nucleus. The order is sp > sp² > sp³.",
       "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; neither has a second charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1440,7 +1440,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "vinyl",
               "text": "vinyl anion",
-              "why": "Its lone pair sits in an sp2 orbital, with more s character than sp3. No alkyl group pushes on it either, so it is not the worst."
+              "why": "Its lone pair sits in an sp² orbital, with more s character than sp³. No alkyl group pushes on it either, so it is not the worst."
             },
             {
               "id": "allyl",
@@ -1450,12 +1450,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tbu",
               "text": "tert-butyl anion",
-              "why": "Its lone pair is sp3 with nothing to share the charge, while three alkyl groups push density onto it. Every factor points the wrong way."
+              "why": "Its lone pair is sp³ with nothing to share the charge, while three alkyl groups push density onto it. Every factor points the wrong way."
             }
           ]
         }
       },
-      "explanation": "A carbanion is worst with no resonance, an sp3 lone pair and many alkyl groups. Each of those leaves the charge less supported. tert-Butyl has all three.",
+      "explanation": "A carbanion is worst with no resonance, an sp³ lone pair and many alkyl groups. Each of those leaves the charge less supported. tert-Butyl has all three.",
       "provenance": "scripts/u1_pools_ab.py: least stable by dominance over charge positions, orbital and alkyl groups. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1480,17 +1480,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tie",
               "text": "They tie, one carbon neighbour each",
-              "why": "They do have the same number of carbon neighbours, but the orbitals differ. The vinyl lone pair is sp2, the ethyl one sp3."
+              "why": "They do have the same number of carbon neighbours, but the orbitals differ. The vinyl lone pair is sp², the ethyl one sp³."
             },
             {
               "id": "vinyl",
               "text": "The vinyl anion",
-              "why": "Its lone pair sits in an sp2 orbital, a third s character, held closer than ethyl's sp3 pair. With the alkyl count tied, the orbital decides."
+              "why": "Its lone pair sits in an sp² orbital, a third s character, held closer than ethyl's sp³ pair. With the alkyl count tied, the orbital decides."
             },
             {
               "id": "ethyl",
               "text": "The ethyl anion",
-              "why": "Ethyl's lone pair is sp3, the least s character. Nothing else is in its favour here, so it sits below vinyl."
+              "why": "Ethyl's lone pair is sp³, the least s character. Nothing else is in its favour here, so it sits below vinyl."
             }
           ]
         }
@@ -1734,8 +1734,8 @@ export const STAGE_AB_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "From the top it runs ethynyl, vinyl, ethyl, tert-butyl.",
-        "why": "An orbital with more s character holds its electrons closer to the nucleus, which steadies a negative charge. So sp beats sp2 beats sp3. The two sp3 anions are then split by alkyl groups, where fewer is better.",
-        "lookAt": "Write sp, sp2 or sp3 beside each charged carbon first, because the orbital decides before the alkyl groups do. Then count alkyl groups on the two that tie."
+        "why": "An orbital with more s character holds its electrons closer to the nucleus, which steadies a negative charge. So sp beats sp² beats sp³. The two sp³ anions are then split by alkyl groups, where fewer is better.",
+        "lookAt": "Write sp, sp² or sp³ beside each charged carbon first, because the orbital decides before the alkyl groups do. Then count alkyl groups on the two that tie."
       },
       "distractors": [
         {
@@ -1764,8 +1764,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "You ranked vinyl above ethynyl.",
-            "why": "The ethynyl lone pair sits in an sp orbital, half s character. The vinyl one is sp2, a third s. More s character holds the charge closer to the nucleus.",
-            "lookAt": "Compare the orbital on those two charged carbons. One is sp, the other sp2."
+            "why": "The ethynyl lone pair sits in an sp orbital, half s character. The vinyl one is sp², a third s. More s character holds the charge closer to the nucleus.",
+            "lookAt": "Compare the orbital on those two charged carbons. One is sp, the other sp²."
           }
         },
         {
@@ -1779,7 +1779,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "tert-Butyl sits higher than ethyl here.",
-            "why": "Both lone pairs are sp3, so the orbital ties. tert-Butyl then has three alkyl groups pushing density onto the charge, ethyl only one.",
+            "why": "Both lone pairs are sp³, so the orbital ties. tert-Butyl then has three alkyl groups pushing density onto the charge, ethyl only one.",
             "lookAt": "Those two tie on the orbital, so count alkyl groups."
           }
         }
@@ -1795,9 +1795,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "direction": "descending",
         "notes": {
           "sp": "The lone pair sits in an sp orbital, 50 percent s, held closest to the nucleus.",
-          "sp2": "The lone pair is sp2, 33 percent s. It is held less tightly than sp, more tightly than sp3.",
-          "sp3": "The lone pair is sp3, 25 percent s, on a carbon with one alkyl group.",
-          "sp3t": "The lone pair is also sp3, but this carbon has three alkyl groups instead of one."
+          "sp2": "The lone pair is sp², 33 percent s. It is held less tightly than sp, more tightly than sp³.",
+          "sp3": "The lone pair is sp³, 25 percent s, on a carbon with one alkyl group.",
+          "sp3t": "The lone pair is also sp³, but this carbon has three alkyl groups instead of one."
         }
       },
       "trackEnds": {
@@ -1818,7 +1818,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "More s character steadies a carbanion, so sp > sp2 > sp3. When the orbital ties, the anion with fewer alkyl groups is more stable.",
+      "explanation": "More s character steadies a carbanion, so sp > sp² > sp³. When the orbital ties, the anion with fewer alkyl groups is more stable.",
       "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -2069,8 +2069,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "A strong base takes one H from an sp3 carbon of pent-1-ene. Draw the most stable anion.",
-          "brief": "Three sp3 carbons carry H. Draw the anion each one gives, then compare. Either contributor counts.",
+          "prompt": "A strong base takes one H from an sp³ carbon of pent-1-ene. Draw the most stable anion.",
+          "brief": "Three sp³ carbons carry H. Draw the anion each one gives, then compare. Either contributor counts.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -2147,7 +2147,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Taking an H from C3 leaves a lone pair next to the C=C, which lets C3 share the charge with C1. The other sp3 carbons give anions with no resonance and more alkyl groups pushing on them.",
+          "why": "Taking an H from C3 leaves a lone pair next to the C=C, which lets C3 share the charge with C1. The other sp³ carbons give anions with no resonance and more alkyl groups pushing on them.",
           "lookAt": "Take the H from C3, the allylic carbon, right next to the C=C, because the pi bond can then share the negative charge.",
           "start": "C=CCCC",
           "misses": [
@@ -2168,7 +2168,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Resonance makes the allylic C-H the most acidic sp3 C-H in an alkene. The anion left behind spreads over two carbons.",
+      "explanation": "Resonance makes the allylic C-H the most acidic sp³ C-H in an alkene. The anion left behind spreads over two carbons.",
       "provenance": "scripts/u1_pools_ab.py: every sp3 carbanion of pent-1-ene built and ranked with the script's anion model (resonance, then orbital, then alkyl groups); contributors share one InChI. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2396,23 +2396,23 @@ export const STAGE_AB_POOLS: UnitPools = {
           "options": [
             {
               "id": "ch2",
-              "text": "Only on the CH2 carbon",
-              "why": "The CH2 carbon sits next to the ring's pi system, so the odd electron spreads into the ring. Push one electron at a time to watch it reach three ring carbons."
+              "text": "Only on the CH₂ carbon",
+              "why": "The CH₂ carbon sits next to the ring's pi system, so the odd electron spreads into the ring. Push one electron at a time to watch it reach three ring carbons."
             },
             {
               "id": "all",
-              "text": "On the CH2 and every ring carbon",
-              "why": "It skips carbons, in the same every-other pattern as the allyl system. The ring carbon bonded to the CH2 carries none of it. Nor do the two ring carbons one step further round."
+              "text": "On the CH₂ and every ring carbon",
+              "why": "It skips carbons, in the same every-other pattern as the allyl system. The ring carbon bonded to the CH₂ carries none of it. Nor do the two ring carbons one step further round."
             },
             {
               "id": "op",
-              "text": "On the CH2 and three ring carbons",
-              "why": "Shift one electron at a time into the ring. It lands on the two ring carbons beside the one bonded to CH2, then on the carbon straight across. Count the CH2 too and that is four carbons. Chemists call these ortho and para, names the aromatic unit explains."
+              "text": "On the CH₂ and three ring carbons",
+              "why": "Shift one electron at a time into the ring. It lands on the two ring carbons beside the one bonded to CH₂, then on the carbon straight across. Count the CH₂ too and that is four carbons. Chemists call these ortho and para, names the aromatic unit explains."
             }
           ]
         }
       },
-      "explanation": "Benzylic means one bond from a benzene ring, the way allylic means one bond from a C=C. A benzylic radical spreads over the CH2 and three ring carbons. Those are the two beside the ring carbon bonded to CH2, plus the one across. Spread over four carbons, it is one of the most stable radicals.",
+      "explanation": "Benzylic means one bond from a benzene ring, the way allylic means one bond from a C=C. A benzylic radical spreads over the CH₂ and three ring carbons. Those are the two beside the ring carbon bonded to CH₂, plus the one across. Spread over four carbons, it is one of the most stable radicals.",
       "provenance": "scripts/u1_pools_ab.py: positions from ResonanceMolSupplier on the benzyl cation analogue: CH2, two ortho, para. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2825,7 +2825,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Methylcyclohexane reacts with Br2 and light. Draw the major monobromide.",
+          "prompt": "Methylcyclohexane reacts with Br₂ and light. Draw the major monobromide.",
           "brief": "Br• takes one H first. Picture the radical each H would leave.",
           "visual": {
             "kind": "scheme",
@@ -3259,7 +3259,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "homo",
               "text": "but-3-enyl cation",
-              "why": "No arrow can reach across a CH2 from the C=C to the charge. One carbon is left holding all of it."
+              "why": "No arrow can reach across a CH₂ from the C=C to the charge. One carbon is left holding all of it."
             },
             {
               "id": "ene",
@@ -3269,7 +3269,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Resonance needs the C=C directly next to the charged carbon. One CH2 in between switches it off, because no arrow can cross a carbon with four bonds.",
+      "explanation": "Resonance needs the C=C directly next to the charged carbon. One CH₂ in between switches it off, because no arrow can cross a carbon with four bonds.",
       "provenance": "scripts/u1_pools_ab.py: contributors enumerated with ResonanceMolSupplier. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3506,8 +3506,8 @@ export const STAGE_AB_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Ethynyl leads and vinyl follows. Methyl edges out ethyl for third.",
-        "why": "More s character holds the lone pair closer, so the order is sp, then sp2, then sp3. Methyl and ethyl are both sp3, which leaves the alkyl group on ethyl to push it below methyl.",
-        "lookAt": "Name each lone pair's orbital first, since s character decides before alkyl groups. Then count alkyl groups on the two sp3 cards."
+        "why": "More s character holds the lone pair closer, so the order is sp, then sp², then sp³. Methyl and ethyl are both sp³, which leaves the alkyl group on ethyl to push it below methyl.",
+        "lookAt": "Name each lone pair's orbital first, since s character decides before alkyl groups. Then count alkyl groups on the two sp³ cards."
       },
       "distractors": [
         {
@@ -3536,7 +3536,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "You ranked methyl above vinyl.",
-            "why": "With no alkyl group on either charged carbon, the orbital decides. Vinyl's lone pair is sp2, methyl's sp3.",
+            "why": "With no alkyl group on either charged carbon, the orbital decides. Vinyl's lone pair is sp², methyl's sp³.",
             "lookAt": "Name the orbital on those two charged carbons."
           }
         },
@@ -3551,7 +3551,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "Ethyl ended up higher than methyl.",
-            "why": "Both lone pairs are sp3. Ethyl carries one alkyl group donating onto the charge, methyl none.",
+            "why": "Both lone pairs are sp³. Ethyl carries one alkyl group donating onto the charge, methyl none.",
             "lookAt": "Those two tie on the orbital, so count alkyl groups."
           }
         }
@@ -3567,9 +3567,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "direction": "descending",
         "notes": {
           "sp": "The lone pair is sp, held closest.",
-          "sp2": "The lone pair is sp2.",
-          "me": "The lone pair is sp3, with no alkyl groups.",
-          "et": "The lone pair is sp3, with an alkyl group pushing on it."
+          "sp2": "The lone pair is sp².",
+          "me": "The lone pair is sp³, with no alkyl groups.",
+          "et": "The lone pair is sp³, with an alkyl group pushing on it."
         }
       },
       "trackEnds": {
@@ -3607,7 +3607,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "H+ adds to 1-methylcyclohexene. Draw the cation that forms.",
+          "prompt": "H⁺ adds to 1-methylcyclohexene. Draw the cation that forms.",
           "brief": "Two carbons could take the H. Compare the cations they leave.",
           "visual": {
             "kind": "structure",
@@ -3720,7 +3720,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "When H+ adds to the ring CH of the C=C, the + is left on the carbon carrying the methyl. With three carbons around it, that is a tertiary cation.",
+          "why": "When H⁺ adds to the ring CH of the C=C, the + is left on the carbon carrying the methyl. With three carbons around it, that is a tertiary cation.",
           "lookAt": "Put the H on the C=C carbon that has an H already, so the + lands on the carbon with the methyl.",
           "start": "CC1=CCCCC1",
           "misses": [
@@ -4067,8 +4067,8 @@ export const STAGE_AB_POOLS: UnitPools = {
               "id": "inner",
               "inchi": "InChI=1S/C6H11Br/c1-5(2)6(3)4-7/h6H,1,4H2,2-3H3",
               "smiles": "C=C(C)C(C)CBr",
-              "name": "the product of H+ on an inner carbon",
-              "says": "That needs a cation with no resonance. H+ goes on an end carbon."
+              "name": "the product of H⁺ on an inner carbon",
+              "says": "That needs a cation with no resonance. H⁺ goes on an end carbon."
             }
           ]
         }
@@ -4795,7 +4795,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "H+ adds to buta-1,3-diene first. Pick the carbon it adds to.",
+          "prompt": "H⁺ adds to buta-1,3-diene first. Pick the carbon it adds to.",
           "correctOptionId": "c1",
           "options": [
             {
@@ -5109,8 +5109,8 @@ export const STAGE_AB_POOLS: UnitPools = {
               "id": "inner",
               "inchi": "InChI=1S/C6H11Br/c1-3-4-5-6(2)7/h3-4,6H,5H2,1-2H3",
               "smiles": "CC=CCC(C)Br",
-              "name": "the product of H+ on an inner carbon",
-              "says": "That needs H+ on a middle carbon of the diene, which leaves a cation with no resonance. H+ goes on an end of the diene."
+              "name": "the product of H⁺ on an inner carbon",
+              "says": "That needs H⁺ on a middle carbon of the diene, which leaves a cation with no resonance. H⁺ goes on an end of the diene."
             }
           ]
         }
@@ -5147,7 +5147,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3-chloro-2-methylpent-1-ene",
-              "why": "This needs H+ on C4 first. That cation is weaker than the one from H+ on C1. It is a minor product at any temperature."
+              "why": "This needs H⁺ on C4 first. That cation is weaker than the one from H⁺ on C1. It is a minor product at any temperature."
             },
             {
               "id": "p14",
@@ -5214,7 +5214,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "H+ adds to isoprene first. Pick the carbon it adds to.",
+          "prompt": "H⁺ adds to isoprene first. Pick the carbon it adds to.",
           "brief": "Build the cation each choice makes, then rank the cations.",
           "correctOptionId": "c1",
           "options": [
@@ -5231,7 +5231,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c2",
               "text": "C2",
-              "why": "You picked an inner carbon. H+ there leaves the charge on an end carbon with no pi bond beside it. No resonance can reach it."
+              "why": "You picked an inner carbon. H⁺ there leaves the charge on an end carbon with no pi bond beside it. No resonance can reach it."
             }
           ]
         }
@@ -5254,14 +5254,14 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "H+ adds to penta-1,3-diene first. Pick the carbon it adds to.",
+          "prompt": "H⁺ adds to penta-1,3-diene first. Pick the carbon it adds to.",
           "brief": "Build the cation each choice makes, then rank the cations.",
           "correctOptionId": "c1",
           "options": [
             {
               "id": "c3",
               "text": "C3",
-              "why": "C3 is an inner carbon. H+ there leaves a charge with no C=C beside it, so there is no resonance."
+              "why": "C3 is an inner carbon. H⁺ there leaves a charge with no C=C beside it, so there is no resonance."
             },
             {
               "id": "c4",
@@ -5305,7 +5305,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "inner",
               "text": "4-bromo-2,3-dimethylbut-1-ene",
-              "why": "You picked a product that does not form. Getting it needs H+ on an inner carbon. That leaves a 1° cation with no resonance."
+              "why": "You picked a product that does not form. Getting it needs H⁺ on an inner carbon. That leaves a 1° cation with no resonance."
             },
             {
               "id": "p14",
@@ -5390,7 +5390,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3-bromo-2-methylpent-1-ene",
-              "why": "This needs H+ on C4. That gives a weaker cation than H+ on C1."
+              "why": "This needs H⁺ on C4. That gives a weaker cation than H⁺ on C1."
             }
           ]
         }
@@ -5460,17 +5460,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "lp14",
               "text": "1-bromopent-2-ene",
-              "why": "To get this, H+ would have to add to C4. A secondary and a primary carbon would share the cation from that. H+ on C1 gives a better one."
+              "why": "To get this, H⁺ would have to add to C4. A secondary and a primary carbon would share the cation from that. H⁺ on C1 gives a better one."
             },
             {
               "id": "lp12",
               "text": "3-bromopent-1-ene",
-              "why": "This also comes from H+ on C4, the weaker cation. Protonating C1 instead shares the charge between two secondary carbons."
+              "why": "This also comes from H⁺ on C4, the weaker cation. Protonating C1 instead shares the charge between two secondary carbons."
             },
             {
               "id": "win",
               "text": "4-bromopent-2-ene",
-              "why": "H+ on C1 spreads the charge over C2 and C4. Bromide on either one gives this same compound. The best cation makes one product."
+              "why": "H⁺ on C1 spreads the charge over C2 and C4. Bromide on either one gives this same compound. The best cation makes one product."
             }
           ]
         }
@@ -5495,7 +5495,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             2
           ],
           "prompt": "Add HBr at minus 80 degrees. Draw the major product.",
-          "brief": "Decide where H+ goes, then read the temperature.",
+          "brief": "Decide where H⁺ goes, then read the temperature.",
           "visual": {
             "kind": "scheme",
             "scheme": {
@@ -5610,8 +5610,8 @@ export const STAGE_AB_POOLS: UnitPools = {
               "id": "inner",
               "inchi": "InChI=1S/C6H11Br/c1-5(2)6(3)4-7/h6H,1,4H2,2-3H3",
               "smiles": "C=C(C)C(C)CBr",
-              "name": "the product of H+ on an inner carbon",
-              "says": "This needs H+ on an inner carbon. The primary cation it leaves has no resonance. Protonation goes to the end instead."
+              "name": "the product of H⁺ on an inner carbon",
+              "says": "This needs H⁺ on an inner carbon. The primary cation it leaves has no resonance. Protonation goes to the end instead."
             }
           ]
         }
@@ -5636,7 +5636,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             2
           ],
           "prompt": "At minus 80 degrees, add HBr. Draw the major product.",
-          "brief": "Decide where H+ goes, then read the temperature.",
+          "brief": "Decide where H⁺ goes, then read the temperature.",
           "visual": {
             "kind": "scheme",
             "scheme": {
@@ -5744,8 +5744,8 @@ export const STAGE_AB_POOLS: UnitPools = {
               "id": "inner",
               "inchi": "InChI=1S/C6H11Br/c1-3-4-5-6(2)7/h3-4,6H,5H2,1-2H3",
               "smiles": "CC=CCC(C)Br",
-              "name": "the product of H+ on an inner carbon",
-              "says": "This needs H+ on an inner carbon of the diene, which leaves a cation with no resonance. Protonation goes to an end carbon instead."
+              "name": "the product of H⁺ on an inner carbon",
+              "says": "This needs H⁺ on an inner carbon of the diene, which leaves a cation with no resonance. Protonation goes to an end carbon instead."
             },
             {
               "id": "p14",
@@ -5777,7 +5777,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             2
           ],
           "prompt": "Add HBr at 40 degrees and wait. Draw the major product.",
-          "brief": "Decide where H+ goes, then read the temperature.",
+          "brief": "Decide where H⁺ goes, then read the temperature.",
           "visual": {
             "kind": "scheme",
             "scheme": {
@@ -5893,7 +5893,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-4-6(7)5(2)3/h4-6H,1H2,2-3H3",
               "smiles": "C=CC(Br)C(C)C",
               "name": "the product of the weaker cation",
-              "says": "This comes from H+ on C4, the weaker cation. H+ on C1 puts the charge on a secondary and a tertiary carbon."
+              "says": "This comes from H⁺ on C4, the weaker cation. H⁺ on C1 puts the charge on a secondary and a tertiary carbon."
             }
           ]
         }
@@ -5918,7 +5918,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             2
           ],
           "prompt": "HBr, minus 80 degrees. Draw the major product.",
-          "brief": "Decide where H+ goes first, then read the temperature.",
+          "brief": "Decide where H⁺ goes first, then read the temperature.",
           "visual": {
             "kind": "scheme",
             "scheme": {
@@ -6006,7 +6006,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "H+ on C1 puts the + on the tertiary, allylic C2. In the cold nothing reverses, so Br lands right next to where the H went. That is the 1,2 product.",
+          "why": "H⁺ on C1 puts the + on the tertiary, allylic C2. In the cold nothing reverses, so Br lands right next to where the H went. That is the 1,2 product.",
           "lookAt": "Protonate C1 to get the tertiary allylic cation, then put Br on C2, the charged carbon next door. Cold keeps that 1,2 product because nothing can reverse.",
           "start": "C=CC(=C)C",
           "misses": [
@@ -6022,7 +6022,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C5H9Br/c1-4(2)5(3)6/h5H,1H2,2-3H3",
               "smiles": "C=C(C)C(C)Br",
               "name": "the product of the weaker cation",
-              "says": "That comes from H+ on the other end. The cation there is only secondary. The tertiary allylic cation forms faster."
+              "says": "That comes from H⁺ on the other end. The cation there is only secondary. The tertiary allylic cation forms faster."
             }
           ]
         }
@@ -6048,23 +6048,23 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Br2 gives a 1,4 product as well. Pick the reason.",
+          "prompt": "Br₂ gives a 1,4 product as well. Pick the reason.",
           "correctOptionId": "shared",
           "options": [
             {
               "id": "move",
               "text": "Br adds to C4 first, then moves",
-              "why": "Atoms do not wander here. Br+ adds once, to C1, after which the second bromine goes where the charge is."
+              "why": "Atoms do not wander here. Br⁺ adds once, to C1, after which the second bromine goes where the charge is."
             },
             {
               "id": "shared",
               "text": "C2 and C4 share the cation's charge",
-              "why": "After Br+ adds to C1, the cation is allylic. The charge is on C2 in one contributor and on C4 in the other. Bromide can attack either one."
+              "why": "After Br⁺ adds to C1, the cation is allylic. The charge is on C2 in one contributor and on C4 in the other. Bromide can attack either one."
             },
             {
               "id": "sub",
               "text": "C4 is the most substituted carbon",
-              "why": "C4 is a CH2 end carbon, the least substituted here. It gets bromide only because it carries the charge in one contributor."
+              "why": "C4 is a CH₂ end carbon, the least substituted here. It gets bromide only because it carries the charge in one contributor."
             }
           ]
         }
@@ -6087,7 +6087,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add one equivalent of Br2 to buta-1,3-diene. Pick the 1,4 product.",
+          "prompt": "Add one equivalent of Br₂ to buta-1,3-diene. Pick the 1,4 product.",
           "correctOptionId": "p14",
           "options": [
             {
@@ -6098,7 +6098,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tetra",
               "text": "1,2,3,4-tetrabromobutane",
-              "why": "Adding across both C=C bonds takes two equivalents of Br2. With one, each diene picks up one Br2."
+              "why": "Adding across both C=C bonds takes two equivalents of Br₂. With one, each diene picks up one Br₂."
             },
             {
               "id": "p14",
@@ -6109,7 +6109,7 @@ export const STAGE_AB_POOLS: UnitPools = {
         }
       },
       "explanation": "X2 adds 1,2 or 1,4 through the same allylic cation as HX. One X goes on C1, which leaves the charge shared by C2 and C4. The other X can land on either.",
-      "conditions": "one equivalent of Br2",
+      "conditions": "one equivalent of Br₂",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 dibromides from diene_addition with Br on the first carbon; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6127,7 +6127,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Cl2 at minus 80 degrees. Pick the major product.",
+          "prompt": "Add Cl₂ at minus 80 degrees. Pick the major product.",
           "correctOptionId": "p12",
           "options": [
             {
@@ -6143,7 +6143,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tetra",
               "text": "1,2,3,4-tetrachlorobutane",
-              "why": "Two equivalents of Cl2 would saturate both C=C bonds. One equivalent leaves one C=C behind."
+              "why": "Two equivalents of Cl₂ would saturate both C=C bonds. One equivalent leaves one C=C behind."
             }
           ]
         }
@@ -6167,13 +6167,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Br2 at 40 degrees and wait. Pick the product that ends up major.",
+          "prompt": "Add Br₂ at 40 degrees and wait. Pick the product that ends up major.",
           "correctOptionId": "p14",
           "options": [
             {
               "id": "tetra",
               "text": "1,2,3,4-tetrabromobutane",
-              "why": "Two equivalents of Br2 would saturate both C=C bonds. One equivalent leaves one C=C behind."
+              "why": "Two equivalents of Br₂ would saturate both C=C bonds. One equivalent leaves one C=C behind."
             },
             {
               "id": "p14",
@@ -6207,13 +6207,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Br2 to isoprene at 40 degrees and wait. Pick the major product.",
+          "prompt": "Add Br₂ to isoprene at 40 degrees and wait. Pick the major product.",
           "correctOptionId": "p14",
           "options": [
             {
               "id": "loser",
               "text": "3,4-dibromo-2-methylbut-1-ene",
-              "why": "Br+ on C4 gives this one, through the weaker cation. Br+ on C1 puts the charge on the tertiary C2."
+              "why": "Br⁺ on C4 gives this one, through the weaker cation. Br⁺ on C1 puts the charge on the tertiary C2."
             },
             {
               "id": "p12",
@@ -6228,7 +6228,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Br+ goes where it makes the best cation. In a warm flask the products can reverse, so the dibromide with the better alkene builds up.",
+      "explanation": "Br⁺ goes where it makes the best cation. In a warm flask the products can reverse, so the dibromide with the better alkene builds up.",
       "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -6247,13 +6247,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Isoprene takes Cl2 at minus 80 degrees. Pick the major product.",
+          "prompt": "Isoprene takes Cl₂ at minus 80 degrees. Pick the major product.",
           "correctOptionId": "p12",
           "options": [
             {
               "id": "p12",
               "text": "3,4-dichloro-3-methylbut-1-ene",
-              "why": "Cl+ on C1 makes the tertiary allylic cation, then chloride bonds at C2 right next door. Cold keeps this fast product, since nothing reverses."
+              "why": "Cl⁺ on C1 makes the tertiary allylic cation, then chloride bonds at C2 right next door. Cold keeps this fast product, since nothing reverses."
             },
             {
               "id": "p14",
@@ -6263,7 +6263,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3,4-dichloro-2-methylbut-1-ene",
-              "why": "This one needs Cl+ on C4 first. That cation is the weaker one. Cl+ on C1 puts the charge on the tertiary C2."
+              "why": "This one needs Cl⁺ on C4 first. That cation is the weaker one. Cl⁺ on C1 puts the charge on the tertiary C2."
             }
           ]
         }
@@ -6287,13 +6287,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Cl2 at 40 degrees and wait. Pick the major product.",
+          "prompt": "Add Cl₂ at 40 degrees and wait. Pick the major product.",
           "correctOptionId": "p14",
           "options": [
             {
               "id": "tetra",
               "text": "1,2,3,4-tetrachloro-2,3-dimethylbutane",
-              "why": "Saturating both C=C bonds takes two equivalents of Cl2. One equivalent leaves one C=C behind."
+              "why": "Saturating both C=C bonds takes two equivalents of Cl₂. One equivalent leaves one C=C behind."
             },
             {
               "id": "p14",
@@ -6327,13 +6327,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Br2 adds to cyclohexa-1,3-diene. Pick the 1,4 product.",
+          "prompt": "Br₂ adds to cyclohexa-1,3-diene. Pick the 1,4 product.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "same",
               "text": "They are the same compound",
-              "why": "That holds for HBr. H and Br differ, but the ring still makes the two ends match. With Br2, a Br already sits on C1. The two ends no longer match."
+              "why": "That holds for HBr. H and Br differ, but the ring still makes the two ends match. With Br₂, a Br already sits on C1. The two ends no longer match."
             },
             {
               "id": "a",
@@ -6349,7 +6349,7 @@ export const STAGE_AB_POOLS: UnitPools = {
         }
       },
       "explanation": "With X2, the first X marks C1. So the 1,2 and 1,4 dihalides are different compounds, even on a symmetric diene.",
-      "conditions": "one equivalent of Br2",
+      "conditions": "one equivalent of Br₂",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 dibromides from diene_addition differ as SMILES; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6367,7 +6367,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Br2 adds to penta-1,3-diene. Pick the 1,4 product.",
+          "prompt": "Br₂ adds to penta-1,3-diene. Pick the 1,4 product.",
           "correctOptionId": "p14",
           "options": [
             {
@@ -6378,18 +6378,18 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "1,4-dibromopent-2-ene",
-              "why": "Br+ on C1 gives a cation shared by C2 with C4. When bromide bonds to C4, the C=C moves to C2=C3. That makes this the 1,4 product."
+              "why": "Br⁺ on C1 gives a cation shared by C2 with C4. When bromide bonds to C4, the C=C moves to C2=C3. That makes this the 1,4 product."
             },
             {
               "id": "loser",
               "text": "3,4-dibromopent-1-ene",
-              "why": "It needs Br+ on C4 first. That cation is weaker than the one from Br+ on C1."
+              "why": "It needs Br⁺ on C4 first. That cation is weaker than the one from Br⁺ on C1."
             }
           ]
         }
       },
       "explanation": "In 1,4 addition of X2, one X goes on C1, the other on C4. The C=C moves to the middle because that is where the second contributor of the cation puts it.",
-      "conditions": "one equivalent of Br2",
+      "conditions": "one equivalent of Br₂",
       "provenance": "scripts/u1_pools_ab.py: 1,4 dibromide from diene_addition on the best cation; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6407,29 +6407,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Add TWO equivalents of Br2 to buta-1,3-diene. Pick the final product.",
+          "prompt": "Add TWO equivalents of Br₂ to buta-1,3-diene. Pick the final product.",
           "correctOptionId": "tetra",
           "options": [
             {
               "id": "p14",
               "text": "1,4-dibromobut-2-ene",
-              "why": "This is where the first equivalent can stop. The second Br2 then adds across the C=C that is left."
+              "why": "This is where the first equivalent can stop. The second Br₂ then adds across the C=C that is left."
             },
             {
               "id": "tetra",
               "text": "1,2,3,4-tetrabromobutane",
-              "why": "The second Br2 adds across whichever C=C the first one left. So the 1,2 route ends here too, the same as the 1,4."
+              "why": "The second Br₂ adds across whichever C=C the first one left. So the 1,2 route ends here too, the same as the 1,4."
             },
             {
               "id": "p12",
               "text": "3,4-dibromobut-1-ene",
-              "why": "One equivalent can stop here, but a second Br2 adds across the remaining C=C."
+              "why": "One equivalent can stop here, but a second Br₂ adds across the remaining C=C."
             }
           ]
         }
       },
-      "explanation": "Count equivalents. Two Br2 saturate both C=C bonds, so the 1,2 and 1,4 routes reach the same tetrabromide.",
-      "conditions": "two equivalents of Br2",
+      "explanation": "Count equivalents. Two Br₂ saturate both C=C bonds, so the 1,2 and 1,4 routes reach the same tetrabromide.",
+      "conditions": "two equivalents of Br₂",
       "provenance": "scripts/u1_pools_ab.py: both dibromides saturated with Br2 give the same canonical tetrabromide; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6447,7 +6447,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Cl2 adds to cyclohexa-1,3-diene at 40 degrees. Pick the true statement.",
+          "prompt": "Cl₂ adds to cyclohexa-1,3-diene at 40 degrees. Pick the true statement.",
           "correctOptionId": "same",
           "options": [
             {
@@ -6469,7 +6469,7 @@ export const STAGE_AB_POOLS: UnitPools = {
         }
       },
       "explanation": "The temperature rule is the same as for HX. But here both ring alkenes carry two carbons. So alkene substitution gives no clear winner when it is warm.",
-      "conditions": "one equivalent of Cl2, 40 degrees with time, so both products can return to the cation",
+      "conditions": "one equivalent of Cl₂, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: both dichlorides from diene_addition; alkene substitution 2 against 2; names checked with OPSIN. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6487,7 +6487,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Keep Br2 and the diene at minus 80 degrees. Draw the major product.",
+          "prompt": "Keep Br₂ and the diene at minus 80 degrees. Draw the major product.",
           "brief": "Decide where the first Br goes, then read the temperature.",
           "visual": {
             "kind": "scheme",
@@ -6616,7 +6616,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H10Br4/c1-5(9,3-7)6(2,10)4-8/h3-4H2,1-2H3",
               "smiles": "CC(Br)(CBr)C(C)(Br)CBr",
               "name": "the product of two equivalents",
-              "says": "Saturating both C=C bonds takes two equivalents of Br2. One equivalent leaves one C=C behind."
+              "says": "Saturating both C=C bonds takes two equivalents of Br₂. One equivalent leaves one C=C behind."
             }
           ]
         }
@@ -6640,8 +6640,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Br2, one equivalent, 40 degrees. Draw the major product.",
-          "brief": "Br2 adds through the same kind of cation as HBr. Read the temperature.",
+          "prompt": "Br₂, one equivalent, 40 degrees. Draw the major product.",
+          "brief": "Br₂ adds through the same kind of cation as HBr. Read the temperature.",
           "visual": {
             "kind": "scheme",
             "scheme": {
@@ -6729,7 +6729,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Br+ adds to C1 to leave an allylic cation shared by C2 and C4. Warm and reversible favours the 1,4 product, whose C=C sits in the middle with two carbons on it.",
+          "why": "Br⁺ adds to C1 to leave an allylic cation shared by C2 and C4. Warm and reversible favours the 1,4 product, whose C=C sits in the middle with two carbons on it.",
           "lookAt": "Put one Br on C1. Warm conditions send the second Br to C4, so the double bond moves to C2=C3, where it carries more carbons.",
           "start": "C=CC=C",
           "misses": [
@@ -6745,12 +6745,12 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C4H6Br4/c5-1-3(7)4(8)2-6/h3-4H,1-2H2",
               "smiles": "BrCC(Br)C(Br)CBr",
               "name": "the product of two equivalents",
-              "says": "Adding across both C=C takes two Br2. With one equivalent, one C=C stays."
+              "says": "Adding across both C=C takes two Br₂. With one equivalent, one C=C stays."
             }
           ]
         }
       },
-      "explanation": "Br2 adds like HBr, so warm and reversible gives the 1,4 dibromide.",
+      "explanation": "Br₂ adds like HBr, so warm and reversible gives the 1,4 dibromide.",
       "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition with Br as electrophile and nucleophile; misses are the 1,2 dibromide and the tetrabromide; name checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -6771,17 +6771,17 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "H+ can add to either end of penta-1,3-diene. Pick the better cation it can make.",
+          "prompt": "H⁺ can add to either end of penta-1,3-diene. Pick the better cation it can make.",
           "correctOptionId": "c1",
           "options": [
             {
               "id": "c1",
-              "text": "H+ on C1, shared by two 2° carbons",
-              "why": "H+ on C1 leaves a + on C2, shared with C4. Both are 2°, so both contributors are well supported. Score it the stage A way, resonance first, substitution second."
+              "text": "H⁺ on C1, shared by two 2° carbons",
+              "why": "H⁺ on C1 leaves a + on C2, shared with C4. Both are 2°, so both contributors are well supported. Score it the stage A way, resonance first, substitution second."
             },
             {
               "id": "c4",
-              "text": "H+ on C4, shared by a 2° and a 1° carbon",
+              "text": "H⁺ on C4, shared by a 2° and a 1° carbon",
               "why": "This cation is allylic too, but one of its two charged carbons is only 1°. Same resonance with less substitution puts it lower."
             },
             {
@@ -6792,7 +6792,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Rank the cations before you pick a product. Resonance is the same here, so substitution decides. H+ on C1 gives a cation shared by two 2° carbons, the better one.",
+      "explanation": "Rank the cations before you pick a product. Resonance is the same here, so substitution decides. H⁺ on C1 gives a cation shared by two 2° carbons, the better one.",
       "provenance": "scripts/u1_pools_ab.py: both protonations run by diene_addition; cations ranked by the dominance rule (resonance, then substitution). OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6895,17 +6895,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "win",
               "text": "4-chloropent-2-ene",
-              "why": "H+ on C1 makes a cation shared by two secondary carbons. Chloride on either gives this one compound."
+              "why": "H⁺ on C1 makes a cation shared by two secondary carbons. Chloride on either gives this one compound."
             },
             {
               "id": "lp12",
               "text": "3-chloropent-1-ene",
-              "why": "This needs H+ on C4. The cation from that is weaker, shared by a secondary and a primary carbon."
+              "why": "This needs H⁺ on C4. The cation from that is weaker, shared by a secondary and a primary carbon."
             },
             {
               "id": "lp14",
               "text": "1-chloropent-2-ene",
-              "why": "This also comes from H+ on C4, the weaker cation. Start with the mechanism, then protonate for the best cation."
+              "why": "This also comes from H⁺ on C4, the weaker cation. Start with the mechanism, then protonate for the best cation."
             }
           ]
         }
@@ -6980,7 +6980,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3-bromo-2-methylbut-1-ene",
-              "why": "You would need H+ on C4 for this. That route goes through the weaker cation."
+              "why": "You would need H⁺ on C4 for this. That route goes through the weaker cation."
             },
             {
               "id": "p14",
@@ -7015,7 +7015,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3-bromo-2-methylpent-1-ene",
-              "why": "Getting here takes H+ on C4, the route through the weaker cation."
+              "why": "Getting here takes H⁺ on C4, the route through the weaker cation."
             },
             {
               "id": "p14",
@@ -7088,7 +7088,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Cl2 to isoprene at 40 degrees and wait. Pick the major product.",
+          "prompt": "Add Cl₂ to isoprene at 40 degrees and wait. Pick the major product.",
           "correctOptionId": "p14",
           "options": [
             {
@@ -7099,7 +7099,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3,4-dichloro-2-methylbut-1-ene",
-              "why": "Cl+ on C4 starts this one, through the weaker cation."
+              "why": "Cl⁺ on C4 starts this one, through the weaker cation."
             },
             {
               "id": "p12",
@@ -7173,17 +7173,17 @@ export const STAGE_AB_POOLS: UnitPools = {
           "options": [
             {
               "id": "c4",
-              "text": "From H+ on C4",
-              "why": "It is allylic, but it shares its charge between a secondary carbon and a primary one. H+ on C1 does better."
+              "text": "From H⁺ on C4",
+              "why": "It is allylic, but it shares its charge between a secondary carbon and a primary one. H⁺ on C1 does better."
             },
             {
               "id": "c1",
-              "text": "From H+ on C1",
+              "text": "From H⁺ on C1",
               "why": "It is allylic, with the charge shared by C2 (tertiary) and C4. Being the best cation on offer, it is the one that forms."
             },
             {
               "id": "c2",
-              "text": "From H+ on an inner carbon",
+              "text": "From H⁺ on an inner carbon",
               "why": "The charge lands on an end carbon with no C=C beside it. The cation is primary with no resonance."
             }
           ]
@@ -13679,7 +13679,7 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           }
         ]
       },
-      "name": "from H+ on C1"
+      "name": "from H⁺ on C1"
     },
     "b": {
       "figure": {
@@ -13719,7 +13719,7 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
           }
         ]
       },
-      "name": "from H+ on C4"
+      "name": "from H⁺ on C4"
     }
   },
   "u1-qb-diagram-warm": {
@@ -19202,7 +19202,7 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
           }
         ]
       },
-      "name": "H+ added at C4"
+      "name": "H⁺ added at C4"
     },
     "c1": {
       "figure": {
@@ -19242,7 +19242,7 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
           }
         ]
       },
-      "name": "H+ added at C1"
+      "name": "H⁺ added at C1"
     },
     "c2": {
       "figure": {
@@ -19282,7 +19282,7 @@ export const STAGE_AB_OPTION_TILES: Readonly<Record<string, Readonly<Record<stri
           }
         ]
       },
-      "name": "H+ added at an inner carbon"
+      "name": "H⁺ added at an inner carbon"
     }
   }
 };
@@ -21522,7 +21522,7 @@ export const STAGE_AB_WORKED_FIGURES: Readonly<Record<string, NamedFigure>> = {
         }
       ]
     },
-    "name": "H+ on C1: 3° allylic"
+    "name": "H⁺ on C1: 3° allylic"
   },
   "hx-cation-c4": {
     "figure": {
@@ -21568,7 +21568,7 @@ export const STAGE_AB_WORKED_FIGURES: Readonly<Record<string, NamedFigure>> = {
         }
       ]
     },
-    "name": "H+ on C4: 2° allylic"
+    "name": "H⁺ on C4: 2° allylic"
   },
   "hx-p12": {
     "figure": {
@@ -21730,7 +21730,7 @@ export const STAGE_AB_WORKED_FIGURES: Readonly<Record<string, NamedFigure>> = {
         }
       ]
     },
-    "name": "Br+ on C1: 3° allylic"
+    "name": "Br⁺ on C1: 3° allylic"
   },
   "x2-p12": {
     "figure": {

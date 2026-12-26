@@ -28,10 +28,10 @@ const STAGES: readonly GuideStage[] = [
         node: "u0-controls",
         ideas: [
           {
-            text: "An alcohol is an O-H on an sp3 carbon, so look for an O that carries an H. Tap that group to pick it.",
-            mark: "an O-H on an sp3 carbon",
+            text: "An alcohol is an O-H on an sp³ carbon, so look for an O that carries an H. Tap that group to pick it.",
+            mark: "an O-H on an sp³ carbon",
             source: "u0-ctl-tap",
-            quote: "An alcohol is an O-H on an sp3 carbon.",
+            quote: "An alcohol is an O-H on an sp³ carbon.",
           },
           {
             text: "A formula counts every atom. More bonds between two carbons leaves room for fewer H, because each carbon still makes only four bonds.",
@@ -50,9 +50,9 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Calling any molecule with an O in it an alcohol.",
-        fix: "An alcohol needs an O-H on an sp3 carbon, so an O with no H on it does not count.",
+        fix: "An alcohol needs an O-H on an sp³ carbon, so an O with no H on it does not count.",
         source: "u0-ctl-tap",
-        quote: "An alcohol is an O-H on an sp3 carbon.",
+        quote: "An alcohol is an O-H on an sp³ carbon.",
       },
       {
         mistake: "Drawing the O between the two carbons.",

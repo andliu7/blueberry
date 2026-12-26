@@ -294,7 +294,7 @@ export const GILMAN_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-gilman-enone",
     title: "Cuprate onto an enone",
     brief:
-      "Exam 3 Q7d, steps 3 and 4: an enone meets (CH3)2CuLi, then acid. The key's substrate is dypnone; here it is methyl vinyl ketone, the same enone pattern. Where does the methyl go?",
+      "Exam 3 Q7d, steps 3 and 4: an enone meets (CH₃)₂CuLi, then acid. The key's substrate is dypnone; here it is methyl vinyl ketone, the same enone pattern. Where does the methyl go?",
     successLine: "1,4-addition: the soft cuprate picks the beta carbon and workup protonates the enolate on carbon, the ketone comes back.",
     steps: [
       {

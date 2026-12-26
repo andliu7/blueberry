@@ -1658,7 +1658,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-da-predict": {
-    "caption": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH2 and gives the 1,4 product (para).",
+    "caption": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH₂ and gives the 1,4 product (para).",
     "panels": [
       {
         "kind": "mol",

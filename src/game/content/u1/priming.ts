@@ -395,12 +395,12 @@ export const U1_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "How do you put Br on an alkene and keep the C=C?",
     guess: "u1-cd-nbs-initiator",
     ideas: [
-      { label: "NBS keeps Br₂ at a trace", source: "u1-cd-nbs-why", quote: "NBS holds Br2 at a trace" },
+      { label: "NBS keeps Br₂ at a trace", source: "u1-cd-nbs-why", quote: "NBS holds Br₂ at a trace" },
       {
         label: "Addition stalls",
         via: ", so",
         source: "u1-cd-nbs-why",
-        quote: "It keeps Br2 so low that addition stalls",
+        quote: "It keeps Br₂ so low that addition stalls",
       },
       {
         label: "A radical chain",
@@ -419,7 +419,7 @@ export const U1_PRIMING: Readonly<Record<string, LessonPriming>> = {
       node: "u1-x2",
       text: "Plenty of Br₂ adds right across the C=C. Here the C=C has to survive.",
       source: "u1-x2-two-equiv",
-      quote: "Two Br2 saturate both C=C bonds",
+      quote: "Two Br₂ saturate both C=C bonds",
     },
     placeholder: true,
   },
@@ -430,7 +430,7 @@ export const U1_PRIMING: Readonly<Record<string, LessonPriming>> = {
       {
         label: "The allylic H",
         source: "u1-cd-nbsp-hexene-site",
-        quote: "An allylic carbon is an sp3 carbon bonded to a C=C carbon",
+        quote: "An allylic carbon is an sp³ carbon bonded to a C=C carbon",
       },
       {
         label: "An allylic radical",
@@ -548,7 +548,7 @@ export const U1_PRIMING: Readonly<Record<string, LessonPriming>> = {
       {
         label: "Withdrawing groups",
         source: "u1-cd-phile-fastest",
-        quote: "Withdrawing groups (C=O, CN, NO2) on the dienophile lower its LUMO",
+        quote: "Withdrawing groups (C=O, CN, NO₂) on the dienophile lower its LUMO",
       },
       {
         label: "The dienophile's LUMO",
@@ -597,7 +597,7 @@ export const U1_PRIMING: Readonly<Record<string, LessonPriming>> = {
         label: "1,2 or 1,4 on the ring",
         via: "; substituents end up",
         source: "u1-cd-pred-ortho-acrolein",
-        quote: "A 1-substituted diene puts δ− on C4. The dienophile's CH2 bonds there, so its group lands next to C1: the 1,2 product. A 2-substituted diene puts δ− on C1 and gives the 1,4 product",
+        quote: "A 1-substituted diene puts δ− on C4. The dienophile's CH₂ bonds there, so its group lands next to C1: the 1,2 product. A 2-substituted diene puts δ− on C1 and gives the 1,4 product",
       },
     ],
     bridge: {
@@ -648,7 +648,7 @@ export const U1_PRIMING: Readonly<Record<string, LessonPriming>> = {
         label: "Endo or exo",
         via: "onto the ring, then draw",
         source: "u1-cd-3d-endo-where",
-        quote: "exo is syn to the CH2 bridge, endo is under the C=C bridge",
+        quote: "exo is syn to the CH₂ bridge, endo is under the C=C bridge",
       },
       {
         label: "Fused or bridged",

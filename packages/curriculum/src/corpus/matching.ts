@@ -42,9 +42,9 @@ export const MATCHING_PROBLEMS: readonly Problem[] = Object.freeze([
     answer: createMatchingAnswer({
       prompts: [
         { id: "pcc", text: "PCC in dichloromethane" },
-        { id: "jones", text: "CrO3 in aqueous sulfuric acid" },
-        { id: "nabh4", text: "NaBH4 in methanol" },
-        { id: "lialh4", text: "LiAlH4, then aqueous workup" },
+        { id: "jones", text: "CrO₃ in aqueous sulfuric acid" },
+        { id: "nabh4", text: "NaBH₄ in methanol" },
+        { id: "lialh4", text: "LiAlH₄, then aqueous workup" },
       ],
       targets: [
         { id: "job-aldehyde-stop", text: "Takes a primary alcohol up to the aldehyde and stops there" },
@@ -170,7 +170,7 @@ export const MATCHING_PROBLEMS: readonly Problem[] = Object.freeze([
         },
         explanation: {
           whatHappened:
-            "Three reagents are placed and all three are right. LiAlH4 is still waiting, and so is " +
+            "Three reagents are placed and all three are right. LiAlH₄ is still waiting, and so is " +
             "the ester reduction.",
           why:
             "One job left over and one reagent left over is a useful position to be in, because the " +
@@ -197,7 +197,7 @@ export const MATCHING_PROBLEMS: readonly Problem[] = Object.freeze([
     answer: createMatchingAnswer({
       allowTargetReuse: true,
       prompts: [
-        { id: "socl2", text: "SOCl2" },
+        { id: "socl2", text: "SOCl₂" },
         { id: "dcc", text: "DCC, a carbodiimide" },
         { id: "pyridine", text: "Pyridine" },
         { id: "ethylamine", text: "Ethylamine" },
@@ -222,7 +222,7 @@ export const MATCHING_PROBLEMS: readonly Problem[] = Object.freeze([
     }),
     solution: {
       whatHappened:
-        "SOCl2 and DCC both activate the acid, pyridine takes up the acid byproduct, and ethylamine " +
+        "SOCl₂ and DCC both activate the acid, pyridine takes up the acid byproduct, and ethylamine " +
         "is the nucleophile.",
       why:
         "An amine attacking a carboxylic acid directly mostly makes a salt, because the acid " +
@@ -305,7 +305,7 @@ export const MATCHING_PROBLEMS: readonly Problem[] = Object.freeze([
         },
         explanation: {
           whatHappened:
-            "SOCl2 and pyridine are in each other's places, with the other two rows correct.",
+            "SOCl₂ and pyridine are in each other's places, with the other two rows correct.",
           why:
             "Both of these appear together in so many procedures that they can read as one reagent, " +
             "and they do opposite jobs. SOCl2 is the electrophile: the acid's oxygen attacks sulfur, " +
@@ -313,7 +313,7 @@ export const MATCHING_PROBLEMS: readonly Problem[] = Object.freeze([
             "chloride. Pyridine has no electrophilic centre to offer and is there for the HCl that " +
             "step releases.",
           lookAt:
-            "Find the electrophilic atom in each reagent. SOCl2 has sulfur bonded to three " +
+            "Find the electrophilic atom in each reagent. SOCl₂ has sulfur bonded to three " +
             "electronegative atoms, and pyridine has none.",
         },
       },

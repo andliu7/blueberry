@@ -272,7 +272,7 @@ const LOSE_PROTON_TO: LayoutHints = {
 
 export const ACID_DEHYDRATION_SEQUENCE: TrainerSequence = {
   id: "seq-acid-dehydration",
-  title: "2-Methylbutan-2-ol, H2SO4 and heat · 3 steps",
+  title: "2-Methylbutan-2-ol, H₂SO₄ and heat · 3 steps",
   brief: "Hot acid turns an alcohol into an alkene: protonate the OH, let water leave, then lose a proton.",
   successLine: "E1 whole: the OH only leaves once it is water, the tertiary cation is flat, and water takes the CH2 hydrogen so the C=C carries three carbons. 2-Methylbut-2-ene is the major alkene (Zaitsev); taking a CH3 hydrogen instead gives the minor 2-methylbut-1-ene.",
   steps: [

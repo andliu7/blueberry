@@ -6636,7 +6636,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
   },
   {
     id: "seq-socl2",
-    title: "SOCl2: acid → acyl chloride · 3 steps",
+    title: "SOCl₂: acid → acyl chloride · 3 steps",
     brief: "Turn the worst leaving group in the ladder into one that cannot wait to go. Activation, then the usual two beats.",
     successLine: "The acid's OH attacked sulfur and became a chlorosulfite: a leaving group that leaves. Chloride then ran the standard attack-collapse pair, and the ejected chlorosulfite falls apart into SO2 gas and chloride, which is why this reaction only runs forward.",
     steps: [
@@ -6777,7 +6777,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
   },
   {
     id: "seq-lialh4",
-    title: "LiAlH4 on an ester · 3 steps",
+    title: "LiAlH₄ on an ester · 3 steps",
     brief: "Two hydrides, straight to the primary alcohol. The aldehyde in the middle never survives the flask.",
     successLine: "First hydride, collapse to the aldehyde, second hydride: down two rungs to the alkoxide, alcohol at workup. The aldehyde is more reactive than the ester that made it, so with LiAlH4 there is no stopping halfway. That is exactly the job DIBAL exists to do differently.",
     steps: [
@@ -6996,7 +6996,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
   {
     id: "seq-eas-br",
     title: "EAS bromination · 2 steps",
-    brief: "Same dance as nitration, new partner: the ring attacks Br2 and bromide comes back for the proton.",
+    brief: "Same dance as nitration, new partner: the ring attacks Br₂ and bromide comes back for the proton.",
     successLine: "The ring broke its aromaticity to take the bromine, and got it back by handing bromide the proton. Every EAS you draw has these two beats. Only the electrophile changes.",
     steps: [
       {
@@ -7056,7 +7056,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
   {
     id: "seq-sulfonation",
     title: "Sulfonation · 2 steps",
-    brief: "SO3 is electrophilic enough on its own, and the whole reaction runs backwards in steam. The reversible EAS.",
+    brief: "SO₃ is electrophilic enough on its own, and the whole reaction runs backwards in steam. The reversible EAS.",
     successLine: "The ring attacked sulfur, the charge parked on oxygen, and the same oxygen reached back for the proton. Sulfonation is the one EAS you can undo: park a sulfonic acid on a position to block it, do your chemistry, then steam it off.",
     steps: [
       {
@@ -7189,7 +7189,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
   },
   {
     id: "seq-diene-br2",
-    title: "Br2 + butadiene, 1,4 · 2 steps",
+    title: "Br₂ + butadiene, 1,4 · 2 steps",
     brief: "Bromine makes an allyl cation, and the cation wears two costumes. Warm conditions pick the far seat.",
     successLine: "Bromine went on at C1 and made an allyl cation that lives at C2 and C4 at once. Bromide chose the far end: 1,4-addition, the thermodynamic product, with the internal alkene as its prize. Cold it, and the same bromide grabs the near seat instead.",
     steps: [
@@ -7402,7 +7402,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
   {
     id: "seq-diazo-sub",
     title: "Diazonium substitution · 2 steps",
-    brief: "N2 is the best leaving group in chemistry. It leaves on its own, and here water takes the cation.",
+    brief: "N₂ is the best leaving group in chemistry. It leaves on its own, and here water takes the cation.",
     // Audit 23 Oct, 2a #17: the Cu(I) Sandmeyer goes by a radical path, not cation capture
     // (the textbook account, OpenStax ch. 24); RDKit cannot check a mechanism.
     successLine: "The C-N bond broke by itself because nitrogen gas is the one leaving group that never comes back, and water captured the phenyl cation the instant it existed. The copper salts (CuCl, CuBr, CuCN) give the matching aryl halide or nitrile by a different, radical path, and KI swaps in iodide without any copper.",

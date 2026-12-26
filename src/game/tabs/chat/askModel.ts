@@ -248,7 +248,7 @@ export function answer(question: string, state: AskState, topicLabel: (reaction:
 
   return {
     kind: "text",
-    text: "I couldn't find that in my reaction table. Try a reagent like NaBH4 or PCC, a name like aldol or Grignard, or \"aldehyde to alcohol\".",
+    text: "I couldn't find that in my reaction table. Try a reagent like NaBH₄ or PCC, a name like aldol or Grignard, or \"aldehyde to alcohol\".",
   };
 }
 

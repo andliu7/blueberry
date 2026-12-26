@@ -239,7 +239,7 @@ export const ORGANIC_PROBLEMS: readonly Problem[] = Object.freeze([
       equivalents: [["Br2", "bromine"]],
     }),
     solution: {
-      whatHappened: "Bromine alone does it. The alkene attacks Br2 and both bromines end up across the former double bond.",
+      whatHappened: "Bromine alone does it. The alkene attacks Br₂ and both bromines end up across the former double bond.",
       why:
         "The pi electrons attack one bromine and push the other off as bromide, and the bromine " +
         "left behind bridges both carbons as a cyclic bromonium ion. Bromide then opens that bridge " +

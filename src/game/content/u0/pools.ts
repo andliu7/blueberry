@@ -167,7 +167,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "An alcohol is an O-H on an sp3 carbon. Ethanol, CH₃CH₂OH, has one. Dimethyl ether is not an alcohol, because its O sits between two carbons with no H on it.",
+      "explanation": "An alcohol is an O-H on an sp³ carbon. Ethanol, CH₃CH₂OH, has one. Dimethyl ether is not an alcohol, because its O sits between two carbons with no H on it.",
       "provenance": "scripts/u0_pools.py: O-H found by SMARTS on each OPSIN structure. OpenStax Organic Chemistry 3.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -949,7 +949,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ane",
             "left": "Carbon in ethane",
             "right": "sp³",
-            "why": "Four single bonds use four sp3 orbitals.",
+            "why": "Four single bonds use four sp³ orbitals.",
             "leftFigure": {
               "bonds": [
                 {
@@ -965,7 +965,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ene",
             "left": "Carbon in ethene",
             "right": "sp²",
-            "why": "A carbon with one double bond uses three sp2 orbitals and keeps a p orbital for the pi bond.",
+            "why": "A carbon with one double bond uses three sp² orbitals and keeps a p orbital for the pi bond.",
             "leftFigure": {
               "bonds": [
                 {
@@ -997,7 +997,7 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Only single bonds means sp3. One double bond means sp2, and a triple bond means sp, because each pi bond needs one p orbital left unhybridised.",
+      "explanation": "Only single bonds means sp³. One double bond means sp², and a triple bond means sp, because each pi bond needs one p orbital left unhybridised.",
       "provenance": "scripts/u0_pools.py: hybridisation from RDKit Atom.GetHybridization. OpenStax Organic Chemistry 1.8 to 1.10 (CC BY-NC-SA), read as a check only."
     }),
   ],
@@ -1105,7 +1105,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "ethoxide",
               "text": "Ethoxide",
-              "why": "Ethoxide's O sits on an sp3 carbon. No pi bond is next door."
+              "why": "Ethoxide's O sits on an sp³ carbon. No pi bond is next door."
             },
             {
               "id": "methoxide",
@@ -2751,7 +2751,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "cyclohexene",
               "text": "Cyclohexene",
-              "why": "Its four sp3 carbons break the ring of p orbitals."
+              "why": "Its four sp³ carbons break the ring of p orbitals."
             },
             {
               "id": "cyclohexane",

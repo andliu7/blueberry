@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from formula_text import pretty
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdDepictor
 from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers
@@ -762,7 +763,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = '''
 
 def render(ex: dict) -> str:
     body = {k: {**v, "placeholder": True} for k, v in ex.items()}
-    return HEADER + json.dumps(body, indent=2, ensure_ascii=False) + ";\n"
+    return HEADER + json.dumps(pretty(body), indent=2, ensure_ascii=False) + ";\n"
 
 
 def main() -> int:

@@ -97,8 +97,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-rank-anion",
     "kind": "idea",
     "front": "More s character in the lone pair's orbital steadies it, because s electrons sit closer to the nucleus. The order is ____.",
-    "back": "sp > sp2 > sp3",
-    "why": "s electrons sit closer to the nucleus. The order is sp > sp2 > sp3."
+    "back": "sp > sp² > sp³",
+    "why": "s electrons sit closer to the nucleus. The order is sp > sp² > sp³."
   },
   {
     "id": "sec:u1-rank-radical:idea:u1-rad-benzyl-vs-3",
@@ -294,7 +294,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Count equivalents, because one Br₂ saturates one C=C. Two Br₂ saturate ____.",
     "back": "both C=C bonds",
-    "why": "Two Br2 saturate both C=C bonds"
+    "why": "Two Br₂ saturate both C=C bonds"
   },
   {
     "id": "sec:u1-nbs:rx0",
@@ -317,7 +317,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "NBS holds Br₂ at a trace. Adding across the C=C takes a lot of Br₂, so ____.",
     "back": "the C=C survives",
-    "why": "NBS holds Br2 at a trace."
+    "why": "NBS holds Br₂ at a trace."
   },
   {
     "id": "sec:u1-nbs:idea:u1-cd-nbs-weakest",
@@ -363,9 +363,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-nbs-practice:idea:u1-cd-nbsp-mch-sites",
     "lesson": "u1-nbs-practice",
     "kind": "idea",
-    "front": "Ring or chain makes no difference. Any sp3 carbon bonded to a C=C carbon is allylic, because ____",
+    "front": "Ring or chain makes no difference. Any sp³ carbon bonded to a C=C carbon is allylic, because ____",
     "back": "all that counts is the pi bond next door.",
-    "why": "An allylic carbon is any sp3 carbon bonded to a C=C carbon, ring or chain."
+    "why": "An allylic carbon is any sp³ carbon bonded to a C=C carbon, ring or chain."
   },
   {
     "id": "sec:u1-nbs-practice:slip:u1-cd-nbsp-hexene-shifted",
@@ -404,7 +404,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-mo",
     "kind": "slip",
     "front": "Spot the slip: Counting C=C bonds to guess the longest wavelength.",
-    "back": "Only conjugated C=C count, since an sp3 carbon between two C=C splits them into separate pieces.",
+    "back": "Only conjugated C=C count, since an sp³ carbon between two C=C splits them into separate pieces.",
     "why": "Counting C=C is not enough, since they must be conjugated."
   },
   {
@@ -501,7 +501,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "____ (C=O, CN, NO₂) on the dienophile lower its LUMO, which brings it closer to the diene's HOMO and speeds the reaction.",
     "back": "Withdrawing groups",
-    "why": "Withdrawing groups (C=O, CN, NO2) on the dienophile lower its LUMO"
+    "why": "Withdrawing groups (C=O, CN, NO₂) on the dienophile lower its LUMO"
   },
   {
     "id": "sec:u1-dienophiles:idea:u1-cd-phile-fastest+",
@@ -517,7 +517,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Isoprene + Propenal, with heat: what forms?",
     "back": "1,4 (para)",
-    "why": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH2 and gives the 1,4 product (para).",
+    "why": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH₂ and gives the 1,4 product (para).",
     "fig": 0,
     "reactants": [
       "C=CC(=C)C",
@@ -636,6 +636,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "In a norbornene, exo points toward the CH₂ bridge and endo sits under the C=C bridge, so ____",
     "back": "each label names one face of the ring.",
-    "why": "In a norbornene, exo is syn to the CH2 bridge, endo is under the C=C bridge."
+    "why": "In a norbornene, exo is syn to the CH₂ bridge, endo is under the C=C bridge."
   }
 ];

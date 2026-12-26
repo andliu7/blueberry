@@ -54,6 +54,7 @@ import re
 import sys
 from pathlib import Path
 
+from formula_text import pretty
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdCIPLabeler, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
@@ -2188,7 +2189,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = '''
 
 
 def ts(value) -> str:
-    return json.dumps(value, ensure_ascii=False, indent=2)
+    return json.dumps(pretty(value), ensure_ascii=False, indent=2)
 
 
 def emit_pools() -> str:

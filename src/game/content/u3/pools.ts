@@ -158,13 +158,13 @@ export const U3_POOLS: UnitPools = {
             0
           ],
           "prompt": "Pick the carbons that share the + after bromine bonds to C1.",
-          "brief": "Start the + beside the sp3 carbon, then push each C=C toward it.",
+          "brief": "Start the + beside the sp³ carbon, then push each C=C toward it.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "self",
               "text": "C1, the carbon that took the bromine",
-              "why": "C1 is now sp3 with four bonds (ring, ring, H, Br). It has no empty p orbital, so it cannot hold the +."
+              "why": "C1 is now sp³ with four bonds (ring, ring, H, Br). It has no empty p orbital, so it cannot hold the +."
             },
             {
               "id": "op",
@@ -184,7 +184,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp3 carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
+      "explanation": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on benzene: + on ortho, para carbons. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -213,17 +213,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "3 forms",
-              "why": "The + visits three carbons in turn (ortho, para, ortho to the sp3 carbon). One form per carbon gives three."
+              "why": "The + visits three carbons in turn (ortho, para, ortho to the sp³ carbon). One form per carbon gives three."
             },
             {
               "id": "six",
               "text": "6 forms",
-              "why": "Six would put the + on every ring carbon, the sp3 one included. The charge only reaches every other sp2 carbon."
+              "why": "Six would put the + on every ring carbon, the sp³ one included. The charge only reaches every other sp² carbon."
             }
           ]
         }
       },
-      "explanation": "There are three forms because the + walks ortho, para, ortho around the five sp2 carbons. The sp3 carbon never carries it.",
+      "explanation": "There are three forms because the + walks ortho, para, ortho around the five sp² carbons. The sp³ carbon never carries it.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on benzene: 3 forms, each sanitised by RDKit. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -246,8 +246,8 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "sp3",
-              "text": "sp3, with an H and a Br on it",
-              "why": "Four sigma bonds (two ring carbons, H, Br) make it sp3, which is why the ring has stopped being aromatic for this step."
+              "text": "sp³, with an H and a Br on it",
+              "why": "Four sigma bonds (two ring carbons, H, Br) make it sp³, which is why the ring has stopped being aromatic for this step."
             },
             {
               "id": "sp",
@@ -256,13 +256,13 @@ export const U3_POOLS: UnitPools = {
             },
             {
               "id": "sp2",
-              "text": "sp2, still part of the ring's pi system",
-              "why": "It was sp2 before the attack. Its pi electrons went into the new C-Br bond, which leaves four sigma bonds on it."
+              "text": "sp², still part of the ring's pi system",
+              "why": "It was sp² before the attack. Its pi electrons went into the new C-Br bond, which leaves four sigma bonds on it."
             }
           ]
         }
       },
-      "explanation": "The attacked carbon goes sp3. One sp3 carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic.",
+      "explanation": "The attacked carbon goes sp³. One sp³ carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic.",
       "provenance": "scripts/u3_pools.py: RDKit hybridisation of the attacked carbon in the sanitised sigma complex. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -280,18 +280,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Count the pi electrons spread over the sigma complex's sp2 carbons.",
+          "prompt": "Count the pi electrons spread over the sigma complex's sp² carbons.",
           "correctOptionId": "four-five",
           "options": [
             {
               "id": "six-six",
               "text": "6 electrons over 6 carbons",
-              "why": "That is benzene before the attack. Two of the six pi electrons left to make the C-Br bond, which also turned one carbon sp3."
+              "why": "That is benzene before the attack. Two of the six pi electrons left to make the C-Br bond, which also turned one carbon sp³."
             },
             {
               "id": "four-five",
               "text": "4 electrons over 5 carbons",
-              "why": "Two C=C bonds remain, 4 electrons, spread over the five carbons that are still sp2. Four electrons in five p orbitals make a cation."
+              "why": "Two C=C bonds remain, 4 electrons, spread over the five carbons that are still sp². Four electrons in five p orbitals make a cation."
             },
             {
               "id": "six-five",
@@ -324,23 +324,23 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "sub",
-              "text": "Lose H+ from the sp3 carbon",
-              "why": "Losing that H+ puts its bond pair back into the ring. With six pi electrons on six sp2 carbons the ring is aromatic again, and the product is bromobenzene."
+              "text": "Lose H⁺ from the sp³ carbon",
+              "why": "Losing that H⁺ puts its bond pair back into the ring. With six pi electrons on six sp² carbons the ring is aromatic again, and the product is bromobenzene."
             },
             {
               "id": "add",
               "text": "Add Br- to a + carbon",
-              "why": "That is what an alkene's cation does. Here it would leave two sp3 ring carbons in a nonaromatic diene, throwing away the ring's stabilisation."
+              "why": "That is what an alkene's cation does. Here it would leave two sp³ ring carbons in a nonaromatic diene, throwing away the ring's stabilisation."
             },
             {
               "id": "lose-br",
-              "text": "Lose Br+ from the sp3 carbon",
+              "text": "Lose Br⁺ from the sp³ carbon",
               "why": "That runs the first step backwards, giving benzene again. It can happen, but it gets you no product."
             }
           ]
         }
       },
-      "explanation": "A base takes the H+ off the sp3 carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H+ wins because it gets the aromatic stabilisation back.",
+      "explanation": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilisation back.",
       "provenance": "scripts/u3_pools.py: RDKit aromatic flags: bromobenzene aromatic, 5,6-dibromocyclohexa-1,3-diene not. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -364,17 +364,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "Both, in about equal amounts",
-              "why": "Only one of them keeps aromaticity. The addition product is not formed under Br2 and FeBr3."
+              "why": "Only one of them keeps aromaticity. The addition product is not formed under Br₂ and FeBr₃."
             },
             {
               "id": "sub",
               "text": "Bromobenzene, the substitution product",
-              "why": "Its ring is still aromatic, with six pi electrons on six sp2 carbons. Addition offers nothing that makes up for losing that."
+              "why": "Its ring is still aromatic, with six pi electrons on six sp² carbons. Addition offers nothing that makes up for losing that."
             },
             {
               "id": "add",
               "text": "The dibromodiene, the addition product",
-              "why": "Two sp3 carbons break the ring's loop of p orbitals, so this product has lost aromaticity. An alkene adds Br2 this way. Benzene doesn't, because it would give up too much."
+              "why": "Two sp³ carbons break the ring's loop of p orbitals, so this product has lost aromaticity. An alkene adds Br₂ this way. Benzene doesn't, because it would give up too much."
             }
           ]
         }
@@ -397,28 +397,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Attack at one position of toluene lets the + land right on the CH3-bearing carbon.",
+          "prompt": "Attack at one position of toluene lets the + land right on the CH₃-bearing carbon.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "none",
               "text": "No attack does that",
-              "why": "Ortho attack reaches it. So does para. The walk skips a carbon each time, so count from the sp3 carbon to the CH3 carbon."
+              "why": "Ortho attack reaches it. So does para. The walk skips a carbon each time, so count from the sp³ carbon to the CH₃ carbon."
             },
             {
               "id": "para",
-              "text": "Attack para to the CH3",
-              "why": "Para attack spreads the + ortho, para, ortho from the new sp3 carbon. The para spot is the carbon holding CH3, which makes one form a tertiary cation."
+              "text": "Attack para to the CH₃",
+              "why": "Para attack spreads the + ortho, para, ortho from the new sp³ carbon. The para spot is the carbon holding CH₃, which makes one form a tertiary cation."
             },
             {
               "id": "meta",
-              "text": "Attack meta to the CH3",
-              "why": "From a meta sp3 carbon the + visits three other carbons. The one holding CH3 is never among them."
+              "text": "Attack meta to the CH₃",
+              "why": "From a meta sp³ carbon the + visits three other carbons. The one holding CH₃ is never among them."
             }
           ]
         }
       },
-      "explanation": "Ortho or para attack lets one form put the + on the carbon carrying CH3, a tertiary cation. Meta attack never does, which is why CH3 directs ortho and para.",
+      "explanation": "Ortho or para attack lets one form put the + on the carbon carrying CH₃, a tertiary cation. Meta attack never does, which is why CH₃ directs ortho and para.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on toluene, para versus meta attack. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -442,7 +442,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "3v4",
               "text": "Para 3 forms, meta 4 forms",
-              "why": "The extra form needs the + beside the oxygen. From a meta sp3 carbon the + never lands on the OMe carbon."
+              "why": "The extra form needs the + beside the oxygen. From a meta sp³ carbon the + never lands on the OMe carbon."
             },
             {
               "id": "4v3",
@@ -483,7 +483,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "add",
               "text": "The dibromodiene",
-              "why": "That is Br2 adding across a C=C, the alkene reaction. Benzene does not do it because it would lose its aromaticity."
+              "why": "That is Br₂ adding across a C=C, the alkene reaction. Benzene does not do it because it would lose its aromaticity."
             },
             {
               "id": "cyc",
@@ -493,12 +493,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "sub",
               "text": "Bromobenzene",
-              "why": "Br takes the place of one ring H while the ring stays aromatic. FeBr3 is what makes that substitution happen."
+              "why": "Br takes the place of one ring H while the ring stays aromatic. FeBr₃ is what makes that substitution happen."
             }
           ]
         }
       },
-      "explanation": "Benzene with Br2 and FeBr3 gives bromobenzene. One C-H becomes C-Br and the ring stays aromatic. It substitutes rather than adds because addition would cost the ring its aromaticity.",
+      "explanation": "Benzene with Br₂ and FeBr₃ gives bromobenzene. One C-H becomes C-Br and the ring stays aromatic. It substitutes rather than adds because addition would cost the ring its aromaticity.",
       "provenance": "scripts/u3_pools.py: Rule 2: Br on the one unique ring site of benzene. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -522,7 +522,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "cl",
               "text": "Chlorobenzene",
-              "why": "Cl2 with its matching Lewis acid FeCl3 puts one Cl on the ring in place of one H."
+              "why": "Cl₂ with its matching Lewis acid FeCl₃ puts one Cl on the ring in place of one H."
             },
             {
               "id": "dicl",
@@ -537,7 +537,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Cl2 and FeCl3 give chlorobenzene. The Lewis acid carries the same halogen so it cannot scramble the product.",
+      "explanation": "Cl₂ and FeCl₃ give chlorobenzene. The Lewis acid carries the same halogen so it cannot scramble the product.",
       "provenance": "scripts/u3_pools.py: Rule 2: Cl on benzene's unique site. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -561,22 +561,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "The meta product",
-              "why": "Meta attack never puts the + on the CH3-bearing carbon. With no help from the methyl, little of it forms."
+              "why": "Meta attack never puts the + on the CH₃-bearing carbon. With no help from the methyl, little of it forms."
             },
             {
               "id": "para",
               "text": "The para product",
-              "why": "Para is a main product because its sigma complex has a tertiary cation form beside the CH3."
+              "why": "Para is a main product because its sigma complex has a tertiary cation form beside the CH₃."
             },
             {
               "id": "ortho",
               "text": "The ortho product",
-              "why": "Because CH3 is an o/p director, ortho attack is one of the two main routes. Its sigma complex has a tertiary cation form."
+              "why": "Because CH₃ is an o/p director, ortho attack is one of the two main routes. Its sigma complex has a tertiary cation form."
             }
           ]
         }
       },
-      "explanation": "CH3 directs ortho and para, because only those attacks give a tertiary cation form beside the CH3. Both of those products form, and meta is the minor one.",
+      "explanation": "CH₃ directs ortho and para, because only those attacks give a tertiary cation form beside the CH₃. Both of those products form, and meta is the minor one.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 is alkyl, o/p. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -600,7 +600,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "The meta product",
-              "why": "Meta attack is the only route whose + never sits beside the nitro group. That is why NO2 directs meta."
+              "why": "Meta attack is the only route whose + never sits beside the nitro group. That is why NO₂ directs meta."
             },
             {
               "id": "para",
@@ -615,7 +615,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NO2 withdraws electrons and directs meta, because only meta attack keeps the + away from the carbon bonded to N+.",
+      "explanation": "NO₂ withdraws electrons and directs meta, because only meta attack keeps the + away from the carbon bonded to N+.",
       "provenance": "scripts/u3_pools.py: Rule 1: NO2 is a withdrawer (N+). Rule 2 major site meta. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -678,12 +678,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "Three products",
-              "why": "Toluene has three kinds of ring C-H (ortho, meta, para). The second CH3, para to the first, makes all four remaining positions equal."
+              "why": "Toluene has three kinds of ring C-H (ortho, meta, para). The second CH₃, para to the first, makes all four remaining positions equal."
             },
             {
               "id": "one",
               "text": "One product",
-              "why": "All four ring C-H are equivalent by symmetry, since each sits ortho to one CH3 and meta to the other. Any of them gives the same compound."
+              "why": "All four ring C-H are equivalent by symmetry, since each sits ortho to one CH₃ and meta to the other. Any of them gives the same compound."
             },
             {
               "id": "two",
@@ -693,7 +693,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Every ring C-H sits ortho to one CH3 and meta to the other. So 1,4-dimethylbenzene has one kind of ring C-H, and bromination there can give only one product.",
+      "explanation": "Every ring C-H sits ortho to one CH₃ and meta to the other. So 1,4-dimethylbenzene has one kind of ring C-H, and bromination there can give only one product.",
       "provenance": "scripts/u3_pools.py: RDKit symmetry classes of the ring C-H: 1; distinct products: 1. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -716,23 +716,23 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "side",
-              "text": "On the CH3, giving (bromomethyl)benzene",
-              "why": "That one needs radicals, as NBS under light provides. FeBr3 in the dark makes none. The methyl survives."
+              "text": "On the CH₃, giving (bromomethyl)benzene",
+              "why": "That one needs radicals, as NBS under light provides. FeBr₃ in the dark makes none. The methyl survives."
             },
             {
               "id": "none",
               "text": "Nowhere, toluene does not react",
-              "why": "Toluene brominates more readily than benzene, because CH3 activates the ring."
+              "why": "Toluene brominates more readily than benzene, because CH₃ activates the ring."
             },
             {
               "id": "ring",
-              "text": "On the ring, para (or ortho) to CH3",
-              "why": "FeBr3 turns Br2 into an electrophile that goes after the ring's pi electrons. CH3 then steers it o/p."
+              "text": "On the ring, para (or ortho) to CH₃",
+              "why": "FeBr₃ turns Br₂ into an electrophile that goes after the ring's pi electrons. CH₃ then steers it o/p."
             }
           ]
         }
       },
-      "explanation": "A Lewis acid makes an electrophile, so the ring's pi electrons attack it and Br lands o/p to CH3. The benzylic C-H needs radical conditions instead.",
+      "explanation": "A Lewis acid makes an electrophile, so the ring's pi electrons attack it and Br lands o/p to CH₃. The benzylic C-H needs radical conditions instead.",
       "provenance": "scripts/u3_pools.py: Rule 2 on toluene with Br; benzylic product built by Rule 4 for the contrast. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -763,17 +763,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nitro",
               "text": "Nitrobenzene",
-              "why": "NO2 takes the place of one ring H. The acid mixture makes NO2+, and that is the electrophile."
+              "why": "NO₂ takes the place of one ring H. The acid mixture makes NO₂⁺, and that is the electrophile."
             },
             {
               "id": "aniline",
               "text": "Aniline",
-              "why": "Aniline has NH2, which needs a reduction after nitration. Nothing in this flask is a reducing agent."
+              "why": "Aniline has NH₂, which needs a reduction after nitration. Nothing in this flask is a reducing agent."
             }
           ]
         }
       },
-      "explanation": "Nitration puts NO2 on the ring, and benzene gives nitrobenzene. The acid mixture makes NO2+, which is the electrophile the ring attacks.",
+      "explanation": "Nitration puts NO₂ on the ring, and benzene gives nitrobenzene. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks.",
       "provenance": "scripts/u3_pools.py: Rule 2: NO2 on benzene's unique site. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -802,7 +802,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "hno3",
               "text": "HNO₃ itself",
-              "why": "Nitric acid alone is too weak an electrophile for benzene. The sulfuric acid is there to turn it into NO2+."
+              "why": "Nitric acid alone is too weak an electrophile for benzene. The sulfuric acid is there to turn it into NO₂⁺."
             },
             {
               "id": "no3m",
@@ -817,7 +817,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The nitronium ion, NO2+, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
+      "explanation": "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
       "provenance": "scripts/u3_pools.py: RDKit formal charges: NO2+ +1, NO2- -1, HNO3 +0, NO3- -1; NO2+ named as the electrophile by the pathway map's own blurb. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -919,7 +919,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "1,3-Dinitrobenzene",
-              "why": "Because the first NO2 is a meta director, the second NO2 goes meta to it."
+              "why": "Because the first NO₂ is a meta director, the second NO₂ goes meta to it."
             },
             {
               "id": "para",
@@ -963,7 +963,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "slower",
               "text": "Nitrobenzene reacts slower than benzene",
-              "why": "The new NO2 pulls electron density out of the ring, so a second attack is slower. The reaction stops after one."
+              "why": "The new NO₂ pulls electron density out of the ring, so a second attack is slower. The reaction stops after one."
             },
             {
               "id": "faster",
@@ -997,22 +997,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "1-Methyl-4-nitrobenzene",
-              "why": "Para forms because CH3 is an o/p director. Ortho forms too, but it isn't drawn here."
+              "why": "Para forms because CH₃ is an o/p director. Ortho forms too, but it isn't drawn here."
             },
             {
               "id": "meta",
               "text": "1-Methyl-3-nitrobenzene",
-              "why": "Meta attack gets no tertiary cation form from the CH3. It is the minor product."
+              "why": "Meta attack gets no tertiary cation form from the CH₃. It is the minor product."
             },
             {
               "id": "benz",
               "text": "Nitrobenzene",
-              "why": "That would mean losing the CH3. EAS swaps out a ring H; the methyl stays."
+              "why": "That would mean losing the CH₃. EAS swaps out a ring H; the methyl stays."
             }
           ]
         }
       },
-      "explanation": "Toluene nitrates ortho and para to the CH3. The methyl group stays on the ring because EAS replaces a ring H.",
+      "explanation": "Toluene nitrates ortho and para to the CH₃. The methyl group stays on the ring because EAS replaces a ring H.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 alkyl, o/p. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1053,7 +1053,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Sulfonation puts SO3H on the ring through a new C-S bond. SO3 is the electrophile, so the ring bonds to its sulfur and all three oxygens stay on S. The product is benzenesulfonic acid.",
+      "explanation": "Sulfonation puts SO₃H on the ring through a new C-S bond. SO₃ is the electrophile, so the ring bonds to its sulfur and all three oxygens stay on S. The product is benzenesulfonic acid.",
       "provenance": "scripts/u3_pools.py: Rule 2: SO3H on benzene's unique site. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1077,7 +1077,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "bz",
               "text": "Benzene, with its C-H back",
-              "why": "Sulfonation runs backwards in hot dilute acid. H+ returns to the ring as SO3 leaves, and that reversibility is what makes SO3H useful."
+              "why": "Sulfonation runs backwards in hot dilute acid. H⁺ returns to the ring as SO₃ leaves, and that reversibility is what makes SO₃H useful."
             },
             {
               "id": "phenol",
@@ -1092,7 +1092,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Hot dilute acid takes the SO3H off and puts H back. This is desulfonation, and it shows sulfonation is reversible, because lots of water and heat can push the equilibrium back toward benzene.",
+      "explanation": "Hot dilute acid takes the SO₃H off and puts H back. This is desulfonation, and it shows sulfonation is reversible, because lots of water and heat can push the equilibrium back toward benzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS on benzenesulfonic acid. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1115,23 +1115,23 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "meta",
-              "text": "Meta to the SO3H",
-              "why": "With two S=O bonds, sulfur pulls electrons out of the ring. Like NO2, it directs meta."
+              "text": "Meta to the SO₃H",
+              "why": "With two S=O bonds, sulfur pulls electrons out of the ring. Like NO₂, it directs meta."
             },
             {
               "id": "any",
               "text": "Anywhere, it has no effect",
-              "why": "SO3H is a strong withdrawer. Besides slowing the ring down, it steers the next group meta."
+              "why": "SO₃H is a strong withdrawer. Besides slowing the ring down, it steers the next group meta."
             },
             {
               "id": "op",
-              "text": "Ortho and para to the SO3H",
+              "text": "Ortho and para to the SO₃H",
               "why": "Ortho and para attack put a + on the carbon bonded to sulfur, which carries two S=O, so the ring avoids that form."
             }
           ]
         }
       },
-      "explanation": "SO3H is a meta director and a deactivator, the same class as NO2. Its sulfur carries two S=O bonds, so ortho or para attack would park a + on the carbon bonded to that electron-poor atom.",
+      "explanation": "SO₃H is a meta director and a deactivator, the same class as NO₂. Its sulfur carries two S=O bonds, so ortho or para attack would park a + on the carbon bonded to that electron-poor atom.",
       "provenance": "scripts/u3_pools.py: Rule 1: S on X has double bonds to O, a withdrawer. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1155,22 +1155,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "Only the C-S bond breaks. The CH3 survives while the ring carbon gets its H back."
+              "why": "Only the C-S bond breaks. The CH₃ survives while the ring carbon gets its H back."
             },
             {
               "id": "bz",
               "text": "Benzene",
-              "why": "Desulfonation removes only the SO3H group. The methyl hangs on by a C-C bond, which survives."
+              "why": "Desulfonation removes only the SO₃H group. The methyl hangs on by a C-C bond, which survives."
             },
             {
               "id": "cresol",
               "text": "4-Methylphenol",
-              "why": "No OH ends up on the ring. The sulfonic acid leaves as SO3, with an H taking its place."
+              "why": "No OH ends up on the ring. The sulfonic acid leaves as SO₃, with an H taking its place."
             }
           ]
         }
       },
-      "explanation": "Hot dilute acid removes the SO3H and leaves toluene. Only the C-S bond breaks, so the methyl stays as it was.",
+      "explanation": "Hot dilute acid removes the SO₃H and leaves toluene. Only the C-S bond breaks, so the methyl stays as it was.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1194,22 +1194,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ortho",
               "text": "2-Methylbenzenesulfonic acid",
-              "why": "Ortho attack is a main route here. CH3 directs o/p."
+              "why": "Ortho attack is a main route here. CH₃ directs o/p."
             },
             {
               "id": "meta",
               "text": "3-Methylbenzenesulfonic acid",
-              "why": "Meta attack gets no tertiary cation form from the CH3. It is the minor product."
+              "why": "Meta attack gets no tertiary cation form from the CH₃. It is the minor product."
             },
             {
               "id": "para",
               "text": "4-Methylbenzenesulfonic acid",
-              "why": "Para is a main product of CH3, an o/p director."
+              "why": "Para is a main product of CH₃, an o/p director."
             }
           ]
         }
       },
-      "explanation": "CH3 directs ortho and para because only those attacks give a tertiary cation form. Meta attack gets no such help, so the meta sulfonic acid is the minor product.",
+      "explanation": "CH₃ directs ortho and para because only those attacks give a tertiary cation form. Meta attack gets no such help, so the meta sulfonic acid is the minor product.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 alkyl, o/p. Rule 2. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1233,7 +1233,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "so3",
               "text": "One SO₃ unit, no H lost overall",
-              "why": "C6H6 becomes C6H6O3S, because the ring's H left but the new group brings its own H on oxygen. The net change is one SO3."
+              "why": "C₆H₆ becomes C₆H₆O₃S, because the ring's H left but the new group brings its own H on oxygen. The net change is one SO₃."
             },
             {
               "id": "so4",
@@ -1248,7 +1248,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Benzene (C6H6) becomes benzenesulfonic acid (C6H6O3S), a gain of SO3. The ring's H leaves but the new group brings its own H on oxygen, so the net change is one SO3, which is why SO3 counts as the electrophile.",
+      "explanation": "Benzene (C₆H₆) becomes benzenesulfonic acid (C₆H₆O₃S), a gain of SO₃. The ring's H leaves but the new group brings its own H on oxygen, so the net change is one SO₃, which is why SO₃ counts as the electrophile.",
       "provenance": "scripts/u3_pools.py: RDKit formulas C6H6 and C6H6O3S. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1274,7 +1274,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ac",
               "text": "Acetophenone",
-              "why": "The acyl group CH3C=O bonds to the ring through its carbonyl carbon. That gives an aryl ketone."
+              "why": "The acyl group CH₃C=O bonds to the ring through its carbonyl carbon. That gives an aryl ketone."
             },
             {
               "id": "et",
@@ -1289,7 +1289,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Friedel-Crafts acylation of benzene with acetyl chloride gives acetophenone, an aryl ketone. AlCl3 pulls the Cl off to make the acylium ion, and the ring bonds to its carbonyl carbon, so the C=O ends up right on the ring.",
+      "explanation": "Friedel-Crafts acylation of benzene with acetyl chloride gives acetophenone, an aryl ketone. AlCl₃ pulls the Cl off to make the acylium ion, and the ring bonds to its carbonyl carbon, so the C=O ends up right on the ring.",
       "provenance": "scripts/u3_pools.py: Rule 2: acetyl on benzene's unique site. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1318,17 +1318,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "radical",
               "text": "An acetyl radical",
-              "why": "No light or initiator is present. AlCl3 is a Lewis acid and makes a cation."
+              "why": "No light or initiator is present. AlCl₃ is a Lewis acid and makes a cation."
             },
             {
               "id": "acylium",
               "text": "The acylium ion, CH₃C≡O⁺",
-              "why": "AlCl3 pulls the Cl off. The cation left is held by oxygen's lone pair as a C triple bond O+, so it does not rearrange."
+              "why": "AlCl₃ pulls the Cl off. The cation left is held by oxygen's lone pair as a C triple bond O+, so it does not rearrange."
             }
           ]
         }
       },
-      "explanation": "The acylium ion (C2H3O+, charge +1) is the electrophile, which AlCl3 makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
+      "explanation": "The acylium ion (C₂H₃O⁺, charge +1) is the electrophile, which AlCl₃ makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
       "provenance": "scripts/u3_pools.py: RDKit formula C2H3O+ and formal charge +1 of the acylium ion. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1484,7 +1484,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Friedel-Crafts acylation and alkylation fail on rings carrying a strong withdrawer such as NO2. The nitro group leaves the ring too electron poor to attack the cation at all, so nitrobenzene comes back unchanged.",
+      "explanation": "Friedel-Crafts acylation and alkylation fail on rings carrying a strong withdrawer such as NO₂. The nitro group leaves the ring too electron poor to attack the cation at all, so nitrobenzene comes back unchanged.",
       "provenance": "scripts/u3_pools.py: Rule 1: NO2 withdrawer; Friedel-Crafts failure on a withdrawer ring. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on rings with a meta director.",
       "placeholder": true
     },
@@ -1513,17 +1513,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "(4-Methylphenyl)phenylmethanone",
-              "why": "The ring carrying CH3 is the more reactive one. CH3 directs para (and ortho), so the benzoyl group lands there."
+              "why": "The ring carrying CH₃ is the more reactive one. CH₃ directs para (and ortho), so the benzoyl group lands there."
             },
             {
               "id": "meta",
               "text": "(3-Methylphenyl)phenylmethanone",
-              "why": "Meta to CH3 is the minor route because it has no tertiary cation form."
+              "why": "Meta to CH₃ is the minor route because it has no tertiary cation form."
             }
           ]
         }
       },
-      "explanation": "Acylation goes ortho and para to the CH3, since only those attacks give a tertiary cation form. The para ketone is the one shown.",
+      "explanation": "Acylation goes ortho and para to the CH₃, since only those attacks give a tertiary cation form. The para ketone is the one shown.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 alkyl, o/p. Rule 2. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1549,7 +1549,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ac",
               "text": "Acetophenone",
-              "why": "That needs an acyl chloride with two carbons, CH3COCl. CO brings one carbon."
+              "why": "That needs an acyl chloride with two carbons, CH₃COCl. CO brings one carbon."
             },
             {
               "id": "acid",
@@ -1598,7 +1598,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "Two carbons",
-              "why": "Two carbons would be an acetyl group, from CH3COCl. CO has only one."
+              "why": "Two carbons would be an acetyl group, from CH₃COCl. CO has only one."
             }
           ]
         }
@@ -1632,17 +1632,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "4-Methylbenzaldehyde",
-              "why": "CH3 is an o/p director, so the CHO goes para (or ortho) to it."
+              "why": "CH₃ is an o/p director, so the CHO goes para (or ortho) to it."
             },
             {
               "id": "meta",
               "text": "3-Methylbenzaldehyde",
-              "why": "Meta to CH3 is the minor site. CH3 directs ortho and para."
+              "why": "Meta to CH₃ is the minor site. CH₃ directs ortho and para."
             }
           ]
         }
       },
-      "explanation": "The ring's group still decides the position. CH3 is an o/p director, so the CHO lands ortho or para to it.",
+      "explanation": "The ring's group still decides the position. CH₃ is an o/p director, so the CHO lands ortho or para to it.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2 on toluene with the CHO fragment. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B).",
       "placeholder": true
     },
@@ -1666,7 +1666,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "3-Nitrobenzaldehyde",
-              "why": "CHO has a C=O on its first carbon, so it is a meta director. The NO2 goes meta."
+              "why": "CHO has a C=O on its first carbon, so it is a meta director. The NO₂ goes meta."
             },
             {
               "id": "para",
@@ -1711,19 +1711,19 @@ export const U3_POOLS: UnitPools = {
             "id": "ac",
             "left": "CH₃COCl, AlCl₃",
             "right": "puts COCH₃ on the ring",
-            "why": "The acyl chloride gives an acylium ion with two carbons, so COCH3 goes on."
+            "why": "The acyl chloride gives an acylium ion with two carbons, so COCH₃ goes on."
           },
           {
             "id": "no",
             "left": "HNO₃, H₂SO₄",
             "right": "puts NO₂ on the ring",
-            "why": "The acid mixture makes NO2+, so a nitro group goes on."
+            "why": "The acid mixture makes NO₂⁺, so a nitro group goes on."
           },
           {
             "id": "so",
             "left": "SO₃, H₂SO₄",
             "right": "puts SO₃H on the ring",
-            "why": "SO3 is the electrophile, so SO3H goes on."
+            "why": "SO₃ is the electrophile, so SO₃H goes on."
           }
         ]
       },
@@ -1901,7 +1901,7 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "CH3 is in a faster tier than Br, so it decides. Its para seat is taken, so the CHO goes ortho to the CH3.",
+          "why": "CH₃ is in a faster tier than Br, so it decides. Its para seat is taken, so the CHO goes ortho to the CH₃.",
           "lookAt": "Compare the two groups' tiers, then put one CHO in place of one ring H.",
           "misses": [
             {
@@ -1909,7 +1909,7 @@ export const U3_POOLS: UnitPools = {
               "inchi": "InChI=1S/C8H7BrO/c1-6-2-3-8(9)7(4-6)5-10/h2-5H,1H3",
               "smiles": "Cc1ccc(Br)c(C=O)c1",
               "name": "CHO ortho to the Br",
-              "says": "Br is in a slower tier than CH3. The CH3 decides, so the CHO goes ortho to it."
+              "says": "Br is in a slower tier than CH₃. The CH₃ decides, so the CHO goes ortho to it."
             },
             {
               "id": "acetyl",
@@ -1921,7 +1921,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The CH3 outranks the Br, so the CHO lands ortho to the CH3, which is meta to the Br. One product forms.",
+      "explanation": "The CH₃ outranks the Br, so the CHO lands ortho to the CH₃, which is meta to the Br. One product forms.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-bromotoluene with the CHO fragment. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B).",
       "placeholder": true
     },
@@ -1986,7 +1986,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op-act",
               "text": "o/p director, activating",
-              "why": "The N bonded to the ring still has a lone pair to share with the +, so it directs o/p and activates. The C=O next door shares that pair too, which makes it weaker than NH2."
+              "why": "The N bonded to the ring still has a lone pair to share with the +, so it directs o/p and activates. The C=O next door shares that pair too, which makes it weaker than NH₂."
             },
             {
               "id": "op-deact",
@@ -2001,7 +2001,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The amide N has a lone pair on the first atom, so NHCOCH3 is an o/p director and an activator (milder than NH2).",
+      "explanation": "The amide N has a lone pair on the first atom, so NHCOCH₃ is an o/p director and an activator (milder than NH₂).",
       "provenance": "scripts/u3_pools.py: Rule 1: X is N, class donor. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2152,12 +2152,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op-act",
               "text": "o/p director, activating",
-              "why": "It looks like an alkyl group, yet its three fluorines pull hard through the sigma bonds. That makes CF3 a withdrawer."
+              "why": "It looks like an alkyl group, yet its three fluorines pull hard through the sigma bonds. That makes CF₃ a withdrawer."
             }
           ]
         }
       },
-      "explanation": "CF3 is a meta director and a deactivator, by induction alone. Three fluorines make the first carbon strongly electron poor, so ortho or para attack would put the + right next to it.",
+      "explanation": "CF₃ is a meta director and a deactivator, by induction alone. Three fluorines make the first carbon strongly electron poor, so ortho or para attack would put the + right next to it.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is C, class withdrawer. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2181,17 +2181,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "lonepair",
               "text": "Meta attack gets an extra form from a lone pair",
-              "why": "With no lone pair on the N of NO2, no attack gets an extra form from it."
+              "why": "With no lone pair on the N of NO₂, no attack gets an extra form from it."
             },
             {
               "id": "crowd",
-              "text": "Ortho and para are too crowded by NO2",
-              "why": "Para is the furthest position from NO2, so crowding cannot be the reason. The reason is where the + can sit."
+              "text": "Ortho and para are too crowded by NO₂",
+              "why": "Para is the furthest position from NO₂, so crowding cannot be the reason. The reason is where the + can sit."
             },
             {
               "id": "worst",
-              "text": "Ortho and para put the + on the NO2 carbon",
-              "why": "In an ortho or para sigma complex one form puts the + on the carbon holding NO2, next to the N+. Two positive charges side by side is the worst form. Meta attack never reaches that carbon."
+              "text": "Ortho and para put the + on the NO₂ carbon",
+              "why": "In an ortho or para sigma complex one form puts the + on the carbon holding NO₂, next to the N+. Two positive charges side by side is the worst form. Meta attack never reaches that carbon."
             }
           ]
         }
@@ -2220,17 +2220,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "1-0-1",
               "text": "Ortho 1, meta 0, para 1",
-              "why": "Ortho attack has one form with the + on the NO2 carbon, as does para. From a meta sp3 carbon the + never reaches that carbon."
+              "why": "Ortho attack has one form with the + on the NO₂ carbon, as does para. From a meta sp³ carbon the + never reaches that carbon."
             },
             {
               "id": "1-1-0",
               "text": "Ortho 1, meta 1, para 0",
-              "why": "Para attack reaches the NO2 carbon, since the carbon straight across the ring is one of the three the + spreads to."
+              "why": "Para attack reaches the NO₂ carbon, since the carbon straight across the ring is one of the three the + spreads to."
             },
             {
               "id": "0-1-1",
               "text": "Ortho 0, meta 1, para 1",
-              "why": "Ortho attack reaches the NO2 carbon, because the carbon next door is one of the three the + spreads to."
+              "why": "Ortho attack reaches the NO₂ carbon, because the carbon next door is one of the three the + spreads to."
             }
           ]
         }
@@ -2259,7 +2259,7 @@ export const U3_POOLS: UnitPools = {
             "id": "ome",
             "left": "-OCH₃ on a ring",
             "right": "o/p, activates by a lone pair",
-            "why": "Oxygen's lone pair joins the sigma complex when the + reaches its carbon. That makes OCH3 an o/p director that speeds the ring up."
+            "why": "Oxygen's lone pair joins the sigma complex when the + reaches its carbon. That makes OCH₃ an o/p director that speeds the ring up."
           },
           {
             "id": "me",
@@ -2486,7 +2486,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "br",
               "text": "NO₂ ortho to the Br",
-              "why": "Br does send groups o/p, but it is in a slower tier than OCH3. The group in the faster tier decides."
+              "why": "Br does send groups o/p, but it is in a slower tier than OCH₃. The group in the faster tier decides."
             },
             {
               "id": "ipso",
@@ -2496,12 +2496,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ome",
               "text": "NO₂ ortho to the OCH₃",
-              "why": "OCH3 gives a lone pair, the fastest tier, and Br sits in the slower halogen tier. So OCH3 decides, and with its para seat taken the NO2 goes ortho to it."
+              "why": "OCH₃ gives a lone pair, the fastest tier, and Br sits in the slower halogen tier. So OCH₃ decides, and with its para seat taken the NO₂ goes ortho to it."
             }
           ]
         }
       },
-      "explanation": "When two groups disagree, the group in the faster tier wins. OCH3 outranks Br, and its para seat is taken, so the NO2 goes ortho to the OCH3.",
+      "explanation": "When two groups disagree, the group in the faster tier wins. OCH₃ outranks Br, and its para seat is taken, so the NO₂ goes ortho to the OCH₃.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-bromoanisole: donor tier leads halogen tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
       "placeholder": true
     },
@@ -2564,7 +2564,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No effect: acidity is about the O-H only",
-              "why": "NO2 changes the density of the whole ring. That is what made the acid stronger, and it changes EAS too."
+              "why": "NO₂ changes the density of the whole ring. That is what made the acid stronger, and it changes EAS too."
             },
             {
               "id": "slow",
@@ -2574,7 +2574,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "fast",
               "text": "Faster EAS: a stronger acid has a richer ring",
-              "why": "A stronger acid has the steadier anion, and NO2 steadies it by pulling density away. A ring with less density reacts more slowly with an electrophile."
+              "why": "A stronger acid has the steadier anion, and NO₂ steadies it by pulling density away. A ring with less density reacts more slowly with an electrophile."
             }
           ]
         }
@@ -3004,20 +3004,20 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The amide N has a lone pair, the fastest tier, so it beats the CH3. Its para seat is taken, so the Br goes ortho to the N.",
+          "why": "The amide N has a lone pair, the fastest tier, so it beats the CH₃. Its para seat is taken, so the Br goes ortho to the N.",
           "lookAt": "Find the group in the faster tier first.",
           "misses": [
             {
               "id": "me",
               "inchi": "InChI=1S/C9H10BrNO/c1-6-3-4-8(5-9(6)10)11-7(2)12/h3-5H,1-2H3,(H,11,12)",
               "smiles": "CC(=O)Nc1ccc(C)c(Br)c1",
-              "name": "Br ortho to the CH3",
-              "says": "CH3 does send Br ortho to itself, but a methyl is in a slower tier than the amide N."
+              "name": "Br ortho to the CH₃",
+              "says": "CH₃ does send Br ortho to itself, but a methyl is in a slower tier than the amide N."
             }
           ]
         }
       },
-      "explanation": "When two groups disagree, the group in the faster tier decides. The amide N outranks the CH3, so the Br goes ortho to the NHCOCH3.",
+      "explanation": "When two groups disagree, the group in the faster tier decides. The amide N outranks the CH₃, so the Br goes ortho to the NHCOCH₃.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2: the donor tier leads the alkyl tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
       "placeholder": true
     },
@@ -3159,8 +3159,8 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "lonepair",
-              "text": "Para attack gets an extra Cl+ form",
-              "why": "Para (and ortho) attack puts the + on the carbon holding Cl. A Cl lone pair can then make a C=Cl+ form with full octets, which meta attack never gets."
+              "text": "Para attack gets an extra Cl⁺ form",
+              "why": "Para (and ortho) attack puts the + on the carbon holding Cl. A Cl lone pair can then make a C=Cl⁺ form with full octets, which meta attack never gets."
             },
             {
               "id": "induction",
@@ -3346,7 +3346,7 @@ export const U3_POOLS: UnitPools = {
           "toluene": "An alkyl group helps a little, by making one form a more substituted cation.",
           "benzene": "Benzene is the reference point, with no group to help or hurt.",
           "chloro": "Cl pulls through the sigma bond, so it is slower than benzene, though it still directs o/p.",
-          "nitro": "NO2 pulls hard and puts a + beside any o/p sigma complex, so it is the slowest."
+          "nitro": "NO₂ pulls hard and puts a + beside any o/p sigma complex, so it is the slowest."
         }
       },
       "trackEnds": {
@@ -3597,18 +3597,18 @@ export const U3_POOLS: UnitPools = {
             },
             {
               "id": "me",
-              "text": "Br ortho to the CH3",
-              "why": "CH3 does direct there, but a methyl helps less than oxygen's lone pair. The stronger activator decides."
+              "text": "Br ortho to the CH₃",
+              "why": "CH₃ does direct there, but a methyl helps less than oxygen's lone pair. The stronger activator decides."
             },
             {
               "id": "ipso",
-              "text": "Br in place of the CH3",
+              "text": "Br in place of the CH₃",
               "why": "EAS replaces a ring H. The methyl stays where it is."
             }
           ]
         }
       },
-      "explanation": "When two groups disagree, the stronger activator decides. OMe beats CH3 because a lone pair helps the sigma complex more than an alkyl group does, so Br goes ortho to the OMe.",
+      "explanation": "When two groups disagree, the stronger activator decides. OMe beats CH₃ because a lone pair helps the sigma complex more than an alkyl group does, so Br goes ortho to the OMe.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2: donor tier leads alkyl tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
       "placeholder": true
     },
@@ -3631,23 +3631,23 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "other",
-              "text": "Br ortho to NO2",
-              "why": "Neither group directs to that carbon, because it is meta to CH3 and ortho to NO2."
+              "text": "Br ortho to NO₂",
+              "why": "Neither group directs to that carbon, because it is meta to CH₃ and ortho to NO₂."
             },
             {
               "id": "ipso",
-              "text": "Br in place of the CH3",
+              "text": "Br in place of the CH₃",
               "why": "EAS swaps out a ring H. The methyl stays put."
             },
             {
               "id": "agree",
-              "text": "Br ortho to CH3, meta to NO2",
-              "why": "The two groups agree here, because ortho to CH3 is also meta to NO2. Both point at the same carbons."
+              "text": "Br ortho to CH₃, meta to NO₂",
+              "why": "The two groups agree here, because ortho to CH₃ is also meta to NO₂. Both point at the same carbons."
             }
           ]
         }
       },
-      "explanation": "Here the two groups agree. CH3 sends Br ortho to itself, NO2 sends it meta to itself, and those are the same carbons, so Br goes there.",
+      "explanation": "Here the two groups agree. CH₃ sends Br ortho to itself, NO₂ sends it meta to itself, and those are the same carbons, so Br goes there.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-nitrotoluene: alkyl leads, its ortho sites are meta to the nitro group. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3681,7 +3681,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One product",
-              "why": "CH3 sends NO2 ortho to itself, and those two carbons are mirror images, so they give one product. That carbon is also meta to CN, so both groups agree."
+              "why": "CH₃ sends NO₂ ortho to itself, and those two carbons are mirror images, so they give one product. That carbon is also meta to CN, so both groups agree."
             }
           ]
         }
@@ -3714,18 +3714,18 @@ export const U3_POOLS: UnitPools = {
             },
             {
               "id": "me",
-              "text": "Br ortho to the CH3",
-              "why": "CH3 is in a faster tier than Cl. A methyl speeds the ring while Cl slows it, so the CH3 decides and Br goes ortho to it."
+              "text": "Br ortho to the CH₃",
+              "why": "CH₃ is in a faster tier than Cl. A methyl speeds the ring while Cl slows it, so the CH₃ decides and Br goes ortho to it."
             },
             {
               "id": "cl",
               "text": "Br ortho to the Cl",
-              "why": "Cl pulls harder, but pulling slows the ring. The group in the faster tier wins, and that is the CH3."
+              "why": "Cl pulls harder, but pulling slows the ring. The group in the faster tier wins, and that is the CH₃."
             }
           ]
         }
       },
-      "explanation": "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most. An alkyl group outranks a halogen, so Br goes ortho to the CH3.",
+      "explanation": "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most. An alkyl group outranks a halogen, so Br goes ortho to the CH₃.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2: alkyl tier leads halogen tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
       "placeholder": true
     },
@@ -3749,7 +3749,7 @@ export const U3_POOLS: UnitPools = {
             "id": "ma",
             "left": "4-methylanisole",
             "right": "Meta to the CH₃",
-            "why": "OCH3 gives a lone pair, the fastest tier, so it decides. Its ortho carbons are meta to the CH3.",
+            "why": "OCH₃ gives a lone pair, the fastest tier, so it decides. Its ortho carbons are meta to the CH₃.",
             "leftFigure": {
               "bonds": [
                 {
@@ -3824,7 +3824,7 @@ export const U3_POOLS: UnitPools = {
             "id": "ca",
             "left": "4-chloroanisole",
             "right": "Meta to the Cl",
-            "why": "OCH3 is in the fastest tier and Cl in a slow one, so OCH3 decides. Its ortho carbons are meta to the Cl.",
+            "why": "OCH₃ is in the fastest tier and Cl in a slow one, so OCH₃ decides. Its ortho carbons are meta to the Cl.",
             "leftFigure": {
               "bonds": [
                 {
@@ -3905,7 +3905,7 @@ export const U3_POOLS: UnitPools = {
             "id": "bt",
             "left": "4-bromotoluene",
             "right": "Ortho to the CH₃",
-            "why": "CH3 is in the alkyl tier and Br in the slower halogen tier, so the CH3 decides. Its para seat is taken, so the new group goes ortho to it.",
+            "why": "CH₃ is in the alkyl tier and Br in the slower halogen tier, so the CH₃ decides. Its para seat is taken, so the new group goes ortho to it.",
             "leftFigure": {
               "bonds": [
                 {
@@ -4259,20 +4259,20 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "CH3 sends Br ortho to itself, and COOH sends it meta to itself. Those are the same two carbons, and they give one product.",
-          "lookAt": "Find the carbons ortho to the CH3, then check where they sit from the COOH.",
+          "why": "CH₃ sends Br ortho to itself, and COOH sends it meta to itself. Those are the same two carbons, and they give one product.",
+          "lookAt": "Find the carbons ortho to the CH₃, then check where they sit from the COOH.",
           "misses": [
             {
               "id": "acid",
               "inchi": "InChI=1S/C8H7BrO2/c1-5-2-3-6(8(10)11)7(9)4-5/h2-4H,1H3,(H,10,11)",
               "smiles": "Cc1ccc(C(=O)O)c(Br)c1",
               "name": "Br ortho to the COOH",
-              "says": "COOH sends a new group meta to itself, and CH3 sends it ortho to itself. Neither group points at this carbon."
+              "says": "COOH sends a new group meta to itself, and CH₃ sends it ortho to itself. Neither group points at this carbon."
             }
           ]
         }
       },
-      "explanation": "Both groups point at the carbons ortho to the CH3, which are meta to the COOH. So Br goes there, and one product forms.",
+      "explanation": "Both groups point at the carbons ortho to the CH₃, which are meta to the COOH. So Br goes there, and one product forms.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-methylbenzoic acid: alkyl leads, its ortho sites are meta to COOH. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4383,8 +4383,8 @@ export const U3_POOLS: UnitPools = {
             },
             {
               "id": "sp3",
-              "text": "The + on the sp3 carbon",
-              "why": "The sp3 carbon never carries the +, since it has no p orbital to hold it."
+              "text": "The + on the sp³ carbon",
+              "why": "The sp³ carbon never carries the +, since it has no p orbital to hold it."
             },
             {
               "id": "none",
@@ -4905,23 +4905,23 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "ok",
-              "text": "Br ortho to the CH3",
-              "why": "With para taken, CH3 sends Br ortho to itself. That carbon is also meta to SO3H, so both groups agree."
+              "text": "Br ortho to the CH₃",
+              "why": "With para taken, CH₃ sends Br ortho to itself. That carbon is also meta to SO₃H, so both groups agree."
             },
             {
               "id": "meta",
               "text": "Br ortho to the SO₃H",
-              "why": "That carbon is meta to CH3 and ortho to SO3H. Neither group sends the electrophile there."
+              "why": "That carbon is meta to CH₃ and ortho to SO₃H. Neither group sends the electrophile there."
             },
             {
               "id": "ipso",
               "text": "Br in place of the SO₃H",
-              "why": "Swapping out the SO3H is a different reaction. Br2 with FeBr3 replaces a ring H."
+              "why": "Swapping out the SO₃H is a different reaction. Br₂ with FeBr₃ replaces a ring H."
             }
           ]
         }
       },
-      "explanation": "With para blocked, CH3 steers bromine ortho, and SO3H agrees because that carbon is meta to it.",
+      "explanation": "With para blocked, CH₃ steers bromine ortho, and SO₃H agrees because that carbon is meta to it.",
       "provenance": "scripts/u3_pools.py: Rule 2 on 4-methylbenzenesulfonic acid: alkyl leads, its ortho site is meta to SO3H. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -4945,7 +4945,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "4-Bromotoluene",
-              "why": "Nothing moves around the ring. Br went on ortho to CH3 and stays there; the para spot only gets its H back."
+              "why": "Nothing moves around the ring. Br went on ortho to CH₃ and stays there; the para spot only gets its H back."
             },
             {
               "id": "keep",
@@ -4955,12 +4955,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "o",
               "text": "2-Bromotoluene",
-              "why": "Hot dilute acid takes off only the SO3H. Br stays ortho to CH3, right where it went on."
+              "why": "Hot dilute acid takes off only the SO₃H. Br stays ortho to CH₃, right where it went on."
             }
           ]
         }
       },
-      "explanation": "Removing the blocker leaves 2-bromotoluene, the ortho product. Since SO3H held the para spot during the bromination, there is no para isomer to separate.",
+      "explanation": "Removing the blocker leaves 2-bromotoluene, the ortho product. Since SO₃H held the para spot during the bromination, there is no para isomer to separate.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS on the step 2 product. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -4984,7 +4984,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "rev",
               "text": "SO₃H comes back off and NO₂ does not",
-              "why": "Hot dilute acid removes SO3H, giving back the C-H. Nitration has no reverse step; reducing NO2 only turns it into NH2, which stays on the ring."
+              "why": "Hot dilute acid removes SO₃H, giving back the C-H. Nitration has no reverse step; reducing NO₂ only turns it into NH₂, which stays on the ring."
             },
             {
               "id": "dir",
@@ -4994,12 +4994,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "size",
               "text": "SO₃H is smaller",
-              "why": "A blocker works because it can leave cleanly at the end, and only SO3H does. Size does not come into it."
+              "why": "A blocker works because it can leave cleanly at the end, and only SO₃H does. Size does not come into it."
             }
           ]
         }
       },
-      "explanation": "A blocking group must come off at the end. SO3H qualifies because sulfonation is reversible. Nitration is not, and reducing NO2 still leaves NH2 on the ring.",
+      "explanation": "A blocking group must come off at the end. SO₃H qualifies because sulfonation is reversible. Nitration is not, and reducing NO₂ still leaves NH₂ on the ring.",
       "provenance": "scripts/u3_pools.py: Rule 4: desulfonation returns benzene; nitro reduction returns aniline, not benzene. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5023,7 +5023,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "4-Bromoanisole",
-              "why": "Br could not go para because SO3H occupied that spot during the bromination."
+              "why": "Br could not go para because SO₃H occupied that spot during the bromination."
             },
             {
               "id": "m",
@@ -5033,12 +5033,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "o",
               "text": "2-Bromoanisole",
-              "why": "With para blocked, OMe can only send Br ortho. Taking SO3H off at the end leaves the pure ortho product."
+              "why": "With para blocked, OMe can only send Br ortho. Taking SO₃H off at the end leaves the pure ortho product."
             }
           ]
         }
       },
-      "explanation": "Block para with SO3H, brominate ortho, then remove the SO3H to leave 2-bromoanisole. You need the blocker because OMe would otherwise send Br para as well, and SO3H is the group that comes off cleanly at the end.",
+      "explanation": "Block para with SO₃H, brominate ortho, then remove the SO₃H to leave 2-bromoanisole. You need the blocker because OMe would otherwise send Br para as well, and SO₃H is the group that comes off cleanly at the end.",
       "provenance": "scripts/u3_pools.py: Rules 2 and 4 run step by step on anisole. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -5062,7 +5062,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "A mix of ortho and para products",
-              "why": "CH3 directs both ortho and para, so both form. Separating them is the cost the blocker removes."
+              "why": "CH₃ directs both ortho and para, so both form. Separating them is the cost the blocker removes."
             },
             {
               "id": "ortho",
@@ -5072,12 +5072,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "Only the meta product",
-              "why": "CH3 is an o/p director. Meta is the minor product."
+              "why": "CH₃ is an o/p director. Meta is the minor product."
             }
           ]
         }
       },
-      "explanation": "Toluene alone gives ortho and para together, because CH3 directs to both. Blocking para is how you get the ortho product cleanly.",
+      "explanation": "Toluene alone gives ortho and para together, because CH₃ directs to both. Blocking para is how you get the ortho product cleanly.",
       "provenance": "scripts/u3_pools.py: Rule 2 on toluene: 2 major products. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5101,7 +5101,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "fuming",
               "text": "Fuming H₂SO₄",
-              "why": "Fuming sulfuric acid is rich in SO3. All that extra SO3 pushes the equilibrium toward more sulfonation."
+              "why": "Fuming sulfuric acid is rich in SO₃. All that extra SO₃ pushes the equilibrium toward more sulfonation."
             },
             {
               "id": "reduce",
@@ -5111,12 +5111,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "rev",
               "text": "Dilute H₃O⁺ and heat",
-              "why": "Sulfonation is an equilibrium. Plenty of water with heat pushes it back, returning H to the ring as SO3H leaves."
+              "why": "Sulfonation is an equilibrium. Plenty of water with heat pushes it back, returning H to the ring as SO₃H leaves."
             }
           ]
         }
       },
-      "explanation": "Hot dilute acid reverses sulfonation and concentrated SO3 drives it forward, because both act on one equilibrium. Lots of water pushes it back toward the C-H, and lots of SO3 pushes it toward the sulfonic acid.",
+      "explanation": "Hot dilute acid reverses sulfonation and concentrated SO₃ drives it forward, because both act on one equilibrium. Lots of water pushes it back toward the C-H, and lots of SO₃ pushes it toward the sulfonic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS returns toluene from the blocked ring. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5142,7 +5142,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "hydroxyl",
               "text": "3-methylphenol",
-              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH2; nothing here swaps it for OH."
+              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH₂; nothing here swaps it for OH."
             },
             {
               "id": "keep",
@@ -5152,7 +5152,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "3-methylaniline",
-              "why": "Right. The NO2 becomes NH2. The methyl has nothing to reduce, so the ring keeps its 1,3 pattern."
+              "why": "Right. The NO₂ becomes NH₂. The methyl has nothing to reduce, so the ring keeps its 1,3 pattern."
             }
           ]
         }
@@ -5181,7 +5181,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "hydroxyl",
               "text": "4-methylphenol",
-              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH2; nothing here swaps it for OH."
+              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH₂; nothing here swaps it for OH."
             },
             {
               "id": "keep",
@@ -5191,12 +5191,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "4-methylaniline",
-              "why": "H2 on Pd/C reduces the nitro group to an amine. The CH3 has nothing to reduce, so it stays para."
+              "why": "H₂ on Pd/C reduces the nitro group to an amine. The CH₃ has nothing to reduce, so it stays para."
             }
           ]
         }
       },
-      "explanation": "H2 over Pd/C turns the NO2 into NH2, the same change Sn and HCl make. Nothing else on the ring changes, so the product is 4-methylaniline.",
+      "explanation": "H₂ over Pd/C turns the NO₂ into NH₂, the same change Sn and HCl make. Nothing else on the ring changes, so the product is 4-methylaniline.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5220,7 +5220,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "hydroxyl",
               "text": "3-nitroaniline",
-              "why": "Excess reducing agent reaches every nitro group. None is left as NO2."
+              "why": "Excess reducing agent reaches every nitro group. None is left as NO₂."
             },
             {
               "id": "keep",
@@ -5230,12 +5230,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "Benzene-1,3-diamine",
-              "why": "Both nitro groups get reduced because the reagent is in excess. Each one ends up as NH2."
+              "why": "Both nitro groups get reduced because the reagent is in excess. Each one ends up as NH₂."
             }
           ]
         }
       },
-      "explanation": "With excess reducing agent both nitro groups become NH2, so 1,3-dinitrobenzene gives benzene-1,3-diamine. Less reagent can stop at 3-nitroaniline, which is why the excess matters.",
+      "explanation": "With excess reducing agent both nitro groups become NH₂, so 1,3-dinitrobenzene gives benzene-1,3-diamine. Less reagent can stop at 3-nitroaniline, which is why the excess matters.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5259,7 +5259,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "hydroxyl",
               "text": "4-hydroxybenzoic acid",
-              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH2; nothing here swaps it for OH."
+              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH₂; nothing here swaps it for OH."
             },
             {
               "id": "keep",
@@ -5269,12 +5269,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "4-aminobenzoic acid",
-              "why": "The nitro group is now NH2. COOH survives Sn and HCl. The acid workup then returns it to neutral COOH."
+              "why": "The nitro group is now NH₂. COOH survives Sn and HCl. The acid workup then returns it to neutral COOH."
             }
           ]
         }
       },
-      "explanation": "Sn and HCl turn the NO2 into NH2 and leave the COOH alone. NaOH would leave the acid as its carboxylate, so the last H3O+ step gives back neutral 4-aminobenzoic acid.",
+      "explanation": "Sn and HCl turn the NO₂ into NH₂ and leave the COOH alone. NaOH would leave the acid as its carboxylate, so the last H₃O⁺ step gives back neutral 4-aminobenzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5298,7 +5298,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "flip",
               "text": "Meta deactivator becomes o/p activator",
-              "why": "N+ with two N-O bonds pulls electrons and directs meta. NH2 has a lone pair to give, so it directs o/p and activates strongly."
+              "why": "N+ with two N-O bonds pulls electrons and directs meta. NH₂ has a lone pair to give, so it directs o/p and activates strongly."
             },
             {
               "id": "same",
@@ -5308,12 +5308,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "weaker",
               "text": "It stays meta but gets weaker",
-              "why": "NH2 has a lone pair. Ortho or para attack gets an extra form from it, so the group directs o/p."
+              "why": "NH₂ has a lone pair. Ortho or para attack gets an extra form from it, so the group directs o/p."
             }
           ]
         }
       },
-      "explanation": "Reducing NO2 to NH2 flips the ring from a meta deactivator to an o/p activator. The N on the ring goes from carrying a + to carrying a lone pair, so it stops pulling and starts giving. That is why the place of the reduction in a synthesis decides where the next group goes.",
+      "explanation": "Reducing NO₂ to NH₂ flips the ring from a meta deactivator to an o/p activator. The N on the ring goes from carrying a + to carrying a lone pair, so it stops pulling and starts giving. That is why the place of the reduction in a synthesis decides where the next group goes.",
       "provenance": "scripts/u3_pools.py: Rule 1 on both: NO2 withdrawer (N+), NH2 donor. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5347,12 +5347,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "lose2o",
               "text": "Took away 2 O and added 2 H",
-              "why": "C6H5NO2 becomes C6H7N, so both oxygens leave and nitrogen gains two H. Losing O and gaining H is reduction."
+              "why": "C₆H₅NO₂ becomes C₆H₇N, so both oxygens leave and nitrogen gains two H. Losing O and gaining H is reduction."
             }
           ]
         }
       },
-      "explanation": "Going from nitrobenzene (C6H5NO2) to aniline (C6H7N) takes oxygen out and puts hydrogen in, which is a reduction.",
+      "explanation": "Going from nitrobenzene (C₆H₅NO₂) to aniline (C₆H₇N) takes oxygen out and puts hydrogen in, which is a reduction.",
       "provenance": "scripts/u3_pools.py: RDKit formulas C6H5NO2 and C6H7N. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5383,17 +5383,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ch2",
               "text": "Ethylbenzene",
-              "why": "Clemmensen reduction takes the C=O all the way to CH2. The chain stays straight because it went on as an acyl group."
+              "why": "Clemmensen reduction takes the C=O all the way to CH₂. The chain stays straight because it went on as an acyl group."
             },
             {
               "id": "alc",
               "text": "1-phenylethan-1-ol",
-              "why": "Stopping at the alcohol is what NaBH4 does. Zn(Hg) in HCl removes the oxygen completely."
+              "why": "Stopping at the alcohol is what NaBH₄ does. Zn(Hg) in HCl removes the oxygen completely."
             }
           ]
         }
       },
-      "explanation": "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH2 and leaves the chain as it is, so acetophenone gives ethylbenzene.",
+      "explanation": "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH₂ and leaves the chain as it is, so acetophenone gives ethylbenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5417,12 +5417,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ch2",
               "text": "Butylbenzene",
-              "why": "Clemmensen reduction takes the C=O all the way to CH2. The chain stays straight because it went on as an acyl group."
+              "why": "Clemmensen reduction takes the C=O all the way to CH₂. The chain stays straight because it went on as an acyl group."
             },
             {
               "id": "alc",
               "text": "1-phenylbutan-1-ol",
-              "why": "Stopping at the alcohol is what NaBH4 does. Zn(Hg) in HCl removes the oxygen completely."
+              "why": "Stopping at the alcohol is what NaBH₄ does. Zn(Hg) in HCl removes the oxygen completely."
             },
             {
               "id": "keep",
@@ -5432,7 +5432,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Zn(Hg) in HCl removes the ketone's oxygen completely, so its C=O becomes CH2. The four-carbon chain keeps its shape, which makes the product butylbenzene.",
+      "explanation": "Zn(Hg) in HCl removes the ketone's oxygen completely, so its C=O becomes CH₂. The four-carbon chain keeps its shape, which makes the product butylbenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5456,12 +5456,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ch2",
               "text": "1-ethyl-4-methoxybenzene",
-              "why": "Clemmensen reduction takes the C=O all the way to CH2. The chain stays straight because it went on as an acyl group."
+              "why": "Clemmensen reduction takes the C=O all the way to CH₂. The chain stays straight because it went on as an acyl group."
             },
             {
               "id": "alc",
               "text": "1-(4-methoxyphenyl)ethan-1-ol",
-              "why": "Stopping at the alcohol is what NaBH4 does. Zn(Hg) in HCl removes the oxygen completely."
+              "why": "Stopping at the alcohol is what NaBH₄ does. Zn(Hg) in HCl removes the oxygen completely."
             },
             {
               "id": "keep",
@@ -5471,7 +5471,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Only the ketone's C=O changes, and it becomes CH2. The OMe has no C=O to reduce, so it stays, which gives 1-ethyl-4-methoxybenzene.",
+      "explanation": "Only the ketone's C=O changes, and it becomes CH₂. The OMe has no C=O to reduce, so it stays, which gives 1-ethyl-4-methoxybenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5495,7 +5495,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "acylred",
               "text": "Propanoyl chloride/AlCl₃, then Zn(Hg)/HCl",
-              "why": "The acylium ion cannot rearrange, so the straight chain goes on. Reducing C=O to CH2 then leaves propylbenzene."
+              "why": "The acylium ion cannot rearrange, so the straight chain goes on. Reducing C=O to CH₂ then leaves propylbenzene."
             },
             {
               "id": "alk",
@@ -5510,7 +5510,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acylate first and then reduce. The acyl group goes on straight and C=O becomes CH2, because an acylium ion cannot rearrange. Direct alkylation gives mainly isopropylbenzene, since its primary cation shifts to secondary first.",
+      "explanation": "Acylate first and then reduce. The acyl group goes on straight and C=O becomes CH₂, because an acylium ion cannot rearrange. Direct alkylation gives mainly isopropylbenzene, since its primary cation shifts to secondary first.",
       "provenance": "scripts/u3_pools.py: Rule 4: the acylation route built step by step; the one-shift cation model on 1-chloropropane gives isopropyl. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5539,12 +5539,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "flip",
               "text": "Meta deactivator became o/p activator",
-              "why": "The C=O on the first carbon withdrew electrons and directed meta. Once it is CH2, the group is a plain alkyl, which is o/p and activating."
+              "why": "The C=O on the first carbon withdrew electrons and directed meta. Once it is CH₂, the group is a plain alkyl, which is o/p and activating."
             },
             {
               "id": "same",
               "text": "Nothing, both are carbon groups",
-              "why": "The first carbon changed from C=O to CH2. That switches the group from withdrawer to alkyl."
+              "why": "The first carbon changed from C=O to CH₂. That switches the group from withdrawer to alkyl."
             }
           ]
         }
@@ -5573,12 +5573,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "o-h2",
               "text": "O removed, 2 H added",
-              "why": "From C8H8O to C8H10 the carbonyl O is gone and that carbon now holds two H. Taking O out and putting H in is a reduction."
+              "why": "From C₈H₈O to C₈H₁₀ the carbonyl O is gone and that carbon now holds two H. Taking O out and putting H in is a reduction."
             },
             {
               "id": "c-lost",
               "text": "The chain lost a carbon",
-              "why": "Both have eight carbons. The chain keeps its length; only C=O became CH2."
+              "why": "Both have eight carbons. The chain keeps its length; only C=O became CH₂."
             },
             {
               "id": "ring",
@@ -5588,7 +5588,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "From C8H8O to C8H10 the formula loses one O and gains two H, which is a reduction. C=O became CH2, while the carbon skeleton stayed the same.",
+      "explanation": "From C₈H₈O to C₈H₁₀ the formula loses one O and gains two H, which is a reduction. C=O became CH₂, while the carbon skeleton stayed the same.",
       "provenance": "scripts/u3_pools.py: RDKit formulas C8H8O and C8H10. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5617,17 +5617,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ch2",
               "text": "Propylbenzene",
-              "why": "Wolff-Kishner also ends at CH2. The hydrazone forms first; then hot base drives off N2."
+              "why": "Wolff-Kishner also ends at CH₂. The hydrazone forms first; then hot base drives off N₂."
             },
             {
               "id": "hydrazone",
               "text": "1-Phenylpropan-1-one hydrazone",
-              "why": "The hydrazone is only the intermediate. Strong base with heat carries it on to the CH2, releasing N2 gas."
+              "why": "The hydrazone is only the intermediate. Strong base with heat carries it on to the CH₂, releasing N₂ gas."
             }
           ]
         }
       },
-      "explanation": "Wolff-Kishner and Clemmensen give the same CH2 product, since both remove the carbonyl oxygen completely. One runs in base and the other in acid.",
+      "explanation": "Wolff-Kishner and Clemmensen give the same CH₂ product, since both remove the carbonyl oxygen completely. One runs in base and the other in acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS (the same skeleton edit for both named reductions). OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5658,7 +5658,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nb",
               "text": "Nitrate, then brominate",
-              "why": "NO2 goes on first, so it steers the bromine meta. The target has them meta, so this order works."
+              "why": "NO₂ goes on first, so it steers the bromine meta. The target has them meta, so this order works."
             },
             {
               "id": "bn",
@@ -5668,7 +5668,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Put the group that directs where you need on first. NO2 is a meta director, so nitrating first sends the bromine meta, which is where 1-bromo-3-nitrobenzene has it.",
+      "explanation": "Put the group that directs where you need on first. NO₂ is a meta director, so nitrating first sends the bromine meta, which is where 1-bromo-3-nitrobenzene has it.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; one option reaches the target. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5702,12 +5702,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nb",
               "text": "Nitrate, then brominate",
-              "why": "NO2 first sends Br meta. The para isomer would barely form."
+              "why": "NO₂ first sends Br meta. The para isomer would barely form."
             }
           ]
         }
       },
-      "explanation": "Br is an o/p director, so it has to go on first. Nitration then lands para to it (with ortho beside it), whereas NO2 first would send the Br meta.",
+      "explanation": "Br is an o/p director, so it has to go on first. Nitration then lands para to it (with ortho beside it), whereas NO₂ first would send the Br meta.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; one option reaches the target. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5731,12 +5731,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nbr",
               "text": "Nitrate, brominate, then reduce",
-              "why": "NO2 steers Br meta, and reducing NO2 to NH2 last gives 3-bromoaniline."
+              "why": "NO₂ steers Br meta, and reducing NO₂ to NH₂ last gives 3-bromoaniline."
             },
             {
               "id": "nrb",
               "text": "Nitrate, reduce, then brominate",
-              "why": "Reducing first makes NH2, an o/p director, so bromine would land ortho and para to it."
+              "why": "Reducing first makes NH₂, an o/p director, so bromine would land ortho and para to it."
             },
             {
               "id": "bnr",
@@ -5746,7 +5746,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NO2 is the meta director you need, so nitrate first and brominate while it is still NO2. Reduce NO2 to NH2 last, because NH2 is an o/p director and would have sent the Br ortho and para.",
+      "explanation": "NO₂ is the meta director you need, so nitrate first and brominate while it is still NO₂. Reduce NO₂ to NH₂ last, because NH₂ is an o/p director and would have sent the Br ortho and para.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; one option reaches the target. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5785,7 +5785,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acylate first and nitrate second, because Friedel-Crafts fails once NO2 is on the ring. Do the Friedel-Crafts step before any strong withdrawer goes on.",
+      "explanation": "Acylate first and nitrate second, because Friedel-Crafts fails once NO₂ is on the ring. Do the Friedel-Crafts step before any strong withdrawer goes on.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 with the Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
       "placeholder": true
     },
@@ -5811,12 +5811,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "either",
               "text": "Either order works",
-              "why": "CH3 directs o/p while COOH directs meta. Whichever is on the ring during nitration decides the pattern."
+              "why": "CH₃ directs o/p while COOH directs meta. Whichever is on the ring during nitration decides the pattern."
             },
             {
               "id": "no",
               "text": "Nitrate, then KMnO₄",
-              "why": "CH3 sends the nitro group para (and ortho), then KMnO4 turns CH3 into COOH."
+              "why": "CH₃ sends the nitro group para (and ortho), then KMnO₄ turns CH₃ into COOH."
             },
             {
               "id": "on",
@@ -5826,7 +5826,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Nitrate while the group on the ring points where you need it. CH3 sends NO2 para, so nitrate first, then let KMnO4 turn the CH3 into COOH.",
+      "explanation": "Nitrate while the group on the ring points where you need it. CH₃ sends NO₂ para, so nitrate first, then let KMnO₄ turn the CH₃ into COOH.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5850,7 +5850,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "either",
               "text": "Either order works",
-              "why": "Oxidation flips the CH3 (o/p) into COOH (meta). The order decides the pattern."
+              "why": "Oxidation flips the CH₃ (o/p) into COOH (meta). The order decides the pattern."
             },
             {
               "id": "on",
@@ -5860,12 +5860,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "no",
               "text": "Nitrate, then KMnO₄",
-              "why": "If CH3 is still there, it sends NO2 o/p. The acid would end up ortho or para to the nitro group."
+              "why": "If CH₃ is still there, it sends NO₂ o/p. The acid would end up ortho or para to the nitro group."
             }
           ]
         }
       },
-      "explanation": "This time you want meta, so oxidise first. KMnO4 turns CH3 into COOH, a meta director, and nitration then goes meta to it.",
+      "explanation": "This time you want meta, so oxidise first. KMnO₄ turns CH₃ into COOH, a meta director, and nitration then goes meta to it.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5889,7 +5889,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "sn",
               "text": "Sn, HCl on nitrobenzene",
-              "why": "This one flips the other way. NO2 sends groups meta, and the NH2 it becomes has a lone pair, so it sends them o/p."
+              "why": "This one flips the other way. NO₂ sends groups meta, and the NH₂ it becomes has a lone pair, so it sends them o/p."
             },
             {
               "id": "zn",
@@ -5899,12 +5899,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "kmno4",
               "text": "KMnO₄ on toluene",
-              "why": "CH3 is an alkyl group, an o/p director. KMnO4 makes it COOH, whose first carbon carries a C=O, so it now sends groups meta."
+              "why": "CH₃ is an alkyl group, an o/p director. KMnO₄ makes it COOH, whose first carbon carries a C=O, so it now sends groups meta."
             }
           ]
         }
       },
-      "explanation": "Oxidation and reduction change the first atom on the ring, and with it the class. KMnO4 turns o/p CH3 into meta COOH. The two reductions turn meta groups into o/p ones.",
+      "explanation": "Oxidation and reduction change the first atom on the ring, and with it the class. KMnO₄ turns o/p CH₃ into meta COOH. The two reductions turn meta groups into o/p ones.",
       "provenance": "scripts/u3_pools.py: Rule 1 on each structure before and after its Rule 4 edit. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5967,22 +5967,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "bo",
               "text": "Brominate, then KMnO₄",
-              "why": "CH3 sends Br para while it is still CH3. Then KMnO4 turns it into the COOH the target needs."
+              "why": "CH₃ sends Br para while it is still CH₃. Then KMnO₄ turns it into the COOH the target needs."
             },
             {
               "id": "ob",
               "text": "KMnO₄, then brominate",
-              "why": "The target does carry COOH, but COOH sends Br meta. Oxidise last, after CH3 has done the steering."
+              "why": "The target does carry COOH, but COOH sends Br meta. Oxidise last, after CH₃ has done the steering."
             },
             {
               "id": "either",
               "text": "Either order works",
-              "why": "The group on the ring during bromination decides where Br goes. CH3 and COOH point to different carbons."
+              "why": "The group on the ring during bromination decides where Br goes. CH₃ and COOH point to different carbons."
             }
           ]
         }
       },
-      "explanation": "Direct while the group still points the right way. CH3 sends Br para, so brominate first, then oxidise CH3 to COOH. Oxidising first would send the Br meta.",
+      "explanation": "Direct while the group still points the right way. CH₃ sends Br para, so brominate first, then oxidise CH₃ to COOH. Oxidising first would send the Br meta.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6149,7 +6149,7 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "KMnO4 turns CH3 into COOH first. COOH is a meta director, so the Br goes meta to it.",
+          "why": "KMnO₄ turns CH₃ into COOH first. COOH is a meta director, so the Br goes meta to it.",
           "lookAt": "Check the group on the ring at step 2. It is COOH by then.",
           "misses": [
             {
@@ -6157,7 +6157,7 @@ export const U3_POOLS: UnitPools = {
               "inchi": "InChI=1S/C7H5BrO2/c8-6-3-1-5(2-4-6)7(9)10/h1-4H,(H,9,10)",
               "smiles": "O=C(O)c1ccc(Br)cc1",
               "name": "4-bromobenzoic acid",
-              "says": "That is the product of the other order. Here KMnO4 runs first, so the Br meets COOH, not CH3."
+              "says": "That is the product of the other order. Here KMnO₄ runs first, so the Br meets COOH, not CH₃."
             }
           ]
         }
@@ -6186,19 +6186,19 @@ export const U3_POOLS: UnitPools = {
             "id": "no2",
             "left": "Nitrobenzene + Sn, HCl",
             "right": "meta to o/p, by a lone pair",
-            "why": "N+ with two N-O bonds becomes NH2, which has a lone pair to give."
+            "why": "N+ with two N-O bonds becomes NH₂, which has a lone pair to give."
           },
           {
             "id": "ket",
             "left": "Acetophenone + Zn(Hg), HCl",
             "right": "meta to o/p, now an alkyl",
-            "why": "C=O becomes CH2. What is left is a plain alkyl group."
+            "why": "C=O becomes CH₂. What is left is a plain alkyl group."
           },
           {
             "id": "ox",
             "left": "Toluene + KMnO₄",
             "right": "o/p to meta",
-            "why": "CH3 becomes COOH. Now the first carbon off the ring carries a C=O."
+            "why": "CH₃ becomes COOH. Now the first carbon off the ring carries a C=O."
           }
         ]
       },
@@ -6227,7 +6227,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "acyl",
               "text": "CH₃CH₂CH₂COCl, AlCl₃",
-              "why": "The acylium ion cannot shift, so the four carbons go on straight. Zn(Hg) and HCl then turn the C=O into CH2."
+              "why": "The acylium ion cannot shift, so the four carbons go on straight. Zn(Hg) and HCl then turn the C=O into CH₂."
             },
             {
               "id": "alkyl",
@@ -6242,7 +6242,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in, and the C=O is then taken down to CH2. Direct alkylation gives the branched chain.",
+      "explanation": "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in, and the C=O is then taken down to CH₂. Direct alkylation gives the branched chain.",
       "provenance": "scripts/u3_pools.py: routes through Rule 4: acylate then C=O to CH2 gives butylbenzene; direct alkylation gives CCC(C)c1ccccc1. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6310,17 +6310,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "rn",
               "text": "Acylate, reduce C=O, nitrate, reduce NO₂",
-              "why": "The C=O becomes CH2 before nitration, so an o/p alkyl group steers the NO2 para. Reducing NO2 last gives the amine."
+              "why": "The C=O becomes CH₂ before nitration, so an o/p alkyl group steers the NO₂ para. Reducing NO₂ last gives the amine."
             },
             {
               "id": "nr",
               "text": "Acylate, nitrate, reduce C=O, reduce NO₂",
-              "why": "Nitrating while the ketone is on sends the NO2 meta, so the amine ends up meta to the chain."
+              "why": "Nitrating while the ketone is on sends the NO₂ meta, so the amine ends up meta to the chain."
             }
           ]
         }
       },
-      "explanation": "Put the chain on by acylation, then take the C=O down to CH2 before nitrating. The alkyl group then sends NO2 para, and reducing NO2 last gives 4-propylaniline.",
+      "explanation": "Put the chain on by acylation, then take the C=O down to CH₂ before nitrating. The alkyl group then sends NO₂ para, and reducing NO₂ last gives 4-propylaniline.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step, Friedel-Crafts with one shift. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6344,22 +6344,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "twice",
               "text": "It stops a second chain going on",
-              "why": "Acylation already stops at one. The order is about where the NO2 lands."
+              "why": "Acylation already stops at one. The order is about where the NO₂ lands."
             },
             {
               "id": "class",
               "text": "The ketone would send NO₂ meta",
-              "why": "A C=O on the first carbon makes a meta director. Once it is CH2, the chain is an o/p alkyl, and para is one of its sites."
+              "why": "A C=O on the first carbon makes a meta director. Once it is CH₂, the chain is an o/p alkyl, and para is one of its sites."
             },
             {
               "id": "needs",
               "text": "Nitration needs a plain alkyl ring to work",
-              "why": "Nitration also runs on rings with a C=O, as with methyl benzoate. The reason is where the NO2 lands."
+              "why": "Nitration also runs on rings with a C=O, as with methyl benzoate. The reason is where the NO₂ lands."
             }
           ]
         }
       },
-      "explanation": "Reduce first because the class changes with the first atom. The ketone is a meta director, and the CH2 chain left after reduction is an o/p director, which puts the NO2 para.",
+      "explanation": "Reduce first because the class changes with the first atom. The ketone is a meta director, and the CH₂ chain left after reduction is an o/p director, which puts the NO₂ para.",
       "provenance": "scripts/u3_pools.py: Rule 1: 1-phenylpropan-1-one withdrawer (m), propylbenzene alkyl (op). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6377,7 +6377,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Both orders give C6H4ClNO2. Pick the one that makes 1-chloro-4-nitrobenzene.",
+          "prompt": "Both orders give C₆H₄ClNO₂. Pick the one that makes 1-chloro-4-nitrobenzene.",
           "correctOptionId": "cn",
           "options": [
             {
@@ -6388,12 +6388,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "cn",
               "text": "Chlorinate, then nitrate",
-              "why": "Cl goes on first and sends the NO2 o/p, so para is one of the main products."
+              "why": "Cl goes on first and sends the NO₂ o/p, so para is one of the main products."
             },
             {
               "id": "nc",
               "text": "Nitrate, then chlorinate",
-              "why": "That reaches the same formula, but NO2 sends the Cl meta. It makes the 1,3 isomer, a different compound."
+              "why": "That reaches the same formula, but NO₂ sends the Cl meta. It makes the 1,3 isomer, a different compound."
             }
           ]
         }
@@ -15623,7 +15623,7 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The acylium ion cannot shift, so the five-carbon chain goes on straight. Zn(Hg) and HCl then turn its C=O into CH2.",
+          "why": "The acylium ion cannot shift, so the five-carbon chain goes on straight. Zn(Hg) and HCl then turn its C=O into CH₂.",
           "lookAt": "Keep the chain straight, and check that no C=O is left.",
           "misses": [
             {
@@ -15638,12 +15638,12 @@ export const U3_POOLS: UnitPools = {
               "inchi": "InChI=1S/C11H14O/c1-2-3-9-11(12)10-7-5-4-6-8-10/h4-8H,2-3,9H2,1H3",
               "smiles": "CCCCC(=O)c1ccccc1",
               "name": "the ketone after step 1",
-              "says": "That is the product of step 1. Zn(Hg) and HCl still have to turn the C=O into CH2."
+              "says": "That is the product of step 1. Zn(Hg) and HCl still have to turn the C=O into CH₂."
             }
           ]
         }
       },
-      "explanation": "Acylate, then reduce. The acyl group goes on unrearranged and stops at one, and Clemmensen takes the C=O down to CH2, which leaves a straight pentyl chain.",
+      "explanation": "Acylate, then reduce. The acyl group goes on unrearranged and stops at one, and Clemmensen takes the C=O down to CH₂, which leaves a straight pentyl chain.",
       "provenance": "scripts/u3_pools.py: Rule 4: acylation, then C=O to CH2; the branched miss is Friedel-Crafts alkylation with one shift. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -15674,7 +15674,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "Benzene",
-              "why": "AlCl3 pulls off the chloride to make the cation. Benzene attacks it readily."
+              "why": "AlCl₃ pulls off the chloride to make the cation. Benzene attacks it readily."
             },
             {
               "id": "t",
@@ -15718,7 +15718,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "Benzene",
-              "why": "AlCl3 does activate 1-chloropropane. The trouble is what the cation does after it forms."
+              "why": "AlCl₃ does activate 1-chloropropane. The trouble is what the cation does after it forms."
             }
           ]
         }
@@ -15825,12 +15825,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "The second group goes meta",
-              "why": "CH3 is an o/p director, so extra methyls go o/p. The mixture only grows."
+              "why": "CH₃ is an o/p director, so extra methyls go o/p. The mixture only grows."
             },
             {
               "id": "poly",
               "text": "The product alkylates again",
-              "why": "Toluene is more reactive than benzene, because CH3 activates the ring. It competes for the electrophile, picking up more methyl groups."
+              "why": "Toluene is more reactive than benzene, because CH₃ activates the ring. It competes for the electrophile, picking up more methyl groups."
             },
             {
               "id": "stop",
@@ -15864,7 +15864,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "The para product",
-              "why": "NO2 does not direct para. Besides, this ring does not react at all."
+              "why": "NO₂ does not direct para. Besides, this ring does not react at all."
             },
             {
               "id": "none",
@@ -15874,12 +15874,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "The meta product",
-              "why": "Meta is where NO2 would send an electrophile, but this ring is too deactivated to react at all."
+              "why": "Meta is where NO₂ would send an electrophile, but this ring is too deactivated to react at all."
             }
           ]
         }
       },
-      "explanation": "Friedel-Crafts fails on rings carrying a strong withdrawer such as NO2. The nitro group leaves the ring too electron poor to attack a Friedel-Crafts electrophile, so you get nitrobenzene back.",
+      "explanation": "Friedel-Crafts fails on rings carrying a strong withdrawer such as NO₂. The nitro group leaves the ring too electron poor to attack a Friedel-Crafts electrophile, so you get nitrobenzene back.",
       "provenance": "scripts/u3_pools.py: Rule 1 withdrawer; Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
       "placeholder": true
     },
@@ -15949,7 +15949,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "bn",
               "text": "(bromomethyl)benzene",
-              "why": "The benzylic C-H breaks, because the ring stabilises the radical it leaves. Br goes on the CH3 carbon."
+              "why": "The benzylic C-H breaks, because the ring stabilises the radical it leaves. Br goes on the CH₃ carbon."
             },
             {
               "id": "ring",
@@ -15959,7 +15959,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NBS and light brominate the benzylic carbon, the sp3 carbon bonded to the ring, whose radical the ring stabilises. Toluene has only one such carbon, so Br goes on the CH3.",
+      "explanation": "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilises. Toluene has only one such carbon, so Br goes on the CH₃.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -15988,17 +15988,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "alpha",
               "text": "(1-bromoethyl)benzene",
-              "why": "Only the CH2 next to the ring is benzylic. Br goes there because the ring stabilises its radical."
+              "why": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical."
             },
             {
               "id": "beta",
               "text": "(2-bromoethyl)benzene",
-              "why": "The CH3 carbon is one bond further out. Its radical gets no help from the ring."
+              "why": "The CH₃ carbon is one bond further out. Its radical gets no help from the ring."
             }
           ]
         }
       },
-      "explanation": "Only the CH2 next to the ring is benzylic, so its radical is the one the ring stabilises. Br goes there, giving (1-bromoethyl)benzene.",
+      "explanation": "Only the CH₂ next to the ring is benzylic, so its radical is the one the ring stabilises. Br goes there, giving (1-bromoethyl)benzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16032,7 +16032,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "prim",
               "text": "(1-bromopropan-2-yl)benzene",
-              "why": "The CH3 carbons are not benzylic. Their radicals are primary and get no ring help."
+              "why": "The CH₃ carbons are not benzylic. Their radicals are primary and get no ring help."
             }
           ]
         }
@@ -16066,17 +16066,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "gamma",
               "text": "(3-bromopropyl)benzene",
-              "why": "Being primary and far from the ring, the end CH3 gives the worst radical in the chain."
+              "why": "Being primary and far from the ring, the end CH₃ gives the worst radical in the chain."
             },
             {
               "id": "alpha",
               "text": "(1-bromopropyl)benzene",
-              "why": "Br goes on the CH2 bonded to the ring, because that is the benzylic carbon."
+              "why": "Br goes on the CH₂ bonded to the ring, because that is the benzylic carbon."
             }
           ]
         }
       },
-      "explanation": "Br goes on the CH2 bonded to the ring, because benzylic resonance helps that radical more than one extra alkyl group helps the carbon next door.",
+      "explanation": "Br goes on the CH₂ bonded to the ring, because benzylic resonance helps that radical more than one extra alkyl group helps the carbon next door.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16100,12 +16100,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ring",
               "text": "Br on the ring, para",
-              "why": "Radical conditions do not attack the ring. That needs Br2 and a Lewis acid."
+              "why": "Radical conditions do not attack the ring. That needs Br₂ and a Lewis acid."
             },
             {
               "id": "none",
               "text": "No benzylic bromination",
-              "why": "The carbon bonded to the ring carries three CH3 groups and no H. With no benzylic H, there is nothing for the radical to take."
+              "why": "The carbon bonded to the ring carries three CH₃ groups and no H. With no benzylic H, there is nothing for the radical to take."
             },
             {
               "id": "benz",
@@ -16115,7 +16115,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The carbon bonded to the ring carries three CH3 groups and no H, so the radical has nothing to take. With no benzylic H there is no benzylic bromination.",
+      "explanation": "The carbon bonded to the ring carries three CH₃ groups and no H, so the radical has nothing to take. With no benzylic H there is no benzylic bromination.",
       "provenance": "scripts/u3_pools.py: benzylic H count 0. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16144,17 +16144,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "2",
-              "why": "Only the CH2 bonded to the ring is benzylic. It carries two H."
+              "why": "Only the CH₂ bonded to the ring is benzylic. It carries two H."
             },
             {
               "id": "three",
               "text": "3",
-              "why": "The CH3 is one carbon further from the ring. Its H are not benzylic."
+              "why": "The CH₃ is one carbon further from the ring. Its H are not benzylic."
             }
           ]
         }
       },
-      "explanation": "Ethylbenzene has two benzylic H, both on the CH2 bonded to the ring. The CH3 sits one carbon further out, so its H are not benzylic.",
+      "explanation": "Ethylbenzene has two benzylic H, both on the CH₂ bonded to the ring. The CH₃ sits one carbon further out, so its H are not benzylic.",
       "provenance": "scripts/u3_pools.py: benzylic H count from RDKit: 2. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16180,22 +16180,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Benzoic acid",
-              "why": "KMnO4 oxidises the benzylic carbon all the way to COOH."
+              "why": "KMnO₄ oxidises the benzylic carbon all the way to COOH."
             },
             {
               "id": "ald",
               "text": "Benzaldehyde",
-              "why": "Hot KMnO4 does not stop at the aldehyde. It goes on to the acid."
+              "why": "Hot KMnO₄ does not stop at the aldehyde. It goes on to the acid."
             },
             {
               "id": "phenol",
               "text": "Phenol",
-              "why": "Nothing touches the ring. No O goes onto it; the CH3 carbon becomes COOH."
+              "why": "Nothing touches the ring. No O goes onto it; the CH₃ carbon becomes COOH."
             }
           ]
         }
       },
-      "explanation": "Hot KMnO4 attacks the benzylic C-H and keeps going until that carbon is COOH, so toluene's CH3 becomes the COOH of benzoic acid.",
+      "explanation": "Hot KMnO₄ attacks the benzylic C-H and keeps going until that carbon is COOH, so toluene's CH₃ becomes the COOH of benzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16224,17 +16224,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "long",
               "text": "2-phenylacetic acid",
-              "why": "KMnO4 attacks the benzylic carbon, turning it into COOH. Nothing beyond it survives."
+              "why": "KMnO₄ attacks the benzylic carbon, turning it into COOH. Nothing beyond it survives."
             },
             {
               "id": "ket",
               "text": "Acetophenone",
-              "why": "Hot KMnO4 does not stop at the ketone. It cuts the chain back to the ring carbon."
+              "why": "Hot KMnO₄ does not stop at the ketone. It cuts the chain back to the ring carbon."
             }
           ]
         }
       },
-      "explanation": "Every side chain with a benzylic H is cut back to COOH, while a side chain with no benzylic H survives. Ethylbenzene's CH2 is benzylic, so the chain shrinks to one carbon and you get benzoic acid.",
+      "explanation": "Every side chain with a benzylic H is cut back to COOH, while a side chain with no benzylic H survives. Ethylbenzene's CH₂ is benzylic, so the chain shrinks to one carbon and you get benzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16258,22 +16258,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "mono",
               "text": "4-methylbenzoic acid",
-              "why": "KMnO4 is in excess, and the second CH3 has benzylic H too."
+              "why": "KMnO₄ is in excess, and the second CH₃ has benzylic H too."
             },
             {
               "id": "none",
               "text": "1,4-dimethylbenzene",
-              "why": "Each methyl has three benzylic H. KMnO4 oxidises both."
+              "why": "Each methyl has three benzylic H. KMnO₄ oxidises both."
             },
             {
               "id": "di",
               "text": "Terephthalic acid",
-              "why": "Each CH3 carries benzylic H, so KMnO4 turns both into COOH."
+              "why": "Each CH₃ carries benzylic H, so KMnO₄ turns both into COOH."
             }
           ]
         }
       },
-      "explanation": "Each CH3 carries benzylic H, so each one becomes COOH. Two methyls give two acids, terephthalic acid.",
+      "explanation": "Each CH₃ carries benzylic H, so each one becomes COOH. Two methyls give two acids, terephthalic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16297,22 +16297,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "4-tert-butylbenzoic acid",
-              "why": "The CH3 has benzylic H and becomes COOH. The tert-butyl carbon bonded to the ring has no H, so it survives."
+              "why": "The CH₃ has benzylic H and becomes COOH. The tert-butyl carbon bonded to the ring has no H, so it survives."
             },
             {
               "id": "both",
               "text": "Terephthalic acid",
-              "why": "KMnO4 cannot start on the tert-butyl group because it has no benzylic H."
+              "why": "KMnO₄ cannot start on the tert-butyl group because it has no benzylic H."
             },
             {
               "id": "none",
               "text": "1-tert-butyl-4-methylbenzene",
-              "why": "With three benzylic H still on the CH3, that side reacts."
+              "why": "With three benzylic H still on the CH₃, that side reacts."
             }
           ]
         }
       },
-      "explanation": "The CH3 has benzylic H, so it becomes COOH. The tert-butyl carbon bonded to the ring has none, so that group survives and the product is 4-tert-butylbenzoic acid.",
+      "explanation": "The CH₃ has benzylic H, so it becomes COOH. The tert-butyl carbon bonded to the ring has none, so that group survives and the product is 4-tert-butylbenzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16336,22 +16336,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ring",
               "text": "KMnO₄ oxidises the ring",
-              "why": "KMnO4 attacks only benzylic C-H bonds. The aromatic ring resists it."
+              "why": "KMnO₄ attacks only benzylic C-H bonds. The aromatic ring resists it."
             },
             {
               "id": "none",
               "text": "No oxidation",
-              "why": "KMnO4 has nowhere to start, because the carbon bonded to the ring has no H."
+              "why": "KMnO₄ has nowhere to start, because the carbon bonded to the ring has no H."
             },
             {
               "id": "acid",
               "text": "Benzoic acid",
-              "why": "That needs a benzylic H to begin. This carbon carries three CH3 and no H."
+              "why": "That needs a benzylic H to begin. This carbon carries three CH₃ and no H."
             }
           ]
         }
       },
-      "explanation": "A tert-butyl group survives KMnO4 because it has no benzylic H.",
+      "explanation": "A tert-butyl group survives KMnO₄ because it has no benzylic H.",
       "provenance": "scripts/u3_pools.py: benzylic H count 0. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16375,12 +16375,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "flip",
               "text": "o/p activator became meta deactivator",
-              "why": "CH3 was an alkyl group (o/p, activating). COOH has C=O on the first carbon, so it pulls electrons and directs meta."
+              "why": "CH₃ was an alkyl group (o/p, activating). COOH has C=O on the first carbon, so it pulls electrons and directs meta."
             },
             {
               "id": "same",
               "text": "Nothing, both are carbon groups",
-              "why": "The first carbon went from CH3 to C=O with an OH. That makes it a withdrawer."
+              "why": "The first carbon went from CH₃ to C=O with an OH. That makes it a withdrawer."
             },
             {
               "id": "more",
@@ -16390,7 +16390,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Oxidising CH3 to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH3 donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
+      "explanation": "Oxidising CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
       "provenance": "scripts/u3_pools.py: Rule 1 on both structures. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16421,17 +16421,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "13",
               "text": "Cyclohexa-1,3-diene",
-              "why": "In the Birch product an sp3 carbon sits on each side between the two C=C. They are not next to each other."
+              "why": "In the Birch product an sp³ carbon sits on each side between the two C=C. They are not next to each other."
             },
             {
               "id": "hex",
               "text": "Cyclohexane",
-              "why": "Birch adds only two H atoms. Full hydrogenation needs H2 and a metal catalyst."
+              "why": "Birch adds only two H atoms. Full hydrogenation needs H₂ and a metal catalyst."
             }
           ]
         }
       },
-      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp3 carbon on each side between them.",
+      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16455,22 +16455,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "13",
               "text": "1-methoxycyclohexa-1,3-diene",
-              "why": "A Birch diene is 1,4. Its two C=C have sp3 carbons between them, so they are not conjugated."
+              "why": "A Birch diene is 1,4. Its two C=C have sp³ carbons between them, so they are not conjugated."
             },
             {
               "id": "on",
               "text": "1-methoxycyclohexa-1,4-diene",
-              "why": "OMe is a donor, and a donor's carbon stays on a C=C. The sp3 carbons are ortho and meta to it."
+              "why": "OMe is a donor, and a donor's carbon stays on a C=C. The sp³ carbons are ortho and meta to it."
             },
             {
               "id": "off",
               "text": "3-methoxycyclohexa-1,4-diene",
-              "why": "That puts OMe on an sp3 carbon. A donor's carbon stays on a C=C in the Birch product."
+              "why": "That puts OMe on an sp³ carbon. A donor's carbon stays on a C=C in the Birch product."
             }
           ]
         }
       },
-      "explanation": "OMe is a donor, so its carbon stays on a C=C. The two sp3 carbons land ortho and meta to it, which gives 1-methoxycyclohexa-1,4-diene.",
+      "explanation": "OMe is a donor, so its carbon stays on a C=C. The two sp³ carbons land ortho and meta to it, which gives 1-methoxycyclohexa-1,4-diene.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Birch regiochemistry: a donor's ring carbon stays on a C=C, a withdrawer's goes sp3.",
       "placeholder": true
     },
@@ -16504,12 +16504,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "sp3",
               "text": "Cyclohexa-2,5-diene-1-carboxylic acid",
-              "why": "COOH is a withdrawer, so its carbon goes sp3 and the C=C bonds sit away from it."
+              "why": "COOH is a withdrawer, so its carbon goes sp³ and the C=C bonds sit away from it."
             }
           ]
         }
       },
-      "explanation": "COOH is a withdrawer, so its carbon is the one that picks up H and goes sp3. The two C=C sit away from it, as in cyclohexa-2,5-diene-1-carboxylic acid.",
+      "explanation": "COOH is a withdrawer, so its carbon is the one that picks up H and goes sp³. The two C=C sit away from it, as in cyclohexa-2,5-diene-1-carboxylic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Birch regiochemistry: a donor's ring carbon stays on a C=C, a withdrawer's goes sp3.",
       "placeholder": true
     },
@@ -16533,7 +16533,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "off",
               "text": "3-methylcyclohexa-1,4-diene",
-              "why": "That puts the CH3 on an sp3 carbon, the withdrawer pattern."
+              "why": "That puts the CH₃ on an sp³ carbon, the withdrawer pattern."
             },
             {
               "id": "13",
@@ -16548,7 +16548,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "An alkyl group behaves like a donor here, so the CH3 carbon stays on a C=C. That gives 1-methylcyclohexa-1,4-diene.",
+      "explanation": "An alkyl group behaves like a donor here, so the CH₃ carbon stays on a C=C. That gives 1-methylcyclohexa-1,4-diene.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Birch regiochemistry: a donor's ring carbon stays on a C=C, a withdrawer's goes sp3.",
       "placeholder": true
     },
@@ -16572,22 +16572,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "arom",
               "text": "Still aromatic",
-              "why": "Two sp3 carbons break the ring's loop of p orbitals. With the loop broken, aromaticity is gone."
+              "why": "Two sp³ carbons break the ring's loop of p orbitals. With the loop broken, aromaticity is gone."
             },
             {
               "id": "no",
               "text": "Not aromatic, and the C=C are not conjugated",
-              "why": "Two sp3 carbons sit between the C=C bonds, which keeps the pi bonds from sharing a p orbital system."
+              "why": "Two sp³ carbons sit between the C=C bonds, which keeps the pi bonds from sharing a p orbital system."
             },
             {
               "id": "conj",
               "text": "Not aromatic, but conjugated",
-              "why": "Conjugated C=C need a single bond between them. Here each gap is an sp3 CH2."
+              "why": "Conjugated C=C need a single bond between them. Here each gap is an sp³ CH₂."
             }
           ]
         }
       },
-      "explanation": "The Birch product has isolated C=C bonds and no aromaticity. Two sp3 carbons break the ring's p orbital loop, so the pi bonds cannot share one system.",
+      "explanation": "The Birch product has isolated C=C bonds and no aromaticity. Two sp³ carbons break the ring's p orbital loop, so the pi bonds cannot share one system.",
       "provenance": "scripts/u3_pools.py: RDKit conjugation and aromatic flags on cyclohexa-1,4-diene. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16605,13 +16605,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Count the sp3 carbons in benzene's Birch product.",
+          "prompt": "Count the sp³ carbons in benzene's Birch product.",
           "correctOptionId": "two",
           "options": [
             {
               "id": "four",
               "text": "4",
-              "why": "Four sp3 carbons would leave only one C=C, whereas Birch keeps two."
+              "why": "Four sp³ carbons would leave only one C=C, whereas Birch keeps two."
             },
             {
               "id": "six",
@@ -16621,12 +16621,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "2",
-              "why": "Two para carbons each picked up an H and went sp3. The other four stay on the two C=C."
+              "why": "Two para carbons each picked up an H and went sp³. The other four stay on the two C=C."
             }
           ]
         }
       },
-      "explanation": "The product has two sp3 carbons, para to each other, between the two C=C. They are the two carbons that each picked up an H, which is why there are two and not more.",
+      "explanation": "The product has two sp³ carbons, para to each other, between the two C=C. They are the two carbons that each picked up an H, which is why there are two and not more.",
       "provenance": "scripts/u3_pools.py: RDKit hybridisation count: 2. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16652,27 +16652,27 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "H₃O⁺, heat",
-              "why": "Hot dilute acid takes an SO3H off a ring. It cannot put one on."
+              "why": "Hot dilute acid takes an SO₃H off a ring. It cannot put one on."
             },
             {
               "id": "so3",
               "text": "SO₃, H₂SO₄",
-              "why": "SO3 is the electrophile that puts SO3H on. Br directs o/p, so the SO3H can land para to it."
+              "why": "SO₃ is the electrophile that puts SO₃H on. Br directs o/p, so the SO₃H can land para to it."
             },
             {
               "id": "no2",
               "text": "HNO₃, H₂SO₄",
-              "why": "That makes NO2+, which would put a nitro group on, not SO3H."
+              "why": "That makes NO₂⁺, which would put a nitro group on, not SO₃H."
             },
             {
               "id": "br",
               "text": "Br₂, FeBr₃",
-              "why": "That adds a second Br. The new group in the product is SO3H."
+              "why": "That adds a second Br. The new group in the product is SO₃H."
             }
           ]
         }
       },
-      "explanation": "Read what changed: an SO3H appeared para to the Br. SO3 in H2SO4 is the reagent that adds SO3H, and Br, an o/p director, lets it go para.",
+      "explanation": "Read what changed: an SO₃H appeared para to the Br. SO₃ in H₂SO₄ is the reagent that adds SO₃H, and Br, an o/p director, lets it go para.",
       "provenance": "scripts/u3_pools.py: Rule 2 run for each reagent's electrophile on bromobenzene; only SO3H reaches the product. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16779,22 +16779,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nuc",
               "text": "Water swaps the SO₃H for OH",
-              "why": "That would give a phenol. The product has H where SO3H was, which is sulfonation run in reverse."
+              "why": "That would give a phenol. The product has H where SO₃H was, which is sulfonation run in reverse."
             },
             {
               "id": "et",
               "text": "The ethyl group pushes the SO₃H off",
-              "why": "The ethyl group stays put and plays no part. Water and heat are what take the SO3H off."
+              "why": "The ethyl group stays put and plays no part. Water and heat are what take the SO₃H off."
             },
             {
               "id": "eq",
               "text": "Sulfonation is reversible; water drives it back",
-              "why": "Sulfonation is an equilibrium, and water is a product of the reverse step. Plenty of water with heat pushes it back, so H returns where SO3H was."
+              "why": "Sulfonation is an equilibrium, and water is a product of the reverse step. Plenty of water with heat pushes it back, so H returns where SO₃H was."
             }
           ]
         }
       },
-      "explanation": "Sulfonation is an equilibrium. Plenty of water with heat pushes it backwards, so the SO3H comes off and H goes back on the ring.",
+      "explanation": "Sulfonation is an equilibrium. Plenty of water with heat pushes it backwards, so the SO₃H comes off and H goes back on the ring.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS returns ethylbenzene. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16833,7 +16833,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "AlCl3 makes the same cation SN1 makes, and it shifts the same way. The secondary cation takes a hydride and becomes tertiary, so the ring bonds to the tertiary carbon.",
+      "explanation": "AlCl₃ makes the same cation SN1 makes, and it shifts the same way. The secondary cation takes a hydride and becomes tertiary, so the ring bonds to the tertiary carbon.",
       "provenance": "scripts/u3_pools.py: Rule 4: Friedel-Crafts with at most one 1,2 shift; the model made a hydride shift to a tertiary cation. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16857,22 +16857,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No reaction",
-              "why": "One NO2 slows the ring, but the ethyl group still activates it. Nitration goes on."
+              "why": "One NO₂ slows the ring, but the ethyl group still activates it. Nitration goes on."
             },
             {
               "id": "et",
               "text": "NO₂ ortho to the ethyl group",
-              "why": "The ethyl group is in a faster tier than NO2, so it decides, and its para seat is taken. Its ortho carbons are also meta to the NO2, so both groups agree."
+              "why": "The ethyl group is in a faster tier than NO₂, so it decides, and its para seat is taken. Its ortho carbons are also meta to the NO₂, so both groups agree."
             },
             {
               "id": "no2",
               "text": "NO₂ ortho to the first NO₂",
-              "why": "Neither group points there. That carbon is meta to the ethyl group and ortho to the NO2."
+              "why": "Neither group points there. That carbon is meta to the ethyl group and ortho to the NO₂."
             }
           ]
         }
       },
-      "explanation": "The ethyl group is in a faster tier than the NO2, so it decides where the new NO2 goes. Its ortho carbons are also meta to the first NO2, so both groups agree.",
+      "explanation": "The ethyl group is in a faster tier than the NO₂, so it decides where the new NO₂ goes. Its ortho carbons are also meta to the first NO₂, so both groups agree.",
       "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 1-ethyl-4-nitrobenzene: alkyl leads, its ortho sites are meta to the nitro group. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16896,12 +16896,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "an",
               "text": "Anisole",
-              "why": "OCH3 speeds the ring up, so acylation goes well."
+              "why": "OCH₃ speeds the ring up, so acylation goes well."
             },
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "CH3 speeds the ring up, so acylation goes well."
+              "why": "CH₃ speeds the ring up, so acylation goes well."
             },
             {
               "id": "mb",
@@ -16940,7 +16940,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ok",
               "text": "+ straight across from the new C-Br",
-              "why": "The ring's pi pair bonds to Br+, and the + lands ortho and para to that carbon. This is one of the three forms."
+              "why": "The ring's pi pair bonds to Br⁺, and the + lands ortho and para to that carbon. This is one of the three forms."
             },
             {
               "id": "ipso",
@@ -16950,12 +16950,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "prod",
               "text": "The neutral ring with Br on it",
-              "why": "That is the product after step 2, when a base takes the H+ off the sp3 carbon and the ring is restored."
+              "why": "That is the product after step 2, when a base takes the H⁺ off the sp³ carbon and the ring is restored."
             }
           ]
         }
       },
-      "explanation": "Step 1 of EAS makes the cation: the new C-Br carbon goes sp3 and the + spreads to the carbons ortho and para to it. Draw all three forms. Step 2 removes the H+ and gives the neutral product.",
+      "explanation": "Step 1 of EAS makes the cation: the new C-Br carbon goes sp³ and the + spreads to the carbons ortho and para to it. Draw all three forms. Step 2 removes the H⁺ and gives the neutral product.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on benzonitrile: meta attack + carbons [3, 5, 7], never the CN carbon 2; product by Rule 2. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17110,7 +17110,7 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "AlCl3 makes the acylium ion, which bonds to the ring through its C=O carbon. It does not rearrange, so the branch stays where it was.",
+          "why": "AlCl₃ makes the acylium ion, which bonds to the ring through its C=O carbon. It does not rearrange, so the branch stays where it was.",
           "lookAt": "Keep the C=O, and bond the ring to the C=O carbon.",
           "misses": [
             {
@@ -17157,12 +17157,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "Meta to the group now on the ring",
-              "why": "KMnO4 cuts the chain back to COOH. A C=O on the first carbon makes a meta director."
+              "why": "KMnO₄ cuts the chain back to COOH. A C=O on the first carbon makes a meta director."
             },
             {
               "id": "op",
               "text": "Ortho or para, it is still an alkyl",
-              "why": "The alkyl chain is gone. KMnO4 leaves COOH, whose first carbon carries a C=O."
+              "why": "The alkyl chain is gone. KMnO₄ leaves COOH, whose first carbon carries a C=O."
             },
             {
               "id": "none",
@@ -17172,7 +17172,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "KMnO4 turns the side chain into COOH, which flips the group from an o/p alkyl into a meta director. The next electrophile goes meta.",
+      "explanation": "KMnO₄ turns the side chain into COOH, which flips the group from an o/p alkyl into a meta director. The next electrophile goes meta.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation, then Rule 1: alkyl becomes withdrawer. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17206,12 +17206,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "long",
               "text": "2-(3-tert-Butylphenyl)acetic acid",
-              "why": "KMnO4 cuts the chain right back to the carbon bonded to the ring. Only that carbon is left, as COOH."
+              "why": "KMnO₄ cuts the chain right back to the carbon bonded to the ring. Only that carbon is left, as COOH."
             }
           ]
         }
       },
-      "explanation": "KMnO4 needs an H on the benzylic carbon, the carbon bonded to the ring. The ethyl group has one and becomes COOH. The tert-butyl group has none and survives.",
+      "explanation": "KMnO₄ needs an H on the benzylic carbon, the carbon bonded to the ring. The ethyl group has one and becomes COOH. The tert-butyl group has none and survives.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation on 1-tert-butyl-3-ethylbenzene. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17235,22 +17235,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "1-Ethyl-3-methylbenzene",
-              "why": "CH3 is an o/p director, so the acetyl group never went meta. Reduction does not move it."
+              "why": "CH₃ is an o/p director, so the acetyl group never went meta. Reduction does not move it."
             },
             {
               "id": "k",
               "text": "1-(4-Methylphenyl)ethan-1-one",
-              "why": "That is the product of step 1. Zn(Hg) and HCl still turn the C=O into CH2."
+              "why": "That is the product of step 1. Zn(Hg) and HCl still turn the C=O into CH₂."
             },
             {
               "id": "p",
               "text": "1-Ethyl-4-methylbenzene",
-              "why": "CH3 sends the acetyl group para (and ortho). Zn(Hg) and HCl then turn its C=O into CH2, leaving an ethyl group."
+              "why": "CH₃ sends the acetyl group para (and ortho). Zn(Hg) and HCl then turn its C=O into CH₂, leaving an ethyl group."
             }
           ]
         }
       },
-      "explanation": "CH3 sends the acetyl group ortho or para. Zn(Hg) and HCl then turn that C=O into CH2, which leaves an ethyl group where the acyl group went on.",
+      "explanation": "CH₃ sends the acetyl group ortho or para. Zn(Hg) and HCl then turn that C=O into CH₂, which leaves an ethyl group where the acyl group went on.",
       "provenance": "scripts/u3_pools.py: Rule 2 with the acetyl electrophile on toluene, then Rule 4 C=O to CH2. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17279,7 +17279,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "fail",
               "text": "Benzene does not react with alkyl halides",
-              "why": "It does, with AlCl3. The trouble is which carbon ends up bonded to the ring."
+              "why": "It does, with AlCl₃. The trouble is which carbon ends up bonded to the ring."
             },
             {
               "id": "steer",
@@ -17289,7 +17289,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acylate, then reduce, whenever the chain's cation would rearrange. The acylium ion goes on unchanged, and Zn(Hg) with HCl then takes the C=O down to CH2.",
+      "explanation": "Acylate, then reduce, whenever the chain's cation would rearrange. The acylium ion goes on unchanged, and Zn(Hg) with HCl then takes the C=O down to CH₂.",
       "provenance": "scripts/u3_pools.py: Rule 4: acylation then C=O to CH2 gives the target; Friedel-Crafts alkylation with one shift gives CC(C)(C)c1ccccc1. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17313,22 +17313,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "zn",
               "text": "Zn(Hg), HCl",
-              "why": "Clemmensen reduction turns the ketone's C=O into CH2, so the acetyl group becomes an ethyl group."
+              "why": "Clemmensen reduction turns the ketone's C=O into CH₂, so the acetyl group becomes an ethyl group."
             },
             {
               "id": "kmno4",
               "text": "KMnO₄, heat, then H₃O⁺",
-              "why": "KMnO4 oxidises. It needs a benzylic H, and neither group here has one, so nothing changes."
+              "why": "KMnO₄ oxidises. It needs a benzylic H, and neither group here has one, so nothing changes."
             },
             {
               "id": "no2",
               "text": "HNO₃, H₂SO₄",
-              "why": "That puts a nitro group on the ring. The change here is C=O to CH2."
+              "why": "That puts a nitro group on the ring. The change here is C=O to CH₂."
             }
           ]
         }
       },
-      "explanation": "Read what changed: the C=O became CH2 and nothing else moved. Zn(Hg) and HCl do exactly that.",
+      "explanation": "Read what changed: the C=O became CH₂ and nothing else moved. Zn(Hg) and HCl do exactly that.",
       "provenance": "scripts/u3_pools.py: Rule 4 run for each reagent on the start; only C=O to CH2 reaches the product. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17352,22 +17352,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ok",
               "text": "4-Methoxy-3-nitrobenzoic acid",
-              "why": "Step 1 turns CH3 into COOH. Then OCH3, in the fastest tier, sends NO2 ortho to itself, and those carbons are meta to COOH, so both agree."
+              "why": "Step 1 turns CH₃ into COOH. Then OCH₃, in the fastest tier, sends NO₂ ortho to itself, and those carbons are meta to COOH, so both agree."
             },
             {
               "id": "acid",
               "text": "4-Methoxy-2-nitrobenzoic acid",
-              "why": "That NO2 is ortho to COOH and meta to OCH3. Neither group sends it there."
+              "why": "That NO₂ is ortho to COOH and meta to OCH₃. Neither group sends it there."
             },
             {
               "id": "skip",
               "text": "1-Methoxy-4-methyl-2-nitrobenzene",
-              "why": "That skips step 1. KMnO4 has already turned the CH3 into COOH."
+              "why": "That skips step 1. KMnO₄ has already turned the CH₃ into COOH."
             }
           ]
         }
       },
-      "explanation": "Step 1 flips the CH3 into COOH, a meta director. In step 2 the OCH3 leads, being in the fastest tier, and its ortho carbons are also meta to the COOH, so both groups agree.",
+      "explanation": "Step 1 flips the CH₃ into COOH, a meta director. In step 2 the OCH₃ leads, being in the fastest tier, and its ortho carbons are also meta to the COOH, so both groups agree.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation, then Rules 1 and 2 on 4-methoxybenzoic acid: donor leads, its ortho sites are meta to COOH. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17546,27 +17546,27 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Wolff-Kishner takes the C=O all the way down to CH2. The chain keeps all three carbons, and the CH3 on the ring does not change.",
-          "lookAt": "Find the C=O and make it CH2. Nothing else moves.",
+          "why": "Wolff-Kishner takes the C=O all the way down to CH₂. The chain keeps all three carbons, and the CH₃ on the ring does not change.",
+          "lookAt": "Find the C=O and make it CH₂. Nothing else moves.",
           "misses": [
             {
               "id": "ol",
               "inchi": "InChI=1S/C10H14O/c1-3-10(11)9-6-4-8(2)5-7-9/h4-7,10-11H,3H2,1-2H3",
               "smiles": "CCC(O)c1ccc(C)cc1",
               "name": "1-(4-methylphenyl)propan-1-ol",
-              "says": "That stops at the alcohol. Wolff-Kishner takes the C=O all the way to CH2."
+              "says": "That stops at the alcohol. Wolff-Kishner takes the C=O all the way to CH₂."
             },
             {
               "id": "k",
               "inchi": "InChI=1S/C10H12O/c1-3-10(11)9-6-4-8(2)5-7-9/h4-7H,3H2,1-2H3",
               "smiles": "CCC(=O)c1ccc(C)cc1",
               "name": "the ketone, unchanged",
-              "says": "The C=O has to go. Hydrazine and KOH with heat turn it into CH2."
+              "says": "The C=O has to go. Hydrazine and KOH with heat turn it into CH₂."
             }
           ]
         }
       },
-      "explanation": "Wolff-Kishner turns the ketone's C=O into CH2, so the meta-directing acyl group becomes a propyl group, an o/p director.",
+      "explanation": "Wolff-Kishner turns the ketone's C=O into CH₂, so the meta-directing acyl group becomes a propyl group, an o/p director.",
       "provenance": "scripts/u3_pools.py: Rule 4 C=O to CH2 on 1-(4-methylphenyl)propan-1-one. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17772,7 +17772,7 @@ export const U3_POOLS: UnitPools = {
               "inchi": "InChI=1S/C8H8O2/c1-6-3-2-4-7(5-6)8(9)10/h2-5H,1H3,(H,9,10)",
               "smiles": "Cc1cccc(C(=O)O)c1",
               "name": "3-methylbenzoic acid",
-              "says": "The CH3 also has benzylic H, so it becomes COOH too."
+              "says": "The CH₃ also has benzylic H, so it becomes COOH too."
             },
             {
               "id": "et",
@@ -17784,7 +17784,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "KMnO4 turns every side chain with a benzylic H into COOH, whatever its length. Here both chains qualify, so the product has two COOH groups.",
+      "explanation": "KMnO₄ turns every side chain with a benzylic H into COOH, whatever its length. Here both chains qualify, so the product has two COOH groups.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation on 1-ethyl-3-methylbenzene. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17854,17 +17854,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "no2",
               "text": "Nitrate, brominate, then reduce the NO₂",
-              "why": "NO2 can hold the para seat, but it never comes off. Reducing it leaves NH2 on the ring."
+              "why": "NO₂ can hold the para seat, but it never comes off. Reducing it leaves NH₂ on the ring."
             },
             {
               "id": "blk",
               "text": "Sulfonate, brominate, then H₃O⁺ and heat",
-              "why": "SO3H takes the para seat, the ethyl group sends Br ortho, and hot dilute acid takes the SO3H back off."
+              "why": "SO₃H takes the para seat, the ethyl group sends Br ortho, and hot dilute acid takes the SO₃H back off."
             }
           ]
         }
       },
-      "explanation": "A blocker has to come off at the end, and SO3H is the one that does. Block para with SO3H, brominate ortho, then remove the SO3H.",
+      "explanation": "A blocker has to come off at the end, and SO₃H is the one that does. Block para with SO₃H, brominate ortho, then remove the SO₃H.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; only the blocking route gives the target alone. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -17893,17 +17893,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "fail",
               "text": "Cl₂ and FeCl₃ do not react with toluene",
-              "why": "They do, but CH3 sends the Cl ortho and para. The target has it meta."
+              "why": "They do, but CH₃ sends the Cl ortho and para. The target has it meta."
             },
             {
               "id": "ring",
               "text": "KMnO₄ only works on a ring with one group",
-              "why": "KMnO4 needs a benzylic H, not a bare ring. Chlorinating first would still oxidise, just to the para acid."
+              "why": "KMnO₄ needs a benzylic H, not a bare ring. Chlorinating first would still oxidise, just to the para acid."
             }
           ]
         }
       },
-      "explanation": "Use the flip on purpose. KMnO4 turns CH3 into COOH, a meta director, so oxidise first and the Cl then goes meta.",
+      "explanation": "Use the flip on purpose. KMnO₄ turns CH₃ into COOH, a meta director, so oxidise first and the Cl then goes meta.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17927,22 +17927,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nb",
               "text": "Nitrobenzene",
-              "why": "Sulfonation is an equilibrium, and plenty of water with heat runs it backwards. The SO3H comes off and the NO2 stays."
+              "why": "Sulfonation is an equilibrium, and plenty of water with heat runs it backwards. The SO₃H comes off and the NO₂ stays."
             },
             {
               "id": "ph",
               "text": "3-Nitrophenol",
-              "why": "Water does not swap SO3H for OH. The reverse of sulfonation puts H back on the ring."
+              "why": "Water does not swap SO₃H for OH. The reverse of sulfonation puts H back on the ring."
             },
             {
               "id": "keep",
               "text": "No change",
-              "why": "SO3H is the one EAS group that comes back off. Hot dilute acid does it."
+              "why": "SO₃H is the one EAS group that comes back off. Hot dilute acid does it."
             }
           ]
         }
       },
-      "explanation": "Hot dilute acid reverses sulfonation, so the SO3H leaves and H returns. Nothing else on the ring changes.",
+      "explanation": "Hot dilute acid reverses sulfonation, so the SO₃H leaves and H returns. Nothing else on the ring changes.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS on 3-nitrobenzenesulfonic acid. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -17971,22 +17971,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "cl",
               "text": "Chlorobenzene",
-              "why": "That ring has no carbon chain for KMnO4 to turn into COOH."
+              "why": "That ring has no carbon chain for KMnO₄ to turn into COOH."
             },
             {
               "id": "tbu",
               "text": "tert-Butylbenzene",
-              "why": "The tert-butyl carbon bonded to the ring has no H, so KMnO4 leaves it alone. No COOH forms."
+              "why": "The tert-butyl carbon bonded to the ring has no H, so KMnO₄ leaves it alone. No COOH forms."
             },
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "CH3 sends the Cl para (and ortho) while it is still CH3. KMnO4 then turns the CH3 into COOH."
+              "why": "CH₃ sends the Cl para (and ortho) while it is still CH₃. KMnO₄ then turns the CH₃ into COOH."
             }
           ]
         }
       },
-      "explanation": "Work backwards. The COOH came from KMnO4, so the start had a chain with a benzylic H. The Cl is para to it, so that chain was an o/p director when the Cl went on: toluene.",
+      "explanation": "Work backwards. The COOH came from KMnO₄, so the start had a chain with a benzylic H. The Cl is para to it, so that chain was an o/p director when the Cl went on: toluene.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step on each start. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -18010,17 +18010,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "1-Nitro-4-propylbenzene",
-              "why": "Step 1 turns the C=O into CH2, so the group is a propyl, an o/p director. NO2 then goes para (and ortho)."
+              "why": "Step 1 turns the C=O into CH₂, so the group is a propyl, an o/p director. NO₂ then goes para (and ortho)."
             },
             {
               "id": "m",
               "text": "1-Nitro-3-propylbenzene",
-              "why": "Meta was the ketone's site. By step 2 the C=O is gone and the propyl group sends NO2 o/p."
+              "why": "Meta was the ketone's site. By step 2 the C=O is gone and the propyl group sends NO₂ o/p."
             },
             {
               "id": "k",
               "text": "1-(3-Nitrophenyl)propan-1-one",
-              "why": "That keeps the C=O, as if step 1 never ran. Step 1 turns the C=O into CH2 before the nitration."
+              "why": "That keeps the C=O, as if step 1 never ran. Step 1 turns the C=O into CH₂ before the nitration."
             }
           ]
         }
@@ -18049,12 +18049,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nb",
               "text": "CH₃(CH₂)₃Cl, AlCl₃, then KMnO₄",
-              "why": "That cation shifts to a secondary one, and its carbon bonded to the ring keeps an H. KMnO4 would turn both chains into COOH."
+              "why": "That cation shifts to a secondary one, and its carbon bonded to the ring keeps an H. KMnO₄ would turn both chains into COOH."
             },
             {
               "id": "tb",
               "text": "(CH₃)₃CCl, AlCl₃, then KMnO₄",
-              "why": "Alkylate while the ring still reacts. The tert-butyl cation cannot shift, and KMnO4 then turns CH3 into COOH and leaves the tert-butyl group alone."
+              "why": "Alkylate while the ring still reacts. The tert-butyl cation cannot shift, and KMnO₄ then turns CH₃ into COOH and leaves the tert-butyl group alone."
             },
             {
               "id": "ox",
@@ -18064,7 +18064,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Do the Friedel-Crafts step while the ring still reacts, with a cation that cannot shift. Then KMnO4 turns the CH3 into COOH and leaves the tert-butyl group, which has no benzylic H.",
+      "explanation": "Do the Friedel-Crafts step while the ring still reacts, with a cation that cannot shift. Then KMnO₄ turns the CH₃ into COOH and leaves the tert-butyl group, which has no benzylic H.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step, Friedel-Crafts with one shift and the failure rule. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
       "placeholder": true
     },
@@ -18237,7 +18237,7 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "KMnO4 makes COOH, a meta director, so the NO2 goes meta to it. H2 and Pd/C then turn the NO2 into NH2.",
+          "why": "KMnO₄ makes COOH, a meta director, so the NO₂ goes meta to it. H₂ and Pd/C then turn the NO₂ into NH₂.",
           "lookAt": "Name the group on the ring before each step.",
           "misses": [
             {
@@ -18245,19 +18245,19 @@ export const U3_POOLS: UnitPools = {
               "inchi": "InChI=1S/C7H7NO2/c8-6-3-1-5(2-4-6)7(9)10/h1-4H,8H2,(H,9,10)",
               "smiles": "Nc1ccc(C(=O)O)cc1",
               "name": "4-aminobenzoic acid",
-              "says": "That is what nitrating first would give. Here KMnO4 runs first, so the COOH steers the NO2 meta."
+              "says": "That is what nitrating first would give. Here KMnO₄ runs first, so the COOH steers the NO₂ meta."
             },
             {
               "id": "no2",
               "inchi": "InChI=1S/C7H5NO4/c9-7(10)5-2-1-3-6(4-5)8(11)12/h1-4H,(H,9,10)",
               "smiles": "O=C(O)c1cccc([N+](=O)[O-])c1",
               "name": "3-nitrobenzoic acid",
-              "says": "That stops after step 2. H2 and Pd/C turn the NO2 into NH2."
+              "says": "That stops after step 2. H₂ and Pd/C turn the NO₂ into NH₂."
             }
           ]
         }
       },
-      "explanation": "Oxidise, nitrate, reduce. The COOH from step 1 steers the NO2 meta, and step 3 turns the NO2 into NH2, which gives 3-aminobenzoic acid.",
+      "explanation": "Oxidise, nitrate, reduce. The COOH from step 1 steers the NO₂ meta, and step 3 turns the NO₂ into NH₂, which gives 3-aminobenzoic acid.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -18426,27 +18426,27 @@ export const U3_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "SO3H takes the para seat, so OCH3 can only send the NO2 ortho. Hot dilute acid then takes the SO3H off.",
-          "lookAt": "Ask which seat SO3H holds during step 2.",
+          "why": "SO₃H takes the para seat, so OCH₃ can only send the NO₂ ortho. Hot dilute acid then takes the SO₃H off.",
+          "lookAt": "Ask which seat SO₃H holds during step 2.",
           "misses": [
             {
               "id": "para",
               "inchi": "InChI=1S/C7H7NO3/c1-11-7-4-2-6(3-5-7)8(9)10/h2-5H,1H3",
               "smiles": "COc1ccc([N+](=O)[O-])cc1",
               "name": "1-methoxy-4-nitrobenzene",
-              "says": "Para was blocked by SO3H during the nitration, so the NO2 could not go there."
+              "says": "Para was blocked by SO₃H during the nitration, so the NO₂ could not go there."
             },
             {
               "id": "kept",
               "inchi": "InChI=1S/C7H7NO6S/c1-14-7-3-2-5(15(11,12)13)4-6(7)8(9)10/h2-4H,1H3,(H,11,12,13)",
               "smiles": "COc1ccc(S(=O)(=O)O)cc1[N+](=O)[O-]",
               "name": "the sulfonic acid after step 2",
-              "says": "That is the product of step 2. Hot dilute acid in step 3 takes the SO3H off."
+              "says": "That is the product of step 2. Hot dilute acid in step 3 takes the SO₃H off."
             }
           ]
         }
       },
-      "explanation": "Sulfonate para, nitrate ortho, then remove the SO3H. The blocker leaves the pure ortho product.",
+      "explanation": "Sulfonate para, nitrate ortho, then remove the SO₃H. The blocker leaves the pure ortho product.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -18488,7 +18488,7 @@ export const U3_UNWIRED: UnitPools = {
             "id": "kmno4",
             "left": "KMnO₄, heat",
             "right": "CH₃ becomes COOH",
-            "why": "KMnO4 oxidises the benzylic carbon all the way to the acid."
+            "why": "KMnO₄ oxidises the benzylic carbon all the way to the acid."
           },
           {
             "id": "birch",
@@ -18498,7 +18498,7 @@ export const U3_UNWIRED: UnitPools = {
           }
         ]
       },
-      "explanation": "Toluene reacts at a different site with each of the four reagents, so it is the reagent that picks the site. An electrophile goes for the ring. Radicals and KMnO4 go for the benzylic carbon, while Birch reduces the ring itself.",
+      "explanation": "Toluene reacts at a different site with each of the four reagents, so it is the reagent that picks the site. An electrophile goes for the ring. Radicals and KMnO₄ go for the benzylic carbon, while Birch reduces the ring itself.",
       "provenance": "scripts/u3_pools.py: each product built by Rules 2 and 4 on toluene, then described from the structure. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only."
     }),
   ],
@@ -18728,7 +18728,7 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
         }
       ]
     },
-    "name": "the sigma complex: Br added at the sp3 carbon"
+    "name": "the sigma complex: Br added at the sp³ carbon"
   },
   "u3-aren-sp3": {
     "kind": "structure",
@@ -18806,7 +18806,7 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
         }
       ]
     },
-    "name": "the sigma complex: Br added at the sp3 carbon"
+    "name": "the sigma complex: Br added at the sp³ carbon"
   },
   "u3-aren-pi": {
     "kind": "structure",
@@ -18884,7 +18884,7 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
         }
       ]
     },
-    "name": "the sigma complex: Br added at the sp3 carbon"
+    "name": "the sigma complex: Br added at the sp³ carbon"
   },
   "u3-aren-rearom": {
     "kind": "structure",
@@ -18962,7 +18962,7 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
         }
       ]
     },
-    "name": "the sigma complex: Br added at the sp3 carbon"
+    "name": "the sigma complex: Br added at the sp³ carbon"
   },
   "u3-aren-which": {
     "kind": "pair",

@@ -36,7 +36,7 @@ export const U23_LABELS: Readonly<Record<string, string>> = {
   "u3:fc-acyl": "Friedel-Crafts acylation",
   "u3:blocking": "Blocking groups",
   "u3:nitro-reduction": "Nitro reduction",
-  "u3:carbonyl-to-ch2": "Carbonyl to CH2",
+  "u3:carbonyl-to-ch2": "Carbonyl to CH₂",
   "u3:benzylic-ox": "Benzylic oxidation",
   "u3:sequencing": "Ordering a multistep synthesis",
   "u3:benzylic-br": "Benzylic bromination",

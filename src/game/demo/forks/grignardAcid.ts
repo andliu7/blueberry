@@ -204,7 +204,7 @@ export const GRIGNARD_ACID_SEQUENCES: readonly TrainerSequence[] = [
   {
     id: "seq-grignard-acid",
     title: "Grignard + carboxylic acid · 1 step",
-    brief: "CH3MgBr meets acetic acid. Decide what the carbanion does first.",
+    brief: "CH₃MgBr meets acetic acid. Decide what the carbanion does first.",
     successLine:
       "The Grignard is a base long before it is a nucleophile: pKa 5 against pKa 50 is Keq about 10^45, so the acid is deprotonated and the carbanion leaves as methane. The carboxylate that remains is deactivated, and no addition follows. This is the key's answer to why CH3MgBr cannot be used on a carboxylic acid.",
     steps: [

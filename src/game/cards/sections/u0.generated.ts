@@ -17,8 +17,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-controls",
     "kind": "idea",
     "front": "An alcohol is ____, so look for an O that carries an H. Tap that group to pick it.",
-    "back": "an O-H on an sp3 carbon",
-    "why": "An alcohol is an O-H on an sp3 carbon."
+    "back": "an O-H on an sp³ carbon",
+    "why": "An alcohol is an O-H on an sp³ carbon."
   },
   {
     "id": "sec:u0-controls:idea:u0-ctl-match",
@@ -33,8 +33,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-controls",
     "kind": "slip",
     "front": "Spot the slip: Calling any molecule with an O in it an alcohol.",
-    "back": "An alcohol needs an O-H on an sp3 carbon, so an O with no H on it does not count.",
-    "why": "An alcohol is an O-H on an sp3 carbon."
+    "back": "An alcohol needs an O-H on an sp³ carbon, so an O with no H on it does not count.",
+    "why": "An alcohol is an O-H on an sp³ carbon."
   },
   {
     "id": "sec:u0-controls:slip:u0-ctl-draw",

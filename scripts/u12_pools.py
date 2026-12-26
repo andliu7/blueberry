@@ -75,6 +75,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from formula_text import pretty
 from rdkit import Chem
 from rdkit.Chem import AllChem
 from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers, StereoEnumerationOptions
@@ -1647,7 +1648,7 @@ import type { UnitPools } from "../u1/types";
 
 
 def emit() -> str:
-    ts = lambda v: json.dumps(v, ensure_ascii=False, indent=2)  # noqa: E731
+    ts = lambda v: json.dumps(pretty(v), ensure_ascii=False, indent=2)  # noqa: E731
     out = [HEADER, "/** Lesson pools keyed by map node id (beats/practice/pools.ts). */", "export const U12_POOLS: UnitPools = {"]
     for node, entries in POOLS.items():
         out.append(f"  {json.dumps(node)}: [")

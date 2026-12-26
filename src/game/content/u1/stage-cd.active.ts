@@ -184,14 +184,14 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "id": "br2",
               "inchi": "InChI=1S/C6H10Br2/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2",
               "smiles": "BrC1CCCCC1Br",
-              "name": "the Br2 addition product",
-              "says": "That is what a bottle of Br2 does to the C=C. NBS keeps Br2 so scarce that the C=C survives and a C-H reacts instead."
+              "name": "the Br₂ addition product",
+              "says": "That is what a bottle of Br₂ does to the C=C. NBS keeps Br₂ so scarce that the C=C survives and a C-H reacts instead."
             }
           ]
         }
       },
-      "explanation": "NBS swaps an allylic H for Br and leaves the C=C in place. It keeps Br2 too dilute to add across the C=C.",
-      "conditions": "NBS, light, CCl4 (low Br2, so the C=C is not attacked)",
+      "explanation": "NBS swaps an allylic H for Br and leaves the C=C in place. It keeps Br₂ too dilute to add across the C=C.",
+      "conditions": "NBS, light, CCl₄ (low Br₂, so the C=C is not attacked)",
       "provenance": "scripts/u1_pools_cd.py section 1 (NBS products by allylic class) and section 8; name checked with OPSIN.",
       "placeholder": true
     } },
@@ -333,14 +333,14 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "id": "br2",
               "inchi": "InChI=1S/C5H8Br2/c6-4-2-1-3-5(4)7/h4-5H,1-3H2",
               "smiles": "BrC1CCCC1Br",
-              "name": "the Br2 addition product",
-              "says": "That is what a bottle of Br2 does to the C=C. NBS keeps Br2 so scarce that the C=C survives and a C-H reacts instead."
+              "name": "the Br₂ addition product",
+              "says": "That is what a bottle of Br₂ does to the C=C. NBS keeps Br₂ so scarce that the C=C survives and a C-H reacts instead."
             }
           ]
         }
       },
       "explanation": "NBS brominates the allylic carbon. When the radical's two ends are equivalent, both lead to the same compound, so there is one product.",
-      "conditions": "NBS, light, CCl4",
+      "conditions": "NBS, light, CCl₄",
       "provenance": "scripts/u1_pools_cd.py section 1 (NBS products by allylic class) and section 8; name checked with OPSIN.",
       "placeholder": true
     } },
@@ -436,8 +436,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Both ends of the radical are CH2 groups on the same carbon, so the direct and shifted products are one molecule.",
-          "lookAt": "Br goes on a CH3 carbon while one C=C stays. Shifting the double bond gives the same drawing because the radical's two ends match.",
+          "why": "Both ends of the radical are CH₂ groups on the same carbon, so the direct and shifted products are one molecule.",
+          "lookAt": "Br goes on a CH₃ carbon while one C=C stays. Shifting the double bond gives the same drawing because the radical's two ends match.",
           "start": "C=C(C)C",
           "misses": [
             {
@@ -451,14 +451,14 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "id": "br2",
               "inchi": "InChI=1S/C4H8Br2/c1-4(2,6)3-5/h3H2,1-2H3",
               "smiles": "CC(C)(Br)CBr",
-              "name": "the Br2 addition product",
-              "says": "That is what a bottle of Br2 does to the C=C. NBS keeps Br2 so scarce that the C=C survives and a C-H reacts instead."
+              "name": "the Br₂ addition product",
+              "says": "That is what a bottle of Br₂ does to the C=C. NBS keeps Br₂ so scarce that the C=C survives and a C-H reacts instead."
             }
           ]
         }
       },
       "explanation": "Equivalent radical ends give one NBS product. Br on either end makes the same molecule.",
-      "conditions": "NBS, light, CCl4",
+      "conditions": "NBS, light, CCl₄",
       "provenance": "scripts/u1_pools_cd.py section 1 (NBS products by allylic class) and section 8; name checked with OPSIN.",
       "placeholder": true
     } },
@@ -1407,7 +1407,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             "id": "bd_mvk",
             "left": "Product C",
             "right": "Butadiene + methyl vinyl ketone",
-            "why": "An acetyl group (a C=O with a methyl) sits on an sp3 ring carbon, where methyl vinyl ketone's C=C was. The bare ring C=C says butadiene.",
+            "why": "An acetyl group (a C=O with a methyl) sits on an sp³ ring carbon, where methyl vinyl ketone's C=C was. The bare ring C=C says butadiene.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1482,7 +1482,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             "id": "dmb_eth",
             "left": "Product D",
             "right": "Dimethylbutadiene + ethene",
-            "why": "The two methyls sit on the new ring's C=C, the diene's old middle carbons, so the diene was 2,3-dimethylbutadiene. With nothing on the sp3 carbons, the dienophile was bare ethene.",
+            "why": "The two methyls sit on the new ring's C=C, the diene's old middle carbons, so the diene was 2,3-dimethylbutadiene. With nothing on the sp³ carbons, the dienophile was bare ethene.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1540,7 +1540,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           }
         ]
       },
-      "explanation": "In every Diels-Alder product, the diene's middle carbons become the new ring's C=C. Its ends form the new sigma bonds. The dienophile's groups sit on the sp3 carbons across the ring.",
+      "explanation": "In every Diels-Alder product, the diene's middle carbons become the new ring's C=C. Its ends form the new sigma bonds. The dienophile's groups sit on the sp³ carbons across the ring.",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN."
     }) },
   ],
@@ -1706,8 +1706,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "The CH3 on isoprene's C2 donates a little and puts δ− on C1. The C=O of propenal puts δ+ on its CH2 end. Joining δ− to δ+ leaves CH3 and CHO 1,4 on the ring, the product chemists call para.",
-          "lookAt": "A 2-substituted diene gives the 1,4 product, because its δ− end is C1. Draw the cyclohexene, put CH3 on the ring C=C, and CHO three carbons away, across the ring.",
+          "why": "The CH₃ on isoprene's C2 donates a little and puts δ− on C1. The C=O of propenal puts δ+ on its CH₂ end. Joining δ− to δ+ leaves CH₃ and CHO 1,4 on the ring, the product chemists call para.",
+          "lookAt": "A 2-substituted diene gives the 1,4 product, because its δ− end is C1. Draw the cyclohexene, put CH₃ on the ring C=C, and CHO three carbons away, across the ring.",
           "start": "C=CC(=C)C.C=CC=O",
           "misses": [
             {
@@ -1715,7 +1715,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C8H12O/c1-7-3-2-4-8(5-7)6-9/h3,6,8H,2,4-5H2,1H3",
               "smiles": "CC1=CCCC(C=O)C1",
               "name": "1,3 on the ring (the meta product)",
-              "says": "The ring is right but the alignment is wrong. CH3 and CHO end up 1,3. Line up the diene's most electron-rich end with the dienophile's most electron-poor carbon."
+              "says": "The ring is right but the alignment is wrong. CH₃ and CHO end up 1,3. Line up the diene's most electron-rich end with the dienophile's most electron-poor carbon."
             }
           ]
         }
@@ -2258,7 +2258,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C5H8/c1-3-5-4-2/h3-4H,1-2,5H2",
               "smiles": "C=CCC=C",
               "name": "the starting diene",
-              "says": "Its two C=C are still separated by a CH2, so their p orbitals cannot overlap."
+              "says": "Its two C=C are still separated by a CH₂, so their p orbitals cannot overlap."
             }
           ]
         }
@@ -2442,8 +2442,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Isoprene's methyl on C2 puts δ− on C1, the end next to it, while the ketone puts δ+ on the CH2 end of methyl vinyl ketone. Joining δ− to δ+ puts CH3 and the acetyl group 1,4 on the ring, the para product. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
-          "lookAt": "Because the δ− end of a 2-substituted diene is C1, it gives the 1,4 product. Draw the cyclohexene, CH3 on the ring C=C, and the C(=O)CH3 three carbons away, across the ring.",
+          "why": "Isoprene's methyl on C2 puts δ− on C1, the end next to it, while the ketone puts δ+ on the CH₂ end of methyl vinyl ketone. Joining δ− to δ+ puts CH₃ and the acetyl group 1,4 on the ring, the para product. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
+          "lookAt": "Because the δ− end of a 2-substituted diene is C1, it gives the 1,4 product. Draw the cyclohexene, CH₃ on the ring C=C, and the C(=O)CH₃ three carbons away, across the ring.",
           "start": "C=CC(=C)C.C=CC(C)=O",
           "misses": [
             {
@@ -2451,7 +2451,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C9H14O/c1-7-4-3-5-9(6-7)8(2)10/h4,9H,3,5-6H2,1-2H3",
               "smiles": "CC(=O)C1CCC=C(C)C1",
               "name": "1,3 on the ring (the meta product)",
-              "says": "The ring is right but the alignment is wrong. CH3 and the acetyl end up 1,3. Join the diene's δ− end to the dienophile's δ+ CH2."
+              "says": "The ring is right but the alignment is wrong. CH₃ and the acetyl end up 1,3. Join the diene's δ− end to the dienophile's δ+ CH₂."
             },
             {
               "id": "no-ene",
@@ -2629,8 +2629,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Cyclopentadiene's ends bond to the two ethene carbons. Its CH2 was between those ends, so it ends up as a one-carbon bridge over the new six-membered ring. The product is a bridged bicycle.",
-          "lookAt": "The CH2 of the five-membered ring becomes a bridge, because it links the two carbons that make new bonds. Draw the new six-membered ring with its C=C, then join those two carbons with that one CH2.",
+          "why": "Cyclopentadiene's ends bond to the two ethene carbons. Its CH₂ was between those ends, so it ends up as a one-carbon bridge over the new six-membered ring. The product is a bridged bicycle.",
+          "lookAt": "The CH₂ of the five-membered ring becomes a bridge, because it links the two carbons that make new bonds. Draw the new six-membered ring with its C=C, then join those two carbons with that one CH₂.",
           "start": "C1=CCC=C1.C=C",
           "misses": [
             {

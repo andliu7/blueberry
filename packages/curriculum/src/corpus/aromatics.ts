@@ -185,7 +185,7 @@ export const AROMATIC_PROBLEMS: readonly Problem[] = Object.freeze([
       options: [
         {
           id: "sp2-in-plane-six",
-          text: "The lone pair sits in an sp2 orbital in the ring plane and is not counted; the ring has 6 pi electrons",
+          text: "The lone pair sits in an sp² orbital in the ring plane and is not counted; the ring has 6 pi electrons",
         },
         {
           id: "counted-eight",
@@ -204,7 +204,7 @@ export const AROMATIC_PROBLEMS: readonly Problem[] = Object.freeze([
     }),
     solution: {
       whatHappened:
-        "The lone pair stays out of the pi system, in an sp2 orbital pointing away from the ring, " +
+        "The lone pair stays out of the pi system, in an sp² orbital pointing away from the ring, " +
         "and the ring's 6 pi electrons all come from its three double bonds.",
       why:
         "The nitrogen already contributes one electron to a pi bond through its p orbital, and an " +
@@ -481,7 +481,7 @@ export const AROMATIC_PROBLEMS: readonly Problem[] = Object.freeze([
         "An arenium ion forms, the ring is briefly not aromatic, and losing a proton from the " +
         "attacked carbon brings the aromaticity back.",
       why:
-        "The attacked carbon becomes sp3 and now holds both a hydrogen and the new bromine, which " +
+        "The attacked carbon becomes sp³ and now holds both a hydrogen and the new bromine, which " +
         "breaks the continuous pi system. The positive charge that is left is spread over the other " +
         "three carbons. That intermediate is uphill, and the way back down is to remove the hydrogen " +
         "from the sp3 carbon, which restores the ring. Removing the bromine instead would also " +
@@ -498,7 +498,7 @@ export const AROMATIC_PROBLEMS: readonly Problem[] = Object.freeze([
           whatHappened:
             "This has bromide capture the cation, which is what happens when bromine meets an ordinary alkene.",
           why:
-            "Capturing the cation would leave a permanently sp3 carbon and a ring that is no longer " +
+            "Capturing the cation would leave a permanently sp³ carbon and a ring that is no longer " +
             "aromatic, which costs roughly 150 kilojoules per mole. Losing a proton costs nothing " +
             "and gives that stabilisation back, so substitution wins. This is the single difference " +
             "between how a benzene ring and an alkene react with the same electrophile.",

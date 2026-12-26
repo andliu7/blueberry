@@ -242,7 +242,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "ch2",
               "text": "The CH₂NH₂ nitrogen",
-              "why": "That N has only sp3 carbon beside it, so its lone pair stays on N. It is the stronger base, so it takes the proton."
+              "why": "That N has only sp³ carbon beside it, so its lone pair stays on N. It is the stronger base, so it takes the proton."
             },
             {
               "id": "ring",
@@ -10264,7 +10264,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "chain",
               "text": "The N at the end of the CH₂CH₂ chain",
-              "why": "Only sp3 carbons touch that N, so its lone pair stays put. It is the stronger base and takes the H⁺."
+              "why": "Only sp³ carbons touch that N, so its lone pair stays put. It is the stronger base and takes the H⁺."
             },
             {
               "id": "ring",

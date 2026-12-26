@@ -33,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import option_cards as oc  # noqa: E402
 import u2_pools as u  # noqa: E402
+from formula_text import pretty
 from rdkit import Chem  # noqa: E402
 from rdkit.Chem import AllChem  # noqa: E402
 
@@ -2166,7 +2167,7 @@ import type { PoolEntry, UnitPools } from "../u1/types";
 
 
 def ts(v) -> str:
-    return json.dumps(v, ensure_ascii=False, indent=2)
+    return json.dumps(pretty(v), ensure_ascii=False, indent=2)
 
 
 def entry_ts(e: dict) -> str:

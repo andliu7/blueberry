@@ -167,7 +167,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Worked example. Draw each conjugate base: the charge sits on the same CO2 minus in all three, so resonance is the same. Then look for the electronegative atom. F next to the acid group pulls more than F one carbon farther out, and none pulls least. So 2-fluoro beats 3-fluoro beats butanoic acid.",
+      "explanation": "Worked example. Draw each conjugate base: the charge sits on the same CO₂ minus in all three, so resonance is the same. Then look for the electronegative atom. F next to the acid group pulls more than F one carbon farther out, and none pulls least. So 2-fluoro beats 3-fluoro beats butanoic acid.",
       "provenance": "scripts/u2_tools_pools.py: graph distance from F to the carboxyl carbon: 2-fluoro 2, 3-fluoro 3 bonds; the order follows the distance rule taught in u2t-ind-distance. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -197,7 +197,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "push",
               "text": "Pushes a lone pair into the carboxylate",
-              "why": "Cl has lone pairs, but an sp3 carbon sits between Cl and the acid group. A lone pair cannot cross an sp3 carbon, so resonance cannot happen here."
+              "why": "Cl has lone pairs, but an sp³ carbon sits between Cl and the acid group. A lone pair cannot cross an sp³ carbon, so resonance cannot happen here."
             },
             {
               "id": "size",
@@ -588,12 +588,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "ane",
               "text": "The C-H of ethane",
-              "why": "An sp3 carbon is only one quarter s. Its anion's pair sits far from the nucleus. It is the weakest acid of the three."
+              "why": "An sp³ carbon is only one quarter s. Its anion's pair sits far from the nucleus. It is the weakest acid of the three."
             },
             {
               "id": "ene",
               "text": "The C-H of ethene",
-              "why": "An sp2 carbon is one third s. That helps, but it is not the most s character on offer."
+              "why": "An sp² carbon is one third s. That helps, but it is not the most s character on offer."
             },
             {
               "id": "yne",
@@ -603,7 +603,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridisation is a third way, and sp beats sp2 beats sp3.",
+      "explanation": "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridisation is a third way, and sp beats sp² beats sp³.",
       "provenance": "scripts/u2_tools_pools.py: hybridisation of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -633,7 +633,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "base",
               "text": "Cl's pull steadies the carboxylate",
-              "why": "After H+ leaves, the minus sits on the CO2 group. Cl, two bonds away, pulls some of that charge toward itself, so the base is steadier."
+              "why": "After H⁺ leaves, the minus sits on the CO₂ group. Cl, two bonds away, pulls some of that charge toward itself, so the base is steadier."
             },
             {
               "id": "more",
@@ -643,7 +643,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Argue acidity on the conjugate base. An electronegative atom near the CO2 minus pulls charge through the sigma bonds, which spreads it and steadies the base. A steadier base means a stronger acid.",
+      "explanation": "Argue acidity on the conjugate base. An electronegative atom near the CO₂ minus pulls charge through the sigma bonds, which spreads it and steadies the base. A steadier base means a stronger acid.",
       "provenance": "scripts/u2_tools_pools.py: graph distance from Cl to the carboxyl carbon 2 bonds; the order matches the textbook reference pKa values (2.86 against 4.76). OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1060,7 +1060,7 @@ export const U2T_POOLS: UnitPools = {
             },
             {
               "id": "nh2",
-              "text": "Amide, NH2 minus",
+              "text": "Amide, NH₂ minus",
               "why": "Its conjugate acid, ammonia, pKa 35, is a far weaker acid than the alkyne C-H at 25. The proton moves to N, so the products win."
             }
           ]
@@ -1641,23 +1641,23 @@ export const U2T_POOLS: UnitPools = {
           "options": [
             {
               "id": "one",
-              "text": "1, the CH2 carbon",
-              "why": "The CH2 is next to the ring's pi bonds, as an allylic carbon is. Its charge spreads."
+              "text": "1, the CH₂ carbon",
+              "why": "The CH₂ is next to the ring's pi bonds, as an allylic carbon is. Its charge spreads."
             },
             {
               "id": "four",
               "text": "4 carbons",
-              "why": "The CH2, both ortho carbons and the para carbon each carry the + in one form."
+              "why": "The CH₂, both ortho carbons and the para carbon each carry the + in one form."
             },
             {
               "id": "seven",
               "text": "All 7 carbons",
-              "why": "The + moves two atoms at a time. It skips the meta carbons and the ring carbon holding the CH2."
+              "why": "The + moves two atoms at a time. It skips the meta carbons and the ring carbon holding the CH₂."
             }
           ]
         }
       },
-      "explanation": "Worked example. The CH2+ sits next to the ring's pi system, like the allyl cation in Unit 1. Push the nearest ring pi pair toward it and the + moves to an ortho carbon, the one next door. Keep pushing: it reaches the para carbon, straight across, and the other ortho carbon. It never lands on meta, one further round. Four carbons share it.",
+      "explanation": "Worked example. The CH₂⁺ sits next to the ring's pi system, like the allyl cation in Unit 1. Push the nearest ring pi pair toward it and the + moves to an ortho carbon, the one next door. Keep pushing: it reaches the para carbon, straight across, and the other ortho carbon. It never lands on meta, one further round. Four carbons share it.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: + on 4 carbons, ring positions ['off', 'ortho', 'para']. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1912,23 +1912,23 @@ export const U2T_POOLS: UnitPools = {
             1
           ],
           "prompt": "In the benzyl cation the + never lands on a meta carbon. Pick why.",
-          "brief": "Follow one push at a time from the CH2.",
+          "brief": "Follow one push at a time from the CH₂.",
           "correctOptionId": "two",
           "options": [
             {
               "id": "far",
-              "text": "Meta is too far from the CH2",
+              "text": "Meta is too far from the CH₂",
               "why": "Para is even farther, and the + reaches it. Distance is not the rule."
             },
             {
               "id": "two",
               "text": "Each push moves the + two atoms on",
-              "why": "Pushing a pi pair toward the + shifts it from one carbon to the carbon two along. From the CH2 that gives ortho, then para, then the other ortho."
+              "why": "Pushing a pi pair toward the + shifts it from one carbon to the carbon two along. From the CH₂ that gives ortho, then para, then the other ortho."
             },
             {
               "id": "porb",
               "text": "Meta carbons have no p orbital",
-              "why": "Every ring carbon is sp2 with a p orbital. The + just never arrives there."
+              "why": "Every ring carbon is sp² with a p orbital. The + just never arrives there."
             }
           ]
         }
@@ -2076,7 +2076,7 @@ export const U2T_POOLS: UnitPools = {
             3
           ],
           "prompt": "Push the benzyl cation's + onto the para carbon. Draw that form.",
-          "brief": "The CH2 gains a C=C to the ring. Two ring double bonds shift, and the + ends straight across.",
+          "brief": "The CH₂ gains a C=C to the ring. Two ring double bonds shift, and the + ends straight across.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -2202,8 +2202,8 @@ export const U2T_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Each push moves the + two atoms on. Two pushes from the CH2 put it on the para carbon, and the CH2 is now a C=C.",
-          "lookAt": "Push a ring pi pair into the CH2+, then push the next ring pi pair toward the carbon that just became +."
+          "why": "Each push moves the + two atoms on. Two pushes from the CH₂ put it on the para carbon, and the CH₂ is now a C=C.",
+          "lookAt": "Push a ring pi pair into the CH₂⁺, then push the next ring pi pair toward the carbon that just became +."
         }
       },
       "explanation": "The para form is one of the four forms that share the benzyl cation's +. It is why groups at para feel a charge next to the ring.",
@@ -2248,7 +2248,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Worked example. Look at the atom bonded to each ring. NMe2's N has a lone pair, so it donates by resonance and puts charge on ortho and para. CHO's carbon is in a C=O, so it withdraws by resonance and leaves those carbons poor. An electrophile wants electrons, so the dimethylaniline ring reacts faster than benzene and benzaldehyde slower.",
+      "explanation": "Worked example. Look at the atom bonded to each ring. NMe₂'s N has a lone pair, so it donates by resonance and puts charge on ortho and para. CHO's carbon is in a C=O, so it withdraws by resonance and leaves those carbons poor. An electrophile wants electrons, so the dimethylaniline ring reacts faster than benzene and benzaldehyde slower.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS class of the atom bonded to the ring: NMe2 res_donor, CHO res_withdrawer. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2266,7 +2266,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "OCH3 sits on a ring with a lone pair next to it. Choose which way it pushes electrons.",
+          "prompt": "OCH₃ sits on a ring with a lone pair next to it. Choose which way it pushes electrons.",
           "brief": "You saw lone pairs spread in the last lesson. This is the same move, from a substituent.",
           "correctOptionId": "into",
           "options": [
@@ -2288,7 +2288,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A lone pair next to a ring can donate into it by resonance. Because the pair sits right beside the pi system, a donor such as OH, OR or NR2 can push it in.",
+      "explanation": "A lone pair next to a ring can donate into it by resonance. Because the pair sits right beside the pi system, a donor such as OH, OR or NR₂ can push it in.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS: the atom bonded to the ring is O or N, uncharged, and carries a lone pair. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2306,7 +2306,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the carbons that turn positive when NO2 pulls electrons out of the ring.",
+          "prompt": "Pick the carbons that turn positive when NO₂ pulls electrons out of the ring.",
           "correctOptionId": "op",
           "options": [
             {
@@ -2322,11 +2322,11 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "part",
               "text": "C2 and C6",
-              "why": "That is part of the set. The positive charge starts next to the NO2 carbon, then moves two carbons with each push. Keep going round."
+              "why": "That is part of the set. The positive charge starts next to the NO₂ carbon, then moves two carbons with each push. Keep going round."
             },
             {
               "id": "ipso",
-              "text": "C1, the carbon on the NO2",
+              "text": "C1, the carbon on the NO₂",
               "why": "C1 keeps four bonds in every form, so it never carries the positive charge."
             }
           ]
@@ -2389,28 +2389,28 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "CF3 sits on a ring. Pick how it pulls electrons out of the ring.",
+          "prompt": "CF₃ sits on a ring. Pick how it pulls electrons out of the ring.",
           "correctOptionId": "ind",
           "options": [
             {
               "id": "ind",
               "text": "By induction only",
-              "why": "The carbon of CF3 is sp3 with no pi bond to the ring. With no resonance path, the three F can only pull through the sigma bond."
+              "why": "The carbon of CF₃ is sp³ with no pi bond to the ring. With no resonance path, the three F can only pull through the sigma bond."
             },
             {
               "id": "res",
               "text": "By resonance",
-              "why": "Resonance needs a pi bond or lone pair next to the ring. CF3 has neither."
+              "why": "Resonance needs a pi bond or lone pair next to the ring. CF₃ has neither."
             },
             {
               "id": "both",
               "text": "By both",
-              "why": "The sp3 carbon blocks the pi system. Only induction is left."
+              "why": "The sp³ carbon blocks the pi system. Only induction is left."
             }
           ]
         }
       },
-      "explanation": "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone. CF3 is a strong withdrawer of that kind.",
+      "explanation": "A group on an sp³ carbon cannot reach the pi system, so it works by induction alone. CF₃ is a strong withdrawer of that kind.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS: the ring carbon's neighbour is sp3 with three halogens and no pi bond. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2434,12 +2434,12 @@ export const U2T_POOLS: UnitPools = {
           "options": [
             {
               "id": "tol",
-              "text": "Toluene, with CH3",
-              "why": "CH3 has only C-H bonds. It pushes a little density into the ring."
+              "text": "Toluene, with CH₃",
+              "why": "CH₃ has only C-H bonds. It pushes a little density into the ring."
             },
             {
               "id": "acp",
-              "text": "Acetophenone, with C(=O)CH3",
+              "text": "Acetophenone, with C(=O)CH₃",
               "why": "The carbon bonded to the ring is in a C=O. The O pulls density out of the ring by resonance."
             },
             {
@@ -2496,7 +2496,7 @@ export const U2T_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Two routes carry the effect. One runs through sigma bonds (induction) and the other through the pi system (resonance). Which route a group can use depends on what sits next to the ring, so CF3, with no pi bond or lone pair there, can only use induction.",
+      "explanation": "Two routes carry the effect. One runs through sigma bonds (induction) and the other through the pi system (resonance). Which route a group can use depends on what sits next to the ring, so CF₃, with no pi bond or lone pair there, can only use induction.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS classification of the atom bonded to the ring. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -2513,7 +2513,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A student says NO2 donates because its O atoms have lone pairs. Find the slip.",
+          "prompt": "A student says NO₂ donates because its O atoms have lone pairs. Find the slip.",
           "correctOptionId": "first",
           "options": [
             {
@@ -2534,7 +2534,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A common mix-up. Only a lone pair on the atom bonded to the ring donates. In NO2 and C=O groups that atom has no pair to give, and the group withdraws.",
+      "explanation": "A common mix-up. Only a lone pair on the atom bonded to the ring donates. In NO₂ and C=O groups that atom has no pair to give, and the group withdraws.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS class of the atom bonded to the ring: a charged N, a resonance withdrawer. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2598,12 +2598,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "Anisole",
-              "why": "By donating into the ring, OCH3 makes it electron rich, ready to meet an electrophile."
+              "why": "By donating into the ring, OCH₃ makes it electron rich, ready to meet an electrophile."
             },
             {
               "id": "b",
               "text": "Nitrobenzene",
-              "why": "The NO2 takes electrons out of the ring, so there is less to offer an electrophile."
+              "why": "The NO₂ takes electrons out of the ring, so there is less to offer an electrophile."
             },
             {
               "id": "c",
@@ -2773,7 +2773,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Two cyanophenols lose H+. Pick the phenoxide whose charge can reach the nitrile N.",
+          "prompt": "Two cyanophenols lose H⁺. Pick the phenoxide whose charge can reach the nitrile N.",
           "brief": "First step: draw the phenoxide, then ask if the group sits ortho or para to the O, where resonance reaches.",
           "correctOptionId": "p",
           "options": [
@@ -2825,7 +2825,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "ph",
               "text": "Phenol",
-              "why": "Its pKa, 10, is lower. Phenoxide spreads its charge into the ring, so phenol lets go of H+ more easily."
+              "why": "Its pKa, 10, is lower. Phenoxide spreads its charge into the ring, so phenol lets go of H⁺ more easily."
             },
             {
               "id": "eq",
@@ -2907,8 +2907,8 @@ export const U2T_POOLS: UnitPools = {
             },
             {
               "id": "base",
-              "text": "A steadier base lets the acid give up H+",
-              "why": "Phenoxide spreads its charge onto the ring, so it is steady. The steadier the base an acid makes, the more readily the acid gives up H+."
+              "text": "A steadier base lets the acid give up H⁺",
+              "why": "Phenoxide spreads its charge onto the ring, so it is steady. The steadier the base an acid makes, the more readily the acid gives up H⁺."
             },
             {
               "id": "ring",
@@ -2936,18 +2936,18 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A CH3 sits para to phenol's OH. Pick the stronger acid.",
+          "prompt": "A CH₃ sits para to phenol's OH. Pick the stronger acid.",
           "correctOptionId": "ph",
           "options": [
             {
               "id": "cre",
               "text": "4-Methylphenol",
-              "why": "CH3 pushes a little density into the ring, which piles charge back onto the phenoxide O. That makes this the weaker acid."
+              "why": "CH₃ pushes a little density into the ring, which piles charge back onto the phenoxide O. That makes this the weaker acid."
             },
             {
               "id": "eq",
               "text": "They are equally strong",
-              "why": "A CH3 is not a spectator. It pushes density in, and that changes the base."
+              "why": "A CH₃ is not a spectator. It pushes density in, and that changes the base."
             },
             {
               "id": "ph",
@@ -2957,7 +2957,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge. CH3 is a weak donor, so 4-methylphenol is a little weaker than phenol.",
+      "explanation": "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge. CH₃ is a weak donor, so 4-methylphenol is a little weaker than phenol.",
       "provenance": "scripts/u2_tools_pools.py: substituent class from RDKit: CH3 is ind_donor; the order matches OpenStax 17.2 Table 17.1. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3093,17 +3093,17 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A student says OCH3 donates, so any methoxyphenol is weaker than phenol. Find the slip.",
+          "prompt": "A student says OCH₃ donates, so any methoxyphenol is weaker than phenol. Find the slip.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "meta",
-              "text": "At meta OCH3 can only pull",
-              "why": "OCH3's pair reaches the carbons ortho and para to itself. At meta to the OH that misses the C-O carbon, so only its O pulling through the bonds is left."
+              "text": "At meta OCH₃ can only pull",
+              "why": "OCH₃'s pair reaches the carbons ortho and para to itself. At meta to the OH that misses the C-O carbon, so only its O pulling through the bonds is left."
             },
             {
               "id": "never",
-              "text": "OCH3 never donates",
+              "text": "OCH₃ never donates",
               "why": "It does donate at ortho and para. 4-Methoxyphenol is the weaker acid for that reason."
             },
             {
@@ -3114,7 +3114,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A common mix-up. OCH3 donates by resonance only at ortho and para. At meta its electronegative O just pulls, so 3-methoxyphenol (pKa 9.65) is a little more acidic than phenol (9.95), and 4-methoxyphenol (10.2) a little less.",
+      "explanation": "A common mix-up. OCH₃ donates by resonance only at ortho and para. At meta its electronegative O just pulls, so 3-methoxyphenol (pKa 9.65) is a little more acidic than phenol (9.95), and 4-methoxyphenol (10.2) a little less.",
       "provenance": "scripts/u2_tools_pools.py: ring path: OCH3 meta and para to the OH; order matches pKa Data Compiled by R. Williams (ACS Organic Division, updated 7 Apr 2022), page 9, Phenols (o, m, p table): 3-OMe 9.65, phenol 9.95, 4-OMe 10.2. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3139,12 +3139,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "3-Nitrophenol, the nitro is meta",
-              "why": "The resonance path from O never reaches meta. Here the NO2 can help only by induction, which is weaker."
+              "why": "The resonance path from O never reaches meta. Here the NO₂ can help only by induction, which is weaker."
             },
             {
               "id": "p",
               "text": "4-Nitrophenol, the nitro is para",
-              "why": "The phenoxide charge reaches the para carbon, where a para NO2 can take it onto its own O. Resonance helps on top of induction."
+              "why": "The phenoxide charge reaches the para carbon, where a para NO₂ can take it onto its own O. Resonance helps on top of induction."
             },
             {
               "id": "e",
@@ -3184,17 +3184,17 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "4-Methoxyphenol",
-              "why": "At para, OCH3's pair pushes charge back toward the phenoxide O. That makes it the weakest acid of the three."
+              "why": "At para, OCH₃'s pair pushes charge back toward the phenoxide O. That makes it the weakest acid of the three."
             },
             {
               "id": "m",
               "text": "3-Methoxyphenol",
-              "why": "At meta, OCH3 cannot push its pair onto the C-O carbon. Its O only pulls, which steadies the base a little."
+              "why": "At meta, OCH₃ cannot push its pair onto the C-O carbon. Its O only pulls, which steadies the base a little."
             }
           ]
         }
       },
-      "explanation": "Ask resonance or induction, then where. At para OCH3 donates by resonance and weakens the acid. At meta only induction acts, and O pulls, so 3-methoxyphenol is the strongest of the three: pKa 9.65, against phenol 9.95 and 4-methoxyphenol 10.2.",
+      "explanation": "Ask resonance or induction, then where. At para OCH₃ donates by resonance and weakens the acid. At meta only induction acts, and O pulls, so 3-methoxyphenol is the strongest of the three: pKa 9.65, against phenol 9.95 and 4-methoxyphenol 10.2.",
       "provenance": "scripts/u2_tools_pools.py: ring path: OCH3 meta or para to the OH; order matches pKa Data Compiled by R. Williams (ACS Organic Division, updated 7 Apr 2022), page 9, Phenols (o, m, p table): 3-OMe 9.65, phenol 9.95, 4-OMe 10.2. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3232,7 +3232,7 @@ export const U2T_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "4-Nitrophenol, phenol, 4-methylphenol, then 4-aminophenol.",
-        "why": "A withdrawer spreads the base's charge and strengthens the acid. A donor concentrates it and weakens the acid, and a resonance donor more than CH3.",
+        "why": "A withdrawer spreads the base's charge and strengthens the acid. A donor concentrates it and weakens the acid, and a resonance donor more than CH₃.",
         "lookAt": "Classify each group first: resonance withdrawer, none, weak donor, resonance donor."
       },
       "distractors": [
@@ -3262,8 +3262,8 @@ export const U2T_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "4-Methylphenol went in above phenol.",
-            "why": "CH3 is a donor. A donor concentrates the base's charge, so 4-methylphenol is the weaker acid.",
-            "lookAt": "Compare phenol with the CH3 one."
+            "why": "CH₃ is a donor. A donor concentrates the base's charge, so 4-methylphenol is the weaker acid.",
+            "lookAt": "Compare phenol with the CH₃ one."
           }
         }
       ],
@@ -3276,10 +3276,10 @@ export const U2T_POOLS: UnitPools = {
         "criterion": "acidity",
         "direction": "descending",
         "notes": {
-          "no2": "NO2 para to the O takes the charge onto its own O by resonance, and pulls as well.",
+          "no2": "NO₂ para to the O takes the charge onto its own O by resonance, and pulls as well.",
           "ph": "No group helps or hurts. The ring alone spreads the charge.",
-          "me": "CH3 pushes a little density in through the sigma bond, so the base is a bit less steady.",
-          "nh2": "NH2 pushes its lone pair into the ring by resonance, the strongest push here."
+          "me": "CH₃ pushes a little density in through the sigma bond, so the base is a bit less steady.",
+          "nh2": "NH₂ pushes its lone pair into the ring by resonance, the strongest push here."
         }
       },
       "trackEnds": {
@@ -4199,7 +4199,7 @@ export const U2T_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "4-Hydroxybenzaldehyde, phenol, 4-methylphenol, then 4-aminophenol.",
-        "why": "A withdrawer at para takes the base's charge and strengthens the acid. A donor piles charge back on and weakens it, a resonance donor more than CH3.",
+        "why": "A withdrawer at para takes the base's charge and strengthens the acid. A donor piles charge back on and weakens it, a resonance donor more than CH₃.",
         "lookAt": "Classify each group: resonance withdrawer, none, weak donor, resonance donor."
       },
       "distractors": [
@@ -4229,7 +4229,7 @@ export const U2T_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "4-Aminophenol went in above 4-methylphenol.",
-            "why": "NH2 donates a whole lone pair by resonance. CH3 only pushes a little through a sigma bond, so the amino phenol is the weaker acid.",
+            "why": "NH₂ donates a whole lone pair by resonance. CH₃ only pushes a little through a sigma bond, so the amino phenol is the weaker acid.",
             "lookAt": "Compare the two donors."
           }
         }
@@ -4245,8 +4245,8 @@ export const U2T_POOLS: UnitPools = {
         "notes": {
           "cho": "A CHO para to the O takes phenoxide's charge onto its own O by resonance.",
           "ph": "No group helps or hurts. The ring alone spreads the charge.",
-          "me": "CH3 pushes a little density in through the sigma bond, so the base is a bit less steady.",
-          "nh2": "NH2 pushes its lone pair into the ring by resonance, the strongest push of the four."
+          "me": "CH₃ pushes a little density in through the sigma bond, so the base is a bit less steady.",
+          "nh2": "NH₂ pushes its lone pair into the ring by resonance, the strongest push of the four."
         }
       },
       "trackEnds": {
@@ -4286,23 +4286,23 @@ export const U2T_POOLS: UnitPools = {
           "options": [
             {
               "id": "p",
-              "text": "Cl straight across from the NH2",
+              "text": "Cl straight across from the NH₂",
               "why": "Across the ring is para. That ring is p-chloroaniline, 4-chloroaniline."
             },
             {
               "id": "m",
-              "text": "Cl one carbon away from the NH2",
-              "why": "NH2 names the parent, aniline, so its carbon is C1. Meta is one carbon further round, C3."
+              "text": "Cl one carbon away from the NH₂",
+              "why": "NH₂ names the parent, aniline, so its carbon is C1. Meta is one carbon further round, C3."
             },
             {
               "id": "o",
-              "text": "Cl next to the NH2",
+              "text": "Cl next to the NH₂",
               "why": "Next door is ortho. That ring is o-chloroaniline, 2-chloroaniline."
             }
           ]
         }
       },
-      "explanation": "Aniline is the parent, so the NH2 carbon is C1. Meta means the two groups have one ring carbon between them, so Cl sits at C3.",
+      "explanation": "Aniline is the parent, so the NH₂ carbon is C1. Meta means the two groups have one ring carbon between them, so Cl sits at C3.",
       "provenance": "scripts/u2_tools_pools.py: OPSIN reads the name; the key is the drawn ring that matches it. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4336,8 +4336,8 @@ export const U2T_POOLS: UnitPools = {
             },
             {
               "id": "ch3",
-              "text": "Its CH3 pushes density into the ring",
-              "why": "The CH3 sits on the C=O carbon, not on the ring. The group's effect comes from the C=O."
+              "text": "Its CH₃ pushes density into the ring",
+              "why": "The CH₃ sits on the C=O carbon, not on the ring. The group's effect comes from the C=O."
             }
           ]
         }
@@ -4362,13 +4362,13 @@ export const U2T_POOLS: UnitPools = {
             2
           ],
           "prompt": "Phenol and cyclohexa-2,4-dien-1-ol each have an O-H on a six ring. Pick the stronger acid.",
-          "brief": "Take H+ off each O-H. Where can each base put its charge.",
+          "brief": "Take H⁺ off each O-H. Where can each base put its charge.",
           "correctOptionId": "ph",
           "options": [
             {
               "id": "di",
               "text": "The dienol, its ring has two C=C",
-              "why": "The two C=C cannot help. The O sits on an sp3 carbon, so the base's charge has no path into them."
+              "why": "The two C=C cannot help. The O sits on an sp³ carbon, so the base's charge has no path into them."
             },
             {
               "id": "ph",
@@ -4383,7 +4383,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Argue on the base. Phenoxide's O sits on an aromatic ring and resonance spreads its charge round it. The dienol's O sits on an sp3 carbon, which breaks the path, so its alkoxide holds the charge on O alone.",
+      "explanation": "Argue on the base. Phenoxide's O sits on an aromatic ring and resonance spreads its charge round it. The dienol's O sits on an sp³ carbon, which breaks the path, so its alkoxide holds the charge on O alone.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: phenoxide's charge reaches 3 ring carbons, the dienolate's 0; the course pKa table classes them phenol and alcohol. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4481,14 +4481,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pyridine, 3-methoxypyridine and 4-methoxypyridine take H+ on N. Pick the strongest base.",
+          "prompt": "Pyridine, 3-methoxypyridine and 4-methoxypyridine take H⁺ on N. Pick the strongest base.",
           "brief": "Ask where the OCH₃ pair can push charge. Does it reach the N.",
           "correctOptionId": "m4",
           "options": [
             {
               "id": "m3",
               "text": "3-Methoxypyridine",
-              "why": "At this position OCH3's pair cannot reach the N, so only its O pulls. That N is a slightly weaker base than pyridine's."
+              "why": "At this position OCH₃'s pair cannot reach the N, so only its O pulls. That N is a slightly weaker base than pyridine's."
             },
             {
               "id": "py",
@@ -4498,7 +4498,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "m4",
               "text": "4-Methoxypyridine",
-              "why": "OCH3 sits straight across from the N. Its pair can push charge onto the N by resonance, so the N holds H+ best."
+              "why": "OCH₃ sits straight across from the N. Its pair can push charge onto the N by resonance, so the N holds H⁺ best."
             }
           ]
         }
@@ -4696,8 +4696,8 @@ export const U2T_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "OH on the ring makes phenol, and its carbon is C1. Cl goes next door at C2 and NO2 straight across at C4.",
-          "lookAt": "Put the OH on one ring carbon. Put Cl on the carbon beside it, and NO2 on the carbon across from the OH."
+          "why": "OH on the ring makes phenol, and its carbon is C1. Cl goes next door at C2 and NO₂ straight across at C4.",
+          "lookAt": "Put the OH on one ring carbon. Put Cl on the carbon beside it, and NO₂ on the carbon across from the OH."
         }
       },
       "explanation": "With three groups on the ring, numbers replace ortho, meta and para. The parent group is C1, and the others take the lowest numbers.",
@@ -4776,7 +4776,7 @@ export const U2T_QUIZ_A: readonly PoolEntry[] = [
           "u2-induction"
         ],
         "prompt": "Rank these acids, strongest first.",
-        "brief": "Draw each base. The charge sits on the same CO2 minus each time, so look at where the Cl is.",
+        "brief": "Draw each base. The charge sits on the same CO₂ minus each time, so look at where the Cl is.",
         "criterion": "acidity",
         "direction": "descending",
         "notes": {
@@ -4857,29 +4857,29 @@ export const U2T_QUIZ_A: readonly PoolEntry[] = [
           "levels": [
             2
           ],
-          "prompt": "Propene and propane each have a CH3. Pick the CH3 whose H comes off more easily.",
-          "brief": "Take the H off each CH3 and ask where the base's charge can go.",
+          "prompt": "Propene and propane each have a CH₃. Pick the CH₃ whose H comes off more easily.",
+          "brief": "Take the H off each CH₃ and ask where the base's charge can go.",
           "correctOptionId": "ene",
           "options": [
             {
               "id": "same",
-              "text": "They are alike, both are sp3 CH3",
-              "why": "The CH3 carbons match, but the bases they leave do not. Judge the base."
+              "text": "They are alike, both are sp³ CH₃",
+              "why": "The CH₃ carbons match, but the bases they leave do not. Judge the base."
             },
             {
               "id": "ene",
-              "text": "Propene's CH3",
+              "text": "Propene's CH₃",
               "why": "Its base is the allyl anion from Unit 1. The charge spreads over 2 carbons through the C=C, so that base is steadier."
             },
             {
               "id": "ane",
-              "text": "Propane's CH3",
+              "text": "Propane's CH₃",
               "why": "Its base keeps the charge on 1 carbon, with no pi bond next door to share it."
             }
           ]
         }
       },
-      "explanation": "Argue on the base, as in the induction lesson. Taking H+ from propene's CH3 leaves the allyl anion, whose charge resonance spreads over 2 carbons, the Unit 1 allylic picture. Propane's base holds its charge on one carbon. The steadier base belongs to the stronger acid.",
+      "explanation": "Argue on the base, as in the induction lesson. Taking H⁺ from propene's CH₃ leaves the allyl anion, whose charge resonance spreads over 2 carbons, the Unit 1 allylic picture. Propane's base holds its charge on one carbon. The steadier base belongs to the stronger acid.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: the allyl anion carries the charge on 2 carbons, the propyl anion on 1. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4913,8 +4913,8 @@ export const U2T_QUIZ_A: readonly PoolEntry[] = [
             },
             {
               "id": "give",
-              "text": "CF3 pushes electrons onto the O",
-              "why": "F is more electronegative than carbon, so CF3 pulls electrons away. A push would make the base less steady."
+              "text": "CF₃ pushes electrons onto the O",
+              "why": "F is more electronegative than carbon, so CF₃ pulls electrons away. A push would make the base less steady."
             }
           ]
         }

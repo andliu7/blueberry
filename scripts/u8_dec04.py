@@ -169,7 +169,7 @@ def route_step(s: str, rid: str) -> tuple[list[str], str | None]:
         if grig or not has(s, ALKYL_BR):
             return [], "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
         if not has(s, PRIMARY_BR):
-            return [], "Cyanide swaps by SN2, which in this unit needs a primary halide. This C-Br carbon is not primary."
+            return [], "Cyanide swaps by SN2, which is cleanest on a primary C-Br. This C-Br carbon is more crowded, so E2 competes and some of it becomes an alkene. Look for a route that avoids SN2."
         return [g.canon(g.sn2(s, "[*]C#N")[0])], None
     if rid == "cuprate":
         if cls != "acyl chloride":
@@ -273,7 +273,7 @@ def routes() -> None:
           "Count the carbons at each end. Then look at what kind of carbon holds the Br.",
           ("BrC1CCCC1", "bromocyclopentane"), ("OC(=O)C1CCCC1", "cyclopentanecarboxylic acid"),
           3, ["mg", "co2", "h3o"],
-          "Mg turns the C-Br into a Grignard. CO₂ adds the sixth carbon and leaves the carboxylate. H₃O⁺, its own step, protonates it to the acid. Cyanide would need SN2 on a secondary carbon, which this unit does not use.",
+          "Mg turns the C-Br into a Grignard. CO₂ adds the sixth carbon and leaves the carboxylate. H₃O⁺, its own step, protonates it to the acid. NaCN is the weaker plan here. Cyanide is also a base, so on a secondary C-Br some of the bromide loses HBr and becomes an alkene (E2) instead of the nitrile.",
           pv("every step run through the Grignard, carbonation and workup steps; NaCN refused on a secondary halide"), 2, g.SYN)
     route(node, "u8-syn-route-ester",
           "Make methyl butanoate from 1-bromopropane in three steps. Pick each step's reagents.",

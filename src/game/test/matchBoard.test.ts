@@ -351,7 +351,7 @@ describe("what the board says", () => {
   it("uses the authored decoy explanation when the student lands on a decoy", () => {
     const message = messageForMiss(SPEC_L2, promptIdFor("osmium"), targetIdFor("halohydrin"), 0);
     expect(message.tone).toBe("rejected");
-    expect(message.detail).toContain("Br2 in water");
+    expect(message.detail).toContain("Br₂ in water");
   });
 
   it("does not hand over the answer on a first miss", () => {

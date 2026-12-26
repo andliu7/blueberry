@@ -33,6 +33,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from formula_text import pretty
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
@@ -223,4 +224,4 @@ def run(build, out_name: str, head: str) -> int:
 def _body(examples: dict) -> str:
     """The examples as Unit 1's render writes them: JSON, every one a draft."""
     body = {k: {**v, "placeholder": True} for k, v in examples.items()}
-    return json.dumps(body, indent=2, ensure_ascii=False) + ";\n"
+    return json.dumps(pretty(body), indent=2, ensure_ascii=False) + ";\n"

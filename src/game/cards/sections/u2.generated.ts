@@ -144,9 +144,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-huckel:idea:u2-huckel-meet-gate+",
     "lesson": "u2-huckel",
     "kind": "idea",
-    "front": "One sp3 carbon breaks the loop, so ____",
+    "front": "One sp³ carbon breaks the loop, so ____",
     "back": "the ring is nonaromatic.",
-    "why": "One sp3 carbon breaks the loop, so the ring is nonaromatic."
+    "why": "One sp³ carbon breaks the loop, so the ring is nonaromatic."
   },
   {
     "id": "sec:u2-huckel:idea:u2-huckel-n-cot",
@@ -185,7 +185,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps ____. The pair joins the loop. Add it to the 4 electrons from the C=C bonds and you have 6, so n = 1 and the anion is aromatic.",
     "back": "a lone pair in a p orbital",
-    "why": "Remove H+ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic."
+    "why": "Remove H⁺ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic."
   },
   {
     "id": "sec:u2-charged:idea:u2-chg-meet-cation",
@@ -240,8 +240,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-annulene",
     "kind": "slip",
     "front": "Spot the slip: Counting π electrons before checking every ring atom.",
-    "back": "Check every ring atom first. If one is an sp3 CH₂, then the ring is already nonaromatic and there is nothing left to count.",
-    "why": "One sp3 CH2 is enough to make the ring nonaromatic before you ever reach the count."
+    "back": "Check every ring atom first. If one is an sp³ CH₂, then the ring is already nonaromatic and there is nothing left to count.",
+    "why": "One sp³ CH₂ is enough to make the ring nonaromatic before you ever reach the count."
   },
   {
     "id": "sec:u2-annulene:slip:u2-ann-cot-why",
@@ -297,7 +297,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Counting pyridine's lone pair in the ring.",
     "back": "Its N is already in a C=N bond, and that bond uses the p orbital. So the pair sits in the plane, outside the count.",
-    "why": "Pyridine's N is in a C=N bond, so its pair sits in an sp2 orbital in the plane."
+    "why": "Pyridine's N is in a C=N bond, so its pair sits in an sp² orbital in the plane."
   },
   {
     "id": "sec:u2-hetero:slip:u2-het-furan-pairs",
@@ -335,7 +335,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-ewg-edg:idea:u2t-ewg-meet-anisole",
     "lesson": "u2-ewg-edg",
     "kind": "idea",
-    "front": "A lone pair next to a ring can ____. Put OH, OR or NR2 on a ring and you get exactly that.",
+    "front": "A lone pair next to a ring can ____. Put OH, OR or NR₂ on a ring and you get exactly that.",
     "back": "donate into it by resonance",
     "why": "A lone pair next to a ring can donate into it by resonance."
   },
@@ -343,9 +343,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-ewg-edg:idea:u2t-ewg-cf3",
     "lesson": "u2-ewg-edg",
     "kind": "idea",
-    "front": "A group on an sp3 carbon cannot reach the pi system, so ____",
+    "front": "A group on an sp³ carbon cannot reach the pi system, so ____",
     "back": "it works by induction alone.",
-    "why": "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone."
+    "why": "A group on an sp³ carbon cannot reach the pi system, so it works by induction alone."
   },
   {
     "id": "sec:u2-nomen:idea:u2-nom-res-donor",
@@ -353,7 +353,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "A donor like OCH₃ or OH pushes a lone pair into the ring. Follow the arrows and the negative charge lands on the ____ carbons.",
     "back": "ortho and para",
-    "why": "A donor like OCH3 or OH puts negative charge on the ortho and para carbons."
+    "why": "A donor like OCH₃ or OH puts negative charge on the ortho and para carbons."
   },
   {
     "id": "sec:u2-nomen:idea:u2-nom-res-wd",
@@ -361,7 +361,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "An acceptor like NO₂ puts positive charge on the ortho and para carbons and leaves them electron poor. The charge skips the carbons in between. ____ is left as the least poor position.",
     "back": "Meta",
-    "why": "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position."
+    "why": "An acceptor like NO₂ makes the ortho and para carbons electron poor. Meta is left as the least poor position."
   },
   {
     "id": "sec:u2-nomen:idea:u2-nom-eas-halogen",
@@ -399,9 +399,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-nomen:idea:u2-nom-benzyl",
     "lesson": "u2-nomen",
     "kind": "idea",
-    "front": "Phenyl is the ring as a branch, C6H5. ____ is the ring plus one CH2.",
+    "front": "Phenyl is the ring as a branch, C₆H₅. ____ is the ring plus one CH₂.",
     "back": "Benzyl",
-    "why": "Phenyl is the ring itself as a branch, C6H5. Benzyl is the ring plus one CH2, C6H5CH2."
+    "why": "Phenyl is the ring itself as a branch, C₆H₅. Benzyl is the ring plus one CH₂, C₆H₅CH₂."
   },
   {
     "id": "sec:u2-nomen:idea:u2-nom-benzoic-subs",
@@ -432,7 +432,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Naming 4-nitroaniline as an aminonitrobenzene.",
-    "back": "NH2 outranks NO2, so aniline is the parent.",
+    "back": "NH₂ outranks NO₂, so aniline is the parent.",
     "why": "The amine outranks nitro, so it is the parent"
   },
   {

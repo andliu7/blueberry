@@ -1443,7 +1443,7 @@ export const U12_POOLS: UnitPools = {
             {
               "id": "d15",
               "text": "Diene A",
-              "why": "C=C, two sp3 carbons, then C=C: the 1,5 pattern a Cope needs."
+              "why": "C=C, two sp³ carbons, then C=C: the 1,5 pattern a Cope needs."
             },
             {
               "id": "d14",
@@ -1458,7 +1458,7 @@ export const U12_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A Cope needs a 1,5-diene: two C=C with exactly two sp3 carbons between them.",
+      "explanation": "A Cope needs a 1,5-diene: two C=C with exactly two sp³ carbons between them.",
       "provenance": "scripts/u12_pools.py: rule S33 tried on each option. OpenStax Organic Chemistry section 30.8 (CC BY-NC-SA), read on 10 Dec 2026 to check the rule this item states; no wording copied. Rests on an authored convention: a [3,3] shift breaks the 3-4 sigma bond, joins C1 to C6 and moves both pi bonds (OpenStax 30.8).",
       "placeholder": true
     },
@@ -1723,7 +1723,7 @@ export const U12_POOLS: UnitPools = {
             {
               "id": "dienone",
               "text": "Structure A",
-              "why": "The shift itself leaves C=O and an sp3 ring carbon holding H and the allyl."
+              "why": "The shift itself leaves C=O and an sp³ ring carbon holding H and the allyl."
             },
             {
               "id": "phenol",
@@ -7070,7 +7070,7 @@ export const U12_VISUALS: Readonly<Record<string, McqVisual>> = {
     "large": true,
     "steps": [
       {
-        "text": "Start at C5, the sp3 carbon with an H and the methyl. Count along the ring: C5, C1=C2, C3=C4."
+        "text": "Start at C5, the sp³ carbon with an H and the methyl. Count along the ring: C5, C1=C2, C3=C4."
       },
       {
         "text": "The H leaves C5 and lands on C4, the fifth atom. In a five ring C4 sits next to C5."

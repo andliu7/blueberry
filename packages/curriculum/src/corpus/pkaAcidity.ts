@@ -91,12 +91,12 @@ export const PKA_PROBLEMS: readonly Problem[] = Object.freeze([
           whatHappened:
             "This is the ordinary alcohol value at about 16, which belongs to Hc rather than to Hb.",
           why:
-            "An O-H attached to a benzene ring and an O-H attached to an sp3 carbon are five orders " +
+            "An O-H attached to a benzene ring and an O-H attached to an sp³ carbon are five orders " +
             "of magnitude apart, and the whole gap is the ring. The phenoxide oxygen's lone pair " +
             "conjugates into the pi system, so the charge is delocalised in a way an alkoxide's " +
             "never is.",
           lookAt:
-            "Check what the oxygen is attached to before reaching for a value. Attached to sp3 " +
+            "Check what the oxygen is attached to before reaching for a value. Attached to sp³ " +
             "carbon it is about 16, attached to an aromatic ring it is about 10.",
         },
       },
@@ -314,7 +314,7 @@ export const PKA_PROBLEMS: readonly Problem[] = Object.freeze([
           whatHappened:
             "This picks the vinyl anion, whose conjugate acid, a vinylic C-H, sits at about 40.",
           why:
-            "An sp2 carbanion is more stable than an sp3 one, which is why it lands at 40 rather " +
+            "An sp² carbanion is more stable than an sp³ one, which is why it lands at 40 rather " +
             "than 50, and it is still twenty rungs above the ceiling. More stable than the worst " +
             "case is not the same test as at or below 20.",
           lookAt:

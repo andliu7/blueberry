@@ -262,8 +262,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u12-cope",
     "kind": "idea",
     "front": "A Cope needs ____ between its two C=C.",
-    "back": "exactly two sp3 carbons",
-    "why": "A Cope needs a 1,5-diene: two C=C with exactly two sp3 carbons between them."
+    "back": "exactly two sp³ carbons",
+    "why": "A Cope needs a 1,5-diene: two C=C with exactly two sp³ carbons between them."
   },
   {
     "id": "sec:u12-cope:idea:u12-cope-dimethyl",

@@ -173,9 +173,9 @@ const STAGES: readonly GuideStage[] = [
             quote: "The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons.",
           },
           {
-            text: "One sp3 carbon breaks the loop, so the ring is nonaromatic.",
+            text: "One sp³ carbon breaks the loop, so the ring is nonaromatic.",
             source: "u2-huckel-meet-gate",
-            quote: "One sp3 carbon breaks the loop, so the ring is nonaromatic.",
+            quote: "One sp³ carbon breaks the loop, so the ring is nonaromatic.",
           },
           {
             text: "Flat, with 4n π electrons? That ring is antiaromatic, and it ends up worse off than an open chain.",
@@ -194,7 +194,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Each corner is one pi level, and corners at the same height are a matched (degenerate) pair.",
           },
         ],
-        example: { source: "u2-huckel-meet-gate", quote: "One sp3 carbon breaks the loop" },
+        example: { source: "u2-huckel-meet-gate", quote: "One sp³ carbon breaks the loop" },
       },
       {
         node: "u2-charged",
@@ -203,7 +203,7 @@ const STAGES: readonly GuideStage[] = [
             text: "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps a lone pair in a p orbital. The pair joins the loop. Add it to the 4 electrons from the C=C bonds and you have 6, so n = 1 and the anion is aromatic.",
             mark: "a lone pair in a p orbital",
             source: "u2-chg-meet-anion",
-            quote: "Remove H+ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic.",
+            quote: "Remove H⁺ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic.",
           },
           {
             text: "Tropylium can be aromatic with one carbon's p orbital empty. That orbital counts 0 electrons, but it is still a p orbital, so the loop stays unbroken.",
@@ -217,7 +217,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Judge an acid by its conjugate base. The more stable the base, the stronger the acid.",
           },
         ],
-        example: { source: "u2-chg-meet-anion", quote: "Remove H+ and that carbon keeps a lone pair in a p orbital" },
+        example: { source: "u2-chg-meet-anion", quote: "Remove H⁺ and that carbon keeps a lone pair in a p orbital" },
       },
       {
         node: "u2-annulene",
@@ -302,9 +302,9 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Counting π electrons before checking every ring atom.",
-        fix: "Check every ring atom first. If one is an sp3 CH₂, then the ring is already nonaromatic and there is nothing left to count.",
+        fix: "Check every ring atom first. If one is an sp³ CH₂, then the ring is already nonaromatic and there is nothing left to count.",
         source: "u2-ann-cpd-gate",
-        quote: "One sp3 CH2 is enough to make the ring nonaromatic before you ever reach the count.",
+        quote: "One sp³ CH₂ is enough to make the ring nonaromatic before you ever reach the count.",
       },
       {
         mistake: "Calling cyclooctatetraene antiaromatic.",
@@ -328,7 +328,7 @@ const STAGES: readonly GuideStage[] = [
         mistake: "Counting pyridine's lone pair in the ring.",
         fix: "Its N is already in a C=N bond, and that bond uses the p orbital. So the pair sits in the plane, outside the count.",
         source: "u2-het-pyridine-pair",
-        quote: "Pyridine's N is in a C=N bond, so its pair sits in an sp2 orbital in the plane.",
+        quote: "Pyridine's N is in a C=N bond, so its pair sits in an sp² orbital in the plane.",
       },
       {
         mistake: "Counting both of furan's oxygen pairs.",
@@ -389,7 +389,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u2-ewg-edg",
         ideas: [
           {
-            text: "A lone pair next to a ring can donate into it by resonance. Put OH, OR or NR2 on a ring and you get exactly that.",
+            text: "A lone pair next to a ring can donate into it by resonance. Put OH, OR or NR₂ on a ring and you get exactly that.",
             mark: "donate into it by resonance",
             source: "u2t-ewg-meet-anisole",
             quote: "A lone pair next to a ring can donate into it by resonance.",
@@ -400,9 +400,9 @@ const STAGES: readonly GuideStage[] = [
             quote: "A group that pulls through the pi system withdraws by resonance",
           },
           {
-            text: "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone.",
+            text: "A group on an sp³ carbon cannot reach the pi system, so it works by induction alone.",
             source: "u2t-ewg-cf3",
-            quote: "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone.",
+            quote: "A group on an sp³ carbon cannot reach the pi system, so it works by induction alone.",
           },
           {
             text: "An electrophile is after electrons. Hand it a richer ring, as a donor does, and the reaction speeds up. A withdrawer lowers the density and slows it.",
@@ -419,13 +419,13 @@ const STAGES: readonly GuideStage[] = [
             text: "A donor like OCH₃ or OH pushes a lone pair into the ring. Follow the arrows and the negative charge lands on the ortho and para carbons.",
             mark: "ortho and para",
             source: "u2-nom-res-donor",
-            quote: "A donor like OCH3 or OH puts negative charge on the ortho and para carbons.",
+            quote: "A donor like OCH₃ or OH puts negative charge on the ortho and para carbons.",
           },
           {
             text: "An acceptor like NO₂ puts positive charge on the ortho and para carbons and leaves them electron poor. The charge skips the carbons in between. Meta is left as the least poor position.",
             mark: "Meta",
             source: "u2-nom-res-wd",
-            quote: "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position.",
+            quote: "An acceptor like NO₂ makes the ortho and para carbons electron poor. Meta is left as the least poor position.",
           },
           {
             text: "Halogens are the exception. They slow the ring (deactivating), yet their lone pairs share into the ring, and that still sends attack ortho and para.",
@@ -452,10 +452,10 @@ const STAGES: readonly GuideStage[] = [
             quote: "Use o, m or p only when two groups are on the ring. With three or more, give each group a number.",
           },
           {
-            text: "Phenyl is the ring as a branch, C6H5. Benzyl is the ring plus one CH2.",
+            text: "Phenyl is the ring as a branch, C₆H₅. Benzyl is the ring plus one CH₂.",
             mark: "Benzyl",
             source: "u2-nom-benzyl",
-            quote: "Phenyl is the ring itself as a branch, C6H5. Benzyl is the ring plus one CH2, C6H5CH2.",
+            quote: "Phenyl is the ring itself as a branch, C₆H₅. Benzyl is the ring plus one CH₂, C₆H₅CH₂.",
           },
           {
             text: "The principal group (COOH, OH, NH₂) takes C1. Nitro and halogens are only prefixes.",
@@ -466,7 +466,7 @@ const STAGES: readonly GuideStage[] = [
           {
             text: "Phenol is benzene with OH, aniline with NH₂, anisole with OCH₃.",
             source: "u2-nom-phenol",
-            quote: "Phenol is benzene with OH, aniline with NH2, anisole with OCH3.",
+            quote: "Phenol is benzene with OH, aniline with NH₂, anisole with OCH₃.",
           },
         ],
         example: { source: "u2-nom-meta", quote: "Count the ring bonds between the two groups. One is ortho, two is meta, three is para." },
@@ -509,7 +509,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Naming 4-nitroaniline as an aminonitrobenzene.",
-        fix: "NH2 outranks NO2, so aniline is the parent.",
+        fix: "NH₂ outranks NO₂, so aniline is the parent.",
         source: "u2-nom-nitroaniline",
         quote: "The amine outranks nitro, so it is the parent",
       },

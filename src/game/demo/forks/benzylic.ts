@@ -345,7 +345,7 @@ const DEHYDRATION_FORK: StepFork = {
       fromHints: DEHYDRATION_E1_FROM,
       toHints: DEHYDRATION_E1_TO,
       favoured: true,
-      why: "Heat and a non-nucleophilic acid: the bases present are weak ones, water or HSO4-; water takes the CH2 hydrogen, and the trisubstituted alkene is the Zaitsev product the key draws.",
+      why: "Heat and a non-nucleophilic acid: the bases present are weak ones, water or HSO₄⁻; water takes the CH₂ hydrogen, and the trisubstituted alkene is the Zaitsev product the key draws.",
     },
     {
       id: "route-recapture",
@@ -531,7 +531,7 @@ const HCL_FORK: StepFork = {
 export const BENZYLIC_SEQUENCES: readonly TrainerSequence[] = [
   {
     id: "seq-benzylic-dehydration",
-    title: "2-Phenylbutan-2-ol, H2SO4 and heat · 3 steps",
+    title: "2-Phenylbutan-2-ol, H₂SO₄ and heat · 3 steps",
     brief: "Protonate the OH, lose water, then decide what the cation does under heat and acid.",
     successLine: "E1 whole: the OH leaves only once it is water, the tertiary benzylic cation is flat and stable, and water takes the CH2 hydrogen to give the trisubstituted (E) alkene. Same cation as the HCl problem, other exit.",
     steps: [

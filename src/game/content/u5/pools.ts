@@ -6529,7 +6529,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "2-Methylbut-2-en-1-ol",
-              "why": "Losing an H+ from the cation's other side gives this alkene. Here the O on the next carbon pushes in instead, which gives the C=O."
+              "why": "Losing an H⁺ from the cation's other side gives this alkene. Here the O on the next carbon pushes in instead, which gives the C=O."
             },
             {
               "id": "ket",
@@ -6539,7 +6539,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Worked example. Step 1: acid protonates an OH, and the one on the 3° carbon leaves as water, giving a 3° cation. Step 2: the carbon next door carries only H atoms and its OH, so an H moves over with its pair. Step 3: the + now sits on the carbon with the OH, and the O's lone pair makes a C=O. Step 4: H+ comes off the O. That carbon keeps one H, so the product is 2-methylbutanal.",
+      "explanation": "Worked example. Step 1: acid protonates an OH, and the one on the 3° carbon leaves as water, giving a 3° cation. Step 2: the carbon next door carries only H atoms and its OH, so an H moves over with its pair. Step 3: the + now sits on the carbon with the OH, and the O's lone pair makes a C=O. Step 4: H⁺ comes off the O. That carbon keeps one H, so the product is 2-methylbutanal.",
       "provenance": "scripts/u5_pools.py: Rule R: the OH on the carbon with more carbon neighbours leaves; only H can move from the next carbon, so no migratory aptitude is needed (the plan's own species needs one, plan ASK). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },

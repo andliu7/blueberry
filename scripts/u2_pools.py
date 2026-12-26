@@ -96,6 +96,7 @@ import math
 import sys
 from pathlib import Path
 
+from formula_text import pretty
 from rdkit import Chem, RDLogger
 from rdkit.Chem import rdDepictor
 
@@ -4019,7 +4020,7 @@ function match(spec: { readonly beat: MatchBeat; readonly explanation: string; r
 
 
 def ts(value) -> str:
-    return json.dumps(value, ensure_ascii=False, indent=2)
+    return json.dumps(pretty(value), ensure_ascii=False, indent=2)
 
 
 def emit() -> str:
