@@ -151,6 +151,11 @@ function endOfAnim(tl: Timeline, i: number): number {
   return seg === undefined ? 0 : seg.start + preOf(seg) + seg.anim;
 }
 
+/** The moment step k (counted from 1) has finished; 0 is the very start. */
+export function endOfStep(tl: Timeline, k: number): number {
+  return k <= 0 ? 0 : endOfAnim(tl, Math.min(k, tl.segments.length) - 1);
+}
+
 export function togglePlay(tl: Timeline, s: PlayerState): PlayerState {
   if (s.playing) return { ...s, playing: false, stopAt: null };
   // At the end, Play starts over.

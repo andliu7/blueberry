@@ -22,6 +22,7 @@
  */
 
 import { plural } from "@/lib/helpers";
+import { WATCH_INDEX } from "./watchIndex.generated";
 
 /** The same vocabulary the pathway derives; see MapNodeState in pathwayState.ts. */
 export type SheetNodeState = "done" | "current" | "open" | "review" | "locked";
@@ -163,6 +164,12 @@ export interface NodeSheetModel {
    */
   readonly offersChallenge: boolean;
   readonly challenge: CardReadout;
+  /**
+   * The lesson's reaction to watch, or null when there is none, and then no card is drawn. Open on a locked lesson
+   * too: watching is reference, and earns nothing. `push` is the sandbox mechanism whose arrows a student can draw,
+   * or null when the sandbox does not have this reaction.
+   */
+  readonly watch: { readonly steps: string; readonly push: string | null } | null;
   /** The dialog's accessible name. */
   readonly label: string;
   /** The hamburger's accessible name. */
@@ -250,6 +257,7 @@ export function nodeSheetModel(node: SheetNode): NodeSheetModel {
         ? "Clear this side quest first to open Challenge."
         : "Clear this lesson first to open Challenge.";
 
+  const reaction = WATCH_INDEX[node.id];
   const filled = difficultyFor(node);
   const stakes = node.checkpoint === undefined ? null : checkpointStakes(node.checkpoint);
 
@@ -284,6 +292,7 @@ export function nodeSheetModel(node: SheetNode): NodeSheetModel {
     practice: { enabled: practiceEnabled, note: practiceNote },
     offersChallenge: hasChallenge,
     challenge: { enabled: challengeEnabled, note: challengeNote },
+    watch: reaction === undefined ? null : { steps: plural(reaction.steps, "step", "steps"), push: reaction.push ?? null },
     label: `${node.title}. ${KIND_LABEL[node.kind]}.`,
     guidebookLabel: `Open the guidebook for ${node.title}`,
   };

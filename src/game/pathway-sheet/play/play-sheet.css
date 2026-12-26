@@ -1,0 +1,110 @@
+/* The play sheet over the Path. The player's own look is mechanism.css; this is the sheet round it, the row of keys
+   above it, and the strip of stills. Colours come from theme.css tokens. */
+
+/* A dialog has its own size, border and padding from the browser. This one fills the screen. */
+dialog.rlp {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+dialog.rlp:focus {
+  outline: none;
+}
+
+.rlp-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rlp-go {
+  width: 48px;
+  padding: 0;
+}
+.rlp-bar__stills {
+  margin-left: auto;
+}
+.rlp-pick[aria-pressed="true"] {
+  border-color: var(--rxw-mp-fam);
+  box-shadow: inset 0 0 0 1px var(--rxw-mp-fam);
+  color: var(--bb-foreground);
+}
+
+.rlp-line {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.rlp-line--quiet {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--bb-muted-foreground);
+}
+
+.rlp-strip {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 12px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+}
+.rlp-strip__item {
+  flex: none;
+  display: flex;
+  scroll-snap-align: start;
+}
+.rlp-still {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 2px solid var(--bb-border);
+  border-radius: 20px;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  text-align: left;
+  cursor: pointer;
+}
+.rlp-still:active {
+  transform: translateY(2px);
+}
+.rlp-still:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .rlp-still:hover {
+    border-color: var(--bb-primary-ink);
+  }
+}
+.rlp-still__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rlp-still__title,
+.rlp-still__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.rlp-still__name {
+  color: var(--bb-primary-ink);
+}
+.rlp-still__when {
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+@media (min-width: 48rem) {
+  .rlp-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

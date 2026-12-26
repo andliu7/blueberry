@@ -11,7 +11,7 @@
 import { Suspense, lazy, useSyncExternalStore } from "react";
 import { bloomChestOn } from "../app/flags";
 import { useProgress, useReducedMotion } from "../app/hooks";
-import type { Route } from "../app/routes";
+import { hashParam, PATH_NODE_PARAM, type Route } from "../app/routes";
 import { chestFlow, finishPlay, offersShowOn } from "./chestFlow";
 
 const ChestSheet = lazy(() => import("./ChestSheet"));
@@ -40,6 +40,8 @@ export function ChestHost({ route }: { readonly route: Route }) {
     );
   }
   if (offered.length === 0 || !offersShowOn(route)) return null;
+  // A link to one lesson opens that lesson's sheet. The offer waits for the next visit, and the chests stay in Me.
+  if (hashParam(PATH_NODE_PARAM) !== null) return null;
   return (
     <Suspense fallback={null}>
       <ChestSheet chests={offered} reducedMotion={reducedMotion} />

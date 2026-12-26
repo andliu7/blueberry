@@ -53,6 +53,7 @@ import { nodeSheetModel, type SheetNode } from "./nodeSheetModel";
 import "./pathway-sheet.css";
 import { closeOnBackdrop } from "../app/ui/dismiss";
 import { pressClassName } from "../app/ui/Press";
+import { hrefForSandbox } from "../app/routes";
 import { browserStorage, nodeOfHref, savedCount } from "../resume/lessonSave";
 import "../resume/resume.css";
 import { plural } from "@/lib/helpers";
@@ -136,6 +137,15 @@ function ChevronGlyph() {
   );
 }
 
+/** The play mark on Watch it, the same triangle as the player's own Play key. */
+function PlayGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+      <path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /**
  * The difficulty row: one accessible label, never four unnamed dots, and now
  * never four UNLABELLED ones either.
@@ -186,10 +196,12 @@ export interface NodeSheetProps {
   readonly onChallenge: (node: SheetNode) => void;
   /** The guidebook key. The integrator routes this to the Guidebook page. */
   readonly onGuidebook: (node: SheetNode) => void;
+  /** Watch it: opens the lesson's reaction in the player. Left out, the reaction card is not drawn. */
+  readonly onWatch?: (node: SheetNode) => void;
   readonly reducedMotion: boolean;
 }
 
-export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, reducedMotion }: NodeSheetProps) {
+export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, onWatch, reducedMotion }: NodeSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const model = node === null ? null : nodeSheetModel(node);
   // A lesson left half done: how many questions its bookmark holds (resume/lessonSave.ts), or null.
@@ -261,6 +273,28 @@ export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, re
                 </span>
               </button>
             </header>
+
+            {/* THE REACTION (documentation/designs/reaction-lessons.md, 3.1): watch it, or draw its arrows in the
+                sandbox. Absent when the lesson has no reaction to play, never greyed out. Open on a locked lesson. */}
+            {model.watch === null || onWatch === undefined ? null : (
+              <section className="ns-card ns-card--reaction" aria-label="The reaction">
+                <div className="ns-card__row">
+                  <h3 className="bb-h3">The reaction</h3>
+                  <span className="ns-reaction__steps text-scale-sm">{model.watch.steps}</span>
+                </div>
+                <div className="ns-reaction__keys">
+                  <button type="button" className={pressClassName({ variant: "secondary" })} aria-haspopup="dialog" {...pressHandlers(() => onWatch(node))}>
+                    <PlayGlyph />
+                    Watch it
+                  </button>
+                  {model.watch.push === null ? null : (
+                    <a className={pressClassName({ variant: "secondary" })} href={hrefForSandbox("mechanism", model.watch.push)}>
+                      Push the arrows
+                    </a>
+                  )}
+                </div>
+              </section>
+            )}
 
             {/* EXACTLY TWO ROWS, as the reference draws it: heading plus pips,
                 then START. The node's blurb used to sit between them and made

@@ -480,6 +480,20 @@
   white-space: nowrap;
 }
 
+/* On a phone the title keeps its own row beside the close button, and the two buttons share the row under it. */
+@media (max-width: 720px) {
+  .mch-player .rxw-mp-head {
+    flex-wrap: wrap;
+  }
+  .mch-player .rxw-mp-head__text {
+    flex-basis: calc(100% - 54px);
+  }
+  .mch-player__next {
+    order: 1;
+    flex: 1;
+  }
+}
+
 /* The N of SN1, SN2: a real subscript, small and low, not the Unicode glyph the display font drew as a dot. */
 .mch-sub {
   font-size: 0.68em;

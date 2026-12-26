@@ -25,6 +25,7 @@ import "./mechanism.css";
 import {
   buildTimeline,
   displayProgress,
+  endOfStep,
   frameAt,
   goToStep,
   hasResonance,
@@ -230,7 +231,17 @@ export interface MechanismTimelineProps {
    * steps it holds.
    */
   readonly ofSteps?: number;
+  /**
+   * The Path's play sheet: the player opens paused, at the place this holds, and keeps it up to date, so a screen can
+   * put the player away and bring it back where it was. `{ afterStep: k }` is the end of step k (0 is the start).
+   */
+  readonly place?: { current: PlayerPlace };
+  /** Called each time the reaction starts to play. */
+  readonly onPlay?: () => void;
 }
+
+/** A point in the player: milliseconds along it, or the end of a step (0 is the start). */
+export type PlayerPlace = number | { readonly afterStep: number };
 
 /** Whether a key press came from the scrubber, whose arrow keys the player takes over (a step, as YouTube's do). */
 function fromScrubber(target: EventTarget | null): boolean {
@@ -280,7 +291,7 @@ export function fillHeightFor(viewportH: number, canvasTop: number, barRoom: num
 /** Room kept under the drawing for the video bar, so the bar never sits on the molecule. */
 const VIDEO_BAR_ROOM_PX = 150;
 
-export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, ofSteps }: MechanismTimelineProps) {
+export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, ofSteps, place, onPlay }: MechanismTimelineProps) {
   const steps = mech.steps;
   const total = Math.max(ofSteps ?? 0, steps.length);
   const startForms = mech.startForms !== undefined && mech.startForms.length > 1 ? mech.startForms : null;
@@ -293,12 +304,25 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
   const scenes = useMemo(() => buildMechanismScenes(steps, teach !== undefined), [steps, teach !== undefined]);
   const [state, setState] = useState<PlayerState>(() => {
     const first = initialPlayer(reducedMotion, storedSpeed);
+    if (place !== undefined) {
+      const at = place.current;
+      return { ...first, playing: false, t: typeof at === "number" ? Math.min(at, tl.total) : endOfStep(tl, at.afterStep) };
+    }
     const seg = tl.segments[Math.min(Math.max(0, startAt), tl.segments.length - 1)];
     return startAt > 0 && seg !== undefined ? { ...first, t: seg.start } : first;
   });
   useEffect(() => {
     setState((s) => (s.speed === storedSpeed ? s : setSpeed(s, storedSpeed)));
   }, [storedSpeed]);
+  useEffect(() => {
+    if (place !== undefined) place.current = state.t;
+  }, [place, state.t]);
+  const playing = state.playing;
+  useEffect(() => {
+    if (playing) onPlay?.();
+    // Only the change from still to playing counts, never a new function from the caller.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
   const chooseSpeed = (sp: Speed) => {
     playerSpeedSetting.set(sp);
     setState((s) => setSpeed(s, sp));
@@ -538,7 +562,12 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
       {showStart ? <ResonancePanel key="start" forms={startForms} title="Before step 1: resonance forms" /> : null}
       {showForms && step.resonance !== undefined ? <ResonancePanel key={step.id} forms={step.resonance} /> : null}
       {!showForms && !showStart && hasResonance(step) ? (
-        <p className="rxw-mp-later">Resonance forms appear when this step ends.</p>
+        <p className="rxw-mp-later">
+          {/* Some steps only show why a second form cannot exist, so the line must not promise one. */}
+          {step.resonance!.filter((form) => form.contributes !== "none").length > 1
+            ? "Resonance forms appear when this step ends."
+            : "Does it have resonance? See when this step ends."}
+        </p>
       ) : null}
     </>
   );

@@ -10,7 +10,7 @@
  */
 
 import type { LayoutHints } from "../render/layout/layout";
-import type { WheelMechanism, GenState } from "../cards/wheel/types";
+import type { WheelMechanism, WheelStep, GenState } from "../cards/wheel/types";
 import { wheelStepToMechanismStep } from "../cards/wheel/wheelSteps";
 import type { ForkRoute, StepFork, StepStereo, StereoBondMark, TrainerQuestion, TrainerQuestionStep } from "../tabs/trainer/engine/question";
 import type { SandboxMechanism, SandboxStep } from "./mechanismTypes";
@@ -115,7 +115,7 @@ export function playbackFor(m: SandboxMechanism): WheelMechanism {
 }
 
 /** The atoms a step's arrows touch, in the order the arrows name them: the atoms the count-first beat numbers. */
-export function reactingAtoms(step: SandboxStep): readonly string[] {
+export function reactingAtoms(step: Pick<WheelStep, "arrows">): readonly string[] {
   const out: string[] = [];
   const add = (id: string) => {
     if (!out.includes(id)) out.push(id);
@@ -144,7 +144,7 @@ export function reactingAtoms(step: SandboxStep): readonly string[] {
  * nothing: in a Claisen's first step the ring would otherwise sit on the C=O
  * carbon while the base is taking an H.
  */
-export function targetCarbons(step: SandboxStep): readonly string[] {
+export function targetCarbons(step: Pick<WheelStep, "arrows" | "from">): readonly string[] {
   const el = new Map<string, string>();
   const bonded = new Set<string>();
   for (const sp of step.from.species) {

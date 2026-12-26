@@ -515,6 +515,32 @@ body:has(.ns-sheet[open]) .path-start {
   width: 100%;
 }
 
+/* The reaction: its two keys side by side, sharing the row, one key alone taking all of it. */
+.ns-reaction__steps {
+  color: var(--bb-muted-foreground);
+}
+.ns-reaction__keys {
+  display: flex;
+  gap: 0.625rem;
+}
+.ns-reaction__keys > * {
+  flex: 1 1 0;
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+}
+
+/* Over the lesson sheet while the player's own file arrives, so the press is answered at once. */
+.ns-playwait {
+  margin: auto;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
 /* ------------------------------------------------------------- the 3D chip */
 
 /*

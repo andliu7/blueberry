@@ -60,7 +60,7 @@ import type { EconomyEvent } from "@blueberry/economy";
 import { Card } from "../../app/ui/Card";
 import { Press, pressClassName } from "../../app/ui/Press";
 import { TabIcon } from "../../app/ui/TabIcon";
-import { hashParam, hrefForChallenge, hrefForTab, hrefForOnboarding, hrefForLesson } from "../../app/routes";
+import { hashParam, hrefForChallenge, hrefForPathNode, hrefForTab, hrefForOnboarding, hrefForLesson, PATH_NODE_PARAM, PATH_WATCH_PARAM } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import { useProgress, useReducedMotion } from "../../app/hooks";
 import { lessonNodeId, progress, type ProgressSnapshot } from "../../app/progress";
@@ -110,6 +110,8 @@ import type { TrackMapNode } from "./trail";
  */
 import { NodeSheet } from "../../pathway-sheet/NodeSheet";
 import type { SheetNode } from "../../pathway-sheet/nodeSheetModel";
+import { useWatch } from "../../pathway-sheet/useWatch";
+import { WATCH_INDEX } from "../../pathway-sheet/watchIndex.generated";
 import { guidebookFor } from "../../pathway-sheet/guidebookContent";
 import { checkpointQuestions, difficultyForNode } from "../../pathway-sheet/nodeDifficulty";
 // Pure label geometry, in its own module so it can be tested without a document.
@@ -1262,6 +1264,22 @@ function CoursePicker() {
   one row and clearing another.
 */
 
+/* The player and every mechanism it can play, fetched on the first press of Watch it. */
+const PlaySheet = lazy(() => import("../../pathway-sheet/play/PlaySheet"));
+
+/** Answers the press while that file arrives. A dialog, because the lesson sheet under it is one. */
+function PlayWaiting() {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (ref.current !== null && !ref.current.open) ref.current.showModal();
+  }, []);
+  return (
+    <dialog ref={ref} className="ns-playwait" role="dialog" aria-modal="true" aria-label="Loading the reaction">
+      Loading the reaction
+    </dialog>
+  );
+}
+
 /** The trainer deep link for one map node's playable entry. */
 function hrefForPlayable(link: MapPlayableLink): string {
   // THROUGH routes.ts, NOT BUILT BY HAND. These two hrefs were the only ones
@@ -1836,9 +1854,12 @@ function OrgoMapTrack({
   cleared,
   passed,
   journal,
+  onWatchLink,
   reducedMotion,
 }: {
   readonly onOpenNode: OpenNode;
+  /** A link that asked for the lesson's reaction to play too ("&watch=1"). */
+  readonly onWatchLink: (node: string) => void;
   /** The journal, read once on mount for the unlock celebration (unlockCelebration.ts). */
   readonly journal: readonly EconomyEvent[];
   /** Test-out ids the journal holds a pass for (testOuts.ts). */
@@ -2222,6 +2243,38 @@ function OrgoMapTrack({
       waitNote: nodeStatus.queued ? "Coming soon" : waitNote,
     };
   };
+
+  /*
+    A LINK TO ONE LESSON ("?unit=u9&node=u9-aldol", hrefForPathNode): its sheet opens as if the student had tapped it,
+    locked or not, and its chip sits in the middle of the page behind. "&watch=1" opens its reaction too. A lesson this
+    unit does not have opens nothing. Read once per link, so a later repaint never reopens a sheet the student closed.
+  */
+  const linked = hashParam(PATH_NODE_PARAM);
+  const linkedWatch = hashParam(PATH_WATCH_PARAM) === "1";
+  useEffect(() => {
+    if (linked === null) return;
+    const node = unit.nodes.find((entry) => entry.id === linked && entry.mentionOnly !== true);
+    if (node === undefined) return;
+    const chip = chipFor(node);
+    const openLinked = () => {
+      onOpenNode(chip.sheetNode, chip.gateNode);
+      if (linkedWatch && WATCH_INDEX[node.id] !== undefined) onWatchLink(node.id);
+    };
+    // On a first open the loading screen is still up, and a sheet would cover it. index.html says when it is gone.
+    const loading = document.documentElement.hasAttribute("data-boot");
+    if (loading) window.addEventListener("blueberry:boot-gone", openLinked, { once: true });
+    else openLinked();
+    // On the next task, for the same reason as the celebration's scroll above.
+    const place = window.setTimeout(() => {
+      const target = surfaceRef.current?.querySelector<HTMLElement>(`[data-road-id="${CSS.escape(linked)}"]`) ?? null;
+      if (target !== null && typeof target.scrollIntoView === "function") target.scrollIntoView({ block: "center" });
+    }, 0);
+    return () => {
+      window.clearTimeout(place);
+      window.removeEventListener("blueberry:boot-gone", openLinked);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linked, linkedWatch, unit.id]);
 
   /* The written unit guide, with every lesson's door worked out here, where
      the unlock rules live. Used by the GUIDEBOOK key and by the effect below. */
@@ -2832,6 +2885,8 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
     readonly progress: { readonly done: number; readonly total: number };
   } | null>(null);
   const openNode: OpenNode = (node, charge) => setSheet({ node, charge });
+  /** The lesson's reaction in the player, over the sheet, and its place in the browser's history. */
+  const watch = useWatch(() => setSheet(null));
   /*
     START and CHALLENGE both leave the sheet and open the charge sheet, at
     the same price, to two different runs; see the note on onChallenge below. A node with no authored content, or a locked one, has
@@ -2937,6 +2992,7 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
           cleared={clearedIds}
           passed={passedIds}
           journal={snapshot.journal}
+          onWatchLink={watch.openFromLink}
           reducedMotion={reducedMotion}
         />
       ) : (
@@ -2994,7 +3050,11 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
 
       <NodeSheet
         node={sheet?.node ?? null}
-        onClose={() => setSheet(null)}
+        onClose={() => {
+          setSheet(null);
+          watch.sheetClosed();
+        }}
+        onWatch={(node) => watch.open(node.id)}
         onStart={() => startFromSheet(sheet?.charge ?? null)}
         /*
           CHALLENGE, 2026-09-30: the same node's charge gate, pointed at the
@@ -3016,6 +3076,16 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
         }}
         reducedMotion={reducedMotion}
       />
+      {watch.node === null ? null : (
+        <Suspense fallback={<PlayWaiting />}>
+          <PlaySheet
+            key={watch.node}
+            node={watch.node}
+            reducedMotion={reducedMotion}
+            onClose={(ended) => watch.close(ended === watch.node ? null : hrefForPathNode(ended))}
+          />
+        </Suspense>
+      )}
       {guidebook === null ? null : (
         /*
          * A MODAL, AND IT SAYS SO. The pager's arrow keys stand down for

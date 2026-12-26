@@ -336,6 +336,20 @@ export function hrefForLesson(node: string): string {
   return `#/${BASE}/lesson/${encodeURIComponent(node)}`;
 }
 
+/** The Path params hrefForPathNode writes: the lesson whose sheet opens, and "1" to open its player too. */
+export const PATH_NODE_PARAM = "node";
+export const PATH_WATCH_PARAM = "watch";
+
+/**
+ * The Path, opened on a lesson's unit with that lesson's sheet open; `watch` also opens its reaction to play.
+ * A lesson id starts with its unit's id ("u9-aldol"), which pathReactionPlays.test.ts checks for every lesson. An id
+ * the Path does not have opens the unit, or the usual page, with no sheet.
+ */
+export function hrefForPathNode(node: string, opts: { readonly watch?: boolean } = {}): string {
+  const unit = node.split("-")[0]!;
+  return `${hrefForTab("pathway")}?unit=${encodeURIComponent(unit)}&${PATH_NODE_PARAM}=${encodeURIComponent(node)}${opts.watch === true ? `&${PATH_WATCH_PARAM}=1` : ""}`;
+}
+
 /**
  * The same lesson, played as its CHALLENGE run (beats/template.ts says what
  * makes it harder). A flag inside the hash rather than a route of its own,
