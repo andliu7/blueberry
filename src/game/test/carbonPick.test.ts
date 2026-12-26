@@ -6,9 +6,13 @@ import { mcqVisualFor } from "../beats/mcq/mcqFigures";
 import { hintOptionId } from "../beats/mcq/hint";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS } from "../content/u1";
+import { U2_POOLS } from "../content/u2/pools";
+import { U2T_POOLS } from "../content/u2tools/pools";
+import { U3_POOLS } from "../content/u3/pools";
+import { U4_POOLS } from "../content/u4/pools";
 
-const beats = Object.values(U1_POOLS)
-  .flat()
+const beats = [U1_POOLS, U2_POOLS, U2T_POOLS, U3_POOLS, U4_POOLS]
+  .flatMap((pools) => Object.values(pools).flat())
   .flatMap((entry) => (entry.item.kind === "mcq" && entry.item.beat.prompt.startsWith("Pick the carbons ") ? [entry.item.beat] : []));
 const byId = (id: string): McqBeat => beats.find((beat) => beat.id === id)!;
 
@@ -16,13 +20,20 @@ const byId = (id: string): McqBeat => beats.find((beat) => beat.id === id)!;
 const everySet = (all: readonly number[]) => Array.from({ length: 2 ** all.length - 1 }, (_, i) => all.filter((__, k) => ((i + 1) >> k) & 1));
 
 describe("pick the carbons", () => {
-  it("is how all four Unit 1 questions are asked, and each keeps its answer", () => {
+  it("is how these ten questions are asked, and each keeps its answer", () => {
     const answers = Object.fromEntries(beats.map((beat) => [beat.id, carbonPick(beat, mcqVisualFor(beat.id))?.answer]));
     expect(answers).toEqual({
       "u1-allylic-where": [1, 3],
       "u1-allylic-where-c4": [2, 4],
       "u1-cat-pentadienyl": [1, 3, 5],
       "u1-qa-heptatrienyl": [1, 3, 5, 7],
+      // Ortho and para on a ring, with C1 the carbon that holds the group.
+      "u2-nom-res-donor": [2, 4, 6],
+      "u2-nom-res-wd": [2, 4, 6],
+      "u2-phen-meet-reach": [2, 4, 6],
+      "u2t-ewg-meet-nitro": [2, 4, 6],
+      "u3-aren-meet-where": [2, 4, 6],
+      "u4-meis-sites": [2, 4, 6],
     });
   });
 
@@ -43,6 +54,16 @@ describe("pick the carbons", () => {
     expect(optionForCarbons(beat, spots, [5])).toBe("two");
     expect(optionForCarbons(beat, spots, [1, 2, 3])).toBe("five");
     expect(optionForCarbons(beat, spots, [])).toBeNull();
+  });
+
+  it("on a ring, tells a part set, a meta carbon and C1 apart", () => {
+    const beat = byId("u2-phen-meet-reach");
+    const { spots } = carbonPick(beat, mcqVisualFor(beat.id))!;
+    expect(spots.map((spot) => spot.carbon)).toEqual([1, 2, 3, 4, 5, 6]);
+    for (const part of [[2], [4], [6], [2, 6], [4, 6]]) expect(optionForCarbons(beat, spots, part)).toBe("part");
+    expect(optionForCarbons(beat, spots, [3])).toBe("m");
+    expect(optionForCarbons(beat, spots, [2, 3, 4, 5, 6])).toBe("m");
+    expect(optionForCarbons(beat, spots, [1, 2, 4, 6])).toBe("ipso");
   });
 
   it("puts each carbon where the chain is drawn: numbers run along the bonds", () => {

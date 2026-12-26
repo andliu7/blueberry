@@ -76,6 +76,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdCIPLabeler, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -2068,13 +2070,14 @@ def node_aldol_cond() -> None:
 
     a = aldol_one(S["acetone"], S["acetone"])
     by = byproduct([a], [condensed(a)], {"H2O": "O", "H2": "[HH]", "MeOH": "CO", "OH-": "[OH-]"})
-    ask(node, "u9-cond-water", "An aldol product condenses. Name what it loses along the way.",
+    ask(node, "u9-cond-water", "An aldol product condenses. Pick what it loses along the way.",
         [("H2O", "Water", "An α-H and the β-OH leave together as water. Losing water is what makes it a condensation."),
          ("H2", "Hydrogen gas", "Nothing gets oxidised here. Removing H₂ would need a catalyst or an oxidant."),
          ("MeOH", "Methanol", "No carbon leaves, so all of them stay in the enone."),
          ("OH-", "Hydroxide alone", "Hydroxide does leave the enolate, but the base took an α-H first, so the net loss is H₂O and the base comes back.")],
         {"H2O": "H2O", "H2": "H2", "MeOH": "MeOH", "OH-": "OH-"}, by, "H2O",
-        "The α-H and the β-OH sit on neighbouring carbons, which lets them leave together as water. The C=C forms between those two carbons.", prov("atom balance", CH_COND), lead(a, "4-hydroxy-4-methylpentan-2-one", "heat"), concepts=ALDOL)
+        "The α-H and the β-OH sit on neighbouring carbons, which lets them leave together as water. The C=C forms between those two carbons.", prov("atom balance", CH_COND), lead(a, "4-hydroxy-4-methylpentan-2-one", "heat"), concepts=ALDOL,
+        tiles={"H2O": oc.small("water"), "H2": oc.small("h2"), "MeOH": oc.small("methanol"), "OH-": oc.small("hydroxide")})
 
     p = condensed(aldol_one(S["acetal"], S["acetal"]))
     conj = "conj" if hits(p, "C=C-C=O") else None
@@ -2147,7 +2150,10 @@ def node_crossed() -> None:
         {"bz": "bz", "ep": "ep", "pb": "pb"}, fewest, "bz",
         "Count donors times acceptors. A partner with no α-H cannot be a donor, so it halves the count.",
         prov("every donor-acceptor aldol enumerated by Rule A", CH_COND, CROSS_CONV),
-        lead(S["phcho"], "benzaldehyde", "choosing a partner"), concepts=ALDOL, convention=CROSS_CONV)
+        lead(S["phcho"], "benzaldehyde", "choosing a partner"), concepts=ALDOL, convention=CROSS_CONV,
+        tiles={"bz": oc.together(named(pairs_["bz"][0], "benzaldehyde"), named(pairs_["bz"][1], "propan-2-one")),
+               "ep": oc.together(named(pairs_["ep"][0], "acetaldehyde"), named(pairs_["ep"][1], "propanal")),
+               "pb": oc.together(named(pairs_["pb"][0], "propanal"), named(pairs_["pb"][1], "butanal"))})
 
     p = aldol_one(S["isobut"], "C=O")
     pick(node, "u9-cx-hcho", "2-Methylpropanal and methanal react with base. Predict the crossed aldol product.",
@@ -2263,14 +2269,15 @@ def node_claisen() -> None:
     got = claisen(S["etoac"], alpha_sites(S["etoac"], ester=True)[0][0], S["etoac"])
     small = [g for g in got if g != largest(got)]
     by = byproduct([S["etoac"], S["etoac"]], [largest(got)], {"EtOH": "CCO", "H2O": "O", "MeOH": "CO", "CO2": "O=C=O"})
-    ask(node, "u9-cl-lg", "The Claisen of ethyl acetate releases a small molecule. Name it.",
+    ask(node, "u9-cl-lg", "The Claisen of ethyl acetate releases a small molecule. Pick it.",
         [("EtOH", "Ethanol", "The OEt on the attacked ester leaves as ethoxide, which ends up as ethanol."),
          ("H2O", "Water", "Water is what an aldol condensation loses, while a Claisen loses the alkoxy group."),
          ("MeOH", "Methanol", "Methanol would come from a methyl ester, but these are ethyl esters."),
          ("CO2", "CO₂", "No carbon is lost in the Claisen itself.")],
         {"EtOH": "EtOH", "H2O": "H2O", "MeOH": "MeOH", "CO2": "CO2"}, by, "EtOH",
         "To get its C=O back, the attacked acyl carbon has to lose its OR. The leaving group is the ester's own alkoxide.", prov("atom balance", CH_COND),
-        lead(S["etoac"], "ethyl acetate", "2 × ethyl acetate"), concepts=ALDOL)
+        lead(S["etoac"], "ethyl acetate", "2 × ethyl acetate"), concepts=ALDOL,
+        tiles={"EtOH": oc.small("ethanol"), "H2O": oc.small("water"), "MeOH": oc.small("methanol"), "CO2": oc.small("co2")})
 
     cands = {"iso": "CCOC(=O)C(C)C", "ac": S["etoac"], "pr": S["etprop"], "bu": "CCCC(=O)OCC"}
     dead = [s for s in cands.values() if not claisen_driven(claisen_main(s, s))]
@@ -2350,12 +2357,13 @@ def node_dieckmann() -> None:
                 got = frags(rw)
                 break
     by = byproduct([S["adipate"]], [largest(got)], {"EtOH": "CCO", "H2O": "O", "CO2": "O=C=O"}) if got else None
-    ask(node, "u9-dk-by", "Name the small molecule the Dieckmann of diethyl hexanedioate releases.",
+    ask(node, "u9-dk-by", "Pick the small molecule the Dieckmann of diethyl hexanedioate releases.",
         [("EtOH", "Ethanol", "The attacked ester loses its OEt, as in any Claisen."),
          ("H2O", "Water", "No OH is lost, because this is acyl substitution and the group that leaves is OEt."),
          ("CO2", "CO₂", "The ester carbon stays in the ring as the ketone C=O.")],
         {"EtOH": "EtOH", "H2O": "H2O", "CO2": "CO2"}, by, "EtOH", "A Dieckmann is a Claisen inside one molecule, so the attacked ester loses its OEt here too. That OEt ends up as ethanol, the byproduct in both.",
-        prov("atom balance", CH_COND), lead(S["adipate"], "diethyl hexanedioate", "NaOEt"), concepts=ALDOL)
+        prov("atom balance", CH_COND), lead(S["adipate"], "diethyl hexanedioate", "NaOEt"), concepts=ALDOL,
+        tiles={"EtOH": oc.small("ethanol"), "H2O": oc.small("water"), "CO2": oc.small("co2")})
 
     cands = {"pim": S["pimelate"], "adi": S["adipate"], "glu": S["glutarate"]}
     six = [s for s in cands.values() if favoured(dieckmanns(s))[0] == 6]
@@ -2681,14 +2689,15 @@ def node_malonic() -> None:
     diacid = largest(hydrolyse(alk))
     prod, lost = decarboxylate(diacid)
     by = byproduct([diacid], [prod], {"CO2": "O=C=O", "CO": "[C-]#[O+]", "H2O": "O", "EtOH": "CCO"})
-    ask(node, "u9-mal-gas", "Heating 2-ethylpropanedioic acid drives off a gas. Name it.",
+    ask(node, "u9-mal-gas", "Heating 2-ethylpropanedioic acid drives off a gas. Pick it.",
         [("CO2", "CO₂", "One carboxyl carbon and its two O leave as CO₂ through a six-atom ring."),
          ("CO", "CO", "Two O leave with that carbon, but CO has only one."),
          ("H2O", "Water", "No condensation happens here. The acid group is lost whole."),
          ("EtOH", "Ethanol", "Ethanol left earlier, in the hydrolysis.")],
         {"CO2": "CO2", "CO": "CO", "H2O": "H2O", "EtOH": "EtOH"}, by, "CO2",
         "One carbon and two oxygens leave together, all from the carboxyl group, so the gas is CO₂.", prov("atom balance", CH_ALPHA, DECARB_CONV),
-        lead(diacid, "2-ethylpropanedioic acid", "heat"), concepts=ALK, convention=DECARB_CONV)
+        lead(diacid, "2-ethylpropanedioic acid", "heat"), concepts=ALK, convention=DECARB_CONV,
+        tiles={"CO2": oc.small("co2"), "CO": oc.small("co"), "H2O": oc.small("water"), "EtOH": oc.small("ethanol")})
 
     s = alkylate(MALONATE, central(MALONATE), "BrCCCCBr")
     ring = hydrolyse_decarb(alkylate_intra(s, central(s)))
@@ -2975,12 +2984,13 @@ def node_robinson() -> None:
 
     a6 = first(sorted(intra_aldols(m).get(6, set()))) if m else None
     by = byproduct([a6], [p], {"H2O": "O", "MeOH": "CO", "H2": "[HH]"}) if a6 and p else None
-    ask(node, "u9-rob-water", "Name what the ring-closing step of the Robinson annulation loses.",
+    ask(node, "u9-rob-water", "Pick what the ring-closing step of the Robinson annulation loses.",
         [("H2O", "Water", "The aldol makes a β-hydroxy ketone. E1cb then removes the OH with an α-H."),
          ("MeOH", "Methanol", "No methoxy group is present. The methyl stays as ring CH₂ after the aldol."),
          ("H2", "H₂", "No H₂ comes off, because nothing in this step gets oxidised.")],
         {"H2O": "H2O", "MeOH": "MeOH", "H2": "H2"}, by, "H2O", "The ring-closing aldol leaves a β-OH with an α-H beside it. Those two leave together as water, which is the condensation half of the annulation.",
-        prov("atom balance", CH_COND), lead(m, "2-(3-oxobutyl)cyclohexan-1-one", "base, heat"), concepts=ALDOL)
+        prov("atom balance", CH_COND), lead(m, "2-(3-oxobutyl)cyclohexan-1-one", "base, heat"), concepts=ALDOL,
+        tiles={"H2O": oc.small("water"), "MeOH": oc.small("methanol"), "H2": oc.small("h2")})
 
 
 # ---------------------------------------------------------------------------
@@ -2998,7 +3008,10 @@ def node_retro() -> None:
          ("pp", "Two propanal", "Two propanal give an aldehyde product, but the target is a ketone.")],
         {k: k for k in opts}, ok[0] if len(ok) == 1 else None, "aa",
         "The aldol made the bond from the α-carbon to the β-carbon. Disconnect that bond and you are back at the two partners.", prov("forward aldol run on each option", CH_COND),
-        lead("CC(=O)CC(C)(C)O", "4-hydroxy-4-methylpentan-2-one", "the target"), level=0, concepts=SYN + ALDOL)
+        lead("CC(=O)CC(C)(C)O", "4-hydroxy-4-methylpentan-2-one", "the target"), level=0, concepts=SYN + ALDOL,
+        tiles={"aa": oc.together(named(opts["aa"][0], "propan-2-one"), named(opts["aa"][1], "propan-2-one")),
+               "eb": oc.together(named(opts["eb"][0], "ethanal"), named(opts["eb"][1], "butan-2-one")),
+               "pp": oc.together(named(opts["pp"][0], "propanal"), named(opts["pp"][1], "propanal"))})
 
     t = canon("CC(=O)C=Cc1ccccc1")
     opts = {"ba": (S["acetone"], S["phcho"]), "aa": (S["acphen"], S["acetal"]), "bb": (S["butanone"], S["phcho"])}
@@ -3009,7 +3022,10 @@ def node_retro() -> None:
          ("bb", "Butan-2-one and benzaldehyde", "Butan-2-one would leave an extra carbon in the product.")],
         {k: k for k in opts}, ok[0] if len(ok) == 1 else None, "ba",
         "An enone's C=C marks the aldol bond, so cut there. The C=O side was the donor.", prov("forward aldol and E1cb run on each option", CH_COND),
-        lead("CC(=O)C=Cc1ccccc1", "4-phenylbut-3-en-2-one", "the target"), concepts=SYN + ALDOL)
+        lead("CC(=O)C=Cc1ccccc1", "4-phenylbut-3-en-2-one", "the target"), concepts=SYN + ALDOL,
+        tiles={"ba": oc.together(named(opts["ba"][0], "propan-2-one"), named(opts["ba"][1], "benzaldehyde")),
+               "aa": oc.together(named(opts["aa"][0], "acetophenone"), named(opts["aa"][1], "ethanal")),
+               "bb": oc.together(named(opts["bb"][0], "butan-2-one"), named(opts["bb"][1], "benzaldehyde"))})
 
     t = canon("CCOC(=O)CC(=O)c1ccccc1")
     opts = {"ba": (S["etoac"], S["etbz"]), "ab": (S["etbz"], S["etoac"]), "pp": (S["etprop"], S["etbz"])}
@@ -3072,12 +3088,13 @@ def node_stork() -> None:
          pair(named(S["chx"], "cyclohexanone"), named(S["pyrr"], "pyrrolidine")), level=0, concepts=NADD + ALK, convention=STORK_CONV)
 
     by = byproduct([S["chx"], S["pyrr"]], [en], {"H2O": "O", "H2": "[HH]", "NH3": "N"})
-    ask(node, "u9-st-water", "Enamine formation gives one byproduct. Name it.",
+    ask(node, "u9-st-water", "Enamine formation gives one byproduct. Pick it.",
         [("H2O", "Water", "The C=O oxygen leaves with the N-H and an α-H, which adds up to one water."),
          ("H2", "H₂", "No H₂ comes off, because enamine formation oxidises nothing."),
          ("NH3", "Ammonia", "The pyrrolidine N stays in the enamine.")],
         {"H2O": "H2O", "H2": "H2", "NH3": "NH3"}, by, "H2O", "Enamine formation is a condensation, so the C=O oxygen leaves as water.", prov("atom balance", CH_COND),
-        lead(en, "1-(cyclohex-1-en-1-yl)pyrrolidine", "the enamine"), concepts=NADD)
+        lead(en, "1-(cyclohex-1-en-1-yl)pyrrolidine", "the enamine"), concepts=NADD,
+        tiles={"H2O": oc.small("water"), "H2": oc.small("h2"), "NH3": oc.small("ammonia")})
 
     _, got = stork(S["chx"], S["pyrr"], S["mei"])
     k = [g for g in got if g != canon(S["pyrr"])]
@@ -3183,12 +3200,13 @@ def node_mannich() -> None:
          lead(S["chx"], "cyclohexanone", "CH₂O, (CH₃)₂NH, H⁺"), concepts=NADD)
 
     by = byproduct(["C=O", S["me2nh"], "[H+]"], [ion], {"H2O": "O", "H2": "[HH]", "MeOH": "CO"})
-    ask(node, "u9-ma-water", "Methanal and dimethylamine form the iminium under acid. Name what leaves.",
+    ask(node, "u9-ma-water", "Methanal and dimethylamine form the iminium under acid. Pick what leaves.",
         [("H2O", "Water", "The methanal oxygen leaves as water once protonated."),
          ("H2", "H₂", "Giving off H₂ would be an oxidation, but nothing here gets oxidised."),
          ("MeOH", "Methanol", "The methanal carbon stays as the iminium CH₂.")],
         {"H2O": "H2O", "H2": "H2", "MeOH": "MeOH"}, by, "H2O", "Iminium formation is a condensation, so the methanal oxygen leaves as water.", prov("atom and charge balance", CH_COND),
-        pair(named("C=O", "methanal"), named(S["me2nh"], "N-methylmethanamine")), concepts=NADD)
+        pair(named("C=O", "methanal"), named(S["me2nh"], "N-methylmethanamine")), concepts=NADD,
+        tiles={"H2O": oc.small("water"), "H2": oc.small("h2"), "MeOH": oc.small("methanol")})
 
     pos = x_position(p, "[NX3]-[CH2]")
     ask(node, "u9-ma-beta", "A Mannich product carries one nitrogen. Point to the carbon it sits on.",
@@ -3253,12 +3271,13 @@ def node_knoevenagel() -> None:
          brief=f"pKa: C-H between two C=O {pk('beta_dicarbonyl_alpha_ch')}, ketone α-H {pk('ketone_alpha_ch')}, ester α-H {pk('ester_alpha_ch')}, protonated amine {pk('ammonium')}.")
 
     by = byproduct([MALONATE, S["phcho"]], [p], {"H2O": "O", "EtOH": "CCO", "CO2": "O=C=O"})
-    ask(node, "u9-kn-water", "Diethyl malonate and benzaldehyde do a Knoevenagel. Name the byproduct.",
+    ask(node, "u9-kn-water", "Diethyl malonate and benzaldehyde do a Knoevenagel. Pick the byproduct.",
         [("H2O", "Water", "The aldehyde O leaves with the two H from the CH₂, as water."),
          ("EtOH", "Ethanol", "Both esters survive, since nothing substitutes at the ester."),
          ("CO2", "CO₂", "Decarboxylation cannot happen without hydrolysis first.")],
         {"H2O": "H2O", "EtOH": "EtOH", "CO2": "CO2"}, by, "H2O", "The aldehyde's O and the two H from the CH₂ leave together as water, so this is a condensation.", prov("atom balance", CH_COND),
-        lead(p, "diethyl 2-benzylidenepropanedioate", "the product"), concepts=ALDOL)
+        lead(p, "diethyl 2-benzylidenepropanedioate", "the product"), concepts=ALDOL,
+        tiles={"H2O": oc.small("water"), "EtOH": oc.small("ethanol"), "CO2": oc.small("co2")})
 
     p3 = knoev("CCOC(=O)CC#N", S["phcho"])
     pick(node, "u9-kn-cyano", "Ethyl cyanoacetate and benzaldehyde condense with piperidine. Show the bond that forms.",
@@ -3776,7 +3795,10 @@ def quiz_c() -> None:
         {"bz": "bz", "pp": "pp", "eb": "eb"}, fewest, "bz",
         "Count the donors and the acceptors. A partner with no α-H can only accept, so it removes the self reactions on its side and the mix stays small.",
         prov("every donor and acceptor aldol enumerated by Rule A", CH_COND, CROSS_CONV),
-        lead(S["phcho"], "benzaldehyde", "picking a partner"), level=2, concepts=ALDOL, convention=CROSS_CONV)
+        lead(S["phcho"], "benzaldehyde", "picking a partner"), level=2, concepts=ALDOL, convention=CROSS_CONV,
+        tiles={"bz": oc.together(named(pairs_["bz"][0], "benzaldehyde"), named(pairs_["bz"][1], "cyclopentanone")),
+               "pp": oc.together(named(pairs_["pp"][0], "propanal"), named(pairs_["pp"][1], "2-methylpropanal")),
+               "eb": oc.together(named(pairs_["eb"][0], "ethanal"), named(pairs_["eb"][1], "butan-2-one"))})
 
     # u9-qc-space-kvt (L2, spaced from Section A). The plan set it on butan-2-one and ethanal, which u9-di-meet
     # now asks the same way in this section, so it moves to pentan-2-one.
@@ -4043,7 +4065,10 @@ def quiz_e() -> None:
         {k_: canon(michael(d, a_)) for k_, (d, a_) in pairs_.items()}, tgt, "am",
         "Find the 1,5-dicarbonyl and cut the bond from its middle carbon to the β-carbon. The side with the most acidic C-H was the donor; the other side was the enone.",
         prov("Rule K run forward on each pair", CH_COND, CONJ_CONV),
-        lead(tgt, "3-acetylheptane-2,6-dione", "the target"), level=2, concepts=CONJ + SYN, convention=CONJ_CONV)
+        lead(tgt, "3-acetylheptane-2,6-dione", "the target"), level=2, concepts=CONJ + SYN, convention=CONJ_CONV,
+        tiles={"am": oc.together(named(pairs_["am"][0], "pentane-2,4-dione"), named(pairs_["am"][1], "but-3-en-2-one")),
+               "ap": oc.together(named(pairs_["ap"][0], "pentane-2,4-dione"), named(pairs_["ap"][1], "propenal")),
+               "mm": oc.together(named(pairs_["mm"][0], "diethyl malonate"), named(pairs_["mm"][1], "but-3-en-2-one"))})
 
     # u9-qe-robinson (L2): the annulation product from a 2-substituted 1,3-dione.
     dione = "CC1C(=O)CCC1=O"

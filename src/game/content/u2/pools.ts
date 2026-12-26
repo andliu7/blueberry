@@ -4159,22 +4159,27 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Anisole's O lone pair spreads into the ring. Show where the negative charge lands.",
+          "prompt": "Pick the carbons that turn negative when the O pair spreads into anisole's ring.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "m",
-              "text": "Meta only",
-              "why": "Meta is two bonds from the OCH3 carbon. Because the charge moves in steps of one double bond, it skips the meta carbons."
+              "text": "C3 and C5",
+              "why": "Those are the meta carbons, two bonds from the OCH3 carbon. Because the charge moves in steps of one double bond, it skips them."
             },
             {
-              "id": "all",
-              "text": "Every ring carbon",
-              "why": "The charge moves along alternating bonds and cannot reach every carbon. Meta is left out."
+              "id": "part",
+              "text": "C2 and C6",
+              "why": "That is part of the set. The charge moves two carbons with each push, so follow it all the way round the ring."
+            },
+            {
+              "id": "ipso",
+              "text": "C1, the carbon on the OCH3",
+              "why": "C1 keeps four bonds in every form, so it never holds the charge. The charge starts next door to it."
             },
             {
               "id": "op",
-              "text": "Ortho and para",
+              "text": "C2, C4 and C6",
               "why": "The pair moves a double bond over each time, so the charge lands one bond (ortho) and three bonds (para) from the OCH3 carbon."
             }
           ]
@@ -4198,23 +4203,28 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Nitro pulls electrons out of the ring. Choose the carbons left electron poor.",
+          "prompt": "Pick the carbons that nitro leaves electron poor by resonance.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "m",
-              "text": "Meta",
-              "why": "Meta is two bonds from the nitro carbon. The positive charge skips it. Meta is the least electron poor carbon."
+              "text": "C3 and C5",
+              "why": "Those are the meta carbons, two bonds from the nitro carbon. The positive charge skips them, so they are the least electron poor."
             },
             {
               "id": "op",
-              "text": "Ortho and para",
+              "text": "C2, C4 and C6",
               "why": "Pulling the pair toward N moves a double bond over each time, so the positive charge lands one and three bonds from the nitro carbon."
             },
             {
-              "id": "all",
-              "text": "All five carbons",
-              "why": "The charge alternates round the ring. It never lands on meta."
+              "id": "part",
+              "text": "C2 and C6",
+              "why": "That is part of the set. The positive charge moves two carbons with each push, so follow it all the way round the ring."
+            },
+            {
+              "id": "ipso",
+              "text": "C1, the carbon on the NO2",
+              "why": "C1 keeps four bonds in every form, so the positive charge never lands on it."
             }
           ]
         }
@@ -10394,67 +10404,103 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 12.0,
-          "y1": 58.0,
-          "x2": 30.8,
-          "y2": 68.8
+          "x1": 9.5,
+          "y1": 56.3,
+          "x2": 27.4,
+          "y2": 66.6
         },
         {
-          "x1": 41.2,
-          "y1": 68.8,
-          "x2": 60.0,
-          "y2": 57.9
+          "x1": 37.2,
+          "y1": 66.6,
+          "x2": 55.1,
+          "y2": 56.2
         },
         {
-          "x1": 60.0,
-          "y1": 57.9,
-          "x2": 84.0,
-          "y2": 71.6,
+          "x1": 55.1,
+          "y1": 56.2,
+          "x2": 77.9,
+          "y2": 69.3,
           "order": 2
         },
         {
-          "x1": 84.0,
-          "y1": 71.6,
-          "x2": 108.0,
-          "y2": 57.7
+          "x1": 77.9,
+          "y1": 69.3,
+          "x2": 100.7,
+          "y2": 56.1
         },
         {
-          "x1": 108.0,
-          "y1": 57.7,
-          "x2": 107.9,
-          "y2": 30.0,
+          "x1": 100.7,
+          "y1": 56.1,
+          "x2": 100.6,
+          "y2": 29.7,
           "order": 2
         },
         {
-          "x1": 107.9,
-          "y1": 30.0,
-          "x2": 83.9,
-          "y2": 16.2
+          "x1": 100.6,
+          "y1": 29.7,
+          "x2": 77.8,
+          "y2": 16.6
         },
         {
-          "x1": 83.9,
-          "y1": 16.2,
-          "x2": 59.9,
-          "y2": 30.1,
+          "x1": 77.8,
+          "y1": 16.6,
+          "x2": 55.0,
+          "y2": 29.8,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 30.1,
-          "x2": 60.0,
-          "y2": 57.9
+          "x1": 55.0,
+          "y1": 29.8,
+          "x2": 55.1,
+          "y2": 56.2
         }
       ],
       "labels": [
         {
-          "x": 36.0,
-          "y": 76.8,
+          "x": 32.3,
+          "y": 74.5,
           "t": "O",
           "size": 13
+        },
+        {
+          "x": 46.6,
+          "y": 57.2,
+          "t": "1",
+          "size": 10
+        },
+        {
+          "x": 47.2,
+          "y": 29.4,
+          "t": "2",
+          "size": 10
+        },
+        {
+          "x": 77.8,
+          "y": 11.6,
+          "t": "3",
+          "size": 10
+        },
+        {
+          "x": 108.4,
+          "y": 29.2,
+          "t": "4",
+          "size": 10
+        },
+        {
+          "x": 108.5,
+          "y": 64.5,
+          "t": "5",
+          "size": 10
+        },
+        {
+          "x": 77.9,
+          "y": 82.3,
+          "t": "6",
+          "size": 10
         }
       ]
     },
-    "name": "anisole"
+    "name": "anisole, numbered"
   },
   "u2-nom-res-wd": {
     "kind": "structure",
@@ -10462,97 +10508,133 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
       "bonds": [
         {
           "x1": 50.8,
-          "y1": 18.0,
+          "y1": 12.2,
           "x2": 54.8,
-          "y2": 20.3
+          "y2": 14.5
         },
         {
           "x1": 65.2,
-          "y1": 20.3,
-          "x2": 69.1,
-          "y2": 18.0,
+          "y1": 14.5,
+          "x2": 69.0,
+          "y2": 12.2,
           "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 29.3,
+          "y1": 23.5,
           "x2": 60.0,
-          "y2": 39.9
+          "y2": 34.1
         },
         {
           "x1": 60.0,
-          "y1": 39.9,
+          "y1": 34.1,
           "x2": 74.4,
-          "y2": 48.1,
+          "y2": 42.3,
           "order": 2
         },
         {
           "x1": 74.4,
-          "y1": 48.1,
+          "y1": 42.3,
           "x2": 74.4,
-          "y2": 64.7
+          "y2": 58.9
         },
         {
           "x1": 74.4,
-          "y1": 64.7,
+          "y1": 58.9,
           "x2": 60.1,
-          "y2": 73.0,
+          "y2": 67.2,
           "order": 2
         },
         {
           "x1": 60.1,
-          "y1": 73.0,
+          "y1": 67.2,
           "x2": 45.7,
-          "y2": 64.7
+          "y2": 58.9
         },
         {
           "x1": 45.7,
-          "y1": 64.7,
+          "y1": 58.9,
           "x2": 45.7,
-          "y2": 48.2,
+          "y2": 42.4,
           "order": 2
         },
         {
           "x1": 45.7,
-          "y1": 48.2,
+          "y1": 42.4,
           "x2": 60.0,
-          "y2": 39.9
+          "y2": 34.1
         }
       ],
       "labels": [
         {
           "x": 45.6,
-          "y": 20.1,
+          "y": 14.3,
           "t": "O",
           "size": 13
         },
         {
           "x": 55.6,
-          "y": 19.6,
+          "y": 13.8,
           "t": "−",
           "size": 15
         },
         {
           "x": 60.0,
-          "y": 28.3,
+          "y": 22.5,
           "t": "N",
           "size": 13
         },
         {
           "x": 70.0,
-          "y": 27.8,
+          "y": 22.0,
           "t": "+",
           "size": 15
         },
         {
-          "x": 74.3,
-          "y": 20.0,
+          "x": 74.2,
+          "y": 14.2,
           "t": "O",
           "size": 13
+        },
+        {
+          "x": 66.8,
+          "y": 32.3,
+          "t": "1",
+          "size": 10
+        },
+        {
+          "x": 37.8,
+          "y": 41.9,
+          "t": "2",
+          "size": 10
+        },
+        {
+          "x": 37.9,
+          "y": 67.4,
+          "t": "3",
+          "size": 10
+        },
+        {
+          "x": 60.1,
+          "y": 80.2,
+          "t": "4",
+          "size": 10
+        },
+        {
+          "x": 82.1,
+          "y": 67.4,
+          "t": "5",
+          "size": 10
+        },
+        {
+          "x": 82.1,
+          "y": 41.8,
+          "t": "6",
+          "size": 10
         }
       ]
     },
-    "name": "nitrobenzene"
+    "name": "nitrobenzene, numbered"
   },
   "u2-nom-eas-donor": {
     "kind": "structure",

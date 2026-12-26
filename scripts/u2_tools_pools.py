@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import option_cards as oc  # noqa: E402
 import u2_pools as u  # noqa: E402
 from rdkit import Chem  # noqa: E402
 from rdkit.Chem import AllChem  # noqa: E402
@@ -716,7 +717,8 @@ def keq_items(node: str) -> None:
         f"Ethoxide: {keq_line(eth, yne)}. Hydroxide: {keq_line(wat, yne)}. Amide ion: {keq_line(nh3, yne)}, the largest.",
         pv(f"gaps from the course pKa table: {sizes}", OS_2),
         S(alk, "but-1-yne"), level=u.L2,
-        brief=f"pKa: alkyne C-H {g(yne)}, ethanol {g(eth)}, water {g(wat)}, ammonia {g(nh3)}. The biggest positive gap wins.")
+        brief=f"pKa: alkyne C-H {g(yne)}, ethanol {g(eth)}, water {g(wat)}, ammonia {g(nh3)}. The biggest positive gap wins.",
+        tiles={"oh": oc.small("hydroxide"), "oet": oc.small("ethoxide"), "nh2": oc.small("amide")})
 
 
 def node_keq() -> None:
@@ -786,7 +788,8 @@ def node_keq() -> None:
         f"Ammonia sits at {g(nh3)}, above {g(yne)}, so it is the weaker acid: {keq_line(nh3, yne)}.",
         pv("course pKa: only a conjugate acid with a higher pKa than the alkyne C-H passes", OS_2),
         S(alk, "but-1-yne"), level=u.L2,
-        brief=f"pKa: alkyne C-H {g(yne)}, water {g(wat)}, ethanol {g(et)}, ammonia {g(nh3)}. Find the weaker conjugate acid.")
+        brief=f"pKa: alkyne C-H {g(yne)}, water {g(wat)}, ethanol {g(et)}, ammonia {g(nh3)}. Find the weaker conjugate acid.",
+        tiles={"oh": oc.small("hydroxide"), "oet": oc.small("ethoxide"), "nh2": oc.small("amide")})
     # L2: bicarbonate extraction
     scenario(node, "u2t-keq-bicarbonate", "c1ccccc1O", "[O-]C(O)=O", "phenol", "bicarbonate",
              f"Phenol meets bicarbonate (pKa: phenol {g(ph)}, carbonic acid {g(h2co3)}). Pick the favoured side.",
@@ -932,15 +935,20 @@ def node_ewg() -> None:
         brief="You saw lone pairs spread in the last lesson. This is the same move, from a substituent.")
     sites = u.charge_sites("[O-][N+](=O)c1ccccc1", "[N+]")
     ok = sites == {"ortho", "para"}
+    nb = "[O-][N+](=O)c1ccccc1"
+    poor = [("op", "C2, C4 and C6", "As the pi bond to N shifts out of the ring, positive charge lands on the ortho and para carbons, the ones the alternating arrows reach."),
+            ("m", "C3 and C5", "Those are the meta carbons. The arrows alternate round the ring, so they jump straight past them."),
+            ("part", "C2 and C6", "That is part of the set. The positive charge starts next to the NO2 carbon, then moves two carbons with each push. Keep going round."),
+            ("ipso", "C1, the carbon on the NO2", "C1 keeps four bonds in every form, so it never carries the positive charge.")]
+    ring, at = oc.ring_from(nb, 3), {}
+    fig_nb = u.figure(nb, where=at)
     mcq(node, "u2t-ewg-meet-nitro",
-        "NO2 pulls electrons out of the ring. Show where the ring ends up positive.",
-        [("op", "At the ortho and para carbons", "As the pi bond to N shifts out of the ring, positive charge lands on the ortho and para carbons, the ones the alternating arrows reach."),
-         ("m", "At the meta carbons", "The arrows alternate round the ring, so they jump straight past the meta carbons."),
-         ("all", "At every ring carbon", "The shifts alternate, so they cannot reach every carbon. They pass over meta.")],
-        "op" if ok else None, "op",
+        "Pick the carbons that turn positive when NO2 pulls electrons out of the ring.",
+        poor,
+        oc.carbon_answer(poor, oc.carbons_at(sites)) if ok else None, "op",
         "A group that pulls through the pi system withdraws by resonance and leaves the ortho and para carbons electron poor. That is why electrophiles go meta instead.",
         pv(f"ring path parity from the carbon holding NO2: charge sites {sorted(sites)}", OS_16),
-        S("[O-][N+](=O)c1ccccc1", "nitrobenzene"), level=0)
+        {"kind": "structure", "figure": oc.numbered(fig_nb, [at[i] for i in ring]), "name": "nitrobenzene, numbered", "large": True}, level=0)
     # L1
     mcq(node, "u2t-ewg-cf3",
         "CF3 sits on a ring. Pick how it pulls electrons out of the ring.",
@@ -1293,15 +1301,22 @@ def node_phenol() -> None:
     # meet (L0): which carbons carry phenoxide's charge, by position.
     pho = "[O-]c1ccccc1"
     pos = ring_relation_of(pho, "[O-]c", charge_carriers(pho))
+    # Answered by tapping the carbons (25 Dec 2026). The old "all five" answer is gone: a student who taps
+    # all of them is told about the meta ones, and the two new answers cover a part set and C1.
+    reach = [("m", "C3 and C5", "Those are the meta carbons. Each push moves the charge two carbons along, so it jumps over them."),
+             ("part", "C2 and C6", "That is part of the set. Each push moves the charge two carbons along. Keep pushing until it is back at the O."),
+             ("ipso", "C1, the carbon on the O", "C1 keeps four bonds in every form, first to the O and then in a C=O. It never carries the charge."),
+             ("op", "C2, C4 and C6", "Each push moves the charge two carbons along, so it lands on both ortho carbons and on the para carbon.")]
+    ring, at = oc.ring_from(pho, 1), {}
+    fig_pho = u.figure(pho, where=at)
+    carried = [k + 1 for k, i in enumerate(ring) if i in charge_carriers(pho)]
     mcq(node, "u2-phen-meet-reach",
-        "Phenoxide's charge spreads into the ring. Pick the ring carbons that carry it.",
-        [("m", "The two meta carbons", "The charge moves one double bond at a time, so it jumps over the meta carbons."),
-         ("all", "All five other ring carbons", "It never lands on meta. Only every other carbon from the O gets it."),
-         ("op", "Both ortho carbons and the para carbon", "Each push moves the charge two atoms along, so it lands next door to the C-O carbon and straight across from it.")],
-        "op" if pos == {"ortho", "para"} else None, "op",
+        "Pick the carbons that carry phenoxide's charge once it spreads into the ring.",
+        reach,
+        oc.carbon_answer(reach, carried), "op",
         "Phenoxide's charge lands on the ortho and para carbons. A group sitting on one of those carbons can share the charge by resonance. A group at meta cannot.",
         pv(f"RDKit ResonanceMolSupplier: charged ring carbons sit at {sorted(pos)} to the C-O carbon", OS_17),
-        S(pho, "phenoxide"), level=0)
+        {"kind": "structure", "figure": oc.numbered(fig_pho, [at[i] for i in ring]), "name": "phenoxide, numbered", "large": True}, level=0)
     # why (L1): argue on the base.
     po, eo = len(charge_carriers(pho)), len(charge_carriers("CC[O-]"))
     mcq(node, "u2-phen-why-base",

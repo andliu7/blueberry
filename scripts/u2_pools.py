@@ -99,6 +99,8 @@ from pathlib import Path
 from rdkit import Chem, RDLogger
 from rdkit.Chem import rdDepictor
 
+import option_cards as oc  # rings numbered for the "Pick the carbons" questions
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -2597,21 +2599,28 @@ def node_nomen() -> None:
 
     # ---- context first: why the position matters (resonance, donors, acceptors, SNAr) ----
     anisole = "COc1ccccc1"
-    nmcq("u2-nom-res-donor", "Anisole's O lone pair spreads into the ring. Show where the negative charge lands.",
-         [("m", "Meta only", "Meta is two bonds from the OCH3 carbon. Because the charge moves in steps of one double bond, it skips the meta carbons."),
-          ("all", "Every ring carbon", "The charge moves along alternating bonds and cannot reach every carbon. Meta is left out."),
-          ("op", "Ortho and para", "The pair moves a double bond over each time, so the charge lands one bond (ortho) and three bonds (para) from the OCH3 carbon.")],
-         pos_key(charge_sites(anisole, "[OX2]([CH3])c")), "op",
+    def on_ring(smi: str, first: int, caption: str) -> dict:
+        at: dict[int, tuple[float, float]] = {}
+        fig = figure(smi, where=at)
+        return {"kind": "structure", "figure": oc.numbered(fig, [at[i] for i in oc.ring_from(smi, first)]), "name": caption}
+
+    donor = [("m", "C3 and C5", "Those are the meta carbons, two bonds from the OCH3 carbon. Because the charge moves in steps of one double bond, it skips them."),
+             ("part", "C2 and C6", "That is part of the set. The charge moves two carbons with each push, so follow it all the way round the ring."),
+             ("ipso", "C1, the carbon on the OCH3", "C1 keeps four bonds in every form, so it never holds the charge. The charge starts next door to it."),
+             ("op", "C2, C4 and C6", "The pair moves a double bond over each time, so the charge lands one bond (ortho) and three bonds (para) from the OCH3 carbon.")]
+    nmcq("u2-nom-res-donor", "Pick the carbons that turn negative when the O pair spreads into anisole's ring.",
+         donor, oc.carbon_answer(donor, oc.carbons_at(charge_sites(anisole, "[OX2]([CH3])c"))), "op",
          "A donor like OCH3 or OH puts negative charge on the ortho and para carbons. That is why o and p are the positions that matter.",
-         {"kind": "structure", "figure": figure(anisole), "name": "anisole"})
+         on_ring(anisole, 2, "anisole, numbered"))
     nitrobz = "[O-][N+](=O)c1ccccc1"
-    nmcq("u2-nom-res-wd", "Nitro pulls electrons out of the ring. Choose the carbons left electron poor.",
-         [("m", "Meta", "Meta is two bonds from the nitro carbon. The positive charge skips it. Meta is the least electron poor carbon."),
-          ("op", "Ortho and para", "Pulling the pair toward N moves a double bond over each time, so the positive charge lands one and three bonds from the nitro carbon."),
-          ("all", "All five carbons", "The charge alternates round the ring. It never lands on meta.")],
-         pos_key(charge_sites(nitrobz, "[N+](=O)[O-]")), "op",
+    puller = [("m", "C3 and C5", "Those are the meta carbons, two bonds from the nitro carbon. The positive charge skips them, so they are the least electron poor."),
+              ("op", "C2, C4 and C6", "Pulling the pair toward N moves a double bond over each time, so the positive charge lands one and three bonds from the nitro carbon."),
+              ("part", "C2 and C6", "That is part of the set. The positive charge moves two carbons with each push, so follow it all the way round the ring."),
+              ("ipso", "C1, the carbon on the NO2", "C1 keeps four bonds in every form, so the positive charge never lands on it.")]
+    nmcq("u2-nom-res-wd", "Pick the carbons that nitro leaves electron poor by resonance.",
+         puller, oc.carbon_answer(puller, oc.carbons_at(charge_sites(nitrobz, "[N+](=O)[O-]"))), "op",
          "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position. The positive charge skips meta, so meta keeps more of its electrons.",
-         {"kind": "structure", "figure": figure(nitrobz), "name": "nitrobenzene"})
+         on_ring(nitrobz, 3, "nitrobenzene, numbered"))
     tol = "Cc1ccccc1"
     tolnit = {"o": ("Cc1ccccc1[N+](=O)[O-]", "2-nitrotoluene"), "p": ("Cc1ccc([N+](=O)[O-])cc1", "4-nitrotoluene"), "m": ("Cc1cccc([N+](=O)[O-])c1", "3-nitrotoluene")}
     for k in ("o", "p", "m"):

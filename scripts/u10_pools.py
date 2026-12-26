@@ -70,6 +70,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdCIPLabeler, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -1598,7 +1600,10 @@ def node_red_amination() -> None:
         {k: (canon(v) if v else None) for k, v in pairs.items()}, canon(target), "one",
         "Start from the C-N bond and work back. The carbon on N that carries an H came from a C=O carbon, so that is where the C=O goes back on.",
         prov("Rule R run forward on each pair", CH_AMINE, CNBH3_CONV), lead(target, "N-cyclohexylaniline", "the target amine"),
-        level=2, concepts=AMINE + SYN, convention=CNBH3_CONV)
+        level=2, concepts=AMINE + SYN, convention=CNBH3_CONV,
+        tiles={"one": oc.together(named(S["chxone"], "cyclohexanone"), named(S["aniline"], "aniline")),
+               "ol": oc.together(named("OC1CCCCC1", "cyclohexanol"), named(S["aniline"], "aniline")),
+               "bz": oc.together(named(S["chxa"], "cyclohexanamine"), named(S["bzald"], "benzaldehyde"))})
 
 
 # ---------------------------------------------------------------------------
@@ -1872,13 +1877,14 @@ def node_diazonium() -> None:
          concepts=DIAZO + AMINE, convention=DIAZO_CONV)
 
     leave = byproduct([BZN2, "[Cl-]"], ["Clc1ccccc1"], {"n2": "N#N", "nh3": "N", "no2": "O=N[O-]"})
-    ask(node, "u10-dz-leaves", "Benzenediazonium becomes chlorobenzene. Name what leaves.",
+    ask(node, "u10-dz-leaves", "Benzenediazonium becomes chlorobenzene. Pick what leaves.",
         [("n2", "N₂ gas", "Both N atoms leave together as N₂, a very stable molecule, which makes the group a very good leaving group."),
          ("nh3", "NH₃", "NH₃ would need three H the diazonium group does not have."),
          ("no2", "Nitrite, NO₂⁻", "The diazonium N carries no O. Nitrite was the reagent that made the salt.")],
         {"n2": "n2", "nh3": "nh3", "no2": "no2"}, leave, "n2",
         "N₂ is so stable that it leaves easily. That lets Ar-N₂⁺ swap it for a new group.",
-        prov("atom and charge balance on the substitution", CH_AMINE), lead(BZN2, "benzenediazonium", "CuCl"), concepts=DIAZO)
+        prov("atom and charge balance on the substitution", CH_AMINE), lead(BZN2, "benzenediazonium", "CuCl"), concepts=DIAZO,
+        tiles={"n2": oc.small("n2"), "nh3": oc.small("ammonia"), "no2": oc.small("nitrite")})
 
     ask(node, "u10-dz-bond", "In Ar-N₂⁺ two N atoms bond to each other. Decide what kind of bond joins them.",
         [("triple", "A triple bond", "In N≡N⁺ the inner N, with four bonds, carries the + charge. The outer N keeps a lone pair."),
@@ -2227,13 +2233,14 @@ def node_azide() -> None:
          lead(az, "1-azidobutane", "LiAlH₄, then H₂O"), concepts=AMINE)
 
     leave = byproduct([az, "[H][H]"], [p], {"n2": "N#N", "nh3": "N", "hn3": "N=[N+]=[N-]"})
-    ask(node, "u10-az-leaves", "1-Azidobutane reacts with H₂ over Pd. Name what leaves.",
+    ask(node, "u10-az-leaves", "1-Azidobutane reacts with H₂ over Pd. Pick what leaves.",
         [("n2", "N₂", "The two outer N leave together as nitrogen gas, which drives the reduction."),
          ("nh3", "NH₃", "Only one N stays on carbon. The other two leave bonded to each other."),
          ("hn3", "HN₃", "Hydrazoic acid would mean all three N leave and the amine is lost.")],
         {"n2": "n2", "nh3": "nh3", "hn3": "hn3"}, leave, "n2",
         "The two outer N are already bonded to each other. When H₂ turns R-N₃ into R-NH₂, they leave together as N₂.", prov("atom balance on the reduction", CH_AMINE),
-        lead(az, "1-azidobutane", "H₂, Pd"), concepts=AMINE)
+        lead(az, "1-azidobutane", "H₂, Pd"), concepts=AMINE,
+        tiles={"n2": oc.small("n2"), "nh3": oc.small("ammonia"), "hn3": oc.small("hydrazoic")})
 
     change = carbons(p) - carbons(S["bubr"])
     ask(node, "u10-az-count", "1-Bromobutane goes through NaN₃, then LiAlH₄. Decide what happens to the carbon count.",
@@ -2346,13 +2353,14 @@ def node_curtius() -> None:
          lead(acyl, "benzoyl azide", "heat"), concepts=AMINE)
 
     leave = byproduct([acyl], [iso], {"n2": "N#N", "nh3": "N", "hn3": "N=[N+]=[N-]"})
-    ask(node, "u10-cu-leaves", "Benzoyl azide becomes isocyanatobenzene on heating. Name what leaves.",
+    ask(node, "u10-cu-leaves", "Benzoyl azide becomes isocyanatobenzene on heating. Pick what leaves.",
         [("n2", "N₂", "Two of the three azide N leave as nitrogen gas."),
          ("nh3", "NH₃", "No H is on the azide to make NH₃."),
          ("hn3", "HN₃", "One N stays in the product, so all three cannot leave.")],
         {"n2": "n2", "nh3": "nh3", "hn3": "hn3"}, leave, "n2",
         "N₂ is a very stable gas, so losing it is what drives the step.", prov("atom balance on the step", CH_AMINE),
-        lead(acyl, "benzoyl azide", "heat"), concepts=AMINE)
+        lead(acyl, "benzoyl azide", "heat"), concepts=AMINE,
+        tiles={"n2": oc.small("n2"), "nh3": oc.small("ammonia"), "hn3": oc.small("hydrazoic")})
 
     side = byproduct([iso, "O"], [amine], {"co2": "O=C=O", "co": "[C-]#[O+]", "hcooh": "O=CO"})
     pick(node, "u10-cu-water", "Give the amine isocyanatobenzene makes with water.",
@@ -2427,13 +2435,14 @@ def node_hofmann_e() -> None:
          lead("CCC(C)(C)N", "2-methylbutan-2-amine", "excess CH₃I; Ag₂O, heat"), level=2, concepts=AMINE, convention=HOFE_CONV)
 
     side = byproduct([q, "[OH-]"], [p, "O"], {"tma": "CN(C)C", "dma": "CNC", "nh3": "N"})
-    ask(node, "u10-he-leaves", "Name the leaving group a Hofmann elimination loses.",
+    ask(node, "u10-he-leaves", "Pick the leaving group a Hofmann elimination loses.",
         [("tma", "Trimethylamine, N(CH₃)₃", "When the C-N bond breaks, the N leaves with its three methyls as a neutral amine."),
          ("dma", "Dimethylamine", "No methyl is lost from N. It leaves with all three."),
          ("nh3", "Ammonia", "N keeps its three methyls when it leaves.")],
         {"tma": "tma", "dma": "dma", "nh3": "nh3"}, side, "tma",
         "N(CH₃)₃ leaves as a neutral, stable molecule, so it goes easily.", prov("atom and charge balance", CH_AMINE),
-        lead(q, "N,N,N-trimethylpentan-2-aminium", "OH⁻, heat"), concepts=AMINE)
+        lead(q, "N,N,N-trimethylpentan-2-aminium", "OH⁻, heat"), concepts=AMINE,
+        tiles={"tma": oc.small("trimethylamine"), "dma": oc.small("dimethylamine"), "nh3": oc.small("ammonia")})
 
     ask(node, "u10-he-count", "Count the different alkenes this salt can give, leaving out E/Z isomers.",
         [("two", "Two", "There are two kinds of β-carbon with H, the CH₃ (C1) and the CH₂ (C3)."),

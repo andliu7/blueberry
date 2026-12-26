@@ -208,8 +208,8 @@
 
 /* THE MOLECULE CARDS on the question screen and the opening guess: two across
    at every width, so a comparison is always side by side. Three go in one row
-   where the column is wide enough; on a phone the third sits centred under the
-   first two. Four are held to a narrower column on a wide screen, so two rows
+   where the column is wide enough, and on a phone all three stack at one size.
+   Four are held to a narrower column on a wide screen, so two rows
    of squares and the question still fit one screen. */
 .option-cards {
   width: 100%;
@@ -236,18 +236,9 @@
     height: 7.75rem;
   }
 }
-.option-cards[data-count="3"] > :last-child {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc(50% - 0.3125rem);
-}
 @media (min-width: 560px) {
   .option-cards[data-count="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .option-cards[data-count="3"] > :last-child {
-    grid-column: auto;
-    width: 100%;
   }
 }
 .option-cards .option-tile__caption {

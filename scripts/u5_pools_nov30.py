@@ -33,6 +33,8 @@ import types
 
 from rdkit import Chem
 
+import option_cards as oc
+
 g: types.ModuleType  # u5_pools, bound by build_all()
 
 
@@ -219,7 +221,10 @@ def worked_items() -> list:
             "Worked example. Step 1: cut the ether at each C-O bond on paper. Step 2: one cut gives propan-2-olate plus bromoethane, the other ethoxide plus 2-bromopropane. Step 3: the bromoethane carbon is 1°, so SN2 works. The 2-bromopropane carbon is 2°, so E2 competes. Step 4: choose propan-2-olate and bromoethane, making the alkoxide with NaH first.",
             prov("Rule W: each cut's halide carbon classed by carbon neighbours", ETH),
             lead("CCOC(C)C", "2-ethoxypropane", "the target, 2-ethoxypropane"), level=0, concepts=DEPROT,
-            brief="First step: cut the ether at each C-O bond and ask which halide carbon is less crowded.")
+            brief="First step: cut the ether at each C-O bond and ask which halide carbon is less crowded.",
+            tiles={"good": oc.together(named(routes["good"][0], "propan-2-olate"), named(routes["good"][1], "bromoethane")),
+                   "bad": oc.together(named(routes["bad"][0], "ethoxide"), named(routes["bad"][1], "2-bromopropane")),
+                   "two": oc.together(named(routes["two"][0], "propan-2-olate"), named(routes["two"][1], "2-bromopropane"))})
 
     def pg() -> None:
         node = "u5-protecting"
@@ -406,7 +411,10 @@ def worked_items() -> list:
             prov("Rule X: one equivalent cuts the C-O bond to the least substituted carbon when none is tertiary", CLV,
                  "HI cleaves by SN1 at a tertiary carbon and by SN2 at the least substituted one otherwise"),
             lead(s, "2-ethoxypropane", "2-ethoxypropane + HI"), level=0, concepts=LG,
-            brief="First step: check for SN1. Is either carbon on the O 3° or benzylic.")
+            brief="First step: check for SN1. Is either carbon on the O 3° or benzylic.",
+            tiles={"sn2": oc.together(named(sets["sn2"][0], "iodoethane"), named(sets["sn2"][1], "propan-2-ol")),
+                   "big": oc.together(named(sets["big"][0], "2-iodopropane"), named(sets["big"][1], "ethanol")),
+                   "both": oc.together(named(sets["both"][0], "iodoethane"), named(sets["both"][1], "2-iodopropane"))})
 
     def dc() -> None:
         node = "u5-diol-cleave"

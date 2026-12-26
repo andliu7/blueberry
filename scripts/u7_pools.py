@@ -85,6 +85,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdCIPLabeler, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -1407,14 +1409,15 @@ def node_acetal() -> None:
 
     left = [S["etcho"], "CO", "CO"]
     cand = {"water": "O", "oh": "[OH-]", "meoh": "CO"}
-    ask(node, "u7-acl-water", "Propanal and two CH₃OH give the dimethyl acetal and one other product. Name it.",
+    ask(node, "u7-acl-water", "Propanal and two CH₃OH give the dimethyl acetal and one other product. Pick it.",
         [("water", "Water", "Once acid protonates it, the carbonyl oxygen leaves as water. Removing that water is what drives the acetal to form."),
          ("oh", "Hydroxide ion", "In acid, the OH picks up a proton first, then leaves as neutral water. Hydroxide is a poor leaving group, so it never comes off here."),
          ("meoh", "Methanol", "No methanol is given back while the acetal forms, because both are built into it.")],
         {k: k for k in cand}, byproduct(left, [acetal], cand), "water",
         "The carbonyl oxygen is the one atom of propanal the acetal does not keep. After acid protonates it, it leaves as water, which is why taking that water out pulls the reaction toward the acetal.",
         prov("Rule C, then RDKit atom balance over each candidate", CH),
-        lead(acetal, "1,1-dimethoxypropane", "the acetal"), concepts=OXY)
+        lead(acetal, "1,1-dimethoxypropane", "the acetal"), concepts=OXY,
+        tiles={"water": oc.small("water"), "oh": oc.small("hydroxide"), "meoh": oc.small("methanol")})
 
     s = "OCCCC=O"
     lac = intramolecular_hemiacetal(s)
@@ -1661,7 +1664,10 @@ def node_imine() -> None:
         {k: (made[k] == [target]) for k in pairs}, True, "right",
         "An imine is a carbonyl and a primary amine joined with loss of water, so you can undo it on paper by cutting the C=N and putting O back on the carbon. The CH side was benzaldehyde, and the N with its cyclohexyl was cyclohexanamine.",
         prov("Rule C run on each pair and compared with the target", CH),
-        lead(target, "N-benzylidenecyclohexanamine", "the target imine"), level=2, concepts=NIT)
+        lead(target, "N-benzylidenecyclohexanamine", "the target imine"), level=2, concepts=NIT,
+        tiles={"right": oc.together(named(pairs["right"][0], "benzaldehyde"), named(pairs["right"][1], "cyclohexanamine")),
+               "swap": oc.together(named(pairs["swap"][0], "cyclohexanone"), named(pairs["swap"][1], "benzylamine")),
+               "acid": oc.together(named(pairs["acid"][0], "benzoic acid"), named(pairs["acid"][1], "cyclohexanamine"))})
 
     s = "CC(=O)CCCN"
     rw = Chem.RWMol(mol(s))
@@ -2229,14 +2235,15 @@ def node_to_ch2() -> None:
          concepts=RED)
 
     cand = {"n2": "N#N", "nh3": "N", "water": "O"}
-    ask(node, "u7-ch2-n2", "A gas bubbles off as the hydrazone of cyclohexanone becomes cyclohexane. Name the gas.",
+    ask(node, "u7-ch2-n2", "A gas bubbles off as the hydrazone of cyclohexanone becomes cyclohexane. Pick the gas.",
         [("n2", "N₂", "Both nitrogens leave together as N₂, a very stable molecule. Its escape drives the reaction."),
          ("nh3", "NH₃", "Count the atoms. The two N leave together, with too few H for two NH₃."),
          ("water", "Water", "The oxygen already left when the hydrazone formed, so this step can only lose nitrogen.")],
         {k: k for k in cand}, byproduct([hz], [to_ch2(s)], cand), "n2",
         "Both nitrogens of the hydrazone leave together as N₂, and because that gas is very stable, its escape drives the Wolff-Kishner forward.",
         prov("RDKit atom balance over each candidate", CH), structure(hz, "cyclohexylidenehydrazine", "the hydrazone, hot base"),
-        concepts=RED)
+        concepts=RED,
+        tiles={"n2": oc.small("n2"), "nh3": oc.small("ammonia"), "water": oc.small("water")})
 
     s = "CC(=O)CCC1OCCO1"
     acid_sensitive = mol(s).HasSubstructMatch(Chem.MolFromSmarts("[CX4]([OX2][#6])[OX2][#6]"))
@@ -2421,14 +2428,15 @@ def node_thioacetal() -> None:
 
     left = [S["chx"], "SCCS"]
     cand = {"water": "O", "h2s": "S", "oh": "[OH-]"}
-    ask(node, "u7-thi-water", "Cyclohexanone and ethane-1,2-dithiol form the thioacetal. Name the small molecule lost.",
+    ask(node, "u7-thi-water", "Cyclohexanone and ethane-1,2-dithiol form the thioacetal. Pick the small molecule lost.",
         [("water", "Water", "The carbonyl oxygen leaves with the two SH hydrogens."),
          ("h2s", "H₂S", "Both sulfurs stay in the ring, which means the oxygen is the atom that has to leave."),
          ("oh", "Hydroxide ion", "The Lewis acid takes hold of the O first. That lets it leave as water, carrying the two SH hydrogens, never as free hydroxide.")],
         {k: k for k in cand}, byproduct(left, [condense(S["chx"], "[*]SCCS[*]")], cand), "water",
         "Since both sulfurs stay in the ring, the atom that leaves has to be the oxygen. It takes the H from each SH with it and goes as water, the same as in acetal formation.",
         prov("Rule C, then RDKit atom balance over each candidate", CH),
-        lead(S["chx"], "cyclohexanone", "cyclohexanone + dithiol"), concepts=OXY)
+        lead(S["chx"], "cyclohexanone", "cyclohexanone + dithiol"), concepts=OXY,
+        tiles={"water": oc.small("water"), "h2s": oc.small("h2s"), "oh": oc.small("hydroxide")})
 
     s = S["acph"]
     two_step = raney(condense(s, "[*]SCCS[*]"))
@@ -2860,14 +2868,17 @@ def node_cannizzaro() -> None:
 
     s = S["phcho"]
     got = cannizzaro(s)
-    ask(node, "u7-can-pair", "Benzaldehyde left in concentrated NaOH gives a pair of products. Name them.",
+    ask(node, "u7-can-pair", "Benzaldehyde left in concentrated NaOH gives a pair of products. Pick them.",
         [("both", "Phenylmethanol and benzoate", "One aldehyde goes down to the alcohol while the other goes up to the carboxylate."),
          ("alc", "Two phenylmethanol", "Something must be oxidised for one aldehyde to be reduced. Hydride comes from the other aldehyde."),
          ("acid", "Two benzoate", "Two benzoates would need an outside oxidant, and none is present.")],
         {"both": sorted([canon("OCc1ccccc1"), canon("[O-]C(=O)c1ccccc1")]), "alc": [canon("OCc1ccccc1")] * 2,
          "acid": [canon("[O-]C(=O)c1ccccc1")] * 2}, [canon(x) for x in got], "both",
         "Cannizzaro is a disproportionation. One aldehyde goes up in oxidation level while the other goes down. So the products always come as a pair, one carboxylate with one alcohol.",
-        prov("Rule O for Cannizzaro", CH), lead(s, "benzaldehyde", "benzaldehyde + conc. NaOH"), concepts=RED)
+        prov("Rule O for Cannizzaro", CH), lead(s, "benzaldehyde", "benzaldehyde + conc. NaOH"), concepts=RED,
+        tiles={"both": oc.together(named("OCc1ccccc1", "phenylmethanol"), named("[O-]C(=O)c1ccccc1", "benzoate")),
+               "alc": oc.together(named("OCc1ccccc1", "phenylmethanol"), named("OCc1ccccc1", "phenylmethanol")),
+               "acid": oc.together(named("[O-]C(=O)c1ccccc1", "benzoate"), named("[O-]C(=O)c1ccccc1", "benzoate"))})
 
     s = S["pivald"]
     got = cannizzaro(s)
@@ -2942,14 +2953,15 @@ def node_mpv() -> None:
 
     left = [S["chx"], "CC(C)O"]
     cand = {"acetone": "CC(C)=O", "h2": "[H][H]", "water": "O"}
-    ask(node, "u7-mpv-byproduct", "Propan-2-ol reduces cyclohexanone (MPV). Name what the propan-2-ol becomes.",
+    ask(node, "u7-mpv-byproduct", "Propan-2-ol reduces cyclohexanone (MPV). Pick what the propan-2-ol becomes.",
         [("acetone", "Propanone", "Propan-2-ol gives up the H on its carbon, becoming the ketone. Distilling propanone out drives the reaction."),
          ("h2", "Hydrogen gas", "No H₂ is set free. The hydride goes straight from propan-2-ol's carbon to the ketone carbon."),
          ("water", "Water", "No oxygen leaves, because both partners keep theirs.")],
         {k: k for k in cand}, byproduct(left, [reduce_co(S["chx"])], cand), "acetone",
         "One hydride moves from propan-2-ol to cyclohexanone, which reduces the ketone to cyclohexanol. Propan-2-ol has given up the H on its carbon, so it becomes propanone.",
         prov("Rule R, then RDKit atom balance over each candidate", CH),
-        lead(S["chx"], "cyclohexanone", "cyclohexanone + propan-2-ol"), concepts=RED)
+        lead(S["chx"], "cyclohexanone", "cyclohexanone + propan-2-ol"), concepts=RED,
+        tiles={"acetone": named(cand["acetone"], "propanone"), "h2": oc.small("h2"), "water": oc.small("water")})
 
     s = "OC1CCCCC1"
     pick(node, "u7-mpv-oppenauer", "Cyclohexanol reacts with Al(OtBu)₃ and excess propanone (Oppenauer). Find the product.",

@@ -37,6 +37,8 @@ import types
 
 from rdkit import Chem
 
+import option_cards as oc
+
 import u5_pools_nov30 as n30
 
 g: types.ModuleType  # u5_pools, bound by build_all()
@@ -395,7 +397,13 @@ def quiz_b() -> list:
             ok[0] if len(ok) == 1 else None, "good",
             "Cut the ether at each C-O bond. One cut needs a 3° halide, which eliminates. The other puts the crowded group on the O and leaves a 1° halide to attack, so choose tert-butoxide and 1-bromopropane.",
             prov("Rule W: each cut's halide carbon classed by carbon neighbours; each pair's ether built by graph edit", ETH),
-            lead(target, "2-methyl-2-propoxypropane", "the target ether"), level=2, concepts=DEPROT)
+            lead(target, "2-methyl-2-propoxypropane", "the target ether"), level=2, concepts=DEPROT,
+            tiles={"good": oc.together(named(canon(pairs["good"][0].replace("O", "[O-]", 1)),
+                   "2-methylpropan-2-olate"), named(pairs["good"][1], "1-bromopropane")),
+                   "bad": oc.together(named(canon(pairs["bad"][0].replace("O", "[O-]", 1)),
+                   "propan-1-olate"), named(pairs["bad"][1], "2-bromo-2-methylpropane")),
+                   "two": oc.together(named(canon(pairs["two"][0].replace("O", "[O-]", 1)),
+                   "2-methylpropan-2-olate"), named(pairs["two"][1], "2-bromopropane"))})
 
     def space_ts() -> None:
         s = "OCCC1CCCCC1"

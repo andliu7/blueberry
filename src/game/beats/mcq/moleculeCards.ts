@@ -26,7 +26,7 @@
  */
 import { mcqOptionTiles, mcqVisualFor, type NamedFigure } from "./mcqFigures";
 import { WHY_PAIRED, WHY_RULE, sayWhyTarget } from "../sayWhy";
-import { sharedFitBoxes, type FigureBox } from "../../onboarding/figures";
+import { inkBox, sharedFitBoxes, type FigureBox } from "../../onboarding/figures";
 
 /**
  * Where a card's drawing comes from. "a" and "b" are the two sides of the
@@ -144,6 +144,10 @@ export interface OptionCards {
  * lines, so no card zooms in past this many drawing units across.
  */
 const MIN_BOX = 66;
+/** The least height a card shows, so a small molecule on a wide card is not zoomed into bars either. */
+const MIN_BOX_H = 46;
+/** The space kept around the drawing. */
+const INK_PAD = 4;
 
 function roomy(box: FigureBox): FigureBox {
   const grow = MIN_BOX / Math.max(box.w, box.h);
@@ -159,8 +163,18 @@ function roomy(box: FigureBox): FigureBox {
  */
 function boxesOf(cards: Readonly<Record<string, NamedFigure>>): Readonly<Record<string, FigureBox>> {
   const ids = Object.keys(cards);
-  const boxes = sharedFitBoxes(ids.map((id) => cards[id]!.figure));
-  return Object.fromEntries(ids.map((id, index) => [id, roomy(boxes[index]!)]));
+  const figures = ids.map((id) => cards[id]!.figure);
+  const boxes = sharedFitBoxes(figures);
+  // Two molecules side by side are wide and short. Without the empty space above and below them, they fill a wide
+  // phone card instead of shrinking to fit its height. Every card still gets the same height, so one scale.
+  const tallest = Math.max(MIN_BOX_H, ...figures.map((figure) => inkBox(figure, INK_PAD).h));
+  return Object.fromEntries(
+    ids.map((id, index) => {
+      const box = roomy(boxes[index]!);
+      const h = Math.min(box.h, tallest);
+      return [id, { ...box, y: box.y + (box.h - h) / 2, h }];
+    }),
+  );
 }
 
 /**

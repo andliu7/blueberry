@@ -157,24 +157,29 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Find the carbons that share the + bromine leaves when it bonds to a ring carbon.",
+          "prompt": "Pick the carbons that share the + after bromine bonds to C1.",
           "brief": "Start the + beside the sp3 carbon, then push each C=C toward it.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "self",
-              "text": "On the carbon that took the bromine",
-              "why": "That carbon is now sp3 with four bonds (ring, ring, H, Br). It has no empty p orbital, so it cannot hold the +."
+              "text": "C1, the carbon that took the bromine",
+              "why": "C1 is now sp3 with four bonds (ring, ring, H, Br). It has no empty p orbital, so it cannot hold the +."
             },
             {
               "id": "op",
-              "text": "Ortho and para to the new C-Br carbon",
+              "text": "C2, C4 and C6",
               "why": "Pushing a C=C toward the + moves the charge two carbons along each time. It visits ortho, then para, then the other ortho."
             },
             {
               "id": "m",
-              "text": "Meta to the new C-Br carbon",
-              "why": "Every shift moves the + two atoms. It goes ortho, para, then ortho again, skipping the meta carbons every time."
+              "text": "C3 and C5",
+              "why": "Those are the meta carbons. Every shift moves the + two atoms, so it skips them every time."
+            },
+            {
+              "id": "part",
+              "text": "C2 and C6",
+              "why": "That is part of the set. Push each C=C toward the + and follow it until it reaches the other side of C1."
             }
           ]
         }
@@ -786,7 +791,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Name the electrophile that attacks the ring in nitration.",
+          "prompt": "Pick the electrophile that attacks the ring in nitration.",
           "correctOptionId": "no2p",
           "options": [
             {
@@ -18538,78 +18543,114 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 39.2,
-          "y1": 61.0,
-          "x2": 51.3,
-          "y2": 54.0
+          "x1": 40.8,
+          "y1": 60.2,
+          "x2": 52.9,
+          "y2": 53.2
         },
         {
-          "x1": 51.3,
-          "y1": 54.0,
-          "x2": 51.4,
-          "y2": 34.0
+          "x1": 52.9,
+          "y1": 53.2,
+          "x2": 53.0,
+          "y2": 33.2
         },
         {
-          "x1": 51.4,
-          "y1": 34.0,
-          "x2": 68.7,
-          "y2": 24.0,
+          "x1": 53.0,
+          "y1": 33.2,
+          "x2": 70.3,
+          "y2": 23.2,
           "order": 2
         },
         {
-          "x1": 68.7,
-          "y1": 24.0,
-          "x2": 86.0,
-          "y2": 34.0
+          "x1": 70.3,
+          "y1": 23.2,
+          "x2": 87.6,
+          "y2": 33.2
         },
         {
-          "x1": 86.0,
-          "y1": 34.0,
-          "x2": 86.0,
-          "y2": 54.0,
+          "x1": 87.6,
+          "y1": 33.2,
+          "x2": 87.6,
+          "y2": 53.2,
           "order": 2
         },
         {
-          "x1": 86.0,
-          "y1": 54.0,
-          "x2": 68.6,
-          "y2": 64.0
+          "x1": 87.6,
+          "y1": 53.2,
+          "x2": 70.2,
+          "y2": 63.2
         },
         {
-          "x1": 68.6,
-          "y1": 64.0,
-          "x2": 51.3,
-          "y2": 54.0
+          "x1": 70.2,
+          "y1": 63.2,
+          "x2": 52.9,
+          "y2": 53.2
         },
         {
-          "x1": 51.3,
-          "y1": 54.0,
-          "x2": 41.8,
-          "y2": 48.5
+          "x1": 52.9,
+          "y1": 53.2,
+          "x2": 43.4,
+          "y2": 47.8
         }
       ],
       "labels": [
         {
-          "x": 34.0,
-          "y": 69.0,
+          "x": 35.6,
+          "y": 68.2,
           "t": "Br",
           "size": 13
         },
         {
-          "x": 68.6,
-          "y": 76.5,
+          "x": 70.2,
+          "y": 75.8,
           "t": "+",
           "size": 13
         },
         {
-          "x": 36.6,
-          "y": 49.5,
+          "x": 38.2,
+          "y": 48.8,
           "t": "H",
           "size": 11
+        },
+        {
+          "x": 53.7,
+          "y": 66.2,
+          "t": "1",
+          "size": 10
+        },
+        {
+          "x": 62.0,
+          "y": 71.0,
+          "t": "2",
+          "size": 10
+        },
+        {
+          "x": 95.4,
+          "y": 61.7,
+          "t": "3",
+          "size": 10
+        },
+        {
+          "x": 95.4,
+          "y": 32.8,
+          "t": "4",
+          "size": 10
+        },
+        {
+          "x": 70.3,
+          "y": 18.3,
+          "t": "5",
+          "size": 10
+        },
+        {
+          "x": 45.2,
+          "y": 32.7,
+          "t": "6",
+          "size": 10
         }
       ]
     },
-    "name": "the sigma complex: Br added at the sp3 carbon"
+    "name": "the sigma complex: Br added at C1"
   },
   "u3-aren-count": {
     "kind": "structure",
@@ -19624,48 +19665,47 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 46.0,
-          "y1": 44.0,
-          "x2": 54.0,
-          "y2": 44.0,
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
           "order": 2
         },
         {
-          "x1": 66.0,
-          "y1": 44.0,
-          "x2": 74.0,
-          "y2": 44.0,
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
           "order": 2
-        }
-      ],
-      "labels": [
-        {
-          "x": 40.0,
-          "y": 49.0,
-          "t": "O",
-          "size": 13
         },
         {
-          "x": 60.0,
-          "y": 49.0,
-          "t": "N",
-          "size": 13
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
         },
         {
-          "x": 69.0,
-          "y": 42.5,
-          "t": "+",
-          "size": 13
-        },
-        {
-          "x": 80.0,
-          "y": 49.0,
-          "t": "O",
-          "size": 13
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
         }
       ]
     },
-    "name": "nitronium ion, NO₂⁺"
+    "name": "benzene + HNO₃, H₂SO₄"
   },
   "u3-nit-ester": {
     "kind": "structure",
@@ -20445,35 +20485,41 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 42.6,
-          "y1": 53.9,
+          "x1": 42.7,
+          "y1": 29.1,
           "x2": 60.0,
-          "y2": 44.0
+          "y2": 39.0
         },
         {
           "x1": 60.0,
-          "y1": 44.0,
+          "y1": 39.0,
           "x2": 72.1,
-          "y2": 37.0,
-          "order": 3
+          "y2": 32.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 60.1,
+          "y2": 53.0
         }
       ],
       "labels": [
         {
-          "x": 77.4,
-          "y": 39.1,
+          "x": 77.3,
+          "y": 34.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 86.4,
-          "y": 32.6,
-          "t": "+",
+          "x": 60.1,
+          "y": 64.0,
+          "t": "Cl",
           "size": 13
         }
       ]
     },
-    "name": "the acylium ion"
+    "name": "acetyl chloride + AlCl₃"
   },
   "u3-acyl-once": {
     "kind": "structure",
@@ -30714,6 +30760,235 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "name": "phenol"
     }
   },
+  "u3-nit-electrophile": {
+    "no2p": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 44.0,
+            "y1": 44.0,
+            "x2": 54.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 66.0,
+            "y1": 44.0,
+            "x2": 76.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.0,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 60.0,
+            "y": 49.0,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 42.5,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 82.0,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "nitronium ion"
+    },
+    "no2m": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 69.5,
+            "y1": 33.5,
+            "x2": 69.5,
+            "y2": 43.5,
+            "order": 2
+          },
+          {
+            "x1": 64.3,
+            "y1": 52.5,
+            "x2": 55.7,
+            "y2": 57.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 69.5,
+            "y": 32.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 69.5,
+            "y": 54.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 50.5,
+            "y": 65.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 60.5,
+            "y": 59.0,
+            "t": "−",
+            "size": 13
+          }
+        ]
+      },
+      "name": "nitrite"
+    },
+    "hno3": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 60.0,
+            "y1": 33.5,
+            "x2": 60.0,
+            "y2": 43.5,
+            "order": 2
+          },
+          {
+            "x1": 65.2,
+            "y1": 52.5,
+            "x2": 73.9,
+            "y2": 57.5
+          },
+          {
+            "x1": 54.8,
+            "y1": 52.5,
+            "x2": 46.1,
+            "y2": 57.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 32.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 60.0,
+            "y": 54.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 48.0,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 79.1,
+            "y": 65.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 89.1,
+            "y": 59.0,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 40.9,
+            "y": 65.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "nitric acid"
+    },
+    "no3m": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 60.0,
+            "y1": 33.5,
+            "x2": 60.0,
+            "y2": 43.5,
+            "order": 2
+          },
+          {
+            "x1": 65.2,
+            "y1": 52.5,
+            "x2": 73.9,
+            "y2": 57.5
+          },
+          {
+            "x1": 54.8,
+            "y1": 52.5,
+            "x2": 46.1,
+            "y2": 57.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 32.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 60.0,
+            "y": 54.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 48.0,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 79.1,
+            "y": 65.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 89.1,
+            "y": 59.0,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 40.9,
+            "y": 65.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 50.9,
+            "y": 59.0,
+            "t": "−",
+            "size": 13
+          }
+        ]
+      },
+      "name": "nitrate"
+    }
+  },
   "u3-nit-ester": {
     "ortho": {
       "figure": {
@@ -32589,6 +32864,116 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ]
       },
       "name": "phenyl acetate"
+    }
+  },
+  "u3-acyl-ion": {
+    "acylium": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 40.9,
+            "y1": 54.9,
+            "x2": 54.8,
+            "y2": 47.0
+          },
+          {
+            "x1": 65.2,
+            "y1": 41.0,
+            "x2": 73.9,
+            "y2": 36.1,
+            "order": 3
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 49.0,
+            "t": "C",
+            "size": 13
+          },
+          {
+            "x": 79.1,
+            "y": 38.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 89.1,
+            "y": 31.6,
+            "t": "+",
+            "size": 13
+          }
+        ]
+      },
+      "name": "acylium ion"
+    },
+    "carbanion": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.1,
+            "y1": 38.5,
+            "x2": 60.0,
+            "y2": 49.5
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.5,
+            "x2": 46.1,
+            "y2": 41.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 62.0,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 40.9,
+            "y": 43.5,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "acetyl anion"
+    },
+    "radical": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.1,
+            "y1": 38.5,
+            "x2": 60.0,
+            "y2": 49.5
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.5,
+            "x2": 46.1,
+            "y2": 41.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.9,
+            "y": 43.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 60.0,
+            "y": 62.0,
+            "t": "•",
+            "size": 13
+          }
+        ]
+      },
+      "name": "acetyl radical"
     }
   },
   "u3-acyl-norearr": {

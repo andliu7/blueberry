@@ -92,6 +92,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -826,8 +828,11 @@ def check_bounds(fig: dict, what: str) -> None:
             fail(f"figure {what}: marker ring outside the viewBox")
 
 
-def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = None) -> dict:
+def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = None,
+           where: dict[int, tuple[float, float]] | None = None) -> dict:
     """
+    `where` hands back each atom's drawn position, so a ring can be numbered (option_cards.py).
+
     A skeletal drawing in Unit 1's format. Off-ring heteroatoms are condensed
     with their H count (OH, NH_2); charges sit beside their atom; `marks`
     circles atoms; `h_on` draws one explicit H on each listed carbon (the
@@ -874,6 +879,9 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
 
     def at(i: int) -> tuple[float, float]:
         return (W / 2 + (pts[i][0] - cx) * scale, H_FIG / 2 + 2 + (pts[i][1] - cy) * scale)
+
+    if where is not None:
+        where.update({a.GetIdx(): tuple(r1(v) for v in at(a.GetIdx())) for a in m.GetAtoms()})
 
     # NO2 and SO3H are written condensed, as a textbook does: their oxygens are
     # not drawn and one label stands for the group.
@@ -1354,13 +1362,18 @@ def node_arenium() -> None:
     base_m = mol(sig["base"])
     sp3 = [a.GetIdx() for a in base_m.GetAtoms() if a.IsInRing() and a.GetHybridization() == Chem.HybridizationType.SP3]
     vis = structure(sig["base"], "", "the sigma complex: Br added at the sp3 carbon", check=False, h_on=sp3)
-    mcq(node, "u3-aren-meet-where", "Find the carbons that share the + bromine leaves when it bonds to a ring carbon.",
-        [("op", "Ortho and para to the new C-Br carbon", "Pushing a C=C toward the + moves the charge two carbons along each time. It visits ortho, then para, then the other ortho."),
-         ("m", "Meta to the new C-Br carbon", "Every shift moves the + two atoms. It goes ortho, para, then ortho again, skipping the meta carbons every time."),
-         ("self", "On the carbon that took the bromine", "That carbon is now sp3 with four bonds (ring, ring, H, Br). It has no empty p orbital, so it cannot hold the +.")],
-        derived, "op",
+    # Answered by tapping the carbons (25 Dec 2026): C1 is the carbon Br bonded to.
+    ring_plus = [("op", "C2, C4 and C6", "Pushing a C=C toward the + moves the charge two carbons along each time. It visits ortho, then para, then the other ortho."),
+                 ("m", "C3 and C5", "Those are the meta carbons. Every shift moves the + two atoms, so it skips them every time."),
+                 ("part", "C2 and C6", "That is part of the set. Push each C=C toward the + and follow it until it reaches the other side of C1."),
+                 ("self", "C1, the carbon that took the bromine", "C1 is now sp3 with four bonds (ring, ring, H, Br). It has no empty p orbital, so it cannot hold the +.")]
+    at: dict[int, tuple[float, float]] = {}
+    fig_sig = figure(sig["base"], h_on=sp3, where=at)
+    mcq(node, "u3-aren-meet-where", "Pick the carbons that share the + after bromine bonds to C1.",
+        ring_plus, oc.carbon_answer(ring_plus, oc.carbons_at(set(rel_words))), "op",
         "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp3 carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
-        prov("sigma complex walk on benzene: + on " + ", ".join(rel_words) + " carbons", sec), vis,
+        prov("sigma complex walk on benzene: + on " + ", ".join(rel_words) + " carbons", sec),
+        {"kind": "structure", "figure": oc.numbered(fig_sig, [at[i] for i in oc.ring_from(sig["base"], sp3[0])]), "name": "the sigma complex: Br added at C1"},
         brief="Start the + beside the sp3 carbon, then push each C=C toward it.", level=0, concepts=concepts)
 
     derived = {3: "three", 2: "two", 4: "four"}.get(sig["total"])
@@ -1584,7 +1597,7 @@ def node_nitration() -> None:
     formul = {k: formula(v) for k, v in species.items()}
     cation = [k for k, c in charge.items() if c == 1]
     derived = cation[0] if len(cation) == 1 else None
-    mcq(node, "u3-nit-electrophile", "Name the electrophile that attacks the ring in nitration.",
+    mcq(node, "u3-nit-electrophile", "Pick the electrophile that attacks the ring in nitration.",
         [("no2p", "NO₂⁺, the nitronium ion", "This is the linear ion O=N+=O. It is positive and short of electrons at N, so the ring's pi electrons attack it. Sulfuric acid makes it from nitric acid."),
          ("no2m", "NO₂⁻, the nitrite ion", "Nitrite is negatively charged, so it is a nucleophile. The ring needs something electron poor to attack."),
          ("hno3", "HNO₃ itself", "Nitric acid alone is too weak an electrophile for benzene. The sulfuric acid is there to turn it into NO2+."),
@@ -1592,7 +1605,11 @@ def node_nitration() -> None:
         derived, "no2p",
         "The nitronium ion, NO2+, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
         prov("RDKit formal charges: " + ", ".join(f"{formul[k]} {charge[k]:+d}" for k in species) + "; NO2+ named as the electrophile by the pathway map's own blurb", sec),
-        structure("O=[N+]=O", "nitronium", "nitronium ion, NO₂⁺", check=False), concepts=concepts)
+        structure("c1ccccc1", "benzene", "benzene + HNO₃, H₂SO₄"), concepts=concepts,
+        tiles={"no2p": oc.small("nitronium"),
+               "no2m": oc.small("nitrite"),
+               "hno3": oc.small("nitric"),
+               "no3m": oc.small("nitrate")})
 
     mb = S("mebenzoate")
     major = eas_major(mb, "NO2")
@@ -1762,7 +1779,8 @@ def node_fc_acyl() -> None:
         derived, "acylium",
         f"The acylium ion ({f}, charge {ch:+d}) is the electrophile, which AlCl3 makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
         prov(f"RDKit formula {f} and formal charge {ch:+d} of the acylium ion", sec),
-        structure(acylium, "acylium", "the acylium ion", check=False), concepts=concepts)
+        structure("CC(=O)Cl", "acetyl chloride", "acetyl chloride + AlCl₃"), concepts=concepts,
+        tiles={"acylium": oc.small("acylium"), "carbanion": oc.small("acetyl_anion"), "radical": oc.small("acetyl_radical")})
 
     acp = S("acetophenone")
     derived = "deact" if one_class(acp) == "withdrawer" else None

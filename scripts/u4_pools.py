@@ -58,6 +58,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -998,6 +1000,12 @@ def nm(smi: str, name: str, caption: str | None = None, **kw) -> dict:
     return named(canon(smi), name, caption, **kw)
 
 
+def SET(sets: dict[str, list[str]], names: dict[str, str]) -> dict:
+    """One card per answer that is a set of products: both molecules on one card, or the single one."""
+    drawn = {k: [nm(s, names[s]) for s in smis] for k, smis in sets.items()}
+    return {k: cards[0] if len(cards) == 1 else oc.together(*cards) for k, cards in drawn.items()}
+
+
 def reagent(smi: str, caption: str) -> dict:
     """
     A reagent-only stem for a "pick one of these" item whose options are all
@@ -1177,17 +1185,20 @@ def node_meisenheimer() -> None:
         level=0, concepts=MEIS_CONCEPTS)
 
     rels = info["ring"]
-    word = {frozenset({"ortho", "para"}): "op", frozenset({"meta"}): "meta", frozenset({"ipso"}): "ipso"}.get(frozenset(rels), "other")
-    # Stands alone (audit 23 Oct, top-25 #24): tests shuffle the order, so "that complex" pointed at nothing.
-    mcq(node, "u4-meis-sites", "Show where the charge can go after methoxide adds at C-Cl of 1-chloro-4-nitrobenzene.",
-        [("op", "Ortho and para to the attacked carbon", "The pair moves across each C=C in turn, to ortho, then para, then the other ortho. Every hop skips one carbon."),
-         ("meta", "Meta to the attacked carbon", "The meta carbons sit between charged ones. The walk always jumps over them."),
-         ("ipso", "On the attacked carbon itself", "That carbon is sp³, with four bonds but no lone pair. It cannot hold the charge.")],
-        word, "op",
+    # Answered by tapping the carbons (25 Dec 2026): C1 is the carbon methoxide adds to.
+    minus = [("op", "C2, C4 and C6", "The pair moves across each C=C in turn, to ortho, then para, then the other ortho. Every hop skips one carbon."),
+             ("meta", "C3 and C5", "Those are the meta carbons. They sit between charged ones, and the walk always jumps over them."),
+             ("part", "C2 and C6", "That is part of the set. The pair hops two carbons at a time, so keep going until it comes back round to C1."),
+             ("ipso", "C1, the attacked carbon", "C1 is sp³, with four bonds but no lone pair. It cannot hold the charge.")]
+    at: dict[int, tuple[float, float]] = {}
+    fig_sub = oc.u0.figure(pcnb, where=at)
+    mcq(node, "u4-meis-sites", "Pick the carbons that can carry the minus after methoxide adds at C1.",
+        minus, oc.carbon_answer(minus, oc.carbons_at(rels)), "op",
         "Like an arenium ion in reverse, the charge sits ortho and para to where the nucleophile added, so an acceptor has to be ortho or para to help.",
         prov(f"Rule 4 walk: {len(forms)} forms; ring carbons reached, by relation: {sorted(rels)}", sec),
         # The substrate, not the complex: the complex drawing shows the minus ortho, which gives the answer away.
-        structure(pcnb, N4("pcnb"), "1-chloro-4-nitrobenzene + ⁻OCH₃"), concepts=MEIS_CONCEPTS)
+        {"kind": "structure", "figure": oc.numbered(fig_sub, [at[i] for i in oc.ring_from(pcnb, c)]), "name": "1-chloro-4-nitrobenzene + ⁻OCH₃"},
+        concepts=MEIS_CONCEPTS)
 
     on_o = [f for f, a, mm in info["forms"] if mm.GetAtomWithIdx(a).GetSymbol() == "O"]
     on_c = [(f, a) for f, a, mm in info["forms"] if mm.GetAtomWithIdx(a).GetSymbol() == "C"]
@@ -1403,7 +1414,8 @@ def node_benzyne() -> None:
         "Benzyne gives a mixture because the new group can land on either carbon of the triple bond.",
         prov("Rule 3: aryne between C-Cl and its ortho carbon; NH2 to either end", sec),
         structure(pct, N4("pct"), "1-chloro-4-methylbenzene + NaNH₂"),
-        tiles=None, concepts=BZ_CONCEPTS)
+        concepts=BZ_CONCEPTS,
+        tiles=SET(sets, {T["o"]: "2-methylaniline", T["m"]: "3-methylaniline", T["p"]: "4-methylaniline"}))
 
     oct_ = S4("oct")
     sets = {"om": [T["o"], T["m"]], "o": [T["o"]], "mp": [T["m"], T["p"]]}
@@ -1414,7 +1426,8 @@ def node_benzyne() -> None:
         key_set(sets, outcome(oct_, "NaNH2")), "om",
         "Only one carbon beside C-Cl has an H, so only one aryne forms. NH₂ adds to each end of it, giving 2- and 3-methylaniline.",
         prov("Rule 3: one ortho C-H (the other ortho carbon bears CH3)", sec),
-        structure(oct_, N4("oct"), "1-chloro-2-methylbenzene + NaNH₂"), concepts=BZ_CONCEPTS)
+        structure(oct_, N4("oct"), "1-chloro-2-methylbenzene + NaNH₂"), concepts=BZ_CONCEPTS,
+        tiles=SET(sets, {T["o"]: "2-methylaniline", T["m"]: "3-methylaniline", T["p"]: "4-methylaniline"}))
 
     n = len(outcome(mct, "NaNH2"))
     mcq(REG, "u4-bz-mct-count", "Count the anilines that form from 1-chloro-3-methylbenzene and NaNH₂.",
@@ -1436,7 +1449,11 @@ def node_benzyne() -> None:
         key_set(opts, got), "none",
         "Benzyne needs an H ortho to the halogen, because the elimination starts by removing it. Block both ortho spots and the reaction stops.",
         prov("Rule 3: ortho C-H set is empty", sec),
-        structure(bx, N4("bxyl"), "2-bromo-1,3-dimethylbenzene + NaNH₂"), concepts=BZ_CONCEPTS)
+        structure(bx, N4("bxyl"), "2-bromo-1,3-dimethylbenzene + NaNH₂"), concepts=BZ_CONCEPTS,
+        tiles={"none": nm(bx, N4("bxyl"),
+               "2-bromo-1,3-dimethylbenzene, unchanged"),
+               "ipso": nm(opts["ipso"][0], "2,6-dimethylaniline"),
+               "cine": nm(opts["cine"][0], "2,4-dimethylaniline")})
 
     opts = {"none": [], "anisole": ["COc1ccccc1"], "mix": ["COc1ccccc1", "COc1ccccc1"]}
     mcq(node, "u4-bz-vs-snar", "Say what gentle warming with NaOCH₃ in methanol does to chlorobenzene.",
@@ -1448,7 +1465,11 @@ def node_benzyne() -> None:
         prov("Rules 2 and 3: no o/p acceptor; methoxide is not counted as a benzyne base", sec,
              "methoxide under mild conditions does not make benzyne"),
         structure(cb, N4("cb"), "chlorobenzene + NaOCH₃, CH₃OH"), concepts=BZ_CONCEPTS,
-        convention="methoxide under mild conditions does not make benzyne")
+        convention="methoxide under mild conditions does not make benzyne",
+        tiles={"none": nm(cb, N4("cb"),
+               "chlorobenzene, unchanged"),
+               "anisole": nm("COc1ccccc1", "anisole"),
+               "phenol": nm("Oc1ccccc1", "phenol")})
 
 
 # ---------------------------------------------------------------------------
@@ -1573,7 +1594,8 @@ def node_dow() -> None:
         key_set(sets, outcome(pbt, "NaOH")), "mp",
         "Hot hydroxide on an unactivated aryl halide goes through benzyne, so two isomers form.",
         prov("Rule 3 with OH: aryne between C-Br and its ortho carbon; OH to either end gives two distinct products", sec, conv),
-        structure(pbt, N4("pbt"), "1-bromo-4-methylbenzene + " + DOW), concepts=BZ_CONCEPTS, convention=conv)
+        structure(pbt, N4("pbt"), "1-bromo-4-methylbenzene + " + DOW), concepts=BZ_CONCEPTS, convention=conv,
+        tiles=SET(sets, {P["o"]: "2-methylphenol", P["m"]: "3-methylphenol", P["p"]: "4-methylphenol"}))
 
     obt = S4("obt")
     sets = {"om": [P["o"], P["m"]], "o": [P["o"]], "mp": [P["m"], P["p"]]}
@@ -1584,7 +1606,8 @@ def node_dow() -> None:
         key_set(sets, outcome(obt, "NaOH")), "om",
         "The benzyne logic is the same as with NaNH₂. Only one carbon beside C-Br has an H, so one aryne forms, and OH⁻ adding to its two ends gives 2- and 3-methylphenol.",
         prov("Rule 3 with OH on the ortho bromide", sec, conv),
-        structure(obt, N4("obt"), "1-bromo-2-methylbenzene + " + DOW), concepts=BZ_CONCEPTS, convention=conv)
+        structure(obt, N4("obt"), "1-bromo-2-methylbenzene + " + DOW), concepts=BZ_CONCEPTS, convention=conv,
+        tiles=SET(sets, {P["o"]: "2-methylphenol", P["m"]: "3-methylphenol", P["p"]: "4-methylphenol"}))
 
     cands = {"pcnb": S4("pcnb"), "pbt": pbt, "mct": S4("mct")}
     single = [k for k, s in cands.items() if len(outcome(s, "NaOH")) == 1]
@@ -1848,7 +1871,8 @@ def node_bz_regio() -> None:
         key_set(sets, outcome(ban, "NaNH2")), "mp",
         "The two ortho H's give the same aryne here, and its two ends give two products. This lesson asks which products form, not how much of each.",
         prov("Rule 3: aryne between C-Br and an ortho carbon, NH2 to either end. Product set only; the ratio is not modelled and not claimed", sec),
-        structure(ban, "1-bromo-4-methoxybenzene", "1-bromo-4-methoxybenzene + NaNH₂"), level=2, concepts=BZ_CONCEPTS)
+        structure(ban, "1-bromo-4-methoxybenzene", "1-bromo-4-methoxybenzene + NaNH₂"), level=2, concepts=BZ_CONCEPTS,
+        tiles=SET(sets, {M["o"]: "2-methoxyaniline", M["m"]: "3-methoxyaniline", M["p"]: "4-methoxyaniline"}))
 
     def count_card(smi: str) -> str:
         got = outcome(smi, "NaNH2")
@@ -2296,7 +2320,9 @@ def held_items() -> None:
         "With no true acceptor, NaNH₂ takes the benzyne route, and the aryne's two ends give two anilines.",
         prov(f"Rule 3 product set; {ROBERTS_1953}", OS_BZ),
         structure(s, name, f"{name} + NaNH₂"),
-        level=2, concepts=BZ_CONCEPTS)
+        level=2, concepts=BZ_CONCEPTS,
+        tiles={**SET({k: v for k, v in sets.items() if v}, {A["p"]: "4-(trifluoromethyl)aniline", A["m"]: "3-(trifluoromethyl)aniline"}),
+               "none": nm(s, name, f"{name}, unchanged")})
 
 
 # ---------------------------------------------------------------------------
@@ -2617,7 +2643,8 @@ def quiz_c() -> None:
         key_set(sets, outcome(ipc, "NaNH2")), "mp",
         "With no acceptor and a very strong base, the route is benzyne. One aryne, two ends, two products. This asks which form, not how much of each.",
         prov("Rule 3: product set only; ratios are not modelled or claimed", OS_BZ),
-        structure(ipc, "1-chloro-4-isopropylbenzene", "1-chloro-4-isopropylbenzene + NaNH₂"), level=2, concepts=BZ_CONCEPTS)
+        structure(ipc, "1-chloro-4-isopropylbenzene", "1-chloro-4-isopropylbenzene + NaNH₂"), level=2, concepts=BZ_CONCEPTS,
+        tiles=SET(sets, {A["o"]: "2-isopropylaniline", A["m"]: "3-isopropylaniline", A["p"]: "4-isopropylaniline"}))
 
     prod = snar(pfnb, PIPERIDINE)[0]
     starts = {"p": (pfnb, N4("pfnb")), "m": ("Fc1cccc([N+](=O)[O-])c1", "1-fluoro-3-nitrobenzene"), "o": ("Fc1ccccc1[N+](=O)[O-]", "1-fluoro-2-nitrobenzene")}

@@ -91,6 +91,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdCIPLabeler, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -1805,7 +1807,10 @@ def node_williamson() -> None:
         ok[0] if len(ok) == 1 else None, "good",
         "On paper, methoxide plus tert-butyl bromide joins the same two halves, so it looks as good as the right pair. It fails because a tertiary carbon cannot be attacked from behind, so methoxide acts as a base and makes 2-methylpropene instead. Bulk is harmless on the attacking side, but the carbon being hit has to be open, so the tert-butyl goes on oxygen and the methyl on iodine.",
         prov("Rule W tested on each disconnection: the halide carbon must be methyl or primary sp3", ETH),
-        lead("COC(C)(C)C", "2-methoxy-2-methylpropane", "the target ether"), concepts=DEPROT)
+        lead("COC(C)(C)C", "2-methoxy-2-methylpropane", "the target ether"), concepts=DEPROT,
+        tiles={"good": oc.together(named(pairs["good"][0], "2-methylpropan-2-olate"), named(pairs["good"][1], "iodomethane")),
+               "bad": oc.together(named(pairs["bad"][0], "methoxide"), named(pairs["bad"][1], "2-bromo-2-methylpropane")),
+               "none": oc.together(named(pairs["none"][0], "methanol"), named(pairs["none"][1], "2-methylpropan-2-ol"))})
 
     s = "CC(C)(C)Br"
     c, x = match_one(s, "[CX4]Br")
@@ -1855,7 +1860,10 @@ def node_williamson() -> None:
         ok[0] if len(ok) == 1 else None, "good",
         "Bromobenzene's C-Br carbon is sp² and sits inside the ring, so nothing can reach its back side. Put the ring on the oxygen instead and let phenoxide attack a methyl.",
         prov("Rule W: the halide carbon must be sp3 methyl or primary; aromatic carbon fails", ETH),
-        lead("COc1ccccc1", "methoxybenzene", "the target ether"), concepts=DEPROT)
+        lead("COc1ccccc1", "methoxybenzene", "the target ether"), concepts=DEPROT,
+        tiles={"good": oc.together(named(pairs["good"][0], "phenoxide"), named(pairs["good"][1], "iodomethane")),
+               "aryl": oc.together(named(pairs["aryl"][0], "methoxide"), named(pairs["aryl"][1], "bromobenzene")),
+               "none": oc.together(named("Oc1ccccc1", "phenol"), named("CO", "methanol"))})
 
     s = S["r2butanol"]
     eth = o_alkylate(s, "C")

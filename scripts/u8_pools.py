@@ -78,6 +78,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, rdCIPLabeler, rdDepictor
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
+import option_cards as oc  # drawings for small-molecule and two-molecule answer cards
+
 RDLogger.DisableLog("rdApp.*")
 rdDepictor.SetPreferCoordGen(True)
 
@@ -1551,7 +1553,8 @@ def node_to_anhydride() -> None:
         {k: k for k in cands}, byproduct([S["succinic"]], [sa], cands), "h2o",
         "Anhydride means 'without water', and the name fits, since the ring closes by losing one H₂O. One acid gives up the OH, the other the H.",
         prov("RDKit atom balance over three candidates", CH_DER), lead(S["succinic"], "butanedioic acid", "the diacid, heat"),
-        concepts=NAS)
+        concepts=NAS,
+        tiles={"h2o": oc.small("water"), "co2": oc.small("co2"), "h2": oc.small("h2")})
 
 
 # ---------------------------------------------------------------------------
@@ -1570,14 +1573,15 @@ def node_fischer() -> None:
          level=0, concepts=NAS)
 
     cands = {"h2o": "O", "h2": "[HH]", "ene": "C=C"}
-    ask(node, "u8-fis-water", "A Fischer esterification gives a second product besides the ester. Name it.",
+    ask(node, "u8-fis-water", "A Fischer esterification gives a second product besides the ester. Pick it.",
         [("h2o", "Water", "The acid's OH leaves with the alcohol's H as H₂O. The atoms balance."),
          ("h2", "Hydrogen gas", "That leaves an oxygen over. The acid's OH has to go somewhere."),
          ("ene", "Ethene", "Ethanol's carbons all end up in the ester, so none are lost.")],
         {k: k for k in cands}, byproduct([S["acoh"], "CCO"], [main], cands), "h2o",
         "Water is the second product because the acid loses its OH and the alcohol loses the H from its O-H. Those two pieces make one H₂O.",
         prov("RDKit atom balance over three candidates", CH_DER), lead(S["acoh"], "acetic acid", "acetic acid + ethanol, H⁺"),
-        concepts=NAS)
+        concepts=NAS,
+        tiles={"h2o": oc.small("water"), "h2": oc.small("h2"), "ene": named("C=C", "ethene")})
 
     target = canon("CCC(=O)OC")
     pairs = {"right": ("CCC(=O)O", "CO"), "swap": (S["acoh"], "CCO"), "form": ("O=CO", "CCCO")}
@@ -1588,7 +1592,10 @@ def node_fischer() -> None:
         {k: fischer(a, b)[0] == target for k, (a, b) in pairs.items()}, True, "right",
         "Split an ester at the single bond between the acyl carbon and O, because that is the bond the reaction made. The acyl half was the acid and the O-alkyl half was the alcohol.",
         prov("Rule S run on each pair and compared with the target", CH_DER), lead(target, "methyl propanoate", "the target ester"),
-        level=2, concepts=NAS)
+        level=2, concepts=NAS,
+        tiles={"right": oc.together(named(pairs["right"][0], "propanoic acid"), named(pairs["right"][1], "methanol")),
+               "swap": oc.together(named(pairs["swap"][0], "acetic acid"), named(pairs["swap"][1], "ethanol")),
+               "form": oc.together(named(pairs["form"][0], "methanoic acid"), named(pairs["form"][1], "propan-1-ol"))})
 
     ha = "OCCCC(=O)O"
     lac, _ = intramolecular(ha, ACID, "[OX2H1][CX4]")
@@ -1732,7 +1739,10 @@ def node_anhydride() -> None:
          ("est", "Ethyl acetate", "That needs ethanol. Water can only split the anhydride.")],
         {"two": sorted([S["acoh"], S["acoh"]]), "one": None, "est": None}, [canon(x) for x in prods], "two",
         "Hydrolysis of a symmetric anhydride gives two of the same acid, since water turns one acyl into the acid and the leaving acetate picks up an H to become the other.",
-        prov("Rule S", CH_DER), lead(s, "acetic anhydride", "acetic anhydride + H₂O"), concepts=NAS)
+        prov("Rule S", CH_DER), lead(s, "acetic anhydride", "acetic anhydride + H₂O"), concepts=NAS,
+        tiles={"two": oc.together(named(S["acoh"], "acetic acid"), named(S["acoh"], "acetic acid")),
+               "one": oc.together(named(S["acoh"], "acetic acid"), named("CCO", "ethanol")),
+               "est": named("CCOC(C)=O", "ethyl acetate")})
 
     sal = "OC(=O)c1ccccc1O"
     asp, _ = acyl_sub(s, nu_of(sal, "[OX2H]c"))
@@ -2384,7 +2394,8 @@ def node_decarb() -> None:
          ("h2o", "Water", "No carbon would be lost, yet the product has one fewer.")],
         {k: k for k in cands}, byproduct([s], got_keto(s), cands), "co2",
         "Decarboxylation releases CO₂, since the carboxyl carbon leaves together with both of its oxygens.",
-        prov("RDKit atom balance over three candidates", CH_ALPHA), lead(s, "3-oxobutanoic acid", "β-keto acid, heat"), concepts=ACIDS)
+        prov("RDKit atom balance over three candidates", CH_ALPHA), lead(s, "3-oxobutanoic acid", "β-keto acid, heat"), concepts=ACIDS,
+        tiles={"co2": oc.small("co2"), "co": oc.small("co"), "h2o": oc.small("water")})
 
     enol = "C=C(C)O"
     pick(node, "u8-dec-enol", "The first product is prop-1-en-2-ol, an enol. It does not stay that way.",
@@ -2517,13 +2528,16 @@ def node_diazomethane() -> None:
          convention=DZM_CONV)
 
     cands = {"n2": "N#N", "nh3": "N", "h2": "[HH]"}
-    ask(node, "u8-dzm-gas", "An acid reacts with CH₂N₂ and a gas bubbles off. Name the gas.",
+    ask(node, "u8-dzm-gas", "An acid reacts with CH₂N₂ and a gas bubbles off. Pick the gas.",
         [("n2", "Nitrogen, N₂", "Both N atoms leave as N₂, which is why the reaction is quantitative. It is also why the reaction is dangerous."),
          ("nh3", "Ammonia", "There is not enough H for NH₃, so an N would be left over."),
          ("h2", "Hydrogen", "Both nitrogens would be unaccounted for.")],
         {k: k for k in cands}, byproduct([S["phcooh"], DZM], [mb], cands), "n2",
         "The only byproduct is N₂ gas, since both nitrogens of CH₂N₂ leave together and everything else ends up in the ester.",
-        prov("RDKit atom balance over three candidates", CH_ACID), lead(DZM, "diazomethane", "CH₂N₂"), concepts=ACIDS)
+        prov("RDKit atom balance over three candidates", CH_ACID),
+        # figure() closes the end N up into "NNH2", which is a different molecule, so the lead uses the card drawing.
+        {"kind": "structure", "figure": oc.small("diazomethane")["figure"], "name": "CH₂N₂"}, concepts=ACIDS,
+        tiles={"n2": oc.small("n2"), "nh3": oc.small("ammonia"), "h2": oc.small("h2")})
 
     di = methylate_acid(S["succinic"])
     pick(node, "u8-dzm-diacid", "Butanedioic acid has two CO₂H groups, and the CH₂N₂ is in excess.",
@@ -2870,7 +2884,8 @@ def node_kolbe() -> None:
         {k: k for k in cands}, hits[0] if len(hits) == 1 else None, "co2",
         "Kolbe loses one CO₂ per carboxylate, since the carboxyl carbon leaves with both of its oxygens.",
         prov("RDKit atom balance for two acetic acids against ethane, H2 at the cathode and each candidate", CH_ACID),
-        lead(S["acetate"], "acetate", "acetate at the anode"), concepts=ACIDS)
+        lead(S["acetate"], "acetate", "acetate at the anode"), concepts=ACIDS,
+        tiles={"co2": oc.small("co2"), "co": oc.small("co"), "h2o": oc.small("water")})
 
     p = kolbe("CCCCC(=O)O", "CCCCC(=O)O")
     ask(node, "u8-kol-count", "Pentanoate goes through Kolbe electrolysis. Count the carbons in the product.",
@@ -3743,7 +3758,8 @@ def quiz_b() -> None:
         {k: k for k in cands}, byproduct([anh, "CN"], [main], cands), "acid",
         "Same amine, two partners, two byproducts. An acyl chloride loses Cl and gives HCl. An anhydride loses its other half, a carboxylate, which ends up as butanoic acid, so half the acyl groups are wasted.",
         prov("RDKit atom balance over three candidates", CH_DER),
-        lead(anh, "butanoic anhydride", "butanoic anhydride + CH₃NH₂"), level=2, concepts=NAS)
+        lead(anh, "butanoic anhydride", "butanoic anhydride + CH₃NH₂"), level=2, concepts=NAS,
+        tiles={"acid": named(cands["acid"], "butanoic acid"), "hcl": oc.small("hcl"), "h2o": oc.small("water")})
 
     # u8-qb-space-name (L2): the plan's held item, played because u8-naming is built above it (owner, 30 Nov).
     key = opsin_smiles("N,N-diethylpropanamide")
@@ -3776,7 +3792,8 @@ def quiz_b() -> None:
          "hcl": balances([acid, "Cl"], [main] + gases)}, True, "oxalyl",
         "Both reagents climb from the acid to the acyl chloride and both leave only gases. Count the atoms to tell them apart: only oxalyl chloride carries the two extra carbons that leave as CO₂ and CO.",
         prov("RDKit atom balance of each reagent against the acyl chloride plus CO2, CO and HCl", CH_DER),
-        lead(acid, "cyclohexanecarboxylic acid", "cyclohexanecarboxylic acid"), level=2, concepts=NAS)
+        lead(acid, "cyclohexanecarboxylic acid", "cyclohexanecarboxylic acid"), level=2, concepts=NAS,
+        tiles={"oxalyl": oc.small("oxalyl"), "socl2": oc.small("socl2"), "hcl": oc.small("hcl")})
 
     # u8-qb-space-ladder (L2, Stage A in Stage B): why the acid makes a salt and the acyl chloride an amide.
     acoh, acl2 = S["acoh"], S["acetyl_cl"]
@@ -3988,7 +4005,10 @@ def quiz_d() -> None:
         {"both": ("acetate", "phenoxide"), "phenol": ("acetate", "phenol"), "acid": ("acetic acid", "phenoxide")}, got, "both",
         f"Hydroxide hydrolyses the ester, and the acetic acid loses its proton at once. Phenol comes off too, and it is also an acid: {gap('water', 'phenol')}, so excess hydroxide takes its proton about {odds('water', 'phenol')} to 1. Both organic products end as anions.",
         prov("rule S with water on the ester; each product's pKa read off the course ladder and compared with water's", CH_DER, PKA_SRC),
-        lead(s, "phenyl acetate", "phenyl acetate + excess NaOH"), level=2, concepts=("pka_keq_viability",))
+        lead(s, "phenyl acetate", "phenyl acetate + excess NaOH"), level=2, concepts=("pka_keq_viability",),
+        tiles={"both": oc.together(named("CC(=O)[O-]", "acetate"), named("[O-]c1ccccc1", "phenoxide")),
+               "phenol": oc.together(named("CC(=O)[O-]", "acetate"), named("Oc1ccccc1", "phenol")),
+               "acid": oc.together(named(S["acoh"], "acetic acid"), named("[O-]c1ccccc1", "phenoxide"))})
 
     # u8-qd-space-u3-ox (L2, spaced from Unit 3): which route to benzoic acid adds a carbon.
     tol, brb = "Cc1ccccc1", "Brc1ccccc1"

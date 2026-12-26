@@ -2306,23 +2306,28 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "NO2 pulls electrons out of the ring. Show where the ring ends up positive.",
+          "prompt": "Pick the carbons that turn positive when NO2 pulls electrons out of the ring.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "op",
-              "text": "At the ortho and para carbons",
+              "text": "C2, C4 and C6",
               "why": "As the pi bond to N shifts out of the ring, positive charge lands on the ortho and para carbons, the ones the alternating arrows reach."
             },
             {
               "id": "m",
-              "text": "At the meta carbons",
-              "why": "The arrows alternate round the ring, so they jump straight past the meta carbons."
+              "text": "C3 and C5",
+              "why": "Those are the meta carbons. The arrows alternate round the ring, so they jump straight past them."
             },
             {
-              "id": "all",
-              "text": "At every ring carbon",
-              "why": "The shifts alternate, so they cannot reach every carbon. They pass over meta."
+              "id": "part",
+              "text": "C2 and C6",
+              "why": "That is part of the set. The positive charge starts next to the NO2 carbon, then moves two carbons with each push. Keep going round."
+            },
+            {
+              "id": "ipso",
+              "text": "C1, the carbon on the NO2",
+              "why": "C1 keeps four bonds in every form, so it never carries the positive charge."
             }
           ]
         }
@@ -2848,23 +2853,28 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Phenoxide's charge spreads into the ring. Pick the ring carbons that carry it.",
+          "prompt": "Pick the carbons that carry phenoxide's charge once it spreads into the ring.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "m",
-              "text": "The two meta carbons",
-              "why": "The charge moves one double bond at a time, so it jumps over the meta carbons."
+              "text": "C3 and C5",
+              "why": "Those are the meta carbons. Each push moves the charge two carbons along, so it jumps over them."
             },
             {
-              "id": "all",
-              "text": "All five other ring carbons",
-              "why": "It never lands on meta. Only every other carbon from the O gets it."
+              "id": "part",
+              "text": "C2 and C6",
+              "why": "That is part of the set. Each push moves the charge two carbons along. Keep pushing until it is back at the O."
+            },
+            {
+              "id": "ipso",
+              "text": "C1, the carbon on the O",
+              "why": "C1 keeps four bonds in every form, first to the O and then in a C=O. It never carries the charge."
             },
             {
               "id": "op",
-              "text": "Both ortho carbons and the para carbon",
-              "why": "Each push moves the charge two atoms along, so it lands next door to the C-O carbon and straight across from it."
+              "text": "C2, C4 and C6",
+              "why": "Each push moves the charge two carbons along, so it lands on both ortho carbons and on the para carbon."
             }
           ]
         }
@@ -6999,97 +7009,133 @@ export const U2T_VISUALS: Readonly<Record<string, McqVisual>> = {
       "bonds": [
         {
           "x1": 50.8,
-          "y1": 18.0,
+          "y1": 12.2,
           "x2": 54.8,
-          "y2": 20.3
+          "y2": 14.5
         },
         {
           "x1": 65.2,
-          "y1": 20.3,
-          "x2": 69.1,
-          "y2": 18.0,
+          "y1": 14.5,
+          "x2": 69.0,
+          "y2": 12.2,
           "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 29.3,
+          "y1": 23.5,
           "x2": 60.0,
-          "y2": 39.9
+          "y2": 34.1
         },
         {
           "x1": 60.0,
-          "y1": 39.9,
+          "y1": 34.1,
           "x2": 74.4,
-          "y2": 48.1,
+          "y2": 42.3,
           "order": 2
         },
         {
           "x1": 74.4,
-          "y1": 48.1,
+          "y1": 42.3,
           "x2": 74.4,
-          "y2": 64.7
+          "y2": 58.9
         },
         {
           "x1": 74.4,
-          "y1": 64.7,
+          "y1": 58.9,
           "x2": 60.1,
-          "y2": 73.0,
+          "y2": 67.2,
           "order": 2
         },
         {
           "x1": 60.1,
-          "y1": 73.0,
+          "y1": 67.2,
           "x2": 45.7,
-          "y2": 64.7
+          "y2": 58.9
         },
         {
           "x1": 45.7,
-          "y1": 64.7,
+          "y1": 58.9,
           "x2": 45.7,
-          "y2": 48.2,
+          "y2": 42.4,
           "order": 2
         },
         {
           "x1": 45.7,
-          "y1": 48.2,
+          "y1": 42.4,
           "x2": 60.0,
-          "y2": 39.9
+          "y2": 34.1
         }
       ],
       "labels": [
         {
           "x": 45.6,
-          "y": 20.1,
+          "y": 14.3,
           "t": "O",
           "size": 13
         },
         {
           "x": 55.6,
-          "y": 19.6,
+          "y": 13.8,
           "t": "−",
           "size": 15
         },
         {
           "x": 60.0,
-          "y": 28.3,
+          "y": 22.5,
           "t": "N",
           "size": 13
         },
         {
           "x": 70.0,
-          "y": 27.8,
+          "y": 22.0,
           "t": "+",
           "size": 15
         },
         {
-          "x": 74.3,
-          "y": 20.0,
+          "x": 74.2,
+          "y": 14.2,
           "t": "O",
           "size": 13
+        },
+        {
+          "x": 66.8,
+          "y": 32.3,
+          "t": "1",
+          "size": 10
+        },
+        {
+          "x": 37.8,
+          "y": 41.9,
+          "t": "2",
+          "size": 10
+        },
+        {
+          "x": 37.9,
+          "y": 67.4,
+          "t": "3",
+          "size": 10
+        },
+        {
+          "x": 60.1,
+          "y": 80.2,
+          "t": "4",
+          "size": 10
+        },
+        {
+          "x": 82.1,
+          "y": 67.4,
+          "t": "5",
+          "size": 10
+        },
+        {
+          "x": 82.1,
+          "y": 41.8,
+          "t": "6",
+          "size": 10
         }
       ]
     },
-    "name": "nitrobenzene",
+    "name": "nitrobenzene, numbered",
     "large": true
   },
   "u2t-ewg-cf3": {
@@ -7938,67 +7984,103 @@ export const U2T_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 27.5,
-          "y1": 70.0,
-          "x2": 47.4,
-          "y2": 58.5
+          "x1": 28.1,
+          "y1": 66.3,
+          "x2": 46.0,
+          "y2": 55.9
         },
         {
-          "x1": 47.4,
-          "y1": 58.5,
-          "x2": 47.5,
-          "y2": 29.5,
+          "x1": 46.0,
+          "y1": 55.9,
+          "x2": 46.1,
+          "y2": 29.8,
           "order": 2
         },
         {
-          "x1": 47.5,
-          "y1": 29.5,
-          "x2": 72.6,
-          "y2": 15.0
+          "x1": 46.1,
+          "y1": 29.8,
+          "x2": 68.7,
+          "y2": 16.8
         },
         {
-          "x1": 72.6,
-          "y1": 15.0,
-          "x2": 97.7,
-          "y2": 29.5,
+          "x1": 68.7,
+          "y1": 16.8,
+          "x2": 91.3,
+          "y2": 29.8,
           "order": 2
         },
         {
-          "x1": 97.7,
-          "y1": 29.5,
-          "x2": 97.7,
-          "y2": 58.5
+          "x1": 91.3,
+          "y1": 29.8,
+          "x2": 91.3,
+          "y2": 55.9
         },
         {
-          "x1": 97.7,
-          "y1": 58.5,
-          "x2": 72.5,
-          "y2": 73.0,
+          "x1": 91.3,
+          "y1": 55.9,
+          "x2": 68.6,
+          "y2": 69.0,
           "order": 2
         },
         {
-          "x1": 72.5,
-          "y1": 73.0,
-          "x2": 47.4,
-          "y2": 58.5
+          "x1": 68.6,
+          "y1": 69.0,
+          "x2": 46.0,
+          "y2": 55.9
         }
       ],
       "labels": [
         {
-          "x": 22.3,
-          "y": 78.0,
+          "x": 23.5,
+          "y": 74.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 32.3,
-          "y": 77.5,
+          "x": 32.5,
+          "y": 73.5,
           "t": "−",
           "size": 15
+        },
+        {
+          "x": 37.6,
+          "y": 56.9,
+          "t": "1",
+          "size": 10
+        },
+        {
+          "x": 68.6,
+          "y": 82.0,
+          "t": "2",
+          "size": 10
+        },
+        {
+          "x": 99.1,
+          "y": 64.4,
+          "t": "3",
+          "size": 10
+        },
+        {
+          "x": 99.1,
+          "y": 29.4,
+          "t": "4",
+          "size": 10
+        },
+        {
+          "x": 68.7,
+          "y": 11.8,
+          "t": "5",
+          "size": 10
+        },
+        {
+          "x": 38.3,
+          "y": 29.3,
+          "t": "6",
+          "size": 10
         }
       ]
     },
-    "name": "phenoxide",
+    "name": "phenoxide, numbered",
     "large": true
   },
   "u2-phen-why-base": {
@@ -13111,6 +13193,232 @@ export const U2T_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         ]
       },
       "name": "3-fluoropropanol"
+    }
+  },
+  "u2t-keq-alkyne-base": {
+    "oh": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.0,
+            "y1": 44.0,
+            "x2": 69.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 45.0,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 55.0,
+            "y": 42.5,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 75.0,
+            "y": 49.0,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "hydroxide"
+    },
+    "oet": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.1,
+            "y1": 49.5,
+            "x2": 60.0,
+            "y2": 38.5
+          },
+          {
+            "x1": 60.0,
+            "y1": 38.5,
+            "x2": 46.1,
+            "y2": 46.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.9,
+            "y": 54.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 50.9,
+            "y": 48.0,
+            "t": "−",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethoxide"
+    },
+    "nh2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 65.2,
+            "y1": 39.5,
+            "x2": 80.8,
+            "y2": 48.5
+          },
+          {
+            "x1": 54.8,
+            "y1": 39.5,
+            "x2": 39.2,
+            "y2": 48.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 41.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 35.0,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 86.0,
+            "y": 56.5,
+            "t": "H",
+            "size": 13
+          },
+          {
+            "x": 34.0,
+            "y": 56.5,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "amide ion"
+    }
+  },
+  "u2t-keq-estimate-alkyne": {
+    "oh": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.0,
+            "y1": 44.0,
+            "x2": 69.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 45.0,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 55.0,
+            "y": 42.5,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 75.0,
+            "y": 49.0,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "hydroxide"
+    },
+    "oet": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.1,
+            "y1": 49.5,
+            "x2": 60.0,
+            "y2": 38.5
+          },
+          {
+            "x1": 60.0,
+            "y1": 38.5,
+            "x2": 46.1,
+            "y2": 46.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.9,
+            "y": 54.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 50.9,
+            "y": 48.0,
+            "t": "−",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethoxide"
+    },
+    "nh2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 65.2,
+            "y1": 39.5,
+            "x2": 80.8,
+            "y2": 48.5
+          },
+          {
+            "x1": 54.8,
+            "y1": 39.5,
+            "x2": 39.2,
+            "y2": 48.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 41.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 35.0,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 86.0,
+            "y": 56.5,
+            "t": "H",
+            "size": 13
+          },
+          {
+            "x": 34.0,
+            "y": 56.5,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "amide ion"
     }
   },
   "u2-qc-name": {
