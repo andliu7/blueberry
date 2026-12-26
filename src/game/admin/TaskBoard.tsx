@@ -392,7 +392,7 @@ export const SEED_TASKS: Task[] = [
   seed(240, "d137", "New lesson-cleared celebration", "Rewards", "done", "Claude", 2, "Finishing a lesson feels like an event, led by Bloom."),
   seed(241, "d138", "Join a classroom from the Feed", "Money", "doing", "Claude", 2, "Students enter a teacher's code. Waiting on Andrew's yes for the database step."),
   seed(242, "d139", "Orgo I outline: 12 units, 126 lessons", "Lessons", "todo", "Andrew", 2, "Draft is ready. Read the first page and answer the questions, then Kai checks the chemistry."),
-  seed(243, "d140", "13 new reactions to draw in Units 3 to 5", "Lessons", "done", "Claude", 2, "Students draw the arrows for bromination, nitration, benzyne, epoxide opening and more."),
+  seed(243, "d140", "13 new reactions for Units 3 to 5", "Lessons", "done", "Claude", 2, "Students draw the arrows for bromination, nitration, benzyne, epoxide opening and more."),
   seed(244, "d141", "Check the new reactions and their lesson links", "Lessons", "todo", "Kai", 2, "43 lessons now play a reaction. Each one needs a chemist to confirm it is the right one."),
   seed(245, "d142", "Shorter wrong-answer panel on phones", "Lessons", "todo", "Claude", 2, "Students can see the right molecule while they read why theirs was wrong."),
   // BOARD-SYNC:CARDS-END
