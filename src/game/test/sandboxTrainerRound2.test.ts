@@ -52,11 +52,17 @@ function sn2Atoms(s: SandboxStep): { nu: string; c: string; lg: string } {
 describe("SN2 is drawn as a back-side attack (critic: 56, 34 and 33 degrees under a caption that says 'from the back')", () => {
   const sn2 = everyStep.filter((e) => e.s.kind === "concerted_substitution");
 
-  it("there are five of them: the three SN2 entries, the enolate alkylation and the alkylation in the acetoacetic ester synthesis", () => {
+  it("there are eleven of them: the three SN2 entries, six in unit 5, the enolate alkylation and the alkylation in the acetoacetic ester synthesis", () => {
     expect(sn2.map((e) => `${e.m.id}#${e.k + 1}`)).toEqual([
       "sn2-bromomethane-hydroxide#1",
       "sn2-2-bromobutane-cyanide#1",
       "sn2-bromomethane-methoxide#1",
+      "alcohol-hbr-1-butanol#2",
+      "alcohol-pbr3-1-butanol#2",
+      "williamson-ethanol-iodomethane#2",
+      "ether-cleavage-methoxycyclohexane-hi#2",
+      "epoxide-opening-methoxide#1",
+      "epoxide-opening-water-acid#2",
       "enolate-alkylation-cyclohexanone#2",
       "acetoacetic-ester-1-bromobutane#2",
     ]);
@@ -107,7 +113,8 @@ describe("SN2 is drawn as a back-side attack (critic: 56, 34 and 33 degrees unde
 
 describe("E2 is drawn anti (critic: the H and the Br sat on the same side of the C-C bond)", () => {
   it("the H the base takes and the leaving group are on opposite sides of the bond that becomes C=C", () => {
-    const e2 = everyStep.filter((e) => e.s.kind === "concerted_elimination");
+    // Benzyne is left out: its H and Cl sit on neighbouring carbons of a flat ring, so they can only be on the same side.
+    const e2 = everyStep.filter((e) => e.s.kind === "concerted_elimination" && e.m.id !== "benzyne-chlorobenzene-amide");
     expect(e2).toHaveLength(2);
     for (const { m, s } of e2) {
       const p = places(s.from);
@@ -134,8 +141,14 @@ describe("a reagent that joins mid-mechanism appears whole (critic: H3O+ was thr
     return s.from.species.some((sp) => sp.atoms.some((a) => !before.has(a.id)));
   });
 
-  it("six steps have a newcomer: iodomethane in the enolate alkylation, the acid of each Claisen and Dieckmann workup, and two in the acetoacetic ester synthesis", () => {
+  it("twelve steps have a newcomer: benzene in four aromatic substitutions, iodomethane in the Williamson, methanol after the epoxide opens, iodomethane in the enolate alkylation, the acid of each Claisen and Dieckmann workup, and two in the acetoacetic ester synthesis", () => {
     expect(joining.map((e) => `${e.m.id}#${e.k + 1}`)).toEqual([
+      "eas-bromination-benzene#2",
+      "eas-nitration-benzene#3",
+      "eas-alkylation-benzene-2-chloropropane#3",
+      "eas-acylation-benzene-acetyl-chloride#3",
+      "williamson-ethanol-iodomethane#2",
+      "epoxide-opening-methoxide#2",
       "enolate-alkylation-cyclohexanone#2",
       "claisen-ethyl-acetate#5",
       "crossed-claisen-ethyl-benzoate#5",

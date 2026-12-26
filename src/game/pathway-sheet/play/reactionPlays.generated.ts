@@ -3,8 +3,21 @@ import type { ReactionLesson } from "./playModel";
 
 /** Every lesson with a reaction to watch, in Path order. */
 export const REACTION_LESSONS: readonly ReactionLesson[] = [
+  {"node":"u3-arenium","title":"Arenium (σ-complex) mechanism","plays":[{"source":"sandbox","id":"eas-nitration-benzene","label":"Nitration","steps":4,"ends":[null,null,null]}]},
+  {"node":"u3-halo","title":"Halogenation","plays":[{"source":"sandbox","id":"eas-bromination-benzene","label":"Bromination","steps":3,"ends":[null,null]}]},
+  {"node":"u3-nitration","title":"Nitration","plays":[{"source":"sandbox","id":"eas-nitration-benzene","label":"Nitration","steps":4,"ends":[null,null,null]}]},
+  {"node":"u3-fc-alkyl","title":"Friedel–Crafts alkylation","plays":[{"source":"sandbox","id":"eas-alkylation-benzene-2-chloropropane","label":"Friedel-Crafts alkylation","steps":4,"ends":[null,null,"Carbocation"]}]},
+  {"node":"u3-fc-acyl","title":"Friedel–Crafts acylation","plays":[{"source":"sandbox","id":"eas-acylation-benzene-acetyl-chloride","label":"Friedel-Crafts acylation","steps":4,"ends":[null,null,null]}]},
   {"node":"u3-c-to-ch2","title":"Carbonyl → CH₂ after acylation","plays":[{"source":"wheel","id":"wolff-kishner/ketone/base","label":"Hydrazone in mild acid, then hot base","steps":12,"ends":[null,null,null,null,null,"Hydrazone",null,null,"Diazene",null,null]}]},
-  {"node":"u5-williamson","title":"Williamson ether synthesis","plays":[{"source":"sandbox","id":"sn2-bromomethane-methoxide","label":"Sₙ2","steps":1,"ends":[]}]},
+  {"node":"u4-snar","title":"SNAr addition–elimination","plays":[{"source":"sandbox","id":"snar-4-fluoronitrobenzene-methoxide","label":"SₙAr","steps":2,"ends":[null]}]},
+  {"node":"u4-benzyne","title":"Benzyne elimination–addition","plays":[{"source":"sandbox","id":"benzyne-chlorobenzene-amide","label":"Benzyne","steps":3,"ends":[null,null]}]},
+  {"node":"u4-mechanism","title":"Full SNAr mechanism","plays":[{"source":"sandbox","id":"snar-4-fluoronitrobenzene-methoxide","label":"SₙAr","steps":2,"ends":[null]}]},
+  {"node":"u5-roh-rx","title":"Alcohol → alkyl halide","plays":[{"source":"sandbox","id":"alcohol-hbr-1-butanol","label":"Alcohol to bromide, HBr","steps":2,"ends":["Oxonium"]}]},
+  {"node":"u5-dehydration","title":"Dehydration","plays":[{"source":"sandbox","id":"dehydration-2-3-dimethyl-2-butanol","label":"Acid dehydration","steps":3,"ends":["Oxonium","Carbocation"]}]},
+  {"node":"u5-williamson","title":"Williamson ether synthesis","plays":[{"source":"sandbox","id":"sn2-bromomethane-methoxide","label":"Sₙ2","steps":1,"ends":[]},{"source":"sandbox","id":"williamson-ethanol-iodomethane","label":"Williamson ether synthesis","steps":2,"ends":["Alkoxide"]}]},
+  {"node":"u5-cleavage","title":"Ether cleavage","plays":[{"source":"sandbox","id":"ether-cleavage-methoxycyclohexane-hi","label":"Ether cleavage","steps":2,"ends":["Oxonium"]}]},
+  {"node":"u5-ep-base","title":"Epoxide opening, basic","plays":[{"source":"sandbox","id":"epoxide-opening-methoxide","label":"Epoxide opening in base","steps":2,"ends":["Alkoxide"]}]},
+  {"node":"u5-anti-diol","title":"Anti-dihydroxylation","plays":[{"source":"sandbox","id":"epoxide-opening-water-acid","label":"Epoxide opening in acid","steps":3,"ends":[null,null]}]},
   {"node":"u7-grignard","title":"Grignard and organolithium addition","plays":[{"source":"wheel","id":"grignard/aldehyde/neutral","label":"Grignard, then acid","steps":2,"ends":["Alkoxide"]}]},
   {"node":"u7-hydride","title":"Hydride reduction","plays":[{"source":"wheel","id":"hydride-reduction/aldehyde/neutral","label":"With NaBH₄","steps":2,"ends":["Alkoxide"]},{"source":"wheel","id":"hydride-reduction/aldehyde/lialh4","label":"With LiAlH₄, then acid","steps":2,"ends":["Alkoxide"]}]},
   {"node":"u7-cannizzaro","title":"Cannizzaro","plays":[{"source":"wheel","id":"cannizzaro/aldehyde/base","label":"In conc. NaOH","steps":3,"ends":[null,null]}]},

@@ -381,8 +381,8 @@ export const SEED_TASKS: Task[] = [
   seed(229, "d126", "The new Bloom in the feed and Focus", "Design", "todo", "Claude", 3, "Every Bloom and berry with eyes matches the current model."),
   seed(230, "d127", "Cmd+K command bar in the app", "Design", "todo", "Claude", 3, "Students search and jump anywhere in the app from the keyboard."),
   seed(231, "d128", "Arrow keys through popups", "Design", "todo", "Claude", 3, "Menus, answer choices and sheets work with arrow keys, Enter and number keys."),
-  seed(232, "d129", "Reaction lessons you can just watch", "Lessons", "doing", "Claude", 2, "Students open one reaction, press play, see each intermediate, then jump to the next reaction."),
-  seed(233, "d130", "Rewrite the sandbox's reaction explanations", "Lessons", "doing", "Claude", 2, "Every arrow gets a short, clear reason, so students learn why it moves and not only where."),
+  seed(232, "d129", "Reaction lessons you can just watch", "Lessons", "done", "Claude", 2, "Students open one reaction, press play, see each intermediate, then jump to the next reaction."),
+  seed(233, "d130", "Rewrite the sandbox's reaction explanations", "Lessons", "done", "Claude", 2, "Every arrow gets a short, clear reason, so students learn why it moves and not only where."),
   seed(234, "d131", "Answer cards with molecules instead of names", "Lessons", "doing", "Claude", 2, "The last word-only questions show the real structures, the way exams do."),
   seed(235, "d132", "Tap the carbons that share the charge", "Lessons", "done", "Claude", 2, "Students answer on the molecule itself, with a reason for every wrong carbon."),
   seed(236, "d133", "Guides for every playable lesson", "Lessons", "done", "Claude", 2, "All 223 lessons have a guide, with one page to review them."),
@@ -392,6 +392,9 @@ export const SEED_TASKS: Task[] = [
   seed(240, "d137", "New lesson-cleared celebration", "Rewards", "done", "Claude", 2, "Finishing a lesson feels like an event, led by Bloom."),
   seed(241, "d138", "Join a classroom from the Feed", "Money", "doing", "Claude", 2, "Students enter a teacher's code. Waiting on Andrew's yes for the database step."),
   seed(242, "d139", "Orgo I outline: 12 units, 126 lessons", "Lessons", "todo", "Andrew", 2, "Draft is ready. Read the first page and answer the questions, then Kai checks the chemistry."),
+  seed(243, "d140", "13 new reactions to draw in Units 3 to 5", "Lessons", "done", "Claude", 2, "Students draw the arrows for bromination, nitration, benzyne, epoxide opening and more."),
+  seed(244, "d141", "Check the new reactions and their lesson links", "Lessons", "todo", "Kai", 2, "43 lessons now play a reaction. Each one needs a chemist to confirm it is the right one."),
+  seed(245, "d142", "Shorter wrong-answer panel on phones", "Lessons", "todo", "Claude", 2, "Students can see the right molecule while they read why theirs was wrong."),
   // BOARD-SYNC:CARDS-END
 ];
 
@@ -425,6 +428,8 @@ export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] 
   { key: "m19", id: "d119", column: "done" },
   { key: "m20", id: "d120", column: "done" },
   { key: "m21", id: "d90", column: "done" },
+  { key: "m22", id: "d129", column: "done" },
+  { key: "m23", id: "d130", column: "done" },
   // BOARD-SYNC:MOVES-END
 ];
 // localStorage key: the seed moves this browser has already applied.

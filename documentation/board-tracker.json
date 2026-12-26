@@ -1050,11 +1050,11 @@
       "id": "d129",
       "title": "Reaction lessons you can just watch",
       "label": "Lessons",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Students open one reaction, press play, see each intermediate, then jump to the next reaction.",
-      "synced": "doing",
+      "synced": "done",
       "synced_title": "Reaction lessons you can just watch"
     },
     {
@@ -1062,11 +1062,11 @@
       "id": "d130",
       "title": "Rewrite the sandbox's reaction explanations",
       "label": "Lessons",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Every arrow gets a short, clear reason, so students learn why it moves and not only where.",
-      "synced": "doing",
+      "synced": "done",
       "synced_title": "Rewrite the sandbox's reaction explanations"
     },
     {
@@ -1176,6 +1176,42 @@
       "note": "Draft is ready. Read the first page and answer the questions, then Kai checks the chemistry.",
       "synced": "todo",
       "synced_title": "Orgo I outline: 12 units, 126 lessons"
+    },
+    {
+      "num": 243,
+      "id": "d140",
+      "title": "13 new reactions to draw in Units 3 to 5",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students draw the arrows for bromination, nitration, benzyne, epoxide opening and more.",
+      "synced": "done",
+      "synced_title": "13 new reactions to draw in Units 3 to 5"
+    },
+    {
+      "num": 244,
+      "id": "d141",
+      "title": "Check the new reactions and their lesson links",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Kai",
+      "pri": 2,
+      "note": "43 lessons now play a reaction. Each one needs a chemist to confirm it is the right one.",
+      "synced": "todo",
+      "synced_title": "Check the new reactions and their lesson links"
+    },
+    {
+      "num": 245,
+      "id": "d142",
+      "title": "Shorter wrong-answer panel on phones",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students can see the right molecule while they read why theirs was wrong.",
+      "synced": "todo",
+      "synced_title": "Shorter wrong-answer panel on phones"
     }
   ]
 }

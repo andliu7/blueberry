@@ -69,8 +69,21 @@ describe("step 1: which Path lessons can play in the player", () => {
   it("lists the lessons that can be watched", () => {
     expect(REACTION_LESSONS.map((l) => l.node)).toMatchInlineSnapshot(`
       [
+        "u3-arenium",
+        "u3-halo",
+        "u3-nitration",
+        "u3-fc-alkyl",
+        "u3-fc-acyl",
         "u3-c-to-ch2",
+        "u4-snar",
+        "u4-benzyne",
+        "u4-mechanism",
+        "u5-roh-rx",
+        "u5-dehydration",
         "u5-williamson",
+        "u5-cleavage",
+        "u5-ep-base",
+        "u5-anti-diol",
         "u7-grignard",
         "u7-hydride",
         "u7-cannizzaro",
@@ -114,20 +127,11 @@ describe("step 1: which Path lessons can play in the player", () => {
     }
     expect(left.map((n) => n.id)).toMatchInlineSnapshot(`
       [
-        "u3-arenium",
-        "u3-halo",
-        "u3-nitration",
         "u3-sulfo",
-        "u3-fc-acyl",
         "u4-meisenheimer",
-        "u4-mechanism",
-        "u5-roh-rx",
         "u5-tosylate",
-        "u5-dehydration",
         "u5-epoxidation",
-        "u5-ep-base",
         "u5-ep-acid",
-        "u5-anti-diol",
         "u7-mechanism",
         "u7-wittig",
         "u7-12v14",

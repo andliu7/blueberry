@@ -411,7 +411,7 @@ function withPositions(st: GenState, at: (id: string, a: GenAtom) => XY): GenSta
  * (a leaving group steps away from what it left). Shapes are the generator's own, untouched: only
  * whole molecules are turned and moved. Step k+1 starts exactly where step k ended.
  */
-export function steadyStates<S extends { readonly from: GenState; readonly to: GenState; readonly arrows?: readonly GenArrow[] }>(
+export function steadyStates<S extends { readonly from: GenState; readonly to: GenState; readonly arrows?: readonly GenArrow[]; readonly kind?: string }>(
   steps: readonly S[],
   unit: number,
   followPoses = false,
@@ -436,7 +436,14 @@ export function steadyStates<S extends { readonly from: GenState; readonly to: G
     const prevEnd = out[out.length - 1]?.to;
     const inFrom = new Set(from.species.flatMap((sp) => sp.atoms.map((a) => a.id)));
     const ghosts = prevEnd === undefined ? [] : prevEnd.species.flatMap((sp) => sp.atoms.filter((a) => !inFrom.has(a.id)).map((a) => ({ x: a.x, y: a.y })));
-    const moved = approach(from, step.arrows ?? [], u, prevArrows, ghosts);
+    let moved = approach(from, step.arrows ?? [], u, prevArrows, ghosts);
+    // An Sn2 posed from the back is not nudged round to the side for the sake of a tidier arrow.
+    if (followPoses && step.kind === "concerted_substitution" && moved.size > 0) {
+      const at = (id: string) => from.species.flatMap((sp) => sp.atoms).find((a) => a.id === id)!;
+      const before = backSideAngle(step.arrows ?? [], at);
+      const after = backSideAngle(step.arrows ?? [], (id) => moved.get(id) ?? at(id));
+      if (before !== null && after !== null && before >= 150 && after < 150) moved = new Map();
+    }
     prevArrows = step.arrows ?? [];
     if (moved.size > 0) {
       from = withPositions(from, (id, a) => moved.get(id) ?? { x: a.x, y: a.y });
@@ -477,9 +484,12 @@ export function steadyStates<S extends { readonly from: GenState; readonly to: G
             const ti = spIndex.get(t);
             if (si === undefined || ti === undefined || si === ti) continue;
             const busy = (i: number) => step.to.species[i]!.atoms.some((a) => touched.has(a.id));
-            if (busy(si) === busy(ti)) continue;
-            const mover = busy(si) ? ti : si;
-            const anchor = busy(si) ? si : ti;
+            // An Sn2 next is followed even when this step worked on both: bromide has just left HBr and must end up
+            // behind the carbon it attacks. The nucleophile is the one that travels.
+            const backSide = next.kind === "concerted_substitution" && busy(si) && busy(ti);
+            if (busy(si) === busy(ti) && !backSide) continue;
+            const mover = busy(si) && !backSide ? ti : si;
+            const anchor = busy(si) && !backSide ? si : ti;
             if (done.has(mover) || step.to.species[anchor]!.atoms.length < 2) continue;
             done.add(mover);
             const fit = rigidFit(
@@ -552,6 +562,20 @@ export function steadyStates<S extends { readonly from: GenState; readonly to: G
     disp = at1;
   }
   return out;
+}
+
+/** Nucleophile, carbon, leaving group: the angle at the carbon in degrees (180 is straight from the back), or null. */
+function backSideAngle(arrows: readonly GenArrow[], at: (id: string) => XY): number | null {
+  const attack = arrows.find((a) => "lonePair" in a.source && "between" in a.sink);
+  const leave = arrows.find((a) => "bond" in a.source && "atom" in a.sink);
+  if (attack === undefined || leave === undefined || !("lonePair" in attack.source) || !("between" in attack.sink)) return null;
+  if (!("bond" in leave.source) || !("atom" in leave.sink)) return null;
+  const nu = attack.source.lonePair;
+  const lg = leave.sink.atom;
+  const c = bondEnds(leave.source.bond).find((e) => e !== lg);
+  if (c === undefined || !attack.sink.between.includes(c)) return null;
+  const [N, C, L] = [at(nu), at(c), at(lg)];
+  return (Math.abs(turn(Math.atan2(N.y - C.y, N.x - C.x), Math.atan2(L.y - C.y, L.x - C.x))) * 180) / Math.PI;
 }
 
 function segDist(p: XY, a: XY, b: XY): number {
@@ -1193,11 +1217,27 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
         const o = off * gap * 2;
         lines.push({ x1: p0.x + nx * o, y1: p0.y + ny * o, x2: end.x + nx * o, y2: end.y + ny * o, opacity: 1 });
       }
+      // A new bond that carries a mark grows as a plain line, then turns into its wedge or hash with the labels.
+      const st = b.stereo1;
+      if (st !== undefined && b.order1 === 1 && swap > 0.001) {
+        const [q0, q1] = st.from === b.a ? [pa, pb] : [pb, pa];
+        const wedges = [{ kind: st.kind, x1: q0.x, y1: q0.y, x2: q1.x, y2: q1.y, half: Math.max(3, s * 0.11), opacity: swap }];
+        bonds.push({ id: b.id, phase: b.phase, lines: lines.map((l) => ({ ...l, opacity: 1 - swap })), opacity: grow > 0.001 ? 1 : 0, wedges });
+        continue;
+      }
       bonds.push({ id: b.id, phase: b.phase, lines, opacity: grow > 0.001 ? 1 : 0 });
     } else {
       for (const off of lineOffsets(b.order0)) {
         const o = off * gap * 2;
         lines.push({ x1: pa.x + nx * o, y1: pa.y + ny * o, x2: pb.x + nx * o, y2: pb.y + ny * o, opacity: 1 });
+      }
+      // A marked bond keeps its wedge or hash until it has faded.
+      const st = b.stereo0;
+      if (st !== undefined && b.order0 === 1) {
+        const [q0, q1] = st.from === b.a ? [pa, pb] : [pb, pa];
+        const wedges = [{ kind: st.kind, x1: q0.x, y1: q0.y, x2: q1.x, y2: q1.y, half: Math.max(3, s * 0.11), opacity: 1 }];
+        bonds.push({ id: b.id, phase: b.phase, lines: [], opacity: fade, wedges });
+        continue;
       }
       bonds.push({ id: b.id, phase: b.phase, lines, opacity: fade });
     }
@@ -1242,7 +1282,8 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
       return p;
     };
     const p0Home = place(n0, a.lp0, a.charge0);
-    const p1 = a.lp0 === a.lp1 && a.charge0 === a.charge1 && n0.length === n1.length ? p0Home : place(n1, a.lp1, a.charge1);
+    // A new partner on another side moves the pairs even when the counts match (the Br that Br-Br hands to a ring).
+    const p1 = a.lp0 === a.lp1 && a.charge0 === a.charge1 && n0.length === n1.length && n0.every((j) => n1.includes(j)) ? p0Home : place(n1, a.lp1, a.charge1);
     // dec04 r2: a pair the step uses up, drawn on the far side of its letter from where it acts (imine s5: the
     // N pair sat left of N while it makes C=N to the right, so its arrow ran under the N), turns round into the
     // free gap facing its target before the arrow draws. It starts where the last step left it.

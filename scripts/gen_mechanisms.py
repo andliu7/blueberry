@@ -37,6 +37,57 @@ from rdkit.Chem import AllChem
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_reaction_wheel as W  # noqa: E402  (prepare, seal, combine, apply_step, graph, derive_arrows, layout, writer helpers)
 
+# ---------------------------------------------------------------------------
+# Aromatic rings and iron (units 3 and 4, 26 Dec 2026). Set on the wheel's module here, so the wheel's own script and
+# its generated file are untouched; the units that have neither come out byte for byte the same.
+# ---------------------------------------------------------------------------
+
+_WHEEL_LONE_PAIRS = W.lone_pairs
+
+
+def _lone_pairs(a: Chem.Atom) -> int:
+    """No lone pairs are drawn on a metal (design section 7.1), and iron's d electrons are never counted."""
+    return 0 if a.GetSymbol() == "Fe" else _WHEEL_LONE_PAIRS(a)
+
+
+def _seal(m: Chem.Mol) -> Chem.Mol:
+    """W.seal, with a ring kept as the single and double bonds it is drawn with. An arrow needs a pair to start from,
+    so a benzene ring stays the one Kekule form RDKit wrote, from the first step to the last."""
+    for a in m.GetAtoms():
+        a.SetNoImplicit(True)
+        a.SetNumExplicitHs(0)
+    Chem.SanitizeMol(m, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_SETAROMATICITY)
+    for a in m.GetAtoms():
+        if a.GetNumRadicalElectrons():
+            raise SystemExit(f"step leaves a radical on {a.GetSymbol()}{W.mapno(a)}")
+    return m
+
+
+_WHEEL_FREE_LAYOUT = W.free_layout
+
+
+def _free_layout(m: Chem.Mol) -> dict[int, tuple[float, float]]:
+    """CoordGen gives no places to a molecule made only of H (hydride, H2), so those are laid out as F- and F2: one
+    letter, or two letters and a bond, the same picture."""
+    bare = [f for f in Chem.GetMolFrags(m, asMols=False, sanitizeFrags=False) if all(m.GetAtomWithIdx(i).GetAtomicNum() == 1 for i in f)]
+    if bare:
+        m = Chem.Mol(m)
+        for f in bare:
+            for i in f:
+                m.GetAtomWithIdx(i).SetAtomicNum(9)
+    return _WHEEL_FREE_LAYOUT(m)
+
+
+W.lone_pairs = _lone_pairs
+W.seal = _seal
+W.free_layout = _free_layout
+
+
+def kekule_mol(smiles: str) -> Chem.Mol:
+    m = W.mol(smiles)
+    Chem.Kekulize(m, clearAromaticFlags=True)
+    return m
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "src" / "game" / "sandbox" / "mechanisms"
 OUT = OUT_DIR / "u0.generated.ts"
@@ -73,6 +124,7 @@ class Mistake:
     what: str
     why: str
     look_at: str
+    every: bool = False  # the same wrong move from any equivalent atom (either end of the bond) reads the same words
 
 
 @dataclass
@@ -86,6 +138,11 @@ class Step:
     drop: list[str] = field(default_factory=list)  # finished by-products that leave the picture before this step
     en_pivot: bool = False  # a cyclic step has two arrow sets; the named rule "more electronegative pivots" picks one
     mistakes: list[Mistake] = field(default_factory=list)
+    forms: bool = False  # the ion this step makes has resonance forms: write them for the player's own card
+    # Atoms RDKit calls the same only when handedness or the drawn double bonds are set aside: either carbon of a meso
+    # epoxide ("mirror"), either ortho H of a halobenzene ("ring"). They grade as the same answer.
+    alike: str = ""
+    pin: str = ""  # a pattern whose first atom is one of those equivalent atoms: the step is run on the lowest numbered one
 
 
 @dataclass
@@ -130,6 +187,11 @@ class Entry:
     # product this mechanism ends at. `fed` is the row's reactants unless the entry uses other ones.
     catalogue: str | None = None
     fed: list[str] | None = None
+    # The product's stereochemistry is checked too: the end must be the catalogue's stored product or its mirror image.
+    stereo: bool = False
+    # On a ring that is attacked by its pi pair, draw only the H that leaves. All six carbons are the same, so it gives
+    # nothing away, and six H letters would crowd the ring.
+    quiet_ring: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -730,6 +792,312 @@ CARBONYL = [
 
 ENTRIES += CARBONYL
 
+# ---------------------------------------------------------------------------
+# Aromatic substitution, alcohols, ethers and epoxides (units 3, 4 and 5; the catalogue has no unit 6 reaction).
+# 26 Dec 2026. Same conventions as above, plus:
+#   - a benzene ring is drawn as one set of single and double bonds, so each arrow has a pair to start from;
+#   - the ion an aromatic ring makes carries its resonance forms, which the player shows when that step ends;
+#   - AlCl4- and FeBr4- give up H-X the way Master Organic Chemistry draws it: the metal-halogen pair takes the H.
+# Each sourceRef was opened and read for this file. Checking only; nothing is copied.
+# ---------------------------------------------------------------------------
+
+RING_KEEPS = "([CX4;R:4](-[#1:3])-[C+:5].[{x}:1]-[{m}-:2])>>([C:4]=[C+0:5].[{x}:1]-[#1:3].[{m}+0:2])"
+RING_STEP = "How does the ring get its third double bond back?"
+
+
+def metal_halide_takes_h(metal: str, x: str, caption: str) -> Step:
+    """The last step of a Lewis acid catalysed substitution. A lone pair on the halogen is the other common way to
+    draw it, so that arrow gets its own words instead of a bare miss."""
+    return Step("proton_transfer", RING_KEEPS.format(x=x, m=metal), caption, f"Step {{n}} · {RING_STEP}",
+                mistakes=[Mistake(f"([CX4;R:4](-[#1:3])-[C+:5].[{x}:1]-[{metal}-:2])>>([C:4]=[C+0:5].[{metal}-:2]-[{x}+:1]-[#1:3])",
+                                  f"Right H. Check where the H-{x} pair starts.",
+                                  f"You drew a new bond between {x} and the ring's H.",
+                                  f"Here the pair comes from the {metal}-{x} bond, so {x} leaves {metal} as H{x}. A lone pair from {x} would leave {x} on both.",
+                                  f"The {metal}-{x} bond, then the C-H bond on the ring.", every=True)])
+
+
+def numbered(steps: list[Step]) -> list[Step]:
+    for k, st in enumerate(steps):
+        st.prompt = st.prompt.replace("{n}", str(k + 1))
+    return steps
+
+
+EAS_WON = "The ring gave up two electrons, so it carries a plus. Three ring carbons share that plus."
+
+ARENES = [
+    # --- Unit 3 -----------------------------------------------------------------------------------------------
+    Entry(
+        id="eas-bromination-benzene", name="Bromination", long_name="Benzene swaps an H for Br, iron(III) bromide catalyst",
+        family="eas-bromination", unit=3, title="Benzene and Br₂ with FeBr₃",
+        brief="Three steps. Push each one; the next waits until you draw it.",
+        reactants=["BrBr", "Br[Fe](Br)Br"], reagent_label="Br₂, FeBr₃", conditions="Br₂, FeBr₃ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 16.1 (bromination); Master Organic Chemistry, EAS 1: halogenation (arrows)",
+        success_line="FeBr₃ pulled on Br₂ until benzene's pi pair could take one Br. The ring then lost H⁺, which made it aromatic again.",
+        product_ref=None, catalogue="3.1", fed=["c1ccccc1", "BrBr"], pathway_nodes=["u3-halo"], quiet_ring=True,
+        trunk=numbered([
+            Step("nucleophilic_attack", "([Br:1]-[Br:2].[Fe+0:3])>>([Br:1]-[Br+:2]-[Fe-:3])",
+                 "One Br gives a lone pair to iron, which is short of electrons. That Br now carries a plus and pulls on the Br-Br pair.",
+                 "Step 1 · FeBr₃ is a Lewis acid. How does Br₂ react with it?",
+                 won_line="The Br with the plus is a good leaving group, so the other Br is ready to be attacked."),
+            Step("nucleophilic_attack", "([C;R:1]=[C;R:2].[Br:3]-[Br+:4]-[Fe-:5])>>([C:1](-[Br:3])-[C+:2].[Br+0:4]-[Fe-:5])",
+                 "A pi pair of the ring bonds to the electron-poor end Br. Br can't keep both bonds, so the Br-Br pair leaves with FeBr₄⁻.",
+                 "Step 2 · Benzene is added. How does it react with the activated bromine?", add=["c1ccccc1"], won_line=EAS_WON, forms=True),
+            metal_halide_takes_h("Fe", "Br", "An Fe-Br pair takes the H, which leaves as HBr. The C-H pair drops into the ring as a C=C, so the ring is aromatic again."),
+        ]),
+    ),
+    Entry(
+        id="eas-nitration-benzene", name="Nitration", long_name="Benzene swaps an H for NO₂",
+        family="eas-nitration", unit=3, title="Benzene and HNO₃ with H₂SO₄",
+        brief="Four steps. The first two make the electrophile, NO₂⁺.",
+        reactants=["O[N+](=O)[O-]", "OS(=O)(=O)O"], reagent_label="HNO₃, H₂SO₄", conditions="HNO₃, H₂SO₄",
+        source_ref="OpenStax Organic Chemistry, 16.2 (aromatic nitration); Master Organic Chemistry, EAS 2: nitration (arrows)",
+        success_line="Sulfuric acid turned HNO₃ into NO₂⁺, which took a pi pair from benzene. The ring then lost H⁺, which made it aromatic again.",
+        product_ref=None, catalogue="3.3", fed=["c1ccccc1", "O[N+](=O)[O-]"], pathway_nodes=["u3-nitration", "u3-arenium"], quiet_ring=True,
+        trunk=[
+            Step("proton_transfer", "([O+0;X2;$(O-[N+]):1].[#1:2]-[O+0:3]-[S:4])>>([O+:1]-[#1:2].[O-:3]-[S:4])",
+                 "The OH of nitric acid uses a lone pair to take H⁺ from H₂SO₄, which keeps the O-H pair. Water leaves more easily than OH⁻.",
+                 "Step 1 · Sulfuric acid is the stronger acid. What does it do to nitric acid?",
+                 won_line="The OH is now OH₂⁺, a good leaving group."),
+            Step("leaving_group_departure", "([O-:1]-[N+:2]-[O+;X3:3])>>([O+0:1]=[N+:2].[O+0:3])",
+                 "The O⁻ gives a lone pair to make a second N=O. Nitrogen can't hold more than 8 electrons, so the N-O pair leaves with water.",
+                 "Step 2 · How does water leave?",
+                 won_line="That is the nitronium ion, NO₂⁺. Its nitrogen is very electron-poor."),
+            Step("nucleophilic_attack", "([C;R:1]=[C;R:2].[O+0:3]=[N+:4]=[O+0:5])>>([C:1](-[N+:4](=[O:5])-[O-:3])-[C+:2])",
+                 "A pi pair of the ring bonds to the electron-poor nitrogen. Nitrogen can't hold more than 8 electrons, so an N=O pi pair moves to oxygen.",
+                 "Step 3 · Benzene is added. How does it react with NO₂⁺?", add=["c1ccccc1"], drop=["O"], won_line=EAS_WON, forms=True),
+            Step("proton_transfer", "([O-;$([O-]-S):1].[#1:2]-[CX4;R:3]-[C+:4])>>([O+0:1]-[#1:2].[C:3]=[C+0:4])",
+                 "HSO₄⁻ gives a lone pair to the H. The C-H pair drops into the ring as a C=C, so the ring is aromatic again and H₂SO₄ is back.",
+                 f"Step 4 · {RING_STEP}"),
+        ],
+    ),
+    Entry(
+        id="eas-alkylation-benzene-2-chloropropane", name="Friedel-Crafts alkylation", long_name="Benzene swaps an H for an alkyl group, AlCl₃ catalyst",
+        family="friedel-crafts-alkylation", unit=3, title="Benzene and 2-chloropropane with AlCl₃",
+        brief="Four steps. The first two make the electrophile, a carbocation.",
+        reactants=["CC(C)Cl", "Cl[Al](Cl)Cl"], reagent_label="AlCl₃", conditions="(CH₃)₂CHCl, AlCl₃ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 16.3 (the Friedel-Crafts alkylation); Master Organic Chemistry, Friedel-Crafts (arrows)",
+        success_line="AlCl₃ helped Cl leave, and benzene's pi pair took the secondary cation. The ring then lost H⁺, which made it aromatic again.",
+        product_ref=None, catalogue="3.5", fed=["c1ccccc1", "CC(C)Cl"], pathway_nodes=["u3-fc-alkyl"], quiet_ring=True,
+        trunk=numbered([
+            Step("nucleophilic_attack", "([CX4:1]-[Cl+0:2].[Al+0:3])>>([C:1]-[Cl+:2]-[Al-:3])",
+                 "Chlorine gives a lone pair to aluminum, which has only six electrons. Cl now carries a plus and pulls on the C-Cl pair.",
+                 "Step 1 · AlCl₃ is a Lewis acid. How does 2-chloropropane react with it?",
+                 won_line="The Cl with the plus is a good leaving group."),
+            Step("leaving_group_departure", "([CX4:1]-[Cl+:2]-[Al-:3])>>([C+:1].[Cl+0:2]-[Al-:3])",
+                 "The C-Cl pair leaves with chlorine as AlCl₄⁻. That gives a secondary carbocation.",
+                 "Step 2 · What happens to the C-Cl bond now?",
+                 won_line="That is the electrophile, a secondary cation. Its carbon has only six electrons."),
+            Step("nucleophilic_attack", "([C;R:1]=[C;R:2].[C+;!R:3])>>([C:1](-[C+0:3])-[C+:2])",
+                 "A pi pair of the ring bonds to the cation's carbon, which had only six electrons. One ring carbon is left short, so the plus is on the ring.",
+                 "Step 3 · Benzene is added. How does it react with the cation?", add=["c1ccccc1"], won_line=EAS_WON, forms=True),
+            metal_halide_takes_h("Al", "Cl", "An Al-Cl pair takes the H, which leaves as HCl. The C-H pair drops into the ring as a C=C, so the ring is aromatic again."),
+        ]),
+    ),
+    Entry(
+        id="eas-acylation-benzene-acetyl-chloride", name="Friedel-Crafts acylation", long_name="Benzene swaps an H for an acyl group, AlCl₃",
+        family="friedel-crafts-acylation", unit=3, title="Benzene and acetyl chloride with AlCl₃",
+        brief="Four steps. The first two make the electrophile, an acylium ion.",
+        reactants=["CC(=O)Cl", "Cl[Al](Cl)Cl"], reagent_label="AlCl₃", conditions="CH₃COCl, AlCl₃",
+        source_ref="OpenStax Organic Chemistry, 16.3 (the Friedel-Crafts acylation); Master Organic Chemistry, Friedel-Crafts (arrows)",
+        success_line="AlCl₃ took Cl from acetyl chloride, and benzene's pi pair took the acylium ion. The ring then lost H⁺, which gives an aryl ketone.",
+        product_ref=None, catalogue="3.6", fed=["c1ccccc1", "CC(=O)Cl"], pathway_nodes=["u3-fc-acyl"], quiet_ring=True,
+        trunk=numbered([
+            Step("nucleophilic_attack", "([CX3:1](=[O:4])-[Cl+0:2].[Al+0:3])>>([C:1](=[O:4])-[Cl+:2]-[Al-:3])",
+                 "Chlorine gives a lone pair to aluminum, which has only six electrons. Cl now carries a plus and pulls on the C-Cl pair.",
+                 "Step 1 · AlCl₃ is a Lewis acid. How does the chlorine of acetyl chloride react with it?",
+                 won_line="The Cl with the plus is a good leaving group."),
+            Step("leaving_group_departure", "([C:1](=[O+0:4])-[Cl+:2]-[Al-:3])>>([C:1]#[O+:4].[Cl+0:2]-[Al-:3])",
+                 "Oxygen gives a lone pair to make a C≡O⁺ triple bond. Carbon can't hold more than 8 electrons, so the C-Cl pair leaves as AlCl₄⁻.",
+                 "Step 2 · Oxygen helps chlorine leave. Which two pairs move?",
+                 won_line="That is the acylium ion. Oxygen carries the plus, and it makes the carbon electron-poor.", forms=True),
+            Step("nucleophilic_attack", "([C;R:1]=[C;R:2].[C:3]#[O+:4])>>([C:1](-[C:3]=[O+0:4])-[C+:2])",
+                 "A pi pair of the ring bonds to the acylium carbon. Carbon can't hold more than 8 electrons, so one C≡O pi pair moves onto the O⁺.",
+                 "Step 3 · Benzene is added. How does it react with the acylium ion?", add=["c1ccccc1"], won_line=EAS_WON, forms=True),
+            metal_halide_takes_h("Al", "Cl", "An Al-Cl pair takes the H, which leaves as HCl. The C-H pair drops into the ring as a C=C, so the ring is aromatic again."),
+        ]),
+    ),
+    # --- Unit 4 -----------------------------------------------------------------------------------------------
+    Entry(
+        id="snar-4-fluoronitrobenzene-methoxide", name="SₙAr", long_name="Nucleophilic aromatic substitution, addition then elimination",
+        family="snar", unit=4, title="4-Fluoronitrobenzene and methoxide",
+        brief="Two steps: add, then eliminate. Push each one.",
+        reactants=["O=[N+]([O-])c1ccc(F)cc1", "C[O-]"], reagent_label="NaOCH₃", conditions="NaOCH₃, CH₃OH",
+        source_ref="OpenStax Organic Chemistry, 16.6 (nucleophilic aromatic substitution); Master Organic Chemistry, NAS (arrows)",
+        success_line="Methoxide added to the carbon holding F, and the nitro group held the extra pair. Fluoride then left, and the ring is aromatic again.",
+        product_ref=None, catalogue="4.1", pathway_nodes=["u4-snar", "u4-mechanism"],
+        trunk=[
+            # The extra pair is drawn where the Path lesson (u4-mechanism) draws it, on a nitro oxygen: the best form.
+            Step("nucleophilic_attack", "([O-;$([O-]-[CH3]):1].[C;R:2](-[F:3])=[C;R:4]-[C;R:5]=[C;R:6]-[N+:7]=[O+0:8])"
+                 ">>([O+0:1]-[C:2](-[F:3])-[C:4]=[C:5]-[C:6]=[N+:7]-[O-:8])",
+                 "Methoxide gives a lone pair to the electron-poor carbon holding F. Three pi pairs shift over, and the last one lands on a nitro oxygen.",
+                 "Step 1 · How does methoxide add, with the extra pair ending on a nitro oxygen?",
+                 won_line="This is the Meisenheimer complex. The nitro group and three ring carbons share the extra pair.", forms=True),
+            Step("leaving_group_departure", "([O-:8]-[N+:7]=[C;R:6]-[C;R:5]=[C;R:4]-[C;R:2]-[F:3])>>([O+0:8]=[N+:7]-[C:6]=[C:5]-[C:4]=[C:2].[F-:3])",
+                 "The O⁻ pushes its pair back, and the pi pairs shift toward the carbon holding F. It can't hold more than 8 electrons, so fluoride leaves.",
+                 "Step 2 · How does the ring become aromatic again?"),
+        ],
+    ),
+    Entry(
+        id="benzyne-chlorobenzene-amide", name="Benzyne", long_name="Elimination then addition, through benzyne",
+        family="benzyne", unit=4, title="Chlorobenzene and amide ion",
+        brief="Three steps: eliminate, add, then one proton transfer.",
+        reactants=["Clc1ccccc1", "[NH2-]", "[NH2-]"], reagent_label="KNH₂", conditions="KNH₂, NH₃ (l)",
+        source_ref="OpenStax Organic Chemistry, 16.7 (benzyne); Master Organic Chemistry, NAS 2: the benzyne mechanism (arrows)",
+        success_line="Amide took an H and chloride left, which made benzyne. A second amide added to the triple bond, and the ring took H⁺ from NH₃.",
+        product_ref=None, catalogue="4.2", fed=["Clc1ccccc1", "[NH2-]"], pathway_nodes=["u4-benzyne"],
+        trunk=[
+            Step("concerted_elimination", "([N-:1].[#1:2]-[C;R:3]=[C;R:4]-[Cl:5])>>([N+0:1]-[#1:2].[C:3]#[C:4].[Cl-:5])",
+                 "Amide gives a lone pair to an H next to the C-Cl carbon. The C-H pair becomes a third C-C bond as the C-Cl pair leaves with chloride.",
+                 "Step 1 · No nitro group helps this ring. What does the strong base do to chlorobenzene?", alike="ring",
+                 won_line="That is benzyne. Its triple bond is bent inside the ring, so it is weak and reacts fast."),
+            Step("nucleophilic_attack", "([N-:1].[C;R:2]#[C;R:3])>>([N+0:1]-[C:2]=[C-:3])",
+                 "The second amide gives a lone pair to one carbon of the triple bond. The weak third pair moves to the other carbon, which holds the minus.",
+                 "Step 2 · How does the second amide react with benzyne?", drop=["[Cl-]"],
+                 won_line="The new C-N bond is made. The pair on carbon points away from the ring, so the ring can't share it."),
+            Step("proton_transfer", "([C-;R:1].[#1:2]-[N+0;$(N(-[#1])(-[#1])-[#1]):3])>>([C+0:1]-[#1:2].[N-:3])",
+                 "The ring carbon gives its pair to an H of NH₃. The N-H pair stays on nitrogen, so an amide ion is back.",
+                 "Step 3 · How does the ring carbon lose its minus?"),
+        ],
+    ),
+    # --- Unit 5 -----------------------------------------------------------------------------------------------
+    Entry(
+        id="alcohol-hbr-1-butanol", name="Alcohol to bromide, HBr", long_name="A primary alcohol and HBr, by Sₙ2",
+        family="alcohol-hx", unit=5, title="1-Butanol and HBr",
+        brief="Two steps: turn OH into a good leaving group, then an Sₙ2.",
+        reactants=["CCCCO", "Br"], reagent_label="HBr", conditions="HBr, heat",
+        source_ref="Master Organic Chemistry, making alkyl halides from alcohols, part 2 (primary alcohols with HX, SN2)",
+        success_line="Acid turned the OH into water, a much better leaving group. Bromide then gave its pair to the CH₂ from the back as water left.",
+        product_ref=None, catalogue="5.2", pathway_nodes=["u5-roh-rx"],
+        trunk=[
+            Step("proton_transfer", "([O+0;X2:1]-[CX4:2].[#1:3]-[Br:4])>>([O+:1](-[C:2])-[#1:3].[Br-:4])",
+                 "The alcohol's oxygen uses a lone pair to take H⁺ from HBr, and Br keeps the H-Br pair. Water leaves more easily than OH⁻.",
+                 "Step 1 · OH⁻ is a poor leaving group. What does HBr do to the alcohol first?",
+                 won_line="The OH is now OH₂⁺, a good leaving group."),
+            Step("concerted_substitution", "([Br-:1].[CX4:2]-[O+:3])>>([Br+0:1]-[C:2].[O+0:3])",
+                 "Bromide gives a lone pair to the CH₂ from the back. Carbon can't hold more than 8 electrons, so the C-O pair leaves with water.",
+                 "Step 2 · A primary cation is too unstable to form. How does bromide react instead?"),
+        ],
+    ),
+    Entry(
+        id="alcohol-pbr3-1-butanol", name="Alcohol to bromide, PBr₃", long_name="A primary alcohol and phosphorus tribromide",
+        family="alcohol-pbr3", unit=5, title="1-Butanol and PBr₃",
+        brief="Two steps: turn OH into a good leaving group, then an Sₙ2.",
+        reactants=["CCCCO", "BrP(Br)Br"], reagent_label="PBr₃", conditions="PBr₃",
+        source_ref="OpenStax Organic Chemistry, 17.6 (conversion of alcohols into alkyl halides); Master Organic Chemistry, PBr3 and SOCl2 (arrows)",
+        success_line="Phosphorus took a pair from oxygen, which made a good leaving group. Bromide then attacked the CH₂ from the back, an Sₙ2.",
+        product_ref=None, catalogue="5.3",
+        trunk=[
+            Step("nucleophilic_attack", "([O+0;X2:1]-[CX4:2].[P:3]-[Br:4])>>([O+:1](-[C:2])-[P:3].[Br-:4])",
+                 "The alcohol's oxygen gives a lone pair to phosphorus, which is electron-poor. The P-Br pair leaves with bromide.",
+                 "Step 1 · How does the alcohol react with PBr₃?",
+                 won_line="Oxygen now carries a plus and holds PBr₂, so it is a good leaving group."),
+            Step("concerted_substitution", "([Br-:1].[CX4:2]-[O+:3])>>([Br+0:1]-[C:2].[O+0:3])",
+                 "Bromide gives a lone pair to the CH₂ from the back. Carbon can't hold more than 8 electrons, so the C-O pair leaves with HOPBr₂.",
+                 "Step 2 · The bromide that left is a good nucleophile. What does it do?"),
+        ],
+    ),
+    Entry(
+        id="dehydration-2-3-dimethyl-2-butanol", name="Acid dehydration", long_name="A tertiary alcohol loses water in acid, by E1",
+        family="dehydration", unit=5, title="2,3-Dimethyl-2-butanol in acid, heated",
+        brief="Three steps. Push each one; the next waits until you draw it.",
+        reactants=["CC(O)(C)C(C)C", "[OH3+]"], reagent_label="H₃O⁺", conditions="H₂SO₄, H₂O, heat",
+        source_ref="OpenStax Organic Chemistry, 17.6 (dehydration of alcohols to yield alkenes)",
+        success_line="Acid turned the OH into water, which left a tertiary cation. Losing the H next door gives the more substituted C=C (Zaitsev).",
+        product_ref=None, catalogue="5.7", fed=["CC(O)(C)C(C)C"], pathway_nodes=["u5-dehydration"],
+        trunk=[
+            Step("proton_transfer", f"([O+0;X2:1]-[CX4:2].{H3O})>>([O+:1](-[C:2])-[#1:7].{H3O_OUT})",
+                 "The OH uses a lone pair to take H⁺ from H₃O⁺, which keeps the O-H pair. Water leaves more easily than OH⁻.",
+                 "Step 1 · OH⁻ is a poor leaving group. What does the acid do to the alcohol first?",
+                 won_line="The OH is now OH₂⁺, a good leaving group."),
+            Step("leaving_group_departure", "([CX4:1]-[O+:2])>>([C+:1].[O+0:2])",
+                 "The C-O pair leaves with water, which cancels oxygen's plus. The carbon is left with only six electrons.",
+                 "Step 2 · What happens to the C-O bond now?",
+                 won_line="Water left with its pair. This cation is tertiary, so it is stable enough to form."),
+            Step("proton_transfer", "([C+:1]-[CX4;$(C(-[#6])(-[#6])-[#6]):2]-[#1:3].[O+0;X2;$(O(-[#1])-[#1]):4])>>([C+0:1]=[C:2].[#1:3]-[O+:4])",
+                 "Water gives a lone pair to an H on the next carbon. The C-H pair becomes the C=C, which gives the cation its eight electrons.",
+                 "Step 3 · The more substituted alkene forms. How does the cation get there?"),
+        ],
+    ),
+    Entry(
+        id="williamson-ethanol-iodomethane", name="Williamson ether synthesis", long_name="An alcohol becomes an alkoxide, then an ether",
+        family="williamson", unit=5, title="Ethanol, NaH, then iodomethane",
+        brief="Two steps: make the alkoxide, then an Sₙ2.",
+        reactants=["CCO", "[H-]"], reagent_label="NaH", conditions="1. NaH  2. CH₃I",
+        source_ref="OpenStax Organic Chemistry, 18.2 (preparing ethers: the Williamson ether synthesis)",
+        success_line="Hydride took the alcohol's H, which left an alkoxide. Its oxygen gave a pair to CH₃ from the back as iodide left.",
+        product_ref=None, catalogue="5.12", fed=["CCO", "CI"], pathway_nodes=["u5-williamson"],
+        trunk=[
+            Step("proton_transfer", "([H-:1].[#1:2]-[O+0;X2:3])>>([H+0:1]-[#1:2].[O-:3])",
+                 "Hydride gives its lone pair to the alcohol's H. The O-H pair stays on oxygen, and H₂ bubbles away.",
+                 "Step 1 · Hydride is a very strong base. What does it do to ethanol?",
+                 won_line="That is ethoxide. An O⁻ is a much better nucleophile than an OH."),
+            Step("concerted_substitution", "([O-:1].[CX4;$(C(-[#1])(-[#1])-[#1]):2]-[I:3])>>([O+0:1]-[C:2].[I-:3])",
+                 "Ethoxide gives a lone pair to CH₃ from the back. Carbon can't hold more than 8 electrons, so the C-I pair leaves with iodide.",
+                 "Step 2 · Iodomethane is added. How does ethoxide react with it?", add=["CI"], drop=["[H][H]"]),
+        ],
+    ),
+    Entry(
+        id="ether-cleavage-methoxycyclohexane-hi", name="Ether cleavage", long_name="HI splits an ether into an alkyl iodide and an alcohol",
+        family="ether-cleavage", unit=5, title="Methoxycyclohexane and HI",
+        brief="Two steps: protonate, then an Sₙ2 at the less crowded carbon.",
+        reactants=["COC1CCCCC1", "I"], reagent_label="HI", conditions="HI (1 equiv.), heat",
+        source_ref="OpenStax Organic Chemistry, 18.3 (reactions of ethers: acidic cleavage)",
+        success_line="Acid made the oxygen part of a good leaving group. Iodide then attacked CH₃, the less crowded carbon, and the ring kept the OH.",
+        product_ref=None, catalogue="5.15", pathway_nodes=["u5-cleavage"],
+        trunk=[
+            Step("proton_transfer", "([O+0;X2:1](-[CX4:2])-[CX4:5].[#1:3]-[I:4])>>([O+:1](-[C:2])(-[C:5])-[#1:3].[I-:4])",
+                 "The ether's oxygen uses a lone pair to take H⁺ from HI, and the H-I pair stays with I. An alcohol leaves more easily than an alkoxide.",
+                 "Step 1 · An alkoxide is a poor leaving group. What does HI do to the ether first?",
+                 won_line="Oxygen carries a plus, so either C-O bond could break as an alcohol leaves."),
+            Step("concerted_substitution", "([I-:1].[CX4;$(C(-[#1])(-[#1])-[#1]):2]-[O+:3])>>([I+0:1]-[C:2].[O+0:3])",
+                 "Iodide gives a lone pair to CH₃ from the back, where there is the most room. The C-O pair leaves with the alcohol.",
+                 "Step 2 · Two carbons are bonded to the O⁺. How does iodide react?"),
+        ],
+    ),
+    Entry(
+        id="epoxide-opening-methoxide", name="Epoxide opening in base", long_name="Methoxide opens an epoxide at the less crowded carbon",
+        family="epoxide-base", unit=5, title="2,2-Dimethyloxirane and methoxide",
+        brief="Two steps: open the ring, then one proton transfer.",
+        reactants=["CC1(C)CO1", "C[O-]"], reagent_label="NaOCH₃", conditions="NaOCH₃, CH₃OH",
+        source_ref="OpenStax Organic Chemistry, 18.5 (reactions of epoxides: base-catalyzed ring-opening)",
+        success_line="Methoxide attacked the CH₂, the less crowded carbon, and the strained ring opened. The O⁻ then took H⁺ from methanol.",
+        product_ref=None, catalogue="5.19", pathway_nodes=["u5-ep-base"],
+        trunk=[
+            Step("concerted_substitution", "([O-;$([O-]-[#6]):1].[CX4;R;$(C(-[#1])-[#1]):2]-[O+0;R:3])>>([O+0:1]-[C:2].[O-:3])",
+                 "Methoxide gives a lone pair to the CH₂ from the back. Carbon can't hold more than 8 electrons, so the C-O pair moves to oxygen and the ring opens.",
+                 "Step 1 · Methoxide is a strong nucleophile. How does it open the ring?",
+                 won_line="The ring is open, and the old ring oxygen holds the extra pair as O⁻."),
+            Step("proton_transfer", "([O-:1].[#1:2]-[O+0;X2:3])>>([O+0:1]-[#1:2].[O-:3])",
+                 "The O⁻ gives a lone pair to the H of methanol. The O-H pair stays on oxygen, so methoxide is back.",
+                 "Step 2 · Methanol is the solvent. How does the O⁻ lose its charge?", add=["CO"]),
+        ],
+    ),
+    Entry(
+        id="epoxide-opening-water-acid", name="Epoxide opening in acid", long_name="Water opens an epoxide in acid to give a trans diol",
+        family="epoxide-acid", unit=5, title="Cyclohexene oxide in aqueous acid",
+        brief="Three steps. Push each one; the next waits until you draw it.",
+        reactants=["C1CC[C@H]2O[C@H]2C1", "[OH3+]", "O"], reagent_label="H₃O⁺", conditions="H₂O, H₃O⁺ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 18.5 (reactions of epoxides: acid-catalyzed ring-opening)",
+        success_line="Acid put a plus on the ring oxygen, so water could open the ring from the back. The two OH groups end up trans, on opposite faces.",
+        product_ref=None, catalogue="5.20", stereo=True, pathway_nodes=["u5-anti-diol"],
+        trunk=[
+            Step("proton_transfer", f"([O+0;X2;R:1].{H3O})>>([O+:1]-[#1:7].{H3O_OUT})",
+                 "The epoxide's oxygen uses a lone pair to take H⁺ from H₃O⁺, which keeps the O-H pair. The new O⁺ pulls on both C-O pairs.",
+                 "Step 1 · The acid is the catalyst. What does it do to the epoxide first?", alike="mirror",
+                 won_line="The O⁺ pulls electrons from both ring carbons, and the three-membered ring is strained."),
+            Step("concerted_substitution", "([O+0;X2;$(O(-[#1])-[#1]):1].[99CX4@:2]-[O+:3])>>([O+:1]-[99C@@:2].[O+0:3])",
+                 "Water gives a lone pair to a ring carbon from the back, opposite the C-O bond. That C-O pair moves onto the O⁺ and the ring opens.",
+                 "Step 2 · How does water open the protonated epoxide?", alike="mirror", pin="[CX4;R;$(C-[O+])]",
+                 won_line="Water came in from the back, so the two oxygens are on opposite faces."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts,
+                 "Another water takes H⁺ with a lone pair, and the O-H pair drops onto the O⁺. The diol is neutral, and H₃O⁺ is back.",
+                 "Step 3 · How does the O⁺ lose its charge?"),
+        ],
+    ),
+]
+
+ENTRIES += ARENES
+
 # Entries that run clean but wait for the owner's chemist. Never written to a shipped file.
 HELD: list[Entry] = []
 
@@ -839,9 +1207,32 @@ def start_state(entry: Entry) -> tuple[Chem.Mol, list[int]]:
     when a later step adds a reagent)."""
     state, nxt = None, 1
     for smi in entry.reactants:
-        m, nxt = W.prepare(W.mol(smi), nxt)
+        m, nxt = W.prepare(kekule_mol(smi), nxt)
         state = m if state is None else W.combine(state, m)
     return W.seal(state), [nxt]
+
+
+def alike_ranks(m: Chem.Mol, how: str) -> list[int]:
+    c = Chem.Mol(m)
+    if how == "ring":
+        Chem.GetSymmSSSR(c)
+        Chem.SetAromaticity(c)
+    return list(Chem.CanonicalRankAtoms(c, breakTies=False, includeChirality=how != "mirror"))
+
+
+def pinned_step(before: Chem.Mol, st: Step, where: str) -> Chem.Mol:
+    """One of several equivalent atoms reacts. RDKit must agree they are equivalent; the lowest numbered one is marked
+    (isotope 99, which the template asks for) while the template runs, and unmarked after."""
+    hits = sorted({h[0] for h in before.GetSubstructMatches(Chem.MolFromSmarts(st.pin))}, key=lambda i: W.mapno(before.GetAtomWithIdx(i)))
+    ranks = alike_ranks(before, st.alike)
+    if not hits or len({ranks[i] for i in hits}) != 1:
+        fail(f"{where}: the pin must match equivalent atoms, matched {len(hits)}")
+    marked = Chem.Mol(before)
+    marked.GetAtomWithIdx(hits[0]).SetIsotope(99)
+    after = W.apply_step(marked, st.smarts, where)
+    for a in after.GetAtoms():
+        a.SetIsotope(0)
+    return after
 
 
 def run(state: Chem.Mol, steps: list[Step], where: str, counter: list[int] | None = None) -> tuple[list[tuple], Chem.Mol]:
@@ -852,13 +1243,14 @@ def run(state: Chem.Mol, steps: list[Step], where: str, counter: list[int] | Non
             fail(f"{sw}: unknown step kind {st.kind}")
         if st.drop:
             state = W.drop_fragments(state, st.drop, set())
+            Chem.GetSymmSSSR(state)  # the rings are found again, for a template that asks for one
         for smi in st.add:
             if counter is None:
                 fail(f"{sw}: a fork route cannot add a reagent")
-            m, counter[0] = W.prepare(W.mol(smi), counter[0])
+            m, counter[0] = W.prepare(kekule_mol(smi), counter[0])
             state = W.seal(W.combine(state, m))
         before = state
-        after = W.apply_step(before, st.smarts, sw)
+        after = pinned_step(before, st, sw) if st.pin else W.apply_step(before, st.smarts, sw)
         lp0, b0 = W.graph(before)
         lp1, b1 = W.graph(after)
         if sorted(lp0) != sorted(lp1):
@@ -879,16 +1271,37 @@ def end_check(state: Chem.Mol, want: list[str], where: str) -> None:
         if any(a.GetAtomicNum() == 0 for a in fm.GetAtoms()):
             fm = W.concrete(fm)  # a ring written as Ph is compared as the ring
         Chem.AssignStereochemistry(fm, cleanIt=True, force=True)
-        frags.add(Chem.MolToSmiles(fm))
+        smi = Chem.MolToSmiles(fm)
+        frags.add(smi)
+        again = Chem.MolFromSmiles(smi)  # a drawn ring is compared as the aromatic ring it is
+        if again is not None:
+            frags.add(Chem.MolToSmiles(again))
     if want[0] not in frags:
         fail(f"{where}: the mechanism ends at {sorted(frags)}, the product table says {want[0]}")
+
+
+def mirror_image(smiles: str) -> str:
+    m = Chem.MolFromSmiles(smiles)
+    for a in m.GetAtoms():
+        a.InvertChirality()
+    return Chem.MolToSmiles(m)
+
+
+def stereo_product(entry: Entry, flat: str) -> list[str]:
+    """The catalogue's stored product with its stereochemistry, and its mirror image: the two a racemic product is."""
+    stored = Chem.MolToSmiles(Chem.MolFromSmiles(_CATALOGUE_ROWS[entry.catalogue]["products"][0]))
+    m = Chem.MolFromSmiles(stored)
+    Chem.RemoveStereochemistry(m)
+    if Chem.MolToSmiles(m) != flat or stored == flat:
+        fail(f"{entry.id}: catalogue row {entry.catalogue} stores no stereochemistry for {flat}")
+    return [stored, mirror_image(stored)]
 
 
 def heavy_id(m: Chem.Mol) -> dict[int, Chem.Atom]:
     return {W.mapno(a): a for a in m.GetAtoms()}
 
 
-def shown_hydrogens(all_runs: list[tuple]) -> set[int]:
+def shown_hydrogens(all_runs: list[tuple], quiet_ring: bool = False, whole_water: bool = False) -> set[int]:
     """Which H atoms are drawn as atoms (every other H is written into its atom's label or left implicit, as skeletal
     structures do). Drawing only the H that moves would point at the answer, so for every H an arrow moves, every H a
     student could take instead is drawn too: all H on its own atom and on every other neighbour of the atom it ends
@@ -907,8 +1320,17 @@ def shown_hydrogens(all_runs: list[tuple]) -> set[int]:
             a = atoms[i]
             if a.GetAtomicNum() != 1:
                 continue
+            out.add(i)
+            if a.GetDegree() == 0:
+                continue  # a hydride: the H is the whole ion
             x = a.GetNeighbors()[0]
             out |= hs(x)
+            if quiet_ring and x.IsInRingSize(6):
+                continue
+            if whole_water:  # an acid gives its H to an O-H: that oxygen's own H is drawn too, so OH2+ reads as one group
+                for ar in arrows:
+                    ends = [int(e[1:]) for e in ar["sink"].get("between", [])]
+                    out |= {h for e in ends if i in ends and e != i for h in hs(atoms[e])}
             for y in x.GetNeighbors():
                 if W.mapno(y) in heavy_hit:
                     for z in y.GetNeighbors():
@@ -948,8 +1370,8 @@ def shown_hydrogens(all_runs: list[tuple]) -> set[int]:
     return out
 
 
-def symmetry(m: Chem.Mol, shown: set[int]) -> dict[str, int]:
-    ranks = list(Chem.CanonicalRankAtoms(m, breakTies=False, includeChirality=True))
+def symmetry(m: Chem.Mol, shown: set[int], alike: str = "") -> dict[str, int]:
+    ranks = alike_ranks(m, alike)
     out = {}
     for a in m.GetAtoms():
         if a.GetAtomicNum() == 1 and W.mapno(a) not in shown:
@@ -1014,11 +1436,12 @@ def wedge_cip(m: Chem.Mol, shown: set[int], pos: dict, centre: int, other: int, 
     return a.GetProp("_CIPCode") if a.HasProp("_CIPCode") else None
 
 
-def mark_stereo(m: Chem.Mol, species: list[dict], shown: set[int], pos: dict, arrowed: set[int], where: str) -> None:
+def mark_stereo(m: Chem.Mol, species: list[dict], shown: set[int], pos: dict, arrowed: set[int], where: str, on_oxygen: bool = False) -> None:
     """One wedge or hash per stereocentre, so an SN2 inversion reads on the page (owner, 17 Dec 2026). RDKit picks it:
     the drawing's 2-D places plus the candidate wedge must give the centre's own CIP label, and the other kind the
     opposite one. Never on an H (stereoRule.ts): the bond goes to a heavy neighbour, one no arrow touches first, so the
-    same bond carries it before and after the step."""
+    same bond carries it before and after the step. `on_oxygen` puts it on the C-O bond first, the way an epoxide and
+    the trans diol it opens to are drawn: two wedges, then a wedge and a hash."""
     full = Chem.Mol(m)
     full.UpdatePropertyCache(strict=False)
     Chem.AssignStereochemistry(full, cleanIt=True, force=True)
@@ -1028,7 +1451,7 @@ def mark_stereo(m: Chem.Mol, species: list[dict], shown: set[int], pos: dict, ar
             continue
         cid, want = W.mapno(c), c.GetProp("_CIPCode")
         flip = {"R": "S", "S": "R"}[want]
-        heavy = sorted((n for n in c.GetNeighbors() if n.GetAtomicNum() > 1), key=lambda n: (W.mapno(n) in arrowed, W.mapno(n)))
+        heavy = sorted((n for n in c.GetNeighbors() if n.GetAtomicNum() > 1), key=lambda n: (on_oxygen and n.GetAtomicNum() != 8, W.mapno(n) in arrowed, W.mapno(n)))
         for n in heavy:
             nid = W.mapno(n)
             got = {k: wedge_cip(m, shown, pos, cid, nid, k) for k in ("wedge", "hash")}
@@ -1147,6 +1570,33 @@ def spread_crowded(disp: Chem.Mol, pos: dict) -> dict:
             if best / 2 <= pairs[0][0]:
                 break
             _turn_about(out, branches[n], out[c], mid - ang[n])
+    return out
+
+
+METAL_BOND = 1.35  # a metal-halogen bond is longer than a C-C bond, and is drawn so
+
+
+def square_metal(disp: Chem.Mol, pos: dict) -> dict:
+    """Aluminum or iron with four halogens, drawn as an even cross. CoordGen bunches three of them about 50 degrees
+    apart, and the lone pairs of neighbouring halogens then sit on top of each other. The bonds are drawn METAL_BOND
+    long, so the drawing screen's bigger lone pairs clear each other too. The biggest branch keeps its direction."""
+    out = dict(pos)
+    unit = bond_unit(disp, out)
+    for atom in disp.GetAtoms():
+        if atom.GetSymbol() not in ("Al", "Fe") or atom.GetDegree() != 4:
+            continue
+        c = W.mapno(atom)
+        branches = {W.mapno(n): _branch(disp, c, W.mapno(n)) for n in atom.GetNeighbors()}
+        lead = max(branches, key=lambda n: (len(branches[n]), -n))
+        base = _ang(out[c], out[lead])
+        rest = sorted((n for n in branches if n != lead), key=lambda n: (_ang(out[c], out[n]) - base) % math.tau)
+        for k, n in enumerate(rest):
+            _turn_about(out, branches[n], out[c], base + (k + 1) * math.pi / 2 - _ang(out[c], out[n]))
+        for n in branches:
+            r = math.hypot(out[n][0] - out[c][0], out[n][1] - out[c][1])
+            dx, dy = ((out[n][k] - out[c][k]) / r * (METAL_BOND * unit - r) for k in (0, 1))
+            for i in branches[n]:
+                out[i] = (out[i][0] + dx, out[i][1] + dy)
     return out
 
 
@@ -1518,7 +1968,8 @@ def _best_pose(out: dict, mover: set[int], m_atom: int, f_atom: int, look_f: flo
     return None if best is None else best[1]
 
 
-def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where: str) -> tuple[list[dict], dict]:
+def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where: str, on_oxygen: bool = False,
+            back_side: bool = False) -> tuple[list[dict], dict]:
     """The wheel's layout (CoordGen for the first state, then each fragment glides onto where it was), with the
     molecules posed for what they are about to do (pose_partners, fold_for)."""
     out = []
@@ -1545,29 +1996,97 @@ def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where
         if k + 1 < len(runs) and not runs[k + 1][0].add:
             fold = fold_for(after, shown, runs[k + 1][1], runs[k + 1][2])
         disp1 = W.display_mol(after, shown)
-        pos1 = place_loose_ends(disp1, spread_crowded(disp1, glide(disp1, pos0, fold)))
+        pos1 = square_metal(disp1, place_loose_ends(disp1, spread_crowded(disp1, glide(disp1, pos0, fold))))
         if k + 1 < len(runs):
             nst, nbefore, nafter, narrows = runs[k + 1]
             # The next step's partner comes over while this step plays, so its attack arrow is short. Only a molecule
             # this step did not touch moves. A reagent that only joins at the next step is posed when it arrives.
-            pos1 = pose_partners(nbefore_known(nbefore, pos1), nafter, narrows, shown, pos1, nst.kind, set(hit), set())
+            # An Sn2 next (`back_side`) also moves what this step touched: the bromide HBr just let go of has to travel
+            # round to the back of the carbon it attacks, or the caption's "from the back" is drawn from the front.
+            free = back_side and nst.kind == "concerted_substitution"
+            pos1 = pose_partners(nbefore_known(nbefore, pos1), nafter, narrows, shown, pos1, nst.kind,
+                                 set() if free else set(hit), set(pos1) if free else set())
         from_species = W.gen_species(before, shown, pos0, hit)
         to_species = W.gen_species(after, shown, pos1, hit)
-        mark_stereo(before, from_species, shown, pos0, hit, f"{where} step {k + 1} start")
-        mark_stereo(after, to_species, shown, pos1, hit, f"{where} step {k + 1} end")
+        mark_stereo(before, from_species, shown, pos0, hit, f"{where} step {k + 1} start", on_oxygen)
+        mark_stereo(after, to_species, shown, pos1, hit, f"{where} step {k + 1} end", on_oxygen)
         out.append({
             "kind": st.kind,
             "caption": text(st.caption, f"{where} step {k + 1} caption"),
             "from": {"species": from_species},
             "to": {"species": to_species},
             "arrows": arrows,
-            "symmetry": symmetry(before, shown),
+            "symmetry": symmetry(before, shown, st.alike),
             **({"mistakes": mistakes_for(before, st, f"{where} step {k + 1}")} if st.mistakes else {}),
             "polar": polar_marks(before, near, shown),
+            **({"resonance": resonance_rows(after, shown, pos1, set(hit), f"{where} step {k + 1}")} if st.forms else {}),
             "_step": st,
         })
         pos = pos1
     return out, pos
+
+
+def resonance_rows(state: Chem.Mol, shown: set[int], pos: dict, hit: set[int], where: str) -> list[dict]:
+    """The resonance forms of the ion a step made, the drawn one first, in the wheel's shape so its player shows them.
+    The wheel's own moves make them (W.moves) and RDKit sanitizes each. Two forms that differ only in which end O of a
+    nitro group holds its minus are written once: that swap says nothing about the ring."""
+    frag = next(f for f in Chem.GetMolFrags(state, asMols=False, sanitizeFrags=False)
+                if any(W.mapno(state.GetAtomWithIdx(i)) in hit for i in f) and any(state.GetAtomWithIdx(i).GetSymbol() == "C" for i in f)
+                and sum(state.GetAtomWithIdx(i).GetFormalCharge() for i in f))
+    first = W.frag_mol(state, frag)
+    cap = sum(1 for a in first.GetAtoms() if a.GetFormalCharge())
+    ends = {W.mapno(a) for a in first.GetAtoms() if a.GetSymbol() == "O" and a.GetDegree() == 1 and a.GetNeighbors()[0].GetSymbol() == "N"}
+
+    def key(m: Chem.Mol) -> tuple:
+        return (tuple(sorted((W.mapno(b.GetBeginAtom()), W.mapno(b.GetEndAtom()), int(b.GetBondTypeAsDouble())) for b in m.GetBonds()
+                             if not {W.mapno(b.GetBeginAtom()), W.mapno(b.GetEndAtom())} & ends)),
+                tuple(sorted((W.mapno(a), a.GetFormalCharge()) for a in m.GetAtoms() if W.mapno(a) not in ends)),
+                sum(a.GetFormalCharge() for a in m.GetAtoms() if W.mapno(a) in ends))
+
+    # Every form, then the one nearest the drawn form (fewest bonds changed) for each place the charge can sit.
+    # An anion's forms never leave a carbon short of electrons.
+    anion = sum(a.GetFormalCharge() for a in first.GetAtoms()) < 0
+    every, frontier = {W.form_key(first): first}, [first]
+    while frontier:
+        nxt = []
+        for g in frontier:
+            for h in W.moves(g):
+                charged = [a for a in h.GetAtoms() if a.GetFormalCharge()]
+                if W.form_key(h) in every or len(charged) > cap or (anion and any(a.GetSymbol() == "C" and a.GetFormalCharge() > 0 for a in charged)):
+                    continue
+                every[W.form_key(h)] = h
+                nxt.append(h)
+        frontier = nxt
+    b_first = W.graph(first)[1]
+    near: dict[tuple, Chem.Mol] = {}
+    for m in every.values():
+        far = sum(1 for k, v in W.graph(m)[1].items() if v != b_first[k])
+        if key(m) not in near or far < sum(1 for k, v in W.graph(near[key(m)])[1].items() if v != b_first[k]):
+            near[key(m)] = m
+    mols = [first] + [m for k, m in near.items() if k != key(first)]
+    if len(mols) < 2:
+        fail(f"{where}: no resonance forms found")
+    scores = [W.score(m) for m in mols]
+    best = min(scores)
+    tie = scores.count(best) > 1
+    ranked = sorted(zip(scores, range(len(mols))))
+    lp0, b0 = W.graph(first)
+    rows = []
+    for n, m in enumerate(mols):
+        if tie:
+            if any(s != best for s in scores):
+                fail(f"{where}: a tie for best among unequal forms needs its own words")
+            sign = "plus" if sum(a.GetFormalCharge() for a in m.GetAtoms()) > 0 else "minus"
+            why = f"The {sign} sits on this ring carbon here. {'Three' if len(mols) == 3 else len(mols)} ring carbons share it."
+        elif scores[n] == best:
+            other = mols[ranked[1][1]]
+            why = W.why_major(best, scores[ranked[1][1]], m, other)
+        else:
+            why = W.why_minor(scores[n], best, m)
+        lp1, b1 = W.graph(m)
+        rows.append({"species": W.species_rows(m, shown, pos), "arrows": [] if n == 0 else W.derive_arrows(lp0, b0, lp1, b1, f"{where} resonance", True),
+                     "contributes": "major" if scores[n] == best else "minor", "why": text(why, f"{where} resonance")})
+    return rows
 
 
 def mistakes_for(before: Chem.Mol, st: Step, where: str) -> list[dict]:
@@ -1581,13 +2100,17 @@ def mistakes_for(before: Chem.Mol, st: Step, where: str) -> list[dict]:
         if len(new) != 1:
             fail(f"{where} mistake {n + 1}: the wrong change must make exactly one new bond, made {len(new)}")
         i, j = new[0]
-        out.append({
-            "between": [f"a{i}", f"a{j}"],
+        pairs = [(i, j)]
+        if mk.every:
+            ranks = {W.mapno(a): r for a, r in zip(before.GetAtoms(), alike_ranks(before, st.alike))}
+            pairs = [(x, y) for x in ranks for y in ranks if ranks[x] == ranks[i] and ranks[y] == ranks[j]]
+        out += [{
+            "between": [f"a{x}", f"a{y}"],
             "headline": text(mk.headline, f"{where} mistake headline"),
             "what": text(mk.what, f"{where} mistake what"),
             "why": text(mk.why, f"{where} mistake why"),
             "lookAt": text(mk.look_at, f"{where} mistake look"),
-        })
+        } for x, y in pairs]
     return out
 
 
@@ -1641,23 +2164,27 @@ def build(entry: Entry, table: dict) -> dict:
         if entry.catalogue is None:
             fail(f"{where}: an entry outside the reaction table names its catalogue row")
         product_smiles = catalogue_product(entry.catalogue, entry.fed, where)
+        if entry.stereo:
+            both = stereo_product(entry, product_smiles)
+            ends = {Chem.MolToSmiles(Chem.RemoveHs(W.frag_mol(after_trunk, f))) for f in Chem.GetMolFrags(after_trunk, asMols=False, sanitizeFrags=False)}
+            product_smiles = next((p for p in both if p in ends), both[0])
         end_check(after_trunk, [product_smiles], where)
 
     all_runs = trunk_runs + [x for runs, _ in route_runs.values() for x in runs]
-    shown = shown_hydrogens(all_runs)
+    shown = shown_hydrogens(all_runs, entry.quiet_ring, whole_water=3 <= entry.unit <= 5)
     # Equivalent atoms look the same: if one water shows its H, every water does. Checked on the start, and on the
     # state each later reagent joins.
     for state in [start] + [before for st, before, _a, _ar in all_runs if st.add]:
         ranks = list(Chem.CanonicalRankAtoms(state, breakTies=False))
         shown_on = {ranks[n.GetIdx()] for a in state.GetAtoms() if W.mapno(a) in shown for n in a.GetNeighbors()}
         for a in state.GetAtoms():
-            if a.GetAtomicNum() > 1 and ranks[a.GetIdx()] in shown_on:
+            if a.GetAtomicNum() > 1 and ranks[a.GetIdx()] in shown_on and not (entry.quiet_ring and a.IsInRingSize(6)):
                 shown |= {W.mapno(n) for n in a.GetNeighbors() if n.GetAtomicNum() == 1}
     near = set()
     for _st, _b, _a, arrows in all_runs:
         near |= W.arrow_atoms(arrows)
 
-    trunk_rows, pos = lay_out(trunk_runs, shown, {}, near, where)
+    trunk_rows, pos = lay_out(trunk_runs, shown, {}, near, where, entry.stereo, back_side=3 <= entry.unit <= 5)
     steps = finish(trunk_rows, "s", 0)
     if entry.fork is not None:
         fav = next(r for r in entry.fork.routes if r.favoured)
@@ -1690,6 +2217,9 @@ def build(entry: Entry, table: dict) -> dict:
     if not steps[0].get("prompt"):
         fail(f"{where}: step 1 needs its question")
     for s in steps:
+        for st in (s["from"], s["to"]):
+            if not all(math.isfinite(a[k]) for sp in st["species"] for a in sp["atoms"] for k in ("x", "y")):
+                fail(f"{where} {s['id']}: an atom has no place on the page")
         if "fork" not in s and not s.get("prompt"):
             fail(f"{where} {s['id']}: every step outside a fork asks its question")
 
