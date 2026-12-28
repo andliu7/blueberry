@@ -79,6 +79,8 @@ export interface DrawTarget {
   readonly centre: Point2;
   /** Drawn radius in px. The hit radius adds pointer slop. */
   readonly radius: number;
+  /** A target drawn as a line (a bond) is touched anywhere along this stretch, `radius` px to either side. */
+  readonly along?: readonly [Point2, Point2];
 }
 
 const SLOP: Record<PointerKind, number> = { touch: 10, pen: 6, mouse: 0 };
@@ -267,8 +269,13 @@ export function buildTargets(
     const rB = atomRadius(scene.atoms.find((atom) => atom.id === bond.b)?.element ?? "C");
     const handleA = rimPoint(a, b, rA);
     const handleB = rimPoint(b, a, rB);
-    targets.push({ target: { kind: "bondEndHandle", bondId, atomId: bond.a }, centre: handleA, radius: 11 });
-    targets.push({ target: { kind: "bondEndHandle", bondId, atomId: bond.b }, centre: handleB, radius: 11 });
+    // The whole bond is touchable, split at its middle: each half belongs to the atom it touches, which is the atom that
+    // makes the new bond (owner, 28 Dec 2026: "realistic hitbox for each thing"). With a pair already picked up the
+    // strip starts further from the letters, so an atom wins near its own letter.
+    const middle = mix(a, b, 0.5);
+    const inset = armedAtom === null ? 6 : 8;
+    targets.push({ target: { kind: "bondEndHandle", bondId, atomId: bond.a }, centre: handleA, radius: 11, along: [armedAtom === null ? rimPoint(a, b, inset) : rimPoint(a, b, Math.min(rA + inset, distance(a, middle))), middle] });
+    targets.push({ target: { kind: "bondEndHandle", bondId, atomId: bond.b }, centre: handleB, radius: 11, along: [armedAtom === null ? rimPoint(b, a, inset) : rimPoint(b, a, Math.min(rB + inset, distance(b, middle))), middle] });
   }
 
   if (armedAtom !== null) {
@@ -303,6 +310,15 @@ export function buildTargets(
 
 function distance(a: Point2, b: Point2): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** How far `p` is from the stretch between `a` and `b`. */
+export function distanceToSegment(p: Point2, a: Point2, b: Point2): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+  return distance(p, { x: a.x + dx * t, y: a.y + dy * t });
 }
 
 /** Pixel midpoint of a bond by chem-core bond id, or null when the scene does not draw it. */
@@ -487,7 +503,8 @@ export function createHitTester(getTargets: () => readonly DrawTarget[]): HitTes
       const scored = getTargets()
         .map((entry) => {
           const hitRadius = Math.max(entry.radius + slop, query.pointerType === "touch" ? 22 : entry.radius);
-          const score = distance(query.point, entry.centre) / hitRadius;
+          const away = entry.along === undefined ? distance(query.point, entry.centre) : Math.min(distance(query.point, entry.centre), distanceToSegment(query.point, entry.along[0], entry.along[1]));
+          const score = away / hitRadius;
           return { target: entry.target, score };
         })
         .filter((entry) => entry.score <= 1)

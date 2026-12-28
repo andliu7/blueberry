@@ -125,6 +125,7 @@ class Mistake:
     why: str
     look_at: str
     every: bool = False  # the same wrong move from any equivalent atom (either end of the bond) reads the same words
+    place: str = ""  # on a ring with a group: which carbon this was, so "Why this position?" can open on it
 
 
 @dataclass
@@ -144,6 +145,7 @@ class Step:
     alike: str = ""
     mover: str = ""  # a pattern whose first atom is the group that shifts: the bond it leaves with is the bond it makes
     pin: str = ""  # a pattern whose first atom is one of those equivalent atoms: the step is run on the lowest numbered one
+    partners: list[str] = field(default_factory=list)  # each pattern finds atoms that grade as one (mech_eas_sub.py: a meta carbon's C=C partner)
     tidy: bool = False  # the end is drawn with a new open-chain C=C trans, and an O-H turned off its neighbours
     either_way: bool = False  # a ring of carbon and oxygen pairs moving at once: its arrows run either way round, and both are right
 
@@ -195,6 +197,8 @@ class Entry:
     # On a ring that is attacked by its pi pair, draw only the H that leaves. All six carbons are the same, so it gives
     # nothing away, and six H letters would crowd the ring.
     quiet_ring: bool = False
+    # On a ring that already holds a group the six carbons differ, so every ring H is drawn and none points at the answer.
+    ring_h: bool = False
     # An entry that stops before the catalogue row's product (or that the catalogue lists for reference only) brings its
     # own rule for its end, run on `fed`. `then` carries that end on, and must reach the row's product (from `then_from`).
     template: str | None = None
@@ -619,7 +623,7 @@ CARBONYL = [
         brief="Two steps, both proton transfers.",
         reactants=["CC(C)=O", "[OH3+]"], reagent_label="H₃O⁺", conditions="H₃O⁺ (cat.)",
         source_ref="OpenStax Organic Chemistry, 22.1 (keto-enol tautomerism)",
-        success_line="The O⁺ pulled electrons toward itself, so water could take an H from the CH₃ next door. The ketone is now its enol, and H₃O⁺ is back.",
+        success_line="Water took an H from the CH₃, and that gave the enol. H₃O⁺ is back. Only a trace is enol at any moment, but that trace is what reacts.",
         product_ref=None, catalogue="9.1", pathway_nodes=["u9-tautomer"],
         trunk=from_wheel(W.ENOL_ACID,
                          ["The acid is the catalyst. What does it do to the ketone first?",
@@ -1109,6 +1113,8 @@ import mech_amines  # noqa: E402  (unit 10)
 ENTRIES += mech_amines.entries(Entry, Step, Mistake)
 import mech_gaps  # noqa: E402  (units 1, 7, 8, 9 and 12)
 mech_gaps.place(ENTRIES, Entry, Step, Mistake)
+import mech_eas_sub  # noqa: E402  (unit 3, a ring that already holds a group)
+ENTRIES += mech_eas_sub.entries(Entry, Step, Mistake, metal_halide_takes_h, numbered)
 
 # Entries that run clean but wait for the owner's chemist. Never written to a shipped file.
 HELD: list[Entry] = mech_gaps.held(Entry, from_wheel)
@@ -2069,7 +2075,7 @@ def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where
             "from": {"species": from_species},
             "to": {"species": to_species},
             "arrows": arrows,
-            "symmetry": symmetry(before, shown, st.alike),
+            "symmetry": mech_eas_sub.one_class(symmetry(before, shown, st.alike), before, st.partners),
             **({"mistakes": mistakes_for(before, st, f"{where} step {k + 1}")} if st.mistakes else {}),
             "polar": polar_marks(before, near, shown),
             **({"resonance": resonance_rows(after, shown, pos1, set(hit), f"{where} step {k + 1}")} if st.forms else {}),
@@ -2171,6 +2177,7 @@ def mistakes_for(before: Chem.Mol, st: Step, where: str) -> list[dict]:
             "what": text(mk.what, f"{where} mistake what"),
             "why": text(mk.why, f"{where} mistake why"),
             "lookAt": text(mk.look_at, f"{where} mistake look"),
+            **({"place": mk.place} if mk.place else {}),
         } for x, y in pairs]
     return out
 
@@ -2231,6 +2238,8 @@ def build(entry: Entry, table: dict) -> dict:
 
     all_runs = trunk_runs + [x for runs, _ in route_runs.values() for x in runs]
     shown = shown_hydrogens(all_runs, entry.quiet_ring, whole_water=entry.unit in TEXTBOOK_UNITS)
+    if entry.ring_h:
+        shown |= mech_eas_sub.ring_hydrogens(all_runs)
     # Equivalent atoms look the same: if one water shows its H, every water does. Checked on the start, and on the
     # state each later reagent joins.
     for state in [start] + [before for st, before, _a, _ar in all_runs if st.add]:
@@ -2341,6 +2350,7 @@ def main() -> None:
         build(Entry(**{**e.__dict__, "review": "standard"}), table)
     units = sorted({e.unit for e in ENTRIES})
     files = [(OUT_DIR / f"u{u}.generated.ts", render(u, table)) for u in units] + [(INDEX_OUT, render_index())]
+    files += mech_eas_sub.why_files(sys.modules[__name__])
     if "--check" in sys.argv:
         for path, want in files:
             old = path.read_text(encoding="utf-8") if path.exists() else ""

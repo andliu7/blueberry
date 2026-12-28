@@ -74,11 +74,11 @@ export function hasResonance(step: { readonly resonance?: readonly unknown[] }):
   return (step.resonance?.length ?? 0) > 1;
 }
 
-export function buildTimeline(steps: readonly { readonly resonance?: readonly unknown[] }[], lead = 0, pre = 0): Timeline {
+export function buildTimeline(steps: readonly { readonly resonance?: readonly unknown[]; readonly holdMs?: number }[], lead = 0, pre = 0): Timeline {
   const segments: Segment[] = [];
   let start = lead;
   for (const step of steps) {
-    const hold = hasResonance(step) ? RESONANCE_HOLD_MS : HOLD_MS;
+    const hold = step.holdMs ?? (hasResonance(step) ? RESONANCE_HOLD_MS : HOLD_MS);
     segments.push(pre > 0 ? { start, pre, anim: ANIM_MS, hold } : { start, anim: ANIM_MS, hold });
     start += pre + ANIM_MS + hold;
   }

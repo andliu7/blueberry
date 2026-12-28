@@ -7508,7 +7508,7 @@ export const U8_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "DIBAL-H turns an ester into an aldehyde. Work out how far that carbon's level moves.",
+          "prompt": "DIBAL-H turns an ester into an aldehyde. Pick the change in its carbon's oxidation number.",
           "correctOptionId": "two",
           "options": [
             {
@@ -7518,18 +7518,18 @@ export const U8_POOLS: UnitPools = {
             },
             {
               "id": "two",
-              "text": "Down two oxidation levels",
-              "why": "Three bonds to O became two bonds to O plus one H, so the oxidation level falls by two."
+              "text": "Down two, from +3 to +1",
+              "why": "Three bonds to O became two bonds to O plus one H, so the oxidation number falls by two."
             },
             {
               "id": "one",
-              "text": "Down one oxidation level",
-              "why": "Gaining a C-H lowers the level by one. Losing a C-O lowers it by one more, two in total."
+              "text": "Down one, from +3 to +2",
+              "why": "Gaining a C-H lowers the number by one. Losing a C-O lowers it by one more, two in total."
             }
           ]
         }
       },
-      "explanation": "The ester carbon has three bonds to O. The aldehyde carbon has two bonds to O and one to H. Losing a C-O bond lowers the level by one and gaining a C-H lowers it by one more, so it falls by two.",
+      "explanation": "The ester carbon has three bonds to O. The aldehyde carbon has two bonds to O and one to H. Losing a C-O bond lowers the oxidation number by one and gaining a C-H lowers it by one more, so it goes from +3 to +1. That is one rung on the acid, aldehyde, alcohol ladder.",
       "provenance": "scripts/u8_pools.py: carbon oxidation state computed before and after. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },

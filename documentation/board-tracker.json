@@ -1224,6 +1224,66 @@
       "note": "Students draw the arrows for aldols, amines, Grignards and Diels-Alder, and search takes them to the lesson.",
       "synced": "done",
       "synced_title": "35 new reactions to draw, 131 to search"
+    },
+    {
+      "num": 247,
+      "id": "d144",
+      "title": "Drag the electrons themselves, no dots",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students pull a bond or lone pair straight to where it goes, and see two dots travel.",
+      "synced": "done",
+      "synced_title": "Drag the electrons themselves, no dots"
+    },
+    {
+      "num": 248,
+      "id": "d145",
+      "title": "Meet the molecules before drawing",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Pop-ups name each molecule and ask which one gives electrons before the arrows start.",
+      "synced": "done",
+      "synced_title": "Meet the molecules before drawing"
+    },
+    {
+      "num": 249,
+      "id": "d146",
+      "title": "Why this position, for rings with a group",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Shows the charge moving round the ring for ortho, meta and para, and how crowded each is.",
+      "synced": "done",
+      "synced_title": "Why this position, for rings with a group"
+    },
+    {
+      "num": 250,
+      "id": "d147",
+      "title": "Radical arrows, one dot at a time",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Lets students draw NBS bromination with single electrons.",
+      "synced": "todo",
+      "synced_title": "Radical arrows, one dot at a time"
+    },
+    {
+      "num": 251,
+      "id": "d148",
+      "title": "Fill the course outline gaps",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Eight subtopics are missing, the synthesis capstone matters most, and 23 path lessons are empty.",
+      "synced": "todo",
+      "synced_title": "Fill the course outline gaps"
     }
   ]
 }

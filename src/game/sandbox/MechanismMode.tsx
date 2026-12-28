@@ -37,6 +37,9 @@ import { findMechanism, playbackFor, questionFromMechanism, reactingAtoms, SANDB
 import { markProgress, readProgress, type MechProgress } from "./mechanismProgress";
 import { explanationFor, reviewHref, reviewTopics } from "./mechanismReview";
 import { mechanismColorVars } from "../render/mechanismColors";
+import { WhyButton, WhyMissChip, WhyPosition } from "./why/WhyEntry";
+import { MeetMolecules } from "./meet/MeetMolecules";
+import { hasMet, markMet, meetFor } from "./meet/meetModel";
 import "./reactions.css";
 import "./mechanism-mode.css";
 
@@ -172,7 +175,11 @@ function MechanismList({ unknown, progress }: { readonly unknown: boolean; reado
  * (22 Dec critic). Pure, so a test reads it.
  */
 export function startScene(mech: SandboxMechanism): SkeletalScene {
-  const first = buildMechanismScenes(mech.steps, true)[0]!;
+  return stillStart(buildMechanismScenes(mech.steps, true)[0]!);
+}
+
+/** A step's scene as a still of its start: no arrows, every molecule at full strength. */
+function stillStart(first: SkeletalScene): SkeletalScene {
   return { ...first, arrows: [], atoms: first.atoms.map((a) => ({ ...a, bystander: false, enters: false })) };
 }
 
@@ -361,6 +368,19 @@ function MechanismScreen({
   const [continueSignal, setContinueSignal] = useState(0);
   // Bumped by "Try again": wipes the step on the drawing screen (TrainerScreen retrySignal).
   const [retrySignal, setRetrySignal] = useState(0);
+  // "Why this position?" for a ring that already holds a group: null is closed, "" opens it at its start.
+  const [why, setWhy] = useState<string | null>(null);
+  // The answer sheet's line while one is up, so a miss at a wrong place can offer that view.
+  const [verdictLine, setVerdictLine] = useState<string | null>(null);
+  // "Meet the molecules": pops up before the first drawing of a reaction, and again from its own button.
+  const meet = useMemo(() => meetFor(mech), [mech]);
+  const meetScenes = useMemo(() => buildMechanismScenes(mech.steps, true).map(stillStart), [mech]);
+  // "draw" goes on to the drawing when it ends; "look" came from the button and just closes.
+  const [meeting, setMeeting] = useState<"draw" | "look" | null>(null);
+  const startDrawing = () => {
+    if (meet !== null && !finished && !hasMet(mech.id)) setMeeting("draw");
+    else setDrawing(true);
+  };
   const n = mech.steps.length;
   const status = progress.byId[mech.id]?.status;
   const explanation = explanationFor(mech.id);
@@ -402,6 +422,11 @@ function MechanismScreen({
             </div>
             <StartDrawing mech={mech} />
             <Legend />
+            {meet === null ? null : (
+              <button type="button" className="mch-quiet" onClick={() => setMeeting("look")}>
+                Meet the molecules
+              </button>
+            )}
           </section>
 
           <section className="sbx-card mch-actions" aria-live="polite">
@@ -415,11 +440,12 @@ function MechanismScreen({
             ) : (
               <p className="mch-brief">{finished ? mech.successLine : mech.brief}</p>
             )}
+            {finished ? <WhyButton mechId={mech.id} onOpen={() => setWhy("")} /> : null}
             {finished ? <Refresher family={mech.family} /> : null}
             {/* One button before the student has drawn it: the reaction plays once the arrows are locked in, so a second
                 big "play" button beside this one was confusing (owner, 25 Dec). Watching first is the quiet way out. */}
             <div className="mch-buttons">
-              <button type="button" className={pressClassName({ variant: "primary" })} onClick={() => setDrawing(true)}>
+              <button type="button" className={pressClassName({ variant: "primary" })} onClick={startDrawing}>
                 {finished ? "Try again" : "Draw the arrows"}
               </button>
               {finished ? (
@@ -443,6 +469,23 @@ function MechanismScreen({
         <ProductPanel mech={mech} reducedMotion={reducedMotion} />
       </div>
 
+      {meeting !== null && meet !== null ? (
+        <MeetMolecules
+          meet={meet}
+          scenes={meetScenes}
+          onDone={() => {
+            markMet(mech.id);
+            setMeeting(null);
+            setDrawing(true);
+          }}
+          onSkip={() => {
+            markMet(mech.id);
+            setMeeting(null);
+            if (meeting === "draw") setDrawing(true);
+          }}
+        />
+      ) : null}
+
       {drawing ? (
         <Suspense fallback={<p className="rxn-wait" role="status">Loading the arrows</p>}>
           <div className="rxn-trainer">
@@ -453,10 +496,16 @@ function MechanismScreen({
               skeletal
               fill
               instant
-              headerEnd={<GoalChip mech={mech} />}
+              headerEnd={
+                <>
+                  <WhyMissChip mech={mech} headline={verdictLine} onOpen={setWhy} />
+                  <GoalChip mech={mech} />
+                </>
+              }
               recordMistakes={false}
               continueSignal={continueSignal}
               retrySignal={retrySignal}
+              onVerdictLine={setVerdictLine}
               onStepWon={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
               onWatch={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
               onGiveUp={(k) => {
@@ -474,8 +523,15 @@ function MechanismScreen({
         </Suspense>
       ) : null}
 
-      {player !== null ? (
+      {why !== null ? (
+        <Suspense fallback={null}>
+          <WhyPosition id={mech.id} place={why} reducedMotion={reducedMotion} onClose={() => setWhy(null)} />
+        </Suspense>
+      ) : null}
+
+      {player !== null && why === null ? (
         <StepPlayer
+          onWhy={() => setWhy("")}
           mech={mech}
           playback={playback}
           open={player}
@@ -797,6 +853,7 @@ function StepPlayer({
   onClose,
   onNext,
   onRetry,
+  onWhy,
 }: {
   readonly mech: SandboxMechanism;
   readonly playback: WheelMechanism;
@@ -807,6 +864,8 @@ function StepPlayer({
   readonly onNext?: () => void;
   /** Present after a won step: closes the player and clears the step so it can be drawn again. */
   readonly onRetry?: () => void;
+  /** Opens "Why this position?", on the step that attacks a ring with a group. */
+  readonly onWhy: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -864,6 +923,7 @@ function StepPlayer({
           </button>
         </header>
         <MechanismTimeline key={`${open.upTo}:${open.startAt}`} mech={shown} reducedMotion={reducedMotion} startAt={open.startAt} teach={teach} video fill ofSteps={mech.steps.length} />
+        <WhyButton mechId={mech.id} step={open.startAt} onOpen={onWhy} />
         <p className="mch-player__keys" aria-hidden>
           Space play or pause · ← → step · 1-7 speed · Esc close
         </p>

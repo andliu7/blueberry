@@ -46,7 +46,7 @@ import {
 } from "./playerModel";
 import { playerSpeedSetting, speedLabel } from "../../settings/playerSpeed";
 import { buildMechanismScenes, lerpBox, medianBondLength, padBox, PHASE, playerCamera, staticScene, type Box, type SkeletalScene } from "./skeletalScene";
-import { SkeletalStep, type StepMarks } from "./SkeletalStep";
+import { SkeletalStep, type StepMarks, type WatchMark } from "./SkeletalStep";
 import type { ResonanceForm, WheelGroup, WheelMechanism, WheelVariant } from "./types";
 import { smoothstep } from "../../render/layout/vec";
 
@@ -206,6 +206,33 @@ export interface TeachMarks {
   readonly polar: (index: number) => StepMarks["polar"];
   readonly numbered: (index: number) => readonly string[];
   readonly targets: (index: number) => readonly string[];
+  /** The partial charges stay lit through the whole step (a bond no arrow touches), instead of fading as atoms move. */
+  readonly steadyPolar?: boolean;
+  /** An atom ringed through the step, `ended` telling whether the step's new charges are on yet. */
+  readonly watch?: (index: number, ended: boolean) => WatchMark;
+  /** A bond that shakes in the beat before a step's arrows: the end that holds still, then the end that moves. */
+  readonly shake?: (index: number) => readonly [string, string] | null;
+}
+
+/** A small swing, in radians either way, and how many times it goes. */
+const SHAKE = { swing: 0.16, times: 4 } as const;
+
+/** The scene with one atom swung about its neighbour, `k` (0 to 1) of the way through the shake. Pure, so a test reads it. */
+export function shakenScene(scene: SkeletalScene, pair: readonly [string, string], k: number): SkeletalScene {
+  const still = scene.atoms.find((a) => a.id === pair[0]);
+  if (still === undefined || k <= 0 || k >= 1) return scene;
+  const th = Math.sin(k * Math.PI * 2 * SHAKE.times) * SHAKE.swing * Math.sin(k * Math.PI);
+  const c = Math.cos(th);
+  const s = Math.sin(th);
+  return {
+    ...scene,
+    atoms: scene.atoms.map((a) => {
+      if (a.id !== pair[1]) return a;
+      const x = a.x0 - still.x0;
+      const y = a.y0 - still.y0;
+      return { ...a, x0: still.x0 + c * x - s * y, y0: still.y0 + s * x + c * y };
+    }),
+  };
 }
 
 export interface MechanismTimelineProps {
@@ -236,6 +263,10 @@ export interface MechanismTimelineProps {
    * put the player away and bring it back where it was. `{ afterStep: k }` is the end of step k (0 is the start).
    */
   readonly place?: { current: PlayerPlace };
+  /** Every atom stays where the data puts it (skeletalScene buildMechanismScenes). */
+  readonly asPlaced?: boolean;
+  /** The tallest the drawing may be, px, when the screen has more under it to show. */
+  readonly maxCanvasPx?: number;
   /** Called each time the reaction starts to play. */
   readonly onPlay?: () => void;
 }
@@ -291,7 +322,7 @@ export function fillHeightFor(viewportH: number, canvasTop: number, barRoom: num
 /** Room kept under the drawing for the video bar, so the bar never sits on the molecule. */
 const VIDEO_BAR_ROOM_PX = 150;
 
-export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, ofSteps, place, onPlay }: MechanismTimelineProps) {
+export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, ofSteps, place, asPlaced = false, maxCanvasPx, onPlay }: MechanismTimelineProps) {
   const steps = mech.steps;
   const total = Math.max(ofSteps ?? 0, steps.length);
   const startForms = mech.startForms !== undefined && mech.startForms.length > 1 ? mech.startForms : null;
@@ -301,7 +332,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
   const storedSpeed = useSyncExternalStore(playerSpeedSetting.subscribe, playerSpeedSetting.getSnapshot, playerSpeedSetting.getSnapshot);
   // Each molecule moves as little as it can between steps (no turning or swapping sides mid-glide), and a
   // by-product that has left (a spent water) fades out instead of lingering.
-  const scenes = useMemo(() => buildMechanismScenes(steps, teach !== undefined), [steps, teach !== undefined]);
+  const scenes = useMemo(() => buildMechanismScenes(steps, teach !== undefined, asPlaced), [steps, teach !== undefined, asPlaced]);
   const [state, setState] = useState<PlayerState>(() => {
     const first = initialPlayer(reducedMotion, storedSpeed);
     if (place !== undefined) {
@@ -367,7 +398,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
     window.addEventListener("resize", read);
     return () => window.removeEventListener("resize", read);
   }, [fill, barRoom, canvasRef]);
-  const cam = useMemo(() => playerCamera(scenes, size.w, fill ? fillH : undefined), [scenes, size.w, fill, fillH]);
+  const cam = useMemo(() => playerCamera(scenes, size.w, fill ? fillH : undefined, maxCanvasPx), [scenes, size.w, fill, fillH, maxCanvasPx]);
   const boxes = cam.boxes;
 
   // The clock: requestAnimationFrame while playing, handing the model real milliseconds.
@@ -444,13 +475,16 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
     const settle = frame.progress >= 1 ? 0 : 1 - Math.min(1, Math.max(0, (frame.progress - PHASE.fadeFrom) / (PHASE.glideFrom - PHASE.fadeFrom)));
     return {
       polar: teach.polar(frame.index),
-      polarOpacity: settle,
+      polarOpacity: teach.steadyPolar === true ? 1 : settle,
       numbered: teach.numbered(frame.index),
       targets: teach.targets(frame.index),
       beat: beatNow ?? 1,
       beatOpacity: settle,
+      ...(teach.watch !== undefined ? { watch: teach.watch(frame.index, frame.progress >= (reducedMotion ? 1 : PHASE.swapMid)) } : {}),
     };
   }, [teach, reducedMotion, tl, state.t, frame.index, frame.progress]);
+  const shaking = reducedMotion ? null : (teach?.shake?.(frame.index) ?? null);
+  const shownScene = shaking === null ? scenes[frame.index]! : shakenScene(scenes[frame.index]!, shaking, preAt(tl, state.t) ?? 0);
   const barShown = !video || videoBarShown({ playing: state.playing, awake, overBar, focusIn });
   const caption = (
     <div className="rxw-mp-caption" aria-live="polite">
@@ -529,7 +563,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
         >
           <SkeletalStep
             marks={marks}
-            scene={scenes[frame.index]!}
+            scene={shownScene}
             progress={shownProgress}
             reducedMotion={reducedMotion}
             box={camera}

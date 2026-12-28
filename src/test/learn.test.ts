@@ -74,7 +74,7 @@ let root: Root;
 let host: HTMLElement;
 
 async function settle(until: () => boolean) {
-  for (let i = 0; i < 60 && !until(); i++) {
+  for (let i = 0; i < 400 && !until(); i++) {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });

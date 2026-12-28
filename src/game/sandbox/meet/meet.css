@@ -1,0 +1,99 @@
+/* "Meet the molecules": a pop-up box in the tour's look, one molecule at a time, then one question. */
+.meet {
+  width: min(24rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0.875rem 1rem 1.125rem;
+  border: 2px solid var(--bb-foreground);
+  border-radius: 1.25rem;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  box-shadow: 0 5px 0 0 var(--bb-foreground);
+  overflow-y: auto;
+}
+.meet[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.meet::backdrop {
+  background: color-mix(in srgb, #0b1030 55%, transparent);
+}
+.meet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.meet__count {
+  margin: 0;
+  font: 800 0.875rem/1.2 var(--font-display);
+  color: var(--bb-muted-foreground);
+}
+.meet__draw {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bb-border);
+  border-radius: 14px;
+  animation: meet-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes meet-in {
+  from { transform: translateX(28px); opacity: 0; }
+}
+.meet__title {
+  margin: 0;
+  font: 800 1.2rem/1.3 var(--font-display);
+}
+.meet__facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.375rem;
+  line-height: 1.45;
+}
+.meet__picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+.meet__pick {
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--bb-card);
+  color: inherit;
+  font: 700 0.9rem/1.25 var(--font-display);
+  text-align: center;
+  cursor: pointer;
+}
+.meet__pick[aria-checked="true"] {
+  border-color: var(--bb-primary);
+  background: color-mix(in srgb, var(--bb-primary) 10%, var(--bb-card));
+}
+.meet__pick[data-verdict="right"] {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 14%, var(--bb-card));
+}
+.meet__pick[data-verdict="wrong"] {
+  border-color: var(--not-requested);
+}
+.meet__pick:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.meet__say {
+  margin: 0;
+  min-height: 2.9em;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meet__draw { animation: none; }
+}
+.meet__title:focus {
+  outline: none;
+}

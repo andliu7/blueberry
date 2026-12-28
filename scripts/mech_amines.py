@@ -106,9 +106,9 @@ def entries(Entry, Step, Mistake) -> list:
                      "Nitrogen gives its lone pair to make C=N⁺. Carbon can't hold more than 8 electrons, so the C-O pair leaves with water.",
                      "Step 2 · Nitrogen helps water leave. Which two pairs move?",
                      won_line="That is the iminium ion. Its N⁺ pulls on the double bond, so the carbon is electron-poor."),
-                Step("nucleophilic_attack", "([#1-:1].[C:2]=[N+:3])>>([#1+0:1]-[C:2]-[N+0:3])",
-                     "A hydride from NaBH₃CN gives its pair to the electron-poor carbon. The C=N pi pair moves onto the N⁺, which cancels its plus.",
-                     "Step 3 · NaBH₃CN hands over a hydride. How does the iminium ion react with it?", add=["[H-]"], drop=["O"]),
+                Step("nucleophilic_attack", "([B-:4]-[#1:1].[C:2]=[N+:3])>>([#1:1]-[C:2]-[N+0:3].[B+0:4])",
+                     "A B-H pair of NaBH₃CN bonds to the electron-poor carbon and brings its H along. The C=N pi pair moves onto the N⁺, which cancels its plus.",
+                     "Step 3 · NaBH₃CN has no lone pair on boron. How does it react with the iminium ion?", add=["[BH3-]C#N"], drop=["O"]),
             ],
         ),
         Entry(

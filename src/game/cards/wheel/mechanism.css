@@ -217,6 +217,22 @@
 }
 .rxw-mp-delta[data-sign="pos"] { fill: var(--mech-pos); }
 .rxw-mp-delta[data-sign="neg"] { fill: var(--mech-neg); }
+/* "Why this position?": the carbon to watch, ringed the whole time. It fills when the charge that decides lands. */
+.rxw-mp-watch {
+  fill: none;
+  stroke: var(--mech-target);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+.rxw-mp-watch[data-hit="clash"] { fill: color-mix(in srgb, var(--mech-pos) 22%, transparent); stroke: var(--mech-pos); stroke-dasharray: none; }
+.rxw-mp-watch[data-hit="help"] { fill: color-mix(in srgb, var(--mech-target) 40%, transparent); stroke-dasharray: none; }
+/* The room an atom takes, as a soft disc in its own ink. */
+.rxw-mp-space {
+  fill-opacity: 0.16;
+  stroke: var(--bb-muted-foreground);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
 /* The count-first beat: the target carbon on a yellow disc, the reacting atoms numbered. */
 .rxw-mp-targets circle { fill: var(--mech-target); opacity: 0.45; }
 .rxw-mp-count circle { fill: var(--bb-foreground); }

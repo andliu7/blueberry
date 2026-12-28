@@ -154,3 +154,38 @@
 }
 .push-skel__delta[data-sign="pos"] { fill: var(--mech-pos); }
 .push-skel__delta[data-sign="neg"] { fill: var(--mech-neg); }
+
+/* Picking up electrons on a skeletal drawing: the held line of a bond turns dashed, and a dashed line runs to the finger
+   with the two electrons at its end. */
+.push-skel__bonds line.push-held {
+  stroke: var(--arrow-ink);
+  stroke-dasharray: 5 7;
+}
+.push-pull {
+  stroke: var(--arrow-ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 7 8;
+}
+.push-pull__dot {
+  fill: var(--arrow-ink);
+  stroke: var(--workbench, var(--bb-card));
+  stroke-width: 1.5;
+}
+.push-hover {
+  stroke: var(--arrow-ink);
+  stroke-width: 18;
+  stroke-linecap: round;
+  opacity: 0.16;
+}
+.push-tag rect {
+  fill: var(--bb-card);
+  stroke: var(--bb-border);
+  stroke-width: 2;
+}
+.push-tag text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--bb-foreground);
+}

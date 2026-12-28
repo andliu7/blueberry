@@ -154,6 +154,8 @@ export interface WheelStep {
   readonly arrows: readonly GenArrow[];
   /** Forms of the `to` state's key species, each species' drawn form first. */
   readonly resonance?: readonly ResonanceForm[];
+  /** A longer pause on this step's end than the player's own, ms: the form that decides something. */
+  readonly holdMs?: number;
 }
 
 export interface GenState {

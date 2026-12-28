@@ -1,0 +1,165 @@
+/* "Why this position?" (WhyPosition.tsx). The dialog, stage and player keys are the mechanism player's own; this adds
+   the tabs, the three-way compare and the two to-scale drawings. */
+
+.why-open {
+  align-self: flex-start;
+}
+.why-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.why-tab {
+  padding: 0 6px;
+}
+.why-watch,
+.why-room__key {
+  margin: 0;
+  font-weight: 600;
+  color: var(--bb-muted-foreground);
+}
+.why-line {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--bb-muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.why-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+.why-still svg {
+  display: block;
+}
+
+.why-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.why-row {
+  padding: 12px 14px;
+  border: 2px solid var(--bb-border);
+  border-radius: 20px;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+}
+.why-row[data-best] {
+  border-color: var(--progress-deep);
+}
+.why-row__name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.why-row__count {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--bb-muted-foreground);
+}
+.why-forms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.why-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+}
+.why-form .why-still {
+  width: 100%;
+}
+.why-form[data-decides] {
+  border-color: var(--bb-border);
+  background: var(--bb-muted);
+}
+.why-form__word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+.why-form[data-decides] .why-form__word {
+  color: var(--bb-foreground);
+}
+.why-row__line {
+  margin: 8px 0 0;
+}
+
+.why-room {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.why-room__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.why-room__fig {
+  margin: 0;
+  padding: 12px;
+  border: 2px solid var(--bb-border);
+  border-radius: 20px;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+}
+.why-room__fig figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+}
+.why-room__fig strong,
+.why-room__word {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+@media (max-width: 720px) {
+  /* All six on one line, each as wide as its word, so the player's keys stay on the first screen. */
+  .why-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .why-tab {
+    flex: 1 1 auto;
+    padding: 0 4px;
+    font-size: 0.8rem;
+  }
+  .why-forms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .why-foot > * {
+    width: 100%;
+  }
+}
+
+/* On a phone the chip shares one line with the step dots, so it says only "Why?". Its spoken name keeps the place. */
+.why-miss {
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .why-miss__more {
+    display: none;
+  }
+  .why-miss {
+    padding-inline: 10px;
+  }
+}

@@ -131,6 +131,8 @@ export interface TrainerScreenProps {
   readonly recordMistakes?: boolean;
   /** Called the moment a step is won, with its index, so the host can play that step in its player. */
   readonly onStepWon?: (stepIndex: number) => void;
+  /** Called with the answer sheet's headline when one shows, and null when it goes, so the host can offer more on a miss. */
+  readonly onVerdictLine?: (headline: string | null) => void;
   /** When present, a Watch chip sits beside Continue on a won step and calls this with the step's index. */
   readonly onWatch?: (stepIndex: number) => void;
   /**
@@ -206,6 +208,7 @@ export function TrainerScreen({
   skeletal = false,
   recordMistakes = true,
   onStepWon,
+  onVerdictLine,
   onWatch,
   onGiveUp,
   fill = false,
@@ -317,6 +320,7 @@ export function TrainerScreen({
       : mechanism.armed.target.kind === "lonePair" || mechanism.armed.target.kind === "bondEndHandle"
         ? mechanism.armed.target.atomId
         : null;
+  const armedBond = mechanism.armed?.target.kind === "bondEndHandle" ? mechanism.armed.target.bondId : null;
   const pairedAtoms = useMemo(() => [...annotations].filter(([, entry]) => entry.lonePairs.length > 0).map(([id]) => id), [annotations]);
   const targets = useMemo(
     // Every atom's lone pairs are targets from the first frame, not only the
@@ -324,8 +328,12 @@ export function TrainerScreen({
     // tap-to-open step), so the student can grab what they can see. The
     // machine's reveal toggle still runs on an atom tap; it just no longer
     // hides anything.
-    () => sceneTargets(step, scene, annotations, pairedAtoms, armedAtom),
-    [step, scene, annotations, pairedAtoms, armedAtom],
+    () => {
+      const all = sceneTargets(step, scene, annotations, pairedAtoms, armedAtom);
+      // A bond already picked up is not somewhere its own pair can go, so its other half stops catching the drop.
+      return armedBond === null ? all : all.filter((entry) => entry.target.kind !== "bondEndHandle" || entry.target.bondId !== armedBond || entry.target.atomId === armedAtom);
+    },
+    [step, scene, annotations, pairedAtoms, armedAtom, armedBond],
   );
   targetsRef.current = targets;
   armedRef.current = mechanism.armed !== null;
@@ -768,6 +776,9 @@ export function TrainerScreen({
   );
   // A filled stage shows it on the card's top edge, only where the classic layout shows it under the card.
   const pillInBench = fill && !model.replayOpen && viewing === null && !won && fork === undefined;
+
+  const verdictLine = sheet?.headline ?? null;
+  useEffect(() => onVerdictLine?.(verdictLine), [verdictLine, onVerdictLine]);
 
   return (
     <div className="fixed inset-0 z-40 overflow-hidden" style={{ background: "var(--bb-background)" }} data-pilot-screen>

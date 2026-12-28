@@ -281,7 +281,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "Cl three carbons from the acid group",
-              "why": "Three bonds of distance leave almost nothing of the pull. This acid ends up close to acetic acid."
+              "why": "At four bonds away, almost nothing of the pull is left. This acid ends up close to acetic acid."
             }
           ]
         }
@@ -513,12 +513,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "2,2,2-Trifluoroethanol",
-              "why": "Three F two bonds from the O pull on the alkoxide together. Because it ends up much steadier than ethoxide, the alcohol is far more acidic."
+              "why": "Three F, each three bonds from the O, pull on the alkoxide together. Because it ends up much steadier than ethoxide, the alcohol is far more acidic."
             },
             {
               "id": "c",
               "text": "3-Fluoropropan-1-ol",
-              "why": "It has one F, three bonds from the O. That helps a little, but nothing like three F close by."
+              "why": "It has one F, four bonds from the O. That helps a little, but nothing like three F close by."
             }
           ]
         }
@@ -628,7 +628,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "bond",
               "text": "Cl weakens the O-H bond",
-              "why": "A common mix-up. Cl is three bonds from that H. What Cl changes is the base left after the H leaves."
+              "why": "A common mix-up. Cl is four bonds from that H. What Cl changes is the base left after the H leaves."
             },
             {
               "id": "base",

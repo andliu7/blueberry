@@ -29,6 +29,8 @@ const PINNED: readonly [string, string, string, string[]][] = [
   ["eas-nitration-benzene", "3.3", "O=[N+]([O-])c1ccccc1", [`${PT}:2`, `${LEAVE}:2`, `${ATTACK}:2`, `${PT}:2`]],
   ["eas-alkylation-benzene-2-chloropropane", "3.5", "CC(C)c1ccccc1", [`${ATTACK}:1`, `${LEAVE}:1`, `${ATTACK}:1`, `${PT}:2`]],
   ["eas-acylation-benzene-acetyl-chloride", "3.6", "CC(=O)c1ccccc1", [`${ATTACK}:1`, `${LEAVE}:2`, `${ATTACK}:2`, `${PT}:2`]],
+  ["eas-chlorination-acetophenone", "3.2", "CC(=O)c1cccc(Cl)c1", [`${ATTACK}:1`, `${ATTACK}:2`, `${PT}:2`]],
+  ["eas-bromination-anisole", "3.1", "COc1ccc(Br)cc1", [`${ATTACK}:1`, `${ATTACK}:2`, `${PT}:2`]],
   ["snar-4-fluoronitrobenzene-methoxide", "4.1", "COc1ccc([N+](=O)[O-])cc1", [`${ATTACK}:4`, `${LEAVE}:4`]],
   ["benzyne-chlorobenzene-amide", "4.2", "Nc1ccccc1", ["concerted_elimination:3", `${ATTACK}:2`, `${PT}:2`]],
   ["alcohol-hbr-1-butanol", "5.2", "CCCCBr", [`${PT}:2`, `${SN2}:2`]],

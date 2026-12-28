@@ -2160,12 +2160,12 @@ def node_dibal() -> None:
 
     c_ester = c_ox_state(S["phcoome"], sites(S["phcoome"], ESTER_L)[0][0])
     c_ald = c_ox_state("O=Cc1ccccc1", match_one("O=Cc1ccccc1", "[CX3H1]=O")[0])
-    ask(node, "u8-dib-ox", "DIBAL-H turns an ester into an aldehyde. Work out how far that carbon's level moves.",
-        [("two", "Down two oxidation levels", "Three bonds to O became two bonds to O plus one H, so the oxidation level falls by two."),
-         ("one", "Down one oxidation level", "Gaining a C-H lowers the level by one. Losing a C-O lowers it by one more, two in total."),
+    ask(node, "u8-dib-ox", "DIBAL-H turns an ester into an aldehyde. Pick the change in its carbon's oxidation number.",
+        [("two", "Down two, from +3 to +1", "Three bonds to O became two bonds to O plus one H, so the oxidation number falls by two."),
+         ("one", "Down one, from +3 to +2", "Gaining a C-H lowers the number by one. Losing a C-O lowers it by one more, two in total."),
          ("none", "No change", "Hydride added, so this is a reduction.")],
         {"two": 2, "one": 1, "none": 0}, c_ester - c_ald, "two",
-        "The ester carbon has three bonds to O. The aldehyde carbon has two bonds to O and one to H. Losing a C-O bond lowers the level by one and gaining a C-H lowers it by one more, so it falls by two.",
+        "The ester carbon has three bonds to O. The aldehyde carbon has two bonds to O and one to H. Losing a C-O bond lowers the oxidation number by one and gaining a C-H lowers it by one more, so it goes from +3 to +1. That is one rung on the acid, aldehyde, alcohol ladder.",
         prov("carbon oxidation state computed before and after", CH_DER), lead(S["phcoome"], "methyl benzoate", "ester to aldehyde"),
         level=2, concepts=RED)
 

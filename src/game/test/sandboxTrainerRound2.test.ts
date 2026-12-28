@@ -145,12 +145,14 @@ describe("a reagent that joins mid-mechanism appears whole (critic: H3O+ was thr
     return s.from.species.some((sp) => sp.atoms.some((a) => !before.has(a.id)));
   });
 
-  it("thirty-seven steps have a newcomer, nine of them in unit 10 and sixteen in the reactions added on 26 Dec (the acid after a Grignard or a hydride, the iodine and hydroxide of a haloform): benzene in four aromatic substitutions, iodomethane in the Williamson, methanol after the epoxide opens, iodomethane in the enolate alkylation, the acid of each Claisen and Dieckmann workup, and two in the acetoacetic ester synthesis", () => {
+  it("thirty-nine steps have a newcomer, nine of them in unit 10 and sixteen in the reactions added on 26 Dec (the acid after a Grignard or a hydride, the iodine and hydroxide of a haloform): benzene in four aromatic substitutions, acetophenone and anisole in their own, iodomethane in the Williamson, methanol after the epoxide opens, iodomethane in the enolate alkylation, the acid of each Claisen and Dieckmann workup, and two in the acetoacetic ester synthesis", () => {
     expect(joining.map((e) => `${e.m.id}#${e.k + 1}`)).toEqual([
       "eas-bromination-benzene#2",
       "eas-nitration-benzene#3",
       "eas-alkylation-benzene-2-chloropropane#3",
       "eas-acylation-benzene-acetyl-chloride#3",
+      "eas-chlorination-acetophenone#2",
+      "eas-bromination-anisole#2",
       "williamson-ethanol-iodomethane#2",
       "epoxide-opening-methoxide#2",
       "grignard-acetone#2",

@@ -396,6 +396,11 @@ export const SEED_TASKS: Task[] = [
   seed(244, "d141", "Check the new reactions and their lesson links", "Lessons", "todo", "Kai", 2, "74 reactions and the 74 lessons they play in. Each one needs a chemist to confirm it is the right one."),
   seed(245, "d142", "Shorter wrong-answer panel on phones", "Lessons", "done", "Claude", 2, "Students can see the right molecule while they read why theirs was wrong."),
   seed(246, "d143", "35 new reactions to draw, 131 to search", "Lessons", "done", "Claude", 2, "Students draw the arrows for aldols, amines, Grignards and Diels-Alder, and search takes them to the lesson."),
+  seed(247, "d144", "Drag the electrons themselves, no dots", "Lessons", "done", "Claude", 2, "Students pull a bond or lone pair straight to where it goes, and see two dots travel."),
+  seed(248, "d145", "Meet the molecules before drawing", "Lessons", "done", "Claude", 2, "Pop-ups name each molecule and ask which one gives electrons before the arrows start."),
+  seed(249, "d146", "Why this position, for rings with a group", "Lessons", "done", "Claude", 2, "Shows the charge moving round the ring for ortho, meta and para, and how crowded each is."),
+  seed(250, "d147", "Radical arrows, one dot at a time", "Lessons", "todo", "Claude", 2, "Lets students draw NBS bromination with single electrons."),
+  seed(251, "d148", "Fill the course outline gaps", "Lessons", "todo", "Claude", 2, "Eight subtopics are missing, the synthesis capstone matters most, and 23 path lessons are empty."),
   // BOARD-SYNC:CARDS-END
 ];
 

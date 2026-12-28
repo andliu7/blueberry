@@ -50,6 +50,16 @@ export interface StepMarks {
   readonly beat?: number;
   /** How strongly the numbers and targets show (the caller fades them once the arrows play). */
   readonly beatOpacity?: number;
+  /** One atom ringed the whole time, and whether the thing being watched for is on it now ("Why this position?"). */
+  readonly watch?: WatchMark;
+  /** The room atoms take up: a soft disc on each, its radius in bond lengths. */
+  readonly space?: readonly { readonly atom: string; readonly r: number }[];
+}
+
+export interface WatchMark {
+  readonly atom: string;
+  /** "clash": a charge has landed where it costs. "help": this is the form that pays. Absent while neither holds. */
+  readonly hit?: "clash" | "help";
 }
 
 /** The colour roles on the drawing's root, so its stylesheet can pick the day or night value. Built once. */
@@ -219,14 +229,24 @@ function atomAt(frame: Frame, id: string): Frame["atoms"][number] | undefined {
 function UnderMarks({ frame, marks }: { readonly frame: Frame; readonly marks: StepMarks }) {
   const beat = marks.beat ?? 1;
   const shown = (marks.beatOpacity ?? 1) * Math.min(1, Math.max(0, (beat - 0.6) / 0.25));
-  if (shown <= 0.001 || (marks.targets ?? []).length === 0) return null;
+  const targets = shown > 0.001 ? (marks.targets ?? []) : [];
+  const watched = marks.watch === undefined ? undefined : atomAt(frame, marks.watch.atom);
   return (
-    <g className="rxw-mp-targets" opacity={shown} aria-hidden>
-      {(marks.targets ?? []).map((id) => {
-        const a = atomAt(frame, id);
-        return a === undefined ? null : <circle key={id} cx={a.x} cy={a.y} r={frame.fontPx * 0.95} />;
+    <>
+      {(marks.space ?? []).map((s) => {
+        const a = atomAt(frame, s.atom);
+        return a === undefined ? null : <circle key={`sp-${s.atom}`} className={`rxw-mp-space rxw-mp-ink-${a.el}`} cx={a.x} cy={a.y} r={s.r * frame.bondPx} aria-hidden />;
       })}
-    </g>
+      {watched === undefined ? null : <circle className="rxw-mp-watch" data-hit={marks.watch?.hit} cx={watched.x} cy={watched.y} r={Math.max(frame.fontPx * 0.95, frame.bondPx * 0.34)} aria-hidden />}
+      {targets.length === 0 ? null : (
+        <g className="rxw-mp-targets" opacity={shown} aria-hidden>
+          {targets.map((id) => {
+            const a = atomAt(frame, id);
+            return a === undefined ? null : <circle key={id} cx={a.x} cy={a.y} r={frame.fontPx * 0.95} />;
+          })}
+        </g>
+      )}
+    </>
   );
 }
 

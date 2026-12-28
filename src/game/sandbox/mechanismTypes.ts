@@ -47,6 +47,8 @@ export interface StepMistake {
   readonly what: string;
   readonly why: string;
   readonly lookAt: string;
+  /** On a ring that already holds a group: which place was attacked ("ortho"), so "Why this position?" opens on it. */
+  readonly place?: string;
 }
 
 export interface SandboxFork {

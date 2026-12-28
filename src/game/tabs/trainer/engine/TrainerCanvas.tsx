@@ -58,8 +58,9 @@ import {
 import type { StepScene, SceneAtom } from "../../../render/layout/stepScene";
 import { lerp, smoothstep } from "../../../render/layout/vec";
 import { AtomSphere, BondCapsule, ChargeBadge, DepthDefs, SHADOW_FILTER_ID } from "../../../render/svg/depth";
-import { atomCentre, atomRadius, bondMidpoint, bowAwayFrom, mix as mixPx, pointerInputFrom, PX, rimPoint, sceneCentroid, toPx, type DrawTarget } from "../hitLayout";
+import { createHitTester, atomCentre, atomRadius, bondIdFor, bondMidpoint, bowAwayFrom, mix as mixPx, pointerInputFrom, PX, rimPoint, sceneCentroid, toPx, type DrawTarget } from "../hitLayout";
 import { TaperedArrow } from "./arrow/TaperedArrowSvg";
+import { pairText } from "./pairText";
 import "./push.css";
 import { createDragSmoother, type DragSmoother, type SmoothedArrow } from "./drag/smoothing";
 import { replayArrows, type RecordedStep } from "./screenModel";
@@ -252,9 +253,21 @@ export function TrainerCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [curvedDrag, guideKey, guideAnchorPx?.x, guideAnchorPx?.y]);
 
+  // Skeletal only: what the mouse is resting on, and the atom the student asked about by tapping it.
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [asked, setAsked] = useState<AtomId | null>(null);
+  const hitTester = useMemo(() => createHitTester(() => targets), [targets]);
+  const targetUnder = (pointer: NonNullable<ReturnType<typeof toInput>>) =>
+    hitTester.hitTest({ point: pointer.point, pointerType: pointer.pointerType, armedSource: null }).primary;
+
   const onPointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
     const pointer = toInput(event);
     if (pointer === null) return;
+    if (skeletal) {
+      const under = draft.armed === null ? targetUnder(pointer) : null;
+      setAsked(under !== null && under.kind === "atom" ? (now) => (now === under.atomId ? null : under.atomId) : null);
+      setHovered(null);
+    }
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -273,6 +286,10 @@ export function TrainerCanvas({
         y: pointer.point.y,
         tMs: pointer.timestampMs,
       });
+    }
+    if (skeletal && pointer.pointerType === "mouse") {
+      const under = draft.armed === null ? targetUnder(pointer) : null;
+      setHovered(under !== null && (under.kind === "lonePair" || under.kind === "bondEndHandle") ? targetKey(under) : null);
     }
     dispatch({ kind: "pointerMove", pointer });
   };
@@ -380,6 +397,19 @@ export function TrainerCanvas({
   if (armedTarget !== undefined) lastArmedRef.current = armedTarget;
   const geometryOf = (arrow: ElectronFlowArrow) => committedArrowGeometry(step, scene, annotations, arrow, centroid, grabbedRef.current.get(arrow.id));
 
+  // What the student is holding, for the skeletal drawing: which bond turns dashed, and where the line to the finger starts.
+  const pull: Pull | null = (() => {
+    if (!skeletal || !interactive || armedTarget === undefined) return null;
+    if (armedTarget.kind === "bondEndHandle") {
+      const drawn = scene.bonds.find((b) => b.phase !== "forming" && bondIdFor(step, b.a, b.b) === armedTarget.bondId);
+      if (drawn === undefined) return null;
+      const near = armedTarget.atomId as AtomId;
+      const far = drawn.a === near ? drawn.b : drawn.a;
+      return { bond: [near, far], from: rimPoint(centreOf(near), guide?.to ?? centreOf(far), atomById.get(near)?.element === "C" ? 4 : 17), moving: guide !== null };
+    }
+    return guideAnchorPx === null ? null : { bond: null, from: guideAnchorPx, moving: true };
+  })();
+
   const annotationSide: "from" | "to" | "none" =
     (replay !== null && replay.settledAtEnd !== true) || t < 0.25 ? "from" : t > 0.75 ? "to" : "none";
   const annotationOpacity =
@@ -478,7 +508,7 @@ export function TrainerCanvas({
       data-win-t={t.toFixed(2)}
       viewBox={viewBox}
       role="application"
-      aria-label="Draw the electron pushes. Tap or drag a lone pair or bond handle to pick the electrons up, then drop them where they go."
+      aria-label="Draw the electron pushes. Tap or drag a lone pair or a bond to pick the electrons up, then drop them where they go."
       className={`h-full w-full select-none${skeletal ? " push-skeletal" : ""}`}
       style={skeletal ? { ...SKELETAL_VARS, touchAction: "none" } : { touchAction: "none" }}
       onPointerDown={interactive ? onPointerDown : undefined}
@@ -490,7 +520,7 @@ export function TrainerCanvas({
         <DepthDefs />
       </defs>
 
-      {skeletal ? <SkeletalBody scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} annotations={annotations} toAnnotations={toAnnotations} /> : null}
+      {skeletal ? <SkeletalBody pull={pull} scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} annotations={annotations} toAnnotations={toAnnotations} /> : null}
 
       {/* Bonds, with the win's bond change on t. */}
       {skeletal ? null : (
@@ -539,6 +569,15 @@ export function TrainerCanvas({
       </g>
       )}
 
+      {/* The bond under the mouse, or half of it: a soft band that says this can be picked up. */}
+      {skeletal && interactive && hovered !== null
+        ? targets
+            .filter((entry) => entry.along !== undefined && targetKey(entry.target) === hovered)
+            .map((entry) => (
+              <line key={hovered} className="push-hover" x1={entry.along![0].x} y1={entry.along![0].y} x2={entry.along![1].x} y2={entry.along![1].y} />
+            ))
+        : null}
+
       {/* Bond end handles: the grab points for bond electrons (capture x02).
           A joint-coloured ball in the rod's colour ring, the Alchemie
           handle PHASE-6-VERDICT measured us losing to: a grey dot the same
@@ -551,7 +590,8 @@ export function TrainerCanvas({
               const isArmed = armedTarget !== undefined && targetKey(entry.target) === targetKey(armedTarget);
               // A skeletal drawing has a bond end at every H, so a ball on each would bury the lines.
               // The tap areas stay; only the handle the student has picked up is drawn.
-              if (skeletal && !isArmed) return null;
+              // Picked up, the bond itself turns dashed (SkeletalBody), so no dot is drawn at all (owner, 28 Dec 2026).
+              if (skeletal) return null;
               // Pulse the handles until the first grab (push.css .push-handle-hello).
               const hello = !reducedMotion && draft.arrows.length === 0 && armedTarget === undefined;
               return (
@@ -623,6 +663,18 @@ export function TrainerCanvas({
                   const ux = -Math.sin(aScr);
                   const uy = Math.cos(aScr);
                   const p = slot.posPx;
+                  if (skeletal) {
+                    // No ring at rest. In the air the pair is drawn at the finger, so its old place shows two hollow dots.
+                    const lifted = isArmed && guide !== null;
+                    const bright = isArmed || asked === atom.id || hovered === targetKey({ kind: "lonePair", atomId: atom.id, slotIndex });
+                    return (
+                      <g key={slotIndex} data-lone-pair data-lifted={lifted ? "" : undefined} className={bright && !lifted ? "push-pair push-pair--bright" : "push-pair"}>
+                        {[-1, 1].map((s) => (
+                          <circle key={s} cx={p.x + s * ux * 3.8} cy={p.y + s * uy * 3.8} r={bright && !lifted ? 3.8 : 2.8} fill={lifted ? "none" : bright ? "var(--arrow-ink)" : "var(--mech-lone-pair)"} stroke={lifted ? "var(--arrow-ink)" : "none"} strokeWidth={1.2} />
+                        ))}
+                      </g>
+                    );
+                  }
                   return (
                     <g key={slotIndex} opacity={dimmed ? 0.35 : 1} data-lone-pair>
                       <circle
@@ -634,8 +686,8 @@ export function TrainerCanvas({
                         strokeWidth={isArmed ? 2.5 : 1.25}
                         opacity={isArmed ? 0.95 : interactive ? 0.4 : 0}
                       />
-                      <circle cx={p.x - ux * 3.4} cy={p.y - uy * 3.4} r={2.8} fill={isArmed ? "#fff" : skeletal ? "var(--mech-lone-pair)" : "var(--bb-foreground)"} />
-                      <circle cx={p.x + ux * 3.4} cy={p.y + uy * 3.4} r={2.8} fill={isArmed ? "#fff" : skeletal ? "var(--mech-lone-pair)" : "var(--bb-foreground)"} />
+                      <circle cx={p.x - ux * 3.4} cy={p.y - uy * 3.4} r={2.8} fill={isArmed ? "#fff" : "var(--bb-foreground)"} />
+                      <circle cx={p.x + ux * 3.4} cy={p.y + uy * 3.4} r={2.8} fill={isArmed ? "#fff" : "var(--bb-foreground)"} />
                     </g>
                   );
                 })}
@@ -805,14 +857,66 @@ export function TrainerCanvas({
       {interactive && guide !== null && guideAnchorPx !== null ? (
         <g style={{ pointerEvents: "none" }} data-drag-style={dragStyle} data-snapped={snap !== null ? "" : undefined}>
           {snap !== null ? <SnapHalo snap={snap} reducedMotion={reducedMotion} /> : null}
-          {curvedDrag ? (
+          {skeletal ? (
+            <InFlightPair from={pull === null ? guideAnchorPx : pull.from} to={guide.to} snap={snap} bond={pull === null || pull.bond === null ? null : [centreOf(pull.bond[0]), centreOf(pull.bond[1])]} snappedAtom={guide.snappedTo.kind === "atom" || guide.snappedTo.kind === "lonePair" ? guide.snappedTo.atomId : null} ends={pull?.bond ?? null} />
+          ) : curvedDrag ? (
             <InFlightCurved from={guideAnchorPx} smoothed={smoothedRef.current} fallbackTo={guide.to} snap={snap} away={centroid} />
           ) : (
             <InFlightArrowless from={guideAnchorPx} to={guide.to} snap={snap} />
           )}
         </g>
       ) : null}
+
+      {/* The answer to a tap on an atom: how many lone pairs it has. */}
+      {skeletal && interactive && asked !== null && draft.armed === null && t <= 0 ? <PairTag at={centreOf(asked)} text={pairText(atomById.get(asked)?.element ?? "", annotations.get(asked)?.lonePairs.length ?? 0)} viewBox={viewBox} /> : null}
     </svg>
+  );
+}
+
+/** A small label above the tapped atom, or below it when there is no room, kept inside the drawing. */
+function PairTag({ at, text, viewBox }: { readonly at: Point2; readonly text: string; readonly viewBox: string }) {
+  const [vx, vy, vw] = viewBox.split(" ").map(Number) as [number, number, number, number];
+  const w = text.length * 8.6 + 20;
+  const h = 27;
+  const x = Math.max(vx + 4, Math.min(vx + vw - w - 4, at.x - w / 2));
+  const y = at.y - 40 - h < vy + 4 ? at.y + 36 : at.y - 40 - h;
+  return (
+    <g className="push-tag" role="status" data-pair-tag>
+      <rect x={x} y={y} width={w} height={h} rx={9} />
+      <text x={x + w / 2} y={y + h / 2} dy="0.35em" textAnchor="middle">{text}</text>
+    </g>
+  );
+}
+
+/** What is picked up, for the drawing: the bond's two atoms (the held end first), or null for a lone pair. */
+interface Pull {
+  readonly bond: readonly [AtomId, AtomId] | null;
+  readonly from: Point2;
+  readonly moving: boolean;
+}
+
+/**
+ * The pair in the air (owner, 28 Dec 2026): a dashed line from where the electrons were to the finger, with the two
+ * electrons at its end. From a bond the line starts at the end that was grabbed, because that atom makes the new bond.
+ * Dropping a bond's pair on one of its own atoms makes no new bond, so there the dots alone settle on the atom.
+ */
+function InFlightPair({ from, to, snap, bond, ends, snappedAtom }: { readonly from: Point2; readonly to: Point2; readonly snap: SnapPreview | null; readonly bond: readonly [Point2, Point2] | null; readonly ends: readonly [AtomId, AtomId] | null; readonly snappedAtom: AtomId | null }) {
+  const own = bond === null || ends === null || snappedAtom === null ? -1 : ends.indexOf(snappedAtom);
+  const at =
+    own >= 0 && bond !== null && snap !== null
+      ? rimPoint(bond[own as 0 | 1], { x: 2 * bond[own as 0 | 1].x - bond[own === 0 ? 1 : 0].x, y: 2 * bond[own as 0 | 1].y - bond[own === 0 ? 1 : 0].y }, snap.r + 4)
+      : (snap?.landing ?? to);
+  const dx = at.x - from.x;
+  const dy = at.y - from.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const px = -dy / len;
+  const py = dx / len;
+  return (
+    <g data-in-flight-pair>
+      {own < 0 && len > 12 ? <line className="push-pull" x1={from.x} y1={from.y} x2={at.x - (dx / len) * 9} y2={at.y - (dy / len) * 9} /> : null}
+      <circle cx={at.x - px * 5.5} cy={at.y - py * 5.5} r={4.6} className="push-pull__dot" />
+      <circle cx={at.x + px * 5.5} cy={at.y + py * 5.5} r={4.6} className="push-pull__dot" />
+    </g>
   );
 }
 
@@ -1136,6 +1240,7 @@ export function freeAngle(taken: readonly number[], prefer: number): { readonly 
 }
 
 function SkeletalBody({
+  pull,
   scene,
   atomById,
   posOf,
@@ -1145,6 +1250,7 @@ function SkeletalBody({
   annotations,
   toAnnotations,
 }: {
+  readonly pull: Pull | null;
   readonly scene: StepScene;
   readonly atomById: ReadonlyMap<AtomId, SceneAtom>;
   readonly posOf: (atom: SceneAtom) => Point2;
@@ -1163,7 +1269,7 @@ function SkeletalBody({
       : labelled(atom.element, atom.toCharge, atom.toLonePairs, degree(atom.id));
   // How far a bond stops short of a written letter, so the line never runs through it.
   const trim = (atom: SceneAtom | undefined) => (atom !== undefined && shownLabel(atom) ? SKELETAL_FONT * 0.55 : 0);
-  const lines = (a: Point2, b: Point2, ta: number, tb: number, order: number, extra: number, key: string) => {
+  const lines = (a: Point2, b: Point2, ta: number, tb: number, order: number, extra: number, key: string, held = false) => {
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     const len = Math.hypot(dx, dy) || 1;
@@ -1181,6 +1287,7 @@ function SkeletalBody({
         y1={p.y + ny * o}
         x2={q.x + nx * o}
         y2={q.y + ny * o}
+        className={held && i === offs.length - 1 ? "push-held" : undefined}
         opacity={i === 0 || (order === 2 && i === 1 && extra >= 1) ? 1 : extra}
       />
     ));
@@ -1200,6 +1307,10 @@ function SkeletalBody({
           if (A === undefined || B === undefined) return null;
           const a = posOf(A);
           const b = posOf(B);
+          // Picked up: one line of the bond turns dashed, which is the pair in the student's hand.
+          if (t <= 0 && pull !== null && pull.bond !== null && pull.bond.includes(bond.a) && pull.bond.includes(bond.b)) {
+            return <g key={bond.key} data-held-bond>{lines(a, b, trim(A), trim(B), bond.order, 1, bond.key, true)}</g>;
+          }
           if (bond.phase === "forming") {
             if (t <= 0) return null;
             return (

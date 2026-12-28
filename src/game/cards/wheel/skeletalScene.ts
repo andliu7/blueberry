@@ -265,9 +265,11 @@ export function buildMechanismScenes(
   steps: readonly { readonly from: GenState; readonly to: GenState; readonly arrows: readonly GenArrow[] }[],
   /** The sandbox trainer's data sets the next step's partner down beside its molecule during this step; follow that. */
   followPoses = false,
+  /** Draw every atom exactly where the data puts it: a ring that must sit still while three attacks are compared. */
+  asPlaced = false,
 ): SkeletalScene[] {
   const unit = medianBondLength(steps.flatMap((s) => [s.from, s.to]));
-  const steady = steadyStates(steps, unit, followPoses);
+  const steady = asPlaced ? steps : steadyStates(steps, unit, followPoses);
   const spent = spentAtoms(steps);
   return steps.map((s, i) => buildSkeletalScene(steady[i]!.from, steady[i]!.to, s.arrows, i === 0 ? undefined : steady[i - 1]!.to, unit, spent[i]));
 }
@@ -845,6 +847,7 @@ export function playerCamera(
   scenes: readonly SkeletalScene[],
   widthPx: number,
   fillHeightPx?: number,
+  maxCanvasPx: number = MAX_CANVAS_PX,
 ): { boxes: Box[]; heightPx: number; maxBondPx: number; maxFontPx?: number } {
   if (fillHeightPx !== undefined) return fillCamera(scenes, widthPx, fillHeightPx);
   // dec04 r3: a wide desktop stage draws bonds up to 80 px. At 64 the 1280 drawing filled about a fifth of the
@@ -852,12 +855,12 @@ export function playerCamera(
   const maxBondPx = widthPx < 600 ? 52 : widthPx < 1000 ? 64 : 80;
   const boxes = scenes.map((sc) => {
     const full = padBox(sc.box, 0.85);
-    const fits = Math.min(widthPx / (full.maxX - full.minX), MAX_CANVAS_PX / (full.maxY - full.minY)) >= MIN_READABLE_BOND_PX;
+    const fits = Math.min(widthPx / (full.maxX - full.minX), maxCanvasPx / (full.maxY - full.minY)) >= MIN_READABLE_BOND_PX;
     return fits ? full : padBox(sc.focus, 0.85);
   });
   let need = 0;
   for (const b of boxes) need = Math.max(need, (b.maxY - b.minY) * Math.min(widthPx / (b.maxX - b.minX), maxBondPx));
-  const heightPx = Math.round(Math.min(MAX_CANVAS_PX, Math.max(200, need)));
+  const heightPx = Math.round(Math.min(maxCanvasPx, Math.max(200, need)));
   // A whole step that only fitted a taller canvas than the mechanism gets falls back to its reacting species.
   const final = boxes.map((b, i) =>
     Math.min(widthPx / (b.maxX - b.minX), heightPx / (b.maxY - b.minY)) >= MIN_READABLE_BOND_PX ? b : padBox(scenes[i]!.focus, 0.85),

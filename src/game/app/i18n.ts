@@ -82,6 +82,8 @@ function createLanguageStore(): LanguageStore {
   let code = initial();
   const listeners = new Set<() => void>();
   const apply = () => {
+    // No page to mark: a test that ended while this file was still loading.
+    if (typeof document === "undefined") return;
     const language = languageByCode(code);
     document.documentElement.lang = language.code;
     document.documentElement.dir = language.rtl === true ? "rtl" : "ltr";
