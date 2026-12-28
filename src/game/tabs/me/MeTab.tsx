@@ -51,6 +51,7 @@ import { isStaffRole } from "../../admin/staff";
 import { useHashRoute } from "../../app/useHashRoute";
 import { isFlagOn, type FlagId } from "../../app/flags";
 import { BlueberryMark } from "../../mascot/BlueberryMark";
+import { useWornHat } from "../../mascot/bloomHats";
 import { COURSE_LABEL } from "../courses/courseCopy";
 import { ArrowStyleSetting } from "../../settings/ArrowStyleSetting";
 import { GroundSetting } from "../../settings/GroundSetting";
@@ -82,6 +83,8 @@ import { SlideToggle } from "@/components/ui/slide-toggle";
 // load only when opened, so the game's first open does not carry them.
 const AccountPane = lazy(() => import("./AccountPane"));
 const AccountSettings = lazy(() => import("@/components/account/AccountSettings"));
+// React.lazy: Bloom's level sheet, the same one the header badge opens.
+const LevelSheet = lazy(() => import("../../mascot/progression/LevelSheet"));
 // React.lazy: the pKa editor (and its 900 line store) loads only when opened.
 const PkaSettings = lazy(() => import("../../settings/PkaSettings"));
 // React.lazy again: the syllabus parser and its aliases load only on that screen.
@@ -354,6 +357,8 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
   const { name, signedIn, accountNameless, localName, save: saveName, carry: carryName } = useDisplayName();
   // useSyncExternalStore: reads a store that lives outside React and re-renders when it changes.
   const syncNote = SYNC_NOTE[useSyncExternalStore(subscribeSyncStatus, getSyncStatus)];
+  const hat = useWornHat();
+  const [levels, setLevels] = useState(false);
   const [editing, setEditing] = useState(false);
   const [askSignIn, setAskSignIn] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -395,10 +400,19 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
       {/* The identity band: Bloom standing in a drawn scene, settings in the corner. */}
       <div className="me-hero-band">
         <HeroScene />
-        <div className="me-hero-bloom">
+        {/* Bloom opens his level sheet: the XP to the next level, the ladder and the hats. */}
+        <button type="button" className="me-hero-bloom" aria-haspopup="dialog" aria-label="Bloom's level and hats" onClick={() => setLevels(true)}>
           <span className="me-hero-shadow" aria-hidden />
-          <BlueberryMark eyes mood="happy" />
-        </div>
+          <BlueberryMark eyes mood="happy" hat={hat ?? undefined} />
+          <span className="me-hero-level" aria-hidden>
+            Level and hats
+          </span>
+        </button>
+        {levels ? (
+          <Suspense fallback={null}>
+            <LevelSheet onClose={() => setLevels(false)} />
+          </Suspense>
+        ) : null}
         <a href={hrefForTab("me", "settings")} className="me-band-btn" aria-label="Settings">
           <GearIcon />
         </a>

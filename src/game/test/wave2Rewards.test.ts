@@ -47,7 +47,7 @@ describe("XP that visibly moves after a lesson", () => {
     const after = hudModel(store.getSnapshot().economy).stage;
     expect(after.total).toBeGreaterThan(before.total);
     expect(after.barLabel).not.toBe(before.barLabel);
-    expect(after.barLabel).toMatch(/^\d+ XP to the next stage$/);
+    expect(after.barLabel).toMatch(/^\d+ XP to level \d+$/);
     expect(after.barLabel).not.toMatch(/\//);
   });
 

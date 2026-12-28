@@ -190,10 +190,12 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { useReducedMotionPref } from "@/lib/motionPref";
 import { deriveEconomy, type EconomyEvent, type EconomySnapshot } from "@blueberry/economy";
 import { economyOptions } from "../progress";
 import { useProgress, useReducedMotion } from "../hooks";
 import { Berry } from "../../mascot/Berry";
+import { keepNewHat, noteLevel } from "../../mascot/bloomHats";
 import { stageChanged } from "../../mascot/progression/levelChange";
 import { CoinCounter, formatCoins } from "./CoinCounter";
 import { CoinGoalBar } from "./CoinGoalBar";
@@ -203,6 +205,7 @@ import { shelfGoals } from "../../shop/shelfGoals";
 import { placePopover, type PopoverPlacement } from "./hudPopover";
 import {
   hudModel,
+  xpBarLabel,
   type ChargeReadout,
   type HudButtonId,
   type HudModel,
@@ -382,6 +385,30 @@ let xpSeen: StageReadout | null = null;
  */
 const BloomLevelUp = lazy(() => import("../../mascot/progression/BloomLevelUp"));
 
+/** React.lazy again: the level sheet downloads as the badge is pressed. */
+const loadLevelSheet = () => import("../../mascot/progression/LevelSheet");
+const LevelSheet = lazy(loadLevelSheet);
+
+/**
+ * The +XP moment's clock, in ms. Under 1.2s from the pop to the landing: it
+ * plays after every lesson, so it must never be a thing to wait for. A bigger
+ * gain fills for a little longer, never a lot (documentation/designs/bloom-growth.md).
+ */
+const XP_MOMENT = { pop: 420, hold: 240, fly: 480, fillMin: 420, fillMax: 760, full: 420 } as const;
+
+/** The path of the flying number: a real curve in small steps, so it never turns a corner. */
+function arcFrames(x0: number, y0: number, x1: number, y1: number): Keyframe[] {
+  const cx = Math.max(x0, x1) + 48;
+  const cy = (y0 + y1) / 2 + 40;
+  return Array.from({ length: 13 }, (_unused, i) => {
+    const t = i / 12;
+    const u = 1 - t;
+    const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+    const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+    return { transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(1 - 0.65 * t * t).toFixed(3)})`, opacity: t < 0.85 ? 1 : (1 - t) / 0.15 };
+  });
+}
+
 /** The spark angles round the end of the bar, in degrees. */
 const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315];
 
@@ -395,12 +422,17 @@ const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315];
  *
  *  1. "+N XP" pops in just under Bloom, and Bloom hops with happy eyes;
  *  2. after a beat the number arcs up into the end of the bar;
- *  3. the bar fills to the new value and sparks fly off its end.
+ *  3. the bar gives a small kick and fills to the new value, sparks fly off
+ *     its end, and the words over it count down to the true number left;
+ *  4. on a level up the bar fills to the END first, then starts the next
+ *     level. It used to slide backwards, which read as XP being taken away.
  *
  * The bar holds its OLD fill until the number lands (that is `shown`), so the
  * fill is visibly caused by the number arriving. The amount is the economy's
  * own total, after minus before, never a sum this file works out from
  * receipts: the store has already banked it, this only draws it.
+ *
+ * PRESS IT and Bloom's level sheet opens: the numbers, the ladder and the hats.
  *
  * REDUCED MOTION: no pop, no flight, no hop and no sparks. The bar takes its
  * new value at once and "+N XP" sits beside the line for a moment, as text.
@@ -414,6 +446,10 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
   const [hop, setHop] = useState(0);
   const [cheer, setCheer] = useState(false);
   const [sparks, setSparks] = useState(0);
+  // The XP left, while it counts down with the fill. Null the rest of the time.
+  const [counting, setCounting] = useState<number | null>(null);
+  const [fillMs, setFillMs] = useState<number>(XP_MOMENT.fillMin);
+  const [sheet, setSheet] = useState(false);
   // The two readings either side of a stage change, while the level up plays.
   const [levelUp, setLevelUp] = useState<{ readonly from: StageReadout; readonly to: StageReadout } | null>(null);
   const seen = useRef<StageReadout | null>(xpSeen);
@@ -433,15 +469,20 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
     xpSeen = now;
     if (before === null || now.total <= before.total) {
       setShown(now);
+      noteLevel(now.stage);
       return;
     }
     const amount = now.total - before.total;
     setGain(amount);
     const leveled = stageChanged(before.stage, now.stage);
+    const levelNow = () => {
+      if (!leveled) return;
+      setLevelUp({ from: before, to: now });
+    };
 
     if (reducedMotion) {
       setShown(now);
-      if (leveled) setLevelUp({ from: before, to: now });
+      levelNow();
       const id = window.setTimeout(() => setGain(null), 2000);
       return () => window.clearTimeout(id);
     }
@@ -456,14 +497,62 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
       timers.push(window.setTimeout(fn, ms));
     };
 
-    const land = () => {
+    let countFrame = 0;
+    // The words over the bar count down with the fill and stop on the true number.
+    const countDown = (from: number, to: number, ms: number) => {
+      const start = performance.now();
+      const step = (at: number) => {
+        // A frame's stamp can sit just before the start, so it is held at 0.
+        const t = Math.min(1, Math.max(0, (at - start) / ms));
+        setCounting(Math.round(from + (to - from) * (1 - (1 - t) ** 3)));
+        if (t < 1) countFrame = requestAnimationFrame(step);
+        else if (!leveled) setCounting(null);
+      };
+      countFrame = requestAnimationFrame(step);
+    };
+
+    const settle = () => {
       done = true;
-      setShown(now);
-      setSparks((n) => n + 1);
-      // The level up plays once the number has landed in the bar that just filled.
-      if (leveled) setLevelUp({ from: before, to: now });
       later(() => setGain(null), 120);
       later(() => setCheer(false), 1400);
+    };
+
+    const land = () => {
+      const bar = barRef.current;
+      if (bar === null || typeof bar.animate !== "function") {
+        setShown(now);
+        levelNow();
+        settle();
+        return;
+      }
+      setSparks((n) => n + 1);
+      animations.push(
+        bar.animate([{ transform: "scale(1)" }, { transform: "scale(1.03, 1.7)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 300, easing: "ease-out" }),
+      );
+      if (leveled) {
+        // Fill the old level to its end, then open the new one.
+        setFillMs(XP_MOMENT.full);
+        setShown({ ...before, fraction: 1 });
+        countDown(before.toNext, 0, XP_MOMENT.full);
+        // The level up covers the screen, so it waits for coins still in the air.
+        const next = () => {
+          if (document.querySelector(".hud-row [data-paying]") !== null) {
+            later(next, 80);
+            return;
+          }
+          setCounting(null);
+          setShown(now);
+          levelNow();
+          settle();
+        };
+        later(next, XP_MOMENT.full + 160);
+        return;
+      }
+      const ms = Math.min(XP_MOMENT.fillMax, XP_MOMENT.fillMin + (now.fraction - before.fraction) * 700);
+      setFillMs(ms);
+      setShown(now);
+      countDown(before.toNext, now.toNext, ms);
+      settle();
     };
 
     // One frame first, so the flyer is in the DOM with its text before it is
@@ -495,30 +584,27 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
         ],
         // --bb-ease-spring, written out because the Web Animations API cannot
         // read a CSS variable.
-        { duration: 520, easing: "cubic-bezier(.34, 1.56, .64, 1)", fill: "forwards" },
+        { duration: XP_MOMENT.pop, easing: "cubic-bezier(.34, 1.56, .64, 1)", fill: "forwards" },
       );
       animations.push(pop);
       pop.onfinish = () => {
         later(() => {
-          // The arc: out to the side and down a little, then up into the bar,
-          // shrinking as it goes in.
-          const fly = flyer.animate(
-            [
-              { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 1 },
-              { transform: `translate(${(x0 + x1) / 2 + 40}px, ${(y0 + y1) / 2 + 30}px) scale(0.8)`, opacity: 1, offset: 0.5 },
-              { transform: `translate(${x1}px, ${y1}px) scale(0.3)`, opacity: 0.2 },
-            ],
-            // --bb-ease-wipe, written out for the same reason.
-            { duration: 560, easing: "cubic-bezier(.76, 0, .24, 1)", fill: "forwards" },
-          );
+          const fly = flyer.animate(arcFrames(x0, y0, x1, y1), {
+            duration: XP_MOMENT.fly,
+            // Gathers speed into the bar, so the landing has a cause.
+            easing: "cubic-bezier(.5, 0, .75, .6)",
+            fill: "forwards",
+          });
           animations.push(fly);
           fly.onfinish = land;
-        }, 450);
+        }, XP_MOMENT.hold);
       };
     });
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(countFrame);
+      setCounting(null);
       for (const id of timers) window.clearTimeout(id);
       for (const animation of animations) animation.cancel();
       // Interrupted before it landed (React's development double run, or the
@@ -531,7 +617,16 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
   }, [stage.total, reducedMotion]);
 
   return (
-    <div className="hud-xp" role="group" aria-label={stage.label}>
+    <>
+    <button
+      type="button"
+      className="press hud-xp"
+      title="Bloom's level"
+      aria-label={`${stage.label}. See Bloom's level`}
+      aria-haspopup="dialog"
+      onPointerDown={() => void loadLevelSheet()}
+      onClick={() => setSheet(true)}
+    >
       <span ref={bloomRef} className="hud-xp-bloom" aria-hidden>
         <Berry
           mood={cheer ? "cheer" : "happy"}
@@ -544,11 +639,20 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
       </span>
       <span className="hud-xp-col" aria-hidden>
         <span className="hud-xp-line">
-          {shown.barLabel}
+          {counting === null ? shown.barLabel : xpBarLabel(counting, shown.stage)}
           {reducedMotion && gain !== null ? <span className="hud-xp-gain"> +{gain} XP</span> : null}
         </span>
         <span ref={barRef} className="hud-xp-bar">
-          <span className="hud-xp-fill" style={{ width: `${(shown.fraction * 100).toFixed(1)}%` }} />
+          {/* Slid along inside the clipped track, so filling is a transform and
+              never a layout. Keyed on the level: a new level's bar starts where
+              it stands instead of sliding back from the old one's end. */}
+          <span className="hud-xp-track">
+            <span
+              key={shown.stage}
+              className="hud-xp-fill"
+              style={{ transform: `translateX(${(shown.fraction * 100 - 100).toFixed(1)}%)`, transitionDuration: `${Math.round(fillMs)}ms` }}
+            />
+          </span>
           {sparks > 0 ? (
             // Keyed on the count, so each landing mounts a fresh burst and the
             // CSS animation plays again from its start.
@@ -560,6 +664,12 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
           ) : null}
         </span>
       </span>
+    </button>
+      {sheet ? (
+        <Suspense fallback={null}>
+          <LevelSheet onClose={() => setSheet(false)} />
+        </Suspense>
+      ) : null}
       {/* The flying number. Fixed to the viewport, so the header's own box
           cannot clip it on its way down and back. Present only while a gain
           is playing. */}
@@ -573,10 +683,13 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
         <Suspense fallback={null}>
           <BloomLevelUp
             renderBerry={(props) => <Berry {...props} />}
+            fromStage={levelUp.from.stage}
             toStage={levelUp.to.stage}
             fromBadge={levelUp.from.badge}
             toBadge={levelUp.to.badge}
             reducedMotion={reducedMotion}
+            // Once the screen covers the page, so the hat behind it does not spoil the joke.
+            onShown={() => keepNewHat(levelUp.from.stage, levelUp.to.stage)}
             onDone={() => setLevelUp(null)}
           />
         </Suspense>
@@ -585,7 +698,7 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
       <span className="sr-only" aria-live="polite">
         {gain !== null ? `Plus ${gain} XP. ${stage.barLabel}` : ""}
       </span>
-    </div>
+    </>
   );
 }
 
@@ -596,7 +709,9 @@ function XpStage({ stage, reducedMotion }: { readonly stage: StageReadout; reado
  */
 export function Hud() {
   const economy = useLiveEconomy();
-  const reducedMotion = useReducedMotion();
+  // The device's setting or the site's own switch: either one stills the header.
+  const reducedDevice = useReducedMotion();
+  const reducedMotion = useReducedMotionPref() || reducedDevice;
   const model = useMemo(() => hudModel(economy), [economy]);
   const [open, setOpen] = useState<OpenPopup | null>(null);
   const popupId = useId();

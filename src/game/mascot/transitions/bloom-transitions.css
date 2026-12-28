@@ -166,6 +166,7 @@
 
 .btx-line {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.6rem;
   line-height: 1.15;
@@ -175,6 +176,7 @@
 }
 .btx-sub {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.3;
@@ -183,6 +185,7 @@
 }
 .btx[data-layout="inline"] .btx-line {
   font-size: 1.05rem;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 

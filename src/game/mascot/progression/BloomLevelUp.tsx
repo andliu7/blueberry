@@ -1,6 +1,6 @@
 /**
- * Bloom levels up (BLOOM-STATES-SPEC.md, C; Duolingo 11), and once per stage,
- * the easter egg MASCOT.md asks for: "Bloom is evolving!"
+ * Bloom levels up (BLOOM-STATES-SPEC.md, C; Duolingo 11), and at a
+ * level that earns a hat, the easter egg MASCOT.md asks for: "Bloom is evolving!"
  *
  * LAZY. Hud.tsx imports this with React.lazy, so nobody downloads it until a
  * stage actually changes; it is never on the #/app first paint.
@@ -12,15 +12,15 @@
  * the badge rolls from the old level to the new one as the grow peaks. Proud
  * plus celebrate, MASCOT.md's row.
  *
- * THE EASTER EGG, at most once per stage (shouldPlayEvolving, one local key).
- * The stage goes dark, Bloom turns to a glowing silhouette while its little
- * hat flickers between two sizes, a white flash, and Bloom is exactly the
- * same size in a marginally larger hat. Caption, exactly as MASCOT.md writes
+ * THE EASTER EGG, at a level with a hat (bloomHats.ts), once per level
+ * (shouldPlayEvolving, one local key). The other levels skip it: the caption
+ * says Bloom got a hat, and since 28 Dec that hat is real and kept.
+ * The stage goes dark, Bloom turns to a glowing silhouette while the new hat
+ * flickers on and off, a white flash, and Bloom is exactly the same size in
+ * the hat. Caption, exactly as MASCOT.md writes
  * it: "Bloom did not evolve. Bloom got a hat." Under 2.4s, and a tap skips
  * straight to the level up. Genre trope only: no borrowed sprite, name or
- * sound. While the hat is on, the berry does not hop (the hat is drawn beside
- * the berry and would float off its head); the wrapper's grow carries the
- * celebration instead.
+ * sound. The hat is part of the berry's own drawing, so he can hop in it.
  *
  * REDUCED MOTION: the final frame at once. The hat and the caption when the
  * egg is owed, no flash, no grow, no ring, the new badge.
@@ -30,6 +30,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { BerryProps } from "../Berry";
 import { pressClassName } from "../../app/ui/Press";
+import { hatWonBetween } from "../bloomHats";
+import { HAT_NAMES } from "../hats/hatNames";
+// Loaded with this screen, so the hat is ready before the lights go down.
+import "../hats/HatArt";
 import { LEVEL_UP } from "../bloomMotion";
 import { shouldPlayEvolving } from "./levelChange";
 import { evolvingBeats, levelUpBeats } from "./progression";
@@ -69,33 +73,32 @@ export interface BloomLevelUpProps {
    * Berry into a chunk of its own, which cost the #/app first paint 2 KB gz.
    */
   readonly renderBerry: (props: BerryProps) => ReactNode;
+  readonly fromStage: number;
   readonly toStage: number;
   /** The badge text before and after: "Lv 3", "Lv 4". */
   readonly fromBadge: string;
   readonly toBadge: string;
   readonly reducedMotion: boolean;
+  /** The screen is up. The header hands the new hat over here. */
+  readonly onShown?: () => void;
   readonly onDone: () => void;
 }
 
-/** A small top hat. The evolved one is the same drawing, a marginal 15 percent larger (CSS). */
-function Hat() {
-  return (
-    <svg viewBox="0 0 40 30" className="bloom-hat-art" aria-hidden focusable="false">
-      <ellipse cx="20" cy="26" rx="19" ry="4" className="bloom-hat-brim" />
-      <path d="M9 25V7c0-2 5-4 11-4s11 2 11 4v18c0 1.6-5 3-11 3S9 26.6 9 25z" className="bloom-hat-crown" />
-      <path d="M9 19c0 1.6 5 3 11 3s11-1.4 11-3v4c0 1.6-5 3-11 3S9 24.6 9 23z" className="bloom-hat-band" />
-    </svg>
-  );
-}
-
-export default function BloomLevelUp({ renderBerry, toStage, fromBadge, toBadge, reducedMotion, onDone }: BloomLevelUpProps) {
+export default function BloomLevelUp({ renderBerry, fromStage, toStage, fromBadge, toBadge, reducedMotion, onShown, onDone }: BloomLevelUpProps) {
+  const won = hatWonBetween(fromStage, toStage);
   // Read once at mount. useState's initializer runs before any effect, so the
   // write below cannot make a development double mount skip the joke.
-  const [evolving] = useState(() => shouldPlayEvolving(toStage, readEvolvedThrough()));
+  const [evolving] = useState(() => won !== null && shouldPlayEvolving(toStage, readEvolvedThrough()));
   const [phase, setPhase] = useState<Phase>(reducedMotion || !evolving ? "level" : "dark");
   const [rolled, setRolled] = useState(reducedMotion);
   const growRef = useRef<HTMLSpanElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    onShown?.();
+    // Mount only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (evolving) writeEvolvedThrough(toStage);
@@ -183,17 +186,13 @@ export default function BloomLevelUp({ renderBerry, toStage, fromBadge, toBadge,
             <span className="bloom-lvl-berry" data-silhouette={phase === "silhouette" ? "true" : undefined}>
               {renderBerry({
                 mood: level ? "proud" : phase === "reveal" ? "happy" : "curious",
-                behaviour: level && !evolving ? "celebrate" : "idle",
+                behaviour: level ? "celebrate" : "idle",
                 behaviourKey: level ? 1 : 0,
                 sizePx: 120,
+                // Bareheaded in the dark; the new hat from the silhouette on. No new hat: the one he wears.
+                hat: won === null ? undefined : phase === "dark" ? null : won,
                 reducedMotion,
               })}
-              {/* The small hat from the start of the egg; the bigger one from the reveal on. */}
-              {evolving ? (
-                <span className="bloom-hat" data-size={phase === "reveal" || level ? "big" : "small"} data-flicker={phase === "silhouette" ? "true" : undefined}>
-                  <Hat />
-                </span>
-              ) : null}
             </span>
           </span>
           {level ? (
@@ -213,7 +212,9 @@ export default function BloomLevelUp({ renderBerry, toStage, fromBadge, toBadge,
             out of the tab order too, so Continue is not reachable early. */}
         <div className="bloom-lvl-words" style={{ visibility: level ? "visible" : "hidden" }}>
           <h2 className="bb-title-face bloom-lvl-title">Level up</h2>
-          <p className="bloom-lvl-said">Bloom reached {toBadge}.</p>
+          <p className="bloom-lvl-said">
+            Bloom reached {toBadge}.{won === null ? "" : ` New hat to keep: ${HAT_NAMES[won].name}.`}
+          </p>
           <button ref={continueRef} type="button" className={pressClassName({ block: true, size: "lg" })} onClick={onDone}>
             Continue
           </button>

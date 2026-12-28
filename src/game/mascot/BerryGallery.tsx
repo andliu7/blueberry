@@ -249,6 +249,7 @@ export default function BerryGallery({ reducedMotion }: { readonly reducedMotion
             <Suspense fallback={null}>
               <BloomLevelUp
                 renderBerry={(props) => <Berry {...props} />}
+                fromStage={1}
                 toStage={2}
                 fromBadge="Lv 1"
                 toBadge="Lv 2"

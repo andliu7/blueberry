@@ -98,6 +98,7 @@
   margin: 0;
   font-size: var(--h-display, 2rem);
   line-height: 1.15;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.01em;
 }
@@ -106,6 +107,7 @@
   max-width: 20rem;
   font-size: 1.0625rem;
   line-height: 1.4;
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .bm-reward { margin-top: 1rem; min-height: 3rem; width: 100%; display: flex; justify-content: center; }
@@ -136,6 +138,7 @@
   background: var(--bb-card);
   color: var(--bb-card-foreground);
   font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
@@ -190,8 +193,8 @@
   color: var(--bb-card-foreground);
 }
 .bm-level { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 0.625rem; width: 100%; text-align: left; }
-.bm-level-name { font-size: 0.9375rem; font-weight: 900; }
-.bm-level-next { grid-column: 1 / -1; font-size: 0.875rem; font-weight: 700; }
+.bm-level-name { font-family: var(--font-display); font-size: 0.9375rem; font-weight: 900; }
+.bm-level-next { font-family: var(--font-display); grid-column: 1 / -1; font-size: 0.875rem; font-weight: 700; }
 .bm-bar { display: block; height: 0.875rem; border-radius: 999px; background: var(--bm-track); overflow: hidden; }
 /* The fill slides in from the left inside the clipped track, so its round end stays round. */
 .bm-bar-fill {
@@ -210,8 +213,8 @@
 .bm-stats { display: flex; width: 100%; margin: 0; padding: 0; list-style: none; }
 .bm-stat { flex: 1 1 0; display: flex; flex-direction: column; gap: 0.125rem; padding: 0.125rem 0.25rem; }
 .bm-stat + .bm-stat { border-left: 2px solid var(--bm-track); }
-.bm-stat-value { font-size: 1.375rem; line-height: 1.15; font-weight: 900; font-variant-numeric: tabular-nums; }
-.bm-stat-label { font-size: 0.875rem; font-weight: 700; }
+.bm-stat-value { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.15; font-weight: 900; font-variant-numeric: tabular-nums; }
+.bm-stat-label { font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; }
 
 /* ----------------------------------------------------------- lone pairs -- */
 
@@ -315,6 +318,7 @@
   overflow: hidden;
   font-size: 6.5rem;
   line-height: 1;
+  font-family: var(--font-display);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
@@ -325,7 +329,7 @@
 @keyframes bm-count-roll {
   from { transform: translateY(0); }
 }
-.bm-count-unit { display: block; margin-top: 0.125rem; font-size: 1.375rem; font-weight: 900; }
+.bm-count-unit { font-family: var(--font-display); display: block; margin-top: 0.125rem; font-size: 1.375rem; font-weight: 900; }
 .bm-week { display: flex; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .bm-day {
   display: flex;
@@ -337,6 +341,7 @@
   background: var(--bm-pale);
   color: var(--bm-ink);
   font-size: 0.9375rem;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .bm-day[data-kind="counted"] { background: var(--bb-primary); color: var(--bb-primary-foreground); }

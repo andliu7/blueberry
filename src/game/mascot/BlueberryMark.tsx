@@ -37,11 +37,15 @@
  * the tab rail and the notification thumbnail use.
  */
 
-import { useId, useState, type ReactNode } from "react";
+import { lazy, Suspense, useId, useState, type ReactNode } from "react";
 import type { BerryCostume } from "./berryCostume";
 import type { BerryMood } from "./berryMood";
+import type { BloomHat } from "./bloomHats";
 import { VIVID_FACE, eyeGeometry, spiralPath, type EyeSize } from "./bloomVivid";
 import "./bloom-costumes.css";
+
+// React.lazy: the hat drawings download the first time a berry wears one.
+const HatArt = lazy(() => import("./hats/HatArt"));
 
 const LOBE =
   "M0 -11 C2.8 -6.7 3.7 -2.8 2.6 0 C1.6 2.2 -1.6 2.2 -2.6 0 C-3.7 -2.8 -2.8 -6.7 0 -11 Z";
@@ -395,6 +399,7 @@ export function BlueberryMark({
   eyes = false,
   mood,
   costume,
+  hat,
   goggles = "up",
   vivid = false,
   face = "classic",
@@ -406,6 +411,8 @@ export function BlueberryMark({
   readonly mood?: BerryMood;
   /** Cosmetic only. See berryCostume.ts: it never touches mood, behaviour or state. */
   readonly costume?: BerryCostume | undefined;
+  /** The hat on its head. The caller has already asked hatFits (bloomHats.ts). */
+  readonly hat?: BloomHat | undefined;
   /** Lab coat only: down over the eyes while working, up on the forehead when idle. */
   readonly goggles?: Goggles;
   /**
@@ -450,7 +457,7 @@ export function BlueberryMark({
   const costumeLayer = changes > 0 ? "bb-costume-wiggle" : undefined;
 
   return (
-    <svg viewBox="0 0 64 64" role="img" aria-label="Blueberry" className={`block ${className}`} data-face={reel ? "reel" : undefined}>
+    <svg viewBox="0 0 64 64" role="img" aria-label="Blueberry" className={`block ${className}`} style={hat === undefined ? undefined : { overflow: "visible" }} data-face={reel ? "reel" : undefined}>
       <defs>
         <radialGradient id={berryId} cx="33%" cy="27%" r="84%">
           <stop offset="0%" stopColor="#a8c6ff" />
@@ -592,6 +599,14 @@ export function BlueberryMark({
       {costume !== undefined ? (
         <g key={`front${changes}`} className={costumeLayer}>
           <CostumeFront costume={costume} goggles={goggles} clipId={clipId} />
+        </g>
+      ) : null}
+      {/* A tall hat stands above the drawing's own square, which is why the svg lets it show. */}
+      {hat !== undefined ? (
+        <g className="bb-hat">
+          <Suspense fallback={null}>
+            <HatArt hat={hat} />
+          </Suspense>
         </g>
       ) : null}
       </TurnLayer>

@@ -31,18 +31,39 @@
   0%, 100% { scale: 1 1; }
   50% { scale: 0.18 1; }
 }
-/* The counter catching a coin. */
-.coin-counter[data-catch] .coin-counter-coin {
-  animation: coin-stream-catch 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+/* The last coin is in: the coin and the number pop once and a ring leaves the
+   coin, so the payout has an end you can see. Each arrival before it is a short
+   pulse, played from CoinCounter.tsx. */
+.coin-counter[data-paid] .coin-counter-coin {
+  animation: coin-stream-paid 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.coin-counter[data-catch="b"] .coin-counter-coin {
-  animation-name: coin-stream-catch-b;
+.coin-counter[data-paid] .coin-counter-value {
+  animation: coin-pop 420ms var(--bb-ease-spring);
 }
-@keyframes coin-stream-catch {
-  40% { transform: scale(1.32); }
+/* The +N is already up, so it swells and fades from where it stands. */
+.coin-counter[data-paid] .coin-counter-gain {
+  animation-name: coin-stream-gain;
 }
-@keyframes coin-stream-catch-b {
-  40% { transform: scale(1.32); }
+@keyframes coin-stream-gain {
+  0% { opacity: 1; transform: scale(1); }
+  12% { transform: scale(1.2); }
+  24%, 78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(0.25rem); }
+}
+@keyframes coin-stream-paid {
+  35% { transform: scale(1.36); }
+}
+.coin-counter-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--cc-fill);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: coin-stream-ring 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes coin-stream-ring {
+  from { opacity: 1; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(2); }
 }
 @media (prefers-reduced-motion: reduce) {
   .coin-stream { display: none; }

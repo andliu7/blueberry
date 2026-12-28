@@ -13,8 +13,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const GAME = fileURLToPath(new URL("../", import.meta.url));
-/** The staff screens and the mascot's own art are not read. */
-const SKIPPED = ["admin", "mascot"];
+/** The staff screens are not read. */
+const SKIPPED = ["admin"];
 const SHEETS = readdirSync(GAME, { recursive: true, encoding: "utf8" })
   .map((path) => path.replaceAll("\\", "/"))
   .filter((path) => path.endsWith(".css") && !SKIPPED.includes(path.split("/")[0] ?? ""));

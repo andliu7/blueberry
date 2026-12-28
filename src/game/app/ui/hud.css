@@ -533,15 +533,33 @@
 /*
  * Bloom wearing the level, a line of words, and a SHORT bar (owner, Wave 2
  * pick A3, 20 Oct: "shrunken horizontally, not full width"). It sits first in
- * the one row, before the three numbers. Not a button, so it carries no 44px
- * box: nothing here is pressable.
+ * the one row, before the three numbers. The whole cluster is one 44px button
+ * that opens Bloom's level sheet (28 Dec), with no ground until it is pressed
+ * or pointed at, like its neighbours.
  */
 .hud-xp {
   display: flex;
   align-items: center;
   gap: 0.375rem;
   min-width: 0;
+  min-height: 2.75rem;
   margin-right: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .hud-xp:hover .hud-xp-line {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+.hud-xp:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
 }
 .hud-xp-bloom {
   position: relative;
@@ -605,12 +623,20 @@
   border-radius: 999px;
   background: var(--bb-muted);
 }
+.hud-xp-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+/* As long as the track and slid back by what is missing (Hud.tsx), so it fills
+   by transform alone. Hud.tsx sets how long, by how much was gained. */
 .hud-xp-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   border-radius: 999px;
   background: var(--bb-primary);
-  transition: width 620ms var(--bb-ease-out);
+  transition: transform 420ms var(--bb-ease-out);
 }
 /* The sparks off the end of the bar when a number lands. Each one flies out
    along its own angle (--a) and fades. */

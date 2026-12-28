@@ -1,0 +1,275 @@
+/* Bloom's level sheet (LevelSheet.tsx). A sheet at the foot of a phone, a card
+   in the middle on a wide screen. Colours are theme tokens only. */
+.lvs {
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  animation: lvs-in 260ms var(--bb-ease-out);
+}
+.lvs::backdrop {
+  background: rgba(10, 14, 32, 0.45);
+}
+@keyframes lvs-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+.lvs-body {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+.lvs-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -1rem -0.75rem;
+  padding: 0.75rem 0.75rem 0.25rem 1rem;
+  background: var(--bb-card);
+}
+.lvs-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.lvs-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--bb-muted-foreground);
+}
+.lvs-now {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+/* Room over his head for a hat, which stands above the berry's own box. */
+.lvs-bloom {
+  flex: none;
+  padding-top: 1.75rem;
+  line-height: 0;
+}
+.lvs-bloom > span {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: lvs-pop 320ms var(--bb-ease-spring);
+}
+@keyframes lvs-pop {
+  from {
+    transform: scale(0.88);
+  }
+}
+.lvs-meter {
+  flex: 1;
+  min-width: 0;
+}
+.lvs-count {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+  margin: 0 0 0.375rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.lvs-left {
+  color: var(--bb-primary-ink);
+}
+.lvs-bar {
+  display: block;
+  height: 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+.lvs-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  transition: transform 500ms var(--bb-ease-out);
+}
+.lvs-note {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-scale-sm);
+  line-height: 1.45;
+  color: var(--bb-muted-foreground);
+}
+.lvs-h3 {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-scale-lg);
+  font-weight: 800;
+}
+.lvs-hats {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lvs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.lvs-hat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.375rem 0.25rem 0.5rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 1rem;
+  cursor: pointer;
+}
+.lvs-hat input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.lvs-hat:has(:checked) {
+  border-color: var(--bb-primary);
+  background: color-mix(in srgb, var(--bb-primary) 12%, transparent);
+}
+.lvs-hat:has(:focus-visible) {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+.lvs-hat[data-locked] {
+  border-style: dashed;
+  cursor: default;
+}
+.lvs-mark {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.lvs-name {
+  font-family: var(--font-display);
+  font-size: var(--text-scale-sm);
+  font-weight: 800;
+}
+/* Not earned yet: the shape without the drawing. A flat, still filter. */
+.lvs-hat[data-locked] .lvs-mark,
+.lvs-prize[data-locked] {
+  filter: brightness(0);
+  opacity: 0.3;
+}
+.dark .lvs-hat[data-locked] .lvs-mark,
+.dark .lvs-prize[data-locked] {
+  filter: brightness(0) invert(1);
+}
+.lvs-hat[data-locked] .lvs-name {
+  color: var(--bb-muted-foreground);
+}
+.lvs-ladder {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lvs-ladder li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto 2.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.lvs-ladder li[data-state="now"] {
+  background: color-mix(in srgb, var(--bb-primary) 12%, transparent);
+}
+.lvs-dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 50%;
+}
+.lvs-ladder li:not([data-state="ahead"]) .lvs-dot {
+  border-color: var(--bb-primary);
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+}
+.lvs-tick {
+  width: 1rem;
+  height: 1rem;
+}
+.lvs-rung {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.lvs-ladder li[data-state="ahead"] .lvs-rung {
+  color: var(--bb-muted-foreground);
+}
+.lvs-here {
+  margin-left: 0.5rem;
+  font-size: var(--text-scale-xs);
+  color: var(--bb-primary-ink);
+}
+.lvs-xp {
+  font-size: var(--text-scale-sm);
+  color: var(--bb-muted-foreground);
+}
+.lvs-prize {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0.625rem 0 0 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .lvs {
+    width: min(34rem, calc(100vw - 2rem));
+    margin: auto;
+    border-radius: 1.5rem;
+  }
+  .lvs-body {
+    padding-inline: 1.5rem;
+  }
+  .lvs-head {
+    margin-inline: -1.5rem;
+    padding-left: 1.5rem;
+  }
+  .lvs-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+html[data-motion="reduced"] .lvs,
+html[data-motion="reduced"] .lvs-bloom > span,
+html[data-motion="reduced"] .lvs-bar > span {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lvs,
+  .lvs-bloom > span,
+  .lvs-bar > span {
+    animation: none;
+    transition: none;
+  }
+}

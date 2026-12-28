@@ -26,6 +26,7 @@
 }
 .berry-origin[data-state="deprotonated"] .berry-badge {
   font-size: max(12px, calc(var(--berry-size, 96px) * 0.22));
+  font-family: var(--font-display);
   font-weight: 900;
 }
 /* The serene line: the two resting faces level their mouth. Every reaction

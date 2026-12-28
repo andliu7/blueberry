@@ -244,6 +244,7 @@ import {
   type StateShape,
 } from "./berryState";
 import type { BerryCostume } from "./berryCostume";
+import { hatFits, useWornHat, type BloomHat } from "./bloomHats";
 import { loadStateStyles } from "./berryStateStyles";
 import { BlueberryMark } from "./BlueberryMark";
 import { clamp01 } from "@/lib/helpers";
@@ -775,6 +776,8 @@ export interface BerryProps {
   readonly state?: BerryState;
   /** What it is wearing. Cosmetic; it never affects mood, behaviour or state. */
   readonly costume?: BerryCostume;
+  /** The hat to draw. Omit it for the one the student wears (bloomHats.ts); null for none. */
+  readonly hat?: BloomHat | null;
   /**
    * 0 to 1, the Charge meter. Only read when `state` is `charged`: it drives the
    * halo's thickness, and 0 renders it flat grey rather than removing it,
@@ -857,6 +860,7 @@ export function Berry({
   behaviourKey = 0,
   state = "neutral",
   costume,
+  hat,
   chargeLevel,
   chain = NO_CHAIN,
   working = false,
@@ -1825,6 +1829,9 @@ export function Berry({
 
   const look = resolveLook(impliedMood, lookAt);
 
+  const worn = useWornHat();
+  const shownHat = (!onBoot && hatFits(costume, state) ? (hat === undefined ? worn : hat) : null) ?? undefined;
+
   // The status the mood carries by itself. With motion reduced no loop is
   // running to notice it, so it is drawn here, once, when it changes.
   const baseStatus = statusForMood(impliedMood);
@@ -1852,7 +1859,7 @@ export function Berry({
     "--berry-darken": shape.darken,
   } as CSSProperties;
 
-  // The drawing, remembered between renders (round 10). It only depends on these six things, and
+  // The drawing, remembered between renders (round 10). It only depends on these seven things, and
   // a reaction changes none of them, so the render a reaction causes hands React the same drawing
   // back and none of its eighty-odd elements are compared again on the frame the reaction fires.
   const face = useMemo(
@@ -1861,6 +1868,7 @@ export function Berry({
         eyes
         mood={impliedMood}
         costume={costume}
+        hat={shownHat}
         goggles={working ? "down" : "up"}
         vivid
         face={onBoot ? "classic" : "reel"}
@@ -1869,7 +1877,7 @@ export function Berry({
         className="h-full w-full drop-shadow-md"
       />
     ),
-    [impliedMood, costume, working, onBoot, eyeSize, pursed],
+    [impliedMood, costume, shownHat, working, onBoot, eyeSize, pursed],
   );
 
   return (

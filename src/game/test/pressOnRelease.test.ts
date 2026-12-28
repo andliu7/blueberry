@@ -45,6 +45,7 @@ const GAME = join(dirname(fileURLToPath(import.meta.url)), "..");
  * need to cancel. A new entry here is a decision, not a fix.
  */
 const ALLOWED: Readonly<Record<string, number>> = {
+  "app/ui/Hud.tsx": 1, // only starts downloading the level sheet; it opens on click (28 Dec)
   "beats/sort/SortBeatView.tsx": 1, // drag to reorder
   "beats/Model3DView.tsx": 1, // drag to turn the 3-D model
   "sandbox/SandboxModel3D.tsx": 1, // drag to turn the sandbox's 3-D model (gauntlet 30 Nov)

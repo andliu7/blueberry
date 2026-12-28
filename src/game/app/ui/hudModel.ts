@@ -195,8 +195,8 @@ export interface ChargeReadout extends HudReadout {
  * The short XP bar at the top and Bloom's level badge beside it (owner, Wave 2
  * pick A3, 20 Oct).
  *
- * NOT A HudReadout: it is not a button and opens no sheet, so it carries no
- * eyebrow, headline or coach line. It is a reading of `economy.xp`'s stage
+ * NOT A HudReadout: it opens Bloom's level sheet (28 Dec), not a popup, so it
+ * carries no eyebrow, headline or coach line. It is a reading of `economy.xp`'s stage
  * fields and nothing else; the stage maths lives in the economy (rules.ts,
  * stageFor), never here.
  */
@@ -268,7 +268,7 @@ function xpReadout(snapshot: EconomySnapshot): XpReadout {
 }
 
 /**
- * The line over the XP bar: "65 XP to the next stage!".
+ * The line over the XP bar: "65 XP to level 5".
  *
  * NEVER "135 / 200" (owner, 20 Oct): a fraction is arithmetic for the student
  * to do, and the distance left is the one number that makes them want to play
@@ -281,21 +281,21 @@ function xpReadout(snapshot: EconomySnapshot): XpReadout {
  * accessible name keep saying the same thing. Until then it is always the
  * stage line.
  */
-function xpBarLabel(toNextStage: number): string {
-  return `${toNextStage} XP to the next stage`;
+export function xpBarLabel(toNextStage: number, stage: number): string {
+  return `${toNextStage} XP to level ${stage + 1}`;
 }
 
 function stageReadout(snapshot: EconomySnapshot): StageReadout {
   const { total, stage, stageStartXp, nextStageXp, toNextStage } = snapshot.xp;
   const span = nextStageXp - stageStartXp;
-  const barLabel = xpBarLabel(toNextStage);
+  const barLabel = xpBarLabel(toNextStage, stage);
   return {
     stage,
     badge: `Lv ${stage}`,
     fraction: span <= 0 ? 0 : clamp01((total - stageStartXp) / span),
     toNext: toNextStage,
     barLabel,
-    label: `Stage ${stage}. ${barLabel}`,
+    label: `Level ${stage}. ${barLabel}`,
     total,
   };
 }
