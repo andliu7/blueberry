@@ -7,6 +7,7 @@
  * against is_staff() before the screen says "nothing yet".
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { NO_SUCH_COLUMN } from "@/lib/feedback";
 import { classifyLoad, withTimeout, type LoadState } from "./activityModel";
 
 /** How many come back per press. */
@@ -22,6 +23,23 @@ export interface FeedbackRow {
   /** Written by anyone at all, signed in or not. Only ever drawn as plain text. */
   readonly comment: string;
   readonly page: string | null;
+  readonly stars?: number | null;
+  readonly may_quote?: boolean;
+}
+
+/** A row's stars, words and whether they may be shared, from the columns or, for older rows, from the front of the words. */
+export function readRating(row: FeedbackRow): { readonly stars: number | null; readonly mayShare: boolean; readonly comment: string } {
+  if (typeof row.stars === "number") return { stars: row.stars, mayShare: row.may_quote === true, comment: row.comment };
+  const front = /^\[([1-5]) of 5 stars(, may be shared)?\] ?/.exec(row.comment);
+  if (front === null) return { stars: null, mayShare: false, comment: row.comment };
+  return { stars: Number(front[1]), mayShare: front[2] !== undefined, comment: row.comment.slice(front[0].length) };
+}
+
+/** The average of the rows on screen that carry stars, to one decimal. Null when none do. */
+export function starAverage(rows: readonly FeedbackRow[]): { readonly average: number; readonly count: number } | null {
+  const stars = rows.map((r) => readRating(r).stars).filter((n): n is number => n !== null);
+  if (stars.length === 0) return null;
+  return { average: Math.round((stars.reduce((a, b) => a + b, 0) / stars.length) * 10) / 10, count: stars.length };
 }
 
 export type FeedbackLoad =
@@ -38,18 +56,19 @@ export async function loadFeedback(
   before: number | null = null,
 ): Promise<FeedbackLoad> {
   // One more than a page, only to learn whether there is a next one.
-  let query = supabase
-    .from("feedback")
-    .select("id,created_at,rating,comment,page")
-    .order("id", { ascending: false })
-    .limit(FEEDBACK_PAGE + 1);
-  if (filter !== "all") query = query.eq("rating", filter);
-  if (before !== null) query = query.lt("id", before);
-  const result = await withTimeout(query);
+  const ask = (columns: string) => {
+    let query = supabase.from("feedback").select(columns).order("id", { ascending: false }).limit(FEEDBACK_PAGE + 1);
+    if (filter !== "all") query = query.eq("rating", filter);
+    if (before !== null) query = query.lt("id", before);
+    return withTimeout(query);
+  };
+  let result = await ask("id,created_at,rating,comment,page,stars,may_quote");
+  // The table before 20261228120000_feedback_stars.sql has no star columns.
+  if (result !== "timeout" && result.error && NO_SUCH_COLUMN.has(result.error.code)) result = await ask("id,created_at,rating,comment,page");
   if (result === "timeout") return { state: "timeout" };
   const state = classifyLoad(result);
   if (state !== "ok") return { state };
-  const rows = (result.data ?? []) as FeedbackRow[];
+  const rows = (result.data ?? []) as unknown as FeedbackRow[];
   if (rows.length === 0 && before === null) {
     const staff = await withTimeout(supabase.rpc("is_staff"));
     if (staff === "timeout") return { state: "timeout" };

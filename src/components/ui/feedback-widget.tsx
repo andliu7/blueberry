@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check, ThumbsUp, ThumbsDown, X, Loader2 } from "lucide-react";
-import { FEEDBACK_MAX, type FeedbackEntry } from "@/lib/feedback";
+import { Check, Star, X, Loader2 } from "lucide-react";
+import { FEEDBACK_MAX, entryForStars, type FeedbackEntry } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 
+/** What each number of stars says, read out and shown under the row. */
+const STAR_WORDS = ["Not working for me", "Needs work", "It's okay", "Good", "Love it"] as const;
+
 /**
- * Feedback panel.
+ * Feedback panel: stars out of five, then the words (owner, 28 Dec 2026).
+ *
+ * The stars are real radio buttons, so the arrow keys and a screen reader work with
+ * nothing extra. The box that lets us show someone's words starts empty for every
+ * rating, low ones too: a quote is only ever used if they ticked it.
  *
  * Written against this app's own styling rather than shadcn's Button, Card and
  * Textarea. Those pull in @radix-ui/react-slot and class-variance-authority and
@@ -58,7 +65,8 @@ export const FeedbackWidget = ({
   onSubmit,
   onClose,
 }: FeedbackWidgetProps) => {
-  const [rating, setRating] = useState<"helpful" | "not-helpful" | null>(null);
+  const [stars, setStars] = useState<number | null>(null);
+  const [mayQuote, setMayQuote] = useState(false);
   const [comment, setComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [outcome, setOutcome] = useState<"sent" | "failed" | null>(null);
@@ -69,38 +77,21 @@ export const FeedbackWidget = ({
     if (outcome === "sent") doneRef.current?.focus();
   }, [outcome]);
 
-  const handleRatingClick = (selected: "helpful" | "not-helpful") => {
-    setRating((current) => (current === selected ? null : selected));
-  };
+  // Opened from a menu that has just closed, so the keyboard starts on the stars.
+  const firstStar = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    firstStar.current?.focus({ preventScroll: true });
+  }, []);
 
   const handleSubmit = async () => {
-    if (!rating || isSubmitting) return;
+    if (stars === null || isSubmitting) return;
     setIsSubmitting(true);
     setOutcome(null);
     // A failure keeps the rating and the words, so trying again is one press.
-    const arrived = await onSubmit({ rating, comment }).catch(() => false);
+    const arrived = await onSubmit(entryForStars(stars, comment, mayQuote && comment.trim() !== "")).catch(() => false);
     setOutcome(arrived ? "sent" : "failed");
     setIsSubmitting(false);
   };
-
-  const choice = (value: "helpful" | "not-helpful", icon: React.ReactNode, label: string) => (
-    <button
-      type="button"
-      onClick={() => handleRatingClick(value)}
-      disabled={isSubmitting}
-      aria-pressed={rating === value}
-      className={cn(
-        baseBtn,
-        "border",
-        rating === value
-          ? "bg-[#2742a5] text-white border-[#2742a5]"
-          : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-stone-800 dark:text-stone-200 dark:border-stone-700 dark:hover:bg-stone-700",
-      )}
-    >
-      {icon}
-      {label}
-    </button>
-  );
 
   return (
     <motion.div
@@ -111,11 +102,14 @@ export const FeedbackWidget = ({
       className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm"
       aria-live="polite"
       role="dialog"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onClose();
+      }}
       aria-label={title}
     >
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-2xl border border-slate-200 bg-white [font-family:var(--font-display)] shadow-2xl dark:border-stone-800 dark:bg-stone-900">
         <div className="flex flex-row items-center justify-between p-4">
-          <h3 className="text-base font-bold text-slate-900 dark:text-stone-100">{title}</h3>
+          <h3 className="text-lg font-extrabold text-slate-900 dark:text-stone-100">{title}</h3>
           <button
             type="button"
             onClick={onClose}
@@ -143,13 +137,34 @@ export const FeedbackWidget = ({
           </div>
         ) : (
         <div className="p-4 pt-0">
-          <div className="grid grid-cols-2 gap-2">
-            {choice("helpful", <ThumbsUp className="h-4 w-4" />, "Helpful")}
-            {choice("not-helpful", <ThumbsDown className="h-4 w-4" />, "Not helpful")}
-          </div>
+          <fieldset disabled={isSubmitting}>
+            <legend className="sr-only">Your rating, one to five stars</legend>
+            <div className="-ml-1.5 flex">
+              {STAR_WORDS.map((words, i) => {
+                const value = i + 1;
+                const lit = stars !== null && value <= stars;
+                return (
+                  <label key={words} className="cursor-pointer rounded-lg p-1.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#7992df]">
+                    <input
+                      ref={i === 0 ? firstStar : undefined}
+                      type="radio"
+                      name="feedback-stars"
+                      value={value}
+                      checked={stars === value}
+                      onChange={() => setStars(value)}
+                      className="sr-only"
+                      aria-label={`${value} of 5 stars, ${words}`}
+                    />
+                    <Star aria-hidden className={cn("h-9 w-9", lit ? "fill-amber-400 text-amber-600" : "text-slate-400 dark:text-stone-500")} />
+                  </label>
+                );
+              })}
+            </div>
+            <p className="mt-1 min-h-5 text-sm font-semibold text-slate-700 dark:text-stone-200">{stars === null ? "Tap a star" : STAR_WORDS[stars - 1]}</p>
+          </fieldset>
 
           <AnimatePresence>
-            {rating && (
+            {stars !== null && (
               <motion.div
                 key="textarea"
                 variants={textAreaVariants}
@@ -168,6 +183,10 @@ export const FeedbackWidget = ({
                   aria-label="Feedback comment"
                   className="mt-4 flex min-h-[80px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#7992df] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500"
                 />
+                <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-slate-700 dark:text-stone-200">
+                  <input type="checkbox" checked={mayQuote} onChange={(e) => setMayQuote(e.target.checked)} disabled={isSubmitting} className="h-5 w-5 accent-[#2742a5]" />
+                  You can share my words on the site, without my name
+                </label>
               </motion.div>
             )}
           </AnimatePresence>
@@ -190,10 +209,10 @@ export const FeedbackWidget = ({
             <button
               type="button"
               onClick={handleSubmit}
-              disabled={!rating || isSubmitting}
+              disabled={stars === null || isSubmitting}
               className={cn(
                 baseBtn,
-                "bg-yellow-400 text-yellow-900 hover:bg-yellow-500/90 dark:bg-yellow-500 dark:text-yellow-950 dark:hover:bg-yellow-500/90",
+                "bg-[#2742a5] text-white hover:bg-[#203789]",
               )}
             >
               {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : null}

@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { withTimeout } from "./activityModel";
-import { loadFeedback, pageLabel, type FeedbackFilter, type FeedbackLoad, type FeedbackRow } from "./feedbackModel";
+import { loadFeedback, pageLabel, readRating, starAverage, type FeedbackFilter, type FeedbackLoad, type FeedbackRow } from "./feedbackModel";
 import { SignInState, type PreviewLine } from "./honesty";
 import "./activity.css";
 import "./feedback.css";
@@ -20,7 +20,7 @@ import "./feedback.css";
 export type FeedbackNotice = FeedbackLoad["state"] | "loading" | "signed-out" | "no-supabase";
 
 const PREVIEW: readonly PreviewLine[] = [
-  { id: "rating", label: "Rating", detail: "Helpful or not helpful, with a filter for each" },
+  { id: "rating", label: "Rating", detail: "Stars out of five, with the average of what is shown" },
   { id: "comment", label: "Comment", detail: "What they wrote, word for word" },
   { id: "page", label: "Page", detail: "Where they were when they sent it, and when" },
 ];
@@ -86,24 +86,28 @@ export function FeedbackMessage({ notice, onRetry }: { readonly notice: Feedback
 export function FeedbackList({ rows }: { readonly rows: readonly FeedbackRow[] }) {
   return (
     <ul className="af-list">
-      {rows.map((row) => (
+      {rows.map((row) => {
+        const read = readRating(row);
+        return (
         <li key={row.id} className="af-item">
           <div className="af-meta">
             <span className={`aa-status ${row.rating === "helpful" ? "aa-status--cleared" : "aa-status--left"}`}>
-              {row.rating === "helpful" ? "Helpful" : "Not helpful"}
+              {read.stars === null ? (row.rating === "helpful" ? "Helpful" : "Not helpful") : `${read.stars} of 5 stars`}
             </span>
+            {read.mayShare ? <span className="aa-status">May be shared</span> : null}
             <time dateTime={row.created_at}>{dateLabel(row.created_at)}</time>
           </div>
-          {row.comment.trim() === "" ? (
+          {read.comment.trim() === "" ? (
             <p className="af-comment is-blank">No comment, only a rating.</p>
           ) : (
             <p className="af-comment" dir="auto">
-              {row.comment}
+              {read.comment}
             </p>
           )}
           <p className="af-page">{pageLabel(row.page)}</p>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }
@@ -163,6 +167,7 @@ export default function AdminFeedback() {
   };
 
   const signedOut = notice === "signed-out";
+  const stars = starAverage(rows);
   return (
     <section className="aa-page" aria-label="Feedback">
       <header className="ah-page-head">
@@ -187,6 +192,11 @@ export default function AdminFeedback() {
       )}
       <FeedbackMessage notice={notice} onRetry={() => void load(filter)} />
       {notice === "ok" && rows.length === 0 ? <p className="aa-note">{EMPTY[filter]}</p> : null}
+      {stars !== null ? (
+        <p className="aa-sub" data-star-average>
+          {stars.average} of 5 stars, from the {stars.count} rated {stars.count === 1 ? "message" : "messages"} shown here.
+        </p>
+      ) : null}
       {rows.length > 0 ? <FeedbackList rows={rows} /> : null}
       {more ? (
         <div className="af-foot">

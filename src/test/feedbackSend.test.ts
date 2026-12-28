@@ -7,7 +7,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const answers = vi.hoisted(() => ({
   client: true,
-  error: null as { message: string } | null,
+  error: null as { message: string; code?: string } | null,
+  /** True for the table before the star columns were added. */
+  noStars: false,
   throws: false,
   sheet: { ok: true },
   inserted: [] as Record<string, unknown>[],
@@ -22,7 +24,8 @@ vi.mock("@/lib/supabase", () => ({
       from: () => ({
         insert: (row: Record<string, unknown>) => {
           answers.inserted.push(row);
-          return { abortSignal: async () => ({ error: answers.error }) };
+          const missing = answers.noStars && "stars" in row ? { message: "no such column", code: "PGRST204" } : null;
+          return { abortSignal: async () => ({ error: missing ?? answers.error }) };
         },
       }),
     };
@@ -35,11 +38,11 @@ vi.mock("@/lib/appsScript", () => ({
   },
 }));
 
-const { FEEDBACK_MAX, feedbackPage, sendFeedback } = await import("@/lib/feedback");
+const { FEEDBACK_MAX, entryForStars, feedbackPage, sendFeedback } = await import("@/lib/feedback");
 
 const store = new Map<string, string>();
 beforeEach(() => {
-  Object.assign(answers, { client: true, error: null, throws: false, sheet: { ok: true }, inserted: [], posted: 0 });
+  Object.assign(answers, { client: true, error: null, noStars: false, throws: false, sheet: { ok: true }, inserted: [], posted: 0 });
   store.clear();
   vi.stubGlobal("localStorage", { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
   vi.stubGlobal("location", { hash: "#/d/subscriptions?checkout=done" });
@@ -93,6 +96,18 @@ describe("sendFeedback", () => {
     expect(await sendFeedback(entry)).toBe(true);
     answers.sheet = { ok: false };
     expect(await sendFeedback(entry)).toBe(false);
+  });
+
+  it("sends the stars, and only says a quote is allowed when they ticked it", async () => {
+    await sendFeedback(entryForStars(4, "Nice arrows", false));
+    expect(answers.inserted).toEqual([{ rating: "helpful", comment: "Nice arrows", page: "#/d/subscriptions", stars: 4, may_quote: false }]);
+    expect(entryForStars(2, "", false).rating).toBe("not-helpful");
+  });
+
+  it("keeps the stars with the words when the table has no column for them", async () => {
+    answers.noStars = true;
+    expect(await sendFeedback(entryForStars(5, "Love it", true))).toBe(true);
+    expect(answers.inserted[1]).toEqual({ rating: "helpful", comment: "[5 of 5 stars, may be shared] Love it", page: "#/d/subscriptions" });
   });
 
   it("never sends more than the table accepts", async () => {

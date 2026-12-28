@@ -18,12 +18,15 @@
  * WHY A <dialog>: Escape, the top layer and inert from the platform, the same
  * call ToolRail.tsx, CourseChip.tsx and the reagent sheet make.
  */
-import { useEffect, useRef, type KeyboardEvent, type RefObject, type TouchEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type RefObject, type TouchEvent } from "react";
 
 import { MENU_GROUP_LABELS, MENU_GROUP_ORDER, menuCurrent, menuItems, type MenuItem } from "../menu";
 import type { Route, ToolId } from "../routes";
 import { TabIcon, type IconId } from "./TabIcon";
 import "./sideMenu.css";
+
+/** The rating panel, fetched on the first press: it is not needed to draw the menu. */
+const FeedbackPanel = lazy(() => import("@/components/FeedbackPanel"));
 
 /** A swipe this far to the right, mostly sideways, closes the panel. */
 export const SWIPE_CLOSE_PX = 56;
@@ -80,6 +83,8 @@ function RowMark({ item }: { readonly item: MenuItem }) {
       ? "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"
       : item.id === "glossary"
         ? "M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3zM5 16.5a3 3 0 0 1 3-3h10.5"
+        : item.id === "feedback"
+          ? "M12 3.6l2.6 5.3l5.8.8l-4.2 4.1l1 5.8l-5.2-2.7l-5.2 2.7l1-5.8l-4.2-4.1l5.8-.8z"
         : item.id === "mistakes"
           ? "M12 3.5l9 16H3zM12 10v4.5M12 17.2v.3"
           : item.id === "naming"
@@ -119,6 +124,7 @@ export function SideMenu({
   const ref = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const [rating, setRating] = useState(false);
   const items = menuItems({ staff, assessment, rail });
   const current = menuCurrent(route);
   const search = items.find((item) => item.action === "search");
@@ -197,6 +203,7 @@ export function SideMenu({
             onClick={() => {
               onClose();
               if (item.tool !== undefined) onTool(item.tool);
+              if (item.action === "feedback") setRating(true);
             }}
           >
             {body}
@@ -207,6 +214,7 @@ export function SideMenu({
   };
 
   return (
+    <>
     <dialog
       ref={ref}
       id="side-menu"
@@ -254,7 +262,7 @@ export function SideMenu({
           </button>
         ) : null}
         {MENU_GROUP_ORDER.map((group) => {
-          const rows = items.filter((item) => item.group === group && item.action === undefined);
+          const rows = items.filter((item) => item.group === group && item.action !== "search");
           if (rows.length === 0) return null;
           return (
             <section key={group} className="side-menu__group" aria-label={MENU_GROUP_LABELS[group]}>
@@ -265,5 +273,16 @@ export function SideMenu({
         })}
       </div>
     </dialog>
+    {rating ? (
+      <Suspense fallback={null}>
+        <FeedbackPanel
+          onClose={() => {
+            setRating(false);
+            returnFocusTo.current?.focus();
+          }}
+        />
+      </Suspense>
+    ) : null}
+    </>
   );
 }

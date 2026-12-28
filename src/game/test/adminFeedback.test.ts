@@ -6,7 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FeedbackList, FeedbackMessage } from "../admin/AdminFeedback";
-import { FEEDBACK_PAGE, loadFeedback, pageLabel, type FeedbackRow } from "../admin/feedbackModel";
+import { FEEDBACK_PAGE, loadFeedback, pageLabel, readRating, starAverage, type FeedbackRow } from "../admin/feedbackModel";
 
 const row = (id: number, extra: Partial<FeedbackRow> = {}): FeedbackRow => ({
   id,
@@ -40,7 +40,7 @@ describe("loadFeedback", () => {
     const got = await loadFeedback(supabase, "all");
     expect(got).toEqual({ state: "ok", rows: rows.slice(0, FEEDBACK_PAGE), more: true });
     expect(calls).toEqual([
-      ["select", "id,created_at,rating,comment,page"],
+      ["select", "id,created_at,rating,comment,page,stars,may_quote"],
       ["order", "id", { ascending: false }],
       ["limit", FEEDBACK_PAGE + 1],
     ]);
@@ -60,6 +60,20 @@ describe("loadFeedback", () => {
 
   it("reports a failed read", async () => {
     expect(await loadFeedback(client({ error: { code: "X" }, status: 500 }).supabase, "all")).toEqual({ state: "error" });
+  });
+});
+
+describe("stars", () => {
+  it("reads them from the column, or from the front of the words", () => {
+    expect(readRating(row(1, { stars: 4, may_quote: true }))).toEqual({ stars: 4, mayShare: true, comment: "Good" });
+    expect(readRating(row(1, { comment: "[5 of 5 stars, may be shared] Love it" }))).toEqual({ stars: 5, mayShare: true, comment: "Love it" });
+    expect(readRating(row(1, { comment: "[2 of 5 stars]" }))).toEqual({ stars: 2, mayShare: false, comment: "" });
+    expect(readRating(row(1)).stars).toBeNull();
+  });
+
+  it("averages only the rows that carry stars", () => {
+    expect(starAverage([row(1), row(2, { stars: 5 }), row(3, { stars: 4 }), row(4, { stars: 4 })])).toEqual({ average: 4.3, count: 3 });
+    expect(starAverage([row(1)])).toBeNull();
   });
 });
 

@@ -97,7 +97,7 @@ describe("the bottom bar", () => {
       const flaggedOff = tab.placement === "flagged" && !inMenu && tab.id !== "messages";
       expect(lit !== null || inMenu || flaggedOff, tab.id).toBe(true);
     }
-    for (const id of ["me", "settings", "shop", "challenges", "glossary", "spectra", "periodic", "admin", "search-reagents"]) {
+    for (const id of ["me", "settings", "shop", "challenges", "glossary", "spectra", "periodic", "admin", "feedback", "search-reagents"]) {
       expect(menu.some((item) => item.id === id), id).toBe(true);
     }
   });

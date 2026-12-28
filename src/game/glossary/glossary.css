@@ -54,13 +54,6 @@
     background: var(--bb-muted);
   }
 }
-.gl-bar__title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-family: var(--font-display);
-  font-weight: 900;
-}
-
 /* ---------------------------------------------------------------- tools */
 
 .gl-main {
@@ -68,25 +61,25 @@
   margin: 0 auto;
   padding: 1rem 1rem 4rem;
 }
-.gl-tools {
-  display: grid;
+/* The page's name and the way to the naming rules scroll away; the search does not. */
+.gl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
-.gl-search {
-  display: grid;
-  gap: 0.25rem;
-}
-.gl-search__label,
-.gl-family span {
-  font-size: 0.875rem;
+.gl-head__title {
+  margin: 0;
+  font-size: 1.75rem;
   font-family: var(--font-display);
-  font-weight: 800;
-  color: var(--bb-foreground);
+  font-weight: 900;
 }
-.gl-search input,
-.gl-family select {
+.gl-search,
+.gl-pick select {
   min-height: 48px;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 0 0.875rem;
   border: 2px solid var(--bb-border);
@@ -95,9 +88,107 @@
   color: var(--bb-card-foreground);
   font: 600 1rem var(--font-sans);
 }
-.gl-family {
+.gl-search {
+  flex: 1;
+}
+.gl-sort-key {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 0.875rem;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  font: 800 0.9375rem var(--font-display);
+  cursor: pointer;
+}
+.gl-sort-key[aria-expanded="true"] {
+  border-color: var(--bb-primary);
+  background: var(--bb-muted);
+  color: var(--bb-foreground);
+}
+.gl-sort-key svg {
+  width: 22px;
+  height: 22px;
+}
+.gl-sort-key__count {
+  display: grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  font: 800 0.8125rem var(--font-display);
+}
+@media (max-width: 26rem) {
+  .gl-sort-key__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* Drops from the bar over the list, so it opens wherever the reader has scrolled to. */
+.gl-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  box-sizing: border-box;
+  max-width: 44rem;
+  max-height: calc(100dvh - 6rem);
+  margin: 0 auto;
+  padding: 0.5rem 1rem 1rem;
+  overflow-y: auto;
+}
+.gl-pick {
   display: grid;
   gap: 0.25rem;
+}
+.gl-pick span {
+  font-size: 0.875rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.gl-pick select {
+  text-transform: none;
+}
+.gl-on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.gl-on__item,
+.gl-on__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--bb-muted);
+  color: var(--bb-foreground);
+  font: 700 0.9375rem var(--font-display);
+  cursor: pointer;
+}
+.gl-on__item svg {
+  width: 14px;
+  height: 14px;
+}
+.gl-on__clear {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .gl-chips {
   display: flex;
@@ -127,8 +218,11 @@
 }
 .gl-back:focus-visible,
 .gl-chip:focus-visible,
-.gl-search input:focus-visible,
-.gl-family select:focus-visible {
+.gl-search:focus-visible,
+.gl-sort-key:focus-visible,
+.gl-on__item:focus-visible,
+.gl-on__clear:focus-visible,
+.gl-pick select:focus-visible {
   outline: 3px solid var(--bb-ring);
   outline-offset: 2px;
 }

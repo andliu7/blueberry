@@ -392,7 +392,15 @@ export interface GlossaryFilter {
   readonly section: GlossarySection | "all";
   /** Only applies to reactions and names; null shows every family. */
   readonly family: FamilyId | null;
+  /** With a family picked: reactions that start from it, that make it, or both ways. */
+  readonly way?: FamilyWay;
+  /** Reactions taught in the lessons, or lines from the reagent reference. */
+  readonly source?: ReactionEntry["source"] | null;
+  /** One kind of shorthand: a solvent, an oxidant and so on. */
+  readonly reagentKind?: string | null;
 }
+
+export type FamilyWay = "either" | "from" | "to";
 
 /**
  * What the page shows. Every word of the query must appear somewhere in an
@@ -406,9 +414,86 @@ export function filterEntries(entries: readonly GlossaryEntry[], filter: Glossar
     if (filter.section !== "all" && entry.section !== filter.section) return false;
     if (filter.family !== null) {
       const into = entry.kind === "reaction" ? entry.into : [];
-      if (!entry.families.includes(filter.family) && !into.includes(filter.family)) return false;
+      const way = filter.way ?? "either";
+      const starts = entry.families.includes(filter.family);
+      const makes = into.includes(filter.family);
+      // "Starts from" and "makes" are questions about a reaction, so names drop out.
+      if (way !== "either" && entry.kind !== "reaction") return false;
+      if (way === "from" ? !starts : way === "to" ? !makes : !starts && !makes) return false;
     }
+    if (filter.source != null && (entry.kind !== "reaction" || entry.source !== filter.source)) return false;
+    if (filter.reagentKind != null && (entry.kind !== "shorthand" || entry.shorthand.kind !== filter.reagentKind)) return false;
     return words.every((word) => entry.search.includes(word));
+  });
+}
+
+/** Every kind of shorthand there is, A to Z, for the picker. */
+export function reagentKinds(entries: readonly GlossaryEntry[]): readonly string[] {
+  return [...new Set(entries.flatMap((entry) => (entry.kind === "shorthand" ? [entry.shorthand.kind] : [])))].sort((a, b) => a.localeCompare(b));
+}
+
+/* ------------------------------------------------------------------ */
+/* Sorting (owner, 28 Dec 2026)                                          */
+/* ------------------------------------------------------------------ */
+
+/** "kind" keeps the page's own sections; every other order is one plain list. */
+export type GlossarySort = "kind" | "match" | "az" | "za" | "acid" | "weak";
+
+export const SORT_LABELS: Readonly<Record<GlossarySort, string>> = {
+  kind: "Grouped by kind",
+  match: "Best match",
+  az: "A to Z",
+  za: "Z to A",
+  acid: "Strongest acid first",
+  weak: "Weakest acid first",
+};
+
+/** The heading on an entry's card. */
+export function entryTitle(entry: GlossaryEntry): string {
+  switch (entry.kind) {
+    case "shorthand":
+      return entry.shorthand.short;
+    case "compound":
+      return entry.compound.name;
+    case "pka":
+      return entry.rung.label;
+    case "personal":
+      return entry.definition.term;
+    default:
+      return entry.title;
+  }
+}
+
+/** 1,3-butadiene files under B, the way an index does it: leading numbers and marks are ignored. */
+function indexWord(entry: GlossaryEntry): string {
+  const title = entryTitle(entry).toLowerCase();
+  const bare = title.replace(/^[^a-z]+/, "");
+  return bare === "" ? title : bare;
+}
+
+/** How well a title answers the search: the whole title, its start, the start of a word, inside a word, or only the text below it. */
+function matchRank(entry: GlossaryEntry, query: string): number {
+  const title = entryTitle(entry).toLowerCase();
+  if (title === query) return 0;
+  if (title.startsWith(query)) return 1;
+  const at = title.indexOf(query);
+  if (at === -1) return 4;
+  return /[a-z0-9]/.test(title[at - 1]!) ? 3 : 2;
+}
+
+/** The entries in the order asked for. Ties keep the page's own order, and an acid order puts anything without a pKa last. */
+export function sortEntries(entries: readonly GlossaryEntry[], sort: GlossarySort, query = ""): readonly GlossaryEntry[] {
+  const wanted = query.trim().toLowerCase();
+  if (sort === "kind" || (sort === "match" && wanted === "")) return entries;
+  if (sort === "match") return [...entries].sort((a, b) => matchRank(a, wanted) - matchRank(b, wanted));
+  if (sort === "az" || sort === "za") {
+    const way = sort === "az" ? 1 : -1;
+    return [...entries].sort((a, b) => way * indexWord(a).localeCompare(indexWord(b), "en", { numeric: true }));
+  }
+  const way = sort === "acid" ? 1 : -1;
+  return [...entries].sort((a, b) => {
+    if (a.kind !== "pka" || b.kind !== "pka") return Number(b.kind === "pka") - Number(a.kind === "pka");
+    return way * (a.rung.value - b.rung.value);
   });
 }
 

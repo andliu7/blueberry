@@ -26,7 +26,7 @@ import { hrefForGlossary, parseHash } from "../app/routes";
 import { DEFAULT_PKA_SETTINGS, TEXTBOOK_PRESET_ID } from "../settings/pka";
 import GlossaryPage from "../glossary/GlossaryPage";
 import { GLOSSARY_DATA } from "../glossary/glossary.generated";
-import { FAMILY_OF_CLASS, filterEntries, glossaryEntries, type GlossaryEntry } from "../glossary/glossaryModel";
+import { FAMILY_OF_CLASS, entryTitle, filterEntries, glossaryEntries, reagentKinds, sortEntries, type GlossaryEntry } from "../glossary/glossaryModel";
 import type { FamilyId } from "../glossary/types";
 
 const ROOT = resolve(__dirname, "../../..");
@@ -176,6 +176,54 @@ describe("glossary search and filters", () => {
 
   it("filters by section", () => {
     expect(find("", "shorthands").every((entry) => entry.kind === "shorthand")).toBe(true);
+  });
+});
+
+describe("glossary sorting and the finer filters (owner, 28 Dec)", () => {
+  const base = { query: "", section: "all", family: null } as const;
+
+  it("puts the closest title first, and changes nothing with no search", () => {
+    expect(sortEntries(find("acetone"), "match", "Acetone ").map(entryTitle)[0]?.toLowerCase()).toBe("acetone");
+    expect(sortEntries(ENTRIES, "match", " ")).toBe(ENTRIES);
+  });
+
+  it("files a name under its first letter, not its number, and loses nothing", () => {
+    const az = sortEntries(ENTRIES, "az").map(entryTitle);
+    expect(az).toHaveLength(ENTRIES.length);
+    const letters = az.map((t) => t.toLowerCase().replace(/^[^a-z]+/, "").charAt(0)).filter((l) => l !== "");
+    expect(letters).toEqual([...letters].sort());
+    expect(sortEntries(ENTRIES, "za").map(entryTitle)[0]).not.toBe(az[0]);
+  });
+
+  it("orders acids both ways", () => {
+    const values = (sort: "acid" | "weak") => sortEntries(find("", "pka"), sort).map((e) => (e.kind === "pka" ? e.rung.value : NaN));
+    expect(values("acid")).toEqual([...values("acid")].sort((a, b) => a - b));
+    expect(values("weak")).toEqual([...values("weak")].sort((a, b) => b - a));
+  });
+
+  it("splits a group's reactions into the ones that start from it and the ones that make it", () => {
+    const from = filterEntries(ENTRIES, { ...base, family: "alkenes", way: "from" });
+    const to = filterEntries(ENTRIES, { ...base, family: "alkenes", way: "to" });
+    expect(from.length).toBeGreaterThan(0);
+    expect(to.length).toBeGreaterThan(0);
+    for (const e of from) expect(e.kind === "reaction" && e.families.includes("alkenes")).toBe(true);
+    for (const e of to) expect(e.kind === "reaction" && e.into.includes("alkenes")).toBe(true);
+  });
+
+  it("shows one kind of shorthand, or one source of reactions", () => {
+    expect(reagentKinds(ENTRIES)).toContain("solvent");
+    const solvents = filterEntries(ENTRIES, { ...base, reagentKind: "solvent" });
+    expect(solvents.some((e) => entryTitle(e) === "THF")).toBe(true);
+    expect(solvents.every((e) => e.kind === "shorthand" && e.shorthand.kind === "solvent")).toBe(true);
+    expect(filterEntries(ENTRIES, { ...base, source: "curriculum" })).toHaveLength(CURRICULUM_REACTIONS.length);
+  });
+
+  it("keeps the search on screen while the list scrolls", () => {
+    const css = readFileSync(resolve(ROOT, "src/game/glossary/glossary.css"), "utf8");
+    expect(css).toMatch(/\.gl-bar \{[^}]*position: sticky/);
+    const html = renderToStaticMarkup(createElement(GlossaryPage, { entry: null, reducedMotion: true }));
+    expect(html.indexOf('type="search"')).toBeGreaterThan(html.indexOf('class="gl-bar"'));
+    expect(html.indexOf('type="search"')).toBeLessThan(html.indexOf("<main"));
   });
 });
 

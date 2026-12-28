@@ -13,7 +13,7 @@
  *   tool    opens that header tool as a sheet over the current screen
  *           (app/ui/ToolRail.tsx), which is how the tools always opened
  *   action  "search": the reagent search sheet, the same one a pull down
- *           opens on a phone
+ *           opens on a phone; "feedback": the star rating panel (28 Dec)
  */
 import { isFlagOn } from "./flags";
 import {
@@ -53,6 +53,7 @@ export type MenuItemId =
   | "spectra"
   | "search"
   | "naming"
+  | "feedback"
   | "admin";
 
 export interface MenuItem {
@@ -61,7 +62,7 @@ export interface MenuItem {
   readonly group: MenuGroup;
   readonly href?: string;
   readonly tool?: ToolId;
-  readonly action?: "search";
+  readonly action?: "search" | "feedback";
 }
 
 export interface MenuContext {
@@ -90,6 +91,7 @@ export function menuItems({ staff, assessment = false, rail = false }: MenuConte
     { id: "messages", label: "Messages", group: "you", href: hrefForTab("messages") },
     ...(isFlagOn("leaderboards") ? [{ id: "leaderboards" as const, label: "Leaderboards", group: "you" as const, href: hrefForTab("leaderboards") }] : []),
     ...(isFlagOn("chat") ? [{ id: "chat" as const, label: "Ask Blueberry", group: "you" as const, href: hrefForTab("chat") }] : []),
+    { id: "feedback", label: "Rate Blueberry", group: "you", action: "feedback" },
     // Train leads the Study group: since 15 Dec the menu is its only home (it left the rail and the Path column).
     { id: "train", label: "Train", group: "study", href: hrefForTab("pathway", "train") },
     { id: "challenges", label: "Challenges", group: "study", href: hrefForTab("pathway", "challenges") },
