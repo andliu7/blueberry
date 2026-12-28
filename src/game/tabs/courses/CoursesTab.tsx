@@ -27,6 +27,7 @@ import { hrefForTab } from "../../app/routes";
 import { COURSE_COMING, closedCourseTag, isCourseOpen } from "../../app/courses";
 import { navigate } from "../../app/useHashRoute";
 import { useProgress } from "../../app/hooks";
+import { O1_DRAFT, o1Allowed, setO1Open } from "../../orgo1/gate";
 import { LessonPlayer } from "../../lesson/LessonPlayer";
 // Re-exported so existing importers keep their path while the data itself
 // lives outside this lazy chunk. See courseCopy.ts for why.
@@ -151,6 +152,20 @@ function CourseList() {
         );
       })}
 
+      {/* The Orgo I draft, on a dev server only (orgo1/gate.ts). A phone has no course chip, so this page is its way in. */}
+      {O1_DRAFT !== null && o1Allowed() ? (
+        <a
+          href={hrefForTab("pathway")}
+          onClick={() => setO1Open(true)}
+          className="press flex items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[color:var(--bb-primary-ink)] bg-bb-card px-4 py-3"
+        >
+          <span className="flex flex-col">
+            <span className="bb-title-face text-scale-base font-semibold text-bb-foreground">{O1_DRAFT.name}</span>
+            <span className="text-scale-xs text-bb-muted-foreground">{O1_DRAFT.note}</span>
+          </span>
+          <span className="text-scale-sm font-semibold text-bb-foreground">Open</span>
+        </a>
+      ) : null}
       <section className="flex flex-col gap-2">
         <h2 className="text-scale-xs font-bold uppercase tracking-wide text-bb-muted-foreground">Being written</h2>
         {closed.map((course) => (
