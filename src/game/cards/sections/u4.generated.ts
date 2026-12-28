@@ -31,7 +31,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-snar:idea:u4-snar-meet",
     "lesson": "u4-snar",
     "kind": "idea",
-    "front": "SNAr swaps the halogen for the nucleophile ____. Nitro groups ortho and para to it make that possible, because they hold the negative charge while the nucleophile adds.",
+    "front": "SNAr swaps the halogen for the nucleophile ____. Nitro groups ortho and para to it hold the negative charge while the nucleophile adds.",
     "back": "at the same carbon",
     "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible, because they hold the negative charge while the nucleophile adds."
   },
@@ -423,7 +423,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-dow:idea:u4-dow-meet",
     "lesson": "u4-dow",
     "kind": "idea",
-    "front": "Hot NaOH turns chlorobenzene into ____ in the Dow process, once acid works it up. There is no acceptor for SNAr, so it goes through benzyne. Amide pulls the ring H at -33 °C; hydroxide only manages it at 340 °C under pressure.",
+    "front": "Hot NaOH turns chlorobenzene into ____ once acid works it up. With no acceptor for SNAr it goes through benzyne, and pulling the ring H takes 340 °C.",
     "back": "phenol",
     "why": "The 340 °C and the pressure are what let hydroxide pull the ring H, a job amide does at -33 °C."
   },

@@ -25,6 +25,7 @@
  * width row under the cards.
  */
 import { mcqOptionTiles, mcqVisualFor, type NamedFigure } from "./mcqFigures";
+import { draftFigures } from "./draftFigures";
 import { WHY_PAIRED, WHY_RULE, sayWhyTarget } from "../sayWhy";
 import { inkBox, sharedFitBoxes, type FigureBox } from "../../onboarding/figures";
 
@@ -228,7 +229,7 @@ export function mcqOptionCards(beatId: string, optionIds: readonly string[]): Op
   // A say-why step's rule version asks for a reason, so its answers stay words; its paired version is a real question.
   if (beatId.startsWith(WHY_RULE)) return null;
   const id = beatId.startsWith(WHY_PAIRED) ? sayWhyTarget(beatId) : beatId;
-  const sources = MOLECULE_CARDS[id];
+  const sources: Readonly<Record<string, CardSource>> | undefined = MOLECULE_CARDS[id] ?? draftFigures().cards[id];
   if (sources === undefined) return null;
   const cards: Record<string, NamedFigure> = {};
   for (const [optionId, source] of Object.entries(sources)) {

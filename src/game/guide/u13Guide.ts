@@ -432,7 +432,7 @@ const STAGES: readonly GuideStage[] = [
 export const U13_GUIDE: UnitGuide = {
   unitId: "u13",
   intro:
-    "Carbohydrates: reading Fischer and Haworth drawings, the ring as a hemiacetal, then what each reagent does to the chain. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about sugars: how to read their Fischer and Haworth drawings, and why the ring is a hemiacetal. Then it covers what each reagent does to the chain.",
   stages: STAGES,
   examples: U13_GUIDE_EXAMPLES,
   placeholder: true,

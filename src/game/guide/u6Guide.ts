@@ -31,7 +31,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u6-dou",
         ideas: [
           {
-            text: "Since closing a ring or adding a pi bond costs the molecule two H, each one counts as one degree of unsaturation. Benzene has a ring and three C=C, four in all.",
+            text: "Closing a ring or adding a pi bond costs the molecule two H, so each is one degree of unsaturation. Benzene has a ring and three C=C, so four.",
             mark: "one degree of unsaturation",
             source: "u6-dou-meet-ring",
             quote: "Each ring and each pi bond is one degree of unsaturation, because each one costs the molecule two H. Benzene has one ring and three C=C, so four.",
@@ -67,7 +67,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u6-ir",
         ideas: [
           {
-            text: "A bond's stiffness and the masses of its two atoms set where it absorbs, which gives each kind of bond its own range. Stiffer and lighter means higher. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O.",
+            text: "Each kind of bond absorbs in its own range, and stiffer bonds and lighter atoms absorb higher. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O.",
             mark: "1670 to 1780 cm⁻¹",
             source: "u6-ir-meet",
             quote: "Each kind of bond has its own range because its stiffness and the masses of its atoms set where it absorbs. Stiffer bonds and lighter atoms absorb higher. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O.",
@@ -179,7 +179,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u6-hnmr",
         ideas: [
           {
-            text: "H in the same surroundings give one signal. To test two groups, look for a mirror or a rotation that swaps them. If nothing swaps them, then their surroundings differ and each gets a signal of its own.",
+            text: "H in the same surroundings give one signal. If no mirror or rotation swaps two groups, their surroundings differ and each gets a signal of its own.",
             mark: "one signal",
             source: "u6-hnmr-meet-count",
             quote: "Each set of equivalent H gives one signal. Look for a mirror or a rotation that swaps two groups; if none does, their surroundings differ, so they give separate signals.",
@@ -340,7 +340,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u6-solve",
         ideas: [
           {
-            text: "Start from the formula. Work out the degrees of unsaturation, scan the spectra for groups, turn signals into pieces, check them against the formula, join them by splitting, and use shift last.",
+            text: "Start from the formula and its degrees of unsaturation. Find the groups, turn signals into pieces, join them by splitting, and use shift last.",
             mark: "Start from the formula",
             source: "u6-solve-first",
             quote: "Start from the formula.",
@@ -545,7 +545,7 @@ const STAGES: readonly GuideStage[] = [
 export const U6_GUIDE: UnitGuide = {
   unitId: "u6",
   intro:
-    "Reading a structure off its data: degrees of unsaturation from the formula, the IR bands, and ¹³C NMR with DEPT; then the ¹H spectrum, its counts, splitting and shift; and last the whole structure problem from formula and spectra. Mass spectrometry, 2D NMR, UV and topicity are side quests. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about reading a structure off its data. You count degrees of unsaturation from the formula, read the IR, ¹³C and ¹H spectra, then put the pieces together into one molecule.",
   stages: STAGES,
   examples: U6_GUIDE_EXAMPLES,
   placeholder: true,

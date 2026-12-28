@@ -98,8 +98,8 @@ const STAGES: readonly GuideStage[] = [
         node: "u7-grignard",
         ideas: [
           {
-            text: "A Grignard adds one carbon group to whatever the carbonyl carbon already holds, so methanal ends as a primary alcohol, another aldehyde as a secondary one, a ketone as a tertiary one, and CO₂ as a carboxylic acid.",
-            mark: "a ketone as a tertiary one",
+            text: "A Grignard adds one carbon group to the carbonyl carbon. Methanal gives a primary alcohol, other aldehydes a secondary one, a ketone a tertiary one, and CO₂ a carboxylic acid.",
+            mark: "a ketone a tertiary one",
             source: "u7-grg-match",
             quote: "Count the groups already on the carbonyl carbon, because the Grignard adds one more. Methanal gives a primary alcohol, any other aldehyde a secondary one, a ketone a tertiary one and CO₂ a carboxylic acid.",
           },
@@ -671,7 +671,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u7-bv",
         ideas: [
           {
-            text: "In a Baeyer-Villiger the new O goes next to whichever group migrates better. H moves best and methyl worst. In between, a tertiary group beats secondary and aryl, which beat primary.",
+            text: "In a Baeyer-Villiger the new O goes next to whichever group migrates better. The order runs H, 3°, 2° and aryl, 1°, then methyl.",
             mark: "whichever group migrates better",
             source: "u7-bv-tbu",
             quote: "In a Baeyer-Villiger the new O goes next to whichever group migrates better, and the order runs H, 3°, 2° and aryl, 1°, then methyl.",
@@ -754,7 +754,7 @@ const STAGES: readonly GuideStage[] = [
 export const U7_GUIDE: UnitGuide = {
   unitId: "u7",
   intro:
-    "What a nucleophile does to an aldehyde or ketone C=O, and everything built on it: acetals, imines and enamines, Grignards and hydrides, and the reactions that turn C=O into C=C or CH₂. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about what a nucleophile does to an aldehyde or ketone C=O. Acetals, imines, enamines, Grignards, hydrides and the Wittig all start with that one attack.",
   // 5 Dec 2026 (orgo2-dec04, piece units-6-7): the aldehyde and ketone reaction wheel (cards/wheel) sums up this unit.
   also: { href: hrefForWheel("aldehydes-ketones"), label: "See every reaction on the aldehyde and ketone wheel" },
   stages: STAGES,

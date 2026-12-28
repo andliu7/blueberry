@@ -58,6 +58,7 @@
 
 import type { Figure, FigureBond, FigureLabel } from "../../onboarding/figures";
 import type { DrawnSpectra, WorkedStep } from "./spectraPlot";
+import { draftFigures } from "./draftFigures";
 import {
   KEKULE,
   benzene,
@@ -111,7 +112,10 @@ export interface AtomTarget {
   /** Where the atom is drawn, in the figure's own units (the same space as its bonds and labels). */
   readonly x: number;
   readonly y: number;
-  readonly element: "C" | "O";
+  /** The atom's symbol. Only C and O have their own marker looks (atomPick.css). */
+  readonly element: string;
+  /** What to call the atom when a carbon number is not the way to name it, for example "The N". */
+  readonly name?: string;
   /**
    * A carbon's own number in the chain, or for an O the number of the carbon
    * its OH hangs on. Absent for the O inside a ring, which has no number.
@@ -763,7 +767,7 @@ export function mcqVisualFor(beatId: string): McqVisual | null {
   // Unit 1's draft pools carry their own drawings (content/u1), keyed by
   // their own beat ids; the keys below stay this table's, which the suite
   // holds to MCQ_BEATS. test/u1Pools.test.ts holds the pool tables.
-  return VISUALS[beatId] ?? U1_VISUALS[beatId] ?? U2_VISUALS[beatId] ?? U2T_VISUALS[beatId] ?? U3_VISUALS[beatId] ?? U4_VISUALS[beatId] ?? U5_VISUALS[beatId] ?? U6_VISUALS[beatId] ?? U7_VISUALS[beatId] ?? U8_VISUALS[beatId] ?? U9_VISUALS[beatId] ?? U10_VISUALS[beatId] ?? U13_VISUALS[beatId] ?? U12_VISUALS[beatId] ?? U0_VISUALS[beatId] ?? null;
+  return VISUALS[beatId] ?? U1_VISUALS[beatId] ?? U2_VISUALS[beatId] ?? U2T_VISUALS[beatId] ?? U3_VISUALS[beatId] ?? U4_VISUALS[beatId] ?? U5_VISUALS[beatId] ?? U6_VISUALS[beatId] ?? U7_VISUALS[beatId] ?? U8_VISUALS[beatId] ?? U9_VISUALS[beatId] ?? U10_VISUALS[beatId] ?? U13_VISUALS[beatId] ?? U12_VISUALS[beatId] ?? U0_VISUALS[beatId] ?? draftFigures().visuals[beatId] ?? null;
 }
 
 /** Every beat id the table draws, for the suite. */
@@ -911,7 +915,7 @@ export function mcqOptionTiles(
   // A paired say-why step is a real question, so its tiles draw; a rule step's options are rules, never tiles.
   if (beatId.startsWith(WHY_RULE)) return null;
   if (beatId.startsWith(WHY_PAIRED)) return mcqOptionTiles(sayWhyTarget(beatId), optionIds);
-  const table = OPTION_FIGURES[beatId] ?? U1_OPTION_TILES[beatId] ?? U2_OPTION_TILES[beatId] ?? U2T_OPTION_TILES[beatId] ?? U3_OPTION_TILES[beatId] ?? U4_OPTION_TILES[beatId] ?? U5_OPTION_TILES[beatId] ?? U6_OPTION_TILES[beatId] ?? U7_OPTION_TILES[beatId] ?? U8_OPTION_TILES[beatId] ?? U9_OPTION_TILES[beatId] ?? U10_OPTION_TILES[beatId] ?? U13_OPTION_TILES[beatId] ?? U12_OPTION_TILES[beatId] ?? U0_OPTION_TILES[beatId];
+  const table = OPTION_FIGURES[beatId] ?? U1_OPTION_TILES[beatId] ?? U2_OPTION_TILES[beatId] ?? U2T_OPTION_TILES[beatId] ?? U3_OPTION_TILES[beatId] ?? U4_OPTION_TILES[beatId] ?? U5_OPTION_TILES[beatId] ?? U6_OPTION_TILES[beatId] ?? U7_OPTION_TILES[beatId] ?? U8_OPTION_TILES[beatId] ?? U9_OPTION_TILES[beatId] ?? U10_OPTION_TILES[beatId] ?? U13_OPTION_TILES[beatId] ?? U12_OPTION_TILES[beatId] ?? U0_OPTION_TILES[beatId] ?? draftFigures().tiles[beatId];
   if (table === undefined) return null;
   return optionIds.every((id) => table[id] !== undefined) ? table : null;
 }

@@ -33,6 +33,7 @@ import { AdminSignIn } from "./admin/AdminSignIn";
 import { getSupabase } from "@/lib/supabase";
 import { AssessmentScope } from "./app/ui/toolAccess";
 import { previewAllowed } from "./app/previewGate";
+import { Orgo1Run, isO1Node, o1Allowed } from "./orgo1/gate";
 
 const Onboarding = lazy(() => import("./onboarding/Onboarding"));
 const BeatRunner = lazy(() => import("./beats/BeatRunner").then((m) => ({ default: m.BeatRunner })));
@@ -335,6 +336,17 @@ function Body({
       <Suspense fallback={<TabSkeleton label="the placement quiz" />}>
         <BootReady />
         <Onboarding step={route.step} reducedMotion={reducedMotion} />
+      </Suspense>
+    );
+  }
+
+  // The Orgo I draft, dev server only (orgo1/gate.ts). Its ids never reach the Orgo II code below.
+  if (route.kind === "lesson" && isO1Node(route.node)) {
+    if (Orgo1Run === null || !o1Allowed()) return <ToPath />;
+    return (
+      <Suspense fallback={<TabSkeleton label="the lesson" variant="quiz" />}>
+        <BootReady />
+        <Orgo1Run key={route.node} id={route.node} reducedMotion={reducedMotion} />
       </Suspense>
     );
   }

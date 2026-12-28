@@ -3,7 +3,7 @@
  * `npm run dev` (owner, 25 Dec 2026: "I'd like to review them in one go").
  *
  * Every unit, every stage, every fold open, drawn by the SAME components a
- * student's guide uses (GuideHero and GuideStageFold, guide/UnitGuide.tsx), so
+ * student's guide uses (GuideHero, GuideExam and GuideStageFold, guide/UnitGuide.tsx), so
  * what he reads here is what ships. Beside each lesson: a "Reviewed" tick and
  * a "Change this" box. They save to documentation/guide-review.json through
  * the dev server, like the Unit 1 sign-off page beside this one.
@@ -23,8 +23,8 @@ import { Press } from "../app/ui/Press";
 import type { ChargeGateNode } from "../charge/chargeGateModel";
 import { unitName, unitNumber, type PathwayUnit } from "../demo/pathwayMap";
 import { loadUnitGuide, type UnitGuide } from "../guide";
-import { guideLessonsOwed, missingFromGuide } from "../guide/guideAudit";
-import { GuideHero, GuideStageFold } from "../guide/UnitGuide";
+import { guideLessonsOwed, guideProblems, missingFromGuide } from "../guide/guideAudit";
+import { GuideExam, GuideHero, GuideStageFold } from "../guide/UnitGuide";
 import { browserStorage } from "../resume/lessonSave";
 import { GUIDE_REVIEW_FILE, GUIDE_REVIEW_STORE, notesText, REVIEW_UNITS, reviewDoors, setNote, type GuideNote, type GuideNotes } from "./guideReview";
 import { loadTable, saveTable, type SavedTo } from "./signoff";
@@ -199,8 +199,7 @@ const UnitReview = memo(function UnitReview({
   const doors = useMemo(() => reviewDoors(unit), [unit]);
   // Every stage starts open; this holds the ones he folds away.
   const [shut, setShut] = useState<ReadonlySet<string>>(new Set());
-  const missing = missingFromGuide(unit, guide);
-  const unwritten = unit.nodes.filter((node) => node.playable === undefined);
+  const problems = guideProblems(unit, guide);
 
   return (
     <section id={`gr-${unit.id}`} className="gr-unitblock" aria-label={`${labelOf(unit)} guidebook`}>
@@ -208,11 +207,24 @@ const UnitReview = memo(function UnitReview({
       {guide === null ? (
         <>
           <h2 className="gr-noguide">{unitName(unit.title)}</h2>
-          <p className="gr-note">No guide. A guide may only repeat what the unit's questions say, and this unit has no questions yet.</p>
+          <p className="gr-note">No guide page.</p>
         </>
       ) : (
         <>
           <GuideHero guide={guide} unitName={unitName(unit.title)} reducedMotion />
+          <GuideExam
+            guide={guide}
+            doors={doors}
+            isOpen={!shut.has("exam")}
+            onToggle={() =>
+              setShut((before) => {
+                const after = new Set(before);
+                if (!after.delete("exam")) after.add("exam");
+                return after;
+              })
+            }
+            onStart={openLesson}
+          />
           {guide.stages.map((stage) => (
             <GuideStageFold
               key={stage.id}
@@ -234,8 +246,7 @@ const UnitReview = memo(function UnitReview({
           ))}
         </>
       )}
-      {missing.length > 0 ? <p className="gr-note gr-note--warn">Missing from this guide: {missing.join(", ")}</p> : null}
-      {unwritten.length > 0 ? <p className="gr-note">On the map with nothing to play yet, so not in the guide: {unwritten.map((node) => node.title).join(", ")}.</p> : null}
+      {problems.length > 0 ? <p className="gr-note gr-note--warn">Not complete yet: {problems.join("; ")}</p> : null}
     </section>
   );
 });

@@ -16,7 +16,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u6-dou:idea:u6-dou-meet-ring",
     "lesson": "u6-dou",
     "kind": "idea",
-    "front": "Since closing a ring or adding a pi bond costs the molecule two H, each one counts as ____. Benzene has a ring and three C=C, four in all.",
+    "front": "Closing a ring or adding a pi bond costs the molecule two H, so each is ____. Benzene has a ring and three C=C, so four.",
     "back": "one degree of unsaturation",
     "why": "Each ring and each pi bond is one degree of unsaturation, because each one costs the molecule two H. Benzene has one ring and three C=C, so four."
   },
@@ -64,7 +64,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u6-ir:idea:u6-ir-meet",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "A bond's stiffness and the masses of its two atoms set where it absorbs, which gives each kind of bond its own range. Stiffer and lighter means higher. A strong, sharp band from ____ is a C=O.",
+    "front": "Each kind of bond absorbs in its own range, and stiffer bonds and lighter atoms absorb higher. A strong, sharp band from ____ is a C=O.",
     "back": "1670 to 1780 cm⁻¹",
     "why": "Each kind of bond has its own range because its stiffness and the masses of its atoms set where it absorbs. Stiffer bonds and lighter atoms absorb higher. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O."
   },
@@ -160,7 +160,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u6-hnmr:idea:u6-hnmr-meet-count",
     "lesson": "u6-hnmr",
     "kind": "idea",
-    "front": "H in the same surroundings give ____. To test two groups, look for a mirror or a rotation that swaps them. If nothing swaps them, then their surroundings differ and each gets a signal of its own.",
+    "front": "H in the same surroundings give ____. If no mirror or rotation swaps two groups, their surroundings differ and each gets a signal of its own.",
     "back": "one signal",
     "why": "Each set of equivalent H gives one signal. Look for a mirror or a rotation that swaps two groups; if none does, their surroundings differ, so they give separate signals."
   },
@@ -288,7 +288,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u6-solve:idea:u6-solve-first",
     "lesson": "u6-solve",
     "kind": "idea",
-    "front": "____. Work out the degrees of unsaturation, scan the spectra for groups, turn signals into pieces, check them against the formula, join them by splitting, and use shift last.",
+    "front": "____ and its degrees of unsaturation. Find the groups, turn signals into pieces, join them by splitting, and use shift last.",
     "back": "Start from the formula",
     "why": "Start from the formula."
   },

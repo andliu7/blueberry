@@ -80,7 +80,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u2-energy",
         ideas: [
           {
-            text: "A step with a Keq inside the window, 10 to the minus 7 up to 10 to the 7, runs both ways, so some product turns back into reactant.",
+            text: "A step with a Keq between 10⁻⁷ and 10⁷ runs both ways, so some product turns back into reactant.",
             mark: "runs both ways",
             source: "u2e-meet-window",
             quote: "so the step runs both ways",
@@ -167,7 +167,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u2-huckel",
         ideas: [
           {
-            text: "A ring that fails an early test never gets as far as the count, so take the tests in order. Is it cyclic? Does every ring atom have a p orbital? Is it planar? Only then ask whether it holds 4n + 2 π electrons.",
+            text: "Four tests, in this order. Is the ring cyclic? Does every ring atom have a p orbital? Is it planar? Does it hold 4n + 2 π electrons?",
             mark: "4n + 2 π electrons",
             source: "u2-huckel-meet-gate",
             quote: "The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons.",
@@ -200,7 +200,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u2-charged",
         ideas: [
           {
-            text: "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps a lone pair in a p orbital. The pair joins the loop. Add it to the 4 electrons from the C=C bonds and you have 6, so n = 1 and the anion is aromatic.",
+            text: "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps a lone pair in a p orbital. Those 2 electrons and the ring's other 4 make 6, so it is aromatic.",
             mark: "a lone pair in a p orbital",
             source: "u2-chg-meet-anion",
             quote: "Remove H⁺ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic.",
@@ -274,7 +274,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u2-hetero",
         ideas: [
           {
-            text: "Ask whether the N already has a ring double bond. If it does, that bond is using its p orbital and the pair sits out. If it does not, the pair goes in.",
+            text: "Ask whether the N already has a ring double bond. If it does, its lone pair stays out of the π count. If it does not, the pair goes in.",
             mark: "already has a ring double bond",
             source: "u2-het-meet-contrast",
             quote: "Ask one thing of the N, whether it already has a ring double bond. In pyridine it does, so it gives 1 and the pair sits out. In pyrrole it does not, so the pair goes in.",
@@ -416,6 +416,12 @@ const STAGES: readonly GuideStage[] = [
         node: "u2-nomen",
         ideas: [
           {
+            text: "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
+            mark: "Ortho is 1,2",
+            source: "u2-nom-xylene",
+            quote: "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
+          },
+          {
             text: "A donor like OCH₃ or OH pushes a lone pair into the ring. Follow the arrows and the negative charge lands on the ortho and para carbons.",
             mark: "ortho and para",
             source: "u2-nom-res-donor",
@@ -438,12 +444,6 @@ const STAGES: readonly GuideStage[] = [
             mark: "faster",
             source: "u2-nom-rate",
             quote: "Donors activate the ring, so it reacts faster than benzene.",
-          },
-          {
-            text: "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
-            mark: "Ortho is 1,2",
-            source: "u2-nom-xylene",
-            quote: "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
           },
           {
             text: "Each position word compares exactly two groups, so o, m or p only works with two groups on the ring. With three or more, give each group a number.",
@@ -538,7 +538,7 @@ const STAGES: readonly GuideStage[] = [
 export const U2_GUIDE: UnitGuide = {
   unitId: "u2",
   intro:
-    "This unit covers when a ring is aromatic and what that changes. Three tools come first (induction, pKa, energy diagrams). Then the ring: resonance, the four tests, charged rings, annulenes, heterocycles and the NMR signal that proves it. Last comes what a group on the ring does, then what it is called. Each stage ends on a short quiz. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about when a ring is aromatic, and what being aromatic changes. You test rings and ions, read the NMR signal that proves it, then see what a group does to the ring and how to name it.",
   stages: STAGES,
   examples: U2_GUIDE_EXAMPLES,
   placeholder: true,

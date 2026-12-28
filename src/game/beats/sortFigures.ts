@@ -10,6 +10,7 @@
  * module the pools already load, so it adds no download.
  */
 import type { NamedFigure } from "./mcq/mcqFigures";
+import { draftFigures } from "./mcq/draftFigures";
 import { U0_SORT_FIGURES } from "../content/u0";
 import { U1_SORT_FIGURES } from "../content/u1";
 import { U2_SORT_FIGURES } from "../content/u2";
@@ -44,5 +45,5 @@ export function sortFiguresFor(entryId: string): Readonly<Record<string, NamedFi
     const found = table[entryId];
     if (found !== undefined) return found;
   }
-  return undefined;
+  return draftFigures().sorts[entryId];
 }

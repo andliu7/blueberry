@@ -32,7 +32,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u4-snar",
         ideas: [
           {
-            text: "SNAr swaps the halogen for the nucleophile at the same carbon. Nitro groups ortho and para to it make that possible, because they hold the negative charge while the nucleophile adds.",
+            text: "SNAr swaps the halogen for the nucleophile at the same carbon. Nitro groups ortho and para to it hold the negative charge while the nucleophile adds.",
             mark: "at the same carbon",
             source: "u4-snar-meet",
             quote: "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible, because they hold the negative charge while the nucleophile adds.",
@@ -260,7 +260,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u4-dow",
         ideas: [
           {
-            text: "Hot NaOH turns chlorobenzene into phenol in the Dow process, once acid works it up. There is no acceptor for SNAr, so it goes through benzyne. Amide pulls the ring H at -33 °C; hydroxide only manages it at 340 °C under pressure.",
+            text: "Hot NaOH turns chlorobenzene into phenol once acid works it up. With no acceptor for SNAr it goes through benzyne, and pulling the ring H takes 340 °C.",
             mark: "phenol",
             source: "u4-dow-meet",
             quote: "The 340 °C and the pressure are what let hydroxide pull the ring H, a job amide does at -33 °C.",
@@ -443,7 +443,7 @@ const STAGES: readonly GuideStage[] = [
 export const U4_GUIDE: UnitGuide = {
   unitId: "u4",
   intro:
-    "How a nucleophile replaces a halogen on a benzene ring: addition then elimination when a nitro group sits ortho or para, and the benzyne route when a very strong base has no acceptor to help it. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about how a nucleophile takes the place of a halogen on a benzene ring. It adds and then eliminates when a nitro group sits ortho or para, and goes through benzyne when nothing helps a very strong base.",
   stages: STAGES,
   examples: U4_GUIDE_EXAMPLES,
   placeholder: true,

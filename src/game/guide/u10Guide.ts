@@ -569,7 +569,7 @@ const STAGES: readonly GuideStage[] = [
 export const U10_GUIDE: UnitGuide = {
   unitId: "u10",
   intro:
-    "Amines: how fast they attack, the clean ways to make them, then aryl amines and the diazonium salts that turn an NH₂ into almost anything. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about amines: how fast they attack and the clean ways to make them. It ends with aryl amines and the diazonium salts that turn an NH₂ into almost anything.",
   stages: STAGES,
   examples: U10_GUIDE_EXAMPLES,
   placeholder: true,

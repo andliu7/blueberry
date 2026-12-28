@@ -82,6 +82,7 @@ import { BootReady } from "./Loader";
 import { BrandLink } from "./ui/BrandLink";
 import { useReducedMotion } from "./hooks";
 import { CourseChip } from "./ui/CourseChip";
+import { Orgo1Path, useO1Open } from "../orgo1/gate";
 import { Hud } from "./ui/Hud";
 import { ChestHost } from "../chest/ChestHost";
 import { UpsellHost } from "../upsell/UpsellHost";
@@ -279,6 +280,18 @@ function Outlet({
   );
 }
 
+/** The Path page: the student's course, or the Orgo I draft when it is chosen on a dev server (orgo1/gate.ts). */
+function OrgoPath({ segment, reducedMotion }: { readonly segment: string | undefined; readonly reducedMotion: boolean }) {
+  const draft = useO1Open();
+  return draft && Orgo1Path !== null ? (
+    <Suspense fallback={<TabSkeleton label="the draft path" />}>
+      <Orgo1Path segment={segment} reducedMotion={reducedMotion} />
+    </Suspense>
+  ) : (
+    <PathwayTab reducedMotion={reducedMotion} />
+  );
+}
+
 function OutletBody({
   tab,
   rest,
@@ -306,7 +319,7 @@ function OutletBody({
               <ShopPage reducedMotion={reducedMotion} embedded />
             </Suspense>
           ) : (
-            <PathwayTab reducedMotion={reducedMotion} />
+            <OrgoPath segment={rest[0]} reducedMotion={reducedMotion} />
           )}
         </PathSections>
       );

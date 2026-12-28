@@ -7,7 +7,15 @@
  * This is the stand-in for the animated scene player story.ts describes. It
  * reads only the data that file and the generated figures.ts already carry,
  * so no chemistry is typed here: every atom position and arrow end is RDKit's.
- * The tryIt hints are not interactive yet. A tap, drag, match or draw hint
+ *
+ * EVERY CARD CAN BE SKIPPED (owner, 28 Dec 2026), by anyone, the first time
+ * included: "Skip to the questions" ends the scene and clears it, so the next
+ * lesson opens, but without the perfect-score bonus a read scene gets
+ * (BeatRunner.tsx sceneSkipped). A swipe goes one card on or back.
+ *
+ * A "tap" hint is a real try: every atom takes a tap and the ring lands where
+ * the student put it. Nothing is graded and Next never waits for it.
+ * The other tryIt hints are not interactive yet. A drag, match or draw hint
  * says the try comes next, because chapter 1's lesson plays exactly those
  * four; an arrow hint shows its arrows drawn and says so, since no Unit 0
  * lesson plays an arrow card yet (content audit 23 Oct, section 6).
@@ -16,6 +24,8 @@ import { lazy, Suspense, useState } from "react";
 
 import { Berry } from "../mascot/Berry";
 import { Press } from "../app/ui/Press";
+import { useCardSwipe } from "./parts/useCardSwipe";
+import "./parts/parts.css";
 import { StructureFigure } from "../onboarding/StructureFigure";
 import { FIGURE_HEIGHT, FIGURE_WIDTH } from "../onboarding/figures";
 import { U0_STORY_FIGURES, type StoryFigure } from "../content/u0/figures";
@@ -55,7 +65,12 @@ export function arrowPath(from: Point, to: Point): string {
   return `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
 }
 
-function SceneFigure({ step }: { readonly step: StoryStep }) {
+/** What the drawing writes at an atom ("OH"), or null for a bare corner. */
+function letterAt(fig: StoryFigure, [x, y]: Point): string | null {
+  return fig.figure.labels?.find((label) => Math.hypot(label.x - x, label.y - y) < 12)?.t ?? null;
+}
+
+function SceneFigure({ step, picked, onPick }: { readonly step: StoryStep; readonly picked: number | null; readonly onPick: (atom: number) => void }) {
   if (step.figure === undefined) return null;
   // Widened to the interface: the generated `as const` table's literal key sets reject a String(i) index.
   const fig: StoryFigure = U0_STORY_FIGURES[step.figure];
@@ -65,7 +80,7 @@ function SceneFigure({ step }: { readonly step: StoryStep }) {
     return from === null || to === null ? [] : [arrowPath(from, to)];
   });
   return (
-    <figure className="flex flex-col items-center gap-1">
+    <figure className="flex w-full flex-col items-center gap-1">
       {/* The structure and an overlay with the same viewBox, so a ring or an arrow lands on its atom. */}
       <div className="relative w-full max-w-sm text-bb-foreground" style={{ aspectRatio: `${FIGURE_WIDTH} / ${FIGURE_HEIGHT}` }}>
         <StructureFigure figure={fig.figure} className="absolute inset-0 h-full w-full" />
@@ -82,7 +97,8 @@ function SceneFigure({ step }: { readonly step: StoryStep }) {
               <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bb-primary)" />
             </marker>
           </defs>
-          {(step.highlights ?? []).map((i) => {
+          {/* On a tap step the ring is the student's own pick, so the answer is not ringed before they try. */}
+          {(step.tryIt === "tap" ? (picked === null ? [] : [picked]) : (step.highlights ?? [])).map((i) => {
             const at = fig.atomXY[String(i)];
             return at === undefined ? null : (
               <circle key={`h${i}`} cx={at[0]} cy={at[1]} r={8} fill="var(--bb-primary)" fillOpacity={0.18} stroke="var(--bb-primary)" strokeWidth={1.4} />
@@ -92,6 +108,22 @@ function SceneFigure({ step }: { readonly step: StoryStep }) {
             <path key={`a${i}`} d={d} stroke="var(--bb-primary)" strokeWidth={1.6} markerEnd="url(#story-arrow-head)" />
           ))}
         </svg>
+        {step.tryIt === "tap"
+          ? Object.entries(fig.atomXY).map(([key, [x, y]]) => {
+              const letter = letterAt(fig, [x, y]);
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-label={`Atom ${Number(key) + 1}${letter === null ? "" : `, ${letter}`}`}
+                  aria-pressed={picked === Number(key)}
+                  className="absolute size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-bb-ring"
+                  style={{ left: `${(x / FIGURE_WIDTH) * 100}%`, top: `${(y / FIGURE_HEIGHT) * 100}%` }}
+                  onClick={() => onPick(Number(key))}
+                />
+              );
+            })
+          : null}
       </div>
       <figcaption className="text-scale-sm text-bb-muted-foreground">{fig.name}</figcaption>
     </figure>
@@ -134,21 +166,39 @@ export function StoryScene({
   chapter,
   reducedMotion,
   onDone,
+  onSkip,
 }: {
   readonly chapter: StoryChapter;
   readonly reducedMotion: boolean;
   readonly onDone: () => void;
+  /** Leaves the scene early. The lesson still clears, without the perfect-score bonus. */
+  readonly onSkip: () => void;
 }) {
   const [at, setAt] = useState(0);
   const steps = chapter.scene.steps;
   const step = steps[at]!;
   const last = at === steps.length - 1;
+  // The atom tapped on this step's drawing. Cleared on every move, so a step starts fresh.
+  const [picked, setPicked] = useState<number | null>(null);
+  const go = (to: number) => {
+    setPicked(null);
+    setAt(Math.min(Math.max(to, 0), steps.length - 1));
+  };
+  const swipe = useCardSwipe(
+    () => go(at + 1),
+    () => go(at - 1),
+  );
   return (
     <section className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 py-2" aria-label={chapter.page}>
-      <p className="text-scale-sm font-semibold text-bb-muted-foreground">
-        {chapter.page} · {at + 1} of {steps.length}
-      </p>
-      <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-bb-border bg-bb-card p-4">
+      <div className="parts-top">
+        <p className="text-scale-sm font-semibold text-bb-muted-foreground">
+          {chapter.page} · {at + 1} of {steps.length}
+        </p>
+        <button type="button" className="parts-skip shrink-0" onClick={onSkip}>
+          Skip to the questions
+        </button>
+      </div>
+      <div {...swipe} className="parts-swipe flex flex-col items-center gap-4 rounded-2xl border-2 border-bb-border bg-bb-card p-4">
         {step.chart === "sn" ? (
           <SnChart />
         ) : step.explore === "shellAtom" ? (
@@ -156,7 +206,7 @@ export function StoryScene({
             <ShellAtomExplorer reducedMotion={reducedMotion} />
           </Suspense>
         ) : (
-          <SceneFigure step={step} />
+          <SceneFigure step={step} picked={picked} onPick={setPicked} />
         )}
         <div className="flex w-full items-start gap-3">
           <Berry mood={step.mood} sizePx={56} reducedMotion={reducedMotion} />
@@ -166,18 +216,23 @@ export function StoryScene({
           </p>
         </div>
       </div>
-      {/* The card cannot be tapped or dragged yet, so a step that invites a try says where the try happens. */}
-      {step.tryIt !== undefined && step.tryIt !== "arrow" ? <p className="text-scale-sm text-bb-muted-foreground">Your turn comes in the lesson next.</p> : null}
+      {step.tryIt === "tap" && picked !== null ? (
+        <p role="status" className="text-scale-sm text-bb-foreground">
+          {step.highlights?.includes(picked) ? "That's the one. A tap picks, and another tap moves your pick." : "That picked a different atom. Tap again to move your pick."}
+        </p>
+      ) : null}
+      {/* The card cannot be dragged on yet, so a step that invites one says where the try happens. */}
+      {step.tryIt !== undefined && step.tryIt !== "arrow" && step.tryIt !== "tap" ? <p className="text-scale-sm text-bb-muted-foreground">Your turn comes in the lesson next.</p> : null}
       {/* Chapter 1's arrow step says "Drag", but no Unit 0 lesson plays an arrow card yet, so say the arrows are drawn here. */}
       {step.tryIt === "arrow" ? <p className="text-scale-sm text-bb-muted-foreground">The arrows are drawn for you here.</p> : null}
       {last ? <p className="text-scale-sm text-bb-muted-foreground">{chapter.bloomOutro}</p> : null}
       <div className="mt-auto flex gap-3">
         {at > 0 ? (
-          <Press variant="secondary" onClick={() => setAt(at - 1)}>
+          <Press variant="secondary" onClick={() => go(at - 1)}>
             Back
           </Press>
         ) : null}
-        <Press block onClick={() => (last ? onDone() : setAt(at + 1))}>
+        <Press block onClick={() => (last ? onDone() : go(at + 1))}>
           {last ? "Continue" : "Next"}
         </Press>
       </div>

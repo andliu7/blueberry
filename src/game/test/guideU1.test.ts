@@ -274,7 +274,9 @@ describe("the guidebook page", () => {
     expect(html).toContain('aria-modal="true"');
     for (const stage of U1_GUIDE.stages) expect(html).toContain(`data-stage="${stage.id}"`);
     expect(html.match(/aria-expanded="true"/g)?.length).toBe(1);
-    expect(html.match(/aria-expanded="false"/g)?.length).toBe(U1_GUIDE.stages.length - 1);
+    expect(html.match(/aria-expanded="false"/g)?.length).toBe(U1_GUIDE.stages.length);
+    // The one extra fold is the review sheet, above the stages.
+    expect(html).toContain('data-stage="exam"');
   });
 
   it("opens on the stage the student is in, with START on the current lesson", () => {

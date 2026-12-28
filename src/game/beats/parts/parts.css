@@ -188,6 +188,92 @@
   color: var(--bb-muted-foreground);
 }
 
+/* The card count, and the way out of the cards: quiet, on every card, a full 44px to tap. */
+.parts-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.parts-skip {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.parts-skip:focus-visible,
+.parts-reveal:focus-visible,
+.parts-flip:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .parts-skip:hover {
+    color: var(--bb-foreground);
+  }
+}
+/* Sideways is a swipe between cards; up and down stays the page's scroll. */
+.parts-swipe {
+  touch-action: pan-y pinch-zoom;
+}
+/* The part of a card held back until a tap. Dashed: it is not an answer option. */
+.parts-reveal {
+  min-height: 56px;
+  padding: 0.6rem 1rem;
+  border: 2px dashed var(--bb-primary);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bb-primary) 8%, var(--bb-card));
+  color: var(--bb-primary-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.parts-card__in {
+  animation: parts-rise 220ms ease-out both;
+}
+/* A key word: the whole card is one button, and it turns over. */
+.parts-flip {
+  width: 100%;
+  min-height: 12rem;
+  justify-content: center;
+  border-bottom-width: 5px;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.parts-flip__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: parts-turn 260ms ease-out both;
+}
+.parts-flip__term {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.parts-flip__cue {
+  color: var(--bb-muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+@keyframes parts-turn {
+  from {
+    transform: perspective(40rem) rotateY(80deg);
+  }
+}
+
 /* ---- Wrap and "Not cleared yet" ---- */
 .parts-end {
   display: flex;
@@ -231,12 +317,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .parts-hints > li,
-  .parts-card {
+  .parts-card,
+  .parts-card__in,
+  .parts-flip__side {
     animation: none;
   }
 }
 [data-motion="reduced"] .parts-hints > li,
-[data-motion="reduced"] .parts-card {
+[data-motion="reduced"] .parts-card,
+[data-motion="reduced"] .parts-card__in,
+[data-motion="reduced"] .parts-flip__side {
   animation: none;
 }
 

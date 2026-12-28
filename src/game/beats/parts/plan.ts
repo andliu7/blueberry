@@ -205,6 +205,11 @@ export function openingStage(parts: LessonParts, mark: { readonly part?: unknown
  * The two parts a student may leave out. Practice is never skipped: it is what
  * clears the lesson. The choice sits on the intro screen (LessonPreview.tsx)
  * and only for a student who has earned it (skipOffer).
+ *
+ * Learn's own cards are open to everyone (owner, 28 Dec 2026): each carries
+ * "Skip to the questions" (LearnPart.tsx), the first time included. That needs
+ * no flag here, because Learn is in no count below. The Starter keeps the
+ * earned rule: it is work, and a clear pays for it.
  */
 export interface PartSkips {
   readonly learn: boolean;

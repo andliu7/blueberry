@@ -28,7 +28,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u3-arenium",
         ideas: [
           {
-            text: "The sigma complex spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it, because the + moves two carbons at a time along the ring's C=C bonds.",
+            text: "The sigma complex spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. It never lands on a meta carbon.",
             mark: "ortho to the sp³ carbon and the one para to it",
             source: "u3-aren-meet-where",
             quote: "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
@@ -427,7 +427,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u3-birch",
         ideas: [
           {
-            text: "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain with an sp³ carbon between them on each side.",
+            text: "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. An sp³ carbon sits between the two C=C on each side.",
             mark: "a nonconjugated 1,4-diene",
             source: "u3-bir-meet",
             quote: "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them.",
@@ -640,7 +640,7 @@ const STAGES: readonly GuideStage[] = [
 export const U3_GUIDE: UnitGuide = {
   unitId: "u3",
   intro:
-    "How an electrophile replaces an H on a benzene ring: the sigma complex, where each group sends the next one, the five reactions, and how to order steps to reach a target. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about how an electrophile takes the place of an H on a benzene ring. You learn the five reactions, where each group sends the next one, and how to order the steps to a target.",
   stages: STAGES,
   examples: U3_GUIDE_EXAMPLES,
   placeholder: true,

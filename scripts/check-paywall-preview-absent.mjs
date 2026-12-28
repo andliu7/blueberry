@@ -30,6 +30,12 @@ const MARKS = [
   // The made-up classes behind "?classes=" (src/game/classes/devFake.ts). Same
   // rule: a dev server only, never in a build.
   "benzene_ben",
+  // The Orgo I draft (src/game/orgo1). Dev server only, never in a build.
+  "Draft, not checked by a chemist",
+  "Orgo I (draft)",
+  "blueberry.o1draft",
+  "o1-lewis",
+  "o1q-",
 ];
 // The fixture's amounts, in the shapes a bundler can leave them in.
 const PATTERNS = [
@@ -37,7 +43,7 @@ const PATTERNS = [
   /plan:\s*"semester_pass",\s*label:\s*"Semester pass",\s*kind:\s*"pass",\s*amount:/,
   /mode:\s*"test-preview"/,
 ];
-const NAMES = [/PaywallPreview/i, /OfferBridge/i, /testBilling/i, /devFake/i];
+const NAMES = [/PaywallPreview/i, /OfferBridge/i, /testBilling/i, /devFake/i, /orgo1/i];
 const TEXT = new Set([".js", ".mjs", ".css", ".html", ".json", ".map", ".txt"]);
 
 if (!existsSync(dir)) {

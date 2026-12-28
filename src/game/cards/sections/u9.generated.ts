@@ -134,7 +134,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-kvt-enolate:idea:u9-kvt-meet",
     "lesson": "u9-kvt-enolate",
     "kind": "idea",
-    "front": "LDA at −78 °C gives ____, on the side with more H, because a bulky base grabs the easiest H to reach and the cold stops it going back.",
+    "front": "LDA at −78 °C gives ____, on the side with more H. The bulky base takes the easiest H, and the cold stops it going back.",
     "back": "the kinetic enolate",
     "why": "A bulky base grabs the easiest H to reach, and at −78 °C the cold stops it going back. So you are left with the kinetic enolate, on the side with more H."
   },

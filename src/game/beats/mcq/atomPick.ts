@@ -67,6 +67,7 @@ export function atomChoices(beat: McqBeat, visual: McqVisual | null): readonly A
  * article, the way a button is named. "Carbon 5", "OH on carbon 4", "Ring O".
  */
 export function atomName(target: AtomTarget): string {
+  if (target.name !== undefined) return target.name;
   if (target.carbon === undefined) return target.element === "O" ? "Ring O" : "Carbon";
   return target.element === "O" ? `OH on carbon ${target.carbon}` : `Carbon ${target.carbon}`;
 }
@@ -77,6 +78,7 @@ export function atomName(target: AtomTarget): string {
  * "The OH on carbon " + 4. The ring O has no number, so its line is whole.
  */
 export function atomLabel(target: AtomTarget): { readonly lead: string; readonly number: number | null } {
+  if (target.name !== undefined) return { lead: target.name, number: null };
   if (target.carbon === undefined) return { lead: target.element === "O" ? "The ring O" : "Carbon", number: null };
   return { lead: target.element === "O" ? "The OH on carbon " : "Carbon ", number: target.carbon };
 }

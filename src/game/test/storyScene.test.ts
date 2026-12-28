@@ -18,7 +18,7 @@ import { STORY_CHAPTERS, U0_SN_CHART, sceneChapterFor } from "../content/u0";
 
 function render(chapterIndex: number): string {
   const chapter = STORY_CHAPTERS[chapterIndex]!;
-  return renderToStaticMarkup(createElement(StoryScene, { chapter, reducedMotion: true, onDone: () => {} }));
+  return renderToStaticMarkup(createElement(StoryScene, { chapter, reducedMotion: true, onDone: () => {}, onSkip: () => {} }));
 }
 
 describe("sceneChapterFor", () => {
@@ -55,7 +55,7 @@ describe("the card", () => {
     expect(at).toBeGreaterThanOrEqual(0);
     // A one-step chapter holding only the chart step, so the first render is the chart.
     const chapter = { ...STORY_CHAPTERS[i]!, scene: { steps: [STORY_CHAPTERS[i]!.scene.steps[at]!] } };
-    const html = renderToStaticMarkup(createElement(StoryScene, { chapter, reducedMotion: true, onDone: () => {} }));
+    const html = renderToStaticMarkup(createElement(StoryScene, { chapter, reducedMotion: true, onDone: () => {}, onSkip: () => {} }));
     expect(html).toContain("<table");
     for (const row of U0_SN_CHART.rows) expect(html).toContain(row.substrate);
     expect(html).toContain("Continue");
@@ -64,9 +64,29 @@ describe("the card", () => {
   it("says the arrows are drawn on chapter 1's arrow step, which invites a drag the card cannot take", () => {
     const c = STORY_CHAPTERS.find((chapter) => chapter.number === 1)!;
     const step = c.scene.steps.find((s) => s.tryIt === "arrow")!;
-    const html = renderToStaticMarkup(createElement(StoryScene, { chapter: { ...c, scene: { steps: [step] } }, reducedMotion: true, onDone: () => {} }));
+    const html = renderToStaticMarkup(createElement(StoryScene, { chapter: { ...c, scene: { steps: [step] } }, reducedMotion: true, onDone: () => {}, onSkip: () => {} }));
     expect(html).toContain("The arrows are drawn for you here.");
     expect(html).toContain("<path");
+  });
+
+  it("offers the skip on every card of every chapter", () => {
+    for (const c of STORY_CHAPTERS) {
+      for (const step of c.scene.steps) {
+        const html = renderToStaticMarkup(createElement(StoryScene, { chapter: { ...c, scene: { steps: [step] } }, reducedMotion: true, onDone: () => {}, onSkip: () => {} }));
+        expect(html, step.narration).toContain("Skip to the questions");
+      }
+    }
+  });
+
+  it("makes every atom tappable on a tap step, and rings none before the tap", () => {
+    const c = STORY_CHAPTERS.find((chapter) => chapter.number === 1)!;
+    const step = c.scene.steps.find((s) => s.tryIt === "tap")!;
+    const html = renderToStaticMarkup(createElement(StoryScene, { chapter: { ...c, scene: { steps: [step] } }, reducedMotion: true, onDone: () => {}, onSkip: () => {} }));
+    expect(html.match(/aria-label="Atom /g)).toHaveLength(3);
+    expect(html).toContain('aria-label="Atom 3, OH"');
+    // The ring is the overlay's one circle of radius 8; Bloom's face has circles of its own.
+    expect(html).not.toContain('r="8"');
+    expect(html).not.toContain('aria-pressed="true"');
   });
 
   it("bends an arrow off the straight line between its ends", () => {

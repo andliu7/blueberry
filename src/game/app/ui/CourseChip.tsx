@@ -60,6 +60,7 @@ import { COURSE_LABEL, COURSE_MARK, COURSE_SHORT } from "../../tabs/courses/cour
 import { CourseFlask } from "./CourseFlask";
 import { useProgress } from "../hooks";
 import { progress } from "../progress";
+import { O1_DRAFT, o1Allowed, setO1Open, useO1Open } from "../../orgo1/gate";
 import { hrefForTab } from "../routes";
 import { navigate } from "../useHashRoute";
 import "./course-chip.css";
@@ -85,6 +86,7 @@ export function CourseChip(): React.ReactElement | null {
   const scroller = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const draftOpen = useO1Open();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -115,6 +117,7 @@ export function CourseChip(): React.ReactElement | null {
   // A student with no course yet gets nothing here; onboarding is what picks
   // one, and a chip reading "no course" is a dead end rather than a control.
   if (course === null) return null;
+  const draftRow = O1_DRAFT !== null && o1Allowed() && O1_DRAFT.name.toLowerCase().includes(query.trim().toLowerCase()) ? O1_DRAFT : null;
 
   const shown = query.trim()
     ? ALL_COURSES.filter((id) =>
@@ -124,6 +127,7 @@ export function CourseChip(): React.ReactElement | null {
 
   function choose(id: CourseId): void {
     if (!isCourseOpen(id)) return;
+    setO1Open(false);
     // setCourse is the store's own named shortcut; the journal event it
     // appends is its business, not this component's. startTopics stays as it
     // was because switching course does not re-run placement.
@@ -141,10 +145,10 @@ export function CourseChip(): React.ReactElement | null {
         // on release over the chip, so sliding off cancels.
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        aria-label={"Course: " + COURSE_LABEL[course] + ". Change course"}
+        aria-label={"Course: " + (draftOpen && O1_DRAFT !== null ? O1_DRAFT.name : COURSE_LABEL[course]) + ". Change course"}
       >
         <CourseFlask className="course-chip__flask" />
-        <span className="course-chip__name">{COURSE_SHORT[course]}</span>
+        <span className="course-chip__name">{draftOpen && O1_DRAFT !== null ? O1_DRAFT.name : COURSE_SHORT[course]}</span>
         <svg className="course-chip__caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden>
           <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -181,7 +185,7 @@ export function CourseChip(): React.ReactElement | null {
             {shown.map((id) => {
               const openCourse = isCourseOpen(id);
               const tag = closedCourseTag(id);
-              const current = id === course;
+              const current = id === course && !draftOpen;
               return (
                 <li key={id}>
                   <button
@@ -219,7 +223,31 @@ export function CourseChip(): React.ReactElement | null {
                 </li>
               );
             })}
-            {shown.length === 0 ? <li className="course-sheet__empty">No course matches that.</li> : null}
+            {/* The Orgo I draft, on a dev server only (orgo1/gate.ts). It is not the student's course: nothing is journalled. */}
+            {draftRow === null ? null : (
+              <li>
+                <button
+                  type="button"
+                  className={`course-row press${draftOpen ? " course-row--current" : ""}`}
+                  aria-current={draftOpen ? "true" : undefined}
+                  onClick={() => {
+                    setO1Open(true);
+                    close();
+                    navigate(hrefForTab("pathway"));
+                  }}
+                >
+                  <span className="course-row__mark" aria-hidden>
+                    {COURSE_MARK.orgo_1}
+                  </span>
+                  <span className="course-row__text">
+                    <span className="course-row__name">{draftRow.name}</span>
+                    <span className="course-row__note">{draftRow.note}</span>
+                  </span>
+                  {draftOpen ? <span className="course-row__tick" aria-hidden>✓</span> : null}
+                </button>
+              </li>
+            )}
+            {shown.length === 0 && draftRow === null ? <li className="course-sheet__empty">No course matches that.</li> : null}
           </ul>
         </div>
 

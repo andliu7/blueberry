@@ -16,6 +16,9 @@
  *                one intro line and Bloom
  *   side         Up next with its START, and on a wide screen a sticky list
  *                of the stages beside the reading column
+ *   exam         "Review before an exam": one section at a time on one
+ *                screen, every lesson's key idea and where to practise it.
+ *                Built from the same key ideas, so it cannot say anything else
  *   stages       one fold per stage, ONE open at a time so the page stays
  *                short; the student's current stage opens first. Each stage
  *                title rises with the same header reveal
@@ -35,6 +38,9 @@ import { Berry } from "../mascot/Berry";
 import { HUMAN_GATE_MARK } from "../pathway-sheet/nodeSheetModel";
 import { revealWords } from "../tabs/pathway/pathwayLayout";
 import type { ChargeGateNode } from "../charge/chargeGateModel";
+import { sectionDeckHref } from "../cards/sections/sectionRoute";
+import { PATHWAY_UNITS } from "../demo/pathwayMap";
+import { deckKeysFor, guideLessonsOwed, stillToWrite } from "./guideAudit";
 import { GuideMol } from "./GuideMol";
 import { guideInHash, savedGuideScroll, saveGuideScroll, writeGuideToHash } from "./guideLink";
 import type { GuideExample, GuideIdea, GuideLesson, GuidePanel, GuideStage, LessonDoor, UnitGuide } from "./types";
@@ -63,8 +69,11 @@ export interface UnitGuidePageProps {
 export function openingStage(guide: UnitGuide, doors: ReadonlyMap<string, LessonDoor>): string {
   const current = guide.stages.find((stage) => stageNodes(stage).some((node) => doors.get(node)?.state === "current"));
   const unfinished = guide.stages.find((stage) => !stage.optional && stageNodes(stage).some((node) => doors.get(node)?.state !== "done"));
-  return (current ?? unfinished ?? guide.stages[0]!).id;
+  return (current ?? unfinished ?? guide.stages[0])?.id ?? EXAM;
 }
+
+/** The review sheet's fold id. It shares the page's one-open-at-a-time state and its place in the URL with the stages. */
+const EXAM = "exam";
 
 function stageNodes(stage: GuideStage): readonly string[] {
   return [...stage.lessons.map((lesson) => lesson.node), ...(stage.checkpoint ? [stage.checkpoint] : [])];
@@ -109,8 +118,8 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
   // Back from a lesson reopens the stage the student was reading.
   const [open, setOpen] = useState<string | null>(() => {
     const spot = guideInHash();
-    const named = spot?.unit === guide.unitId ? guide.stages.find((stage) => stage.id === spot.stage) : undefined;
-    return named?.id ?? openingStage(guide, doors);
+    const named = spot?.unit === guide.unitId ? [EXAM, ...guide.stages.map((stage) => stage.id)].find((id) => id === spot.stage) : undefined;
+    return named ?? openingStage(guide, doors);
   });
   // Whether this page was reopened from the URL (Back, reload), read once on
   // the first render: only then does it go back to where it was scrolled.
@@ -238,7 +247,11 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
           {/* On a wide screen: the stages as a sticky list, filling the space
               beside the reading column. Hidden on a phone, where the folds
               themselves are the list. */}
+          {guide.stages.length === 0 ? null : (
           <nav className="ug-toc" aria-label="Sections">
+            <button type="button" className="ug-toc__item" data-goto={EXAM} aria-current={open === EXAM ? "true" : undefined} onClick={() => goTo(EXAM)}>
+              <span className="ug-toc__title">Review before an exam</span>
+            </button>
             {guide.stages.map((stage) => {
               const count = stageCount(stage, doors);
               return (
@@ -257,9 +270,11 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
               );
             })}
           </nav>
+          )}
         </aside>
 
         <div className="ug-stages">
+        <GuideExam guide={guide} doors={doors} isOpen={open === EXAM} onToggle={() => toggle(EXAM)} onStart={onStart} />
         {guide.stages.map((stage) => (
           <GuideStageFold
             key={stage.id}
@@ -297,6 +312,7 @@ export function GuideHero({ guide, unitName, reducedMotion }: { readonly guide: 
             {guide.also.label} →
           </a>
         ) : null}
+        <StillToWrite unitId={guide.unitId} />
         {guide.placeholder && showDraftMarks() ? <p className="ug-draft">{HUMAN_GATE_MARK}</p> : null}
       </div>
       <div className="ug-hero__bloom" aria-hidden>
@@ -384,6 +400,119 @@ export function GuideStageFold({
         </div>
       ) : null}
     </section>
+  );
+}
+
+/**
+ * What the map promises and nobody can play yet, so a short guide says why it
+ * is short. Nothing when the whole unit is written.
+ */
+function StillToWrite({ unitId }: { readonly unitId: string }) {
+  const unit = PATHWAY_UNITS.find((entry) => entry.id === unitId);
+  const waiting = unit === undefined ? [] : stillToWrite(unit);
+  if (unit === undefined || waiting.length === 0) return null;
+  const ready = guideLessonsOwed(unit).length;
+  return (
+    <div className="ug-still">
+      <p className="ug-still__h">{ready === 0 ? "This unit is still being written." : `${ready} of ${ready + waiting.length} lessons ${ready === 1 ? "is" : "are"} ready. This guide covers ${ready === 1 ? "that one" : `those ${ready}`}.`}</p>
+      <p className="ug-still__list">Still to come: {waiting.map((node) => node.title).join(", ")}.</p>
+    </div>
+  );
+}
+
+/**
+ * THE REVIEW SHEET, for the night before an exam (owner, 28 Dec 2026): one
+ * section at a time, so each fits a screen. Every lesson's name with its key
+ * idea, then where to practise that section. The words are the lessons' own
+ * key ideas, so there is no second copy to go out of step.
+ */
+export function GuideExam({
+  guide,
+  doors,
+  isOpen,
+  onToggle,
+  onStart,
+}: {
+  readonly guide: UnitGuide;
+  readonly doors: ReadonlyMap<string, LessonDoor>;
+  readonly isOpen: boolean;
+  readonly onToggle: () => void;
+  readonly onStart: (gate: ChargeGateNode) => void;
+}) {
+  const [at, setAt] = useState(0);
+  const stage = guide.stages[at];
+  if (stage === undefined) return null;
+  const bodyId = `ug-exam-${guide.unitId}`;
+  const total = guide.stages.length;
+  return (
+    <section className="ug-stage" data-stage={EXAM}>
+      <h2 className="ug-stage__h">
+        <button type="button" className="ug-stage__toggle" aria-expanded={isOpen} aria-controls={bodyId} onClick={onToggle}>
+          <span className="ug-stage__lines">
+            <span className="ug-stage__eyebrow">The whole unit, short</span>
+            <span className="ug-stage__title">Review before an exam</span>
+          </span>
+          <svg className="ug-stage__caret" viewBox="0 0 24 24" aria-hidden>
+            <path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </h2>
+      {isOpen ? (
+        <div id={bodyId} className="ug-stage__body">
+          <div className="ug-exam__nav">
+            {total > 1 ? <StepKey label="Section before" flip disabled={at === 0} onClick={() => setAt(at - 1)} /> : null}
+            <p className="ug-exam__name" aria-live="polite">
+              <span className="ug-stage__eyebrow">{stageEyebrow(stage, doors)}</span>
+              <span className="ug-exam__title">{stage.title}</span>
+            </p>
+            {total > 1 ? <StepKey label="Next section" disabled={at === total - 1} onClick={() => setAt(at + 1)} /> : null}
+          </div>
+          <ul className="ug-exam__list" data-exam-stage={stage.id}>
+            {stage.lessons.map((lesson) => (
+              <li key={lesson.node}>
+                <span className="ug-exam__lesson">{doors.get(lesson.node)?.title ?? lesson.node}</span>
+                <span className="ug-exam__idea">
+                  <Idea idea={lesson.ideas[0]!} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Practise guide={guide} stage={stage} doors={doors} onStart={onStart} />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** One arrow of the review sheet's section stepper. */
+function StepKey({ label, flip = false, disabled, onClick }: { readonly label: string; readonly flip?: boolean; readonly disabled: boolean; readonly onClick: () => void }) {
+  return (
+    <button type="button" className="ug-exam__step" aria-label={label} disabled={disabled} onClick={onClick}>
+      <svg viewBox="0 0 24 24" aria-hidden style={flip ? { transform: "scaleX(-1)" } : undefined}>
+        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
+
+/** Where to practise a section: its checkpoint and its flashcards, or a plain line when it has no checkpoint. */
+function Practise({ guide, stage, doors, onStart }: { readonly guide: UnitGuide; readonly stage: GuideStage; readonly doors: ReadonlyMap<string, LessonDoor>; readonly onStart: (gate: ChargeGateNode) => void }) {
+  const check = stage.checkpoint === null ? undefined : doors.get(stage.checkpoint);
+  const decks = deckKeysFor(guide, stage, doors);
+  return (
+    <div className="ug-practise">
+      <h3 className="ug-tip__h">Where to practise</h3>
+      <div className="ug-practise__row">
+        <p>{stage.checkpoint === null ? "This section has no checkpoint. Its lessons below hold the practice questions." : (check?.title ?? "The section checkpoint")}</p>
+        {stage.checkpoint === null ? null : <LessonKey door={check} label={check?.state === "done" ? "Again" : "Take it"} primary={false} name={check?.title ?? "the checkpoint"} onStart={onStart} />}
+      </div>
+      {stage.checkpoint !== null && check?.gate == null ? <p className="ug-shut">{check?.note ?? "Not open yet."}</p> : null}
+      {decks.map((key) => (
+        <a key={key} className="ug-also" href={sectionDeckHref(guide.unitId, key)}>
+          {key === "side" ? "Side quest flashcards" : decks.length === 1 ? "Flashcards for this section" : `Flashcards, ${guide.unitId === "u0" ? "part" : "Section"} ${key}`} →
+        </a>
+      ))}
+    </div>
   );
 }
 

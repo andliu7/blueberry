@@ -80,7 +80,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-energy:idea:u2e-meet-window",
     "lesson": "u2-energy",
     "kind": "idea",
-    "front": "A step with a Keq inside the window, 10 to the minus 7 up to 10 to the 7, ____, so some product turns back into reactant.",
+    "front": "A step with a Keq between 10⁻⁷ and 10⁷ ____, so some product turns back into reactant.",
     "back": "runs both ways",
     "why": "so the step runs both ways"
   },
@@ -136,7 +136,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-huckel:idea:u2-huckel-meet-gate",
     "lesson": "u2-huckel",
     "kind": "idea",
-    "front": "A ring that fails an early test never gets as far as the count, so take the tests in order. Is it cyclic? Does every ring atom have a p orbital? Is it planar? Only then ask whether it holds ____.",
+    "front": "Four tests, in this order. Is the ring cyclic? Does every ring atom have a p orbital? Is it planar? Does it hold ____?",
     "back": "4n + 2 π electrons",
     "why": "The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons."
   },
@@ -183,7 +183,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-charged:idea:u2-chg-meet-anion",
     "lesson": "u2-charged",
     "kind": "idea",
-    "front": "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps ____. The pair joins the loop. Add it to the 4 electrons from the C=C bonds and you have 6, so n = 1 and the anion is aromatic.",
+    "front": "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps ____. Those 2 electrons and the ring's other 4 make 6, so it is aromatic.",
     "back": "a lone pair in a p orbital",
     "why": "Remove H⁺ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic."
   },
@@ -279,7 +279,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-hetero:idea:u2-het-meet-contrast",
     "lesson": "u2-hetero",
     "kind": "idea",
-    "front": "Ask whether the N ____. If it does, that bond is using its p orbital and the pair sits out. If it does not, the pair goes in.",
+    "front": "Ask whether the N ____. If it does, its lone pair stays out of the π count. If it does not, the pair goes in.",
     "back": "already has a ring double bond",
     "why": "Ask one thing of the N, whether it already has a ring double bond. In pyridine it does, so it gives 1 and the pair sits out. In pyrrole it does not, so the pair goes in."
   },
@@ -348,6 +348,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "A group on an sp³ carbon cannot reach the pi system, so it works by induction alone."
   },
   {
+    "id": "sec:u2-nomen:idea:u2-nom-xylene",
+    "lesson": "u2-nomen",
+    "kind": "idea",
+    "front": "____ (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
+    "back": "Ortho is 1,2",
+    "why": "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring)."
+  },
+  {
     "id": "sec:u2-nomen:idea:u2-nom-res-donor",
     "lesson": "u2-nomen",
     "kind": "idea",
@@ -378,14 +386,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "Toluene reacts ____ than benzene, and nitrobenzene slower. The CH₃ on toluene donates electrons and activates the ring, while NO₂ is an acceptor that deactivates it.",
     "back": "faster",
     "why": "Donors activate the ring, so it reacts faster than benzene."
-  },
-  {
-    "id": "sec:u2-nomen:idea:u2-nom-xylene",
-    "lesson": "u2-nomen",
-    "kind": "idea",
-    "front": "____ (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
-    "back": "Ortho is 1,2",
-    "why": "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring)."
   },
   {
     "id": "sec:u2-nomen:idea:u2-nom-why-numbers",

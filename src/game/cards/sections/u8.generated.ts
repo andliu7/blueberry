@@ -487,7 +487,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u8-fischer:idea:u8-fis-meet",
     "lesson": "u8-fischer",
     "kind": "idea",
-    "front": "In a Fischer esterification an acid and an alcohol, with an acid catalyst, give ____. The water carries off the acid's OH, so the alcohol's O ends up in the ester.",
+    "front": "In a Fischer esterification an acid and an alcohol, with an acid catalyst, give ____. The alcohol's O ends up in the ester.",
     "back": "an ester and water",
     "why": "In a Fischer esterification an acid and an alcohol, with an acid catalyst, give an ester and water."
   },

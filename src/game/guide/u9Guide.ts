@@ -112,7 +112,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u9-kvt-enolate",
         ideas: [
           {
-            text: "LDA at −78 °C gives the kinetic enolate, on the side with more H, because a bulky base grabs the easiest H to reach and the cold stops it going back.",
+            text: "LDA at −78 °C gives the kinetic enolate, on the side with more H. The bulky base takes the easiest H, and the cold stops it going back.",
             mark: "the kinetic enolate",
             source: "u9-kvt-meet",
             quote: "A bulky base grabs the easiest H to reach, and at −78 °C the cold stops it going back. So you are left with the kinetic enolate, on the side with more H.",
@@ -816,7 +816,7 @@ const STAGES: readonly GuideStage[] = [
 export const U9_GUIDE: UnitGuide = {
   unitId: "u9",
   intro:
-    "The carbon next to a C=O, in five parts: how it becomes an enol or an enolate, the halogens and alkyl groups it takes on, the aldol, the Claisen, then the conjugate additions that build rings. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about the carbon next to a C=O, and the enol or enolate it can become. That carbon then takes on halogens and alkyl groups, and it builds bigger molecules in the aldol, the Claisen and the Michael.",
   stages: STAGES,
   examples: U9_GUIDE_EXAMPLES,
   placeholder: true,

@@ -342,7 +342,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u8-fischer",
         ideas: [
           {
-            text: "In a Fischer esterification an acid and an alcohol, with an acid catalyst, give an ester and water. The water carries off the acid's OH, so the alcohol's O ends up in the ester.",
+            text: "In a Fischer esterification an acid and an alcohol, with an acid catalyst, give an ester and water. The alcohol's O ends up in the ester.",
             mark: "an ester and water",
             source: "u8-fis-meet",
             quote: "In a Fischer esterification an acid and an alcohol, with an acid catalyst, give an ester and water.",
@@ -862,7 +862,7 @@ const STAGES: readonly GuideStage[] = [
 export const U8_GUIDE: UnitGuide = {
   unitId: "u8",
   intro:
-    "Carboxylic acids and their derivatives, organised by one ladder: why the acid is an acid, how the tetrahedral intermediate moves a derivative down the ladder, then esters, amides and nitriles, losing CO₂, and the reductions and organometallics that end in whole routes. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about carboxylic acids and the derivatives made from them. One ladder of reactivity tells you which derivative turns into which, and the unit ends by joining those steps into whole routes.",
   stages: STAGES,
   examples: U8_GUIDE_EXAMPLES,
   placeholder: true,

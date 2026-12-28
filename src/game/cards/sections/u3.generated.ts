@@ -31,7 +31,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-arenium:idea:u3-aren-meet-where",
     "lesson": "u3-arenium",
     "kind": "idea",
-    "front": "The sigma complex spreads its + over three carbons, the two ____, because the + moves two carbons at a time along the ring's C=C bonds.",
+    "front": "The sigma complex spreads its + over three carbons, the two ____. It never lands on a meta carbon.",
     "back": "ortho to the sp³ carbon and the one para to it",
     "why": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon."
   },
@@ -784,7 +784,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-birch:idea:u3-bir-meet",
     "lesson": "u3-birch",
     "kind": "idea",
-    "front": "Birch reduction adds H to two para carbons and leaves ____. Only two H go on, so two C=C remain with an sp³ carbon between them on each side.",
+    "front": "Birch reduction adds H to two para carbons and leaves ____. An sp³ carbon sits between the two C=C on each side.",
     "back": "a nonconjugated 1,4-diene",
     "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them."
   },

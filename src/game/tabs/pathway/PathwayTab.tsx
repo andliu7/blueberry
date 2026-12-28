@@ -135,6 +135,7 @@ import { browserStorage, hasSavedLesson, nodeOfHref, savedBar } from "../../resu
 import { SavedRing } from "../../resume/SavedRing";
 // The written unit guidebook (src/game/guide), opened from the unit card's GUIDEBOOK key.
 import { hasUnitGuide, loadUnitGuide, unitGuideFor, type LessonDoor } from "../../guide";
+import { SECTION_DECK_UNITS } from "../../cards/sections/sectionRoute";
 import { guideInHash } from "../../guide/guideLink";
 import { plural } from "@/lib/helpers";
 import { AdSlot } from "@/components/ads/AdSlot";
@@ -810,7 +811,7 @@ const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
  * goals; the current node is carried by its halo and START pill instead of by
  * scale, which is what the committed states sheet draws.
  */
-function TrackSlab({
+export function TrackSlab({
   state,
   label,
   detail,
@@ -1077,7 +1078,7 @@ function SoonRow({ row, aside }: { readonly row: UnitRow; readonly aside: ReactN
  * the unit: a child's layout effect runs before React attaches the parent's
  * ref, so a parent ref is still null on the first pass and the road never drew.
  */
-function RoadLine({ version, glow = null }: { readonly version: string; readonly glow?: Celebration | null }) {
+export function RoadLine({ version, glow = null }: { readonly version: string; readonly glow?: Celebration | null }) {
   const ref = useRef<SVGSVGElement | null>(null);
   const [road, setRoad] = useState<{
     readonly w: number;
@@ -1777,7 +1778,7 @@ function UnitMenu({
  * never sits on bare stars. An h3 under the unit's h2, so a screen reader's
  * heading list is the unit's table of contents.
  */
-function SectionDivider({ id, eyebrow, title }: { readonly id: string; readonly eyebrow: string; readonly title: string }) {
+export function SectionDivider({ id, eyebrow, title }: { readonly id: string; readonly eyebrow: string; readonly title: string }) {
   const still = useReducedMotion();
   // THE HEADER REVEAL on every section title too (owner: "also include the
   // header reveal"), andliu's per-letter rise, the same one the unit card plays.
@@ -2647,7 +2648,7 @@ function OrgoMapTrack({
               <SectionDivider id={headingId} eyebrow={`Section ${section.number}`} title={section.title} />
               {/* D2: the section's premade flashcards. A plain link built from imports already here, so the
                   path loads no deck code; every unit with a guide has decks (cards/sections/sectionRoute.ts). */}
-              {hasUnitGuide(unit.id) ? (
+              {SECTION_DECK_UNITS.has(unit.id) ? (
                 <div className="flex justify-center">
                   <button
                     type="button"

@@ -627,7 +627,7 @@ const STAGES: readonly GuideStage[] = [
 export const U5_GUIDE: UnitGuide = {
   unitId: "u5",
   intro:
-    "What an alcohol can become (halides, tosylates, alkenes, carbonyls), how ethers are made and cut, and how epoxides open and alkenes become diols, with the stereochemistry drawn. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about what an alcohol can become, and how ethers and epoxides are made and opened. Several of these reactions set the stereochemistry, so watch which face each group ends up on.",
   stages: STAGES,
   examples: U5_GUIDE_EXAMPLES,
   placeholder: true,

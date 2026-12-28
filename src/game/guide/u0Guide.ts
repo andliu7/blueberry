@@ -325,7 +325,7 @@ const STAGES: readonly GuideStage[] = [
 export const U0_GUIDE: UnitGuide = {
   unitId: "u0",
   intro:
-    "Bloom's notebook, page by page. It covers how the controls work, the Orgo I ideas every later unit leans on, and a first look at what Orgo II is about.",
+    "Unit 0 shows you how the lessons work and goes back over the Orgo I ideas every later unit leans on. Each chapter is a page of Bloom's notebook, and the end gives you a first look at Orgo II.",
   stages: STAGES,
   examples: U0_GUIDE_EXAMPLES,
   placeholder: true,

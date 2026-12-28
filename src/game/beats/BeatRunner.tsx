@@ -309,6 +309,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // step key whose guess-first question is answered, so its story card plays
   // before the step advances. Null while the question is still up.
   const [sceneAt, setSceneAt] = useState<string | null>(null);
+  /** The scene was skipped: its clear still counts, but it is not called or paid as a perfect score. */
+  const [sceneSkipped, setSceneSkipped] = useState(false);
   /**
    * The diamonds the store actually paid for this run, or null before it has
    * been asked. Not computed here: CLAUDE.md's rule is that every number in
@@ -413,6 +415,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // the previous node's run.
   if (seenNode !== node) {
     setNeedsPreview(opensOnPreview(node, { challenge, seenThisSession: primedThisSession(node) }));
+    setSceneSkipped(false);
     setPrimed(null);
     setRecapOpen(false);
     setSeenNode(node);
@@ -533,7 +536,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
       };
     }
     // A hinted answer is not first-try right, so it never counts here (template.ts runFlawless).
-    const flawless = runFlawless(run);
+    const flawless = runFlawless(run) && !sceneSkipped;
     const spine = pathwayNode(node)?.kind === "spine";
     let live = true;
     void Promise.all([import("../app/progress"), import("../chest/chestFlow"), import("../upsell/noteLessonClear"), import("../mistakes/saveLessonMistakes")]).then(([{ progress }, { earnChestForClear }, { noteLessonClear }, { missedFromRun }]) => {
@@ -544,7 +547,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
       const daysAway = lastDay === null ? null : daysSince(lastDay, new Date().toLocaleDateString("en-CA"));
       const diamonds = progress.clearNode(node, "concept", {
         flawless,
-        stepsInOneSitting: run.totalBeats,
+        // A Unit 0 scene asks no graded question. The journal drops a clear of 0 steps on the next load, so it counts as 1.
+        stepsInOneSitting: Math.max(1, run.totalBeats),
         spine,
         // First-try right, so the unit's pace can tell a rough lesson from a mixed one (beats/pace.ts).
         ...(run.totalBeats > 0 ? { cleared: Math.min(run.clearedBeats, run.totalBeats) } : {}),
@@ -943,7 +947,15 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
       <div className={`beat-runner__stage${inMcq ? "" : " beat-runner__stage--gutter"}`}>
       <Suspense fallback={<p role="status">Loading the lesson.</p>}>
         {sceneShowing ? (
-          <StoryScene chapter={sceneChapter} reducedMotion={reducedMotion} onDone={() => advanceStep(0, 0)} />
+          <StoryScene
+            chapter={sceneChapter}
+            reducedMotion={reducedMotion}
+            onDone={() => advanceStep(0, 0)}
+            onSkip={() => {
+              setSceneSkipped(true);
+              advanceStep(0, 0);
+            }}
+          />
         ) : null}
         {step?.beat.kind === "meet" && !sceneShowing ? (
           // THE MEET STEP: the first-meeting questions at level 0, where a
@@ -1149,7 +1161,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             pace={pace}
             banked={banked}
             xp={clearNote?.xp ?? null}
-            coinsOpen={clearNote?.coinsOpen ?? 0}
+            coinsOpen={sceneSkipped ? 0 : (clearNote?.coinsOpen ?? 0)}
+            sceneSkipped={sceneSkipped}
             reducedMotion={reducedMotion}
             onExit={clearNote?.streak != null && clearNote.celebration?.id !== "first" ? () => setStreakOpen(true) : afterReward}
             offerSlot={
@@ -1305,6 +1318,7 @@ function RewardSlot({
   banked,
   xp,
   coinsOpen,
+  sceneSkipped,
   reducedMotion,
   onExit,
   offerSlot,
@@ -1319,6 +1333,8 @@ function RewardSlot({
   readonly xp: number | null;
   /** Coins a perfect clear would still add, 0 once earned or while the clear is landing. */
   readonly coinsOpen: number;
+  /** A skipped Unit 0 scene is cleared, never called perfect. */
+  readonly sceneSkipped: boolean;
   readonly reducedMotion: boolean;
   readonly onExit: () => void;
   /** The held mistake-to-card offer, laid under the summary card. */
@@ -1330,7 +1346,7 @@ function RewardSlot({
   const outcome = challengeOutcome(run);
   const hinted = run.hintedBeats ?? 0;
   const report = wrapReport({
-    perfect: runFlawless(run),
+    perfect: runFlawless(run) && !sceneSkipped,
     tries: 0,
     wrong: Math.max(0, played - run.clearedBeats - hinted),
     hints: hinted,

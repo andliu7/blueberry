@@ -460,7 +460,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u1-da-predict",
         ideas: [
           {
-            text: "Join the diene's δ− end to the dienophile's δ+ end. That is why a 1-substituted diene gives the 1,2 product on the ring (ortho) and a 2-substituted diene gives 1,4 (para).",
+            text: "Join the diene's δ− end to the dienophile's δ+ end. So a 1-substituted diene gives the 1,2 product (ortho) and a 2-substituted diene gives 1,4 (para).",
             mark: "Join the diene's δ− end to the dienophile's δ+ end",
             source: "u1-cd-pred-ortho-acrolein",
             quote: "Join the diene's δ− end to the dienophile's δ+ end.",
@@ -562,7 +562,7 @@ const STAGES: readonly GuideStage[] = [
 export const U1_GUIDE: UnitGuide = {
   unitId: "u1",
   intro:
-    "What a C=C does to the carbon next to it, then what follows from it. That means adding to dienes, allylic bromination and the Diels-Alder. Read a stage before its lessons, or come back when one trips you up.",
+    "This unit is about what a C=C does to the carbon next to it. That one idea runs through adding to dienes, allylic bromination and the Diels-Alder.",
   stages: STAGES,
   examples: U1_GUIDE_EXAMPLES,
   placeholder: true,

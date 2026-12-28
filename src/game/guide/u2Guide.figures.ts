@@ -1388,7 +1388,7 @@ export const U2_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
             }
           ]
         },
-        "name": "Phenol: charge stays on the ring",
+        "name": "Phenol: weaker acid",
         "focus": true
       },
       {

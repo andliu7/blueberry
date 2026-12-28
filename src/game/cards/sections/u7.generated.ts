@@ -141,8 +141,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-grignard:idea:u7-grg-match",
     "lesson": "u7-grignard",
     "kind": "idea",
-    "front": "A Grignard adds one carbon group to whatever the carbonyl carbon already holds, so methanal ends as a primary alcohol, another aldehyde as a secondary one, ____, and CO₂ as a carboxylic acid.",
-    "back": "a ketone as a tertiary one",
+    "front": "A Grignard adds one carbon group to the carbonyl carbon. Methanal gives a primary alcohol, other aldehydes a secondary one, ____, and CO₂ a carboxylic acid.",
+    "back": "a ketone a tertiary one",
     "why": "Count the groups already on the carbonyl carbon, because the Grignard adds one more. Methanal gives a primary alcohol, any other aldehyde a secondary one, a ketone a tertiary one and CO₂ a carboxylic acid."
   },
   {
@@ -1052,7 +1052,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-bv:idea:u7-bv-tbu",
     "lesson": "u7-bv",
     "kind": "idea",
-    "front": "In a Baeyer-Villiger the new O goes next to ____. H moves best and methyl worst. In between, a tertiary group beats secondary and aryl, which beat primary.",
+    "front": "In a Baeyer-Villiger the new O goes next to ____. The order runs H, 3°, 2° and aryl, 1°, then methyl.",
     "back": "whichever group migrates better",
     "why": "In a Baeyer-Villiger the new O goes next to whichever group migrates better, and the order runs H, 3°, 2° and aryl, 1°, then methyl."
   },

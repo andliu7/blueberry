@@ -4,7 +4,8 @@
  * (beats/parts/PartsLesson.tsx, design: documentation/designs/lesson-parts.md).
  *
  *   1. The lesson opens on its first part with the four part names, and none
- *      of the old wrapper screens (free guess, Skip, tier header, Stop here).
+ *      of the old wrapper screens (free guess, tier header, Stop here). Every
+ *      Learn card can be skipped, and the skip pays and marks nothing.
  *   2. The Starter counts: a wrong pick shows a hint and never the answer, and
  *      it and a pressed hint both lose the flawless bonus, in the bookmark.
  *   3. A bookmark is a claim. One that says Wrap, or holds a malformed part,
@@ -24,6 +25,7 @@ import { asksForCarbons, carbonPick } from "../beats/mcq/carbonPick";
 import { mcqVisualFor } from "../beats/mcq/mcqFigures";
 import { fixedSteps, partsFor } from "../beats/parts/plan";
 import { partsPool } from "../beats/parts/pool";
+import { swipeOf } from "../beats/parts/useCardSwipe";
 import { introFor, markPrimed } from "../beats/priming";
 import { dailyGoalLine } from "../mascot/transitions/lessonBeats";
 import { saveKey } from "../resume/lessonSave";
@@ -180,7 +182,7 @@ describe("a lesson with parts opens on its named parts", () => {
     expect([...host.querySelectorAll(".parts-bar__names li")].map(said)).toEqual(["Learn", "Starter", "Practice", "Wrap"]);
     expect(currentPart()).toBe("Learn");
     expect(text()).toContain(PARTS.takeaway.text);
-    for (const gone of ["Guess first", "Skip", "Stop here", "Still agree", "The map of this lesson", "for Pro", "for Master", "for Prodigy"]) {
+    for (const gone of ["Guess first", "Stop here", "Still agree", "The map of this lesson", "for Pro", "for Master", "for Prodigy"]) {
       expect(text(), gone).not.toContain(gone);
     }
     expect(host.querySelector("[data-preview]")).toBeNull();
@@ -198,6 +200,68 @@ describe("a lesson with parts opens on its named parts", () => {
     await settle(() => currentPart() === "Starter");
     expect(text()).toContain(`Starter, step 1 of ${PARTS.starter.steps.length}`);
     expect(saved()?.part).toBe("starter");
+  });
+});
+
+describe("Learn's cards can be skipped by anyone, the first time included (owner, 28 Dec 2026)", () => {
+  it("carries the skip on every card, and Back goes one card back", async () => {
+    mount();
+    await settle(() => text().includes("Learn, card 1 of"));
+    const total = Number(/card 1 of (\d+)/.exec(text())![1]);
+    expect(button("Back")).toBeUndefined();
+    for (let card = 1; card <= total; card += 1) {
+      expect(button("Skip to the questions"), `card ${card}`).toBeDefined();
+      if (card < total) await press("Next");
+    }
+    await press("Back");
+    expect(text()).toContain(`card ${total - 1} of ${total}`);
+  });
+
+  it("goes to the questions with the bookmark moved on, nothing cleared and no mark lost", async () => {
+    const events = progress.storedJournal().length;
+    mount();
+    await settle(() => text().includes("Learn, card 1 of"));
+    await press("Skip to the questions");
+    await settle(() => currentPart() === "Starter");
+    expect(text()).toContain("Starter, step 1");
+    expect(saved()).toMatchObject({ part: "starter", starterDone: false, flawlessLost: false, hintsUsed: 0 });
+    expect(saved()?.starterSkipped).not.toBe(true);
+    expect(progress.storedJournal().length).toBe(events);
+  });
+
+  it("leads to Practice once the Starter is done, and never calls the Starter skipped", async () => {
+    bookmark({ part: "learn", starterDone: true, flawlessLost: false, hintsUsed: 0 });
+    mount();
+    await settle(() => text().includes("Learn, card 1 of"));
+    await press("Skip to the questions");
+    await settle(() => currentPart() === "Practice", 600);
+    // The clear pays for the Starter and Practice (plan.ts stepsPlayed), the same with Learn read or skipped.
+    expect(saved()).toMatchObject({ part: "practice", starterDone: true });
+    expect(saved()?.starterSkipped).not.toBe(true);
+  });
+
+  it("holds an idea back until a tap, and Next works without one", async () => {
+    mount();
+    await settle(() => text().includes("Learn, card 1 of"));
+    await press("Next");
+    const reveal = () => host.querySelector<HTMLButtonElement>(".parts-reveal");
+    expect(reveal()).not.toBeNull();
+    act(() => reveal()!.click());
+    expect(reveal()).toBeNull();
+    expect(host.querySelector(".parts-card__in")).not.toBeNull();
+    // Opened stays opened on the way back.
+    await press("Next");
+    await press("Back");
+    expect(reveal()).toBeNull();
+  });
+});
+
+describe("a swipe turns a card, a scroll does not", () => {
+  it("reads left as next, right as back, and anything short or steep as neither", () => {
+    expect(swipeOf(-80, 10)).toBe("next");
+    expect(swipeOf(80, -10)).toBe("back");
+    expect(swipeOf(-30, 0)).toBeNull();
+    expect(swipeOf(-80, 70)).toBeNull();
   });
 });
 

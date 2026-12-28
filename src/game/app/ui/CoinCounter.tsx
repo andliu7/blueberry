@@ -169,7 +169,7 @@ export function CoinCounter({
   instant = false,
   payFrom,
   payOrigin,
-  payDelay = 420,
+  payDelay = 900,
   payLayer,
   onPaid,
   onStep,
@@ -191,7 +191,10 @@ export function CoinCounter({
   readonly payFrom?: number;
   /** Where the paying coins leave from. Defaults to the middle of the screen. */
   readonly payOrigin?: () => Point | null;
-  /** Ms before the first coin leaves. */
+  /**
+   * Ms before the first coin leaves. The header's own wait is until its "+N XP"
+   * has lifted off (Hud.tsx, XP_MOMENT), so the two arrive one after the other.
+   */
   readonly payDelay?: number;
   /** The layer the paying coins fly in. Default: above everything on the page. */
   readonly payLayer?: HTMLElement | null;
@@ -213,7 +216,7 @@ export function CoinCounter({
   });
   const [paidTo, setPaidTo] = useState<number | null>(pay === null ? null : pay.from);
   const rootRef = useRef<HTMLSpanElement>(null);
-  const [catchTick, setCatchTick] = useState(0);
+  const catching = useRef<Animation | null>(null);
   const [landedAll, setLandedAll] = useState(false);
   const flying = paidTo !== null && !landedAll;
   // While coins land, and after, until the balance moves on, the number IS the
@@ -246,7 +249,15 @@ export function CoinCounter({
     (landed: number) => {
       const at = pay?.steps[landed - 1] ?? value;
       setPaidTo(at);
-      setCatchTick((n) => n + 1);
+      // The coin swallows each arrival. Coins land closer together than a pulse
+      // lasts, so one that lands mid pulse rides it: restarting made it stutter.
+      const coin = rootRef.current?.querySelector(".coin-counter-coin");
+      if (coin && typeof coin.animate === "function" && catching.current?.playState !== "running") {
+        catching.current = coin.animate([{ transform: "scale(1)" }, { transform: "scale(1.24)", offset: 0.4 }, { transform: "scale(1)" }], {
+          duration: 150,
+          easing: "ease-out",
+        });
+      }
       onStep?.(at);
     },
     [pay, value, onStep],
@@ -262,7 +273,7 @@ export function CoinCounter({
     <span
       ref={rootRef}
       className={`coin-counter${size === "hero" ? " coin-counter--hero" : ""}`}
-      data-catch={catchTick === 0 ? undefined : catchTick % 2 === 0 ? "a" : "b"}
+      data-paid={landedAll && held ? "" : undefined}
       data-paying={flying ? "" : undefined}
       data-phase={phase}
       data-dir={down ? "down" : "up"}
@@ -270,6 +281,8 @@ export function CoinCounter({
       {/* One coin and the number (owner, 6 Nov: "the top right should be a singular coin"). */}
       <span className="coin-counter-stack" aria-hidden>
         <span className="coin-counter-coin">{mark}</span>
+        {/* The full stop: one ring off the coin as the last one lands. */}
+        {landedAll && held ? <span className="coin-counter-ring" /> : null}
       </span>
       <span className="hud-value hud-ink-diamond coin-counter-value" data-coin-value>
         {formatCoins(shown)}
@@ -282,7 +295,7 @@ export function CoinCounter({
       <span className="sr-only" aria-live="polite">
         {gain === null || flying ? "" : `${gain.amount > 0 ? "Plus" : "Minus"} ${Math.abs(gain.amount)} ${Math.abs(gain.amount) === 1 ? "coin" : "coins"}.`}
       </span>
-      {pay !== null ? <CoinStream count={pay.count} from={origin} to={coinCentre} delay={payDelay} layer={payLayer} onLand={land} onDone={paid} /> : null}
+      {pay !== null && !landedAll ? <CoinStream count={pay.count} from={origin} to={coinCentre} delay={payDelay} layer={payLayer} onLand={land} onDone={paid} /> : null}
     </span>
   );
 }

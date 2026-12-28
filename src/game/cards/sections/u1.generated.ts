@@ -531,7 +531,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-da-predict:idea:u1-cd-pred-ortho-acrolein",
     "lesson": "u1-da-predict",
     "kind": "idea",
-    "front": "____. That is why a 1-substituted diene gives the 1,2 product on the ring (ortho) and a 2-substituted diene gives 1,4 (para).",
+    "front": "____. So a 1-substituted diene gives the 1,2 product (ortho) and a 2-substituted diene gives 1,4 (para).",
     "back": "Join the diene's δ− end to the dienophile's δ+ end",
     "why": "Join the diene's δ− end to the dienophile's δ+ end."
   },

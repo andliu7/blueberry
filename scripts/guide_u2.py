@@ -213,7 +213,7 @@ def build() -> dict:
     ex["u2-phenol"] = {
         "caption": "A CHO para to the OH takes phenoxide's charge onto its own O by resonance. That steadies the base, so 4-hydroxybenzaldehyde is the stronger acid.",
         "panels": [
-            focus(named(phen, "Phenol", "charge stays on the ring", hi=("[OX2H1]",))),
+            focus(named(phen, "Phenol", "weaker acid", hi=("[OX2H1]",))),
             BREAK,
             focus(named(hbz, "4-Hydroxybenzaldehyde", "stronger acid", hi=("[CX3H1]=O",))),
         ],

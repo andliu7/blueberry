@@ -36,7 +36,7 @@ import {
 } from "../cards/sections/sectionDecks";
 import { parseSectionRoute, SECTION_DECK_UNITS, sectionDeckHref, sectionFigureOf } from "../cards/sections/sectionRoute";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
-import { hasUnitGuide } from "../guide";
+import { loadUnitGuide } from "../guide";
 import type { UnitGuide } from "../guide/types";
 import { unitSections } from "../tabs/pathway/testOuts";
 import { DefinitionSide, TermSide } from "../tabs/cards/CardSides";
@@ -192,9 +192,10 @@ describe("the decks", () => {
     }
   });
 
-  it("each open from the path's link on their section, with cards in them", () => {
-    // PathwayTab shows the link when the unit has a guide and builds it with hrefForTab, to load no deck code.
-    for (const unit of PATHWAY_UNITS) expect(hasUnitGuide(unit.id), unit.id).toBe(SECTION_DECK_UNITS.has(unit.id));
+  it("each open from the path's link on their section, with cards in them", async () => {
+    // PathwayTab shows the link when the unit has decks (SECTION_DECK_UNITS) and builds it with hrefForTab, to load no deck code.
+    // Every unit has a guide page, but one still being written (no stages, Unit 15) has nothing to make cards from.
+    for (const unit of PATHWAY_UNITS) expect((await loadUnitGuide(unit.id))!.stages.length > 0, unit.id).toBe(SECTION_DECK_UNITS.has(unit.id));
     for (const unit of PATHWAY_UNITS.filter((entry) => SECTION_UNITS.includes(entry.id))) {
       for (const section of unitSections(unit)) {
         const href = hrefForTab("cards", "section", unit.id, String(section.number));
