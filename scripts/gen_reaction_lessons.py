@@ -43,24 +43,17 @@ PLAYS_OUT = ROOT / "src" / "game" / "pathway-sheet" / "play" / "reactionPlays.ge
 
 # Lesson, wheel reaction, wheel variant, wheel condition. The variant is the lesson's own substrate (methanal is an
 # aldehyde, propanone a ketone).
+# A reaction the sandbox has too is not linked here: the lesson plays the one a student can also draw.
 WHEEL_LINKS = [
     ("u3-c-to-ch2", "wolff-kishner", "ketone", "base"),
-    ("u7-grignard", "grignard", "aldehyde", "neutral"),
-    ("u7-hydride", "hydride-reduction", "aldehyde", "neutral"),
     ("u7-hydride", "hydride-reduction", "aldehyde", "lialh4"),
     ("u7-cannizzaro", "cannizzaro", "aldehyde", "base"),
-    ("u7-hydration", "hydrate", "aldehyde", "base"),
     ("u7-thioacetal", "thioacetal-raney", "ketone", "acid"),
     ("u7-imine", "imine", "aldehyde", "acid"),
     ("u7-ald-to-acid", "aldehyde-oxidation", "aldehyde", "acid"),
     ("u7-enamine", "enamine", "aldehyde", "acid"),
     ("u7-to-ch2", "wolff-kishner", "ketone", "base"),
-    ("u7-bv", "baeyer-villiger", "ketone", "neutral"),
     ("u9-tautomer", "keto-enol", "ketone", "base"),
-    ("u9-halo-acid", "alpha-halogenation", "ketone", "acid"),
-    ("u9-haloform", "haloform", "ketone", "base"),
-    ("u9-aldol", "aldol", "ketone", "base"),
-    ("u9-aldol-cond", "aldol-condensation", "ketone", "base"),
 ]
 # Where a lesson has the same reaction in acid and in base, the two keys say only that.
 SHORT = {"hydrate-formaldehyde-water": "In acid", "enol-acetone-acid": "In acid"}
@@ -89,6 +82,11 @@ PATTERNS = {
     "carbanion": ["[#6-]"],
     "Criegee intermediate": ["[OX2H]-[CX4]-[OX2;+0]-[OX2]"],
     "trihalo ketone": ["O=[#6]-[CX4]([Cl,Br,I])([Cl,Br,I])[Cl,Br,I]"],
+    "ammonium": ["[NX4+]"],
+    "phthalimide anion": ["[N-](C=O)C=O"],
+    "N-bromoamide": ["[NX3;H1](Br)C=O"],
+    "N-nitrosamine": ["[NX3;+0]-N=[O+0]"],
+    "diazohydroxide": ["N=N-[OX2H]"],
     "Michael adduct": ["O=[#6]-[CX4]-[CX4]-[CX4]-[#6]=O"],
 }
 SAID = {"tetrahedral": "tetrahedral intermediate"}  # the catalogue's own fuller wording, row 8.5

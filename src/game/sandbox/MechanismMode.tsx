@@ -188,7 +188,28 @@ function endScene(mech: SandboxMechanism): SkeletalScene {
  * screen and the player still draw every hydrogen and every pair. The box is the kept atoms'. Pure, so a test reads it.
  */
 export function thumbScene(mech: SandboxMechanism): SkeletalScene {
-  return packScene(bareScene(startScene(mech), false));
+  return packScene(foldHydrogens(bareScene(startScene(mech), false)));
+}
+
+/**
+ * The hydrogens on an O, N or S written into its label (H₂O, not three loose letters). At this size the bond between
+ * them is shorter than the letters, so nothing showed that they belong together.
+ */
+export function foldHydrogens(scene: SkeletalScene): SkeletalScene {
+  const byId = new Map(scene.atoms.map((a) => [a.id, a]));
+  const host = new Map<string, string>();
+  for (const b of scene.bonds) {
+    if (b.order0 <= 0) continue;
+    for (const [h, x] of [[b.a, b.b], [b.b, b.a]] as const) {
+      if (byId.get(h)?.el === "H" && ["O", "N", "S"].includes(byId.get(x)?.el ?? "")) host.set(h, x);
+    }
+  }
+  const extra = (id: string) => [...host.values()].filter((x) => x === id).length;
+  return {
+    ...scene,
+    atoms: scene.atoms.filter((a) => !host.has(a.id)).map((a) => ({ ...a, h: a.h + extra(a.id) })),
+    bonds: scene.bonds.filter((b) => !host.has(b.a) && !host.has(b.b)),
+  };
 }
 
 /**

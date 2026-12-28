@@ -52,7 +52,7 @@ function sn2Atoms(s: SandboxStep): { nu: string; c: string; lg: string } {
 describe("SN2 is drawn as a back-side attack (critic: 56, 34 and 33 degrees under a caption that says 'from the back')", () => {
   const sn2 = everyStep.filter((e) => e.s.kind === "concerted_substitution");
 
-  it("there are eleven of them: the three SN2 entries, six in unit 5, the enolate alkylation and the alkylation in the acetoacetic ester synthesis", () => {
+  it("there are fifteen of them: the three SN2 entries, six in unit 5, the enolate alkylation, the alkylation in the acetoacetic ester synthesis, and four in unit 10", () => {
     expect(sn2.map((e) => `${e.m.id}#${e.k + 1}`)).toEqual([
       "sn2-bromomethane-hydroxide#1",
       "sn2-2-bromobutane-cyanide#1",
@@ -65,6 +65,10 @@ describe("SN2 is drawn as a back-side attack (critic: 56, 34 and 33 degrees unde
       "epoxide-opening-water-acid#2",
       "enolate-alkylation-cyclohexanone#2",
       "acetoacetic-ester-1-bromobutane#2",
+      "over-alkylation-ammonia#1",
+      "over-alkylation-ammonia#3",
+      "gabriel-benzyl-bromide#2",
+      "azide-1-bromobutane#1",
     ]);
   });
 
@@ -115,7 +119,7 @@ describe("E2 is drawn anti (critic: the H and the Br sat on the same side of the
   it("the H the base takes and the leaving group are on opposite sides of the bond that becomes C=C", () => {
     // Benzyne is left out: its H and Cl sit on neighbouring carbons of a flat ring, so they can only be on the same side.
     const e2 = everyStep.filter((e) => e.s.kind === "concerted_elimination" && e.m.id !== "benzyne-chlorobenzene-amide");
-    expect(e2).toHaveLength(2);
+    expect(e2).toHaveLength(3);
     for (const { m, s } of e2) {
       const p = places(s.from);
       const el = new Map(s.from.species.flatMap((sp) => sp.atoms.map((a) => [a.id, a.el] as const)));
@@ -141,7 +145,7 @@ describe("a reagent that joins mid-mechanism appears whole (critic: H3O+ was thr
     return s.from.species.some((sp) => sp.atoms.some((a) => !before.has(a.id)));
   });
 
-  it("twelve steps have a newcomer: benzene in four aromatic substitutions, iodomethane in the Williamson, methanol after the epoxide opens, iodomethane in the enolate alkylation, the acid of each Claisen and Dieckmann workup, and two in the acetoacetic ester synthesis", () => {
+  it("thirty-seven steps have a newcomer, nine of them in unit 10 and sixteen in the reactions added on 26 Dec (the acid after a Grignard or a hydride, the iodine and hydroxide of a haloform): benzene in four aromatic substitutions, iodomethane in the Williamson, methanol after the epoxide opens, iodomethane in the enolate alkylation, the acid of each Claisen and Dieckmann workup, and two in the acetoacetic ester synthesis", () => {
     expect(joining.map((e) => `${e.m.id}#${e.k + 1}`)).toEqual([
       "eas-bromination-benzene#2",
       "eas-nitration-benzene#3",
@@ -149,12 +153,37 @@ describe("a reagent that joins mid-mechanism appears whole (critic: H3O+ was thr
       "eas-acylation-benzene-acetyl-chloride#3",
       "williamson-ethanol-iodomethane#2",
       "epoxide-opening-methoxide#2",
+      "grignard-acetone#2",
+      "hydride-cyclohexanone-nabh4#2",
+      "grignard-cyclohexenone#2",
+      "acyl-chloride-methylamine#3",
+      "ester-grignard-twice#3",
+      "ester-grignard-twice#4",
+      "ester-lialh4#3",
+      "ester-lialh4#4",
+      "decarboxylation-acetoacetic-acid#2",
+      "alpha-bromination-acetone-acid#3",
+      "haloform-acetophenone-iodine#2",
+      "haloform-acetophenone-iodine#3",
+      "haloform-acetophenone-iodine#4",
+      "haloform-acetophenone-iodine#5",
+      "haloform-acetophenone-iodine#6",
+      "haloform-acetophenone-iodine#7",
       "enolate-alkylation-cyclohexanone#2",
       "claisen-ethyl-acetate#5",
       "crossed-claisen-ethyl-benzoate#5",
       "dieckmann-diethyl-adipate#5",
       "acetoacetic-ester-1-bromobutane#2",
       "acetoacetic-ester-1-bromobutane#3",
+      "over-alkylation-ammonia#2",
+      "over-alkylation-ammonia#3",
+      "reductive-amination-acetone#3",
+      "gabriel-benzyl-bromide#2",
+      "hofmann-rearrangement-benzamide#2",
+      "hofmann-rearrangement-benzamide#3",
+      "diazonium-aniline#3",
+      "diazonium-aniline#4",
+      "azo-coupling-dimethylaniline#2",
     ]);
   });
 

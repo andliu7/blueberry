@@ -142,7 +142,10 @@ class Step:
     # Atoms RDKit calls the same only when handedness or the drawn double bonds are set aside: either carbon of a meso
     # epoxide ("mirror"), either ortho H of a halobenzene ("ring"). They grade as the same answer.
     alike: str = ""
+    mover: str = ""  # a pattern whose first atom is the group that shifts: the bond it leaves with is the bond it makes
     pin: str = ""  # a pattern whose first atom is one of those equivalent atoms: the step is run on the lowest numbered one
+    tidy: bool = False  # the end is drawn with a new open-chain C=C trans, and an O-H turned off its neighbours
+    either_way: bool = False  # a ring of carbon and oxygen pairs moving at once: its arrows run either way round, and both are right
 
 
 @dataclass
@@ -192,6 +195,11 @@ class Entry:
     # On a ring that is attacked by its pi pair, draw only the H that leaves. All six carbons are the same, so it gives
     # nothing away, and six H letters would crowd the ring.
     quiet_ring: bool = False
+    # An entry that stops before the catalogue row's product (or that the catalogue lists for reference only) brings its
+    # own rule for its end, run on `fed`. `then` carries that end on, and must reach the row's product (from `then_from`).
+    template: str | None = None
+    then: str | None = None
+    then_from: list[str] | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -1097,16 +1105,22 @@ ARENES = [
 ]
 
 ENTRIES += ARENES
+import mech_amines  # noqa: E402  (unit 10)
+ENTRIES += mech_amines.entries(Entry, Step, Mistake)
+import mech_gaps  # noqa: E402  (units 1, 7, 8, 9 and 12)
+mech_gaps.place(ENTRIES, Entry, Step, Mistake)
 
 # Entries that run clean but wait for the owner's chemist. Never written to a shipped file.
-HELD: list[Entry] = []
+HELD: list[Entry] = mech_gaps.held(Entry, from_wheel)
 
 # ---------------------------------------------------------------------------
 # Checks
 # ---------------------------------------------------------------------------
 
+# Units drawn with every H of an OH2+ shown and the Sn2 nucleophile walked round to the back.
+TEXTBOOK_UNITS = {3, 4, 5, 10}
 STEP_KINDS = {"concerted_substitution", "concerted_elimination", "leaving_group_departure", "nucleophilic_attack", "proton_transfer",
-              "ring_closure", "pericyclic_step"}
+              "ring_closure", "pericyclic_step", "alkyl_shift"}
 CAUSES = {"substitution_not_favoured_under_conditions", "elimination_not_favoured_under_conditions"}
 POLAR_MIN = 0.4  # Pauling difference marked with delta signs (C-Br at 0.41 is marked, C-H at 0.35 is not)
 
@@ -1180,6 +1194,31 @@ def catalogue_product(row_id: str, fed: list[str] | None, where: str) -> str:
     return got
 
 
+def one_product(smarts: str, reactants: list[str], where: str) -> str:
+    rxn = AllChem.ReactionFromSmarts(smarts)
+    seen = set()
+    for ps in rxn.RunReactants(tuple(W.mol(x) for x in reactants)):
+        seen.add(Chem.MolToSmiles(W.mol(Chem.MolToSmiles(W.drill.gsr.fix_h(ps[0])))))
+    if len(seen) != 1:
+        fail(f"{where}: the entry's own rule gives {len(seen)} products for {reactants}: {sorted(seen)}")
+    return next(iter(seen))
+
+
+def entry_product(entry: Entry, where: str) -> str:
+    """What the steps must end at: the catalogue row's product, or the entry's own rule checked against the row."""
+    if entry.template is None:
+        if entry.catalogue is None:
+            fail(f"{where}: an entry outside the reaction table names its catalogue row")
+        return catalogue_product(entry.catalogue, entry.fed, where)
+    got = one_product(entry.template, entry.fed or entry.reactants, where)
+    if entry.catalogue is not None:
+        want = catalogue_product(entry.catalogue, entry.then_from or entry.fed, where)
+        end = one_product(entry.then, [got], where)
+        if end != want:
+            fail(f"{where}: the end carried on gives {end}, catalogue row {entry.catalogue} gives {want}")
+    return got
+
+
 def model_3d(smiles: str, where: str) -> dict:
     """The product as a 3-D model: ETKDGv3 then MMFF, centred, every H included (the sandbox's own recipe)."""
     h = Chem.AddHs(W.mol(smiles))
@@ -1187,6 +1226,9 @@ def model_3d(smiles: str, where: str) -> dict:
     params.randomSeed = MODEL_SEED
     if AllChem.EmbedMolecule(h, params) != 0:
         fail(f"{where}: no 3-D model for {smiles}")
+    # An open-chain C=C with no geometry in its SMILES is embedded either way at random: the model shows the trans one.
+    if mech_gaps.make_trans(h, h.GetConformer()) and AllChem.EmbedMolecule(h, params) != 0:
+        fail(f"{where}: no trans 3-D model for {smiles}")
     AllChem.MMFFOptimizeMolecule(h, maxIters=2000)
     conf = h.GetConformer()
     pts = [conf.GetAtomPosition(i) for i in range(h.GetNumAtoms())]
@@ -1258,7 +1300,12 @@ def run(state: Chem.Mol, steps: list[Step], where: str, counter: list[int] | Non
         if sum(a.GetFormalCharge() for a in before.GetAtoms()) != sum(a.GetFormalCharge() for a in after.GetAtoms()):
             fail(f"{sw}: charge not conserved")
         en = {W.mapno(a): W.PAULING.get(a.GetSymbol(), 2.55) for a in before.GetAtoms()} if st.en_pivot else None
-        arrows = W.derive_arrows(lp0, b0, lp1, b1, sw, st.en_pivot, en)
+        if st.mover:
+            hit = {h[0] for h in before.GetSubstructMatches(Chem.MolFromSmarts(st.mover))}
+            if len(hit) != 1:
+                fail(f"{sw}: the mover pattern must match one group, matched {len(hit)}")
+            en = {W.mapno(a): float(a.GetIdx() in hit) for a in before.GetAtoms()}
+        arrows = W.derive_arrows(lp0, b0, lp1, b1, sw, st.en_pivot or bool(st.mover) or st.either_way, en)
         runs.append((st, before, after, arrows))
         state = after
     return runs, state
@@ -1312,7 +1359,7 @@ def shown_hydrogens(all_runs: list[tuple], quiet_ring: bool = False, whole_water
     def hs(atom: Chem.Atom) -> set[int]:
         return {W.mapno(n) for n in atom.GetNeighbors() if n.GetAtomicNum() == 1}
 
-    for _st, before, after, arrows in all_runs:
+    for st, before, after, arrows in all_runs:
         atoms = heavy_id(before)
         hit = W.arrow_atoms(arrows)
         heavy_hit = {i for i in hit if atoms[i].GetAtomicNum() > 1}
@@ -1360,7 +1407,8 @@ def shown_hydrogens(all_runs: list[tuple], quiet_ring: bool = False, whole_water
                 if next_to_carbonyl or on_oxygen:
                     out |= hs(c)
         for i in heavy_hit:
-            if atoms[i].GetSymbol() != "C":
+            # Nothing turns inside out in a cyclic step, or at the carbon a metal hands over: its H stay unwritten.
+            if atoms[i].GetSymbol() != "C" or st.either_way or any(n.GetSymbol() == "Mg" for n in atoms[i].GetNeighbors()):
                 continue
             mine = [k for k in set(b0) | set(b1) if i in k]
             loses = any(b1.get(k, 0) < b0.get(k, 0) for k in mine)
@@ -1981,7 +2029,9 @@ def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where
         pos = {i: p for i, p in pos.items() if i in here}
         first = not pos
         fresh_atoms = {W.mapno(a) for a in disp0.GetAtoms() if W.mapno(a) not in pos}
-        pos0 = W.free_layout(disp0) if first else W.glide_layout(disp0, pos)
+        # A cyclic step is drawn as the ring its atoms sit in, before and after (a diene bent round to its partner).
+        ring = mech_gaps.ring_layout(W, before, after, shown) if st.kind == "pericyclic_step" and first else None
+        pos0 = (ring or W.free_layout(disp0)) if first else W.glide_layout(disp0, pos)
         if first:
             pos0 = W.pre_associate(before, after, pos0, shown)
         else:
@@ -1993,10 +2043,13 @@ def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where
             pos0 = pose_partners(before, after, arrows, shown, pos0, st.kind, keep, fresh_atoms)
         hit = W.arrow_atoms(arrows)
         fold = None
-        if k + 1 < len(runs) and not runs[k + 1][0].add:
+        if k + 1 < len(runs) and not runs[k + 1][0].add and runs[k + 1][0].kind != "alkyl_shift":
             fold = fold_for(after, shown, runs[k + 1][1], runs[k + 1][2])
         disp1 = W.display_mol(after, shown)
-        pos1 = square_metal(disp1, place_loose_ends(disp1, spread_crowded(disp1, glide(disp1, pos0, fold))))
+        shape = ring if st.either_way else mech_gaps.trans_layout(W, disp1) if st.tidy else fold
+        pos1 = square_metal(disp1, place_loose_ends(disp1, spread_crowded(disp1, glide(disp1, pos0, shape))))
+        if st.tidy:
+            pos1 = mech_gaps.part_hydroxyls(W, disp1, pos1)
         if k + 1 < len(runs):
             nst, nbefore, nafter, narrows = runs[k + 1]
             # The next step's partner comes over while this step plays, so its attack arrow is short. Only a molecule
@@ -2067,6 +2120,11 @@ def resonance_rows(state: Chem.Mol, shown: set[int], pos: dict, hit: set[int], w
     if len(mols) < 2:
         fail(f"{where}: no resonance forms found")
     scores = [W.score(m) for m in mols]
+    # A carbocation off a ring: when the rules tie, the form with its plus on the more substituted carbon counts more.
+    plus = [[a for a in m.GetAtoms() if a.GetSymbol() == "C" and a.GetFormalCharge() > 0] for m in mols]
+    chain = len(set(scores)) == 1 and all(len(p) == 1 and not p[0].IsInRing() for p in plus)
+    if chain:
+        scores = [(*s, -sum(1 for n in p[0].GetNeighbors() if n.GetSymbol() == "C")) for s, p in zip(scores, plus)]
     best = min(scores)
     tie = scores.count(best) > 1
     ranked = sorted(zip(scores, range(len(mols))))
@@ -2078,6 +2136,9 @@ def resonance_rows(state: Chem.Mol, shown: set[int], pos: dict, hit: set[int], w
                 fail(f"{where}: a tie for best among unequal forms needs its own words")
             sign = "plus" if sum(a.GetFormalCharge() for a in m.GetAtoms()) > 0 else "minus"
             why = f"The {sign} sits on this ring carbon here. {'Three' if len(mols) == 3 else len(mols)} ring carbons share it."
+        elif chain:
+            why = ("The plus sits on the more substituted carbon here, so this form counts more." if scores[n] == best
+                   else "The plus sits on a less substituted carbon here, so this form counts less.")
         elif scores[n] == best:
             other = mols[ranked[1][1]]
             why = W.why_major(best, scores[ranked[1][1]], m, other)
@@ -2117,7 +2178,7 @@ def mistakes_for(before: Chem.Mol, st: Step, where: str) -> list[dict]:
 def nbefore_known(nbefore: Chem.Mol, pos1: dict) -> Chem.Mol:
     """The next step's start, less any reagent that only joins then (it has no place yet, and is posed when it arrives)."""
     rw = Chem.RWMol(nbefore)
-    for a in sorted((a.GetIdx() for a in nbefore.GetAtoms() if W.mapno(a) not in pos1 and a.GetAtomicNum() > 1), reverse=True):
+    for a in sorted((a.GetIdx() for a in nbefore.GetAtoms() if W.mapno(a) not in pos1 and (a.GetAtomicNum() > 1 or a.GetDegree() == 0)), reverse=True):
         # take the newcomer's hydrogens with it
         for n in sorted((n.GetIdx() for n in rw.GetAtomWithIdx(a).GetNeighbors() if n.GetAtomicNum() == 1), reverse=True):
             rw.RemoveAtom(n)
@@ -2161,9 +2222,7 @@ def build(entry: Entry, table: dict) -> dict:
     elif entry.product_ref is not None:
         end_check(after_trunk, table_products(table, *entry.product_ref), where)
     else:
-        if entry.catalogue is None:
-            fail(f"{where}: an entry outside the reaction table names its catalogue row")
-        product_smiles = catalogue_product(entry.catalogue, entry.fed, where)
+        product_smiles = entry_product(entry, where)
         if entry.stereo:
             both = stereo_product(entry, product_smiles)
             ends = {Chem.MolToSmiles(Chem.RemoveHs(W.frag_mol(after_trunk, f))) for f in Chem.GetMolFrags(after_trunk, asMols=False, sanitizeFrags=False)}
@@ -2171,7 +2230,7 @@ def build(entry: Entry, table: dict) -> dict:
         end_check(after_trunk, [product_smiles], where)
 
     all_runs = trunk_runs + [x for runs, _ in route_runs.values() for x in runs]
-    shown = shown_hydrogens(all_runs, entry.quiet_ring, whole_water=3 <= entry.unit <= 5)
+    shown = shown_hydrogens(all_runs, entry.quiet_ring, whole_water=entry.unit in TEXTBOOK_UNITS)
     # Equivalent atoms look the same: if one water shows its H, every water does. Checked on the start, and on the
     # state each later reagent joins.
     for state in [start] + [before for st, before, _a, _ar in all_runs if st.add]:
@@ -2184,7 +2243,7 @@ def build(entry: Entry, table: dict) -> dict:
     for _st, _b, _a, arrows in all_runs:
         near |= W.arrow_atoms(arrows)
 
-    trunk_rows, pos = lay_out(trunk_runs, shown, {}, near, where, entry.stereo, back_side=3 <= entry.unit <= 5)
+    trunk_rows, pos = lay_out(trunk_runs, shown, {}, near, where, entry.stereo, back_side=entry.unit in TEXTBOOK_UNITS)
     steps = finish(trunk_rows, "s", 0)
     if entry.fork is not None:
         fav = next(r for r in entry.fork.routes if r.favoured)
@@ -2235,7 +2294,7 @@ def build(entry: Entry, table: dict) -> dict:
         "successLine": text(entry.success_line, f"{where} success"),
         "unit": entry.unit,
         **({"productRef": {"pair": entry.product_ref[0], "family": entry.product_ref[1]}} if entry.product_ref is not None else {}),
-        **({"catalogue": entry.catalogue, "product3d": model_3d(product_smiles, where)} if product_smiles is not None else {}),
+        **({**({"catalogue": entry.catalogue} if entry.catalogue is not None else {}), "product3d": model_3d(product_smiles, where)} if product_smiles is not None else {}),
         "pathwayNodes": entry.pathway_nodes,
         "sourceRef": entry.source_ref,
         "review": entry.review,

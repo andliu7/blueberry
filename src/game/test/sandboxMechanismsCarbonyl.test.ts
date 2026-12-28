@@ -22,12 +22,15 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { conservedTotals, declaredDeltas, deltaMismatches, derivedFormalCharge, isElement, observedDeltas } from "@blueberry/chem-core";
 import { MECHANISMS_U0 } from "../sandbox/mechanisms/u0.generated";
+import { MECHANISMS_U1 } from "../sandbox/mechanisms/u1.generated";
+import { MECHANISMS_U12 } from "../sandbox/mechanisms/u12.generated";
 import { MECHANISMS_U3 } from "../sandbox/mechanisms/u3.generated";
 import { MECHANISMS_U4 } from "../sandbox/mechanisms/u4.generated";
 import { MECHANISMS_U5 } from "../sandbox/mechanisms/u5.generated";
 import { MECHANISMS_U7 } from "../sandbox/mechanisms/u7.generated";
 import { MECHANISMS_U8 } from "../sandbox/mechanisms/u8.generated";
 import { MECHANISMS_U9 } from "../sandbox/mechanisms/u9.generated";
+import { MECHANISMS_U10 } from "../sandbox/mechanisms/u10.generated";
 import type { SandboxMechanism, SandboxStep } from "../sandbox/mechanismTypes";
 import { findMechanism, questionFromMechanism, reactingAtoms, SANDBOX_MECHANISMS, targetCarbons, UNIT_NAMES } from "../sandbox/mechanismQuestion";
 import { laterUnits, productViewOnOpen, reagentLine, startScene, STILL_PAD } from "../sandbox/MechanismMode";
@@ -63,19 +66,37 @@ function fingerprint(state: SandboxStep["from"]): string[] {
 const CLAISEN = ["proton_transfer:3", "nucleophilic_attack:3", "leaving_group_departure:2", "proton_transfer:3", "proton_transfer:3"];
 
 describe("each carbonyl mechanism (pinned)", () => {
-  it("has the seventeen entries, in course order (eight from the first night, six added in fix round 1, three in fix round 2)", () => {
+  it("has its thirty-five entries, in course order (seventeen from December, eighteen added on 26 Dec for lessons that had none)", () => {
     expect(CARBONYL.map((m) => m.id)).toEqual([
+      "grignard-acetone",
+      "hydride-cyclohexanone-nabh4",
+      "grignard-cyclohexenone",
+      "hydrate-formaldehyde-hydroxide",
       "cyanohydrin-acetone",
       "hydrate-formaldehyde-water",
       "hemiacetal-acetaldehyde-methanol",
       "acetal-acetone-methanol",
       "cyclic-acetal-cyclohexanone-ethylene-glycol",
+      "baeyer-villiger-cyclohexanone",
+      "acyl-chloride-methoxide",
+      "acyl-chloride-methylamine",
+      "anhydride-from-acetate",
+      "anhydride-methylamine",
       "fischer-esterification-acetic-acid-ethanol",
       "ester-hydrolysis-ethyl-acetate-acid",
       "saponification-ethyl-acetate",
       "transesterification-ethyl-acetate-methoxide",
+      "ester-grignard-twice",
+      "ester-lialh4",
+      "decarboxylation-acetoacetic-acid",
       "enol-acetone-acid",
+      "alpha-bromination-acetone-acid",
+      "haloform-acetophenone-iodine",
       "enolate-alkylation-cyclohexanone",
+      "aldol-acetaldehyde",
+      "aldol-condensation-acetaldehyde",
+      "crossed-aldol-acetone-benzaldehyde",
+      "intramolecular-aldol-hexanedione",
       "claisen-ethyl-acetate",
       "crossed-claisen-ethyl-benzoate",
       "dieckmann-diethyl-adipate",
@@ -83,7 +104,7 @@ describe("each carbonyl mechanism (pinned)", () => {
       "robinson-cyclohexanone-mvk",
       "acetoacetic-ester-1-bromobutane",
     ]);
-    expect(SANDBOX_MECHANISMS.length).toBe(MECHANISMS_U0.length + MECHANISMS_U3.length + MECHANISMS_U4.length + MECHANISMS_U5.length + CARBONYL.length);
+    expect(SANDBOX_MECHANISMS.length).toBe(MECHANISMS_U0.length + MECHANISMS_U1.length + MECHANISMS_U3.length + MECHANISMS_U4.length + MECHANISMS_U5.length + CARBONYL.length + MECHANISMS_U10.length + MECHANISMS_U12.length);
   });
 
   /** How many H3O+ are in a state: the acid catalyst, there at the start and back at the end. */
@@ -379,17 +400,35 @@ describe("the 16 Dec spec, over every mechanism in the sandbox", () => {
       expect(["standard", "chemist_checked"]).toContain(m.review);
     }
     expect(CARBONYL.map((m) => m.name)).toEqual([
+      "Grignard addition",
+      "Hydride reduction",
+      "Enone Grignard",
+      "Hydrate formation in base",
       "Cyanohydrin formation",
       "Hydrate formation",
       "Hemiacetal formation",
       "Acetal formation",
       "Cyclic acetal",
+      "Baeyer-Villiger",
+      "Acyl chloride to ester",
+      "Acyl chloride to amide",
+      "Making an anhydride",
+      "Anhydride to amide",
       "Fischer esterification",
       "Ester hydrolysis in acid",
       "Saponification",
       "Transesterification",
+      "Ester Grignard",
+      "Ester and LiAlH₄",
+      "Loss of CO₂",
       "Keto-enol tautomerism",
+      "α-Bromination in acid",
+      "Haloform reaction",
       "Enolate alkylation",
+      "Aldol addition",
+      "Aldol condensation",
+      "Crossed aldol",
+      "Intramolecular aldol",
       "Claisen condensation",
       "Crossed Claisen",
       "Dieckmann condensation",
@@ -431,7 +470,7 @@ describe("the 16 Dec spec, over every mechanism in the sandbox", () => {
 
 describe("the list and the route", () => {
   it("lists the later units in course order, each with its name", () => {
-    expect(laterUnits(SANDBOX_MECHANISMS)).toEqual([3, 4, 5, 7, 8, 9]);
+    expect(laterUnits(SANDBOX_MECHANISMS)).toEqual([1, 3, 4, 5, 7, 8, 9, 10, 12]);
     for (const u of laterUnits(SANDBOX_MECHANISMS)) expect(UNIT_NAMES[u]).toBeTruthy();
     expect(MECHANISMS_U0.every((m) => m.unit === 0)).toBe(true);
   });
@@ -450,7 +489,7 @@ describe("the list and the route", () => {
   });
 
   it("the generated files are the generator's (never edited by hand)", () => {
-    for (const u of [3, 4, 5, 7, 8, 9]) {
+    for (const u of [1, 3, 4, 5, 7, 8, 9, 10, 12]) {
       const raw = readFileSync(path.join(ROOT, `src/game/sandbox/mechanisms/u${u}.generated.ts`), "utf8");
       expect(raw.startsWith("// GENERATED by scripts/gen_mechanisms.py")).toBe(true);
     }

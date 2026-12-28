@@ -119,6 +119,14 @@
   align-items: center;
   gap: 12px;
 }
+/* On a phone the name sits on its own line above the title, so a long name is not squeezed into a three-line pill. */
+@media (max-width: 720px) {
+  .mch-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
 .mch-head__long {
   margin: 0;
   font-size: 0.85rem;

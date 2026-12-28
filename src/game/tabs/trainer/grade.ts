@@ -69,8 +69,63 @@ export function arrowKey(arrow: ElectronFlowArrow): string {
   return `${arrow.electrons}e ${sourceKey(arrow.source)} -> ${sinkKey(arrow.sink)}`;
 }
 
+/**
+ * The same ring of electrons drawn the other way round, or null when the step
+ * is not one. A Diels-Alder or a Cope has no start: its pairs move round a
+ * ring at once, and clockwise and counterclockwise arrows make the same bonds,
+ * so both are right. Only for pericyclic steps where every arrow runs from a
+ * bond to a bond and no H is in the ring. With an H in it (a decarboxylation)
+ * the direction says which atom takes the proton, so there only one is right.
+ */
+export function otherWayRound(step: MechanismStep): readonly ElectronFlowArrow[] | null {
+  if (step.identity.elementaryStep !== "pericyclic_step") return null;
+  const atoms = new Map(step.from.members.flatMap((m) => m.species.atoms.map((a) => [a.id, a.element] as const)));
+  const bonds = new Map(step.from.members.flatMap((m) => m.species.bonds.map((b) => [b.id, [b.a, b.b] as const] as const)));
+  const out: ElectronFlowArrow[] = [];
+  const used = new Set<ElectronFlowArrow>();
+  for (const arrow of step.arrows) {
+    if (arrow.source.kind !== "bond" || arrow.sink.kind !== "betweenAtoms") return null;
+    const ends = bonds.get(arrow.source.bondId);
+    if (ends === undefined || [...ends, ...arrow.sink.atomIds].some((id) => atoms.get(id) === "H")) return null;
+    const next = step.arrows.find((o) => o !== arrow && o.sink.kind === "betweenAtoms" && o.sink.atomIds.filter((id) => ends.includes(id)).length === 1);
+    if (next === undefined || used.has(next)) return null;
+    used.add(next);
+    out.push({ ...arrow, sink: next.sink });
+  }
+  return out;
+}
+
+const METALS: ReadonlySet<string> = new Set(["B", "Al", "Mg", "Li"]);
+
+/**
+ * An arrow from a B-H, Al-H or C-Mg bond to an atom, read the way it is meant.
+ * The canvas binds whichever end of the bond the finger was nearer, so the
+ * same picture (B-H bond to the C=O carbon) could be stored as a new B-C bond
+ * and marked wrong. The pair always goes with the H or the carbon, never the
+ * metal, so the metal's end is swapped for the other one. A step whose own
+ * answer does bond that metal end is left as drawn.
+ */
+export function readMetalPairs(step: MechanismStep, drawn: readonly ElectronFlowArrow[]): readonly ElectronFlowArrow[] {
+  const element = new Map(step.from.members.flatMap((m) => m.species.atoms.map((a) => [a.id, a.element] as const)));
+  const ends = new Map(step.from.members.flatMap((m) => m.species.bonds.map((b) => [b.id, [b.a, b.b] as const] as const)));
+  const isMetal = (id: string) => METALS.has(element.get(id as never) ?? "");
+  const authored = new Set(step.arrows.map(arrowKey));
+  return drawn.map((arrow) => {
+    if (arrow.source.kind !== "bond" || arrow.sink.kind !== "betweenAtoms" || authored.has(arrowKey(arrow))) return arrow;
+    const pair = ends.get(arrow.source.bondId);
+    const metal = pair?.find(isMetal);
+    const carried = pair?.find((id) => !isMetal(id));
+    const [a, b] = arrow.sink.atomIds;
+    if (metal === undefined || carried === undefined || (a !== metal && b !== metal)) return arrow;
+    const target = a === metal ? b : a;
+    if (target === carried) return arrow;
+    return { ...arrow, sink: { ...arrow.sink, atomIds: [carried, target] } };
+  });
+}
+
 /** `symmetry`, when the step carries generated classes, decides which atoms are the same answer (equivalence.ts). */
-export function gradeDrawing(step: MechanismStep, drawn: readonly ElectronFlowArrow[], symmetry?: SymmetryClasses): DrawVerdict {
+export function gradeDrawing(step: MechanismStep, asDrawn: readonly ElectronFlowArrow[], symmetry?: SymmetryClasses): DrawVerdict {
+  const drawn = readMetalPairs(step, asDrawn);
   const findings = arrowLegalityFindings(drawn, step.from);
   const first = findings[0];
   if (first !== undefined) return { kind: "invalid", cause: first.cause, finding: first };
@@ -87,8 +142,14 @@ export function gradeDrawing(step: MechanismStep, drawn: readonly ElectronFlowAr
     for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
     return counts;
   };
-  const wanted = tally(step.arrows.map((arrow) => canonicalArrowKey(step.from, arrow, symmetry)));
-  const have = tally(drawn.map((arrow) => canonicalArrowKey(step.from, arrow, symmetry)));
+  const keysOf = (arrows: readonly ElectronFlowArrow[]) => tally(arrows.map((arrow) => canonicalArrowKey(step.from, arrow, symmetry)));
+  const have = keysOf(drawn);
+  const shared = (want: ReadonlyMap<string, number>): number => [...want].reduce((n, [key, k]) => n + Math.min(k, have.get(key) ?? 0), 0);
+  // A cyclic step is graded against whichever way round the student went.
+  const authored = keysOf(step.arrows);
+  const turned = otherWayRound(step);
+  const other = turned === null ? null : keysOf(turned);
+  const wanted = other !== null && shared(other) > shared(authored) ? other : authored;
 
   let missing = 0;
   for (const [key, n] of wanted) missing += Math.max(0, n - (have.get(key) ?? 0));

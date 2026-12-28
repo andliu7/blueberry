@@ -155,7 +155,8 @@ describe("the list is readable (critic: 'S.2', and thumbnails that were a blob o
     for (const m of SANDBOX_MECHANISMS) {
       const sc = thumbScene(m);
       const el = new Map(sc.atoms.map((a) => [a.id, a.el]));
-      for (const b of sc.bonds) {
+      // Only bonds drawn at the start: one the step makes (H from HBr onto a diene carbon) is in the scene at order 0.
+      for (const b of sc.bonds.filter((x) => x.order0 > 0)) {
         const pair = [el.get(b.a), el.get(b.b)].sort().join("");
         expect(pair, `${m.id} ${b.id}`).not.toBe("CH");
         expect(el.has(b.a) && el.has(b.b)).toBe(true);

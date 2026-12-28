@@ -313,7 +313,7 @@ export const SEED_TASKS: Task[] = [
   seed(118, "d57", "Three-star finish and view toggles", "Lessons", "todo", "Claude", 3, "Lessons end with up to three stars, and students can turn 3-D, lone pairs and hydrogens on or off."),
   seed(119, "d58", "Admin redesign from Andrew's feedback", "Admin", "doing", "Claude", 2, "Settings, a phone dock, a calendar view and a move-to menu make the admin pages quicker to use."),
   seed(120, "d59", "Unit 12 lessons draft for review", "Lessons", "doing", "Claude", 3, "Andrew reviews the draft before students see it."),
-  seed(121, "d60", "Fix the NaCN on secondary bromide question", "Lessons", "todo", "Claude", 2, "Units 8 and 9 give an unclear answer there, which could teach students the wrong result."),
+  seed(121, "d60", "Fix the NaCN on secondary bromide question", "Lessons", "done", "Claude", 2, "Units 8 and 9 give an unclear answer there, which could teach students the wrong result."),
   seed(122, "d61", "Fix the contradiction between Units 4 and 5", "Lessons", "done", "Claude", 3, "Two units taught opposite rules. They now agree."),
   seed(123, "d62", "Answer the lesson-shape spec's open questions", "Lessons", "todo", "Andrew", 2, "Lesson building waits on Andrew's choices in the spec."),
   seed(124, "d63", "Takeaway card at the end of each lesson", "Lessons", "todo", "Claude", 2, "Students leave each lesson with the one thing to remember."),
@@ -393,8 +393,9 @@ export const SEED_TASKS: Task[] = [
   seed(241, "d138", "Join a classroom from the Feed", "Money", "doing", "Claude", 2, "Students enter a teacher's code. Waiting on Andrew's yes for the database step."),
   seed(242, "d139", "Orgo I outline: 12 units, 126 lessons", "Lessons", "todo", "Andrew", 2, "Draft is ready. Read the first page and answer the questions, then Kai checks the chemistry."),
   seed(243, "d140", "13 new reactions for Units 3 to 5", "Lessons", "done", "Claude", 2, "Students draw the arrows for bromination, nitration, benzyne, epoxide opening and more."),
-  seed(244, "d141", "Check the new reactions and their lesson links", "Lessons", "todo", "Kai", 2, "43 lessons now play a reaction. Each one needs a chemist to confirm it is the right one."),
-  seed(245, "d142", "Shorter wrong-answer panel on phones", "Lessons", "todo", "Claude", 2, "Students can see the right molecule while they read why theirs was wrong."),
+  seed(244, "d141", "Check the new reactions and their lesson links", "Lessons", "todo", "Kai", 2, "74 reactions and the 74 lessons they play in. Each one needs a chemist to confirm it is the right one."),
+  seed(245, "d142", "Shorter wrong-answer panel on phones", "Lessons", "done", "Claude", 2, "Students can see the right molecule while they read why theirs was wrong."),
+  seed(246, "d143", "35 new reactions to draw, 131 to search", "Lessons", "done", "Claude", 2, "Students draw the arrows for aldols, amines, Grignards and Diels-Alder, and search takes them to the lesson."),
   // BOARD-SYNC:CARDS-END
 ];
 
@@ -430,6 +431,8 @@ export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] 
   { key: "m21", id: "d90", column: "done" },
   { key: "m22", id: "d129", column: "done" },
   { key: "m23", id: "d130", column: "done" },
+  { key: "m24", id: "d60", column: "done" },
+  { key: "m25", id: "d142", column: "done" },
   // BOARD-SYNC:MOVES-END
 ];
 // localStorage key: the seed moves this browser has already applied.

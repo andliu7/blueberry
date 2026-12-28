@@ -1016,9 +1016,9 @@ function hText(h: number): string {
   return h === 1 ? "H" : `H${SUB[h] ?? h}`;
 }
 
-function shown(el: string, charge: number, lp: number, degree: number): boolean {
+function shown(el: string, charge: number, lp: number, degree: number, straight: boolean): boolean {
   if (el !== "C") return true;
-  return charge !== 0 || lp > 0 || degree === 0;
+  return straight || charge !== 0 || lp > 0 || degree === 0;
 }
 
 export function fitScale(view: View): number {
@@ -1137,6 +1137,10 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
     opacity: number;
     hRight: boolean;
   }
+  // A carbon between two double bonds (an isocyanate, CO₂) sits on a straight line, so it has no corner to be read
+  // from: without its letter O=C=N looks like O=N.
+  const straight = (id: string, end: 0 | 1) =>
+    scene.bonds.filter((b) => (b.a === id || b.b === id) && (end === 0 ? b.order0 : b.order1) === 2).length === 2;
   const labels = new Map<string, Label>();
   for (const a of scene.atoms) {
     const here = pos.get(a.id)!;
@@ -1144,13 +1148,15 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
     const n1 = nbr1.get(a.id) ?? [];
     const nNow = glide < 0.5 ? n0 : n1;
     // H after the letter unless every bond leaves to the right ("HO").
-    const hRight = !(nNow.length > 0 && nNow.every((j) => pos.get(j)!.x > here.x + 2));
+    // Water on its own reads H₂O; any other letter puts its hydrogens on the side away from its bonds.
+    const water = nNow.length === 0 && a.el === "O" && a.h === 2;
+    const hRight = !water && !(nNow.length > 0 && nNow.every((j) => pos.get(j)!.x > here.x + 2));
     if (a.el === "*") {
       labels.set(a.id, { text: a.rLabel ?? "R", opacity: 1, hRight: true });
       continue;
     }
-    const s0 = shown(a.el, a.charge0, a.lp0, n0.length);
-    const s1 = shown(a.el, a.charge1, a.lp1, n1.length);
+    const s0 = shown(a.el, a.charge0, a.lp0, n0.length, straight(a.id, 0));
+    const s1 = shown(a.el, a.charge1, a.lp1, n1.length, straight(a.id, 1));
     const op = (s0 ? 1 - swap : 0) + (s1 ? swap : 0);
     const hs = hText(a.h);
     const text = hs === "" ? a.el : hRight ? `${a.el}${hs}` : `${hs}${a.el}`;

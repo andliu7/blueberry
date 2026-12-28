@@ -15,12 +15,15 @@ import { wheelStepToMechanismStep } from "../cards/wheel/wheelSteps";
 import type { ForkRoute, StepFork, StepStereo, StereoBondMark, TrainerQuestion, TrainerQuestionStep } from "../tabs/trainer/engine/question";
 import type { SandboxMechanism, SandboxStep } from "./mechanismTypes";
 import { MECHANISMS_U0 } from "./mechanisms/u0.generated";
+import { MECHANISMS_U1 } from "./mechanisms/u1.generated";
 import { MECHANISMS_U3 } from "./mechanisms/u3.generated";
 import { MECHANISMS_U4 } from "./mechanisms/u4.generated";
 import { MECHANISMS_U5 } from "./mechanisms/u5.generated";
 import { MECHANISMS_U7 } from "./mechanisms/u7.generated";
 import { MECHANISMS_U8 } from "./mechanisms/u8.generated";
 import { MECHANISMS_U9 } from "./mechanisms/u9.generated";
+import { MECHANISMS_U12 } from "./mechanisms/u12.generated";
+import { MECHANISMS_U10 } from "./mechanisms/u10.generated";
 
 /**
  * Every mechanism the sandbox has, in list order: unit 0 (the free Sn2, Sn1, E1 and E2), then the course units in
@@ -28,22 +31,28 @@ import { MECHANISMS_U9 } from "./mechanisms/u9.generated";
  */
 export const SANDBOX_MECHANISMS: readonly SandboxMechanism[] = [
   ...MECHANISMS_U0,
+  ...MECHANISMS_U1,
   ...MECHANISMS_U3,
   ...MECHANISMS_U4,
   ...MECHANISMS_U5,
   ...MECHANISMS_U7,
   ...MECHANISMS_U8,
   ...MECHANISMS_U9,
+  ...MECHANISMS_U10,
+  ...MECHANISMS_U12,
 ];
 
 /** The course's name for each unit that has a mechanism, for the list's section heads. */
 export const UNIT_NAMES: Readonly<Record<number, string>> = {
+  1: "Conjugation and dienes",
   3: "Electrophilic aromatic substitution",
   4: "Nucleophilic aromatic substitution",
   5: "Alcohols, ethers and epoxides",
   7: "Aldehydes and ketones",
   8: "Carboxylic acids and derivatives",
   9: "Enols and enolates",
+  10: "Amines",
+  12: "Pericyclic reactions",
 };
 
 export function findMechanism(id: string | null): SandboxMechanism | null {

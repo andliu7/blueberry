@@ -234,9 +234,9 @@
       "id": "d60",
       "title": "Fix the NaCN on secondary bromide question",
       "label": "Lessons",
-      "status": "todo",
+      "status": "done",
       "owner": "Claude",
-      "synced": "todo",
+      "synced": "done",
       "pri": 2,
       "note": "Units 8 and 9 give an unclear answer there, which could teach students the wrong result.",
       "synced_title": "Fix the NaCN on secondary bromide question"
@@ -1197,7 +1197,7 @@
       "status": "todo",
       "owner": "Kai",
       "pri": 2,
-      "note": "43 lessons now play a reaction. Each one needs a chemist to confirm it is the right one.",
+      "note": "74 reactions and the 74 lessons they play in. Each one needs a chemist to confirm it is the right one.",
       "synced": "todo",
       "synced_title": "Check the new reactions and their lesson links"
     },
@@ -1206,12 +1206,24 @@
       "id": "d142",
       "title": "Shorter wrong-answer panel on phones",
       "label": "Lessons",
-      "status": "todo",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Students can see the right molecule while they read why theirs was wrong.",
-      "synced": "todo",
+      "synced": "done",
       "synced_title": "Shorter wrong-answer panel on phones"
+    },
+    {
+      "num": 246,
+      "id": "d143",
+      "title": "35 new reactions to draw, 131 to search",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students draw the arrows for aldols, amines, Grignards and Diels-Alder, and search takes them to the lesson.",
+      "synced": "done",
+      "synced_title": "35 new reactions to draw, 131 to search"
     }
   ]
 }

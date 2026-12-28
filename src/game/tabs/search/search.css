@@ -19,6 +19,8 @@
   margin: 0 auto;
   padding: 1rem 1rem 3rem;
   display: grid;
+  /* A column no wider than the page: a long lesson name wraps, and never pushes the field off the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   color: var(--bb-foreground);
   font-family: var(--font-display);
@@ -297,4 +299,268 @@
 .sr-card__foot {
   display: flex;
   justify-content: flex-start;
+}
+
+/* ---- lessons ----------------------------------------------------------- */
+
+.sr-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font: 800 1.25rem/1.2 var(--font-display);
+}
+.sr-head__count {
+  font-size: 1rem;
+  color: var(--bb-muted-foreground);
+}
+.sr-lessons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A row is a card that opens the lesson, and beside it the Watch key. Two targets, never one inside the other. */
+.sr-lesson {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.sr-lesson__open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 4px;
+  border: 2px solid var(--btn-line);
+  border-radius: 1rem;
+  background: var(--bb-card);
+  box-shadow: 0 4px 0 var(--btn-line);
+  color: var(--bb-foreground);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  scroll-margin: 6rem 0;
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 160ms ease;
+}
+@media (hover: hover) {
+  .sr-lesson__open:hover {
+    border-color: var(--bb-primary-ink);
+  }
+}
+.sr-lesson__open:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--btn-line);
+}
+.sr-lesson__open:focus-visible,
+.sr-lesson__watch:focus-visible,
+.sr-unit:focus-visible,
+.sr-recent:focus-visible,
+.sr-recent__clear:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.sr-lesson__draw {
+  /* The mechanism player's element inks, as the sandbox list sets them (mechanism-mode.css). */
+  --rxw-mp-o: #c2412f;
+  --rxw-mp-n: var(--bb-primary-bright);
+  --rxw-mp-br: #9a4a24;
+  flex: none;
+  display: block;
+  width: 148px;
+  height: 84px;
+  border-radius: 0.625rem;
+  background: var(--workbench);
+  overflow: hidden;
+}
+.dark .sr-lesson__draw {
+  --rxw-mp-o: #f07a68;
+  --rxw-mp-br: #d98b5f;
+}
+.sr-lesson__text {
+  min-width: 0;
+  display: grid;
+  gap: 0.125rem;
+}
+.sr-lesson__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+.sr-lesson__sub {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--bb-muted-foreground);
+  /* A reagent line sets its numbered steps apart with two spaces. */
+  white-space: pre-wrap;
+}
+.sr-sub {
+  font-size: 0.72em;
+  vertical-align: -0.28em;
+  line-height: 0;
+}
+.sr-lesson__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+.sr-lesson__tags .sr-tag {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+}
+.sr-lesson__mark {
+  font-family: var(--font-display);
+  padding: 0.125rem 0.5rem;
+  border: 2px solid var(--btn-line);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.sr-lesson__mark[data-mark="Done"] {
+  border-color: transparent;
+  background: var(--ic-green);
+  color: var(--sr-on-bright);
+}
+.sr-lesson__watch {
+  flex: none;
+}
+.sr-more {
+  margin-top: 0.875rem;
+}
+@media (max-width: 30rem) {
+  .sr-lesson {
+    gap: 0.5rem;
+  }
+  .sr-lesson__open {
+    gap: 0.625rem;
+  }
+  .sr-lesson__draw,
+  .sr-lesson__draw svg {
+    width: 104px;
+    height: 59px;
+  }
+  /* The key keeps its word and stacks it under the play mark, so the lesson's name has room. */
+  .sr-lesson__watch {
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---- the Reactions shelf ------------------------------------------------ */
+
+.sr-shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+.sr-shelf > .sr-head {
+  margin: 0;
+}
+.sr-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sr-unit,
+.sr-recent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0 0.875rem;
+  margin-bottom: 3px;
+  border: 2px solid var(--btn-line);
+  border-radius: 9999px;
+  background: var(--bb-card);
+  box-shadow: 0 3px 0 var(--btn-line);
+  color: var(--bb-foreground);
+  font: 800 0.9375rem/1 var(--font-display);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.sr-unit:active,
+.sr-recent:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--btn-line);
+}
+@media (hover: hover) {
+  .sr-unit:hover,
+  .sr-recent:hover {
+    border-color: var(--bb-primary-ink);
+  }
+}
+.sr-unit[aria-pressed="true"] {
+  border-color: var(--bb-primary);
+  background: var(--bb-primary);
+  box-shadow: 0 3px 0 var(--bb-primary-lip);
+  color: var(--bb-primary-foreground);
+}
+.sr-shelf__head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.625rem;
+  font: 800 1rem/1.25 var(--font-display);
+}
+.sr-shelf__chip {
+  flex: none;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: var(--bb-muted);
+  color: var(--bb-foreground);
+  font-size: 0.875rem;
+}
+
+/* ---- recent searches ---------------------------------------------------- */
+
+.sr-recent__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sr-recent__top .sr-group__title {
+  margin: 0;
+}
+.sr-recent__clear {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--bb-primary-ink);
+  font: 800 0.9375rem/1 var(--font-display);
+  cursor: pointer;
+}
+.sr-recent__clear:hover {
+  background: var(--btn-ghost-hover);
+}
+.sr-recent__clear:active {
+  transform: translateY(1px);
+}
+.sr-recent svg {
+  flex: none;
+  color: var(--bb-muted-foreground);
+}
+.sr-recent__words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
 }
