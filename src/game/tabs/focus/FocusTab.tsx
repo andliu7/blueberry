@@ -29,16 +29,23 @@
  * During a session everything but the ring, the clock and the keys leaves
  * (Forest and Opal strip the screen the same way).
  *
+ * 28 DEC (documentation/designs/focus-dec28.md): "No limit" became Stopwatch,
+ * the clock can be typed into, background sound is a key beside Block apps, and
+ * the whole timer can fill the screen. Full screen is this same screen moved
+ * into a layer on the page body, not a second copy.
+ *
  * React pattern worth naming: `useSyncExternalStore` (inside useFocusTimer and
  * useFocusSession) is how two module-level stores feed this screen without a
  * context provider; any component that calls the hook re-renders on a change.
  */
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Berry } from "../../mascot/Berry";
 import type { BerryMood } from "../../mascot/berryMood";
 import { SlideToggle } from "@/components/ui/slide-toggle";
 import { alertState, formatClock, setAlerts, type TimerPhase } from "@/lib/useFocusTimer";
 import { sharedContext } from "@/lib/sounds";
+import { useAmbience } from "@/lib/ambience";
 import {
   FOCUS_PRESETS,
   IN_APP_SURFACES,
@@ -65,6 +72,12 @@ import { blockAppsLine, focusShield, type ShieldAuth } from "@/lib/focusShield";
 import { hrefForTab } from "../../app/routes";
 import { useReducedMotion } from "../../app/hooks";
 import { useFocus } from "./FocusProvider";
+import { ClockFace } from "./ClockFace";
+import { formatElapsed, type TypedTime } from "./focusTime";
+import { trapFocus } from "./focusTrap";
+import { CloseIcon, Sheet } from "./Sheet";
+import { SoundKey, SoundSheet } from "./SoundControl";
+import { useFullView } from "./useFullView";
 import { loadFocusQuote, type FocusQuote } from "./focusQuote";
 import "../../app/ui/press.css";
 import "./focus.css";
@@ -135,7 +148,13 @@ function TimerScreen() {
   const session = useFocusSession();
   const reduced = useReducedMotion();
   const [quote, setQuote] = useState<FocusQuote | null>(null);
-  const [sheet, setSheet] = useState<"block" | "schedule" | "settings" | null>(null);
+  const [sheet, setSheet] = useState<"block" | "schedule" | "settings" | "sound" | null>(null);
+  const ambience = useAmbience();
+  const { full, open: openFull, close: closeFull } = useFullView();
+  const screen = useRef<HTMLElement>(null);
+  const fullKey = useRef<HTMLButtonElement>(null);
+  // What the page says about the last typed time, and the length it was about, so it goes once the length changes.
+  const [typedNote, setTypedNote] = useState<{ readonly text: string; readonly minutes: number } | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -168,14 +187,14 @@ function TimerScreen() {
   // Bloom notices a return and is glad, never cross; FocusProvider clears it after a few seconds.
   const mood: BerryMood = session.returned !== null ? "happy" : PHASE_MOOD[t.phase];
 
-  // No limit has nothing to run out of, so its arc stays whole and the minute ring carries the motion.
+  // The stopwatch has nothing to run out of, so its arc stays whole and the minute ring carries the motion.
   const progress = ended || fresh || open ? 1 : ringProgress(t.remainingMs, t.totalMs);
   // A 25 minute arc moves 4 percent a minute, too slow to see, so a thin inner ring
   // drains once a minute while the clock runs (Forest's "time is passing" cue).
   const running = t.phase === "focus" || t.phase === "break";
   const phaseElapsed = t.phase === "focus" ? t.focusedMs : t.totalMs - t.remainingMs;
   const minuteLeft = minuteProgress(phaseElapsed);
-  const clockText = ended && session.last !== null ? formatClock(session.last.focusedMs) : open && (t.phase !== "idle" || paused) ? formatClock(t.focusedMs) : open ? "No limit" : formatClock(t.remainingMs);
+  const clockText = ended && session.last !== null ? (isOpenEnded(session.last.plannedMs) ? formatElapsed : formatClock)(session.last.focusedMs) : open ? formatElapsed(t.focusedMs) : formatClock(t.remainingMs);
   const showSummary = session.last !== null && active === null && (ended || t.phase === "break");
 
   // Bloom is drawn at a pixel size, so the ring's width is watched and Bloom is about half of it.
@@ -190,7 +209,34 @@ function TimerScreen() {
     });
     watch.observe(node);
     return () => watch.disconnect();
-  }, []);
+    // Going in or out of full screen draws a new ring, so the new one is watched.
+  }, [full]);
+
+  // Full screen: the keyboard goes in with the timer, stays there, and comes back to the key that opened it.
+  useEffect(() => {
+    const node = screen.current;
+    if (!full || node === null) return;
+    node.focus({ preventScroll: true });
+    const endTrap = trapFocus(node);
+    return () => {
+      endTrap();
+      setSheet(null);
+      window.setTimeout(() => fullKey.current?.focus({ preventScroll: true }), 0);
+    };
+  }, [full]);
+
+  // Off this page with no session running, no other screen shows a way to stop the sound, so it stops here.
+  const stopSound = ambience.stop;
+  const idle = useRef(true);
+  useEffect(() => {
+    idle.current = t.phase === "idle";
+  }, [t.phase]);
+  useEffect(
+    () => () => {
+      if (idle.current) stopSound();
+    },
+    [stopSound],
+  );
 
   // A key that was pressed is gone once the state changes (Start becomes Pause and End,
   // End becomes Take a break and Done), so focus would drop to the page. Hand it to the
@@ -214,15 +260,36 @@ function TimerScreen() {
     }
     sharedContext();
     t.start("focus");
+    ambience.playChosen();
   };
-  const step = (direction: 1 | -1) => t.setSettings({ focusMinutes: stepMinutes(t.settings.focusMinutes, direction) });
-  const canStep = fresh && preset !== "open";
+  const setLength = (minutes: number) => {
+    // A length one of the chips has takes that chip's break too, so the chip lights up.
+    const chip = FOCUS_PRESETS.find((p) => p.focusMinutes === minutes);
+    t.setSettings(chip === undefined ? { focusMinutes: minutes } : { focusMinutes: minutes, breakMinutes: chip.breakMinutes });
+  };
+  const step = (direction: 1 | -1) => setLength(stepMinutes(t.settings.focusMinutes, direction));
+  const onTyped = (typed: TypedTime) => {
+    if (typed.kind === "minutes") setLength(typed.minutes);
+    if (typed.kind === "empty" || typed.message === null) setTypedNote(null);
+    else setTypedNote({ text: typed.message, minutes: typed.kind === "minutes" ? typed.minutes : t.settings.focusMinutes });
+  };
+  const canStep = fresh && preset !== "open" && !full;
+  const note = canStep && typedNote !== null && typedNote.minutes === t.settings.focusMinutes ? typedNote.text : null;
   const blocking = focusShield().capabilities().blockOtherApps ? (session.plan.blockSelection === null ? "None chosen" : "Chosen") : "Blueberry only";
 
-  return (
-    <section className="focus-timer-screen" aria-label="Focus timer" data-phase={t.phase} data-strict={strict ? "on" : "off"} data-screen={dockState}>
+  const view = (
+    <section
+      ref={screen}
+      className={full ? "focus-timer-screen is-full bb-game" : "focus-timer-screen"}
+      aria-label={full ? "Focus timer, full screen" : "Focus timer"}
+      {...(full ? { role: "dialog", "aria-modal": true, tabIndex: -1 } : {})}
+      data-phase={t.phase} data-strict={strict ? "on" : "off"}
+      data-screen={dockState}
+    >
       <div className="focus-top">
-        {t.phase === "focus" || t.phase === "eyeRest" || paused ? (
+        {full ? (
+          <span />
+        ) : t.phase === "focus" || t.phase === "eyeRest" || paused ? (
           // The one allowed jump while a session runs: to review. Quiet, in the corner.
           <a className="focus-top__link press" href={hrefForTab("cards")}>
             Open my review
@@ -235,11 +302,22 @@ function TimerScreen() {
         ) : (
           <span />
         )}
-        {fresh ? (
-          <button type="button" className="focus-icon-key press" aria-label="Session settings" onClick={() => setSheet("settings")} data-focus-more>
-            <SlidersIcon />
-          </button>
-        ) : null}
+        <div className="focus-top__keys">
+          {full ? (
+            <button type="button" className="focus-icon-key press" aria-label="Close full screen" onClick={closeFull} data-focus-full-close>
+              <CloseIcon size={22} />
+            </button>
+          ) : (
+            <button ref={fullKey} type="button" className="focus-icon-key press" aria-label="Full screen" onClick={openFull} data-focus-full-open>
+              <ExpandIcon />
+            </button>
+          )}
+          {fresh && !full ? (
+            <button type="button" className="focus-icon-key press" aria-label="Session settings" onClick={() => setSheet("settings")} data-focus-more>
+              <SlidersIcon />
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className="focus-hero">
@@ -293,9 +371,7 @@ function TimerScreen() {
               </svg>
             </button>
           ) : null}
-          <strong role="timer" className="focus-clock__time">
-            {clockText}
-          </strong>
+          <ClockFace text={clockText} minutes={canStep ? t.settings.focusMinutes : null} onTyped={onTyped} />
           {canStep ? (
             <button type="button" className="focus-step press" aria-label={`${STEP_MINUTES} minutes more`} disabled={t.settings.focusMinutes >= MAX_MINUTES} onClick={() => step(1)} data-focus-step="1">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden>
@@ -304,8 +380,10 @@ function TimerScreen() {
             </button>
           ) : null}
         </div>
-        <span className="focus-clock__note" data-focus-note>
-          {ended ? (
+        <span className="focus-clock__note" aria-live="polite" data-focus-note>
+          {full && t.phase !== "eyeRest" ? null : note !== null ? (
+            note
+          ) : ended ? (
             "Take a break, or tap Done to set up the next one."
           ) : t.phase === "eyeRest" ? (
             "Look at something far away for twenty seconds."
@@ -319,13 +397,15 @@ function TimerScreen() {
             describeNext(sched.startsAt, now)
           ) : paused ? (
             `${Math.round(t.focusedMs / 60_000)} min banked. Resume carries on.`
+          ) : preset === "open" ? (
+            "Counts up until you tap End."
           ) : (
-            "Pick a length and start."
+            "Pick a length, or tap the time to type one."
           )}
         </span>
       </div>
 
-      {showSummary && session.last !== null ? (
+      {full ? null : showSummary && session.last !== null ? (
         <SessionBanner log={session.last} />
       ) : fresh ? (
         <PresetChips
@@ -392,21 +472,29 @@ function TimerScreen() {
             )}
           </div>
         )}
-        {fresh ? (
-          // The one door to blocking. The phone app's weekly focus times will open from here too.
-          <button type="button" className="focus-block-pill press" onClick={() => setSheet("block")} data-focus-row="Block apps" data-focus-block-entry>
-            <ShieldIcon />
-            <span className="focus-block-pill__label">Block apps</span>
-            <span className="focus-block-pill__value">{blocking}</span>
-          </button>
-        ) : null}
+        {ended ? null : (
+          <div className="focus-pills">
+            <SoundKey running={t.phase === "focus"} onOpen={() => setSheet("sound")} />
+            {fresh && !full ? (
+              // The one door to blocking. The phone app's weekly focus times will open from here too.
+              <button type="button" className="focus-block-pill press" onClick={() => setSheet("block")} data-focus-row="Block apps" data-focus-block-entry>
+                <ShieldIcon />
+                <span className="focus-block-pill__label">Block apps</span>
+                <span className="focus-block-pill__value">{blocking}</span>
+              </button>
+            ) : null}
+          </div>
+        )}
       </div>
 
       {sheet === "settings" ? <SettingsSheet onClose={() => setSheet(null)} onSchedule={() => setSheet("schedule")} /> : null}
       {sheet === "block" ? <BlockSheet onClose={() => setSheet(null)} /> : null}
       {sheet === "schedule" ? <ScheduleSheet onClose={() => setSheet(null)} /> : null}
+      {sheet === "sound" ? <SoundSheet onClose={() => setSheet(null)} /> : null}
     </section>
   );
+  // On the page body in full screen, so no header, tab bar or page width can hold it in.
+  return full ? createPortal(view, document.body) : view;
 }
 
 /* --------------------------------------------------------------- controls -- */
@@ -419,6 +507,15 @@ function SlidersIcon() {
         <circle cx="15" cy="7" r="2.2" />
         <circle cx="9" cy="17" r="2.2" />
       </g>
+    </svg>
+  );
+}
+
+/** Four corners pointing out: make this bigger. */
+function ExpandIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+      <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -446,7 +543,7 @@ function SessionBanner({ log }: { readonly log: FocusSessionLog }) {
           <span className="focus-banner__title">Focused this session</span>
           <span className="focus-banner__figure">{progress.figure}</span>
         </div>
-        {/* A session with no limit has no plan to fill, so it shows its minutes and no bar. */}
+        {/* A stopwatch session has no plan to fill, so it shows its minutes and no bar. */}
         {progress.share !== null ? (
           <div className="focus-banner__track">
             <div className="focus-banner__fill" style={{ width: `${progress.share * 100}%` }} data-focus-banner-fill />
@@ -567,37 +664,6 @@ export function HoldToEnd({ onEnd, holdMs = 2000 }: { readonly onEnd: () => void
 
 /* ----------------------------------------------------------------- sheets -- */
 
-function Sheet({ title, onClose, children }: { readonly title: string; readonly onClose: () => void; readonly children: ReactNode }) {
-  const heading = useId();
-  const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    panel.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-  return (
-    <div className="focus-sheet" onClick={(event) => event.target === event.currentTarget && onClose()}>
-      <div ref={panel} className="focus-sheet__panel" role="dialog" aria-modal="true" aria-labelledby={heading} tabIndex={-1}>
-        <span className="focus-sheet__grip" aria-hidden />
-        <div className="focus-sheet__head">
-          <h2 id={heading} className="focus-sheet__title">
-            {title}
-          </h2>
-          <button type="button" className="focus-sheet__close" aria-label={`Close ${title.toLowerCase()}`} onClick={onClose}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
-
 /** What the settings key opens: the session's rules, kept off the timer screen. */
 function SettingsSheet({ onClose, onSchedule }: { readonly onClose: () => void; readonly onSchedule: () => void }) {
   const session = useFocusSession();
@@ -637,7 +703,7 @@ function BlockSheet({ onClose }: { readonly onClose: () => void }) {
     <Sheet title="Block apps" onClose={onClose}>
       <p className="focus-sheet__note" data-shield-note>
         {shield.platform === "web"
-          ? "Blocking other apps works in the phone app. In the browser, Blueberry can only close off its own pages."
+          ? "A website cannot block other apps, so Instagram and YouTube stay open. The Blueberry phone app will do that. Here, a strict session can only close Blueberry's own pages."
           : blockAppsLine(shield.platform, caps, auth)}
       </p>
       {caps.pickApps ? (

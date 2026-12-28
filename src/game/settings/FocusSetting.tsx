@@ -11,6 +11,7 @@
 import { hrefForTab } from "../app/routes";
 import { useFocus } from "../tabs/focus/FocusProvider";
 import { EYE_OFF } from "@/lib/useFocusTimer";
+import { isOpenEnded } from "@/lib/focusSession";
 
 export function FocusSetting() {
   const t = useFocus();
@@ -21,7 +22,7 @@ export function FocusSetting() {
       <span className="me-row-text">
         <span className="me-row-title">Focus timer</span>
         <span className="me-row-detail">
-          {focusMinutes} min focus, {breakMinutes} min break, {eye}
+          {isOpenEnded(focusMinutes * 60_000) ? "Stopwatch" : `${focusMinutes} min focus`}, {breakMinutes} min break, {eye}
         </span>
       </span>
       {/* The same drawn chevron as every other settings row. A "›" text glyph

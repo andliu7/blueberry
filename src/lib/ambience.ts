@@ -34,9 +34,11 @@ export const SOUND_LABEL: Record<Sound, string> = {
   off: "Off",
   white: "White noise",
   brown: "Brown noise",
-  rain: "Rainforest",
+  rain: "Rain",
   fire: "Fire",
 };
+/** The order the Focus page lists them in: rain and fire first, the two the owner asked for. */
+export const SOUND_ORDER: readonly Sound[] = ["off", "rain", "fire", "white", "brown"];
 export type EndSound = "chime" | "coins" | "none";
 export const END_SOUND_LABEL: Record<EndSound, string> = { chime: "Soft chime", coins: "Gold coins", none: "None" };
 export const AMBIENCE_KEY = "blueberry_ambience_v1";
@@ -312,6 +314,15 @@ const setSound = (sound: Sound) => {
   set({ sound });
   if (read().playing) startSound(sound);
 };
+/** Pick a sound and hear it at once (the Focus page). Off stops it. */
+const choose = (sound: Sound) => {
+  set({ sound });
+  startSound(sound);
+};
+/** Bring the chosen sound back with the clock: on Start and on Resume. Nothing chosen, nothing plays. */
+const playChosen = () => {
+  if (read().sound !== "off" && !read().playing) play();
+};
 const setVolume = (volume: number) => {
   set({ volume });
   const ctx = existingContext();
@@ -356,7 +367,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-const api = { play, stop, toggle, setSound, setVolume, setEndSound };
+const api = { play, stop, toggle, choose, playChosen, setSound, setVolume, setEndSound };
 
 export function useAmbience() {
   const s = useSyncExternalStore(subscribe, read, read);

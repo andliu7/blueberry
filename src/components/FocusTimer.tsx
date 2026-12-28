@@ -4,7 +4,8 @@ import { Eye, Music, Pause, PictureInPicture2, Play, RotateCcw, Timer, X } from 
 import { alertState, EYE_OFF, formatClock, setAlerts, useFocusTimer, type TimerPhase } from "@/lib/useFocusTimer";
 import { END_SOUND_LABEL, SOUND_LABEL, useAmbience, type EndSound, type Sound } from "@/lib/ambience";
 import { sharedContext } from "@/lib/sounds";
-import { useFocusSession } from "@/lib/focusSession";
+import { isOpenEnded, useFocusSession } from "@/lib/focusSession";
+import { formatElapsed } from "@/game/tabs/focus/focusTime";
 import "./focus-timer.css";
 
 /**
@@ -119,7 +120,7 @@ function Face({ t, sound, look, onChooseSound, onPopOut }: { t: TimerState; soun
         )}
       </div>
       <div className="ft-clock" aria-live={t.phase === "eyeRest" ? "polite" : "off"}>
-        <strong role="timer">{formatClock(t.remainingMs)}</strong>
+        <strong role="timer">{upClock(t) ?? formatClock(t.remainingMs)}</strong>
         {t.phase === "eyeRest" ? (
           <small>Look at something twenty feet away for twenty seconds.</small>
         ) : t.phase === "focus" ? (
@@ -130,12 +131,12 @@ function Face({ t, sound, look, onChooseSound, onPopOut }: { t: TimerState; soun
           <small>
             {t.focusedMs > 0
               ? `${Math.round(t.focusedMs / 60_000)} min banked. Start continues it.`
-              : `${t.settings.focusMinutes} minutes of focus${eyeOn ? `, a rest for the eyes every ${t.settings.eyeEveryMinutes}` : ""}.`}
+              : `${isOpenEnded(t.settings.focusMinutes * 60_000) ? "A stopwatch, with no end time" : `${t.settings.focusMinutes} minutes of focus`}${eyeOn ? `, a rest for the eyes every ${t.settings.eyeEveryMinutes}` : ""}.`}
           </small>
         )}
       </div>
       <div className="ft-bar" aria-hidden>
-        <div className="ft-fill" style={{ transform: `scaleX(${t.totalMs > 0 ? Math.min(1, Math.max(0, 1 - t.remainingMs / t.totalMs)) : 0})` }} />
+        <div className="ft-fill" style={{ transform: `scaleX(${upClock(t) !== null ? 1 : t.totalMs > 0 ? Math.min(1, Math.max(0, 1 - t.remainingMs / t.totalMs)) : 0})` }} />
       </div>
       <div className="ft-actions">
         {t.phase === "idle" ? (
@@ -178,6 +179,11 @@ function Face({ t, sound, look, onChooseSound, onPopOut }: { t: TimerState; soun
 }
 
 /** The settings rows. Controlled by the parent, because the card's width follows them. */
+/** The time gone by when a stopwatch is running, or null when the clock counts down. */
+function upClock(t: TimerState): string | null {
+  return t.phase === "focus" && isOpenEnded(t.totalMs) ? formatElapsed(t.totalMs - t.remainingMs) : null;
+}
+
 function Settings({ t, sound, open, onToggle }: { t: TimerState; sound: Ambience; open: boolean; onToggle: () => void }) {
   const commit = (field: "focusMinutes" | "breakMinutes" | "eyeEveryMinutes" | "eyeRestSeconds") => (event: { target: { value: string } }) => {
     const n = Math.round(Number(event.target.value));
@@ -353,7 +359,9 @@ export function FocusTimer({ placement = "site" }: { placement?: Look }) {
 
   const running = t.phase !== "idle";
   // The badge: whole minutes left, rounded up so it never reads 0 while time remains; seconds under a minute.
-  const left = t.remainingMs >= 60_000 ? `${Math.ceil(t.remainingMs / 60_000)}m` : `${Math.ceil(t.remainingMs / 1000)}s`;
+  // A stopwatch has nothing left to count, so its badge shows the minutes so far.
+  const up = upClock(t);
+  const left = up !== null ? `${Math.floor((t.totalMs - t.remainingMs) / 60_000)}m` : t.remainingMs >= 60_000 ? `${Math.ceil(t.remainingMs / 60_000)}m` : `${Math.ceil(t.remainingMs / 1000)}s`;
   const keys = (event: KeyboardEvent) => {
     if (event.key === "Escape" && open) {
       event.stopPropagation();
@@ -391,7 +399,7 @@ export function FocusTimer({ placement = "site" }: { placement?: Look }) {
         type="button"
         className="ft-toggle"
         aria-expanded={open}
-        aria-label={running ? `Focus, ${PHASE_LABEL[t.phase]}, ${formatClock(t.remainingMs)} left` : "Focus"}
+        aria-label={running ? `Focus, ${PHASE_LABEL[t.phase]}, ${up !== null ? `${up} so far` : `${formatClock(t.remainingMs)} left`}` : "Focus"}
         title="Focus timer"
         onClick={() => setOpen((v) => !v)}
       >

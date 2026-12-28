@@ -8,7 +8,7 @@
  * pull the Focus screen's chunk in.
  */
 import type { ReactNode } from "react";
-import { isLocked, useFocusSession, type InAppSurface } from "@/lib/focusSession";
+import { isLocked, isOpenEnded, useFocusSession, type InAppSurface } from "@/lib/focusSession";
 import { useFocusTimer } from "@/lib/useFocusTimer";
 import { hrefForTab, type TabId } from "../../app/routes";
 import { BlueberryMark } from "../../mascot/BlueberryMark";
@@ -47,7 +47,7 @@ export function StrictGate({ surface, children }: { readonly surface: InAppSurfa
         <BlueberryMark eyes mood="calm" className="h-full w-full" />
       </span>
       <h1 className="focus-lock__title">Back after your session</h1>
-      <p className="focus-lock__body">{min} min left.</p>
+      <p className="focus-lock__body">{isOpenEnded(session.active?.plannedMs ?? 0) ? "Your stopwatch is running." : `${min} min left.`}</p>
       <a className="btn3d btn3d--secondary" href={hrefForTab("focus")}>
         Back to the timer
       </a>

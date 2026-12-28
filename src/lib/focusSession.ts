@@ -27,7 +27,7 @@ import type { ShieldEvent } from "./focusShield/types";
 
 export type FocusPresetId = "pomodoro" | "deep" | "long" | "open" | "custom";
 
-/** "No limit" is a session long enough that only End finishes it. */
+/** The stopwatch is a session so long that only End finishes it. It was called "No limit" until 28 Dec; the saved id "open" stays. */
 export const OPEN_MINUTES = 600;
 
 export interface FocusPreset {
@@ -41,11 +41,13 @@ export const FOCUS_PRESETS: readonly FocusPreset[] = [
   { id: "pomodoro", label: "25 min", focusMinutes: 25, breakMinutes: 5 },
   { id: "deep", label: "50 min", focusMinutes: 50, breakMinutes: 10 },
   { id: "long", label: "90 min", focusMinutes: 90, breakMinutes: 15 },
-  { id: "open", label: "No limit", focusMinutes: OPEN_MINUTES, breakMinutes: 10 },
+  { id: "open", label: "Stopwatch", focusMinutes: OPEN_MINUTES, breakMinutes: 10 },
 ];
 
 /** Which chip the clock's settings match. Derived, so the clock and the chips can never disagree. */
 export function presetOf(settings: Pick<TimerSettings, "focusMinutes" | "breakMinutes">): FocusPresetId {
+  // Any break length: the site's timer card can change the break without touching the preset.
+  if (settings.focusMinutes >= OPEN_MINUTES) return "open";
   const hit = FOCUS_PRESETS.find((p) => p.focusMinutes === settings.focusMinutes && p.breakMinutes === settings.breakMinutes);
   return hit?.id ?? "custom";
 }
@@ -190,7 +192,7 @@ export function describeDays(days: readonly Weekday[]): string {
 
 /** A rule as a sentence, the way Opal's rule sheets read: "Weekdays at 6:00 pm, 50 min, strict". */
 export function describeRule(rule: FocusSchedule): string {
-  const length = rule.preset === "open" ? "no limit" : `${rule.minutes} min`;
+  const length = rule.preset === "open" ? "stopwatch" : `${rule.minutes} min`;
   return `${describeDays(rule.days)} at ${formatTime12(rule.start)}, ${length}${rule.strict ? ", strict" : ""}`;
 }
 
@@ -421,7 +423,8 @@ export function installFocusSessionWiring(): () => void {
       recordLeave(event.at);
       if (s.active.strict) {
         const left = Math.max(1, Math.ceil(readFocusTimer().remainingMs / 60_000));
-        flashTitle(`${left} min left`);
+        // A stopwatch has no end to count down to.
+        flashTitle(isOpenEnded(s.active.plannedMs) ? "Stopwatch running" : `${left} min left`);
       }
     } else if (event.kind === "returned") {
       recordReturn(event.at);

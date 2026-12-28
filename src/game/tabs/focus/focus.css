@@ -77,6 +77,7 @@
   font-size: var(--text-scale-sm);
   text-decoration: none;
 }
+.focus-top__keys { display: flex; flex: none; gap: 8px; margin-left: auto; }
 /* A round icon key, flat on purpose: it is chrome, not an action. */
 .focus-icon-key {
   display: grid;
@@ -134,7 +135,7 @@
 .focus-ring[data-reduced="on"] .focus-ring__bloom[data-mood="happy"] { transform: none; }
 
 /* The clock: the biggest words on the page. */
-.focus-clock { display: grid; justify-items: center; gap: 2px; width: 100%; text-align: center; }
+.focus-clock { display: grid; justify-items: center; gap: 6px; width: 100%; text-align: center; }
 .focus-clock__phase {
   font-family: var(--font-display);
   font-weight: 800;
@@ -159,6 +160,33 @@
   font-size: var(--text-scale-sm);
   line-height: 1.35;
   color: var(--bb-muted-foreground);
+}
+/* The clock as a key: a dotted line under the time says it can be changed. */
+.focus-clock__edit {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: text;
+}
+.focus-clock__edit:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 0; }
+.focus-clock__edit .focus-clock__time {
+  text-decoration: underline dotted 3px var(--bb-muted-foreground);
+  text-underline-offset: 0.12em;
+}
+/* The same clock as a box to type in: same size, so nothing under it moves. */
+.focus-clock__box {
+  width: 5ch;
+  height: 1em;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bb-card);
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 0;
+  text-align: center;
 }
 /* Minus and plus: round, outlined, with the ledge, either side of the clock. */
 .focus-step {
@@ -192,6 +220,11 @@
   font-size: var(--text-scale-sm);
   white-space: nowrap;
 }
+/* Four lengths on one row on a phone, now that one of them says Stopwatch. */
+@media (max-width: 26rem) {
+  .focus-presets .focus-presets__chips { gap: 6px; }
+  .focus-presets .focus-chip { padding: 0 10px; }
+}
 .focus-chip[aria-checked="true"] {
   border-color: var(--bb-primary-lip);
   background: var(--tab-active, var(--bb-muted));
@@ -201,6 +234,7 @@
 .focus-day:focus-visible,
 .focus-row:focus-visible,
 .focus-step:focus-visible,
+.focus-sheet__close:focus-visible,
 .focus-icon-key:focus-visible,
 .focus-block-pill:focus-visible,
 .focus-top__link:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
@@ -287,24 +321,34 @@
 /* Two keys share a phone's width: less side padding keeps "Take a break" on one line. */
 .focus-dock__row > .btn3d--lg { padding-inline: 0.75rem; letter-spacing: 0.02em; }
 
+/* Sound and Block apps share one row, at phone width too. */
+.focus-pills { display: flex; justify-content: center; gap: 8px; width: 100%; }
+.focus-volume { width: 100%; height: 44px; margin: 0; accent-color: var(--bb-primary); }
+.focus-volume:disabled { opacity: 0.4; }
+.dark .focus-volume { color-scheme: dark; }
+
 /* The blocking pill under Start: small, outlined, says its state (Opal's "Block Apps: Yes"). */
 .focus-block-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 14px;
   border: 2px solid var(--bb-border);
   border-radius: 999px;
   background: var(--bb-card);
   color: var(--bb-foreground);
   font-family: var(--font-display);
   font-size: var(--text-scale-sm);
+  white-space: nowrap;
   cursor: pointer;
 }
 .focus-block-pill__icon { color: var(--bb-primary-ink); }
 .focus-block-pill__label { font-family: var(--font-display); font-weight: 800; }
-.focus-block-pill__value { font-family: var(--font-display); font-weight: 700; color: var(--bb-primary-ink); }
+/* With a bigger text size the value is what gets cut short, never the row. */
+.focus-pills > * { min-width: 0; }
+.focus-block-pill__label { flex: none; }
+.focus-block-pill__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-display); font-weight: 700; color: var(--bb-primary-ink); }
 .focus-block-pill__value::before { content: "\00B7"; margin-right: 8px; color: var(--bb-muted-foreground); }
 
 /* Hold to end: the face fills left to right while held. */
@@ -397,6 +441,41 @@ html[data-motion="reduced"] .focus-sheet__panel { animation: none; }
   font-weight: 800;
 }
 .focus-day[aria-pressed="true"] { background: var(--bb-primary); border-color: var(--bb-primary-lip); color: var(--bb-primary-foreground); }
+
+/* FULL SCREEN: the same screen over the whole window, above every bar and card.
+ * It also wears .bb-game for the game's ground and font. The fade never moves
+ * the box, because a moving box would trap the sound sheet inside it. */
+.focus-timer-screen.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  gap: clamp(12px, 3vh, 28px);
+  box-sizing: border-box;
+  min-height: 0;
+  padding:
+    max(16px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(20px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: focus-full-in var(--bb-dur-enter, 280ms) var(--bb-ease-out);
+}
+.focus-timer-screen.is-full:focus { outline: none; }
+@keyframes focus-full-in { from { opacity: 0; } to { opacity: 1; } }
+html[data-motion="reduced"] .focus-timer-screen.is-full { animation: none; }
+@media (prefers-reduced-motion: reduce) { .focus-timer-screen.is-full { animation: none; } }
+.is-full .focus-ring { width: min(100cqw, 100cqh, 32rem); }
+.is-full .focus-clock__time { font-size: clamp(3rem, min(17vw, 15vh), 7rem); }
+.is-full .focus-dock { max-width: 26rem; }
+/* A phone on its side: the ring on the left, the clock and keys on the right. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .focus-timer-screen.is-full { display: grid; grid-template: 44px 1fr auto / 1fr 1fr; gap: 8px 24px; }
+  .is-full .focus-top { grid-area: 1 / 2; }
+  .is-full .focus-hero { grid-area: 1 / 1 / 4 / 2; align-self: stretch; place-items: center; }
+  .is-full .focus-clock { grid-area: 2 / 2; align-content: center; }
+  .is-full .focus-dock { grid-area: 3 / 2; justify-self: center; }
+}
 
 /* Strict mode's lock card, in place of a switched-off surface. */
 .focus-lock {

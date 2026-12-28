@@ -83,7 +83,7 @@ describe("the timer screen", () => {
     const m = mount(createElement(FocusTab));
     expect(m.host.querySelector("[role=timer]")?.textContent).toBe("25:00");
     const chips = [...m.host.querySelectorAll('[role=radiogroup] [role=radio]')].map((b) => b.textContent);
-    expect(chips).toEqual(["25 min", "50 min", "90 min", "No limit"]);
+    expect(chips).toEqual(["25 min", "50 min", "90 min", "Stopwatch"]);
     expect(m.host.querySelector('[role=radio][aria-checked="true"]')?.textContent).toBe("25 min");
     // On the page itself: one row-like control, the blocking pill, which is the future door to weekly blocking.
     const rows = [...m.host.querySelectorAll("[data-focus-row]")].map((r) => r.getAttribute("data-focus-row"));
@@ -106,7 +106,7 @@ describe("the timer screen", () => {
     m.unmount();
   });
 
-  it("minus and plus beside the clock move the length by five minutes, and No limit hides them", () => {
+  it("minus and plus beside the clock move the length by five minutes, and Stopwatch hides them", () => {
     const m = mount(createElement(FocusTab));
     m.press("5 minutes more");
     expect(m.host.querySelector("[role=timer]")?.textContent).toBe("30:00");
@@ -115,7 +115,7 @@ describe("the timer screen", () => {
     m.press("5 minutes less");
     m.press("5 minutes less");
     expect(m.host.querySelector("[role=timer]")?.textContent).toBe("20:00");
-    m.press("No limit");
+    m.press("Stopwatch");
     expect(m.host.querySelector("[data-focus-step]")).toBeNull();
     expect(stepMinutes(5, -1)).toBe(5);
     expect(stepMinutes(240, 1)).toBe(240);
@@ -140,8 +140,8 @@ describe("the timer screen", () => {
     const m = mount(createElement(FocusTab));
     m.press("50 min");
     expect(m.host.querySelector("[role=timer]")?.textContent).toBe("50:00");
-    m.press("No limit");
-    expect(m.host.querySelector("[role=timer]")?.textContent).toBe("No limit");
+    m.press("Stopwatch");
+    expect(m.host.querySelector("[role=timer]")?.textContent).toBe("0:00");
     m.unmount();
   });
 
@@ -219,12 +219,12 @@ describe("the timer screen", () => {
     }
   });
 
-  it("a paused No limit session shows the banked time, not the words No limit", () => {
+  it("a paused stopwatch keeps the time it had reached", () => {
     localStorage.setItem(FOCUS_KEY, JSON.stringify({ phase: "idle", focusedMs: 125_000, settings: { focusMinutes: 600 } }));
     resetFocusStoreForTests();
     const m = mount(createElement(FocusTab));
     expect(m.host.textContent).toContain("Ready, paused");
-    expect(m.host.querySelector("[role=timer]")?.textContent).toBe("02:05");
+    expect(m.host.querySelector("[role=timer]")?.textContent).toBe("2:05");
     m.unmount();
   });
 
@@ -265,7 +265,7 @@ describe("the timer screen", () => {
     const m = mount(createElement(FocusTab));
     m.press("Block appsBlueberry only");
     const sheet = m.host.querySelector("[role=dialog]")!;
-    expect(sheet.querySelector("[data-shield-note]")?.textContent).toContain("Blocking other apps works in the phone app.");
+    expect(sheet.querySelector("[data-shield-note]")?.textContent).toContain("A website cannot block other apps");
     expect(getFocusSession().plan.inAppAllow).not.toContain("feed");
     const feed = [...sheet.querySelectorAll<HTMLButtonElement>("[role=switch]")].find((i) => i.closest("label")?.textContent?.includes("Feed"))!;
     act(() => feed.click());
