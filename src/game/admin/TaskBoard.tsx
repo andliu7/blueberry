@@ -401,6 +401,15 @@ export const SEED_TASKS: Task[] = [
   seed(249, "d146", "Why this position, for rings with a group", "Lessons", "done", "Claude", 2, "Shows the charge moving round the ring for ortho, meta and para, and how crowded each is."),
   seed(250, "d147", "Radical arrows, one dot at a time", "Lessons", "todo", "Claude", 2, "Lets students draw NBS bromination with single electrons."),
   seed(251, "d148", "Fill the course outline gaps", "Lessons", "todo", "Claude", 2, "Eight subtopics are missing, the synthesis capstone matters most, and 23 path lessons are empty."),
+  seed(252, "d149", "Star ratings in the app menu", "Design", "doing", "Claude", 2, "Rate Blueberry gives stars out of five and asks before sharing words."),
+  seed(253, "d150", "Glossary: search stays on top, more sorting", "Design", "doing", "Claude", 2, "Sort by name, match or acid strength, and filter by group and source."),
+  seed(254, "d151", "Focus: stopwatch, full screen, typed time, sounds", "Design", "doing", "Claude", 2, "Being built now."),
+  seed(255, "d152", "Bloom's level sheet and hats he keeps", "Rewards", "doing", "Claude", 2, "Shows XP to the next level. Being built now."),
+  seed(256, "d153", "Every guidebook complete, lesson cards skippable", "Lessons", "doing", "Claude", 2, "Being built now."),
+  seed(257, "d154", "Orgo I draft on localhost", "Lessons", "doing", "Claude", 2, "Twelve units, only visible in the dev server."),
+  seed(258, "d155", "Rewrite the README", "Admin", "doing", "Claude", 2, "Written. Screenshots go in last."),
+  seed(259, "d156", "Move hosting before charging money", "Money", "todo", "Claude", 2, "GitHub Pages does not allow running an online business."),
+  seed(260, "d157", "Reaction of the Day", "Rewards", "todo", "Claude", 2, "Top pick from the gamify brainstorm. Needs a yes first."),
   // BOARD-SYNC:CARDS-END
 ];
 

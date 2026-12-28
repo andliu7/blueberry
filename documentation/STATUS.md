@@ -1,5 +1,25 @@
 # Status
 
+## 28 Dec: what changed today
+
+Built today: star ratings from the menu ("Rate Blueberry"); glossary with the search on top, sorting and filters; Focus with a
+stopwatch, typed times, full screen and rain, fire or noise; Bloom's level sheet and hats he keeps; an exam review and an
+honest "still to come" in every guidebook; Learn cards that can be skipped or tapped open; a rewritten README, with the old
+developer notes in `DEVELOPING.md` and the history in `HOW-IT-WAS-BUILT.md`; and an Orgo I draft (12 units, dev server only,
+`designs/orgo1-draft.md`).
+
+Waiting on the owner: the push; the feedback stars database step (`20261228120000_feedback_stars.sql`, until then stars sit at
+the front of the comment); the two classroom database steps below; which gamify ideas to build (`designs/gamify-brainstorm.md`);
+which achievements to keep (`designs/bloom-growth.md`); and sending Apple's four app-blocking requests
+(`designs/focus-app-blocking.md`).
+
+For the chemist: diethyl malonate is taught at pKa 10, the course table's one value for a C-H between two carbonyls, while the
+ester itself is nearer 13, so the Keq in Unit 9 is too generous. Also the reworded guide key ideas, and the nine Orgo I points
+in `designs/orgo1-draft.md`.
+
+Known: the phone timer card and Cards, Feed and Focus still show Orgo II while the Orgo I draft is open. Reading a scene card to
+the end pays "Perfect score" though nothing is graded.
+
 ## 25 Dec: what is left, in order (keep this list current)
 
 Pushed on 25 Dec: everything from the overnight run (reaction player, scan and presents fixes, Feed, Focus banner, My

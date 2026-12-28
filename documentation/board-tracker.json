@@ -1284,6 +1284,114 @@
       "note": "Eight subtopics are missing, the synthesis capstone matters most, and 23 path lessons are empty.",
       "synced": "todo",
       "synced_title": "Fill the course outline gaps"
+    },
+    {
+      "num": 252,
+      "id": "d149",
+      "title": "Star ratings in the app menu",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Rate Blueberry gives stars out of five and asks before sharing words.",
+      "synced": "doing",
+      "synced_title": "Star ratings in the app menu"
+    },
+    {
+      "num": 253,
+      "id": "d150",
+      "title": "Glossary: search stays on top, more sorting",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Sort by name, match or acid strength, and filter by group and source.",
+      "synced": "doing",
+      "synced_title": "Glossary: search stays on top, more sorting"
+    },
+    {
+      "num": 254,
+      "id": "d151",
+      "title": "Focus: stopwatch, full screen, typed time, sounds",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Being built now.",
+      "synced": "doing",
+      "synced_title": "Focus: stopwatch, full screen, typed time, sounds"
+    },
+    {
+      "num": 255,
+      "id": "d152",
+      "title": "Bloom's level sheet and hats he keeps",
+      "label": "Rewards",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Shows XP to the next level. Being built now.",
+      "synced": "doing",
+      "synced_title": "Bloom's level sheet and hats he keeps"
+    },
+    {
+      "num": 256,
+      "id": "d153",
+      "title": "Every guidebook complete, lesson cards skippable",
+      "label": "Lessons",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Being built now.",
+      "synced": "doing",
+      "synced_title": "Every guidebook complete, lesson cards skippable"
+    },
+    {
+      "num": 257,
+      "id": "d154",
+      "title": "Orgo I draft on localhost",
+      "label": "Lessons",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Twelve units, only visible in the dev server.",
+      "synced": "doing",
+      "synced_title": "Orgo I draft on localhost"
+    },
+    {
+      "num": 258,
+      "id": "d155",
+      "title": "Rewrite the README",
+      "label": "Admin",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Written. Screenshots go in last.",
+      "synced": "doing",
+      "synced_title": "Rewrite the README"
+    },
+    {
+      "num": 259,
+      "id": "d156",
+      "title": "Move hosting before charging money",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "GitHub Pages does not allow running an online business.",
+      "synced": "todo",
+      "synced_title": "Move hosting before charging money"
+    },
+    {
+      "num": 260,
+      "id": "d157",
+      "title": "Reaction of the Day",
+      "label": "Rewards",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Top pick from the gamify brainstorm. Needs a yes first.",
+      "synced": "todo",
+      "synced_title": "Reaction of the Day"
     }
   ]
 }
