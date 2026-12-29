@@ -132,6 +132,14 @@ export function questionFromMechanism(m: SandboxMechanism): TrainerQuestion {
   };
 }
 
+/**
+ * The few step questions that name the atom doing the work ("Nitrogen helps water leave"). Fair with help; in a round
+ * without it they would be the answer (question.ts, unaidedQuestion). A test lists what this catches.
+ */
+export function promptGivesItAway(prompt: string): boolean {
+  return /helps \w+ leave|takes the H on|end carbon takes|pushes electrons into its ring/.test(prompt);
+}
+
 /** The player's mechanism: the same steps, read as wheel steps. */
 export function playbackFor(m: SandboxMechanism): WheelMechanism {
   return { id: m.id, label: m.name, steps: m.steps };

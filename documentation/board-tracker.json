@@ -1290,11 +1290,11 @@
       "id": "d149",
       "title": "Star ratings in the app menu",
       "label": "Design",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Rate Blueberry gives stars out of five and asks before sharing words.",
-      "synced": "doing",
+      "synced": "done",
       "synced_title": "Star ratings in the app menu"
     },
     {
@@ -1302,11 +1302,11 @@
       "id": "d150",
       "title": "Glossary: search stays on top, more sorting",
       "label": "Design",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Sort by name, match or acid strength, and filter by group and source.",
-      "synced": "doing",
+      "synced": "done",
       "synced_title": "Glossary: search stays on top, more sorting"
     },
     {
@@ -1314,11 +1314,11 @@
       "id": "d151",
       "title": "Focus: stopwatch, full screen, typed time, sounds",
       "label": "Design",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
-      "note": "Being built now.",
-      "synced": "doing",
+      "note": "Sounds are rain, fire and noise.",
+      "synced": "done",
       "synced_title": "Focus: stopwatch, full screen, typed time, sounds"
     },
     {
@@ -1326,11 +1326,11 @@
       "id": "d152",
       "title": "Bloom's level sheet and hats he keeps",
       "label": "Rewards",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
-      "note": "Shows XP to the next level. Being built now.",
-      "synced": "doing",
+      "note": "Five hats, from level 2 to level 10.",
+      "synced": "done",
       "synced_title": "Bloom's level sheet and hats he keeps"
     },
     {
@@ -1338,11 +1338,11 @@
       "id": "d153",
       "title": "Every guidebook complete, lesson cards skippable",
       "label": "Lessons",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
-      "note": "Being built now.",
-      "synced": "doing",
+      "note": "A chemist still has to read the reworded key ideas.",
+      "synced": "done",
       "synced_title": "Every guidebook complete, lesson cards skippable"
     },
     {
@@ -1350,11 +1350,11 @@
       "id": "d154",
       "title": "Orgo I draft on localhost",
       "label": "Lessons",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Twelve units, only visible in the dev server.",
-      "synced": "doing",
+      "synced": "done",
       "synced_title": "Orgo I draft on localhost"
     },
     {
@@ -1362,11 +1362,11 @@
       "id": "d155",
       "title": "Rewrite the README",
       "label": "Admin",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
-      "note": "Written. Screenshots go in last.",
-      "synced": "doing",
+      "note": "The developer notes moved to their own page.",
+      "synced": "done",
       "synced_title": "Rewrite the README"
     },
     {
@@ -1386,12 +1386,36 @@
       "id": "d157",
       "title": "Reaction of the Day",
       "label": "Rewards",
-      "status": "todo",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
-      "note": "Top pick from the gamify brainstorm. Needs a yes first.",
-      "synced": "todo",
+      "note": "One a day for everyone, with a result to share that spoils nothing.",
+      "synced": "done",
       "synced_title": "Reaction of the Day"
+    },
+    {
+      "num": 261,
+      "id": "d158",
+      "title": "Reaction collection, 76 cards",
+      "label": "Rewards",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "A card fills when drawn clean without help, and turns gold a week later.",
+      "synced": "done",
+      "synced_title": "Reaction collection, 76 cards"
+    },
+    {
+      "num": 262,
+      "id": "d159",
+      "title": "Reaction lessons: once with help, once without",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "The second round has no hints, and any reaction can be drawn again.",
+      "synced": "done",
+      "synced_title": "Reaction lessons: once with help, once without"
     }
   ]
 }

@@ -19,7 +19,7 @@ import { dailyQuestRows } from "../feed/feedModel";
 import { CHALLENGE_SPECS, deriveChallenges } from "./challengesModel";
 import "./pathSideTabs.css";
 
-export type PathSide = "path" | "train" | "challenges" | "shop";
+export type PathSide = "path" | "train" | "reactions" | "challenges" | "shop";
 export type PathSection = Exclude<PathSide, "path">;
 
 /**
@@ -29,6 +29,8 @@ export type PathSection = Exclude<PathSide, "path">;
 export const PATH_SECTIONS: readonly { readonly id: PathSection; readonly label: string; readonly href: string }[] = [
   // Train moved here from the bar on 1 Dec, when Focus took the centre slot.
   { id: "train", label: "Train", href: hrefForTab("pathway", "train") },
+  // Reaction of the Day and the collection (28 Dec 2026).
+  { id: "reactions", label: "Reactions", href: hrefForTab("pathway", "reactions") },
   { id: "challenges", label: "Challenges", href: hrefForTab("pathway", "challenges") },
   { id: "shop", label: "Shop", href: hrefForTab("pathway", "shop") },
 ];
@@ -43,7 +45,7 @@ export const PATH_SECTION_TABS = PATH_SECTIONS.filter((section) => section.id !=
 
 /** Which Path section a #/app/pathway route is showing, from its rest segments. */
 export function pathSideOf(rest: readonly string[]): PathSide {
-  return rest[0] === "train" ? "train" : rest[0] === "challenges" ? "challenges" : rest[0] === "shop" ? "shop" : "path";
+  return rest[0] === "train" ? "train" : rest[0] === "reactions" ? "reactions" : rest[0] === "challenges" ? "challenges" : rest[0] === "shop" ? "shop" : "path";
 }
 
 /**

@@ -43,6 +43,7 @@ export type MenuItemId =
   | "messages"
   | "leaderboards"
   | "chat"
+  | "reactions"
   | "challenges"
   | "train"
   | "mistakes"
@@ -80,7 +81,7 @@ export interface MenuContext {
 }
 
 /** The rows the wide-screen rail already shows, so the menu leaves them out there. */
-export const ON_THE_RAIL: ReadonlySet<MenuItemId> = new Set<MenuItemId>(["settings", "challenges", "shop"]);
+export const ON_THE_RAIL: ReadonlySet<MenuItemId> = new Set<MenuItemId>(["settings", "reactions", "challenges", "shop"]);
 
 /** The rows, in order. Flagged surfaces appear only while their flag is on. */
 export function menuItems({ staff, assessment = false, rail = false }: MenuContext): readonly MenuItem[] {
@@ -94,6 +95,7 @@ export function menuItems({ staff, assessment = false, rail = false }: MenuConte
     { id: "feedback", label: "Rate Blueberry", group: "you", action: "feedback" },
     // Train leads the Study group: since 15 Dec the menu is its only home (it left the rail and the Path column).
     { id: "train", label: "Train", group: "study", href: hrefForTab("pathway", "train") },
+    { id: "reactions", label: "Reactions", group: "study", href: hrefForTab("pathway", "reactions") },
     { id: "challenges", label: "Challenges", group: "study", href: hrefForTab("pathway", "challenges") },
     { id: "mistakes", label: "Mistakes", group: "study", href: hrefForMistakes() },
     { id: "shop", label: "Shop", group: "study", href: hrefForShop() },
@@ -138,7 +140,7 @@ export function menuCurrent(route: Route): MenuItemId | null {
     case "me":
       return first === "settings" ? "settings" : "me";
     case "pathway":
-      return first === "challenges" ? "challenges" : first === "train" ? "train" : first === "shop" ? "shop" : null;
+      return first === "reactions" ? "reactions" : first === "challenges" ? "challenges" : first === "train" ? "train" : first === "shop" ? "shop" : null;
     case "trainer":
       return "train";
     case "courses":

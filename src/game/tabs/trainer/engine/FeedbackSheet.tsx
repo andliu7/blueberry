@@ -61,9 +61,11 @@ export interface FeedbackSheetProps {
    * full-width verdict button the bar makes it.
    */
   readonly secondary?: ReactNode;
+  /** Called when the student opens a layer of the explanation. */
+  readonly onLayerOpened?: () => void;
 }
 
-export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttributes, companion, secondary }: FeedbackSheetProps) {
+export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttributes, companion, secondary, onLayerOpened }: FeedbackSheetProps) {
   const sheetRef = useRef<HTMLElement>(null);
   const layersRef = useRef<HTMLDivElement>(null);
   const [opened, setOpened] = useState(0);
@@ -171,7 +173,10 @@ export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttribu
           <button
             type="button"
             className="press rounded-full border-2 border-bb-border bg-bb-card px-4 py-1.5 text-scale-sm font-semibold text-bb-foreground"
-            onClick={() => setOpened(next !== undefined ? opened + 1 : 0)}
+            onClick={() => {
+              setOpened(next !== undefined ? opened + 1 : 0);
+              if (next !== undefined) onLayerOpened?.();
+            }}
             data-sheet-next={next !== undefined ? next.label : "hide"}
           >
             {next !== undefined ? next.label : "Hide"}

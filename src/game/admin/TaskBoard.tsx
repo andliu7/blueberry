@@ -401,15 +401,17 @@ export const SEED_TASKS: Task[] = [
   seed(249, "d146", "Why this position, for rings with a group", "Lessons", "done", "Claude", 2, "Shows the charge moving round the ring for ortho, meta and para, and how crowded each is."),
   seed(250, "d147", "Radical arrows, one dot at a time", "Lessons", "todo", "Claude", 2, "Lets students draw NBS bromination with single electrons."),
   seed(251, "d148", "Fill the course outline gaps", "Lessons", "todo", "Claude", 2, "Eight subtopics are missing, the synthesis capstone matters most, and 23 path lessons are empty."),
-  seed(252, "d149", "Star ratings in the app menu", "Design", "doing", "Claude", 2, "Rate Blueberry gives stars out of five and asks before sharing words."),
-  seed(253, "d150", "Glossary: search stays on top, more sorting", "Design", "doing", "Claude", 2, "Sort by name, match or acid strength, and filter by group and source."),
-  seed(254, "d151", "Focus: stopwatch, full screen, typed time, sounds", "Design", "doing", "Claude", 2, "Being built now."),
-  seed(255, "d152", "Bloom's level sheet and hats he keeps", "Rewards", "doing", "Claude", 2, "Shows XP to the next level. Being built now."),
-  seed(256, "d153", "Every guidebook complete, lesson cards skippable", "Lessons", "doing", "Claude", 2, "Being built now."),
-  seed(257, "d154", "Orgo I draft on localhost", "Lessons", "doing", "Claude", 2, "Twelve units, only visible in the dev server."),
-  seed(258, "d155", "Rewrite the README", "Admin", "doing", "Claude", 2, "Written. Screenshots go in last."),
+  seed(252, "d149", "Star ratings in the app menu", "Design", "done", "Claude", 2, "Rate Blueberry gives stars out of five and asks before sharing words."),
+  seed(253, "d150", "Glossary: search stays on top, more sorting", "Design", "done", "Claude", 2, "Sort by name, match or acid strength, and filter by group and source."),
+  seed(254, "d151", "Focus: stopwatch, full screen, typed time, sounds", "Design", "done", "Claude", 2, "Sounds are rain, fire and noise."),
+  seed(255, "d152", "Bloom's level sheet and hats he keeps", "Rewards", "done", "Claude", 2, "Five hats, from level 2 to level 10."),
+  seed(256, "d153", "Every guidebook complete, lesson cards skippable", "Lessons", "done", "Claude", 2, "A chemist still has to read the reworded key ideas."),
+  seed(257, "d154", "Orgo I draft on localhost", "Lessons", "done", "Claude", 2, "Twelve units, only visible in the dev server."),
+  seed(258, "d155", "Rewrite the README", "Admin", "done", "Claude", 2, "The developer notes moved to their own page."),
   seed(259, "d156", "Move hosting before charging money", "Money", "todo", "Claude", 2, "GitHub Pages does not allow running an online business."),
-  seed(260, "d157", "Reaction of the Day", "Rewards", "todo", "Claude", 2, "Top pick from the gamify brainstorm. Needs a yes first."),
+  seed(260, "d157", "Reaction of the Day", "Rewards", "done", "Claude", 2, "One a day for everyone, with a result to share that spoils nothing."),
+  seed(261, "d158", "Reaction collection, 76 cards", "Rewards", "done", "Claude", 2, "A card fills when drawn clean without help, and turns gold a week later."),
+  seed(262, "d159", "Reaction lessons: once with help, once without", "Lessons", "done", "Claude", 2, "The second round has no hints, and any reaction can be drawn again."),
   // BOARD-SYNC:CARDS-END
 ];
 
@@ -447,6 +449,14 @@ export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] 
   { key: "m23", id: "d130", column: "done" },
   { key: "m24", id: "d60", column: "done" },
   { key: "m25", id: "d142", column: "done" },
+  { key: "m26", id: "d149", column: "done" },
+  { key: "m27", id: "d150", column: "done" },
+  { key: "m28", id: "d151", column: "done" },
+  { key: "m29", id: "d152", column: "done" },
+  { key: "m30", id: "d153", column: "done" },
+  { key: "m31", id: "d154", column: "done" },
+  { key: "m32", id: "d155", column: "done" },
+  { key: "m33", id: "d157", column: "done" },
   // BOARD-SYNC:MOVES-END
 ];
 // localStorage key: the seed moves this browser has already applied.

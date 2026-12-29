@@ -35,7 +35,7 @@ import type { ReactElement } from "react";
 import type { TabId } from "../routes";
 
 /** A drawable icon: any tab, plus the two Path sections that are not tabs of their own. */
-export type IconId = TabId | "train" | "challenges" | "shop" | "sandbox" | "settings";
+export type IconId = TabId | "train" | "reactions" | "challenges" | "shop" | "sandbox" | "settings";
 
 /* Palette shorthands, so the drawings below read as colour names. */
 const PURPLE = "var(--ic-purple)";
@@ -265,6 +265,17 @@ const DRAWINGS: Record<Exclude<IconId, "train">, () => ReactElement> = {
       <rect x="1.6" y="5.6" width="20.8" height="15.2" rx="2.8" fill={BLUE_LIP} />
       <rect x="1.6" y="4.4" width="20.8" height="15.2" rx="2.8" fill={BLUE} />
       <path d="M4.4 7.6l7.6 5.6 7.6-5.6" stroke={WHITE} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </>
+  ),
+
+  /* REACTIONS: a curved arrow on a blue card, the thing the page is about: one
+     bold bent arrow in white over a card on its lip. */
+  reactions: () => (
+    <>
+      <rect x="2.4" y="3.4" width="19.2" height="19.2" rx="4" fill={BLUE_LIP} />
+      <rect x="2.4" y="2" width="19.2" height="19.2" rx="4" fill={BLUE} />
+      <path d="M6.2 15.6C6.4 9.4 10.4 6.8 15.6 8.6" fill="none" stroke={WHITE} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M13.4 5.4L19 10.2L12.2 12.4z" fill={WHITE} stroke={WHITE} strokeWidth="1" strokeLinejoin="round" />
     </>
   ),
 

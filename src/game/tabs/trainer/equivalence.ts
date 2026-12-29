@@ -82,7 +82,7 @@ function speciesHolding(state: MechanismState, atomId: string): Species | null {
  * reader of the corpus would expect and a renamed atom does not silently move
  * every key.
  */
-function canonicalAtom(state: MechanismState, atomId: string, symmetry?: SymmetryClasses): string {
+export function canonicalAtom(state: MechanismState, atomId: string, symmetry?: SymmetryClasses): string {
   const cls = symmetry?.[atomId];
   if (cls !== undefined) {
     // The first atom of the same class, in authored order across the whole state (two waters are one class).

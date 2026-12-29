@@ -1,16 +1,24 @@
 /* The sandbox's arrow-pushing trainer (MechanismMode.tsx): the list, the
    start screen beside the 3-D product, and the player dialog on top. */
 
-.mch {
+.mch,
+.mch-drawing {
   /* The mechanism player's element inks, so the start drawing matches it. */
   --rxw-mp-o: #c2412f;
   --rxw-mp-n: var(--bb-primary-bright);
   --rxw-mp-br: #9a4a24;
+}
+/* The drawing screen covers the page on its own; this box only carries the inks. */
+.mch-drawing {
+  display: contents;
+}
+.mch {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-.dark .mch {
+.dark .mch,
+.dark .mch-drawing {
   --rxw-mp-o: #f07a68;
   --rxw-mp-br: #d98b5f;
 }
@@ -304,6 +312,37 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+/* The line under the button: which round this is and what comes next. */
+.mch-round {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+/* What the drawing just earned, at the top of the card the student comes back to. */
+.mch-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  outline: none;
+}
+.mch-result__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.mch-result__line {
+  margin: 0;
+  font-weight: 600;
+}
+.mch-result__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .mch-next {
   font-family: var(--font-display);
   font-weight: 800;

@@ -89,6 +89,7 @@ function navAt(hash: string, width: number): { readonly items: readonly NavItem[
 // rail: the one rail item marked current, or null when none is (Train is in the side menu, which marks it).
 const ROUTES = [
   { hash: "#/app", rail: "Path", phone: "Path" },
+  { hash: "#/app/pathway/reactions", rail: "Reactions", phone: "Path" },
   { hash: "#/app/pathway/challenges", rail: "Challenges", phone: "Path" },
   { hash: "#/app/pathway/train", rail: null, phone: "Path" },
   { hash: "#/app/shop", rail: "Shop", phone: "Path" },
@@ -99,10 +100,10 @@ describe("the desktop rail, rendered at 1440px", () => {
     const { items } = navAt("#/app", 1440);
     // 15 Dec: learn (Path, Cards), practise (Focus, Sandbox), progress (Feed, Challenges, Shop), then Settings.
     // Train left the rail for the side menu.
-    expect(items.map((item) => item.label)).toEqual(["Path", "Cards", "Focus", "Sandbox", "Feed", "Challenges", "Shop", "Settings"]);
+    expect(items.map((item) => item.label)).toEqual(["Path", "Cards", "Focus", "Sandbox", "Feed", "Reactions", "Challenges", "Shop", "Settings"]);
     expect(new Set(items.map((item) => item.classes))).toEqual(new Set(["press tabbar-item"]));
     expect(new Set(items.map((item) => item.iconClasses))).toEqual(new Set(["tabbar-icon"]));
-    expect(RAIL_GROUPS.map((group) => group.length)).toEqual([2, 2, 3]);
+    expect(RAIL_GROUPS.map((group) => group.length)).toEqual([2, 2, 4]);
   });
 
   it("marks the first item of the second and third groups, and Settings comes last", () => {
@@ -116,7 +117,7 @@ describe("the desktop rail, rendered at 1440px", () => {
 
   it("has no Train item, on the rail or in the Path column", () => {
     expect(navAt("#/app", 1440).items.some((item) => item.label === "Train")).toBe(false);
-    expect(PATH_SECTION_TABS.map((one) => one.id)).toEqual(["challenges", "shop"]);
+    expect(PATH_SECTION_TABS.map((one) => one.id)).toEqual(["reactions", "challenges", "shop"]);
   });
 
   it("marks Settings on the Settings page", () => {
@@ -203,7 +204,7 @@ describe("tabs.css", () => {
 
 describe("routes", () => {
   it("resolves both section links, and the short shop link, to a Path section", () => {
-    for (const id of ["challenges", "shop"]) {
+    for (const id of ["reactions", "challenges", "shop"]) {
       expect(parseHash(hrefForTab("pathway", id))).toEqual({ kind: "tab", tab: "pathway", rest: [id] });
     }
     expect(parseHash(hrefForShop())).toEqual(parseHash(hrefForTab("pathway", "shop")));

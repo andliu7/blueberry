@@ -1,0 +1,190 @@
+/* Reactions: today's card, then the collection (ReactionsPage.tsx). */
+.rxp,
+.rxd-full {
+  /* The mechanism player's element inks, so these drawings match the sandbox's. */
+  --rxw-mp-o: #c2412f;
+  --rxw-mp-n: var(--bb-primary-bright);
+  --rxw-mp-br: #9a4a24;
+}
+.dark .rxp,
+.dark .rxd-full {
+  --rxw-mp-o: #f07a68;
+  --rxw-mp-br: #d98b5f;
+}
+.rxp {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.rxd {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 1.25rem;
+  background: var(--bb-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.rxd-head,
+.rxc-head,
+.rxc-unit h3 {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  text-align: left;
+}
+.rxd-head h2,
+.rxc-head h2,
+.rxc-unit h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.rxd-head h2,
+.rxc-head h2 {
+  font-size: 1.25rem;
+}
+.rxd-date,
+.rxc-count {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--bb-muted-foreground);
+}
+.rxd-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rxd-sub,
+.rxc-how {
+  margin: 0;
+  color: var(--bb-muted-foreground);
+}
+.rxd > a {
+  margin-top: 0.5rem;
+}
+.rxd-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.rxd-squares {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+}
+.rxd-squares > span {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--bb-primary);
+}
+/* A dot as well as the colour, so the two are not told apart by hue alone. */
+.rxd-squares > [data-mark="helped"] {
+  background: radial-gradient(circle, #6b4a00 0 18%, transparent 20%) var(--ic-yellow);
+}
+.rxd-full {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: auto;
+  outline: none;
+}
+.rxd-wait {
+  padding: 30vh 1rem 0;
+  text-align: center;
+}
+.rxc-how {
+  margin-top: 0.25rem;
+  max-width: 60ch;
+}
+.rxc-unit {
+  margin-top: 1.5rem;
+}
+.rxc-unit h3 {
+  font-size: 1rem;
+}
+.rxc-unit ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+}
+.rxc-unit li {
+  display: flex;
+}
+.rxc {
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.75rem;
+  border: 2px dashed var(--bb-border);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  color: var(--bb-foreground);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.rxc[data-state="filled"] {
+  border-style: solid;
+  border-color: var(--bb-primary);
+  background: var(--bb-card);
+}
+.rxc[data-state="gold"] {
+  border-style: solid;
+  border-color: var(--ic-yellow);
+  background: color-mix(in srgb, var(--ic-yellow) 16%, var(--bb-card));
+}
+.rxc:focus-visible {
+  outline: 3px solid var(--bb-primary-ink);
+  outline-offset: 2px;
+}
+.rxc-draw {
+  display: block;
+  max-width: 100%;
+}
+.rxc-draw svg {
+  max-width: 100%;
+  height: auto;
+}
+.rxc-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.rxc-title,
+.rxc-line {
+  font-size: 0.875rem;
+}
+.rxc-title {
+  color: var(--bb-muted-foreground);
+}
+.rxc-line {
+  margin-top: auto;
+  padding-top: 0.375rem;
+}
+/* On a narrow phone the date drops under the title instead of breaking it in two. */
+.rxd-head {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.rxd-head h2 {
+  white-space: nowrap;
+}

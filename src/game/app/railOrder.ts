@@ -12,25 +12,25 @@
  *                 and the pointer start.
  *   2. Practise:  Focus, Sandbox. The study timer and the molecule playground,
  *                 tools a student reaches for during a study block.
- *   3. Progress:  Feed, Challenges, Shop. Daily quests, the streak, the
- *                 challenge road and spending what was earned: the reward
+ *   3. Progress:  Feed, Reactions, Challenges, Shop. Daily quests, the
+ *                 reaction of the day, the challenge road and spending what was earned: the reward
  *                 loop, which comes after the work.
  *
  * Each group is drawn with extra space above it (Gestalt proximity, N07 p20:
  * group by white space rather than borders), so a student scans three small
- * groups instead of one list of eight (Hick-Hyman, N06 p12: choice time grows
+ * groups instead of one list of nine (Hick-Hyman, N06 p12: choice time grows
  * with the number of options in view). Settings sits apart at the very bottom,
  * where most apps keep it, and Train lives in the side menu.
  */
 import type { BarItemId } from "./routes";
 
 /** A rail entry: one of the bar's tabs, or a Path section that has its own tab. */
-export type RailEntryId = BarItemId | "challenges" | "shop";
+export type RailEntryId = BarItemId | "reactions" | "challenges" | "shop";
 
 export const RAIL_GROUPS: readonly (readonly RailEntryId[])[] = [
   ["pathway", "cards"],
   ["focus", "sandbox"],
-  ["feed", "challenges", "shop"],
+  ["feed", "reactions", "challenges", "shop"],
 ];
 
 /** The same entries as one flat list, top to bottom. */

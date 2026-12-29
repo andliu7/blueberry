@@ -189,3 +189,15 @@
   font-weight: 700;
   fill: var(--bb-foreground);
 }
+
+/* The ring on the next arrow's start. In a round with help it is the help, so it never fades to nothing: the shared
+   breathing ring drops to 12 percent, which on the dark ground was hard to find. */
+@keyframes coach-ring {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.coach-ring {
+  animation: coach-ring 2.2s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}

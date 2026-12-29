@@ -44,6 +44,8 @@ const TITLES: Record<string, string> = {
   "app/shop": "Shop",
   // The same two screens at the address the rail links to.
   "app/pathway/shop": "Shop",
+  "app/pathway/reactions": "Reactions",
+  "app/pathway/reactions/today": "Reaction of the Day",
   "app/pathway/challenges": "Challenges",
   "app/mistakes": "Mistakes",
   // Classrooms (25 Dec 2026); one class rides on the prefix below.

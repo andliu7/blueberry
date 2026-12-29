@@ -783,7 +783,7 @@ export function TrainerCanvas({
                 fill="none"
                 stroke="var(--bb-primary-bright)"
                 strokeWidth={3}
-                className={reducedMotion ? undefined : "centre-breathe"}
+                className={reducedMotion ? undefined : "coach-ring"}
                 data-coach-atom={id}
               />
             );

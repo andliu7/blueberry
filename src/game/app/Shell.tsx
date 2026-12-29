@@ -99,6 +99,7 @@ const TrainerTab = lazy(() => import("../tabs/trainer/TrainerTab").then((m) => (
 import { ChallengesPath, PATH_SECTIONS, PATH_SECTION_TABS, PathSections, pathSideOf, type PathSection } from "../tabs/pathway/PathwaySideTabs";
 const PathwayTab = lazy(() => import("../tabs/pathway/PathwayTab"));
 const ShopPage = lazy(() => import("../shop/ShopPage"));
+const ReactionsPage = lazy(() => import("../reactions/ReactionsPage"));
 const CardsTab = lazy(() => import("../tabs/cards/CardsTab"));
 const FeedTab = lazy(() => import("../tabs/feed/FeedTab"));
 const MeTab = lazy(() => import("../tabs/me/MeTab"));
@@ -312,6 +313,10 @@ function OutletBody({
         <PathSections active={side}>
           {side === "train" ? (
             <TrainerTab reducedMotion={reducedMotion} />
+          ) : side === "reactions" ? (
+            <Suspense fallback={<TabSkeleton label="your reactions" variant="path-shop" />}>
+              <ReactionsPage drawing={rest[1] === "today"} reducedMotion={reducedMotion} />
+            </Suspense>
           ) : side === "challenges" ? (
             <ChallengesPath />
           ) : side === "shop" ? (

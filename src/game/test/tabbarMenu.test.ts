@@ -97,7 +97,7 @@ describe("the bottom bar", () => {
       const flaggedOff = tab.placement === "flagged" && !inMenu && tab.id !== "messages";
       expect(lit !== null || inMenu || flaggedOff, tab.id).toBe(true);
     }
-    for (const id of ["me", "settings", "shop", "challenges", "glossary", "spectra", "periodic", "admin", "feedback", "search-reagents"]) {
+    for (const id of ["me", "settings", "shop", "reactions", "challenges", "glossary", "spectra", "periodic", "admin", "feedback", "search-reagents"]) {
       expect(menu.some((item) => item.id === id), id).toBe(true);
     }
   });
@@ -105,7 +105,7 @@ describe("the bottom bar", () => {
   it("leaves out the rows the wide-screen rail already carries, and keeps them on a phone (15 Dec)", () => {
     const phone = menuItems({ staff: false }).map((item) => item.id);
     const wide = menuItems({ staff: false, rail: true }).map((item) => item.id);
-    expect([...ON_THE_RAIL].sort()).toEqual(["challenges", "settings", "shop"]);
+    expect([...ON_THE_RAIL].sort()).toEqual(["challenges", "reactions", "settings", "shop"]);
     for (const id of ON_THE_RAIL) {
       expect(phone, id).toContain(id);
       expect(wide, id).not.toContain(id);

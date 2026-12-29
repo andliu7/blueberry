@@ -65,6 +65,7 @@ const ICON_OF: Partial<Record<MenuItem["id"], IconId>> = {
   messages: "messages",
   leaderboards: "leaderboards",
   chat: "chat",
+  reactions: "reactions",
   challenges: "challenges",
   train: "train",
   shop: "shop",

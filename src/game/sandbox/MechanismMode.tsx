@@ -12,9 +12,10 @@
  * WHO DOES WHAT. Nothing here is new machinery:
  *   - the data is generated with RDKit (scripts/gen_mechanisms.py), steps,
  *     arrows, lone pairs, equivalent atoms and partial charges included;
- *   - drawing and grading is the trainer engine's TrainerScreen, with its
- *     sandbox options on (skeletal canvas, curved arrows, nothing at rest that
- *     points at the answer, misses kept out of the mistake journal);
+ *   - drawing and grading is MechanismDrawing: the trainer engine's
+ *     TrainerScreen with its sandbox options on, and the player after each step;
+ *   - each reaction is drawn in rounds, with help and then without
+ *     (mechanismProgress.ts decides the round, roundCopy.ts the words);
  *   - playing is the reaction wheel's MechanismTimeline in its video look,
  *     with the count-first beat and the partial charges;
  *   - the 3-D product is reaction mode's ProductModels, from the same row of
@@ -22,34 +23,28 @@
  * Lazy: SandboxPage loads this only when the mode opens.
  */
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { pressClassName } from "../app/ui/Press";
-import { hrefForSandbox } from "../app/routes";
-import { MechanismTimeline, kindWords, type TeachMarks } from "../cards/wheel/MechanismPlayer";
+import { hrefForSandbox, hrefForTab } from "../app/routes";
 import { SkeletalStep } from "../cards/wheel/SkeletalStep";
-import { buildMechanismScenes, FILL_MAX_BOND_PX, FILL_MAX_FONT_PX, padBox, type Box, type SkeletalScene } from "../cards/wheel/skeletalScene";
-import type { WheelMechanism } from "../cards/wheel/types";
+import { buildMechanismScenes, FILL_MAX_BOND_PX, FILL_MAX_FONT_PX, padBox, type SkeletalScene } from "../cards/wheel/skeletalScene";
 import { ProductModels } from "./ReactionMode";
 import { pairFor, splitPairId } from "./reactions";
 import { clampZoom, SandboxModel3D, type Mark, type Turn } from "./SandboxModel3D";
 import type { Product3D, SandboxMechanism } from "./mechanismTypes";
-import { findMechanism, playbackFor, questionFromMechanism, reactingAtoms, SANDBOX_MECHANISMS, targetCarbons, UNIT_NAMES } from "./mechanismQuestion";
-import { markProgress, readProgress, type MechProgress } from "./mechanismProgress";
+import { findMechanism, playbackFor, SANDBOX_MECHANISMS, UNIT_NAMES } from "./mechanismQuestion";
+import MechanismDrawing, { bareScene, endBox, endScene, NameText, reagentLine, ROLE_VARS, StepPlayer } from "./MechanismDrawing";
+import { markDrawing, markProgress, readProgress, roundFor, type MechProgress } from "./mechanismProgress";
+import { drawLabel, roundLine, roundResult, type RoundResult } from "./roundCopy";
 import { explanationFor, reviewHref, reviewTopics } from "./mechanismReview";
-import { mechanismColorVars } from "../render/mechanismColors";
-import { WhyButton, WhyMissChip, WhyPosition } from "./why/WhyEntry";
+import { WhyButton, WhyPosition } from "./why/WhyEntry";
 import { MeetMolecules } from "./meet/MeetMolecules";
 import { hasMet, markMet, meetFor } from "./meet/meetModel";
 import "./reactions.css";
 import "./mechanism-mode.css";
 
-const TrainerScreen = lazy(() => import("../tabs/trainer/engine/TrainerScreen").then((m) => ({ default: m.TrainerScreen })));
-
-/** The player's arrows and moving electrons take the brand ink, apart from every charge colour. */
-const PLAYER_ACCENT = { "--rxw-mp-accent": "var(--bb-primary-ink)" } as CSSProperties;
-
-/** The colour roles as custom properties, for the legend. */
-const ROLE_VARS = mechanismColorVars() as CSSProperties;
+/** Moved to MechanismDrawing.tsx with the drawing screen; still read from here. */
+export { bareScene, endBox, goalHeight, goalScene, nameParts, nextLabel, playedTitle, reagentLine } from "./MechanismDrawing";
 
 /** Unit 0's groups, in teaching order. Later units are one group each, in course order. */
 const GROUPS: readonly SandboxMechanism["family"][] = ["sn2", "sn1", "e1", "e2"];
@@ -57,30 +52,6 @@ const GROUPS: readonly SandboxMechanism["family"][] = ["sn2", "sn1", "e1", "e2"]
 /** The units after unit 0 that have a mechanism, in course order. Pure, so a test reads it. */
 export function laterUnits(all: readonly SandboxMechanism[]): readonly number[] {
   return [...new Set(all.filter((m) => m.unit > 0).map((m) => m.unit))].sort((a, b) => a - b);
-}
-
-/**
- * A reaction's name with its subscript set as a real subscript: the font drew the Unicode subscript n of "Sₙ2" as a
- * dot, so the chip read "S.2" (24 Dec critic). Screen readers get "SN2". Pure parts, so a test reads them.
- */
-export function nameParts(name: string): readonly { readonly text: string; readonly sub: boolean }[] {
-  return name.split(/(ₙ)/).filter((t) => t !== "").map((t) => (t === "ₙ" ? { text: "N", sub: true } : { text: t, sub: false }));
-}
-
-function NameText({ name }: { readonly name: string }) {
-  return (
-    <>
-      {nameParts(name).map((p, i) =>
-        p.sub ? (
-          <sub key={i} className="mch-sub">
-            {p.text}
-          </sub>
-        ) : (
-          <span key={i}>{p.text}</span>
-        ),
-      )}
-    </>
-  );
 }
 
 /** "3 steps", "1 step". */
@@ -102,6 +73,9 @@ function MechanismList({ unknown, progress }: { readonly unknown: boolean; reado
     <div className="mch">
       {unknown ? <p className="sbx-note">That reaction is not in the sandbox yet.</p> : null}
       <p className="mch-intro">Pick a reaction. Draw its arrows one step at a time, then watch it play.</p>
+      <a className="mch-next" href={hrefForTab("pathway", "reactions")}>
+        Reaction of the Day and your collection
+      </a>
       {GROUPS.map((family) => {
         const rows = SANDBOX_MECHANISMS.filter((m) => m.unit === 0 && m.family === family);
         if (rows.length === 0) return null;
@@ -181,12 +155,6 @@ export function startScene(mech: SandboxMechanism): SkeletalScene {
 /** A step's scene as a still of its start: no arrows, every molecule at full strength. */
 function stillStart(first: SkeletalScene): SkeletalScene {
   return { ...first, arrows: [], atoms: first.atoms.map((a) => ({ ...a, bystander: false, enters: false })) };
-}
-
-/** The scene a still drawing of the products uses: the last step, read at its end. */
-function endScene(mech: SandboxMechanism): SkeletalScene {
-  const scenes = buildMechanismScenes(mech.steps, true);
-  return scenes[scenes.length - 1]!;
 }
 
 /**
@@ -275,27 +243,6 @@ export function packScene(scene: SkeletalScene): SkeletalScene {
 
 type SceneAtomOf = SkeletalScene["atoms"][number];
 
-/** A scene with the hydrogens on carbon left off and lone pairs kept on charged atoms only; `atEnd` reads the end. */
-export function bareScene(start: SkeletalScene, atEnd: boolean): SkeletalScene {
-  const el = new Map(start.atoms.map((a) => [a.id, a.el]));
-  const onCarbon = new Set<string>();
-  for (const b of start.bonds) {
-    if ((atEnd ? b.order1 : b.order0) === 0) continue;
-    if (el.get(b.a) === "H" && el.get(b.b) === "C") onCarbon.add(b.a);
-    if (el.get(b.b) === "H" && el.get(b.a) === "C") onCarbon.add(b.b);
-  }
-  const atoms = start.atoms
-    .filter((a) => !onCarbon.has(a.id) && (!atEnd || a.spent !== "gone"))
-    .map((a) => ((atEnd ? a.charge1 : a.charge0) === 0 ? { ...a, lp0: 0, lp1: 0 } : a));
-  const kept = new Set(atoms.map((a) => a.id));
-  const bonds = start.bonds.filter((b) => kept.has(b.a) && kept.has(b.b));
-  const xs = atoms.map((a) => (atEnd ? a.x1 : a.x0));
-  const ys = atoms.map((a) => (atEnd ? a.y1 : a.y0));
-  const box = atoms.length === 0 ? start.box : { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
-  // No arrows: a still drawing has none, and the last step's arrows can name a hydrogen left off here.
-  return { ...start, atoms, bonds, arrows: [], box, focus: box };
-}
-
 /** Size of the small starting-material drawing on a list row, px. */
 const ROW_DRAW = { w: 148, h: 84 } as const;
 
@@ -312,12 +259,6 @@ function RowDrawing({ mech }: { readonly mech: SandboxMechanism }) {
 /** Room round a thumbnail, in bond lengths: enough that a letter at the edge (the N of cyanide) is not cut. */
 export const THUMB_PAD = 1;
 
-/** The reagent and conditions in one line, without saying the reagent twice ("H₂O, 25 °C", "NaOH", "1. NaOEt  2. H₃O⁺"). */
-export function reagentLine(m: Pick<SandboxMechanism, "conditions" | "reagentLabel">): string {
-  if (m.conditions === "") return m.reagentLabel;
-  return m.conditions.includes(m.reagentLabel) ? m.conditions : `${m.reagentLabel} · ${m.conditions}`;
-}
-
 /**
  * Room round the still drawings, in bond lengths. The drawing fades out any molecule no arrow touches yet when it
  * sits within about two letter heights of the edge (skeletalScene's edge fade, made for the moving player). At 0.55
@@ -325,28 +266,6 @@ export function reagentLine(m: Pick<SandboxMechanism, "conditions" | "reagentLab
  * see every starting material. One bond length keeps every molecule clear of that fade.
  */
 export const STILL_PAD = 1;
-
-/**
- * The player's title for a step just drawn: counted against the whole mechanism, so the second of three steps does
- * not read "Step 2 of 2" (24 Dec critic). Pure, so a test reads it.
- */
-export function playedTitle(k: number, n: number): string {
-  return `Step ${k + 1} of ${n}, played`;
-}
-
-/** The player's one-tap way on after a won step: the next step, or the end on the last. Pure, so a test reads it. */
-export function nextLabel(k: number, n: number): string {
-  return k + 1 < n ? "Next step" : "Finish";
-}
-
-/** What the player is showing: steps 1 to `upTo` (1-based, inclusive), opening on `startAt` (0-based). */
-interface PlayerOpen {
-  readonly upTo: number;
-  readonly startAt: number;
-  readonly title: string;
-  /** Set when the step was just won while drawing: the player then offers the next step as one tap. */
-  readonly won?: boolean;
-}
 
 function MechanismScreen({
   mech,
@@ -359,38 +278,34 @@ function MechanismScreen({
   readonly progress: MechProgress;
   readonly onProgress: (p: MechProgress) => void;
 }) {
-  const question = useMemo(() => questionFromMechanism(mech), [mech]);
   const playback = useMemo(() => playbackFor(mech), [mech]);
   const [drawing, setDrawing] = useState(false);
-  const [player, setPlayer] = useState<PlayerOpen | null>(null);
-  const [solved, setSolved] = useState(false);
-  // Bumped by the player's "Next step" button: presses the drawing screen's Continue (TrainerScreen continueSignal).
-  const [continueSignal, setContinueSignal] = useState(0);
-  // Bumped by "Try again": wipes the step on the drawing screen (TrainerScreen retrySignal).
-  const [retrySignal, setRetrySignal] = useState(0);
-  // "Why this position?" for a ring that already holds a group: null is closed, "" opens it at its start.
-  const [why, setWhy] = useState<string | null>(null);
-  // The answer sheet's line while one is up, so a miss at a wrong place can offer that view.
-  const [verdictLine, setVerdictLine] = useState<string | null>(null);
+  // The whole reaction in the player. A step just drawn plays inside MechanismDrawing.
+  const [watching, setWatching] = useState(false);
+  // "Why this position?" for a ring that already holds a group.
+  const [why, setWhy] = useState(false);
+  // What the last drawing earned, until the student moves on from it.
+  const [result, setResult] = useState<RoundResult | null>(null);
   // "Meet the molecules": pops up before the first drawing of a reaction, and again from its own button.
   const meet = useMemo(() => meetFor(mech), [mech]);
   const meetScenes = useMemo(() => buildMechanismScenes(mech.steps, true).map(stillStart), [mech]);
   // "draw" goes on to the drawing when it ends; "look" came from the button and just closes.
   const [meeting, setMeeting] = useState<"draw" | "look" | null>(null);
+  const record = progress.byId[mech.id];
+  const round = roundFor(record);
+  const finished = record?.status === "done";
   const startDrawing = () => {
+    setResult(null);
     if (meet !== null && !finished && !hasMet(mech.id)) setMeeting("draw");
     else setDrawing(true);
   };
-  const n = mech.steps.length;
-  const status = progress.byId[mech.id]?.status;
   const explanation = explanationFor(mech.id);
-  const finished = solved || status === "done";
   const index = SANDBOX_MECHANISMS.findIndex((m) => m.id === mech.id);
   const next = SANDBOX_MECHANISMS[(index + 1) % SANDBOX_MECHANISMS.length]!;
 
   const watchAll = () => {
-    setPlayer({ upTo: n, startAt: 0, title: "The whole reaction" });
-    if (!solved && status !== "done") onProgress(markProgress(mech.id, "watched"));
+    setWatching(true);
+    if (!finished) onProgress(markProgress(mech.id, "watched"));
   };
 
   return (
@@ -430,40 +345,50 @@ function MechanismScreen({
           </section>
 
           <section className="sbx-card mch-actions" aria-live="polite">
-            {finished ? <p className="mch-label">What happened</p> : null}
-            {finished && explanation !== null ? (
-              <ol className="mch-why">
-                {explanation.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ol>
-            ) : (
-              <p className="mch-brief">{finished ? mech.successLine : mech.brief}</p>
-            )}
-            {finished ? <WhyButton mechId={mech.id} onOpen={() => setWhy("")} /> : null}
-            {finished ? <Refresher family={mech.family} /> : null}
-            {/* One button before the student has drawn it: the reaction plays once the arrows are locked in, so a second
-                big "play" button beside this one was confusing (owner, 25 Dec). Watching first is the quiet way out. */}
-            <div className="mch-buttons">
-              <button type="button" className={pressClassName({ variant: "primary" })} onClick={startDrawing}>
-                {finished ? "Try again" : "Draw the arrows"}
-              </button>
-              {finished ? (
-                <button type="button" className={pressClassName({ variant: "secondary" })} onClick={watchAll}>
-                  Replay
-                </button>
-              ) : (
-                <button type="button" className="mch-quiet" onClick={watchAll}>
-                  Not sure? Watch it first
-                </button>
-              )}
-            </div>
-            {finished ? (
-              <a className="mch-next" href={hrefForSandbox("mechanism", next.id)}>
-                Next reaction: {next.title}
-              </a>
+            {result !== null ? <RoundCard result={result} reducedMotion={reducedMotion} onAgain={startDrawing} onDismiss={() => setResult(null)} /> : null}
+            {/* While the card asks for another drawing it is the only thing here: one button, and no written-out answer under it. */}
+            {result?.again == null ? (
+              <>
+                {/* The way back in comes first: under the story it sat a screen down on a phone, and a drawn reaction
+                    should be easy to draw again. */}
+                {finished ? null : <p className="mch-brief">{mech.brief}</p>}
+                {/* One button before the student has drawn it: the reaction plays once the arrows are checked, so a second
+                    big "play" button beside this one was confusing (owner, 25 Dec). Watching first is the quiet way out. */}
+                <div className="mch-buttons">
+                  <button type="button" className={pressClassName({ variant: "primary" })} onClick={startDrawing}>
+                    {drawLabel(round)}
+                  </button>
+                  {finished ? (
+                    <button type="button" className={pressClassName({ variant: "secondary" })} onClick={watchAll}>
+                      Replay
+                    </button>
+                  ) : (
+                    <button type="button" className="mch-quiet" onClick={watchAll}>
+                      Not sure? Watch it first
+                    </button>
+                  )}
+                </div>
+                {result === null ? <p className="mch-round">{roundLine(record, Date.now())}</p> : null}
+                {finished ? <p className="mch-label">What happened</p> : null}
+                {finished && explanation !== null ? (
+                  <ol className="mch-why">
+                    {explanation.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ol>
+                ) : finished ? (
+                  <p className="mch-brief">{mech.successLine}</p>
+                ) : null}
+                {finished ? <WhyButton mechId={mech.id} onOpen={() => setWhy(true)} /> : null}
+                {finished ? <Refresher family={mech.family} /> : null}
+                {finished ? (
+                  <a className="mch-next" href={hrefForSandbox("mechanism", next.id)}>
+                    Next reaction: {next.title}
+                  </a>
+                ) : null}
+                <p className="mch-source">Checked against {mech.sourceRef}.</p>
+              </>
             ) : null}
-            <p className="mch-source">Checked against {mech.sourceRef}.</p>
           </section>
         </div>
         <ProductPanel mech={mech} reducedMotion={reducedMotion} />
@@ -487,73 +412,71 @@ function MechanismScreen({
       ) : null}
 
       {drawing ? (
-        <Suspense fallback={<p className="rxn-wait" role="status">Loading the arrows</p>}>
-          <div className="rxn-trainer">
-            <TrainerScreen
-              question={question}
-              reducedMotion={reducedMotion}
-              curvedArrows
-              skeletal
-              fill
-              instant
-              headerEnd={
-                <>
-                  <WhyMissChip mech={mech} headline={verdictLine} onOpen={setWhy} />
-                  <GoalChip mech={mech} />
-                </>
-              }
-              recordMistakes={false}
-              continueSignal={continueSignal}
-              retrySignal={retrySignal}
-              onVerdictLine={setVerdictLine}
-              onStepWon={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
-              onWatch={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
-              onGiveUp={(k) => {
-                // The give-up plays the step the student is stuck on; their drawing stays for when they close it.
-                setPlayer({ upTo: k + 1, startAt: k, title: `Step ${k + 1} of ${n}, shown` });
-                if (status !== "done") onProgress(markProgress(mech.id, "watched"));
-              }}
-              onSolved={() => {
-                setSolved(true);
-                onProgress(markProgress(mech.id, "done"));
-              }}
-              onExit={() => setDrawing(false)}
-            />
-          </div>
-        </Suspense>
+        <MechanismDrawing
+          mech={mech}
+          assist={round === "help" ? "ring" : "none"}
+          showGoal={round === "help"}
+          reducedMotion={reducedMotion}
+          onExit={() => {
+            setDrawing(false);
+            // A step that was shown is marked watched while drawing; read it back for the list's dot.
+            onProgress(readProgress());
+          }}
+          onFinished={(marks) => {
+            const drawn = { helped: marks.some((m) => m.helped), misses: marks.reduce((sum, m) => sum + m.misses, 0) };
+            const after = markDrawing(mech.id, drawn);
+            setDrawing(false);
+            setResult(roundResult(record, after.byId[mech.id], drawn, round === "help"));
+            onProgress(after);
+          }}
+        />
       ) : null}
 
-      {why !== null ? (
+      {why ? (
         <Suspense fallback={null}>
-          <WhyPosition id={mech.id} place={why} reducedMotion={reducedMotion} onClose={() => setWhy(null)} />
+          <WhyPosition id={mech.id} place="" reducedMotion={reducedMotion} onClose={() => setWhy(false)} />
         </Suspense>
       ) : null}
 
-      {player !== null && why === null ? (
+      {watching && !why ? (
         <StepPlayer
-          onWhy={() => setWhy("")}
+          onWhy={() => setWhy(true)}
           mech={mech}
           playback={playback}
-          open={player}
+          open={{ upTo: mech.steps.length, startAt: 0, title: "The whole reaction" }}
           reducedMotion={reducedMotion}
-          onClose={() => setPlayer(null)}
-          onNext={
-            player.won === true
-              ? () => {
-                  setPlayer(null);
-                  setContinueSignal((c) => c + 1);
-                }
-              : undefined
-          }
-          onRetry={
-            player.won === true
-              ? () => {
-                  setPlayer(null);
-                  setRetrySignal((c) => c + 1);
-                }
-              : undefined
-          }
+          onClose={() => setWatching(false)}
         />
+      ) : null}
+    </div>
+  );
+}
+
+/** What the drawing just earned, or the offer of the next round, where the student's eyes land when the canvas closes. */
+function RoundCard({ result, reducedMotion, onAgain, onDismiss }: { readonly result: RoundResult; readonly reducedMotion: boolean; readonly onAgain: () => void; readonly onDismiss: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // The canvas covered the page, so the card can be off screen; bring it in and let a screen reader start here.
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView?.({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+  }, [result, reducedMotion]);
+  return (
+    <div ref={ref} tabIndex={-1} className="mch-result">
+      <h3 className="mch-result__title">{result.title}</h3>
+      <p className="mch-result__line">{result.line}</p>
+      {result.again !== null ? (
+        <div className="mch-result__buttons">
+          <button type="button" className={pressClassName({ variant: "primary" })} onClick={onAgain}>
+            {result.again}
+          </button>
+          <button type="button" className="mch-quiet" onClick={onDismiss}>
+            Not now
+          </button>
+        </div>
+      ) : result.collected ? (
+        <a className="mch-next" href={hrefForTab("pathway", "reactions")}>
+          See your collection
+        </a>
       ) : null}
     </div>
   );
@@ -747,22 +670,6 @@ function ProductModel3D({ model, name, reducedMotion }: { readonly model: Produc
   );
 }
 
-/** The scene box around only the end of a step: where every atom sits once the step is over, spent ones left out. */
-export function endBox(scene: SkeletalScene): Box {
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (const a of scene.atoms) {
-    if (a.spent === "gone") continue;
-    minX = Math.min(minX, a.x1);
-    maxX = Math.max(maxX, a.x1);
-    minY = Math.min(minY, a.y1);
-    maxY = Math.max(maxY, a.y1);
-  }
-  return minX === Infinity ? scene.box : { minX, maxX, minY, maxY };
-}
-
 /** The products: the last step's scene at its end, skeletal, with the end's wedge or hash. Nothing moves. */
 function EndDrawing({ mech }: { readonly mech: SandboxMechanism }) {
   const scene = useMemo(() => endScene(mech), [mech]);
@@ -792,142 +699,6 @@ function EndDrawing({ mech }: { readonly mech: SandboxMechanism }) {
         maxFontPx={maxFontPx}
         label={`Products: ${mech.successLine}`}
       />
-    </div>
-  );
-}
-
-/** The goal drawing's height for its 264 px width: the product's own shape, between 160 and 360 px. Pure. */
-export function goalHeight(box: Box): number {
-  const w = Math.max(0.01, box.maxX - box.minX);
-  return Math.round(Math.min(360, Math.max(160, (264 * (box.maxY - box.minY)) / w)));
-}
-
-/**
- * The goal's drawing. Hydrogens on carbon are left off, as a textbook draws a product, except on a very small product:
- * methanol without its H letters was a lone stick with nothing at its end (owner, 25 Dec). Pure, so a test reads it.
- */
-export function goalScene(mech: SandboxMechanism): SkeletalScene {
-  const end = endScene(mech);
-  const kept = end.atoms.filter((a) => a.spent !== "gone");
-  if (kept.length > SMALL_PRODUCT_ATOMS) return bareScene(end, true);
-  const still = { ...end, atoms: kept, arrows: [] };
-  const box = endBox(still);
-  return { ...still, box, focus: box };
-}
-const SMALL_PRODUCT_ATOMS = 9;
-
-/**
- * The goal, kept in view while the arrows are drawn (22 Dec critic; the bar is Alchemie, whose puzzles show the
- * product the whole time): a Goal chip at the end of the drawing screen's header opens a drawing of the product, and
- * on a wide screen that drawing stands beside the drawing column the whole time. On a phone it is one tap away.
- */
-function GoalChip({ mech }: { readonly mech: SandboxMechanism }) {
-  const scene = useMemo(() => goalScene(mech), [mech]);
-  const box = useMemo(() => padBox(scene.box, 0.7), [scene]);
-  const goalH = goalHeight(box);
-  const [open, setOpen] = useState(false);
-  // The chip is the word alone: at chip size even a small product with its lone pairs was ink soup (tried, 22 Dec).
-  return (
-    <div className="mch-goal">
-      <button type="button" className="mch-goal__chip" aria-expanded={open} aria-label={open ? "Hide the goal product" : "Show the goal product"} onClick={() => setOpen(!open)}>
-        <span className="mch-goal__word">Goal</span>
-        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
-          <path d={open ? "M2 8 L6 4 L10 8" : "M2 4 L6 8 L10 4"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      <div className="mch-goal__panel" data-open={open ? "" : undefined}>
-        <p className="mch-label">Goal</p>
-        <SkeletalStep scene={scene} progress={1} reducedMotion box={box} widthPx={264} heightPx={goalH} maxBondPx={52} maxFontPx={18} label={`The product: ${mech.name}`} />
-        <p className="mch-goal__cond">{reagentLine(mech)}</p>
-      </div>
-    </div>
-  );
-}
-
-/** The video-style player over steps 1 to `upTo`, opening on `startAt`. Escape closes it. */
-function StepPlayer({
-  mech,
-  playback,
-  open,
-  reducedMotion,
-  onClose,
-  onNext,
-  onRetry,
-  onWhy,
-}: {
-  readonly mech: SandboxMechanism;
-  readonly playback: WheelMechanism;
-  readonly open: PlayerOpen;
-  readonly reducedMotion: boolean;
-  readonly onClose: () => void;
-  /** Present after a won step: closes the player and goes on to the next step in one tap. */
-  readonly onNext?: () => void;
-  /** Present after a won step: closes the player and clears the step so it can be drawn again. */
-  readonly onRetry?: () => void;
-  /** Opens "Why this position?", on the step that attacks a ring with a group. */
-  readonly onWhy: () => void;
-}) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // Focus the dialog itself, not the close button: with the button focused, Space pressed it and shut the
-    // player instead of pausing it.
-    dialogRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose]);
-  // The student never scrubs ahead of what they have drawn: the player only holds the steps up to this one.
-  const shown = useMemo<WheelMechanism>(() => ({ ...playback, steps: playback.steps.slice(0, open.upTo) }), [playback, open.upTo]);
-  const teach = useMemo<TeachMarks>(
-    () => ({
-      polar: (i) => mech.steps[i]?.polar ?? [],
-      numbered: (i) => (mech.steps[i] === undefined ? [] : reactingAtoms(mech.steps[i]!)),
-      targets: (i) => (mech.steps[i] === undefined ? [] : targetCarbons(mech.steps[i]!)),
-    }),
-    [mech],
-  );
-  const step = mech.steps[open.startAt];
-  return (
-    <div ref={dialogRef} tabIndex={-1} className="rxw-mp mch-player" role="dialog" aria-modal="true" aria-labelledby="mch-player-title" style={PLAYER_ACCENT}>
-      <div className="rxw-mp__inner">
-        <header className="rxw-mp-head">
-          <div className="rxw-mp-head__text">
-            <p className="rxw-mp-head__eyebrow">
-              <NameText name={mech.name} /> · {open.title}
-              {step !== undefined && open.upTo < mech.steps.length ? ` · ${kindWords(step.kind)}` : ""}
-            </p>
-            <h2 id="mch-player-title" className="rxw-mp-head__title">
-              {mech.title}
-            </h2>
-          </div>
-          {onRetry !== undefined ? (
-            <button type="button" className={`${pressClassName({ variant: "secondary" })} mch-player__next`} onClick={onRetry}>
-              Try again
-            </button>
-          ) : null}
-          {onNext !== undefined ? (
-            <button type="button" className={`${pressClassName({ variant: "primary" })} mch-player__next`} onClick={onNext}>
-              {nextLabel(open.startAt, mech.steps.length)}
-            </button>
-          ) : null}
-          <button type="button" className="rxw-mp-close" aria-label="Close the player" onClick={onClose}>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
-              <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-            </svg>
-          </button>
-        </header>
-        <MechanismTimeline key={`${open.upTo}:${open.startAt}`} mech={shown} reducedMotion={reducedMotion} startAt={open.startAt} teach={teach} video fill ofSteps={mech.steps.length} />
-        <WhyButton mechId={mech.id} step={open.startAt} onOpen={onWhy} />
-        <p className="mch-player__keys" aria-hidden>
-          Space play or pause · ← → step · 1-7 speed · Esc close
-        </p>
-      </div>
     </div>
   );
 }

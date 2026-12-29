@@ -65,7 +65,8 @@ import type { CardOffer } from "../cards/Recommendation";
 import { decks, PERSONAL_DECK_ID } from "../cards/store";
 import { isDraftCard, lessonPool } from "./practice/pools";
 import { CORRECT_CAUSE } from "./mcq/grade";
-import { questionForBeat } from "../tabs/trainer/engine/question";
+import { questionForBeat, unaidedLessonQuestion } from "../tabs/trainer/engine/question";
+import { cleanAlone, drawnAlone, markDrawnAlone, type StepTallied } from "./lessonRounds";
 import { MATCH_BOARDS } from "./match";
 import { sortContentById } from "./sort";
 // The authored ladders' card drawings sit in the same generated tables as the pool ladders' (u8's acyl sort).
@@ -76,7 +77,8 @@ import { Berry } from "../mascot/Berry";
 import { bloomLookForNode } from "./BloomVerdictBerry";
 import { BloomLessonComplete } from "../mascot/progression/BloomLessonComplete";
 import { wrapReport } from "../mascot/transitions/lessonBeats";
-import { costumeForNode } from "../mascot/berryCostume";
+import { costumeForNode, costumeForSurface } from "../mascot/berryCostume";
+import type { BerryState } from "../mascot/berryState";
 import { isFirstResonance, markResonanceSeen, readResonanceSeen, stateForNode } from "../mascot/berryTopicState";
 import { checkpointUnitFor, isSectionFinal, pathwayNode, PATHWAY_UNITS, unitNumber } from "../demo/pathwayMap";
 import { CelebrationPage } from "../lesson/CelebrationPage";
@@ -1091,6 +1093,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             beat={step.beat}
             node={node}
             level={level}
+            rounds={step.beat.kind === "mechanism" && run.mode !== "challenge"}
             reducedMotion={reducedMotion}
             onResult={(result) => {
               stepResult.current = result;
@@ -1211,11 +1214,18 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
  * told apart: a solve advances the plan, the X leaves the lesson. So the
  * result is recorded on onSolved and onExit reads it: recorded means the
  * student pressed CONTINUE, nothing recorded means they left.
+ *
+ * ROUNDS (28 Dec 2026, designs/reaction-rounds-and-daily.md). A reaction is
+ * drawn twice: with the next arrow's start ringed, then with no help. The
+ * lesson hears one result, when the second drawing is finished, so its
+ * totals are what they were. Misses never hold the lesson up. Once the
+ * second drawing has been clean, a later visit plays only that one.
  */
-function TrainerBeat({
+export function TrainerBeat({
   beat,
   node,
   level,
+  rounds,
   reducedMotion,
   onResult,
   onContinue,
@@ -1225,12 +1235,15 @@ function TrainerBeat({
   /** The lesson's node, for the berry's chemical state. */
   readonly node: string;
   readonly level: MasteryLevel;
+  /** Draw it twice, with help and then without. Off for a resonance find and for a Challenge, which has no help to fade. */
+  readonly rounds: boolean;
   readonly reducedMotion: boolean;
   readonly onResult: (result: BeatResult) => void;
   readonly onContinue: () => void;
   readonly onExit: () => void;
 }) {
   const question = useMemo(() => questionForBeat(beat), [beat]);
+  const unaided = useMemo(() => (question === null ? null : unaidedLessonQuestion(question)), [question]);
   const startedAt = useRef(performance.now());
   const solved = useRef(false);
   // What the berry is made of here: a resonance beat is a resonance berry,
@@ -1243,16 +1256,45 @@ function TrainerBeat({
   useEffect(() => {
     if (mindBlown) markResonanceSeen(browserStorage());
   }, [mindBlown]);
-  if (question === null) {
+  // Which drawing is on screen. Read once: a clean second drawing must not change the plan while it is still up.
+  const [pass, setPass] = useState<"once" | "ring" | "between" | "alone">(() =>
+    !rounds || question === null ? "once" : drawnAlone(question.id) ? "alone" : "ring",
+  );
+  const tallies = useRef<StepTallied[]>([]);
+  if (question === null || unaided === null) {
     return <p role="status">This mechanism is not written yet.</p>;
+  }
+  if (pass === "between") {
+    return <SecondDrawing berryState={berryState} reducedMotion={reducedMotion} onStart={() => setPass("alone")} onExit={onExit} />;
+  }
+  if (pass === "ring") {
+    // The first drawing's own exit fires after onSolved; by then the screen has moved on, so only a real leave counts.
+    let drawn = false;
+    return (
+      <TrainerScreen
+        key="ring"
+        question={question}
+        assist="ring"
+        reducedMotion={reducedMotion}
+        berryState={berryState}
+        onSolved={() => {
+          drawn = true;
+          setPass("between");
+        }}
+        onExit={() => (drawn ? undefined : onExit())}
+      />
+    );
   }
   return (
     <TrainerScreen
-      question={question}
+      key={pass}
+      question={pass === "alone" ? unaided : question}
+      {...(pass === "alone" ? { assist: "none" as const, onStepTally: (k: number, tally: StepTallied) => void (tallies.current[k] = tally) } : {})}
       reducedMotion={reducedMotion}
       berryState={berryState}
       mindBlown={mindBlown}
       onSolved={() => {
+        if (pass === "alone" && cleanAlone(tallies.current)) markDrawnAlone(question.id);
         solved.current = true;
         onResult({
           kind: "correct",
@@ -1265,6 +1307,43 @@ function TrainerBeat({
       }}
       onExit={() => (solved.current ? onContinue() : onExit())}
     />
+  );
+}
+
+/** Between a lesson reaction's two drawings: one line saying what changes, in the trainer's own frame. */
+function SecondDrawing({
+  berryState,
+  reducedMotion,
+  onStart,
+  onExit,
+}: {
+  readonly berryState: BerryState;
+  readonly reducedMotion: boolean;
+  readonly onStart: () => void;
+  readonly onExit: () => void;
+}) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  return (
+    <div className="fixed inset-0 z-40 overflow-y-auto" style={{ background: "var(--bb-background)" }} data-second-drawing>
+      <div className="mx-auto flex min-h-full w-full max-w-xl flex-col gap-3 p-4 pb-5">
+        <header className="flex items-center">
+          <button type="button" className="lesson-exit" aria-label="Leave this lesson" title="Leave this lesson" onClick={onExit}>
+            <ExitMark />
+          </button>
+        </header>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+          <Berry state={berryState} mood="happy" costume={costumeForSurface("trainer")} reducedMotion={reducedMotion} sizePx={112} />
+          <h2 ref={heading} tabIndex={-1} className="bb-title-face text-scale-2xl font-bold text-bb-foreground outline-none">
+            Now without help.
+          </h2>
+          <p className="text-scale-lg font-medium text-bb-foreground">You pick the bond and the direction.</p>
+        </div>
+        <Press block size="lg" onClick={onStart}>
+          Draw it on my own
+        </Press>
+      </div>
+    </div>
   );
 }
 

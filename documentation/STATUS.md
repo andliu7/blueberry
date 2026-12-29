@@ -8,8 +8,12 @@ honest "still to come" in every guidebook; Learn cards that can be skipped or ta
 developer notes in `DEVELOPING.md` and the history in `HOW-IT-WAS-BUILT.md`; and an Orgo I draft (12 units, dev server only,
 `designs/orgo1-draft.md`).
 
+Then, on the owner's yes: Reaction of the Day and the reaction collection (`#/app/pathway/reactions`, on the rail and in the menu),
+and reactions drawn twice, once with help and once without, in the sandbox and in Path lessons
+(`designs/reaction-rounds-and-daily.md`). Rounds and results live on the device, not the account.
+
 Waiting on the owner: the push; the feedback stars database step (`20261228120000_feedback_stars.sql`, until then stars sit at
-the front of the comment); the two classroom database steps below; which gamify ideas to build (`designs/gamify-brainstorm.md`);
+the front of the comment); the two classroom database steps below; which other gamify ideas to build (`designs/gamify-brainstorm.md`);
 which achievements to keep (`designs/bloom-growth.md`); and sending Apple's four app-blocking requests
 (`designs/focus-app-blocking.md`).
 

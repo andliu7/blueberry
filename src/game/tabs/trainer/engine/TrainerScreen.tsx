@@ -40,7 +40,7 @@
  * TrainerTab.tsx. This file only wires them and renders.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { useStepProgress } from "../../../demo/useStepProgress";
 import { useEndGestureOnBackground, useTheme } from "../../../app/hooks";
 import {
@@ -141,6 +141,20 @@ export interface TrainerScreenProps {
    */
   readonly onGiveUp?: (stepIndex: number) => void;
   /**
+   * How much help this round of the reaction gives (designs/reaction-rounds-and-daily.md).
+   *   "ring"  the atom or bond the next arrow starts on is ringed before the student asks; Hint climbs from there
+   *   "hint"  no ring, and the Hint chip from the start
+   *   "none"  no ring and no Hint chip, until two checks on one step have not passed: being stuck teaches nothing
+   * In all three the chip, once there, stays for every arrow. Absent, the screen is as it was: a Hint chip only
+   * when the host can give up the step, and only until the first arrow is down.
+   */
+  readonly assist?: "ring" | "hint" | "none";
+  /**
+   * Called when a step is won, with what it took: checks that came back wrong, and whether a ring, a hint or the
+   * give-up was used on it. Drawing the step again keeps the count, so the last call for a step is the whole story.
+   */
+  readonly onStepTally?: (stepIndex: number, tally: { readonly misses: number; readonly helped: boolean }) => void;
+  /**
    * The sandbox's filled stage (stageArrange.ts): the species are stacked when that draws them bigger, the view
    * box follows the atoms on screen, the step's wedges and hashes are drawn, and the reagent pill moves into the
    * card's top edge so the canvas, not the chrome, takes the height.
@@ -163,6 +177,18 @@ export interface TrainerScreenProps {
   /** Bumped by the host to wipe this step and let the student draw it again (the player's "Try again"). */
   readonly retrySignal?: number;
 }
+
+const ROW_KEY: CSSProperties = { flex: "1 1 0", minWidth: "max-content", paddingInline: 8, whiteSpace: "nowrap" };
+
+/** One step's cost: wrong checks, checks that did not pass (wrong or unfinished), and whether any help was shown. */
+interface StepTally {
+  readonly misses: number;
+  readonly unpassed: number;
+  readonly helped: boolean;
+}
+const NO_TALLY: StepTally = { misses: 0, unpassed: 0, helped: false };
+/** In a round with no help, the Hint chip comes back after this many checks on one step that did not pass. */
+const HINT_BACK_AFTER = 2;
 
 /** Room the reagent pill takes at the top of a filled bench, px. */
 const FILL_PILL_ROOM = 52;
@@ -211,6 +237,8 @@ export function TrainerScreen({
   onVerdictLine,
   onWatch,
   onGiveUp,
+  assist,
+  onStepTally,
   fill = false,
   instant = false,
   headerEnd,
@@ -386,9 +414,21 @@ export function TrainerScreen({
   // The hint ladder. Keyed on the step, the redraw and the arrow count: a new arrow starts its own ladder.
   const [hint, setHint] = useState<{ readonly key: string; readonly level: HintLevel }>({ key: "", level: 0 });
   const hintKey = `${stepIndex}:${chosenRoute ?? ""}:${epoch}:${mechanism.arrows.length}`;
-  const hintLevel: HintLevel = onGiveUp !== undefined && hint.key === hintKey ? hint.level : 0;
-  const rung = hintRung(hintLevel, step, mechanism.arrows);
+  // What each step has cost so far. Kept by step, so a redraw or "Try again" does not wipe it.
+  const [tallies, setTallies] = useState<Readonly<Record<number, StepTally>>>({});
+  const tally = tallies[stepIndex] ?? NO_TALLY;
+  const addTally = (more: Partial<StepTally>) => setTallies((all) => ({ ...all, [stepIndex]: { ...(all[stepIndex] ?? NO_TALLY), ...more } }));
+  const hintOffered = assist === "none" ? tally.unpassed >= HINT_BACK_AFTER : (assist ?? onGiveUp) !== undefined;
+  // With the ring on, the ladder rests on its second rung: the start of the next arrow is ringed unasked.
+  const restLevel: HintLevel = assist === "ring" ? 2 : 0;
+  const climbed: HintLevel = hintOffered && hint.key === hintKey ? hint.level : 0;
+  const hintLevel: HintLevel = climbed > restLevel ? climbed : restLevel;
+  const rung = hintRung(hintLevel, step, mechanism.arrows, route !== null ? route.symmetry : current.symmetry);
+  // With no give-up to go to, the ladder stops at the arrow.
+  const hintSpent = hintLevel >= MAX_HINT_LEVEL && onGiveUp === undefined;
   const onHint = () => {
+    if (hintSpent) return;
+    addTally({ helped: true });
     if (hintLevel >= MAX_HINT_LEVEL) {
       onGiveUp?.(stepIndex);
       return;
@@ -536,6 +576,7 @@ export function TrainerScreen({
       // advisory, from the same registry a wrong arrow draws on.
       const branch = gradeBranch(fork, route, result);
       if (branch !== null && branch.kind === "not_favoured") {
+        addTally({ misses: tally.misses + 1, unpassed: tally.unpassed + 1 });
         setBranchVerdict(branch);
         setVerdict(null);
         // Not journaled as an arrow mistake: the arrows were right. The
@@ -553,6 +594,7 @@ export function TrainerScreen({
     setModel(outcome.state);
     if (outcome.justWon) {
       setVerdict(null);
+      onStepTally?.(stepIndex, { misses: tally.misses, helped: tally.helped || assist === "ring" });
       onStepWon?.(stepIndex);
       // The student's own arrows, green, are the win's first beat, held at
       // full for 2.5 s before the bond change plays (critics measured them
@@ -576,6 +618,8 @@ export function TrainerScreen({
       return;
     }
     setVerdict(result);
+    // Sound so far with arrows still to draw is not a wrong answer, but it does count towards being stuck.
+    addTally({ misses: tally.misses + (result.kind === "incomplete" ? 0 : 1), unpassed: tally.unpassed + 1 });
     // The mistake journal and the wrong sound, on the same verdicts and with
     // the same record TrainerTab.tsx writes: the journal keys on the step's
     // own id, and the last arrow is the one the grader found wanting.
@@ -700,6 +744,8 @@ export function TrainerScreen({
   // molecule while it is; ForkChooser's comment says why the themes differ.
   const chooserOpen = choosing && viewing === null && !won;
   const controls = availableControls(model, mechanism.arrows.length > 0);
+  // In a round the hint stays beside Undo and Redraw, so the three share a phone's row by the length of their words.
+  const rowKey = assist === undefined ? undefined : ROW_KEY;
 
   // What the answer sheet says, if anything. sheetCopy.ts decides the words;
   // this only picks the outcome. A distractor is looked up on the arrow the
@@ -775,7 +821,9 @@ export function TrainerScreen({
     </div>
   );
   // A filled stage shows it on the card's top edge, only where the classic layout shows it under the card.
-  const pillInBench = fill && !model.replayOpen && viewing === null && !won && fork === undefined;
+  // At a decision point it stays away, except once a route is being drawn and there is help to say.
+  const pillShown = !won && (fork === undefined || (route !== null && rung !== null && assist !== undefined));
+  const pillInBench = fill && !model.replayOpen && viewing === null && pillShown;
 
   const verdictLine = sheet?.headline ?? null;
   useEffect(() => onVerdictLine?.(verdictLine), [verdictLine, onVerdictLine]);
@@ -885,7 +933,8 @@ export function TrainerScreen({
               replay={model.replayOpen ? { recorded: model.recorded, scrub: model.scrub } : null}
               reducedMotion={reducedMotion}
               skeletal={skeletal}
-              fair={skeletal}
+              // In a round the only ring is the one the round shows: a lesson's canvas otherwise rings where the electrons land.
+              fair={skeletal || assist !== undefined}
               polar={current.polar}
               coach={rung !== null && interactive && sheet === null ? { atoms: rung.atoms, arrow: rung.arrow } : null}
               stage={fill ? stageSize : null}
@@ -932,6 +981,8 @@ export function TrainerScreen({
           <FeedbackSheet
             key={`${stepIndex}-${checks}`}
             content={sheet}
+            // On an unfinished drawing the layers say what is left and where to look, which is a hint by another name.
+            onLayerOpened={verdict?.kind === "incomplete" ? () => addTally({ helped: true }) : undefined}
             bottomInset={rowsHeight}
             reducedMotion={reducedMotion}
             dataAttributes={branchVerdict !== null ? { "data-branch-verdict": "" } : undefined}
@@ -1028,7 +1079,7 @@ export function TrainerScreen({
             </datalist>
             <span className="text-scale-xs font-semibold text-bb-muted-foreground">outcome</span>
           </label>
-        ) : won || fork !== undefined || fill ? null : (
+        ) : !pillShown || fill ? null : (
           // On the win the hint disappears rather than rewords: it commands
           // the completed action, and the in-canvas pill plus success line
           // already say the honest thing about the win. At a decision point
@@ -1075,12 +1126,12 @@ export function TrainerScreen({
         ) : null}
         {viewing === null && branchVerdict === null && sheet === null && !won && !choosing ? (
           <div className="flex items-center justify-center gap-3">
-            <ChipPress variant="quiet" className="flex-1" disabled={undoDisabled} onClick={onUndo}>
+            <ChipPress variant="quiet" className="flex-1" style={rowKey} disabled={undoDisabled} onClick={onUndo}>
               Undo
             </ChipPress>
-            {onGiveUp !== undefined && route === null && !controls.includes("redraw") ? (
-              <ChipPress variant="quiet" className="flex-1" onClick={onHint} data-hint-level={hintLevel}>
-                {hintChipLabel(hintLevel)}
+            {hintOffered && (assist !== undefined || (route === null && !controls.includes("redraw"))) ? (
+              <ChipPress variant="quiet" className="flex-1" style={rowKey} disabled={hintSpent} onClick={onHint} data-hint-level={hintLevel}>
+                {hintChipLabel(hintLevel, onGiveUp !== undefined)}
               </ChipPress>
             ) : null}
             {route !== null && !won && !controls.includes("redraw") ? (
@@ -1088,7 +1139,8 @@ export function TrainerScreen({
                 Change route
               </ChipPress>
             ) : null}
-            {controls.includes("replay") && !controls.includes("continue") ? (
+            {/* Undo, Hint and Redraw fill a phone's row, so a mid-drawing Replay gives way to the hint. */}
+            {controls.includes("replay") && !controls.includes("continue") && (assist === undefined || !hintOffered) ? (
               <ChipPress variant="quiet" className="flex-1" onClick={() => setModel(toggleReplay(model))}>
                 {model.replayOpen ? "Close replay" : "Replay"}
               </ChipPress>
@@ -1096,7 +1148,7 @@ export function TrainerScreen({
             {controls.includes("redraw") ? (
               // One word so the chip holds one line at 390px beside Replay,
               // the same vocabulary as Undo / Check / Replay / Continue.
-              <ChipPress variant="quiet" className="flex-1" onClick={onRedraw}>
+              <ChipPress variant="quiet" className="flex-1" style={route === null ? rowKey : undefined} onClick={onRedraw}>
                 {route !== null ? "Change route" : "Redraw"}
               </ChipPress>
             ) : null}

@@ -197,3 +197,27 @@ export function findQuestion(ref: QuestionRef): TrainerQuestion | null {
   if (ref.kind === "sequence") return found(TRAINER_SEQUENCES, ref.id, questionFromSequence);
   return found(RESONANCE_HUNT, ref.id, questionFromResonance);
 }
+
+/**
+ * The question as it is asked with no help (reaction rounds, 28 Dec 2026). The authored lines above the canvas and
+ * in the pill mostly say what moves ("Hydroxide attacks, bromide leaves"), which is the answer once there is no ring.
+ * So a line that `givesAway` flags becomes "Draw every arrow", and the pill falls back to the reaction's name or, in
+ * the sandbox, stays the conditions. A step with a decision point already asks without answering and is left alone.
+ */
+export function unaidedQuestion(question: TrainerQuestion, givesAway: (prompt: string) => boolean): TrainerQuestion {
+  const n = question.steps.length;
+  return {
+    ...question,
+    steps: question.steps.map((s, k) =>
+      s.fork !== undefined || !givesAway(s.prompt) ? s : { ...s, prompt: n === 1 ? "Draw every arrow." : `Step ${k + 1} · Draw every arrow for this step.` },
+    ),
+  };
+}
+
+/** A lesson's question with no help: every authored line there can name the atoms, so all of them step aside. */
+export function unaidedLessonQuestion(question: TrainerQuestion): TrainerQuestion {
+  // "SNAr · 2 steps" is the title's own form; the count is already in the step strip.
+  const pill = question.title.replace(/ · \d+ steps?$/, "");
+  const asked = unaidedQuestion(question, () => true);
+  return { ...asked, steps: asked.steps.map((s) => (s.fork !== undefined ? s : { ...s, hint: pill })) };
+}
