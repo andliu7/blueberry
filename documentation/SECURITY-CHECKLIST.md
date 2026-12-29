@@ -48,15 +48,20 @@ someone else, change their own role, add staff, give themselves Pro, edit the co
 files. An admin could not make themselves owner, add staff or read other people's payments.
 Signed-out visitors were refused on the private tables. A forged Stripe webhook was refused.
 
-**Found, not fixed on the live site:**
+**Found:**
 
-| Finding | Reachable today? | Fix |
+| Finding | Reachable when found? | Fix |
 |---|---|---|
-| An account with no email could claim a staff address and get the owner role | No. Guest and phone sign-in are off. Never turn them on before the fix | `20261229090000_roles_from_real_email.sql`, not applied |
-| Any signed-in user can read the staff list | Yes | Same file |
-| A student who is not a tutor passes the "is this you" check in three tutoring functions | Yes, but they need the tutor's or booking's long random id. A student knows their own booking's id | `20261229100000_tutoring_null_checks.sql`, not applied. Reading the pay status was shown by the test; the other two were found by reading the code |
+| An account with no email could claim a staff address and get the owner role | No. Guest and phone sign-in are off. Never turn them on before the fix | **Fixed live 29 Dec**, `20261229090000_roles_from_real_email.sql` |
+| Any signed-in user can read the staff list | Yes | **Fixed live 29 Dec**, same file |
+| A student who is not a tutor passes the "is this you" check in three tutoring functions | Yes, but they need the tutor's or booking's long random id. A student knows their own booking's id | **Fixed live 29 Dec**, `20261229100000_tutoring_null_checks.sql`. A cancelled rehearsal showed all three refused, and the tutor, the booking's student and an admin still able to do their part |
 | The `chat` function has no limit per person | Found by reading, not tested | None written yet |
 | No two-step login on staff accounts; leaked-password check is off | Yes | Settings in Supabase, for the owner |
+
+| `npm audit`: 8 packages with known flaws (7 high), nearly all inside the molecule drawing tool (`ketcher-react`) | Mostly slow-down attacks on a person's own browser; not studied one by one | Update when no build is running, then recheck the drawing tool |
+| Three small functions callable without signing in (`is_staff`, `current_user_role`, `rls_auto_enable`) | Flagged by Supabase's advisor. The first two only answer about the caller | None yet |
+
+No secrets were found in the tracked files. A scan repeats every 4 hours while the Claude session is open.
 
 **Still untested:** regular expressions that hang (8), someone registering a staff email before its
 owner does, and the new checks in `rls-tests/tutoring.sql` (they need a local database).

@@ -1,4 +1,4 @@
--- NOT APPLIED. Needs the owner's yes.
+-- Applied to the live project 29 Dec 2026, after the owner's yes.
 --
 -- current_tutor_id() is null for anyone who is not a tutor. "x = null" is null,
 -- "not null" is null, and "if null then raise" does not raise. So these three

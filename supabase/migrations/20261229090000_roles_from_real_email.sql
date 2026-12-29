@@ -1,6 +1,6 @@
 -- Staff roles come only from the address a person really signed in with.
 --
--- NOT APPLIED. Waiting for the owner's yes.
+-- Applied to the live project 29 Dec 2026, after the owner's yes.
 --
 -- The hole this closes: both functions fell back to the `email` a user typed in
 -- their own account details when the account had no address. Anyone can edit
