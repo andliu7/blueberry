@@ -318,6 +318,27 @@ begin
   raise notice 'ok 11: student B cannot read A''s booking or answers';
 end $$;
 
+-- An ordinary student is not a tutor, so current_tutor_id() is null for them.
+do $$
+begin
+  begin
+    perform public.tutor_rate_status(current_setting('test.tutor')::uuid);
+    raise exception 'FAIL 11b: a student read a tutor''s rate status';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform public.cancel_tutor_booking(current_setting('test.booking_a2')::uuid);
+    raise exception 'FAIL 11b: a student cancelled another student''s booking';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform public.complete_tutor_session(current_setting('test.booking_a2')::uuid, 'completed');
+    raise exception 'FAIL 11b: a student closed another student''s session';
+  exception when insufficient_privilege then null;
+  end;
+  raise notice 'ok 11b: a student who is not a tutor is refused by all three';
+end $$;
+
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claims', current_setting('test.claims.tutor'), true);

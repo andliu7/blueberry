@@ -1,8 +1,8 @@
 # Security checklist
 
 Andrew's list of attacks to check Blueberry against (2026-11-13, first written for andliu.dev).
-Each item says what the attack is, whether it can reach Blueberry, and where to look. Nothing
-here has been tested yet: this is the list to work through, not a report.
+Each item says what the attack is, whether it can reach Blueberry, and where to look. The
+results so far are at the end; anything not listed there is still untested.
 
 Blueberry's surface, for reference: a Vite/React app on static hosting, Supabase for auth
 (Google OAuth), Postgres with row-level security (`supabase/migrations`, `supabase/rls-tests`),
@@ -37,3 +37,26 @@ production project, and never with real students' data.
 
 **Start with:** 13 (RLS), 4 (no auth), 18 (injection) and 8 (ReDoS). They are the four that touch
 real student data or user input in Blueberry.
+
+## Results, 29 December 2026
+
+Two tests ran on the live database with made-up accounts, each inside one transaction that ends in
+an error, so nothing was saved (counts before and after matched).
+
+**Held:** a student could not read, change or delete another student's deck, write a card as
+someone else, change their own role, add staff, give themselves Pro, edit the course or upload
+files. An admin could not make themselves owner, add staff or read other people's payments.
+Signed-out visitors were refused on the private tables. A forged Stripe webhook was refused.
+
+**Found, not fixed on the live site:**
+
+| Finding | Reachable today? | Fix |
+|---|---|---|
+| An account with no email could claim a staff address and get the owner role | No. Guest and phone sign-in are off. Never turn them on before the fix | `20261229090000_roles_from_real_email.sql`, not applied |
+| Any signed-in user can read the staff list | Yes | Same file |
+| A student who is not a tutor passes the "is this you" check in three tutoring functions | Yes, but they need the tutor's or booking's long random id. A student knows their own booking's id | `20261229100000_tutoring_null_checks.sql`, not applied. Reading the pay status was shown by the test; the other two were found by reading the code |
+| The `chat` function has no limit per person | Found by reading, not tested | None written yet |
+| No two-step login on staff accounts; leaked-password check is off | Yes | Settings in Supabase, for the owner |
+
+**Still untested:** regular expressions that hang (8), someone registering a staff email before its
+owner does, and the new checks in `rls-tests/tutoring.sql` (they need a local database).
