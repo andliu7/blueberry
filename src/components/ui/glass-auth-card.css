@@ -359,3 +359,10 @@ html[data-motion="reduced"] .ga-reflections::after { transition: none; }
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+
+/* Holds the height Google's button needs, so the card does not jump when it loads. */
+.ga-google-direct {
+  display: flex;
+  justify-content: center;
+  min-height: 2.75rem;
+}

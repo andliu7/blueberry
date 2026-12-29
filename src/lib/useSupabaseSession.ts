@@ -100,6 +100,14 @@ export async function signInWithGoogle(options?: {
   return error ? { error: error.message } : {};
 }
 
+/** Finish a sign-in Google already did on our own page (google-direct-button.tsx). */
+export async function signInWithGoogleToken(token: string, nonce: string): Promise<{ error?: string }> {
+  const supabase = await getSupabase();
+  if (!supabase) return { error: "Sign-in is not configured." };
+  const { error } = await supabase.auth.signInWithIdToken({ provider: "google", token, nonce });
+  return error ? { error: error.message } : {};
+}
+
 export async function signInWithEmail(
   email: string,
   password: string,

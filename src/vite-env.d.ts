@@ -22,6 +22,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string;
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
   readonly VITE_GOOGLE_CLIENT_ID?: string;
+  /** Turns on Google's own button in the sign-in card. See google-direct-button.tsx. */
+  readonly VITE_GOOGLE_SIGNIN_CLIENT_ID?: string;
   readonly VITE_APPS_SCRIPT_ENDPOINT?: string;
   readonly VITE_FEEDBACK_ENDPOINT?: string;
   readonly VITE_CONTACT_ENDPOINT?: string;

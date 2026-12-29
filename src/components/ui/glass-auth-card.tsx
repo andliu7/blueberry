@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent, InputHTMLAttributes, ReactNode } from "react";
 import { BlueberryMark } from "@/components/ui/blueberry-mark";
+import { GoogleDirectButton } from "@/components/ui/google-direct-button";
 import {
   sendEmailCode,
   signInWithEmail,
@@ -235,18 +236,25 @@ export function GlassAuthCard({
             <>
               {mode !== "reset" && (
                 <>
-                  <button
-                    type="button"
-                    className="ga-google"
-                    onClick={google}
-                    disabled={disabled}
-                    aria-busy={busy === "google"}
-                    data-track="signin.google"
-                    data-cta
-                  >
-                    <GoogleMark />
-                    <span>{busy === "google" ? "Opening Google…" : "Continue with Google"}</span>
-                  </button>
+                  <GoogleDirectButton
+                    {...(fixedEmail && email ? { loginHint: email } : {})}
+                    onError={(text) => setNotice({ text, isError: true })}
+                    {...(onSignedIn ? { onSignedIn } : {})}
+                    fallback={
+                      <button
+                        type="button"
+                        className="ga-google"
+                        onClick={google}
+                        disabled={disabled}
+                        aria-busy={busy === "google"}
+                        data-track="signin.google"
+                        data-cta
+                      >
+                        <GoogleMark />
+                        <span>{busy === "google" ? "Opening Google…" : "Continue with Google"}</span>
+                      </button>
+                    }
+                  />
                   <div className="ga-divider">
                     <span>or use your email</span>
                   </div>

@@ -65,7 +65,7 @@ function subscribeUser(fn: () => void) {
 let scriptPromise: Promise<void> | null = null;
 let initPromise: Promise<void> | null = null;
 
-function loadGis(): Promise<void> {
+export function loadGis(): Promise<void> {
   if (scriptPromise) return scriptPromise;
   scriptPromise = new Promise((resolve, reject) => {
     if (document.querySelector(`script[src="${GIS_SRC}"]`)) return resolve();
@@ -80,10 +80,16 @@ function loadGis(): Promise<void> {
   return scriptPromise;
 }
 
-interface GoogleIdApi {
+export interface GoogleIdApi {
   accounts: {
     id: {
-      initialize: (o: { client_id: string; callback: (r: { credential: string }) => void }) => void;
+      initialize: (o: {
+        client_id: string;
+        callback: (r: { credential: string }) => void;
+        nonce?: string;
+        login_hint?: string;
+        use_fedcm_for_button?: boolean;
+      }) => void;
       prompt: () => void;
       renderButton: (el: HTMLElement, o: Record<string, unknown>) => void;
       disableAutoSelect: () => void;
@@ -120,6 +126,14 @@ function initGis(): Promise<void> {
     });
   });
   return initPromise;
+}
+
+/**
+ * Google keeps only the last setup on a page. When the sign-in card sets Google
+ * up with its own client, the next uploader to mount has to set it up again.
+ */
+export function forgetGis(): void {
+  initPromise = null;
 }
 
 export function useGoogleAuth() {
