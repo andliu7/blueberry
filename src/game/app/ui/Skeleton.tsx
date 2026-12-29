@@ -10,12 +10,14 @@
  * the entry chunk; the real pages' CSS arrives WITH their lazy chunk, so it
  * cannot be borrowed here. When a page's layout changes, change its variant.
  *
- * The shimmer is `.skeleton` in theme.css, which freezes (and stays visible)
- * under reduced motion. Every block is aria-hidden; the one thing a screen
+ * THE PAGE DRAWS ITSELF (owner, 29 Dec 2026, from Wonder's launch video): a
+ * dashed line runs across the top of each box, the box opens down from it, and
+ * a sky-blue glow drifts through until the real page arrives. It runs top to
+ * bottom. Under reduced motion everything is simply there. Every block is aria-hidden; the one thing a screen
  * reader hears is "Loading <label>" from the status region.
  */
 
-import type { CSSProperties, ReactNode } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { Route } from "../routes";
 import "./skeleton.css";
 
@@ -110,7 +112,7 @@ function ShopShelf({ tiles, cols }: { readonly tiles: number; readonly cols: 2 |
       <div className={`sk-shop__shelf sk-shop__shelf--${cols}`}>
         {Array.from({ length: tiles }, (_, index) => (
           /* .shop-tile: rarity chip, a two-line name, the framed art, the price key. */
-          <div key={index} className="sk-shop__tile">
+          <div key={index} className="sk-shop__tile sk-panel">
             <Bone className="sk-shop__rarity" />
             <div className="flex flex-col items-center">
               <Line fs={16} lh={18.4} w="80%" />
@@ -244,7 +246,7 @@ function QuizSkeleton() {
 /** The first stream card (the streak nudge): a 156px banner, a "when" line, the line itself, an outline key. */
 function FeedPost() {
   return (
-    <div className="sk-feed__card">
+    <div className="sk-feed__card sk-panel">
       <Bone className="sk-feed__banner" />
       <Line fs={14} lh={21} w="3.5rem" />
       {/* The line wraps to two on a phone. */}
@@ -269,7 +271,7 @@ function FeedSkeleton() {
           <Line fs={28} lh={42} w="5rem" />
         </div>
         {/* Welcome back: a head row with Bloom, the next-lesson line, the full-width key. */}
-        <div className="sk-feed__welcome">
+        <div className="sk-feed__welcome sk-panel">
           <div className="flex h-16 items-center justify-between">
             <Line fs={24} lh={30} w="11rem" />
             <Bone className="h-10 w-10 rounded-full" />
@@ -307,7 +309,7 @@ function MeSkeleton() {
               </div>
             ))}
           </div>
-          <div className="sk-me__pane">
+          <div className="sk-me__pane sk-panel">
             {/* The identity band (10.5rem, full bleed), then the name row (47px) and the joined line. Measured 2 Dec. */}
             <div className="flex flex-col">
               <Bone className="sk-me__hero" />
@@ -378,7 +380,7 @@ function GlossarySkeleton() {
         {/* The first section's heading, then its entry cards: a small drawing centred in the art column, a title, two lines. */}
         <Line fs={22} lh={33} w="8.5rem" className="mt-[26px] mb-1" />
         {[0, 1, 2, 3].map((index) => (
-          <div key={index} className="sk-gl__card">
+          <div key={index} className="sk-gl__card sk-panel">
             <div className="sk-gl__art">
               <Bone className="h-14 w-14 rounded-xl" />
             </div>
@@ -446,7 +448,7 @@ function PeriodicSkeleton() {
       {/* .pt-slot: the legend strip. */}
       <Bone className="sk-pt__legend" />
       {/* .pt-viewport: the table, with the picked element's card in the gap over the transition metals. */}
-      <div className="sk-pt__viewport">
+      <div className="sk-pt__viewport sk-panel">
         <div className="sk-pt__table" aria-hidden>
           {PERIODIC_CELLS.map(([column, row]) => (
             <span key={`${column}-${row}`} className="skeleton sk-pt__cell" style={{ gridColumn: column, gridRow: row }} />
@@ -638,10 +640,33 @@ export function skeletonVariantFor(route: Route): SkeletonVariant {
   }
 }
 
+/** The time between the first box at the top of the screen and the last one at the bottom. */
+const DRAW_SPREAD_MS = 420;
+
+/** Give each block its turn, from where it sits on the screen, and its move, from its size. */
+function useDrawOrder() {
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (root.current === null) return;
+    const blocks = [...root.current.querySelectorAll<HTMLElement>(".skeleton, .sk-panel")];
+    // Every read comes before every write, so the browser lays the page out once.
+    const boxes = blocks.map((block) => block.getBoundingClientRect());
+    const high = Math.max(1, window.innerHeight);
+    blocks.forEach((block, at) => {
+      const { top, left, width, height } = boxes[at]!;
+      const turn = Math.min(1, Math.max(0, top / high)) * DRAW_SPREAD_MS + Math.min(1, Math.max(0, left / Math.max(1, window.innerWidth))) * 90;
+      block.style.setProperty("--sk-at", `${Math.round(turn)}ms`);
+      block.dataset.draw = height >= 40 && width >= 120 ? "box" : Math.abs(width - height) < 12 ? "dot" : "bar";
+    });
+  }, []);
+  return root;
+}
+
 export function TabSkeleton({ label, variant = "page" }: { readonly label: string; readonly variant?: SkeletonVariant }) {
   const Body = VARIANTS[variant];
+  const root = useDrawOrder();
   return (
-    <div className="sk" role="status" aria-live="polite" aria-busy="true" data-skeleton={variant}>
+    <div ref={root} className="sk" role="status" aria-live="polite" aria-busy="true" data-skeleton={variant}>
       <span className="sr-only">Loading {label}</span>
       <Body />
     </div>

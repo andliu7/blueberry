@@ -713,3 +713,80 @@
     }
   }
 }
+
+/* ---- The page draws itself ------------------------------------------------
+   Outside the layer on purpose, so these win over the plain shimmer in
+   theme.css. Skeleton.tsx gives each block its turn and its move. A box is
+   opened by clipping, so its corners never stretch. */
+.sk {
+  --sk-sky: color-mix(in srgb, var(--bb-primary) 25%, #7fd0ff);
+  --sk-dash: color-mix(in srgb, var(--bb-primary) 60%, transparent);
+}
+.sk .skeleton {
+  background: color-mix(in srgb, var(--sk-sky) 24%, var(--bb-card));
+  animation: none;
+}
+.sk [data-draw="box"] {
+  outline: 1.5px dashed var(--sk-dash);
+  outline-offset: -1.5px;
+  animation: sk-draw 620ms var(--sk-at, 0ms) both;
+}
+.sk .skeleton[data-draw="box"] {
+  position: relative;
+  overflow: hidden;
+}
+.sk .skeleton[data-draw="box"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -20%;
+  background: radial-gradient(ellipse 45% 95% at 50% 60%, color-mix(in srgb, var(--sk-sky) 70%, transparent), transparent);
+  animation: sk-cloud 2.4s calc(var(--sk-at, 0ms) + 420ms) cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+}
+.sk [data-draw="bar"] {
+  transform-origin: 0 50%;
+  animation: sk-slide 380ms calc(var(--sk-at, 0ms) + 160ms) cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.sk [data-draw="dot"] {
+  animation: sk-pop 320ms calc(var(--sk-at, 0ms) + 160ms) cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* A line runs along the top, then the box opens down from it. */
+@keyframes sk-draw {
+  0% {
+    clip-path: inset(0 100% calc(100% - 2px) 0);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  45% {
+    clip-path: inset(0 0 calc(100% - 2px) 0);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+/* The glow comes in from the right edge and leaves by the left. */
+@keyframes sk-cloud {
+  from {
+    transform: translateX(85%);
+  }
+  to {
+    transform: translateX(-85%);
+  }
+}
+/* `scale` and not `transform`, because some blocks are placed with a transform. */
+@keyframes sk-slide {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes sk-pop {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk [data-draw],
+  .sk [data-draw]::after {
+    animation: none;
+  }
+}

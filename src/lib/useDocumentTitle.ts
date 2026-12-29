@@ -79,7 +79,7 @@ const TITLES: Record<string, string> = {
   // Bloom's vivid reactions and their contact sheets (gauntlet 14 Dec), a dev gallery.
   "app/gallery/bloom-motion": "Bloom in motion",
   // Dev only, like the page itself (src/App.tsx): in a build #/signoff is a 404 and titles itself so.
-  ...(import.meta.env.DEV ? { signoff: "Unit 1 Sign-off", "signoff/guides": "Guide Review" } : {}),
+  ...(import.meta.env.DEV ? { signoff: "Unit 1 Sign-off", "signoff/guides": "Guide Review", "signoff/loading": "Loading Screens" } : {}),
 };
 
 /** Prefixed routes, longest first so `lessons/x/y` does not match `lessons`. */

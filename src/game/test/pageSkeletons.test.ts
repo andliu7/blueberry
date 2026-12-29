@@ -5,6 +5,8 @@
  * reader, draws only aria-hidden shimmer blocks, and the route map sends each
  * matched page to its own variant. See reports/skeletons-dec01/NOTES.md.
  */
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -23,6 +25,16 @@ describe("page skeletons", () => {
     // No visible words: every shimmer block is hidden from assistive tech.
     const blocks = html.match(/class="skeleton[^"]*sk-block/g) ?? [];
     expect(blocks.length).toBeGreaterThan(0);
+  });
+
+  // Owner, 29 Dec 2026: the page draws itself. With reduced motion it is simply there.
+  it("opens boxes by clipping, never by stretching, and holds still under reduced motion", () => {
+    const css = readFileSync(fileURLToPath(new URL("../app/ui/skeleton.css", import.meta.url)), "utf8");
+    const draw = css.slice(css.indexOf("@keyframes sk-draw"), css.indexOf("@keyframes sk-cloud"));
+    expect(draw).toContain("clip-path");
+    expect(draw).not.toMatch(/scale|height:/);
+    const still = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(still).toMatch(/\[data-draw\][^}]*animation: none/);
   });
 
   it("defaults to the plain page shape", () => {

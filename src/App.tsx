@@ -99,6 +99,8 @@ const WorkspaceRoute = lazy(() =>
 const SignoffPage = import.meta.env.DEV ? lazy(() => import("@/game/signoff/SignoffPage")) : null;
 /* DEV ONLY, the same way: every unit guidebook on one page for the owner's review (#/signoff/guides). */
 const GuideReviewPage = import.meta.env.DEV ? lazy(() => import("@/game/signoff/GuideReviewPage")) : null;
+/* DEV ONLY, the same way: every loading screen, held open so it can be replayed (#/signoff/loading). */
+const LoadingReviewPage = import.meta.env.DEV ? lazy(() => import("@/game/signoff/LoadingReviewPage")) : null;
 
 
 /**
@@ -182,6 +184,7 @@ export default function App() {
   if (route === "app" || route.startsWith("app/")) return <AppGate />;
   if (SignoffPage !== null && route === "signoff") return withBoundary(<SignoffPage />);
   if (GuideReviewPage !== null && route === "signoff/guides") return withBoundary(<GuideReviewPage />);
+  if (LoadingReviewPage !== null && route === "signoff/loading") return withBoundary(<LoadingReviewPage />);
   // "#/unit/u7" opens Aldehydes and Ketones. Bare "#/unit" falls to the first,
   // and so does an id that does not exist, because a stale link in somebody's
   // notes should land on the course rather than on nothing.
