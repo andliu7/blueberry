@@ -43,13 +43,56 @@ const slug = (s: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 40) || "deck";
 
-/** Answers may contain inline HTML. Anything executable is stripped here. */
+/** Formatting a deck may use. Each is written back bare, so nothing can ride along on it. */
+const PLAIN_TAGS = new Set(
+  "b strong i em u s sub sup br hr p div span code pre small ul ol li table thead tbody tr td th h3 h4 blockquote".split(" "),
+);
+
+/** Text as text. An entity already written out (`&amp;`, `&Delta;`) is kept, so cleaning twice changes nothing. */
+const asText = (s: string) =>
+  s
+    .replace(/&(?!(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);)/gi, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+const asAttribute = (s: string) => asText(s).replace(/"/g, "&quot;");
+
+/** One attribute's value, or null. */
+function attribute(attributes: string, name: string): string | null {
+  const m = attributes.match(new RegExp(`(?:^|[\\s"'/])${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, "i"));
+  return m ? (m[1] ?? m[2] ?? m[3] ?? "").trim() : null;
+}
+
+/**
+ * Deck text, made safe to put on the page.
+ *
+ * It keeps a short list of formatting and rebuilds every tag from scratch. The
+ * old version hunted for bad patterns and missed most of them (a slash instead
+ * of a space before `onerror` was enough), so this never tries to spot an
+ * attack: whatever is not on the list is dropped or shown as plain text. Links
+ * and pictures must start with https.
+ */
 export function sanitizeHtml(input: string): string {
-  return input
-    .replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
-    .replace(/<\s*(script|style|iframe|object|embed)\b[^>]*>/gi, "")
-    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/(href|src)\s*=\s*("|')?\s*javascript:[^"'>\s]*/gi, "$1=$2#");
+  const text = input.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  let out = "";
+  let from = 0;
+  for (const m of text.matchAll(/<(\/?)([a-z][a-z0-9]*)([^<>]*)>/gi)) {
+    out += asText(text.slice(from, m.index));
+    from = m.index + m[0].length;
+    const close = m[1] === "/";
+    const tag = m[2]!.toLowerCase();
+    const attributes = m[3]!;
+    if (PLAIN_TAGS.has(tag)) out += `<${close ? "/" : ""}${tag}>`;
+    else if (tag === "a" && close) out += "</a>";
+    else if (tag === "a") {
+      const href = attribute(attributes, "href");
+      out += href !== null && /^https:\/\//i.test(href) ? `<a href="${asAttribute(href)}" target="_blank" rel="noopener noreferrer">` : "<a>";
+    } else if (tag === "img" && !close) {
+      const src = attribute(attributes, "src");
+      if (src !== null && /^https:\/\//i.test(src)) out += `<img src="${asAttribute(src)}" alt="${asAttribute(attribute(attributes, "alt") ?? "")}">`;
+    }
+  }
+  return out + asText(text.slice(from));
 }
 
 export function parseDeckText(text: string): ParseResult {
