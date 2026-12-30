@@ -274,6 +274,16 @@ import type {{ GuideExample }} from "./types";
 export const {const}: Readonly<Record<string, GuideExample>> = '''
 
 
+COORD = re.compile(r'(?<=": )-?\d+(?:\.\d+)?(?=,?$)', re.M)
+
+
+def same_drawing(a: str, b: str) -> bool:
+    """The same file, letting a coordinate differ by one 0.1 px step. RDKit's layout of the diester ring in Unit 9
+    lands 0.014 px apart on Windows and Linux, which is enough to round two ways."""
+    return COORD.sub("#", a) == COORD.sub("#", b) and all(
+        abs(float(x) - float(y)) < 0.11 for x, y in zip(COORD.findall(a), COORD.findall(b)))
+
+
 def run(build, out_name: str, head: str) -> int:
     """Write the figures file, or with --check compare it with the one on disk."""
     examples = build()
@@ -290,7 +300,7 @@ def run(build, out_name: str, head: str) -> int:
     out = GUIDE_DIR / out_name
     if "--check" in sys.argv:
         on_disk = out.read_text(encoding="utf-8") if out.exists() else ""
-        if on_disk != text:
+        if not same_drawing(on_disk, text):
             print(f"{out.relative_to(ROOT)} is stale or hand edited: rerun the script that writes it")
             return 1
         print(f"{out_name}: every structure parses, every name reads back, and the file matches")
