@@ -1481,8 +1481,8 @@ export const U13_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A **glycoside** is a sugar whose C1 OH became OR. It is the second half of Unit 7's acetal: the hemiacetal OH is swapped for OR.",
-      "provenance": "scripts/u13_pools.py: Rule G at the anomeric O. OpenStax Organic Chemistry ch. 25, section 25.6 (CC BY-NC-SA), read on 1 Dec 2026 to check the rule this item states; no wording copied. Rests on an authored convention: a glycoside is an acetal: stable in neutral water, not in equilibrium with the open chain, no mutarotation, hydrolyzed by aqueous acid; it is nonreducing (OpenStax 25.6).",
+      "explanation": "A **glycoside** is a sugar whose C1 OH became OR. It is the second half of Unit 7's acetal. Both anomers form, mostly alpha.",
+      "provenance": "scripts/u13_pools.py: Rule G at the anomeric O. OpenStax Organic Chemistry ch. 25, section 25.6 (CC BY-NC-SA), read on 1 Dec 2026 to check the rule this item states; no wording copied. Rests on an authored convention: a glycoside is an acetal: stable in neutral water, not in equilibrium with the open chain, no mutarotation, hydrolyzed by aqueous acid; it is nonreducing (OpenStax 25.6); methanol and acid turn beta-D-glucopyranose into a mixture of the alpha and beta methyl glycosides, about 66% and 33% (OpenStax 25.6).",
       "placeholder": true
     },
     {

@@ -99,20 +99,20 @@ but carry no exam weight.
 as often closing Orgo I. Delivered, dienes arrive after alcohols and ethers and immediately before
 conjugation.
 **Reconciled:** dienes sit mid Act 1, after the alcohol chain, with `conjugation_and_mo` as a peer
-rather than a follow on. `diene_addition` needs allylic delocalisation and `conjugation_and_mo` needs
+rather than a follow on. `diene_addition` needs allylic delocalization and `conjugation_and_mo` needs
 nothing from dienes, so the edge runs one way only.
 
 **D5. Allylic halogenation (NBS) is a line item inside reference topic 1 and is delivered as its own
 day.** `[inferred, medium-high]` NBS appears on both versions of the instructor's exam topic list and
 in no lecture deck present. Its slot is forced: the only unaccounted teaching day sits between the
 ether/epoxide block and dienes, and dienes open straight into allylic cation chemistry with no
-introduction, which implies the delocalised allylic radical and cation were already taught.
+introduction, which implies the delocalized allylic radical and cation were already taught.
 **Reconciled:** `allylic_halogenation` is its own topic and a prerequisite of `diene_addition`. If
-the inference is wrong the edge is still harmless, because allylic delocalisation is genuinely
+the inference is wrong the edge is still harmless, because allylic delocalization is genuinely
 prerequisite either way.
 **SUPERSEDED for the pathway, owner 2026-09-29 (built 2026-10-07):** `allylic_halogenation` is no
 longer a prerequisite of `diene_addition` on the map. Unit 1's Stage A teaches allylic
-delocalisation, and NBS is a side quest after Stage B.
+delocalization, and NBS is a side quest after Stage B.
 **OWNER AMENDMENT 2026-10-07:** the owner superseded D5 outright, not only for the pathway. The
 edge is removed from `packages/curriculum/src/placement.ts` as well, so `diene_addition` now
 requires `alkene_addition` and `carbocation_stability_and_rearrangement` only, and allylic
@@ -251,7 +251,7 @@ purpose: see section 6 note.
 
 **`carbocation_stability_and_rearrangement`** (orgo_1)
 - The full ranked series: vinyl and methyl, primary, secondary, allylic, benzylic, tertiary,
-  conjugation stabilised
+  conjugation stabilized
 - Hydride and methyl shifts to a more stable cation, and when they run
 
 **`nucleophiles_and_leaving_groups`** (orgo_1)
@@ -267,7 +267,7 @@ purpose: see section 6 note.
 - Path A, activation with retention at carbon, no cation
   - Sulfonate esters: tosylate, mesylate, triflate
   - Halide by reagent: SOCl2 with pyridine, PBr3
-- Path B, acid mediated ionisation, cation live, rearrangement live
+- Path B, acid mediated ionization, cation live, rearrangement live
   - HX substitution across the substrate ladder
   - Dehydration with hot sulfuric acid, E1, Zaitsev versus Hofmann alkene set
   - Rearrangement before elimination
@@ -306,7 +306,7 @@ purpose: see section 6 note.
 
 **`allylic_halogenation`** (orgo_2) `[inferred, see D5]`
 - NBS with a radical initiator or light
-- The allylic radical, and its delocalisation
+- The allylic radical, and its delocalization
 - Contrast with ring bromination, which NBS does not do
 
 **`conjugation_and_mo`** (orgo_2) `[measured: roughly 12 points on Act 1's exam]`
@@ -344,7 +344,7 @@ purpose: see section 6 note.
 - E and Z inside a name
 
 **`phenols`** (orgo_2)
-- Phenol acidity against an alkyl alcohol, argued from conjugate base delocalisation
+- Phenol acidity against an alkyl alcohol, argued from conjugate base delocalization
 - Ortho, meta and para substituted phenols, ranked
 - **The rubric**, which is the instructor's own decision procedure: decide whether the substituent
   acts by resonance or by induction, then order by position. Meta cannot reach the phenoxide oxygen
@@ -405,7 +405,7 @@ purpose: see section 6 note.
 - Carbonation of a Grignard to the carboxylic acid
 - Cyanohydrin formation
 - Hydride reduction as the non carbon sibling
-- Wittig olefination and the E or Z consequence of ylide stabilisation
+- Wittig olefination and the E or Z consequence of ylide stabilization
 - Workup as its own step, and the alkoxide as the classic incomplete answer
 
 **`nucleophilic_addition_oxygen`** (orgo_2)
@@ -686,7 +686,7 @@ Selected `[EQ]` groups, by topic:
   `[EQ sulfonate: TsCl, MsCl, TfCl]` with pyridine or a tertiary amine base
 - `oxidation_and_reduction_ladder`: `[EQ stop at aldehyde: PCC, PDC, Dess-Martin, Swern, TEMPO]`,
   `[EQ go to acid: Jones, CrO3 with H2SO4, dichromate, permanganate]`
-- `epoxides`: `[EQ epoxidising: mCPBA, peroxyacetic acid]`,
+- `epoxides`: `[EQ epoxidizing: mCPBA, peroxyacetic acid]`,
   `[EQ basic opening nucleophile: alkoxide, thiolate, cyanide, azide, RMgX, RLi, hydride, cuprate]`,
   `[EQ syn dihydroxylation: OsO4, cold dilute permanganate]`
 - `aromatic_substitution`: `[EQ Lewis acid: AlCl3, FeCl3, FeBr3]`,

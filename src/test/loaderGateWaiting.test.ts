@@ -50,7 +50,8 @@ describe("LoaderGate waiting", () => {
     document.body.appendChild(host);
     root = createRoot(host);
     render(true);
-    await wait(SHOW_AFTER_MS / 2);
+    // One timer, not wait(): its 20 ms steps each round up, and on a slow machine five of them passed 200 ms.
+    await act(() => new Promise<void>((r) => setTimeout(r, SHOW_AFTER_MS / 2)));
     expect(bar()).toBeNull();
     await wait(SHOW_AFTER_MS);
     expect(bar()).not.toBeNull();

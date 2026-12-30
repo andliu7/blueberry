@@ -1783,3 +1783,54 @@ html[data-device-frame] #root::-webkit-scrollbar {
      unlayered and would otherwise outrank that one. */
   .gradient-button, .gradient-button-cool { transition: none; }
 }
+
+/* ---- Words while something loads ------------------------------------------
+   Owner, 29 Dec 2026: a gradient slides through the words, never plain text.
+   After Shimmering Text on 21st.dev, in Bloom's blues. The dim end of the
+   sweep still reads as text on both grounds. */
+.bb-loading {
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(100deg, #44548c 0 35%, #2742a5 44%, #2f9be0 50%, #2742a5 56%, #44548c 65% 100%) 100% 0 / 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: bb-loading 2s linear infinite;
+}
+.dark .bb-loading {
+  background-image: linear-gradient(100deg, #a9b6e2 0 35%, #cfe2ff 44%, #ffffff 50%, #cfe2ff 56%, #a9b6e2 65% 100%);
+}
+@keyframes bb-loading {
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-loading {
+    animation: none;
+  }
+}
+html[data-motion="reduced"] .bb-loading {
+  animation: none;
+}
+@media (forced-colors: active) {
+  .bb-loading {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* ---- Buttons that lift when you point at them ----------------------------
+   A button that moves up leaves a mouse on its bottom edge behind. It drops
+   back, meets the mouse again, lifts again, and shakes (owner, 29 Dec 2026).
+   While it is lifted, an invisible strip keeps the space it just left. */
+:where(.home-btn, .lrn-btn, .rv-btn, .rv-btn2, .rv-rate, .rv-tile, .sch-btn, .ga-submit, .ga-google, .gf-key, .site-foot-faq, .tabbar-brand, .dr-option, .shop-tile, .rc-card, .hover-steady) {
+  position: relative;
+}
+:is(.home-btn, .lrn-btn, .rv-btn, .rv-btn2, .rv-rate, .rv-tile, .sch-btn, .ga-submit, .ga-google, .gf-key, .site-foot-faq, .tabbar-brand, .dr-option, .shop-tile, .rc-card, .hover-steady):hover::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -12px;
+}

@@ -486,7 +486,7 @@ describe("the placement", () => {
    * type size rather than the question dropping the layout.
    */
   it("keeps a long option in the 2x2 and sets it smaller instead", () => {
-    const long = "The tertiary carbocation, stabilised by hyperconjugation";
+    const long = "The tertiary carbocation, stabilized by hyperconjugation";
     expect(
       twoColumnGrid([{ text: long }, { text: "Primary" }, { text: "Secondary" }, { text: "Methyl" }]),
     ).toBe(true);

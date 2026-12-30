@@ -13,6 +13,7 @@ import { readClassPage, readMyClass, readPreview, whyFrom, type Member } from ".
 import { badCodeChar, classmatesSee, cleanCode, CODE_ALPHABET, CODE_LENGTH, inviteLink, isWholeCode, JOIN_NOTE, rosterRows, secondName, shownName, teacherSees, WHY_NOTE } from "../classes/model";
 
 const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const missedMigration = read(`supabase/migrations/${readdirSync(new URL("../../../supabase/migrations", import.meta.url)).find((f) => f.endsWith("_class_most_missed.sql"))}`);
 const migration = read(`supabase/migrations/${readdirSync(new URL("../../../supabase/migrations", import.meta.url)).find((f) => f.endsWith("_classrooms_join.sql"))}`);
 
 describe("the code a student types", () => {
@@ -119,9 +120,9 @@ describe("the migration and the client agree", () => {
   const client = read("src/game/classes/client.ts");
   it("has every function the client calls, with the same argument names", () => {
     const calls = [...client.matchAll(/db\.rpc\("(\w+)"(?:, \{([^}]*)\})?/g)];
-    expect(calls.length).toBe(9);
+    expect(calls.length).toBe(10);
     for (const [, fn, args = ""] of calls) {
-      const made = new RegExp(`create function public\\.${fn}\\(([^)]*)\\)`).exec(migration);
+      const made = new RegExp(`create function public\\.${fn}\\(([^)]*)\\)`).exec(migration + missedMigration);
       expect(made, fn).not.toBeNull();
       expect([...args.matchAll(/(p_\w+):/g)].map((m) => m[1])).toEqual([...made![1]!.matchAll(/(p_\w+)/g)].map((m) => m[1]));
     }

@@ -52,9 +52,9 @@ const STAGES: readonly GuideStage[] = [
             quote: "A stronger amine base has a higher pKa for its conjugate acid, because it holds the proton more tightly.",
           },
           {
-            text: "With two N in one molecule, the one whose lone pair is not delocalised takes the proton first, because that pair is free to bond to H⁺.",
+            text: "With two N in one molecule, the one whose lone pair is not delocalized takes the proton first, because that pair is free to bond to H⁺.",
             source: "u10-bas-two",
-            quote: "Look for the N whose lone pair is not delocalised. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
+            quote: "Look for the N whose lone pair is not delocalized. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
           },
         ],
         example: { source: "u10-bas-meet", quote: "Its N carries only alkyl groups, which keeps the lone pair on N and fully available to a proton." },
@@ -69,7 +69,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "Over alkylation happens because every amine product is another nucleophile.",
           },
           {
-            text: "With excess R-X, direct alkylation of NH₃ runs to the quaternary salt, because each amine it makes is still a nucleophile.",
+            text: "With excess R-X, direct alkylation of NH₃ runs all the way to the quaternary salt.",
+            draw: "steps",
             source: "u10-da-meet",
             quote: "Every amine the reaction makes is still a nucleophile. With excess R-X, direct alkylation of NH₃ keeps going all the way to the quaternary salt.",
           },
@@ -92,6 +93,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Step one turns the N into N(CH₃)₃⁺, so that it can leave later as neutral N(CH₃)₃.",
+            draw: "leaves",
             mark: "N(CH₃)₃⁺",
             source: "u10-he-salt",
             quote: "Step one turns the N into N(CH₃)₃⁺. It is set up that way so that it can leave later as neutral N(CH₃)₃.",
@@ -130,19 +132,19 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Treating aniline as as basic as cyclohexanamine.",
-        fix: "The ring spreads aniline's lone pair out, so it is the weaker base.",
+        fix: "Aniline's lone pair is partly in the ring. Cyclohexanamine's stays on N, ready to take H⁺.",
         source: "u10-bas-weakest",
         quote: "Aniline is the weak base of the three.",
       },
       {
         mistake: "Making a primary amine by alkylating NH₃ directly.",
-        fix: "Every product is another nucleophile, so it over alkylates. Use Gabriel or azide.",
+        fix: "It keeps reacting past the primary amine. Use Gabriel or azide.",
         source: "u10-da-why",
         quote: "Over alkylation happens because every amine product is another nucleophile.",
       },
       {
         mistake: "Picking the Zaitsev alkene in a Hofmann elimination.",
-        fix: "The less substituted alkene wins, because hydroxide reaches the less hindered H first.",
+        fix: "Pick the C=C with fewer carbons on it. That is the Hofmann product.",
         source: "u10-he-tert",
         quote: "Hofmann elimination prefers the less substituted alkene.",
       },
@@ -166,6 +168,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "NaBH₃CN reduces the iminium and leaves the C=O, which is why the amine and the carbonyl can share one pot.",
+            draw: "iminium",
             mark: "leaves the C=O",
             source: "u10-ra-select",
             quote: "NaBH₃CN reduces the iminium but leaves the C=O alone. That means the amine and the carbonyl can go into one pot together.",
@@ -195,6 +198,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The C-N bond that holds the ring shut is never cut, which is why a cyclic amide gives a cyclic amine.",
+            draw: "ring",
             source: "u10-ar-lactam",
             quote: "LiAlH₄ never cuts the C-N bond that holds the ring shut. So a cyclic amide comes out as a cyclic amine.",
           },
@@ -212,6 +216,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "R-C≡N with LiAlH₄ gives R-CH₂-NH₂, because the nitrile carbon takes two hydrides and keeps its N.",
+            draw: "nitrile",
             source: "u10-nr-meet",
             quote: "LiAlH₄ gives the nitrile carbon two hydrides. It keeps its N, which is how R-C≡N becomes R-CH₂-NH₂.",
           },
@@ -228,6 +233,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once.",
+            draw: "anion",
             mark: "one clean primary amine",
             source: "u10-gb-class",
             quote: "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once.",
@@ -272,6 +278,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "A Hofmann rearrangement turns R-C(=O)NH₂ into R-NH₂, one carbon shorter, because the carbonyl carbon is lost.",
+            draw: "isocyanate",
             mark: "one carbon shorter",
             source: "u10-hr-meet",
             quote: "The carbonyl carbon is lost and R ends up bonded to N. R-C(=O)NH₂ becomes R-NH₂, one carbon shorter.",
@@ -306,6 +313,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Water on R-N=C=O gives R-NH₂ and CO₂, because the carbon between N and O leaves as the CO₂.",
+            draw: "water",
             source: "u10-cu-water",
             quote: "The carbon between N and O is the one that leaves, as CO₂. Water turns R-N=C=O into R-NH₂ and CO₂.",
           },
@@ -316,7 +324,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Adding a carbon in the Gabriel or azide route.",
-        fix: "Both keep the carbon count, because each adds only N. The nitrile route is the one that adds a carbon.",
+        fix: "The bromide and the amine have the same carbons. Only cyanide brings an extra one.",
         source: "u10-gb-retro",
         quote: "Gabriel swaps Br for NH₂ and adds no carbon, which means the bromide has the same skeleton as the amine.",
       },
@@ -328,7 +336,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Keeping the C=O carbon in a Hofmann rearrangement.",
-        fix: "It is lost, which leaves the amine one carbon shorter.",
+        fix: "Leave it out. It goes off as CO₂.",
         source: "u10-hr-count",
         quote: "A Hofmann rearrangement loses the C=O carbon, so the amine has one carbon fewer than the amide.",
       },
@@ -357,6 +365,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Metal and acid are selective for Ar-NO₂, so a CO₂H on the same ring comes through unchanged.",
+            draw: "acid",
             source: "u10-no-acid",
             quote: "Metal and acid are selective for Ar-NO₂. So a CO₂H on the same ring comes through unchanged.",
           },
@@ -374,6 +383,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Free aniline is too activated to stop at one Br, because the NH₂ lone pair pushes straight into the ring.",
+            draw: "three",
             source: "u10-ap-over",
             quote: "Free aniline will not stop at one Br. Its NH₂ pushes its lone pair straight into the ring, which leaves the ring too activated to stop.",
           },
@@ -384,6 +394,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Protect the N, run the reaction, then take the protecting group off, so the ring reacts once and the NH₂ comes back at the end.",
+            draw: "off",
             source: "u10-ap-route",
             quote: "Protect the N, run the reaction, then take the protecting group off, so the ring reacts once and the NH₂ comes back at the end.",
           },
@@ -395,6 +406,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Ar-NH₂ with NaNO₂ and HCl at 0 to 5 °C gives Ar-N₂⁺. The cold matters because the salt falls apart when warm.",
+            draw: "phenol",
             mark: "at 0 to 5 °C",
             source: "u10-dz-meet",
             quote: "Ar-NH₂ with NaNO₂ and HCl at 0 to 5 °C gives Ar-N₂⁺.",
@@ -422,7 +434,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Making a diazonium salt from a secondary aryl amine.",
-        fix: "Only a primary aryl amine works, because reaching N≡N⁺ takes two N-H.",
+        fix: "Check for NH₂ first. One N-H is not enough to reach N≡N⁺.",
         source: "u10-dz-which",
         quote: "Reaching N≡N⁺ takes two N-H, so the amine has to be primary. It also has to sit on an aromatic ring. An alkyl diazonium ion, like the one cyclohexanamine would give, loses N₂ almost at once, while the aryl salt lasts long enough to use.",
       },
@@ -446,6 +458,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H.",
+            draw: "more",
             mark: "Copper",
             source: "u10-ds-match",
             quote: "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H.",
@@ -458,6 +471,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Warm water on Ar-N₂⁺ gives a phenol, because once N₂ has left water is the nucleophile on hand.",
+            draw: "phenol",
             source: "u10-ds-oh",
             quote: "Once N₂ has left, water is the nucleophile on hand. Warm water on Ar-N₂⁺ gives a phenol.",
           },
@@ -480,6 +494,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "With para taken, coupling goes ortho, since OH directs to both and ortho is the one left.",
+            draw: "ortho",
             mark: "coupling goes ortho",
             source: "u10-az2-blocked",
             quote: "OH directs to both ortho and para. With para taken, ortho is the one left, so that is where coupling goes.",
@@ -498,11 +513,12 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The NH₂ is borrowed: it is the strongest ortho/para director on the ring, so it places the next group, then leaves as N₂.",
+            draw: "steer",
             source: "u10-dr-why",
             quote: "The NH₂ is borrowed. It is the strongest ortho/para director on the ring, so it decides where the next group goes, and it can then leave as N₂.",
           },
           {
-            text: "The N has to steer the Br in before it leaves, so diazotise last.",
+            text: "The N has to steer the Br in before it leaves, so diazotize last.",
             source: "u10-dr-early",
             quote: "The borrowed N has to steer the Br in before it leaves.",
           },
@@ -546,19 +562,19 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Coupling a diazonium salt onto plain benzene.",
-        fix: "The partner needs OH or NR₂ on the ring, because Ar-N₂⁺ is a weak electrophile.",
+        fix: "Benzene is too weak a partner. Use a phenol or an aryl amine.",
         source: "u10-az2-partner",
         quote: "Ar-N₂⁺ is a weak electrophile, and only a strongly activated ring will attack it. The partner needs OH or NR₂ on its ring.",
       },
       {
-        mistake: "Diazotising the borrowed NH₂ before the new group goes on.",
+        mistake: "Diazotizing the borrowed NH₂ before the new group goes on.",
         fix: "The N has to steer the group in first, then leave.",
         source: "u10-dr-early",
         quote: "The borrowed N has to steer the Br in before it leaves.",
       },
       {
         mistake: "Planning a Gabriel or azide route to a secondary amine.",
-        fix: "Both make primary amines only. Use reductive amination or amide reduction.",
+        fix: "Neither can put a second carbon on N. Use reductive amination or amide reduction.",
         source: "u10-re-class",
         quote: "Gabriel and azide make primary amines only.",
       },

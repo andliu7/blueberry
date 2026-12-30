@@ -34,6 +34,7 @@ import { appendSkillEvent, dueNow, memoriesNow } from "./skillJournal";
 import { missedIdeas, revisitWhen } from "./explain";
 import { WhyStep, preloadSimpler } from "./WhyStep";
 import "./ladder.css";
+import { PieceWait } from "@/game/app/ui/Skeleton";
 
 const McqRunner = lazy(() => import("../beats/mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
 const SortBeatView = lazy(() => import("../beats/sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
@@ -217,7 +218,7 @@ export default function RevisitScreen({ skill = null, reducedMotion = false }: {
     <div className={item.kind === "mcq" ? "beat-runner" : "beat-runner revisit-page"}>
       {item.kind === "mcq" ? null : header}
       <div className={`beat-runner__stage${item.kind === "mcq" ? "" : " beat-runner__stage--gutter"}`}>
-        <Suspense fallback={<p role="status">Loading the next question.</p>}>
+        <Suspense fallback={<PieceWait>Loading the next question.</PieceWait>}>
           {item.kind === "mcq" ? (
             <McqRunner
               key={key}

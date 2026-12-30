@@ -517,7 +517,7 @@ const PHENOL_ACIDITY: readonly McqBeat[] = Object.freeze([
     prompt: "Pick the reason phenol is the more acidic of that pair.",
     brief: "Argue from the conjugate base, which is the move this whole course keeps asking for.",
     diamonds: 5,
-    correctOptionId: "delocalised",
+    correctOptionId: "delocalized",
     options: [
       {
         id: "weakbond",
@@ -525,7 +525,7 @@ const PHENOL_ACIDITY: readonly McqBeat[] = Object.freeze([
         why: "Bond strength is a reasonable place to look and it is not what moves here. The two O to H bonds are close, and the six unit gap opens up in the anion after the proton has already gone.",
       },
       {
-        id: "delocalised",
+        id: "delocalized",
         text: "Its conjugate base spreads into the ring",
         why: "Phenoxide puts the negative charge onto three ring carbons as well as the oxygen. A charge that is shared is a charge that is easier to make, and the acid that makes it is stronger.",
       },
@@ -979,14 +979,14 @@ const SEQUENCING: readonly McqBeat[] = Object.freeze([
 /*   product "C=CC(C)Br", product_label "3-bromobut-1-ene"              */
 /*   reaction_type "radical substitution"                               */
 /*   stages[0].conditions.notes, verbatim: "NBS rather than Br2 because */
-/*     it holds the bromine concentration very low, which favours the   */
+/*     it holds the bromine concentration very low, which favors the   */
 /*     radical allylic substitution over ionic addition across the      */
 /*     double bond."                                                    */
-/* The delocalised allylic radical in the correct option's `why` is the */
+/* The delocalized allylic radical in the correct option's `why` is the */
 /* `allylic_halogenation` topic's own second line in the course         */
-/* outline, "The allylic radical, and its delocalisation".              */
+/* outline, "The allylic radical, and its delocalization".              */
 /*                                                                      */
-/* THE SECOND PRODUCT IS NOT MENTIONED, deliberately. A delocalised     */
+/* THE SECOND PRODUCT IS NOT MENTIONED, deliberately. A delocalized     */
 /* allylic radical from but-1-ene can be trapped at either end, and the */
 /* registry entry records one product and one only. Naming the other    */
 /* would be recall, so the option text says where the bromine ends up   */

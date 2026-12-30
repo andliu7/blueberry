@@ -116,7 +116,7 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
         <section className="lesson-preview__body lesson-recap__body" aria-labelledby="lesson-recap-head">
           {/* Bloom's coach row, as on the question screen. */}
           <div className="flex items-center gap-3">
-            <Berry mood={verdict?.right || built ? "cheer" : "curious"} behaviour={built ? "celebrate" : "idle"} sizePx={44} reducedMotion={reducedMotion} />
+            <Berry mood={verdict?.right || built ? "cheer" : "curious"} behaviour="idle" sizePx={44} reducedMotion={reducedMotion} />
             <p className="flex min-h-13 items-center rounded-2xl border border-bb-border bg-bb-card px-3 py-2 text-scale-sm text-bb-muted-foreground">
               {coachLine}
             </p>

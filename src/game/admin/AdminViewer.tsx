@@ -759,7 +759,7 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
 
   // Wrap a page in the admin frame (sidebar plus content), with a loading line while it is fetched.
   const page = (current: string, fallback: string, body: React.ReactNode) => (
-    <Suspense fallback={<p className="av-empty">{fallback}</p>}>
+    <Suspense fallback={<p className="bb-loading av-empty">{fallback}</p>}>
       <AdminShell current={current}>{body}</AdminShell>
     </Suspense>
   );
@@ -767,7 +767,7 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
   return (
     <div className="av-page">
       {node === "home" ? (
-        <Suspense fallback={<p className="av-empty">Loading the admin home...</p>}>
+        <Suspense fallback={<p className="bb-loading av-empty">Loading the admin home...</p>}>
           <AdminHome />
         </Suspense>
       ) : node === "tasks" ? (

@@ -74,8 +74,6 @@ export interface ChargeGateNode {
    * "quiz"). Owner 2026-10-20: it costs the final entry, 6, not a lesson's 3.
    */
   readonly final?: boolean;
-  /** Where the node sits in its unit, in words ("Step 4 of 6"). Optional: only the pathway knows. */
-  readonly place?: string;
 }
 
 /**
@@ -133,7 +131,7 @@ export interface TopUpReadout {
 export interface ChargeGateModel {
   readonly state: ChargeGateState;
   readonly node: ChargeGateNode;
-  /** "Reaction node", "Review drill". The small pill above the headline. */
+  /** "Lesson", "Challenge", "Review drill". The small pill above the headline. */
   readonly kindLabel: string;
   /** What entering costs right now. 0 in `free` and `exam`. */
   readonly cost: number;
@@ -163,8 +161,8 @@ export interface ChargeGateModel {
 
 /** What each node kind is called on screen. The student's word, not the enum's. */
 const KIND_LABEL: Readonly<Record<NodeKind, string>> = Object.freeze({
-  concept: "Concept node",
-  reaction: "Reaction node",
+  concept: "Lesson",
+  reaction: "Lesson",
   branch: "Side quest",
   quiz: "Unit quiz",
   review: "Review drill",
@@ -321,7 +319,7 @@ export function chargeGateModel(snapshot: EconomySnapshot, node: ChargeGateNode)
   const cap = snapshot.charge.cap;
   const before = snapshot.charge.current;
   const cost = chargeCostFor(node.kind, snapshot, chargeEntryOf(node));
-  const kindLabel = KIND_LABEL[node.kind];
+  const kindLabel = node.challenge === true ? "Challenge" : KIND_LABEL[node.kind];
   const examDaysLeft = snapshot.charge.examWindow ? (snapshot.charge.examDaysLeft ?? 0) : null;
 
   const base = {
@@ -377,7 +375,7 @@ export function chargeGateModel(snapshot: EconomySnapshot, node: ChargeGateNode)
       // back, which is the honest description of a limiter that regenerates and
       // is the reason docs/ECONOMY.md permits the mechanic at all.
       headline: "Charge refills on its own",
-      line: `${KIND_PLURAL[node.kind]} cost ${cost}, and you have ${before}. Next point in ${refill.nextIn}${full}.`,
+      line: `${node.challenge === true ? "Challenges" : KIND_PLURAL[node.kind]} cost ${cost}, and you have ${before}. Next point in ${refill.nextIn}${full}.`,
       promise: MISTAKES_PROMISE_EMPTY,
       primaryLabel: "Review drills are always free",
       refill,

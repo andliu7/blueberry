@@ -669,3 +669,78 @@ line.sbx-el-H {
     font-size: 0.84rem;
   }
 }
+
+/* The suggestions drop down over the page when the search box is used, so they never push it longer. */
+.sbx-bar {
+  position: relative;
+}
+.sbx-suggest {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% - 4px);
+  left: -2px;
+  right: -2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: min(19rem, 46dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
+  border-radius: 0 0 20px 20px;
+  background: var(--bb-card);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--bb-foreground) 14%, transparent);
+}
+.sbx-suggest[hidden] {
+  display: none;
+}
+.sbx-suggest .sbx-chips__label {
+  flex: 1 0 100%;
+}
+.sbx-suggest .sbx-chips__rule {
+  flex: 1 0 100%;
+  height: 2px;
+}
+.sbx-suggest .rxn-pick {
+  flex: 1 0 100%;
+  align-items: flex-start;
+}
+.sbx-suggest .rxn-pick .sbx-chips {
+  flex-wrap: wrap;
+}
+
+/* The molecule page is one page (owner, 29 Dec 2026): the drawings take the space that is left, and nothing scrolls.
+   A very short window still scrolls, since a molecule squeezed smaller than this could not be read. */
+@media (min-height: 640px) {
+  .sbx:has(> .sbx-stage) {
+    min-height: 0;
+    height: calc(100dvh - var(--tabbar-height, 0px) - 61px);
+  }
+  .sbx:has(> .sbx-stage) > .sbx-stage {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .sbx > .sbx-stage > .sbx-pane {
+    min-height: 0;
+    container-type: size;
+  }
+  .sbx > .sbx-stage .sbx-3d {
+    width: min(100cqw, 100cqh - 52px);
+    max-width: none;
+  }
+  .sbx > .sbx-stage .sbx-2d {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+  }
+  .sbx > .sbx-stage ~ .sbx-dock {
+    margin-top: 0;
+  }
+}
+/* On a phone the raised Focus button needs 16 px more above the tab bar. */
+@media (min-height: 640px) and (max-width: 767px) {
+  .sbx:has(> .sbx-stage) {
+    height: calc(100dvh - var(--tabbar-height, 0px) - 77px);
+  }
+}

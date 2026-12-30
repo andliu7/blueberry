@@ -71,12 +71,12 @@ export function VerifyChecklist({
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-slate-800 dark:text-stone-100">Verify yourself</p>
+        <h3 className="me-h2 !mb-0">Verify yourself</h3>
         <span
           className={cn(
             "rounded-full px-2 py-0.5 font-mono text-[0.65rem] font-bold",
             all
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+              ? "text-[var(--good)]"
               : "bg-slate-500/10 text-slate-500 dark:text-stone-400",
           )}
         >
@@ -96,7 +96,7 @@ export function VerifyChecklist({
               className={cn(
                 "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full transition-colors",
                 step.done
-                  ? "bg-emerald-500 text-white"
+                  ? "bg-[var(--good)] text-[var(--bb-card)]"
                   : "border border-dashed border-slate-400 text-slate-400 dark:border-stone-500 dark:text-stone-500",
               )}
             >
@@ -106,7 +106,7 @@ export function VerifyChecklist({
             <span className="min-w-0 flex-1">
               <span
                 className={cn(
-                  "block text-sm font-medium",
+                  "me-row-title",
                   step.done
                     ? "text-slate-500 line-through decoration-slate-300 dark:text-stone-400"
                     : "text-slate-800 dark:text-stone-100",
@@ -114,7 +114,7 @@ export function VerifyChecklist({
               >
                 {step.title}
               </span>
-              <span className="block truncate text-xs text-slate-500 dark:text-stone-400">
+              <span className="me-row-detail">
                 {step.blurb}
               </span>
             </span>
@@ -123,7 +123,7 @@ export function VerifyChecklist({
               <a
                 href={step.href}
                 onClick={onNavigate}
-                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border border-slate-200 px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+                className="btn3d btn3d--secondary btn3d--sm shrink-0"
               >
                 {step.action}
               </a>

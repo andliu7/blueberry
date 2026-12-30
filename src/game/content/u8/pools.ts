@@ -668,7 +668,7 @@ export const U8_POOLS: UnitPools = {
         }
       },
       "explanation": "Addition makes a tetrahedral carbon. The pi bond opens, which leaves the carbon holding four single bonds. Elimination then makes it flat again.",
-      "provenance": "scripts/u8_pools.py: Rule T, RDKit hybridisation of the acyl carbon. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u8_pools.py: Rule T, RDKit hybridization of the acyl carbon. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1762,7 +1762,7 @@ export const U8_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Equilibrium favours the side with the weaker acid. Acetic acid has pKa 5 and ethanol 16: 16 − 5 = 11, so acetate and ethanol win by about 10¹¹ to 1. That is Unit 2's rule, used on a carboxylic acid.",
+      "explanation": "Equilibrium favors the side with the weaker acid. Acetic acid has pKa 5 and ethanol 16: 16 − 5 = 11, so acetate and ethanol win by about 10¹¹ to 1. That is Unit 2's rule, used on a carboxylic acid.",
       "provenance": "scripts/u8_pools.py: both pKa values read off the course ladder and compared, as Unit 2 does. OpenStax Organic Chemistry ch. 20, section 20.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the course pKa ladder, packages/curriculum/src/pka.ts.",
       "placeholder": true
     },
@@ -2350,7 +2350,7 @@ export const U8_POOLS: UnitPools = {
         }
       },
       "explanation": "Amines are bases, so a second equivalent (or pyridine) mops up the HCl.",
-      "provenance": "scripts/u8_pools.py: RDKit atom balance names HCl; ammonia as the base. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a second equivalent of amine neutralises the HCl.",
+      "provenance": "scripts/u8_pools.py: RDKit atom balance names HCl; ammonia as the base. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a second equivalent of amine neutralizes the HCl.",
       "placeholder": true
     },
     match({
@@ -3136,7 +3136,7 @@ export const U8_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One enantiomer",
-              "why": "Nothing chiral is in the flask to favour one."
+              "why": "Nothing chiral is in the flask to favor one."
             }
           ]
         }
@@ -6046,7 +6046,7 @@ export const U8_POOLS: UnitPools = {
             {
               "id": "k",
               "text": "Propan-2-one",
-              "why": "The CO₂H sits beta to the ketone C=O, so it leaves as CO₂. The enol left behind tautomerises to propanone."
+              "why": "The CO₂H sits beta to the ketone C=O, so it leaves as CO₂. The enol left behind tautomerizes to propanone."
             },
             {
               "id": "acid",
@@ -6246,7 +6246,7 @@ export const U8_POOLS: UnitPools = {
             {
               "id": "k",
               "text": "Propan-2-one",
-              "why": "An enol tautomerises, which means its O-H proton moves to carbon, leaving a C=O."
+              "why": "An enol tautomerizes, which means its O-H proton moves to carbon, leaving a C=O."
             },
             {
               "id": "ol",
@@ -6959,7 +6959,7 @@ export const U8_POOLS: UnitPools = {
             {
               "id": "kmno4",
               "text": "The toluene route",
-              "why": "Toluene already has 7 carbons. KMnO₄ only oxidises its CH₃ to CO₂H (Unit 3)."
+              "why": "Toluene already has 7 carbons. KMnO₄ only oxidizes its CH₃ to CO₂H (Unit 3)."
             },
             {
               "id": "both",
@@ -6975,7 +6975,7 @@ export const U8_POOLS: UnitPools = {
         }
       },
       "explanation": "Count carbons. Toluene and benzoic acid both have 7, so KMnO₄ adds none: it turns the CH₃ already there into CO₂H. Bromobenzene has 6, and CO₂ on its Grignard adds the seventh.",
-      "provenance": "scripts/u8_pools.py: Unit 3's side-chain oxidation and Unit 7's carbonation, each run; RDKit counts carbons. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: hot KMnO4 oxidises a ring CH3 to CO2H (Unit 3, benzylic oxidation).",
+      "provenance": "scripts/u8_pools.py: Unit 3's side-chain oxidation and Unit 7's carbonation, each run; RDKit counts carbons. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: hot KMnO4 oxidizes a ring CH3 to CO2H (Unit 3, benzylic oxidation).",
       "placeholder": true
     },
     {
@@ -7117,7 +7117,7 @@ export const U8_POOLS: UnitPools = {
               "inchi": "InChI=1S/C4H8O/c1-3-4(2)5/h3,5H,1-2H3",
               "smiles": "CC=C(C)O",
               "name": "but-2-en-2-ol",
-              "says": "That is the enol, the form CO₂ leaves behind. It tautomerises to the ketone, which is what you isolate."
+              "says": "That is the enol, the form CO₂ leaves behind. It tautomerizes to the ketone, which is what you isolate."
             },
             {
               "id": "kept",
@@ -7129,7 +7129,7 @@ export const U8_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A beta-keto acid loses CO₂ on gentle heating. The ketone oxygen takes the acid's H in a six-membered ring, CO₂ leaves, and the enol tautomerises to butan-2-one.",
+      "explanation": "A beta-keto acid loses CO₂ on gentle heating. The ketone oxygen takes the acid's H in a six-membered ring, CO₂ leaves, and the enol tautomerizes to butan-2-one.",
       "provenance": "scripts/u8_pools.py: Rule D; the cyclic path counted by RDKit. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -7578,8 +7578,8 @@ export const U8_POOLS: UnitPools = {
       "problemId": "u8-pool-u8-dib-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank methyl butanoate, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidised first.",
-      "criterionText": "most oxidised",
+      "problemPrompt": "Rank methyl butanoate, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidized first.",
+      "criterionText": "most oxidized",
       "items": [
         {
           "id": "est",
@@ -7621,7 +7621,7 @@ export const U8_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The ladder read from the bottom.",
-            "why": "More bonds to O means more oxidised.",
+            "why": "More bonds to O means more oxidized.",
             "lookAt": "Put the ester first."
           }
         },
@@ -7645,7 +7645,7 @@ export const U8_POOLS: UnitPools = {
         "conceptIds": [
           "oxidation_state_ladder"
         ],
-        "prompt": "Rank by oxidation level of C1, most oxidised first.",
+        "prompt": "Rank by oxidation level of C1, most oxidized first.",
         "brief": "Count bonds to O minus bonds to H on C1. DIBAL-H steps down once, LiAlH₄ twice.",
         "criterion": "oxidation_level",
         "direction": "descending",
@@ -7657,8 +7657,8 @@ export const U8_POOLS: UnitPools = {
         }
       },
       "trackEnds": {
-        "first": "Most oxidised",
-        "last": "Least oxidised"
+        "first": "Most oxidized",
+        "last": "Least oxidized"
       },
       "meanings": [
         {

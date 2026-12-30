@@ -196,7 +196,7 @@ describe("the class page", () => {
 
   it("a teacher sees real names, turns joining off, and makes a new code only after a yes", async () => {
     await page("teacher");
-    expect(names()).toEqual(["Dana Lee (you)", "Omar Farouk", "Bloom", "Marcus Hill", "Ben Ortiz", "Priya Raman", "Zoe Adler"]);
+    expect(names()).toEqual(["Dana Lee (you)", "Omar Farouk", "Bloom", "Marcus Hill", "Amara Cole", "Ben Ortiz", "Dev Shah", "Elena Rossi", "Grace Kim", "Hassan Ali", "Jonah Weiss", "Lucy Tran", "Mateo Cruz", "Nora Beck", "Priya Raman", "Zoe Adler"]);
     expect(button("Leave class")).toBeUndefined();
     act(() => host.querySelector<HTMLInputElement>("[role=switch]")!.click());
     await settle();

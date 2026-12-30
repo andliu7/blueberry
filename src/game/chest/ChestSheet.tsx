@@ -14,7 +14,7 @@ import { Press } from "../app/ui/Press";
 import { PresentArt } from "../shop/PresentArt";
 import { GpuWarmup } from "./GpuWarmup";
 import { warmGameAudio } from "./warmAudio";
-import { CHEST_COPY, dismissOffer, offerHeadline, openSaved, playChest } from "./chestFlow";
+import { CHEST_COPY, dismissOffer, giftReason, offerHeadline, openSaved, playChest } from "./chestFlow";
 import "../charge/charge.css";
 
 export default function ChestSheet({
@@ -38,10 +38,11 @@ export default function ChestSheet({
   const first = chests[0]!;
   const ids = chests.map((chest) => chest.id);
 
+  const save = () => dismissOffer(ids);
   const openNow = () => {
-    dismissOffer();
+    save();
     playChest({
-      detail: one ? `From your ${CHEST_COPY[first.source].title.toLowerCase()}` : `From ${chests.length} presents`,
+      detail: one ? giftReason(first) : `From ${chests.length} presents`,
       open: () => openSaved(progress, ids),
       sources: chests.map((chest) => chest.source),
     });
@@ -53,8 +54,8 @@ export default function ChestSheet({
       className="charge-sheet chest-offer"
       data-motion={reducedMotion ? "reduced" : "full"}
       aria-labelledby="chest-offer-title"
-      onClose={dismissOffer}
-      onClick={closeOnBackdrop(ref, dismissOffer)}
+      onClose={save}
+      onClick={closeOnBackdrop(ref, save)}
     >
       <div className="charge-panel">
         <span className="charge-grabber" aria-hidden />
@@ -62,11 +63,22 @@ export default function ChestSheet({
         <h2 id="chest-offer-title" className="charge-headline">
           {offerHeadline(chests)}
         </h2>
-        {one ? <p className="charge-line">{CHEST_COPY[first.source].why}</p> : null}
+        {one ? (
+          <p className="charge-line">{giftReason(first)}</p>
+        ) : (
+          // Several at once: each one says what earned it.
+          <ul className="chest-offer__why">
+            {chests.map((chest) => (
+              <li key={chest.id}>
+                <strong>{CHEST_COPY[chest.source].title}</strong> {giftReason(chest)}
+              </li>
+            ))}
+          </ul>
+        )}
         <Press block size="lg" onClick={openNow} data-chest-offer="open">
           Open now
         </Press>
-        <Press block variant="ghost" onClick={dismissOffer} data-chest-offer="save">
+        <Press block variant="ghost" onClick={save} data-chest-offer="save">
           Save for later
         </Press>
         <p className="charge-line">Saved presents wait in Me.</p>

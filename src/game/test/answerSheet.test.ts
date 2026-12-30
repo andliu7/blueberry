@@ -95,11 +95,11 @@ describe("every sentence the sheet can say", () => {
     expect(lint(sheet)).toEqual([]);
   });
 
-  it("puts the favoured route and the route's own reason first on a wrong branch, then the rule, then where to look", () => {
+  it("puts the favored route and the route's own reason first on a wrong branch, then the rule, then where to look", () => {
     const losing = sn1Fork.routes.find((route) => route.cause !== undefined);
     const winning = sn1Fork.routes.find((route) => route.cause === undefined);
     if (losing?.cause === undefined || winning === undefined) throw new Error("the SN1 fork lost a route");
-    const sheet = branchSheet({ kind: "not_favoured", route: losing, favoured: winning, cause: losing.cause });
+    const sheet = branchSheet({ kind: "not_favoured", route: losing, favored: winning, cause: losing.cause });
     expect(sheet.headline.length).toBeLessThanOrEqual(HEADLINE_MAX);
     expect(sheet.layers.map((layer) => layer.label)).toEqual(["Why not this route", "The rule", "Where to look"]);
     expect(sheet.layers[0]?.text.toLowerCase()).toContain(winning.label.toLowerCase());
@@ -191,14 +191,14 @@ describe("the sheet on the screen", () => {
   it("rises on a miss with one line, opens one layer per tap, and Got it puts Check back", () => {
     const { container, store } = mount(sn1Question, 0);
     // Bromine's lone pair sent to a methyl carbon. The canvas only ever draws
-    // legal arrow shapes, so a drop in the wrong place is a legal push toward a
-    // different change: the miss students actually meet.
+    // arrows the legality rules pass, but this one gives that carbon a fifth
+    // pair, so the sheet says that and not that it is legal (29 Dec critic).
     tap(store(), targetCentre({ kind: "atom", atomId: "br1" }));
     drag(store(), targetCentre({ kind: "lonePair", atomId: "br1" }), targetCentre({ kind: "atom", atomId: "c2" }));
     press(container, "Check");
 
-    expect(sheet(container)?.getAttribute("data-answer-sheet")).toBe("nearMiss");
-    expect(container.querySelector("[data-sheet-headline]")?.textContent).toBe("Legal, but a different change.");
+    expect(sheet(container)?.getAttribute("data-answer-sheet")).toBe("wrong");
+    expect(container.querySelector("[data-sheet-headline]")?.textContent).toBe("Carbon has no room for it.");
     expect(openedLayers(container)).toBe(0);
     expect(buttonLabelled(container, "Check")).toBeUndefined();
 
@@ -207,16 +207,11 @@ describe("the sheet on the screen", () => {
     /*
      * AND HERE IT DECLINES TO NAME IT, which is the honest answer on this
      * step. The drop lands on one of tert-butyl bromide's three methyls, and
-     * the three are equivalent, so no phrase points at one of them. The sheet
-     * gives the count rather than inventing "a CH3 carbon", and the count
-     * sentence is back precisely because nothing was named.
+     * the three are equivalent, so no phrase points at one of them, and the
+     * sheet does not invent "a CH3 carbon".
      */
-    expect(container.querySelector("[data-sheet-layers]")?.textContent).toContain("somewhere this step does not.");
     expect(container.querySelector("[data-sheet-layers]")?.textContent).not.toContain("The stray one is");
-    // The stray arrow is named back in the student's own terms, from the
-    // step's state: the canvas records the drop onto c2 as a forming bond,
-    // so the words name that gesture, bromine by name because it is unique.
-    expect(container.querySelector("[data-sheet-layers]")?.textContent).toContain("Every arrow you drew is legal on its own");
+    expect(container.querySelector("[data-sheet-layers]")?.textContent).toContain("Carbon can hold four pairs of electrons, counting its bonds. As drawn, it would have five.");
     press(container, "Where to look");
     expect(openedLayers(container)).toBe(2);
     expect(buttonLabelled(container, "Hide")).toBeDefined();

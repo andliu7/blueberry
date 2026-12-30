@@ -154,9 +154,11 @@ describe("the runners save a miss before the lesson ends", () => {
     act(() => root.render(createElement(BeatRunner, { node, onExit: () => {}, reducedMotion: true })));
     const mcqs = partsOrPool(node).flatMap((entry) => (entry.item.kind === "mcq" ? [entry.item.beat] : []));
     const onScreen = () => mcqs.some((beat) => host.textContent?.includes(beat.prompt) === true);
-    // A lesson opens on its start screen; a practice run may open straight on a question.
-    await settle(() => buttons("start").length > 0 || onScreen());
-    if (!onScreen()) await press("start");
+    // A lesson opens on its Concept page, with the Starter as an optional warm-up (owner, 28 Dec 2026); a practice run may open straight on a question.
+    const warm = () => buttons("warm up first").some((b) => !b.disabled);
+    await settle(() => warm() || buttons("start").length > 0 || onScreen());
+    if (warm()) await press("warm up first");
+    else if (!onScreen()) await press("start");
     // A lesson with parts may open on Learn cards first: page through them to the Starter.
     for (let i = 0; i < 8 && buttons("starter").some((b) => !b.disabled) === false && buttons("next").some((b) => !b.disabled); i += 1) await press("next");
     if (buttons("starter").some((b) => !b.disabled)) await press("starter");
@@ -193,7 +195,7 @@ describe("the runners save a miss before the lesson ends", () => {
     const ringSize = lessonMcqBeats(node).find((beat) => beat.id === "u13-hc-ringsize");
     expect(ringSize).toBeDefined();
     act(() => root.render(createElement(BeatRunner, { node, onExit: () => {}, reducedMotion: true })));
-    await press("start lesson");
+    await press("continue");
     // The meet question cannot fail ("First tries don't count"), so any pick then Continue.
     await settle(() => buttons("Ring B").length > 0);
     await press("Ring B");

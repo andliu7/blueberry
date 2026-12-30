@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Blueberry } from "@/components/ui/blueberry";
+import { BlueberryBush } from "@/components/ui/blueberry-bush";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import { FIRST_LESSON_URL, HERO, HOME_HEADLINE_FLIPS } from "@/data/site";
 
@@ -36,12 +37,16 @@ const HomeHeroBoard = lazy(() => import("@/components/HomeHeroBoard"));
  * the portfolio's hero is readable by about 300 ms; ours waited 1.6 s for its blocks).
  */
 export function HomeHero({ entered }: { entered: boolean }) {
+  // True while the board is playing its reaction. The headline waits, so two things never move at once.
+  const [boardPlaying, setBoardPlaying] = useState(false);
+  // Which headline is up. On the "Weed-out class?" line Bloom flips over and is a blueberry bush.
+  const [line, setLine] = useState(0);
   return (
     <section className="home-hero" data-in={entered ? "" : undefined} aria-labelledby="home-title">
       {/* aria-label: the heading's name is line 1 alone, whatever line is showing, so a screen
           reader never hears the invisible size-holding copies (critic, S2 round 3). */}
       <h1 id="home-title" className="home-hero__title" aria-label={HOME_HEADLINE_FLIPS[0]}>
-        <FlipHeadline lines={HOME_HEADLINE_FLIPS} />
+        <FlipHeadline lines={HOME_HEADLINE_FLIPS} hold={boardPlaying} onLine={setLine} />
       </h1>
 
       <div className="home-hero__rest">
@@ -72,9 +77,9 @@ export function HomeHero({ entered }: { entered: boolean }) {
 
       <div className="home-hero__stage">
         <Suspense fallback={null}>
-          <HomeHeroBoard />
+          <HomeHeroBoard onPlaying={setBoardPlaying} />
         </Suspense>
-        <Bloom />
+        <Bloom bush={line === 1} />
       </div>
     </section>
   );
@@ -83,6 +88,8 @@ export function HomeHero({ entered }: { entered: boolean }) {
 /** How long each headline line stays before it flips to the next, and how long the roll out takes. */
 const FLIP_EVERY_MS = 4500;
 const FLIP_OUT_MS = 380;
+/** The pause between the board going still and a flip that was waiting for it. */
+const FLIP_SOON_MS = 400;
 
 /**
  * The headline flips between the owner's lines (andliu.dev's FlipHeading, owner 15 Oct): the
@@ -90,11 +97,17 @@ const FLIP_OUT_MS = 380;
  * early. Every line is also laid out invisibly in the same grid cell, so the box is always as
  * tall as the longest line and nothing under it jumps. Screen readers hear the first line only.
  * Reduced motion: the lines still change, instantly, with no roll.
+ * `hold` keeps the line on screen while the board plays; it flips soon after, if its time was up.
  */
-function FlipHeadline({ lines }: { lines: readonly string[] }) {
+function FlipHeadline({ lines, hold, onLine }: { lines: readonly string[]; hold: boolean; onLine: (index: number) => void }) {
   const reduced = useReducedMotionPref();
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = performance.now();
+    onLine(index);
+  }, [index, onLine]);
 
   // One timer per line shown. `flip` reads the latest index through the setter, so the
   // effect does not need to restart when it changes.
@@ -108,11 +121,12 @@ function FlipHeadline({ lines }: { lines: readonly string[] }) {
     }, FLIP_OUT_MS);
   };
   useEffect(() => {
-    if (lines.length < 2) return;
-    const id = window.setTimeout(flip, FLIP_EVERY_MS);
+    if (lines.length < 2 || hold) return;
+    const left = FLIP_EVERY_MS - (performance.now() - shownAt.current);
+    const id = window.setTimeout(flip, Math.max(FLIP_SOON_MS, left));
     return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart only when a new line shows
-  }, [index, reduced]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart only when a new line shows or the board starts or stops
+  }, [index, reduced, hold]);
 
   return (
     <span className="home-flip" onClick={flip} data-out={leaving ? "" : undefined}>
@@ -172,10 +186,11 @@ function SplitLetters({ text }: { text: string }) {
  * in awe"). Curious is the one mood that tracks the cursor across the whole window, and its
  * eyes widen and its jaw drops the further away you point (blueberry-bot-3d.tsx, the gawk).
  */
-function Bloom() {
+function Bloom({ bush }: { bush: boolean }) {
   return (
-    <div className="home-bloom">
+    <div className="home-bloom" data-bush={bush ? "" : undefined}>
       <span className="home-bloom__bob">
+        <span className="home-bloom__side">
         <Blueberry
           mood="curious"
           trackWindow
@@ -183,6 +198,8 @@ function Bloom() {
           className="h-full w-full"
           label="Bloom, the Blueberry mascot. Drag to spin him, press to poke."
         />
+        </span>
+        <BlueberryBush className="home-bloom__side home-bloom__side--bush" />
       </span>
     </div>
   );

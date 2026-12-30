@@ -11,7 +11,7 @@ import type { UnitGuide } from "./types";
 
 export const U15_GUIDE: UnitGuide = {
   unitId: "u15",
-  intro: "This unit will cover planning a synthesis of several steps, then fats, oils, terpenes and steroids. Its lessons are still being written, so there is nothing to study or practise here yet.",
+  intro: "This unit will cover planning a synthesis of several steps, then fats, oils, terpenes and steroids. Its lessons are still being written, so there is nothing to study or practice here yet.",
   stages: [],
   examples: {},
   placeholder: true,

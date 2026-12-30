@@ -2,6 +2,19 @@
 
 Written 25 Dec 2026, before the code. Asked for by Andrew ("build this out as a study scheduler"). Brief: `reports/dec25/scheduler/BRIEF.md`. The video's narration was not available; features were read from its frames.
 
+## Changed 29 Dec 2026: a plan for you
+
+Approved plan, Parts 2 and 3. Where this disagrees with the sections below, this wins.
+
+- **Units, then a number of days.** An exam date is optional. With no exam the plan stores `noExam: true` and `exam.date` is the day after the last study day (`endAfter`), so days off never cost a study day. Start, days off and the daily limit sit under "More choices".
+- **Today card** above the calendar: the day's set work, its total time, one Start button.
+- **Extras** (`lib/studyPlan/extras.ts`): up to two a day from Reaction of the Day, a gold redraw, a side quest and flashcards. One with nothing to do in it is not offered. Each pays 3 coins and both earn a 5 coin present. Finishing counts, being right never does. Picks live in `blueberry.planExtras.v1` for one day; payment is the `plan_extra` journal event, which the economy counts once a day per extra. They are paid as the student leaves the page, and when the Schedule page opens.
+- **Missed work** spreads over the days left by itself (`catchUp`), in order. What the student put on a day by hand stays there (`pinned`). With no day left nothing moves, and Rebalance asks for more days, on or after an exam too. Once today is finished, new work starts tomorrow.
+- **No empty days.** `spread` leaves no day blank while there is at least one item for each. Asked for more days than there are things to do, the plan ends sooner and the dialog says so. Before an exam the spare days stay free, and the dialog counts them.
+- **Lesson minutes** use the student's own pace after three finished lessons (`measured.ts`: active seconds, on this device only). The journal's start-to-clear times are no longer used, because they counted time away. A plan already made follows the pace too: `settle` in `work.ts` ticks finished work, redoes the times of the lessons left, then spreads missed work. Schedule and the Path both save what it returns. Nothing moves days because a time changed; Rebalance does that.
+- **A planned lesson opens and costs what it does on the Path.** Both build its door with `gateNodeFor` (`game/charge/gateNode.ts`): always the lesson page, never the bare arrow trainer. The plan goes in through `enterLesson`, so the price shows on Continue, and too little energy opens the same energy sheet. Unit exams, cards and practice stay plain links, as they are elsewhere.
+- **The Path** reads today's lessons from `useTodaysLessons` (`today.ts`).
+
 ## What it is
 
 A study plan is a dated list of real Blueberry work that ends at one exam. It is a layer on the Schedule page's calendar, which can be shown or hidden. Course dates, office hours and booking do not change.
@@ -15,7 +28,6 @@ One localStorage key, `blueberry.studyPlan.v1`, holding one plan:
 | `start`, `exam { date, title }`, `unitIds` | What the plan is for. Dates are local `YYYY-MM-DD` strings |
 | `daysOff { weekdays, dates, except }` | Weekdays off, single days off, and single days kept although their weekday is off |
 | `dailyLimit` | The most minutes the student wants in a day. The verdict is judged against it |
-| `minutesFrom` | `rule` or `yours`: where lesson minutes came from |
 | `shown`, `hideDone` | Display choices |
 | `items[]` | `id, kind, title, minutes, date, doneAt, doneBy, why, note, color, ref` |
 
@@ -37,12 +49,12 @@ By hand (drag, or the date in the card) an item can go on any day from today to 
 
 ## Minutes
 
-The game records no time spent. Every figure on screen says "about".
+Every figure on screen says "about".
 
 | Work | Minutes | Source |
 |---|---|---|
-| Lesson | Median of the student's own runs (start to clear, under 30 min), once there are 3 | The journal |
-| Lesson, before that | 5 | `QUEST_MINUTES_PER_ACTIVITY` in `packages/economy`, the figure daily quests use |
+| Lesson | 2 min plus 40 s a question, times the student's own pace once 3 lessons are timed | `lessonTimes.ts`, `measured.ts` |
+| Lesson with no question count | 5 | `QUEST_MINUTES_PER_ACTIVITY` in `packages/economy`, the figure daily quests use |
 | Flashcards | 5 | The same rule, which counts a card run as one activity |
 | Practice, unit exam | Questions x 25 seconds, rounded up to 5 min | The 25 seconds is the guess in `lesson-shape-and-takeaways.md`; nobody has measured it |
 

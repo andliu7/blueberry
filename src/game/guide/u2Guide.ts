@@ -40,6 +40,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Why is trichloroacetic acid the strongest of the chlorinated acetic acids? At the same distance, every extra electronegative atom adds its own pull, and it has three Cl.",
+            draw: "three",
             mark: "adds its own pull",
             source: "u2t-ind-count",
             quote: "At the same distance, each extra electronegative atom adds to the pull.",
@@ -109,13 +110,13 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Thinking a far-off Cl helps as much as a near one.",
-        fix: "Count the bonds. The pull fades with every one it crosses.",
+        fix: "Count the bonds between them. Each one takes away some of the pull.",
         source: "u2t-ind-distance",
         quote: "Induction fades with each bond it passes through.",
       },
       {
         mistake: "Reading the pKa gap the wrong way round.",
-        fix: "A higher pKa is the weaker acid. The equilibrium rests there because the weaker acid holds its proton more tightly.",
+        fix: "Find the acid with the higher pKa. Point the longer arrow at it.",
         source: "u2t-keq-meet-weaker",
         quote: "A higher pKa means a weaker acid",
       },
@@ -155,10 +156,11 @@ const STAGES: readonly GuideStage[] = [
             quote: "Acidity follows the conjugate base.",
           },
           {
-            text: "Equal bond lengths are the sign of true delocalisation. Benzene's p orbitals overlap all the way round, so its bonds even out. Tub-shaped cyclooctatetraene keeps alternating short and long ones.",
+            text: "Equal bond lengths are the sign of true delocalization. Benzene's p orbitals overlap all the way round, so its bonds even out. Tub-shaped cyclooctatetraene keeps alternating short and long ones.",
+            draw: "tub",
             mark: "its bonds even out",
             source: "u2t-res-lengths-cot",
-            quote: "Equal bond lengths are the sign of true delocalisation.",
+            quote: "Equal bond lengths are the sign of true delocalization.",
           },
         ],
         example: { source: "u2t-res-meet-lengths", quote: "all six benzene C-C bonds are equal" },
@@ -179,6 +181,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Flat, with 4n π electrons? That ring is antiaromatic, and it ends up worse off than an open chain.",
+            draw: "anti",
             source: "u2-huckel-cbd",
             quote: "A flat ring with 4n pi electrons is antiaromatic.",
           },
@@ -207,11 +210,12 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Tropylium can be aromatic with one carbon's p orbital empty. That orbital counts 0 electrons, but it is still a p orbital, so the loop stays unbroken.",
+            draw: "tropylium",
             source: "u2-chg-meet-cation",
             quote: "An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken.",
           },
           {
-            text: "Judge acidity by the conjugate base. The more stable the base, the stronger the acid. Of the three, only cyclopentadiene gives an aromatic anion, so it is the most acidic.",
+            text: "Judge acidity by the conjugate base. The more stable the base, the stronger the acid. Cyclopentadiene gives an aromatic anion, which makes it unusually acidic for a hydrocarbon.",
             mark: "the stronger the acid",
             source: "u2-chg-acid-pick",
             quote: "Judge an acid by its conjugate base. The more stable the base, the stronger the acid.",
@@ -230,17 +234,19 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Every carbon of an annulene sits in one C=C, so its π count is its ring size. [18]Annulene has 18, which gives n = 4.",
+            draw: "eighteen",
             mark: "its ring size",
             source: "u2-ann-meet-size",
             quote: "An annulene alternates C=C all the way round, so its pi count is its ring size. [18]Annulene has 18, which gives n = 4.",
           },
           {
-            text: "Antiaromatic takes two things at once, a 4n count and a flat ring. Only cyclobutadiene in that set has both, which leaves it the one antiaromatic ring.",
+            text: "Antiaromatic takes two things at once, a 4n count and a flat ring. Cyclobutadiene has both. Cyclooctatetraene has the count but bends, so it escapes.",
             source: "u2-ann-pick-anti",
             quote: "Antiaromatic needs a 4n count and a flat ring.",
           },
           {
             text: "[10]Annulene has the right count, yet it is nonaromatic. Because its inner H atoms clash, the ring cannot lie flat.",
+            draw: "ten",
             source: "u2-ann-10",
             quote: "[10]Annulene has the right count but cannot lie flat because of its inner H atoms, so it is nonaromatic.",
           },
@@ -275,12 +281,14 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Ask whether the N already has a ring double bond. If it does, its lone pair stays out of the π count. If it does not, the pair goes in.",
+            draw: "imidazole",
             mark: "already has a ring double bond",
             source: "u2-het-meet-contrast",
             quote: "Ask one thing of the N, whether it already has a ring double bond. In pyridine it does, so it gives 1 and the pair sits out. In pyrrole it does not, so the pair goes in.",
           },
           {
             text: "Furan's O has two lone pairs but puts only one into the ring. That one is enough for 6 π electrons. The other points out, in the plane.",
+            draw: "furan",
             source: "u2-het-furan-pairs",
             quote: "Only one of oxygen's pairs joins the ring, so furan has 6 pi electrons. The other pair points out, in the plane.",
           },
@@ -308,13 +316,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Calling cyclooctatetraene antiaromatic.",
-        fix: "Flat, it would be antiaromatic. It folds into a tub instead and ends up nonaromatic.",
+        fix: "The 4n rule needs a flat ring, and this one folds into a tub.",
         source: "u2-ann-cot-why",
         quote: "It escapes by folding into a tub, which makes it nonaromatic.",
       },
       {
         mistake: "Treating a cation's empty p orbital as a gap in the loop.",
-        fix: "It counts 0 electrons, but it is still a p orbital, so the loop stays unbroken.",
+        fix: "Empty is not missing. Count it as 0 and keep going round.",
         source: "u2-chg-meet-cation",
         quote: "An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken.",
       },
@@ -332,7 +340,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Counting both of furan's oxygen pairs.",
-        fix: "Only one of them joins the ring. With that pair in, furan has 6 π electrons.",
+        fix: "Count one, which gives 6. The other lies in the plane of the ring.",
         source: "u2-het-furan-pairs",
         quote: "Only one of oxygen's pairs joins the ring, so furan has 6 pi electrons.",
       },
@@ -369,6 +377,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Phenoxide's charge lands on the ortho and para carbons. A group sitting on one of those carbons can share it by resonance.",
+            draw: "forms",
             source: "u2-phen-meet-reach",
             quote: "Phenoxide's charge lands on the ortho and para carbons.",
           },
@@ -379,6 +388,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge.",
+            draw: "donor",
             source: "u2-phen-cresol",
             quote: "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge.",
           },
@@ -441,6 +451,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Toluene reacts faster than benzene, and nitrobenzene slower. The CH₃ on toluene donates electrons and activates the ring, while NO₂ is an acceptor that deactivates it.",
+            draw: "rate",
             mark: "faster",
             source: "u2-nom-rate",
             quote: "Donors activate the ring, so it reacts faster than benzene.",
@@ -453,6 +464,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Phenyl is the ring as a branch, C₆H₅. Benzyl is the ring plus one CH₂.",
+            draw: "branches",
             mark: "Benzyl",
             source: "u2-nom-benzyl",
             quote: "Phenyl is the ring itself as a branch, C₆H₅. Benzyl is the ring plus one CH₂, C₆H₅CH₂.",
@@ -465,6 +477,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Phenol is benzene with OH, aniline with NH₂, anisole with OCH₃.",
+            draw: "names",
             source: "u2-nom-phenol",
             quote: "Phenol is benzene with OH, aniline with NH₂, anisole with OCH₃.",
           },
@@ -503,7 +516,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Calling a halogen a meta director because it deactivates.",
-        fix: "A halogen's pull slows the ring, but its lone pair still sends the electrophile ortho and para.",
+        fix: "Judge speed and position apart. A halogen is slow, and still ortho/para.",
         source: "u2-nom-eas-halogen",
         quote: "Halogens are the exception.",
       },
@@ -521,7 +534,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Using o, m or p on a ring with three groups.",
-        fix: "Three groups is one too many for o, m or p. Number the ring instead.",
+        fix: "Drop the letters and number the ring.",
         source: "u2-nom-why-numbers",
         quote: "An o, m or p name compares exactly two groups.",
       },

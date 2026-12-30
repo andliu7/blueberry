@@ -229,7 +229,7 @@ export const ACID_BASE: readonly AcidBaseTopic[] = [
   {
     key: "nm-ab-ammonium",
     title: "H⁺ is not ammonium",
-    text: "H⁺ is a bare proton, the thing an acid hands over. In water it is really H₃O⁺ (pKa {pka:hydronium}). Ammonium, NH₄⁺, is ammonia that has already taken a proton, so it is an acid itself (pKa about {pka:ammonium}) and can hand the proton back. Same charge, different jobs.",
+    text: "H⁺ is a bare proton, the thing an acid hands over. In water it is really H₃O⁺ (pKa {pka:hydronium} in your table; the lessons use −1.7, as many books do). Ammonium, NH₄⁺, is ammonia that has already taken a proton, so it is an acid itself (pKa about {pka:ammonium}) and can hand the proton back. Same charge, different jobs.",
     ask: "Is H+ the same thing as ammonium, NH4+?",
   },
   {
@@ -253,8 +253,8 @@ export const ACID_BASE: readonly AcidBaseTopic[] = [
   {
     key: "nm-ab-phenoxide",
     title: "Phenol versus an alcohol",
-    text: "Phenol (pKa about {pka:phenol}) is a far stronger acid than an alcohol (about {pka:alcohol}), about 10^{diff:alcohol-phenol} times. Both lose an O-H proton, so the atom is the same. The difference is resonance: the phenoxide charge is not stuck on the oxygen, it delocalizes into the ring, onto the ortho and para carbons. An alkoxide has nowhere to send its charge. Hydroxide's partner water sits at {pka:water}, so hydroxide can take the phenol proton and make phenoxide, while an alcohol, at water's level, stays almost entirely as the alcohol.",
-    ask: "Why can hydroxide deprotonate phenol but hardly touch ethanol?",
+    text: "Phenol (pKa about {pka:phenol}) is a far stronger acid than an alcohol (about {pka:alcohol}), about 10^{diff:alcohol-phenol} times. Both lose an O-H proton, so the atom is the same. The difference is resonance: the phenoxide charge is not stuck on the oxygen, it delocalizes into the ring, onto the ortho and para carbons. An alkoxide has nowhere to send its charge. Hydroxide's partner water sits at {pka:water}, so hydroxide can take the phenol proton and make phenoxide. An alcohol sits at water's level, so hydroxide turns only part of it into alkoxide.",
+    ask: "Why does hydroxide deprotonate phenol fully but ethanol only in part?",
   },
 ];
 

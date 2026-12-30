@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, CalendarDays, Check, GraduationCap, X } from "lucide-react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { TOPICS, REACTIONS as COURSE_REACTIONS } from "@/data/topics";
 import { TRAINER_URL } from "@/data/site";
 import { readGoals, writeGoals, daysUntil } from "@/lib/goals";
@@ -418,6 +419,7 @@ function MiniLesson({
           className="mt-6"
         >
           <Ask>{q.prompt}</Ask>
+          {picked === q.answer && <AnswerCheck />}
 
           <div className="mt-6 grid gap-2.5">
             {q.options.map((option, i) => {

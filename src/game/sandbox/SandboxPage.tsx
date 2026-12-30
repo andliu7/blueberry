@@ -23,6 +23,7 @@
  * sees the fixed row alone.
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { useAuth } from "@/lib/AuthContext";
 
 import { progress } from "../app/progress";
@@ -67,6 +68,7 @@ import { clampZoom, SandboxModel3D, type Badge, type Mark, type Turn } from "./S
 import { matchInchi, matchName, matchSmiles, SmilesError, type SmilesMatch } from "./smilesMatch";
 import { isStereocenter, neighbours, priorities, splitSphere, sphereSteps, stereoMolecule, stereoMolecules, verdict, type Handedness, type StereoMolecule } from "./stereo";
 import "../beats/draw/draw.css";
+import { useSuggestions } from "./useSuggestions";
 import "./sandbox.css";
 
 const DrawEditor = lazy(() => import("../beats/draw/DrawEditor"));
@@ -168,23 +170,23 @@ export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode
       {mode === "scan" && !scanOpen ? (
         <p className="sbx-note" role="status">Scan is coming soon.</p>
       ) : mode === "scan" ? (
-        <Suspense fallback={<p className="sbx-note" role="status">Loading the scanner</p>}>
+        <Suspense fallback={<p className="bb-loading sbx-note" role="status">Loading the scanner</p>}>
           <ScanMode />
         </Suspense>
       ) : mode === "web" ? (
-        <Suspense fallback={<p className="sbx-note" role="status">Loading the reaction web</p>}>
+        <Suspense fallback={<p className="bb-loading sbx-note" role="status">Loading the reaction web</p>}>
           <ReactionWeb id={id} />
         </Suspense>
       ) : mode === "sketch" ? (
-        <Suspense fallback={<p className="sbx-note" role="status">Loading the drawing pad</p>}>
+        <Suspense fallback={<p className="bb-loading sbx-note" role="status">Loading the drawing pad</p>}>
           <SketchMode />
         </Suspense>
       ) : mode === "mechanism" ? (
-        <Suspense fallback={<p className="sbx-note" role="status">Loading the mechanisms</p>}>
+        <Suspense fallback={<p className="bb-loading sbx-note" role="status">Loading the mechanisms</p>}>
           <MechanismMode id={id} reducedMotion={reducedMotion} />
         </Suspense>
       ) : mode === "react" ? (
-        <Suspense fallback={<p className="sbx-note" role="status">Loading reactions</p>}>
+        <Suspense fallback={<p className="bb-loading sbx-note" role="status">Loading reactions</p>}>
           <ReactionMode id={id} reducedMotion={reducedMotion} />
         </Suspense>
       ) : lesson === "loading" ? (
@@ -223,6 +225,8 @@ function MoleculeMode({ mol, mirror, reducedMotion }: { readonly mol: StereoMole
   const [center, setCenter] = useState<number | null>(null);
   const [picks, setPicks] = useState<readonly number[]>([]);
   const [rankResult, setRankResult] = useState<PriorityResult | null>(null);
+  /** The order was shown, not worked out, so it earns no check. */
+  const [rankShown, setRankShown] = useState(false);
   const [rankMsg, setRankMsg] = useState<string | null>(null);
   const [rs, setRs] = useState<Handedness | null>(null);
 
@@ -455,14 +459,20 @@ function MoleculeMode({ mol, mirror, reducedMotion }: { readonly mol: StereoMole
               center={center}
               picks={picks}
               result={rankResult}
+              shown={rankShown}
               msg={rankMsg}
               rs={rs}
               answer={center === null ? null : answerHand(mol, edits, center)}
-              onCheck={() => center !== null && setRankResult(gradePriorities(mol, center, picks))}
+              onCheck={() => {
+                if (center === null) return;
+                setRankShown(false);
+                setRankResult(gradePriorities(mol, center, picks));
+              }}
               onShowAnswer={() => {
                 if (center === null) return;
                 const truth = priorities(mol, center);
                 setPicks(truth);
+                setRankShown(true);
                 setRankResult(gradePriorities(mol, center, truth));
               }}
               onUndo={() => {
@@ -507,6 +517,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
+  const list = useSuggestions<HTMLElement>();
   const labels = useMemo(() => chipLabels(stereoMolecules()), []);
   // What the student has met, read from the two stores that already record it:
   // the progress journal (app/progress.ts) and the card deck (cards/store.ts).
@@ -528,6 +539,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
 
   const submit = () => {
     setError(null);
+    list.hide();
     const byName = matchName(text);
     if (byName !== null) {
       openMolecule(byName);
@@ -537,7 +549,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
     try {
       const m = matchSmiles(text);
       if (m === null) {
-        setError("I can't work that one out yet. I only know the molecules below for now.");
+        setError("I can't work that one out yet. I only know the molecules in the list for now.");
         return;
       }
       setText("");
@@ -548,7 +560,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
   };
 
   return (
-    <section className="sbx-card sbx-bar" aria-label="Pick a molecule">
+    <section ref={list.box} className="sbx-card sbx-bar" aria-label="Pick a molecule">
       <form
         className="sbx-bar__row"
         onSubmit={(e) => {
@@ -564,6 +576,12 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
               setText(e.target.value);
               setError(null);
             }}
+            onFocus={list.show}
+            onClick={list.show}
+            aria-expanded={list.open}
+            aria-controls="sbx-suggestions"
+            role="combobox"
+            aria-autocomplete="none"
             placeholder="Type a name or SMILES"
             autoComplete="off"
             autoCapitalize="off"
@@ -582,7 +600,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
           {error}
         </p>
       )}
-      <div className="sbx-chips" role="list" aria-label="Molecules">
+      <div id="sbx-suggestions" className="sbx-chips sbx-suggest" role="list" aria-label="Molecules" hidden={!list.open}>
         {lessonChips.length > 0 && (
           <>
             <span className="sbx-chips__label" aria-hidden>
@@ -598,6 +616,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
                 aria-label={`${chip.label}, from your lessons`}
                 onClick={() => {
                   onNote(null);
+                  list.hide();
                   openMolecule(chip.id);
                 }}
               >
@@ -616,6 +635,7 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
             aria-current={m.id === current.id ? "true" : undefined}
             onClick={() => {
               onNote(null);
+              list.hide();
               openMolecule(m.id);
             }}
           >
@@ -663,7 +683,7 @@ function DrawSheet({ onClose, onMatch }: { readonly onClose: () => void; readonl
           </button>
         </div>
         <div className="draw-beat__canvas sbx-sheet__board">
-          <Suspense fallback={<p className="draw-beat__wait" role="status">Loading the drawing board</p>}>
+          <Suspense fallback={<p className="bb-loading draw-beat__wait" role="status">Loading the drawing board</p>}>
             <DrawEditor
               stereo
               onReady={(r) => {
@@ -709,6 +729,7 @@ function LookPanel({ mol, picked, said, onSay }: { readonly mol: StereoMolecule;
       </div>
       {said !== null && said.atom === picked && (
         <p className={`sbx-verdict ${said.yes === truth ? "is-right" : "is-wrong"}`}>
+          {said.yes === truth ? <AnswerCheck /> : null}
           <strong>{said.yes === truth ? "Right." : "Not quite."}</strong> {reasonFor(mol, picked)}
         </p>
       )}
@@ -735,6 +756,7 @@ function MarkPanel({
 }) {
   return (
     <div className="sbx-panel">
+      {result?.allRight === true ? <AnswerCheck /> : null}
       <p className="sbx-panel__lead">{result === null ? `Tap every stereocenter. Marked: ${count}.` : result.allRight ? (count === 0 ? "Right. This one has no stereocenters." : `Right. All ${count} found.`) : "Not all right yet."}</p>
       {result !== null && !result.allRight && (
         <ul className="sbx-panel__list">
@@ -768,6 +790,7 @@ function RankPanel({
   center,
   picks,
   result,
+  shown,
   msg,
   rs,
   answer,
@@ -781,6 +804,7 @@ function RankPanel({
   readonly center: number | null;
   readonly picks: readonly number[];
   readonly result: PriorityResult | null;
+  readonly shown: boolean;
   readonly msg: string | null;
   readonly rs: Handedness | null;
   readonly answer: Handedness | null;
@@ -803,7 +827,8 @@ function RankPanel({
     return (
       <div className="sbx-panel">
         <p className="sbx-verdict is-right">
-          <strong>Right.</strong> Now point group 4 away and read 1, 2, 3.
+          {shown ? null : <AnswerCheck />}
+          <strong>{shown ? "Here is the order." : "Right."}</strong> Now point group 4 away and read 1, 2, 3.
         </p>
         <div className="sbx-panel__row">
           <button type="button" className={pressClassName({ variant: "secondary", size: "sm" })} onClick={onTurnBack}>
@@ -818,6 +843,7 @@ function RankPanel({
         </div>
         {rs !== null && answer !== null && (
           <p className={`sbx-verdict ${rs === answer ? "is-right" : "is-wrong"}`}>
+            {rs === answer ? <AnswerCheck /> : null}
             {rs === answer
               ? `Right, ${answer}. With 4 at the back, 1 to 2 to 3 turns ${answer === "R" ? "clockwise" : "anticlockwise"}.`
               : `Not quite. With 4 at the back, 1 to 2 to 3 turns ${answer === "R" ? "clockwise" : "anticlockwise"}, so it is ${answer}.`}

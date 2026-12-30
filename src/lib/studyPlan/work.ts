@@ -6,8 +6,10 @@
  * bank, the decks and the syllabus.
  */
 import { QUEST_MINUTES_PER_ACTIVITY, type EconomyEvent } from "@blueberry/economy";
-import { pathwayNode, PATHWAY_UNITS, unitName, unitNumber, type PathwayNode, type PathwayUnit } from "@/game/demo/pathwayMap";
-import { hrefForDrill, hrefForLesson, hrefForTab } from "@/game/app/routes";
+import { pathwayNode, pathwayNodeForPlayable, PATHWAY_UNITS, unitName, unitNumber, type PathwayNode, type PathwayUnit } from "@/game/demo/pathwayMap";
+import { hrefForDrill, hrefForLesson } from "@/game/app/routes";
+import type { ChargeGateNode } from "@/game/charge/chargeGateModel";
+import { gateNodeFor } from "@/game/charge/gateNode";
 import { drillUnits } from "@/game/cards/drill/units";
 import { sectionDeckHref, sectionDeckId } from "@/game/cards/sections/sectionRoute";
 import { sectionDecksFor, sectionDeckSize } from "@/game/cards/sections/sectionDecks";
@@ -16,41 +18,39 @@ import type { BankedMistake } from "@/game/mistakes/mistakeBank";
 import { branchSection, coveredSideQuests, sectionKey, type SyllabusPlan } from "@/game/syllabus/syllabusPlan";
 import { TEST_OUT_UNITS, UNIT_EXAM_SIZE, unitExamId, unitSections } from "@/game/tabs/pathway/testOuts";
 import { cardsMinutes, lessonMinutes } from "./lessonTimes";
-import type { StudyItem, StudyWork } from "./plan";
+import { paceFrom, type LessonTimes, type Sitting } from "./measured";
+import { behind, catchUp, tickFinished, type StudyItem, type StudyPlan, type StudyWork } from "./plan";
 
 /* -------------------------------------------------------------- minutes */
 
 /**
- * The journal records no time spent, so these are estimates and every figure
- * on screen says "about". Five minutes an activity is the daily quests' own
+ * These are estimates and every figure on screen says "about". A lesson's is
+ * scaled by the student's own measured pace. Five minutes an activity is the daily quests' own
  * rule (packages/economy). Twenty-five seconds a question is the guess in
  * documentation/designs/lesson-shape-and-takeaways.md; nobody has measured it.
  */
 export const SECONDS_PER_QUESTION = 25;
 const questionMinutes = (questions: number) => Math.max(5, Math.ceil((questions * SECONDS_PER_QUESTION) / 60 / 5) * 5);
 
-/** Runs the student's own usual time needs before it replaces the rule. */
-export const RUNS_NEEDED = 3;
-/** A longer run was left open, the same 30 minutes the admin activity page uses. */
-const LONGEST_RUN_MS = 30 * 60_000;
-
-/** The middle of the student's own lesson times, in whole minutes, or null with too few to say. */
-export function ownLessonMinutes(journal: readonly EconomyEvent[]): number | null {
-  const started = new Map<string, number>();
-  const runs: number[] = [];
-  for (const event of journal) {
-    if (event.kind === "node_started") started.set(event.nodeId, Date.parse(event.at));
-    if (event.kind !== "node_cleared") continue;
-    const from = started.get(event.nodeId);
-    started.delete(event.nodeId);
-    if (from === undefined) continue;
-    const ms = Date.parse(event.at) - from;
-    if (ms > 0 && ms <= LONGEST_RUN_MS) runs.push(ms);
+/** The times saved for each lesson, under its map node. A lesson page may have timed itself under its page id instead. */
+function timesByNode(times: LessonTimes): LessonTimes {
+  const out: Record<string, readonly Sitting[]> = {};
+  for (const [id, sittings] of Object.entries(times)) {
+    const node = pathwayNode(id)?.id ?? pathwayNodeForPlayable("beat", id)?.id ?? id;
+    out[node] = [...(out[node] ?? []), ...sittings];
   }
-  if (runs.length < RUNS_NEEDED) return null;
-  runs.sort((a, b) => a - b);
-  const middle = (runs[Math.floor((runs.length - 1) / 2)]! + runs[Math.ceil((runs.length - 1) / 2)]!) / 2;
-  return Math.max(1, Math.round(middle / 60_000));
+  return out;
+}
+
+/** The student's measured pace (measured.ts), or null until three timed lessons are finished. */
+export function ownPace(journal: readonly EconomyEvent[], times: LessonTimes): number | null {
+  const first = new Map<string, number>();
+  for (const event of journal) {
+    if (event.kind !== "node_cleared") continue;
+    const at = Date.parse(event.at);
+    if (at < (first.get(event.nodeId) ?? Infinity)) first.set(event.nodeId, at);
+  }
+  return paceFrom(timesByNode(times), (id) => first.get(id) ?? null);
 }
 
 /* ------------------------------------------------ what the game has seen */
@@ -61,10 +61,11 @@ export interface GameFacts {
   readonly passedTests: ReadonlySet<string>;
   readonly mistakes: readonly BankedMistake[];
   readonly decks: DeckSnapshot;
-  readonly lessonMinutes: number | null;
+  /** The student's own pace against our estimates, or null when there is too little to say. */
+  readonly pace: number | null;
 }
 
-export function gameFacts(journal: readonly EconomyEvent[], mistakes: readonly BankedMistake[], decks: DeckSnapshot): GameFacts {
+export function gameFacts(journal: readonly EconomyEvent[], mistakes: readonly BankedMistake[], decks: DeckSnapshot, times: LessonTimes = {}): GameFacts {
   const clearedAt = new Map<string, string>();
   const passedTests = new Set<string>();
   const clear = (id: string, at: string) => {
@@ -77,7 +78,7 @@ export function gameFacts(journal: readonly EconomyEvent[], mistakes: readonly B
       for (const id of event.nodeIds) clear(id, event.at);
     }
   }
-  return { clearedAt, passedTests, mistakes: mistakes.filter((m) => m.fixedAt === null), decks, lessonMinutes: ownLessonMinutes(journal) };
+  return { clearedAt, passedTests, mistakes: mistakes.filter((m) => m.fixedAt === null), decks, pace: ownPace(journal, times) };
 }
 
 /** Every card in the deck has been rated at least once. */
@@ -98,6 +99,33 @@ export function isFinished(item: StudyItem, facts: GameFacts, planMadeAt: string
   if (item.kind === "exam") return facts.passedTests.has(unitExamId(ref.unit));
   if (item.kind === "cards" && ref.deck !== undefined) return deckRated(facts.decks, sectionDeckId(ref.unit, ref.deck));
   return false;
+}
+
+/* ------------------------------------------------------ keeping it current */
+
+/** Unfinished lessons at today's estimate, so a pace learned after the plan was made reaches it. The same object when no time changed. */
+export function repace(plan: StudyPlan, pace: number | null): StudyPlan {
+  let changed = false;
+  const items = plan.items.map((item) => {
+    if (item.kind !== "lesson" || item.doneAt !== null || item.ref?.node === undefined) return item;
+    const minutes = lessonMinutes(item.ref.node, pace) ?? item.minutes;
+    if (minutes === item.minutes) return item;
+    changed = true;
+    return { ...item, minutes };
+  });
+  return changed ? { ...plan, items } : plan;
+}
+
+/**
+ * The saved plan as it stands now: finished work ticked, the lessons left
+ * timed at the student's pace, then missed work on new days. Ticks come first, so a lesson finished
+ * on time never counts as missed. Schedule and the Path both save this, so
+ * they agree on what today holds. The same object when nothing changed.
+ */
+export function settle(plan: StudyPlan, facts: GameFacts, today: string, now: Date): { readonly plan: StudyPlan; readonly caughtUp: boolean } {
+  const ticked = repace(tickFinished(plan, (item) => isFinished(item, facts, plan.createdAt), now), facts.pace);
+  const next = catchUp(ticked, today);
+  return { plan: next, caughtUp: behind(ticked, today) > 0 && next !== ticked };
 }
 
 /* ------------------------------------------------------------- the work */
@@ -122,7 +150,7 @@ export function buildWork(unitIds: readonly string[], facts: GameFacts, syllabus
     id: `lesson:${node.id}`,
     kind: "lesson",
     title: node.title,
-    minutes: lessonMinutes(node.id, facts.lessonMinutes) ?? QUEST_MINUTES_PER_ACTIVITY,
+    minutes: lessonMinutes(node.id, facts.pace) ?? QUEST_MINUTES_PER_ACTIVITY,
     why,
     ...(again ? { again } : {}),
     ref: { unit: unit.id, node: node.id },
@@ -212,12 +240,13 @@ export function hrefForItem(item: StudyItem): string | null {
   if (item.kind === "practice") return hrefForDrill(ref.unit);
   if (item.kind === "exam") return hrefForLesson(unitExamId(ref.unit));
   if (item.kind === "cards") return sectionDeckHref(ref.unit, ref.deck ?? "1");
-  // The same rule as the Path tab's hrefForPlayable, which is private to that file.
-  const link = ref.node === undefined ? undefined : pathwayNode(ref.node)?.playable;
-  if (link === undefined) return null;
-  if (link.kind === "beat") return hrefForLesson(link.id);
-  const param = link.kind === "reaction" ? "reaction" : link.kind === "sequence" ? "sequence" : "hunt";
-  return `${hrefForTab("trainer")}?${param}=${encodeURIComponent(link.id)}`;
+  return ref.node === undefined ? null : (lessonDoor(ref.node)?.href ?? null);
+}
+
+/** What a lesson costs and the page it opens, the same as its stop on the Path, or null. */
+export function lessonDoor(id: string): ChargeGateNode | null {
+  const node = pathwayNode(id);
+  return node === null ? null : gateNodeFor(node);
 }
 
 /** Units a plan can be made from: the ones with lessons to play. */

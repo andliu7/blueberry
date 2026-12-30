@@ -55,13 +55,18 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "N",
         "figure": {
           "w": 34.4,
-          "h": 26.8,
+          "h": 34.4,
           "bonds": [],
           "labels": [
             {
               "x": 17.2,
-              "y": 18.4,
+              "y": 26.0,
               "t": "NH_3"
+            },
+            {
+              "x": 17.2,
+              "y": 13.0,
+              "t": "··"
             }
           ]
         },
@@ -91,6 +96,38 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "water": [
+        {
+          "kind": "mol",
+          "smiles": "O",
+          "figure": {
+            "w": 34.4,
+            "h": 42.0,
+            "bonds": [],
+            "labels": [
+              {
+                "x": 17.2,
+                "y": 26.0,
+                "t": "OH_2"
+              },
+              {
+                "x": 17.2,
+                "y": 13.0,
+                "t": "··"
+              },
+              {
+                "x": 17.2,
+                "y": 39.0,
+                "t": "··"
+              }
+            ]
+          },
+          "name": "water: two bonds, two pairs",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   },
   "u0-resonance": {
@@ -137,7 +174,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
             }
           ]
         },
-        "name": "acetate"
+        "name": "acetate, form 1"
       },
       {
         "kind": "resonance"
@@ -182,7 +219,8 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "hi": true
             }
           ]
-        }
+        },
+        "name": "acetate, form 2"
       }
     ],
     "placeholder": true
@@ -312,19 +350,26 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "kind": "mol",
         "smiles": "CBr",
         "figure": {
-          "w": 46.2,
+          "w": 62.6,
           "h": 26.8,
           "bonds": [
             {
-              "x1": 8.0,
+              "x1": 31.3,
               "y1": 13.4,
-              "x2": 23.0,
+              "x2": 39.3,
               "y2": 13.4
             }
           ],
           "labels": [
             {
-              "x": 32.0,
+              "x": 29.4,
+              "y": 18.4,
+              "t": "H_3C",
+              "anchor": "end",
+              "hi": true
+            },
+            {
+              "x": 48.3,
               "y": 18.4,
               "t": "Br"
             }
@@ -362,19 +407,25 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "kind": "mol",
         "smiles": "CBr",
         "figure": {
-          "w": 46.2,
+          "w": 62.6,
           "h": 26.8,
           "bonds": [
             {
-              "x1": 8.0,
+              "x1": 31.3,
               "y1": 13.4,
-              "x2": 23.0,
+              "x2": 39.3,
               "y2": 13.4
             }
           ],
           "labels": [
             {
-              "x": 32.0,
+              "x": 29.4,
+              "y": 18.4,
+              "t": "H_3C",
+              "anchor": "end"
+            },
+            {
+              "x": 48.3,
               "y": 18.4,
               "t": "Br"
             }
@@ -390,19 +441,25 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "kind": "mol",
         "smiles": "CO",
         "figure": {
-          "w": 46.2,
+          "w": 62.6,
           "h": 26.8,
           "bonds": [
             {
-              "x1": 8.0,
+              "x1": 31.3,
               "y1": 13.4,
-              "x2": 23.0,
+              "x2": 39.3,
               "y2": 13.4
             }
           ],
           "labels": [
             {
-              "x": 32.0,
+              "x": 29.4,
+              "y": 18.4,
+              "t": "H_3C",
+              "anchor": "end"
+            },
+            {
+              "x": 48.3,
               "y": 18.4,
               "t": "OH"
             }
@@ -501,7 +558,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-stereo": {
-    "caption": "(R)- and (S)-2-butanol are mirror images. One stereocentre gets two labels.",
+    "caption": "(R)- and (S)-2-butanol are mirror images. One stereocenter gets two labels.",
     "panels": [
       {
         "kind": "mol",
@@ -702,6 +759,198 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "benzene": [
+        {
+          "kind": "mol",
+          "smiles": "c1ccccc1",
+          "figure": {
+            "w": 57.6,
+            "h": 64.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 44.0,
+                "x2": 8.0,
+                "y2": 20.0
+              },
+              {
+                "x1": 8.0,
+                "y1": 20.0,
+                "x2": 28.8,
+                "y2": 8.0,
+                "order": 2,
+                "inner": 1
+              },
+              {
+                "x1": 28.8,
+                "y1": 8.0,
+                "x2": 49.6,
+                "y2": 20.0
+              },
+              {
+                "x1": 49.6,
+                "y1": 20.0,
+                "x2": 49.6,
+                "y2": 44.0,
+                "order": 2,
+                "inner": 1
+              },
+              {
+                "x1": 49.6,
+                "y1": 44.0,
+                "x2": 28.8,
+                "y2": 56.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 56.0,
+                "x2": 8.0,
+                "y2": 44.0,
+                "order": 2,
+                "inner": 1
+              }
+            ]
+          },
+          "name": "benzene: six pi electrons",
+          "focus": true
+        }
+      ],
+      "imine": [
+        {
+          "kind": "mol",
+          "smiles": "CC(C)=O",
+          "figure": {
+            "w": 57.6,
+            "h": 57.5,
+            "bonds": [
+              {
+                "x1": 49.6,
+                "y1": 49.5,
+                "x2": 28.8,
+                "y2": 37.4
+              },
+              {
+                "x1": 28.8,
+                "y1": 37.4,
+                "x2": 8.0,
+                "y2": 49.3
+              },
+              {
+                "x1": 28.8,
+                "y1": 37.4,
+                "x2": 28.9,
+                "y2": 22.4,
+                "order": 2,
+                "hi": true
+              }
+            ],
+            "labels": [
+              {
+                "x": 28.9,
+                "y": 18.4,
+                "t": "O",
+                "hi": true
+              }
+            ]
+          },
+          "name": "propanone"
+        },
+        {
+          "kind": "plus"
+        },
+        {
+          "kind": "mol",
+          "smiles": "CN",
+          "figure": {
+            "w": 65.5,
+            "h": 57.5,
+            "bonds": [
+              {
+                "x1": 31.3,
+                "y1": 28.7,
+                "x2": 39.3,
+                "y2": 28.7
+              }
+            ],
+            "labels": [
+              {
+                "x": 29.4,
+                "y": 33.7,
+                "t": "H_3C",
+                "anchor": "end"
+              },
+              {
+                "x": 48.3,
+                "y": 33.7,
+                "t": "NH_2"
+              },
+              {
+                "x": 61.3,
+                "y": 33.6,
+                "t": "··"
+              }
+            ]
+          },
+          "name": "methylamine"
+        },
+        {
+          "kind": "arrow",
+          "over": "−H₂O"
+        },
+        {
+          "kind": "mol",
+          "smiles": "CN=C(C)C",
+          "figure": {
+            "w": 59.2,
+            "h": 76.0,
+            "bonds": [
+              {
+                "x1": 49.5,
+                "y1": 68.0,
+                "x2": 49.5,
+                "y2": 53.0
+              },
+              {
+                "x1": 41.8,
+                "y1": 39.5,
+                "x2": 28.8,
+                "y2": 32.0,
+                "order": 2,
+                "hi": true
+              },
+              {
+                "x1": 28.8,
+                "y1": 32.0,
+                "x2": 28.9,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 32.0,
+                "x2": 8.0,
+                "y2": 44.0
+              }
+            ],
+            "labels": [
+              {
+                "x": 49.6,
+                "y": 49.1,
+                "t": "N",
+                "hi": true
+              },
+              {
+                "x": 60.9,
+                "y": 42.7,
+                "t": "··"
+              }
+            ]
+          },
+          "name": "an imine",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   }
 };

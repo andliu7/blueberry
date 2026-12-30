@@ -2,7 +2,8 @@
  * The path sky has no supernovas (owner, 2026-11-15: "remove supernovas in the
  * background of the path"). They were added on 2026-10-20 as a four-point star
  * flash closing to a red or blue glow; this file pinned that and now pins that
- * it is gone, while the stars and the shooting stars stay.
+ * it is gone. The shooting stars went on 2026-12-29 ("no comets on the pathway
+ * page. too much going on"); the still, drifting stars stay.
  *
  * The suite runs without a DOM, so these read the source, the way
  * canvasBackdrop.test.ts does.
@@ -34,10 +35,8 @@ describe("path sky without supernovas", () => {
     expect(CODE).not.toContain("POP_TONES");
   });
 
-  it("keeps the star layers and the shooting stars", () => {
+  it("keeps the star layers and draws no shooting stars", () => {
     expect(CODE).toContain("path-stars-layer");
-    expect(CODE).toContain("path-stars-shoot");
-    expect(RULES).toContain("@keyframes path-stars-shoot");
-    expect(RULES).toMatch(/html\[data-motion="reduced"\] \.path-stars-fx\s*{\s*display:\s*none/);
+    expect(CODE + RULES).not.toMatch(/path-stars-(shoot|fx)/);
   });
 });

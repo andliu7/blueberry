@@ -1,6 +1,6 @@
 /*
  * Bloom inside the answer tray (BLOOM-STATES-SPEC.md, section 4): the one
- * berry for a verdict, the char caption, and the combo chip's pop. Kept out of
+ * berry for a verdict and the char caption. Kept out of
  * beat-chrome.css so the tray's own drawing is untouched.
  */
 
@@ -63,18 +63,3 @@ html[data-motion="reduced"] .answer-tray__answer > .bloom-hint-ring:not([data-re
   animation-name: bloom-ring-still-then-fade;
 }
 
-/* The milestone pop: one overshoot, Duolingo's 240ms chip pop. */
-.answer-tray__combo[data-milestone] {
-  display: inline-block;
-  animation: bloom-chip-pop 240ms var(--bloom-ease-pop, cubic-bezier(.35, 1.8, .35, .83)) both;
-}
-@keyframes bloom-chip-pop {
-  0% { transform: scale(0); }
-  60% { transform: scale(1.15); }
-  100% { transform: scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .answer-tray__combo[data-milestone] { animation: none; }
-}
-html[data-motion="reduced"] .answer-tray__combo[data-milestone] { animation: none; }

@@ -31,8 +31,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-tautomer:idea:u9-tau-meet",
     "lesson": "u9-tautomer",
     "kind": "idea",
-    "front": "An enol is the C=C-OH partner of a C=O. Only ____ move, which is why the formula stays the same.",
-    "back": "one H and one π bond",
+    "front": "A ketone and its enol are tautomers. ____, so the atoms are the same but they are different molecules.",
+    "back": "One α-hydrogen and one π bond move",
     "why": "An enol is the C=C-OH partner of a C=O. Only one H and one π bond move, which is why the formula stays the same."
   },
   {
@@ -44,19 +44,11 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Each enol's C=C runs from the C=O carbon out to one α-carbon. Count the distinct α-carbons that carry an H, since each one gives its own enol."
   },
   {
-    "id": "sec:u9-tautomer:idea:u9-tau-same",
-    "lesson": "u9-tautomer",
-    "kind": "idea",
-    "front": "Tautomers share one formula because all that moves between them is ____.",
-    "back": "an H and a double bond",
-    "why": "Tautomers share one formula because all that moves between them is an H and a double bond."
-  },
-  {
     "id": "sec:u9-tautomer:slip:u9-tau-none",
     "lesson": "u9-tautomer",
     "kind": "slip",
     "front": "Spot the slip: Drawing an enol on a carbonyl with no α-H.",
-    "back": "No α-H means no enol and no enolate, since both form by taking an H off the α-carbon.",
+    "back": "Check the carbon next to the C=O first. With no H there, there is nothing to move.",
     "why": "Both the enol and the enolate start by taking an H off the α-carbon. So a compound with no α-H can form neither."
   },
   {
@@ -88,7 +80,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-pka",
     "kind": "idea",
     "front": "A doubly activated C-H needs only an alkoxide, because ____",
-    "back": "at about pKa 10 it is a stronger acid than ethanol.",
+    "back": "it is a stronger acid than ethanol. Diethyl malonate, near pKa 13, is a clear 3 units below it.",
     "why": "A doubly activated C-H needs only an alkoxide."
   },
   {
@@ -173,7 +165,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-kvt-enolate:idea:u9-kvt-blocked",
     "lesson": "u9-kvt-enolate",
     "kind": "idea",
-    "front": "A quaternary α-carbon cannot enolise, so ____",
+    "front": "A quaternary α-carbon cannot enolize, so ____",
     "back": "only one enolate exists.",
     "why": "A quaternary α-carbon cannot enolise, so only one enolate exists."
   },
@@ -182,22 +174,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-kvt-enolate",
     "kind": "slip",
     "front": "Spot the slip: Putting the kinetic enolate on the more substituted side.",
-    "back": "Cold, bulky LDA takes the side with more H, because that H is the easiest to reach.",
+    "back": "Put the C=C toward the less crowded side, where a bulky base can reach.",
     "why": "A bulky base grabs the easiest H to reach, and at −78 °C the cold stops it going back. So you are left with the kinetic enolate, on the side with more H."
   },
   {
     "id": "sec:u9-halo-acid:rx0",
     "lesson": "u9-halo-acid",
     "kind": "reaction",
-    "front": "Butan-2-one, with Br₂, acetic acid: what forms?",
-    "back": "3-Bromobutan-2-one",
-    "why": "Acid forms the more substituted enol, toward the CH₂, and it attacks Br₂ once, which puts one bromine on that carbon.",
+    "front": "Butan-2-one, with acetic acid: what forms?",
+    "back": "Its enol",
+    "why": "Under acid the enol is what reacts. Only one halogen goes on, because the first one slows the next enol.",
     "fig": 0,
     "reactants": [
       "CCC(C)=O"
     ],
     "products": [
-      "CC(=O)C(C)Br"
+      "CC=C(C)O"
     ]
   },
   {
@@ -209,6 +201,21 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Under acid the enol is what reacts. Only one halogen goes on, because the first one slows the next enol."
   },
   {
+    "id": "sec:u9-halo-acid:rx1",
+    "lesson": "u9-halo-acid",
+    "kind": "reaction",
+    "front": "Its enol, with Br₂: what forms?",
+    "back": "3-Bromobutan-2-one",
+    "why": "Under acid the enol is what reacts. Only one halogen goes on, because the first one slows the next enol.",
+    "fig": 1,
+    "reactants": [
+      "CC=C(C)O"
+    ],
+    "products": [
+      "CC(=O)C(C)Br"
+    ]
+  },
+  {
     "id": "sec:u9-halo-acid:idea:u9-ha-butanone",
     "lesson": "u9-halo-acid",
     "kind": "idea",
@@ -217,20 +224,12 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Acid halogenation follows the more substituted enol, so the halogen lands on the more substituted α-carbon."
   },
   {
-    "id": "sec:u9-halo-acid:idea:u9-ha-stop",
-    "lesson": "u9-halo-acid",
-    "kind": "idea",
-    "front": "Under acid each halogen deactivates the enol, so ____",
-    "back": "it stops at one.",
-    "why": "Under acid each halogen pulls electrons out of the enol's C=C"
-  },
-  {
     "id": "sec:u9-halo-base:rx0",
     "lesson": "u9-halo-base",
     "kind": "reaction",
     "front": "Propan-2-one, with excess Br₂, NaOH: what forms?",
-    "back": "1,1,1-Tribromopropan-2-one",
-    "why": "Under base each Br makes the H left on that carbon more acidic, so the same carbon is hit again and again until it is CBr₃.",
+    "back": "Tribromide, not isolated",
+    "why": "Under base, halogenation runs away on one carbon because each Br makes the H left there more acidic.",
     "fig": 0,
     "reactants": [
       "CC(C)=O"
@@ -248,12 +247,20 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Under base, halogenation runs away on one carbon because each Br makes the H left there more acidic."
   },
   {
-    "id": "sec:u9-halo-base:idea:u9-hb-why",
+    "id": "sec:u9-halo-base:rx1",
     "lesson": "u9-halo-base",
-    "kind": "idea",
-    "front": "Each halogen acidifies the next α-H, so ____",
-    "back": "base runs to CX₃.",
-    "why": "Each halogen acidifies the next α-H, so base runs to CX₃."
+    "kind": "reaction",
+    "front": "Tribromide, not isolated, with HO⁻: what forms?",
+    "back": "Acetate + Bromoform",
+    "why": "Under base, halogenation runs away on one carbon because each Br makes the H left there more acidic.",
+    "fig": 1,
+    "reactants": [
+      "CC(=O)C(Br)(Br)Br"
+    ],
+    "products": [
+      "CC(=O)[O-]",
+      "BrC(Br)Br"
+    ]
   },
   {
     "id": "sec:u9-halo-base:idea:u9-hb-cleave",
@@ -268,7 +275,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-halo-base",
     "kind": "slip",
     "front": "Spot the slip: Expecting acid halogenation to run on to CX₃.",
-    "back": "Under acid it stops at one X, since each halogen slows the next enol. Only base runs on to CX₃.",
+    "back": "Draw one X and stop. It takes base to reach CX₃.",
     "why": "Acid stops at one X because each halogen slows the next enol. Base runs on to CX₃, then cleaves to a carboxylate and HCX₃."
   },
   {
@@ -307,15 +314,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-alkylation:rx0",
     "lesson": "u9-alkylation",
     "kind": "reaction",
-    "front": "Cyclohexanone, with 1. LDA, 2. CH₃I: what forms?",
-    "back": "2-Methylcyclohexan-1-one",
-    "why": "LDA makes the enolate fully, and its α-carbon attacks CH₃I in an SN2, which makes a new C-C bond at the α-carbon.",
+    "front": "Cyclohexanone, with LDA, −78 °C: what forms?",
+    "back": "Its enolate",
+    "why": "The new C-C bond forms at the α-carbon because in the SN2 that carbon is the nucleophile.",
     "fig": 0,
     "reactants": [
       "O=C1CCCCC1"
     ],
     "products": [
-      "CC1CCCCC1=O"
+      "[O-]C1=CCCCC1"
     ]
   },
   {
@@ -325,6 +332,21 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "Enolate alkylation makes its ____ at the α-carbon, because that carbon is the nucleophile in the SN2.",
     "back": "new C-C bond",
     "why": "The new C-C bond forms at the α-carbon because in the SN2 that carbon is the nucleophile."
+  },
+  {
+    "id": "sec:u9-alkylation:rx1",
+    "lesson": "u9-alkylation",
+    "kind": "reaction",
+    "front": "Its enolate, with CH₃I, SN2: what forms?",
+    "back": "2-Methylcyclohexan-1-one",
+    "why": "The new C-C bond forms at the α-carbon because in the SN2 that carbon is the nucleophile.",
+    "fig": 1,
+    "reactants": [
+      "[O-]C1=CCCCC1"
+    ],
+    "products": [
+      "CC1CCCCC1=O"
+    ]
   },
   {
     "id": "sec:u9-alkylation:idea:u9-alk-kin",
@@ -339,7 +361,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-alkylation",
     "kind": "slip",
     "front": "Spot the slip: Alkylating an enolate with a tertiary halide.",
-    "back": "Use a methyl or primary halide, because the alkylation is an SN2 and anything more hindered eliminates.",
+    "back": "A crowded halide eliminates instead. Pick a CH₃ or a primary one.",
     "why": "The alkylation is an SN2, so enolates need methyl or primary halides. Anything more hindered eliminates instead."
   },
   {
@@ -385,22 +407,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-stork",
     "kind": "idea",
     "front": "In the Stork route you ____. The net result is an alkylated ketone, because hydrolysis turns the iminium back into C=O.",
-    "back": "alkylate the enamine and then hydrolyse it",
+    "back": "alkylate the enamine and then hydrolyze it",
     "why": "In the Stork route you alkylate the enamine and then hydrolyse it. The net result is an alkylated ketone, because hydrolysis turns the iminium back into C=O."
   },
   {
     "id": "sec:u9-mannich:rx0",
     "lesson": "u9-mannich",
     "kind": "reaction",
-    "front": "Propan-2-one, with CH₂O, (CH₃)₂NH, H⁺: what forms?",
-    "back": "4-(Dimethylamino)butan-2-one",
-    "why": "Methanal and dimethylamine make an iminium ion, and the ketone's enol attacks its CH₂, which gives a β-amino ketone.",
+    "front": "Propan-2-one, with H⁺: what forms?",
+    "back": "Its enol",
+    "why": "In a Mannich reaction an enol adds to an iminium ion. The product is a β-amino ketone because the iminium carbon ends up between the α-carbon and the N.",
     "fig": 0,
     "reactants": [
       "CC(C)=O"
     ],
     "products": [
-      "CC(=O)CCN(C)C"
+      "C=C(C)O"
     ]
   },
   {
@@ -410,6 +432,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "In a Mannich reaction an enol adds to an iminium ion. The product is ____ because the iminium carbon ends up between the α-carbon and the N.",
     "back": "a β-amino ketone",
     "why": "In a Mannich reaction an enol adds to an iminium ion. The product is a β-amino ketone because the iminium carbon ends up between the α-carbon and the N."
+  },
+  {
+    "id": "sec:u9-mannich:rx1",
+    "lesson": "u9-mannich",
+    "kind": "reaction",
+    "front": "Its enol + Iminium ion, with then base: what forms?",
+    "back": "4-(Dimethylamino)butan-2-one",
+    "why": "In a Mannich reaction an enol adds to an iminium ion. The product is a β-amino ketone because the iminium carbon ends up between the α-carbon and the N.",
+    "fig": 1,
+    "reactants": [
+      "C=C(C)O",
+      "C=[N+](C)C"
+    ],
+    "products": [
+      "CC(=O)CCN(C)C"
+    ]
   },
   {
     "id": "sec:u9-mannich:idea:u9-ma-water",
@@ -461,17 +499,17 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-malonic:idea:u9-mal-meet",
     "lesson": "u9-malonic",
     "kind": "idea",
-    "front": "The central carbon's H sits between two C=O and is the acidic one, so step one is to ____.",
-    "back": "alkylate the central carbon",
+    "front": "____: NaOEt takes the H between the two C=O, the enolate attacks R-X by SN2, H₃O⁺ turns both esters into acids, and heat drives off one CO₂.",
+    "back": "The steps in order",
     "why": "The central carbon's H sits between two C=O, so it is the acidic one. Step one of the malonic synthesis alkylates there."
   },
   {
     "id": "sec:u9-malonic:idea:u9-mal-base",
     "lesson": "u9-malonic",
     "kind": "idea",
-    "front": "Two carbonyls let a mild base do the job, because ____",
-    "back": "they bring the C-H down to about pKa 10, below ethanol.",
-    "why": "With two carbonyls beside it, the C-H drops to about pKa 10, below ethanol. That means a mild base is enough."
+    "front": "Two ester carbonyls let a mild base do the job, because ____",
+    "back": "they bring the C-H down to about pKa 13, below ethanol.",
+    "why": "With two ester carbonyls beside it, the C-H drops to about pKa 13, below ethanol. That means a mild base is enough."
   },
   {
     "id": "sec:u9-malonic:idea:u9-mal-ring",
@@ -520,6 +558,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u9-acetoacetic:idea:u9-aa-benzyl",
+    "lesson": "u9-acetoacetic",
+    "kind": "idea",
+    "front": "The steps match the malonic ones: ____",
+    "back": "NaOEt, then R-X, then H₃O⁺ and heat. R stays on the central carbon, so R-X becomes CH₃COCH₂R.",
+    "why": "R-X becomes CH₃COCH₂R."
+  },
+  {
     "id": "sec:u9-acetoacetic:idea:u9-aa-class",
     "lesson": "u9-acetoacetic",
     "kind": "idea",
@@ -532,7 +578,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-acetoacetic",
     "kind": "slip",
     "front": "Spot the slip: Expecting an acid from the acetoacetic route.",
-    "back": "Acetoacetic gives methyl ketones, because the C=O that survives is its ketone. Malonic is the route to acids.",
+    "back": "Look at which C=O survives. Here it is the ketone, so the product is a methyl ketone.",
     "why": "Each route keeps the one C=O that is not lost as CO₂. For malonic that is an acid, and for acetoacetic a methyl ketone."
   },
   {
@@ -621,7 +667,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Diethyl malonate + Benzaldehyde, with piperidine, heat: what forms?",
     "back": "Diethyl 2-benzylidenepropanedioate",
-    "why": "The doubly activated CH₂ adds to the aldehyde, then water leaves. This is an aldol condensation with a stabilised donor.",
+    "why": "The doubly activated CH₂ adds to the aldehyde, then water leaves. This is an aldol condensation with a stabilized donor.",
     "fig": 0,
     "reactants": [
       "CCOC(=O)CC(=O)OCC",
@@ -636,16 +682,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-knoevenagel",
     "kind": "idea",
     "front": "A Knoevenagel is an aldol condensation with ____, which is why a weak amine base is enough.",
-    "back": "a stabilised donor",
-    "why": "A Knoevenagel is an aldol condensation with a stabilised donor, which is why a weak amine base is enough."
-  },
-  {
-    "id": "sec:u9-knoevenagel:idea:u9-kn-donor",
-    "lesson": "u9-knoevenagel",
-    "kind": "idea",
-    "front": "Knoevenagel donors sit between two withdrawing groups, because ____",
-    "back": "a weak amine base needs a C-H near pKa 10.",
-    "why": "Knoevenagel donors sit between two withdrawing groups, because a weak amine base needs a C-H near pKa 10."
+    "back": "a stabilized donor",
+    "why": "A Knoevenagel is an aldol condensation with a stabilized donor, which is why a weak amine base is enough."
   },
   {
     "id": "sec:u9-knoevenagel:idea:u9-kn-cyano",
@@ -680,14 +718,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "A crossed aldol runs clean when one partner has no α-H. That partner cannot form an enolate, so it can only be attacked."
   },
   {
-    "id": "sec:u9-crossed:idea:u9-cx-acceptor",
-    "lesson": "u9-crossed",
-    "kind": "idea",
-    "front": "A partner with no α-H can only be ____, since an enolate needs an α-H to lose.",
-    "back": "the acceptor",
-    "why": "An enolate needs an α-H to lose. So a partner with none can only be the acceptor."
-  },
-  {
     "id": "sec:u9-crossed:idea:u9-cx-lda",
     "lesson": "u9-crossed",
     "kind": "idea",
@@ -707,8 +737,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-crossed:slip:u9-cx-meet",
     "lesson": "u9-crossed",
     "kind": "slip",
-    "front": "Spot the slip: Mixing two enolisable partners and expecting one product.",
-    "back": "Give one partner no α-H, or preform one enolate, so only one compound can act as the donor.",
+    "front": "Spot the slip: Mixing two enolizable partners and expecting one product.",
+    "back": "Pick one donor. Use an aldehyde with no α-H, or make one enolate first with LDA.",
     "why": "A crossed aldol runs clean when one partner has no α-H. That partner cannot form an enolate, so it can only be attacked."
   },
   {
@@ -733,14 +763,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "In a directed aldol, ____ and then add the acceptor, so that the acceptor never meets base and cannot become a donor.",
     "back": "make one enolate fully",
     "why": "Make one enolate fully, then add the acceptor. The acceptor never meets base, so it cannot turn into a donor."
-  },
-  {
-    "id": "sec:u9-directed:idea:u9-di-why",
-    "lesson": "u9-directed",
-    "kind": "idea",
-    "front": "Form the enolate fully and irreversibly first, so ____",
-    "back": "that one partner can give only one product.",
-    "why": "Form the enolate fully and irreversibly first, so that one partner can give only one product."
   },
   {
     "id": "sec:u9-directed:idea:u9-di-thermo",
@@ -834,7 +856,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-claisen",
     "kind": "slip",
     "front": "Spot the slip: Using a catalytic amount of base for a Claisen.",
-    "back": "You need a full equivalent, because the last step uses it up.",
+    "back": "Use one whole equivalent. At the end the β-keto ester hands its proton to it.",
     "why": "You need a full equivalent of base because the last step uses it up, deprotonating the β-keto ester."
   },
   {
@@ -936,7 +958,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-crossed-claisen",
     "kind": "slip",
     "front": "Spot the slip: Making the ester the donor when a ketone is in the same flask.",
-    "back": "The ketone's α-H is the more acidic, so its enolate forms first and the ketone is the donor.",
+    "back": "Compare the two pKa values. Near 20 beats near 25, so the ketone is the donor.",
     "why": "The base makes the enolate of the more acidic partner first. Since the enolate is the nucleophile, that partner becomes the donor."
   },
   {
@@ -960,7 +982,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-feasible",
     "kind": "slip",
     "front": "Spot the slip: Expecting any ester with an α-H to do a self-Claisen with NaOEt.",
-    "back": "It needs two α-H on that carbon, because the second is taken from the product at the end.",
+    "back": "Count the α-H. With one, ethoxide has none left to take at the end, and that last step is the one that drives it.",
     "why": "One is lost making the enolate, and the second is taken from the product at the end, which is what pulls the reaction forward."
   },
   {
@@ -983,9 +1005,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u9-michael:idea:u9-mi-meet",
     "lesson": "u9-michael",
     "kind": "idea",
-    "front": "In a Michael addition a soft, stabilised nucleophile adds to ____, because conjugation with the C=O leaves that carbon electron-poor.",
+    "front": "In a Michael addition a soft, stabilized nucleophile adds to ____, because conjugation with the C=O leaves that carbon electron-poor.",
     "back": "the β-carbon",
-    "why": "Conjugation with the C=O leaves the β-carbon electron-poor. In a Michael addition, a soft, stabilised nucleophile adds there."
+    "why": "Conjugation with the C=O leaves the β-carbon electron-poor. In a Michael addition, a soft, stabilized nucleophile adds there."
   },
   {
     "id": "sec:u9-michael:idea:u9-mi-acceptor",
@@ -1000,8 +1022,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-michael",
     "kind": "idea",
     "front": "Michael donors are usually 1,3-dicarbonyls, because ____",
-    "back": "a mild base deprotonates them fully and their stabilised enolates add 1,4.",
-    "why": "A mild base deprotonates a 1,3-dicarbonyl fully, and its stabilised enolate adds 1,4. That is why Michael donors are usually 1,3-dicarbonyls."
+    "back": "a mild base deprotonates them fully and their stabilized enolates add 1,4.",
+    "why": "A mild base deprotonates a 1,3-dicarbonyl fully, and its stabilized enolate adds 1,4. That is why Michael donors are usually 1,3-dicarbonyls."
   },
   {
     "id": "sec:u9-michael:slip:u9-mi-site",
@@ -1055,8 +1077,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-cuprate",
     "kind": "slip",
     "front": "Spot the slip: Using a Grignard for a 1,4-addition.",
-    "back": "Cuprates and stabilised enolates are soft, so they add 1,4. A hard Grignard adds 1,2.",
-    "why": "Cuprates and stabilised enolates add 1,4 because they are soft. Grignards are hard, so they add 1,2."
+    "back": "Cuprates and stabilized enolates are soft, so they add 1,4. A hard Grignard adds 1,2.",
+    "why": "Cuprates and stabilized enolates add 1,4 because they are soft. Grignards are hard, so they add 1,2."
   },
   {
     "id": "sec:u9-robinson:rx0",
@@ -1098,14 +1120,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
-    "id": "sec:u9-robinson:idea:u9-rob-michael",
-    "lesson": "u9-robinson",
-    "kind": "idea",
-    "front": "Step one is a Michael addition, which makes a 1,5-diketone because ____",
-    "back": "the enolate adds to the β-carbon of the enone.",
-    "why": "Step one is a Michael addition, which makes a 1,5-diketone because the enolate adds to the β-carbon of the enone."
-  },
-  {
     "id": "sec:u9-robinson:idea:u9-rob-order",
     "lesson": "u9-robinson",
     "kind": "idea",
@@ -1118,7 +1132,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u9-robinson",
     "kind": "slip",
     "front": "Spot the slip: Running the aldol before the Michael in a Robinson annulation.",
-    "back": "The Michael comes first, because only it makes the diketone that the aldol closes into a ring.",
+    "back": "Join the two pieces first. Until then there is no second C=O to close onto.",
     "why": "The Michael comes first because it joins the two pieces. Only then is there a diketone for the aldol to close into a ring."
   },
   {

@@ -120,7 +120,7 @@
       .boot-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 12vh;
         --mark: 128px; --hop: 56px; }
       .boot-air { height: var(--hop); }
-      .boot-hop { position: relative; z-index: 1; animation: boot-hop 5400ms infinite; }
+      .boot-hop { position: relative; z-index: 1; animation: boot-hop 4750ms infinite; }
       /* Bloom blinks now and then: once at about 1.6 s of each 9 s cycle and a double blink at
          about 6.3 s, so it never reads as a metronome. The lids close by squashing the eyes
          about their centre line, like the in-app berry's blink. */
@@ -136,10 +136,18 @@
          the berry's own bottom (57/64 = 89%), and the floor is pulled up so its
          centre sits just inside the berry's bottom edge: they overlap at contact. */
       .boot-mark { position: relative; width: var(--mark); height: var(--mark); transform-origin: 50% 89%;
-        animation: boot-squash 5400ms infinite; }
+        animation: boot-squash 4750ms infinite; }
       .boot-mark > * { position: absolute; inset: 0; }
       .boot-floor { width: calc(var(--mark) * 0.72); height: 18px; margin-top: calc(var(--mark) * -0.13 - 9px); border-radius: 50%;
-        background: radial-gradient(closest-side, var(--boot-floor), transparent); animation: boot-floor 5400ms infinite; }
+        background: radial-gradient(closest-side, var(--boot-floor), transparent); animation: boot-floor 4750ms infinite; }
+      .boot-bar { position: relative; width: calc(var(--mark) * 1.5); height: 12px; margin-top: 10px; overflow: hidden; border-radius: 99px;
+        background: color-mix(in srgb, var(--boot-ink) 16%, transparent); isolation: isolate; }
+      .boot-bar > div { position: absolute; inset: 0; border-radius: 99px; transform: translateX(-100%); overflow: hidden;
+        background: linear-gradient(180deg, #a8c6ff, #3a66e0 45%, #1f3f9f); }
+      .boot-bar > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+        animation: boot-flow 1300ms cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      @keyframes boot-flow { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+      html[data-motion="reduced"] .boot-bar > div::after { animation: none; opacity: 0; }
       .boot-count { position: absolute; right: var(--boot-g); bottom: var(--boot-g); color: var(--boot-ink);
         font-size: clamp(120px, 31vw, 260px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
         text-align: right; text-shadow: 0 0.035em 0 var(--boot-lip); }
@@ -164,105 +172,69 @@
       .boot-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; color: transparent; }
       @media (min-width: 768px) { .boot-stage { --mark: 160px; --hop: 72px; } }
       @keyframes boot-hop {
-        0% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); }
-        2.33% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-        8.33% { transform: translateY(calc(var(--hop) * -1.00)) rotate(0.0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-        14.33% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); animation-timing-function: ease-in-out; }
-        16.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); }
-        19% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-        25% { transform: translateY(calc(var(--hop) * -1.00)) rotate(0.0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-        31% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); animation-timing-function: ease-in-out; }
-        33.33% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); }
-        35.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(0deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-        41.67% { transform: translateY(calc(var(--hop) * -1.00)) rotate(180.0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-        47.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: ease-in-out; }
-        50% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: ease-in-out; }
-        53% { transform: translateY(calc(var(--hop) * 0.00)) rotate(348deg); animation-timing-function: ease-in-out; }
-        56% { transform: translateY(calc(var(--hop) * 0.00)) rotate(372deg); animation-timing-function: ease-in-out; }
-        59% { transform: translateY(calc(var(--hop) * 0.00)) rotate(352deg); animation-timing-function: ease-in-out; }
-        62% { transform: translateY(calc(var(--hop) * 0.00)) rotate(365deg); animation-timing-function: ease-in-out; }
-        64.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: ease-in-out; }
-        66.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); }
-        69% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-        75% { transform: translateY(calc(var(--hop) * -1.35)) rotate(360.0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-        81% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: ease-in-out; }
-        83.33% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); }
-        84.33% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-        87.5% { transform: translateY(calc(var(--hop) * -0.50)) rotate(360deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-        90.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: ease-in-out; }
-        91.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); }
-        92.67% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-        95.83% { transform: translateY(calc(var(--hop) * -0.50)) rotate(360deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-        99% { transform: translateY(calc(var(--hop) * 0.00)) rotate(360deg); animation-timing-function: ease-in-out; }
-        100% { transform: translateY(0) rotate(360deg); }
+        0% { transform: translateY(0); }
+        6.11% { transform: translateY(calc(var(--hop) * 0.00)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+        10.74% { transform: translateY(calc(var(--hop) * -1.00)); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+        15.37% { transform: translateY(calc(var(--hop) * 0.00)); animation-timing-function: linear; }
+        64.04% { transform: translateY(calc(var(--hop) * 0.00)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+        66.66% { transform: translateY(calc(var(--hop) * -0.32)); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+        69.28% { transform: translateY(calc(var(--hop) * 0.00)); animation-timing-function: linear; }
+        75.12% { transform: translateY(calc(var(--hop) * 0.00)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+        80.09% { transform: translateY(calc(var(--hop) * -1.15)); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+        85.05% { transform: translateY(calc(var(--hop) * 0.00)); animation-timing-function: linear; }
+        100% { transform: translateY(0); }
       }
       @keyframes boot-squash {
-        0% { transform: scale(1.140, 0.840); }
-        2.33% { transform: scale(0.900, 1.120); }
-        8.33% { transform: scale(1.000, 1.000); }
-        13.33% { transform: scale(0.950, 1.060); }
-        14.67% { transform: scale(1.140, 0.840); }
-        16.67% { transform: scale(1.140, 0.840); }
-        19% { transform: scale(0.900, 1.120); }
-        25% { transform: scale(1.000, 1.000); }
-        30% { transform: scale(0.950, 1.060); }
-        31.33% { transform: scale(1.140, 0.840); }
-        33.33% { transform: scale(1.140, 0.840); }
-        35.67% { transform: scale(0.900, 1.120); }
-        41.67% { transform: scale(1.000, 1.000); }
-        46.67% { transform: scale(0.950, 1.060); }
-        48% { transform: scale(1.140, 0.840); }
-        50% { transform: scale(1.140, 0.840); }
-        52.67% { transform: scale(1.000, 1.000); }
-        58.33% { transform: scale(1.040, 0.970); }
-        64% { transform: scale(1.000, 1.000); }
-        65.67% { transform: scale(1.080, 0.920); }
-        66.67% { transform: scale(1.140, 0.840); }
-        69% { transform: scale(0.900, 1.120); }
-        75% { transform: scale(1.000, 1.000); }
-        80% { transform: scale(0.950, 1.060); }
-        81.33% { transform: scale(1.140, 0.840); }
-        83.33% { transform: scale(1.084, 0.904); }
-        84.33% { transform: scale(0.940, 1.072); }
-        87.5% { transform: scale(1.000, 1.000); }
-        90.67% { transform: scale(1.084, 0.904); }
-        91.67% { transform: scale(1.084, 0.904); }
-        92.67% { transform: scale(0.940, 1.072); }
-        95.83% { transform: scale(1.000, 1.000); }
-        99% { transform: scale(1.084, 0.904); }
-        100% { transform: scale(1.140, 0.840); }
+        0% { transform: rotate(0deg) scale(1, 1); }
+        2.53% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        6.11% { transform: rotate(0deg) scale(1.091, 0.840); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        7.37% { transform: rotate(0deg) scale(0.943, 1.088); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        10.74% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        15.16% { transform: rotate(0deg) scale(0.958, 1.064); animation-timing-function: ease-out; }
+        16.95% { transform: rotate(0deg) scale(1.096, 0.832); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        19.89% { transform: rotate(0deg) scale(0.970, 1.045); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        22.63% { transform: rotate(0deg) scale(1.006, 0.987); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        24.84% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: linear; }
+        28.21% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        34.74% { transform: rotate(-5deg) scale(1.008, 0.985); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        40.84% { transform: rotate(-5deg) scale(1.008, 0.985); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        48.42% { transform: rotate(5deg) scale(1.008, 0.985); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        54.32% { transform: rotate(5deg) scale(1.008, 0.985); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        60.63% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        61.89% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        64.04% { transform: rotate(0deg) scale(1.049, 0.909); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        65.30% { transform: rotate(2deg) scale(0.967, 1.050); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        66.66% { transform: rotate(4deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        69.07% { transform: rotate(0.8deg) scale(0.975, 1.036); animation-timing-function: ease-out; }
+        70.86% { transform: rotate(0deg) scale(1.051, 0.905); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        71.28% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        75.12% { transform: rotate(0deg) scale(1.099, 0.828); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        76.38% { transform: rotate(0deg) scale(0.939, 1.094); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        80.09% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        84.84% { transform: rotate(0deg) scale(0.955, 1.069); animation-timing-function: ease-out; }
+        86.63% { transform: rotate(0deg) scale(1.104, 0.820); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        89.58% { transform: rotate(0deg) scale(0.968, 1.048); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        92.32% { transform: rotate(0deg) scale(1.007, 0.986); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+        94.53% { transform: rotate(0deg) scale(1.000, 1.000); animation-timing-function: linear; }
+        100% { transform: rotate(0deg) scale(1, 1); }
       }
       @keyframes boot-floor {
-        0% { transform: scale(1.10); opacity: 1.00; }
-        2.33% { transform: scale(1.10); opacity: 1.00; }
-        8.33% { transform: scale(0.60); opacity: 0.50; }
-        14.33% { transform: scale(1.10); opacity: 1.00; }
-        16.67% { transform: scale(1.10); opacity: 1.00; }
-        19% { transform: scale(1.10); opacity: 1.00; }
-        25% { transform: scale(0.60); opacity: 0.50; }
-        31% { transform: scale(1.10); opacity: 1.00; }
-        33.33% { transform: scale(1.10); opacity: 1.00; }
-        35.67% { transform: scale(1.10); opacity: 1.00; }
-        41.67% { transform: scale(0.60); opacity: 0.50; }
-        47.67% { transform: scale(1.10); opacity: 1.00; }
-        50% { transform: scale(1.10); opacity: 1.00; }
-        58.33% { transform: scale(1.15); opacity: 1.00; }
-        66.67% { transform: scale(1.10); opacity: 1.00; }
-        69% { transform: scale(1.10); opacity: 1.00; }
-        75% { transform: scale(0.51); opacity: 0.43; }
-        81% { transform: scale(1.10); opacity: 1.00; }
-        83.33% { transform: scale(1.10); opacity: 1.00; }
-        87.5% { transform: scale(0.85); opacity: 0.75; }
-        90.67% { transform: scale(1.10); opacity: 1.00; }
-        91.67% { transform: scale(1.10); opacity: 1.00; }
-        95.83% { transform: scale(0.85); opacity: 0.75; }
-        99% { transform: scale(1.10); opacity: 1.00; }
-        100% { transform: scale(1.1); opacity: 1; }
+        0% { transform: scale(1); opacity: 1; }
+        6.11% { transform: scale(1.00); opacity: 1.00; animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+        10.74% { transform: scale(0.58); opacity: 0.50; animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+        15.37% { transform: scale(1.00); opacity: 1.00; animation-timing-function: linear; }
+        64.04% { transform: scale(1.00); opacity: 1.00; animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+        66.66% { transform: scale(0.87); opacity: 0.84; animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+        69.28% { transform: scale(1.00); opacity: 1.00; animation-timing-function: linear; }
+        75.12% { transform: scale(1.00); opacity: 1.00; animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+        80.09% { transform: scale(0.52); opacity: 0.43; animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+        85.05% { transform: scale(1.00); opacity: 1.00; animation-timing-function: linear; }
+        100% { transform: scale(1); opacity: 1; }
       }
       #boot[data-boot] { pointer-events: none; }
-      #boot[data-boot] .boot-count, #boot[data-boot] .boot-name, #boot[data-boot] .boot-floor, #boot[data-boot] .boot-slow {
+      #boot[data-boot] .boot-count, #boot[data-boot] .boot-name, #boot[data-boot] .boot-floor, #boot[data-boot] .boot-bar, #boot[data-boot] .boot-slow {
         opacity: 0; animation: none; transition: opacity 140ms ease-in; }
-      #boot[data-lift]::before { transform: translateY(-100%); transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1); }
+      #boot[data-lift]::before { transform: translateY(-100%); transition: transform 420ms cubic-bezier(0.76, 0, 0.24, 1); }
       html[data-boot] #boot[data-boot="out"] { opacity: 0; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1); }
       html[data-boot] #boot[data-quick][data-boot="out"] { transition-duration: 160ms; }
       #boot[data-lift]:not([data-carried]) .boot-stage, #boot[data-boot="out"]:not([data-carried]) .boot-stage { opacity: 0; transform: scale(0.9);
@@ -288,18 +260,19 @@
               <defs>
                 <radialGradient id="boot-berry" cx="33%" cy="27%" r="84%"><stop offset="0%" stop-color="#a8c6ff"/><stop offset="28%" stop-color="#3a66e0"/><stop offset="66%" stop-color="#1c3c9e"/><stop offset="100%" stop-color="#0a1a4f"/></radialGradient>
                 <linearGradient id="boot-calyx" x1="0.3" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#2f5ad4"/><stop offset="100%" stop-color="#0f2462"/></linearGradient>
+                <linearGradient id="boot-iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b0907"/><stop offset="64%" stop-color="#120b08"/><stop offset="80%" stop-color="#6e3610"/><stop offset="91%" stop-color="#d9801f"/><stop offset="100%" stop-color="#ffc24d"/></linearGradient>
                 <path id="boot-lobe" d="M0 -11 C2.8 -6.7 3.7 -2.8 2.6 0 C1.6 2.2 -1.6 2.2 -2.6 0 C-3.7 -2.8 -2.8 -6.7 0 -11 Z"/>
               </defs>
               <circle cx="32" cy="34" r="23" fill="url(#boot-berry)"/>
               <ellipse cx="19" cy="26" rx="6" ry="4.1" fill="#fff" opacity="0.26" transform="rotate(-30 19 26)"/>
               <g fill="url(#boot-calyx)" transform="translate(32 15.5) scale(1 0.62)"><use href="#boot-lobe"/><use href="#boot-lobe" transform="rotate(72)"/><use href="#boot-lobe" transform="rotate(144)"/><use href="#boot-lobe" transform="rotate(216)"/><use href="#boot-lobe" transform="rotate(288)"/><circle r="3.6" fill="#14266e"/></g>
-              <g class="boot-eyes"><ellipse cx="23.5" cy="33" rx="3.2" ry="5.7" fill="#0b0b14"/><ellipse cx="40.5" cy="33" rx="3.2" ry="5.7" fill="#0b0b14"/>
-              <ellipse cx="22.4" cy="30.4" rx="1" ry="1.5" fill="#fff" opacity="0.9"/><ellipse cx="39.4" cy="30.4" rx="1" ry="1.5" fill="#fff" opacity="0.9"/></g>
-              <path d="M26.5 42.4 Q32 46.2 37.5 42.4" fill="none" stroke="#0b0b14" stroke-width="2.2" stroke-linecap="round"/>
+              <g class="boot-eyes"><rect x="18.4" y="25.6" width="9.6" height="14.8" rx="4.8" fill="url(#boot-iris)"/><rect x="36.0" y="25.6" width="9.6" height="14.8" rx="4.8" fill="url(#boot-iris)"/><circle cx="21.38" cy="28.86" r="1.63" fill="#fff"/><circle cx="25.12" cy="34.92" r="0.55" fill="#fff" opacity="0.85"/><circle cx="38.98" cy="28.86" r="1.63" fill="#fff"/><circle cx="42.72" cy="34.92" r="0.55" fill="#fff" opacity="0.85"/></g>
+              <path d="M28.4 43.6 Q32 46.4 35.6 43.6" fill="none" stroke="#0b0b14" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
         <div class="boot-floor"></div>
+        <div class="boot-bar" aria-hidden="true"><div id="boot-fill"></div></div>
         <p class="boot-slow" id="boot-slow" hidden>Slow connection. Still loading.</p>
         <p class="boot-sr" id="boot-word" role="status">Getting ready</p>
       </div>
@@ -314,23 +287,23 @@
         var d = document.documentElement, el = document.getElementById('boot'), root = document.getElementById('root');
         if (!el || !root) return;
         var APP = /^#\/app(?:[\/?]|$)/, P = window.performance;
-        var MIN_MS = 900, CAP_MS = 15000, HOLD_MS = 200, FLY_MS = 560, LIFT_AT = 90, LIFT_MS = 520, ROW = 1;
+        var MIN_MS = 0, CAP_MS = 15000, HOLD_MS = 0, FLY_MS = 560, LIFT_AT = 0, LIFT_MS = 420, ROW = 1;
         // A load whose app was ready inside FAST_MS gets a shorter reveal: settle, run to 100,
         // hold and fade all shrink, Bloom's flight stays. On good wifi the full ceremony
         // was longer than the load itself (owner picked this, 2026-10-16).
         var FAST_MS = 1500, quick = false;
-        var QUICK_MS = 80, SLOW_MIN = 250, SLOW_MAX = 700;
+        var QUICK_MS = 26, SLOW_MIN = 250, SLOW_MAX = 700;
         var ORDER = ['parsed', 'entry', 'game', 'ready', 'settled'];
         var W = { parsed: 5, entry: 25, game: 30, ready: 30, settled: 10 };
         var FIRST_WORD = 'Getting ready';
         var hold = /[?&]boot=hold(?:&|$)/.test(location.search);
-        var strip = document.getElementById('boot-strip'), word = document.getElementById('boot-word'), slow = document.getElementById('boot-slow');
+        var strip = document.getElementById('boot-strip'), fill = document.getElementById('boot-fill'), word = document.getElementById('boot-word'), slow = document.getElementById('boot-slow');
         var meter = el.querySelector('[role="progressbar"]');
         var rows = '';
         for (var i = 0; i <= 100; i++) rows += '<span>' + i + '</span>';
         strip.innerHTML = rows;
         var up = false, run = 0, got = {}, finished = false, closing = false, capped = false, middle = '', live = false, reduced = false;
-        var anim = null, segs = [], planAt = 0, at = 0, t0 = 0, ariaTimer = 0, capTimer = 0, seen = 0, base = 0, bump = 0;
+        var anim = null, flow = null, segs = [], planAt = 0, at = 0, t0 = 0, ariaTimer = 0, capTimer = 0, seen = 0, base = 0, bump = 0;
         var entered = document.readyState !== 'loading';
         function wordFor(v) {
           if (v >= 100) return 'Ready';
@@ -345,7 +318,7 @@
           meter.setAttribute('aria-valuenow', String(v));
           meter.setAttribute('aria-valuetext', v + ' percent, ' + w);
         }
-        function paint(v) { strip.style.transform = 'translateY(' + -ROW * v + 'em)'; }
+        function paint(v) { strip.style.transform = 'translateY(' + -ROW * v + 'em)'; fill.style.transform = 'translateX(' + (v - 100) + '%)'; }
         function current() {
           if (!anim) return at;
           var t = P.now() - planAt, v = at;
@@ -359,19 +332,21 @@
         function stop() {
           var v = current();
           if (anim) anim.cancel();
-          anim = null; segs = []; at = v; paint(v);
+          if (flow) flow.cancel();
+          anim = flow = null; segs = []; at = v; paint(v);
           return v;
         }
         function animate(out, done) {
-          var total = 0, keys = [], time = 0, from = at;
+          var total = 0, keys = [], bar = [], time = 0, from = at;
           for (var i = 0; i < out.length; i++) total += out[i].ms;
           for (i = 0; i <= out.length; i++) {
             var val = i === 0 ? from : out[i - 1].to, k = { offset: time / total, transform: 'translateY(' + -ROW * val + 'em)' };
             if (i < out.length) { k.easing = 'steps(' + (out[i].to - val) + ', end)'; time += out[i].ms; }
-            keys.push(k);
+            keys.push(k); bar.push({ offset: k.offset, transform: 'translateX(' + (val - 100) + '%)' });
           }
           segs = out; planAt = P.now();
           anim = strip.animate(keys, { duration: total, fill: 'forwards' });
+          flow = fill.animate(bar, { duration: total, fill: 'forwards' });
           if (done) anim.onfinish = done;
         }
         function plan(fromFiles) {
@@ -388,11 +363,13 @@
           say(v);
           var out = [];
           if (sum >= 100) {
-            if (v < 100) out.push({ to: 100, ms: quick ? Math.min(200, (100 - v) * 8) : Math.min(400, (100 - v) * 15) });
+            // The page is ready, so the count does not get to finish first: it runs out while the curtain is already going up.
+            if (v < 100) animate([{ to: 100, ms: Math.min(120, (100 - v) * 4) }]);
+            say(100); finish(); return;
           } else {
             var from = v, spent = 0;
-            if (low > from) { out.push({ to: low, ms: Math.min(500, (low - from) * 25) }); spent += out[out.length - 1].ms; from = low; }
-            var quick = Math.min(top, sum + Math.floor(next * 0.4));
+            if (low > from) { out.push({ to: low, ms: Math.min(260, (low - from) * 14) }); spent += out[out.length - 1].ms; from = low; }
+            var quick = Math.min(top, sum + Math.floor(next * 0.6));
             if (quick > from) { out.push({ to: quick, ms: (quick - from) * QUICK_MS }); spent += out[out.length - 1].ms; from = quick; }
             if (top > from) {
               var left = t0 + (capped ? 2 : 1) * CAP_MS - P.now() - spent;
@@ -431,12 +408,8 @@
           if (!force && !shown()) { setTimeout(function () { if (run === mine) reveal(); }, 100); return; }
           closing = true;
           clearInterval(ariaTimer); clearTimeout(capTimer);
-          var v = stop();
-          if (v >= 100 || !live) { at = 100; paint(100); say(100); handoff(mine); return; }
-          animate([{ to: 100, ms: Math.min(700, (100 - v) * 20) }], function () {
-            say(100);
-            setTimeout(function () { handoff(mine); }, quick ? 0 : HOLD_MS);
-          });
+          say(100);
+          handoff(mine);
         }
         function bloomTarget() {
           var list = root.querySelectorAll('.berry-origin'), best = null, area = 0;
@@ -505,7 +478,8 @@
             setTimeout(function () { if (run === mine) close(true); }, (reduced ? 160 : quick ? 160 : 200) + 20);
           }
           if (reduced) { el.offsetWidth; fade(); return; }
-          var target = bloomTarget();
+          // A quick open has nothing to celebrate: the curtain goes up and the student is in. Bloom flies on the slower ones.
+          var target = quick ? null : bloomTarget();
           setTimeout(function () { if (run === mine) el.setAttribute('data-lift', ''); }, target ? LIFT_AT : 0);
           if (!target) {
             el.setAttribute('data-boot', 'carry');
@@ -531,20 +505,19 @@
           return !!got.ready || P.now() - t0 > 2 * CAP_MS;
         }
         function settle() {
-          var mine = run, start = 0, clear = 0, last = 0, smooth = 0;
+          var mine = run, start = 0, clear = 0;
           function frame(now) {
             if (run !== mine || got.settled) return;
             if (!start) start = now;
             if (!clear && !gateUp()) clear = now;
-            if (clear) { smooth = last && now - last < 25 ? smooth + 1 : 0; last = now; }
-            if (clear && (smooth >= 4 || now - clear > (quick ? 150 : 400))) step('settled'); else requestAnimationFrame(frame);
+            if (clear && now > clear) step('settled'); else requestAnimationFrame(frame);
           }
           requestAnimationFrame(frame);
         }
         function open() {
           if (up) return;
           var again = run > 0;
-          up = true; run++; finished = false; closing = false; capped = false; quick = false; middle = ''; anim = null; segs = []; at = 0;
+          up = true; run++; finished = false; closing = false; capped = false; quick = false; middle = ''; anim = flow = null; segs = []; at = 0;
           got = { parsed: true }; if (entered) got.entry = true;
           if (again) at = W.parsed + (entered ? W.entry : 0);
           reduced = d.getAttribute('data-motion') === 'reduced';

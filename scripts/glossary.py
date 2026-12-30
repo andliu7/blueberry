@@ -199,7 +199,7 @@ SHORTHANDS = [
      "Starts a radical reaction, like a peroxide.", "CC(C)(C#N)N=NC(C)(C)C#N"),
     ("NaBH4", [], "sodium borohydride", "reagent",
      "A mild hydride: aldehydes and ketones to alcohols. Fine in water or alcohol.", "[Na+].[BH4-]"),
-    ("LiAlH4", ["LAH"], "lithium aluminium hydride", "reagent",
+    ("LiAlH4", ["LAH"], "lithium aluminum hydride", "reagent",
      "A strong hydride: also esters, acids and amides. Dry ether first, then the H3O+ workup.",
      "[Li+].[AlH4-]"),
     ("DIBAL-H", ["DIBAL"], "diisobutylaluminium hydride", "reagent",
@@ -211,7 +211,7 @@ SHORTHANDS = [
     ("DMAP", [], "4-(dimethylamino)pyridine", "reagent",
      "A catalyst that speeds up acylation.", "CN(C)c1ccncc1"),
     ("Tollens", ["Tollens' reagent"], "Tollens' reagent, Ag(NH3)2+", "reagent",
-     "Oxidises an aldehyde to the acid and leaves a silver mirror: the aldehyde test.", "[Ag+].N.N"),
+     "Oxidizes an aldehyde to the acid and leaves a silver mirror: the aldehyde test.", "[Ag+].N.N"),
     ("H3O+", ["workup"], "hydronium, the acid workup", "reagent",
      "Protonates the alkoxide a reaction leaves behind, giving the alcohol.", "[OH3+]"),
 ]

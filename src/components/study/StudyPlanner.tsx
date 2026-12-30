@@ -7,12 +7,15 @@
  * `children` is a function: this component owns the plan and hands the
  * calendar the layer to draw, so the calendar never reads the plan itself.
  */
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CalendarClock, Eye, EyeOff, Settings2, Wand2 } from "lucide-react";
 import type { CourseDate } from "@/components/ui/event-manager";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { CHARGE_ENTRY_COST } from "@blueberry/economy";
 import { progress } from "@/game/app/progress";
 import { decks } from "@/game/cards/store";
+import type { ChargeGateNode } from "@/game/charge/chargeGateModel";
+import { enterLesson } from "@/game/charge/enterLesson";
 import { Berry } from "@/game/mascot/Berry";
 import { mistakeBank } from "@/game/mistakes/mistakeBank";
 import { savedPlan } from "@/game/syllabus/syllabusWeeks";
@@ -31,25 +34,52 @@ import {
   minutesText,
   moveItem,
   NO_DAYS_OFF,
+  openFrom,
   patchItem,
+  plusDays,
   rebalance,
   refusal,
+  studyDays,
   removeItem,
-  tickFinished,
   toggleDone,
   unfinished,
   type StudyItem,
   type StudyPlan,
 } from "@/lib/studyPlan/plan";
+import { readLessonTimes } from "@/lib/studyPlan/measured";
 import { studyPlanStore } from "@/lib/studyPlan/store";
-import { buildWork, gameFacts, isFinished, planUnits, startedUnits } from "@/lib/studyPlan/work";
+import { useToday } from "@/lib/studyPlan/today";
+import { buildWork, gameFacts, lessonDoor, planUnits, settle, startedUnits } from "@/lib/studyPlan/work";
 import { AddDialog } from "./AddDialog";
 import { ItemDialog, type ItemEdit } from "./ItemDialog";
-import { LIMITS, PlanDialog, type KnownExam, type PlanChoice } from "./PlanDialog";
+import { datesOf, LIMITS, PlanDialog, type KnownExam, type PlanChoice } from "./PlanDialog";
 import type { StudyLayer } from "./StudyLayer";
+import { TODAY_ID, TodayCard, type OnStart } from "./TodayCard";
 import "./study.css";
 
+const loadEnergySheet = () => import("./EnergySheet");
+const EnergySheet = lazy(loadEnergySheet);
+
 type Open = null | { kind: "create" } | { kind: "rebalance" } | { kind: "settings" } | { kind: "item"; id: string } | { kind: "add"; date: string } | { kind: "new"; item: StudyItem };
+
+/** A week, what the plan dialog starts from. */
+const DEFAULT_DAYS = 7;
+/** Study days left in the plan, from this day on. */
+const daysLeft = (plan: StudyPlan, from: string) => studyDays(plan.start > from ? plan.start : from, plan.exam.date, plan.daysOff).length;
+
+/** What the Rebalance dialog opens on. An exam that is here or gone cannot be planned towards, so it opens on a number of days. */
+function rebalanceFrom(plan: StudyPlan, today: string): PlanChoice {
+  const kept = { examTitle: plan.exam.title, unitIds: plan.unitIds, dailyLimit: plan.dailyLimit };
+  const from = openFrom(plan, today);
+  const open = plan.start > from ? plan.start : from;
+  if (plan.noExam) return { ...kept, dates: { start: open, examDate: plan.exam.date, daysOff: plan.daysOff }, days: daysLeft(plan, open) || DEFAULT_DAYS };
+  if (plan.exam.date <= today) return { ...kept, dates: { start: open, examDate: "", daysOff: plan.daysOff }, days: DEFAULT_DAYS };
+  return { ...kept, dates: { start: open < plan.exam.date ? open : today, examDate: plan.exam.date, daysOff: plan.daysOff }, days: null };
+}
+
+const TITLE_ID = "study-plan-title";
+/** With what was pressed gone, focus goes to Today, or to the plan's own title. */
+const focusPlan = () => (document.getElementById(TODAY_ID) ?? document.getElementById(TITLE_ID))?.focus();
 
 export function StudyPlanner({ courseDates, children }: { courseDates: readonly CourseDate[]; children: (layer: StudyLayer | null) => ReactNode }) {
   const plan = useSyncExternalStore(studyPlanStore.subscribe, studyPlanStore.getSnapshot, () => null);
@@ -59,13 +89,35 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
   const deckState = useSyncExternalStore(decks.subscribe, decks.getSnapshot);
   const syllabusSaved = useSyncExternalStore(syllabusStore.subscribe, syllabusStore.getSnapshot, () => null);
   const syllabus = useMemo(() => (syllabusSaved === null ? null : savedPlan()), [syllabusSaved]);
-  const facts = useMemo(() => gameFacts(journal, mistakes.entries, deckState), [journal, mistakes, deckState]);
+  const facts = useMemo(() => gameFacts(journal, mistakes.entries, deckState, readLessonTimes()), [journal, mistakes, deckState]);
 
-  const [today] = useState(() => isoOf(new Date()));
+  const today = useToday();
+  const reducedMotion = useReducedMotionPref();
+  /** The lesson there was not enough energy for. */
+  const [gate, setGate] = useState<ChargeGateNode | null>(null);
+  // Fetched ahead once the energy is too low for a checkpoint, the dearest entry on a plan, so the sheet answers the press at once.
+  const low = progress.getSnapshot().economy.charge.current < CHARGE_ENTRY_COST.final;
+  useEffect(() => {
+    if (plan !== null && low) loadEnergySheet().catch(() => undefined);
+  }, [plan === null, low]);
   const [open, setOpen] = useState<Open>(null);
   const [slideKey, setSlideKey] = useState(0);
   const [notice, setNotice] = useState<{ text: string; undo?: StudyPlan } | null>(null);
   const close = () => setOpen(null);
+  /** What opened the dialog. Radix only returns focus to its own trigger, and these dialogs are opened from many places. */
+  const opener = useRef<Element | null>(null);
+  const show = (next: Open) => {
+    if (open === null) opener.current = document.activeElement;
+    setOpen(next);
+  };
+  const giveFocusBack = (event: Event) => {
+    event.preventDefault();
+    // One dialog handed over to another, which holds the focus now.
+    if (document.querySelector("[role='dialog']") !== null) return;
+    const back = opener.current;
+    if (back instanceof HTMLElement && back !== document.body) back.focus();
+    if (back === null || document.activeElement !== back) focusPlan();
+  };
   /** Save, and drop the last message: an old Undo would take this change back too. */
   const write = (next: StudyPlan | null) => {
     studyPlanStore.replace(next);
@@ -77,12 +129,16 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
     if (now !== null) write(step(now));
   };
 
-  // Work finished in the game ticks itself off, now and whenever the game changes under this page.
+  // Work finished in the game ticks itself off and times follow the student's pace, now and whenever the game changes under this page.
   useEffect(() => {
     if (plan === null) return;
-    const next = tickFinished(plan, (item) => isFinished(item, facts, plan.createdAt), new Date());
-    if (next !== plan) studyPlanStore.replace(next);
-  }, [plan, facts]);
+    const next = settle(plan, facts, today, new Date());
+    if (next.plan !== plan) studyPlanStore.replace(next.plan);
+    if (next.caughtUp) {
+      setNotice({ text: "Your plan is up to date. What was left is spread over the days ahead." });
+      setSlideKey((key) => key + 1);
+    }
+  }, [plan, facts, today]);
 
   const exams = useMemo((): KnownExam[] => {
     const known: KnownExam[] = [];
@@ -111,30 +167,41 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
     write(next);
   };
 
+  /** Into a lesson the way the Path goes in: the same page, the same price, and the energy sheet when there is too little. */
+  const start: OnStart = (event, node) => {
+    const door = node === undefined ? null : lessonDoor(node);
+    if (door === null) return;
+    event.preventDefault();
+    if (enterLesson(door)) return;
+    close();
+    setGate(door);
+  };
+
   const layer: StudyLayer | null =
     plan === null || !plan.shown
       ? null
       : {
           items: plan.hideDone ? plan.items.filter((item) => item.doneAt === null) : plan.items,
           today,
-          exam: courseDates.some((entry) => entry.kind === "exam" && isoOf(entry.start) === plan.exam.date) ? null : plan.exam,
+          exam: plan.noExam || courseDates.some((entry) => entry.kind === "exam" && isoOf(entry.start) === plan.exam.date) ? null : plan.exam,
           isOff: (iso) => iso >= plan.start && iso < plan.exam.date && isDayOff(plan.daysOff, iso),
           canAdd: (iso) => refusal(plan, iso, today) === null,
-          onOpen: (id) => setOpen({ kind: "item", id }),
+          onOpen: (id) => show({ kind: "item", id }),
           onToggle: (id) => change((now) => toggleDone(now, id, new Date())),
           onMove: move,
-          onAdd: (date) => setOpen({ kind: "add", date }),
+          onAdd: (date) => show({ kind: "add", date }),
           slideKey,
         };
 
-  const create = (choice: PlanChoice) => {
+  const create = (picked: PlanChoice) => {
+    const choice = { ...picked, dates: datesOf(picked) };
     const next = createPlan({
       work: workFor(choice.unitIds),
       dates: choice.dates,
       examTitle: choice.examTitle,
       unitIds: choice.unitIds,
       dailyLimit: choice.dailyLimit,
-      minutesFrom: facts.lessonMinutes === null ? "rule" : "yours",
+      noExam: choice.days !== null,
       now: new Date(),
     });
     if (next === null) return;
@@ -144,7 +211,11 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
 
   const redo = (choice: PlanChoice) => {
     if (plan === null) return;
-    const next = rebalance({ ...plan, dailyLimit: choice.dailyLimit }, choice.dates, today);
+    const next = rebalance(
+      { ...plan, dailyLimit: choice.dailyLimit, noExam: choice.days !== null, exam: { ...plan.exam, title: choice.examTitle } },
+      datesOf(choice),
+      today,
+    );
     write(next);
     setSlideKey((key) => key + 1);
     setNotice({ text: `${plural(unfinished(plan).length, "item", "items")} spread out again.`, undo: plan });
@@ -160,23 +231,37 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
   };
 
   const next = exams[0];
+  const estimate =
+    facts.pace === null
+      ? "Times are estimates, from how many questions each lesson asks and how many cards each deck holds."
+      : "Times are estimates, matched to how long your own lessons take.";
   return (
     <>
       <PlanBar
         plan={plan}
         today={today}
         notice={notice}
-        onCreate={() => setOpen({ kind: "create" })}
-        onRebalance={() => setOpen({ kind: "rebalance" })}
-        onSettings={() => setOpen({ kind: "settings" })}
+        onCreate={() => show({ kind: "create" })}
+        onRebalance={() => show({ kind: "rebalance" })}
+        onSettings={() => show({ kind: "settings" })}
         onShow={() => plan !== null && write({ ...plan, shown: !plan.shown })}
         onUndo={(before) => {
           write(before);
           setSlideKey((key) => key + 1);
+          focusPlan();
         }}
-      />
+      >
+        {plan !== null && (
+          <TodayCard plan={plan} today={today} journal={journal} onToggle={(id) => change((now) => toggleDone(now, id, new Date()))} onOpen={(id) => show({ kind: "item", id })} onStart={start} />
+        )}
+      </PlanBar>
       {children(layer)}
 
+      {gate !== null && (
+        <Suspense fallback={null}>
+          <EnergySheet node={gate} onClose={() => setGate(null)} reducedMotion={reducedMotion} />
+        </Suspense>
+      )}
       {open?.kind === "create" && (
         <PlanDialog
           mode="create"
@@ -188,13 +273,11 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
             examTitle: next?.title ?? "My exam",
             unitIds: next?.unitIds ?? startedUnits(facts),
             dailyLimit: DEFAULT_DAILY_LIMIT,
+            days: DEFAULT_DAYS,
           }}
           workFor={workFor}
-          estimate={
-            facts.lessonMinutes === null
-              ? "Times are estimates, from how many questions each lesson asks and how many cards each deck holds."
-              : `Times are estimates, matched to your own pace. Your usual lesson takes about ${minutesText(facts.lessonMinutes)}.`
-          }
+          estimate={estimate}
+          onCloseAutoFocus={giveFocusBack}
           onDone={create}
           onClose={close}
         />
@@ -203,14 +286,10 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
         <PlanDialog
           mode="rebalance"
           today={today}
-          initial={{
-            dates: { start: plan.start > today ? plan.start : today, examDate: plan.exam.date, daysOff: plan.daysOff },
-            examTitle: plan.exam.title,
-            unitIds: plan.unitIds,
-            dailyLimit: plan.dailyLimit,
-          }}
+          initial={rebalanceFrom(plan, today)}
           workFor={leftWork}
-          estimate="Times are estimates."
+          estimate={estimate}
+          onCloseAutoFocus={giveFocusBack}
           onDone={redo}
           onClose={close}
         />
@@ -226,6 +305,7 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
             setNotice({ text: `${plural(work.length, "item", "items")} added.`, undo: plan });
             close();
           }}
+          onCloseAutoFocus={giveFocusBack}
           onOwn={() =>
             setOpen({
               kind: "new",
@@ -240,11 +320,13 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
           key={picked.id}
           item={picked}
           isNew={open?.kind === "new"}
-          examDate={plan.exam.date}
+          lastDate={plan.noExam ? plusDays(plan.exam.date, -1) : plan.exam.date}
           today={today}
+          onCloseAutoFocus={giveFocusBack}
           refuse={(iso) => refusal(plan, iso, today)}
           onSave={(edit) => saveItem(picked, edit)}
           onToggle={() => change((now) => toggleDone(now, picked.id, new Date()))}
+          onStart={start}
           onRemove={() => {
             write(removeItem(plan, picked.id));
             setNotice({ text: `Took "${picked.title}" off your plan.`, undo: plan });
@@ -257,6 +339,7 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
         <SettingsDialog
           plan={plan}
           onChange={write}
+          onCloseAutoFocus={giveFocusBack}
           onReset={() => {
             write(null);
             close();
@@ -279,6 +362,7 @@ function PlanBar({
   onSettings,
   onShow,
   onUndo,
+  children,
 }: {
   plan: StudyPlan | null;
   today: string;
@@ -288,6 +372,8 @@ function PlanBar({
   onSettings: () => void;
   onShow: () => void;
   onUndo: (before: StudyPlan) => void;
+  /** Today, inside the same card. */
+  children: ReactNode;
 }) {
   const reducedMotion = useReducedMotionPref();
   if (plan === null)
@@ -297,8 +383,8 @@ function PlanBar({
           <Berry mood="happy" sizePx={52} reducedMotion={reducedMotion} />
         </span>
         <div className="min-w-0 flex-1 basis-52">
-          <h2 className="title-face text-lg font-extrabold text-[var(--bb-deep)]">Exam coming up? Let's plan it.</h2>
-          <p className="text-sm text-[var(--site-quiet)]">Tell me the day and I'll spread your Blueberry work out before it.</p>
+          <h2 id={TITLE_ID} tabIndex={-1} className="title-face text-lg font-extrabold text-[var(--bb-deep)]">A plan for you</h2>
+          <p className="text-sm text-[var(--site-quiet)]">Pick your units and a number of days. I'll set your lessons for each one.</p>
         </div>
         <button type="button" className="sch-btn w-full sm:w-auto" onClick={onCreate}>
           Make a study plan
@@ -309,16 +395,16 @@ function PlanBar({
   const total = plan.items.length;
   const done = plan.items.filter((item) => item.doneAt !== null).length;
   const late = behind(plan, today);
-  const left = daysBetween(today, plan.exam.date);
+  const left = plan.noExam ? daysLeft(plan, today) : daysBetween(today, plan.exam.date);
   const all = total > 0 && done === total;
   const named = plan.exam.title === "My exam" ? "your exam" : plan.exam.title;
-  const until = left > 0 ? `${plural(left, "day", "days")} until ${named}` : `${named[0]!.toUpperCase()}${named.slice(1)} ${left === 0 ? "is today" : "has passed"}`;
+  const until = plan.noExam ? (left > 0 ? `${plural(left, "study day", "study days")} left` : "Your days are up") : left > 0 ? `${plural(left, "day", "days")} until ${named}` : `${named[0]!.toUpperCase()}${named.slice(1)} ${left === 0 ? "is today" : "has passed"}`;
   return (
     <section aria-label="Study plan" className="mb-4 rounded-2xl bg-[color-mix(in_srgb,var(--bb-wash)_55%,var(--card))] p-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-56">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h2 className="title-face text-base font-extrabold text-[var(--bb-deep)]">
+            <h2 id={TITLE_ID} tabIndex={-1} className="title-face text-base font-extrabold text-[var(--bb-deep)]">
               {done} of {total} done
             </h2>
             <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--bb-deep)]">
@@ -331,7 +417,7 @@ function PlanBar({
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <button type="button" className="sch-ghost" onClick={onRebalance} disabled={all || left <= 0}>
+          <button type="button" className="sch-ghost" onClick={onRebalance} disabled={all}>
             <Wand2 aria-hidden className="size-4" />
             Rebalance
           </button>
@@ -355,10 +441,13 @@ function PlanBar({
           </p>
         ) : all ? (
           <p className="mt-2 text-sm font-semibold text-[var(--bb-deep)]">That's everything on your plan. You got this.</p>
-        ) : late > 0 && left > 0 ? (
-          <p className="mt-2 text-sm text-[var(--bb-deep)]">{plural(late, "item is", "items are")} from earlier days. Rebalance finds {late === 1 ? "it" : "them"} a new day.</p>
+        ) : late > 0 || left < 0 ? (
+          <p className="mt-2 text-sm text-[var(--bb-deep)]">
+            {!plan.noExam && left === 0 ? "Good luck today. If your exam moved, press Rebalance to pick a new day." : `${plural(total - done, "item", "items")} to go. Press Rebalance to pick how many more days you want.`}
+          </p>
         ) : null}
       </div>
+      {children}
     </section>
   );
 }
@@ -373,7 +462,7 @@ function IconKey({ label, onClick, children }: { label: string; onClick: () => v
 
 /* ------------------------------------------------------------- settings */
 
-function SettingsDialog({ plan, onChange, onReset, onClose }: { plan: StudyPlan; onChange: (next: StudyPlan) => void; onReset: () => void; onClose: () => void }) {
+function SettingsDialog({ plan, onChange, onReset, onClose, onCloseAutoFocus }: { onCloseAutoFocus: (event: Event) => void; plan: StudyPlan; onChange: (next: StudyPlan) => void; onReset: () => void; onClose: () => void }) {
   const [sure, setSure] = useState(false);
   const own = plan.items.filter((item) => item.kind === "own").length;
   const notes = plan.items.filter((item) => item.note !== "").length;
@@ -386,7 +475,7 @@ function SettingsDialog({ plan, onChange, onReset, onClose }: { plan: StudyPlan;
   ];
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="schedule w-[min(27rem,calc(100vw-1.5rem))]! rounded-3xl!">
+      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="schedule w-[min(27rem,calc(100vw-1.5rem))]! rounded-3xl!">
         <DialogHeader>
           <DialogTitle className="title-face text-xl! font-extrabold! text-[var(--bb-deep)]!">{sure ? "Start over?" : "Study plan settings"}</DialogTitle>
           <DialogDescription>

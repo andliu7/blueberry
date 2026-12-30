@@ -170,7 +170,7 @@ export function caseProfile(c: CaseInfo, whole: boolean): EnergyProfile {
       { text: "No, backward only", why: "The step falls, putting the product on the lower side. Backward only would need a Keq far below one." },
     ],
     visual: { profiles: [caseProfile(c, false)], label: `${cap(c.acid.name)} plus ${c.base.name}`, reaction: c.row },
-    explanation: `The acid formed, ${c.conjAcid.name}, has pKa ${c.formedPka}, so the gap is ${c.gap} and Keq is ${sciText(c.keq)}, inside the 10⁻⁷ to 10⁷ window, so the step runs both ways. The acid used up is ${c.acid.name}, pKa ${c.usedPka}. ${cap(c.conjAcid.name)} has the higher pKa, so it is the weaker acid and the products are favoured: Keq ≈ 10^(${c.formedPka} − ${c.usedPka}) = 10^${c.gap}.`,
+    explanation: `The acid formed, ${c.conjAcid.name}, has pKa ${c.formedPka}, so the gap is ${c.gap} and Keq is ${sciText(c.keq)}, inside the 10⁻⁷ to 10⁷ window, so the step runs both ways. The acid used up is ${c.acid.name}, pKa ${c.usedPka}. ${cap(c.conjAcid.name)} has the higher pKa, so it is the weaker acid and the products are favored: Keq ≈ 10^(${c.formedPka} − ${c.usedPka}) = 10^${c.gap}.`,
     provenance: `${DERIVED} ${STRUCT} pKa from packages/curriculum pka.ts.`,
   });
 }
@@ -547,7 +547,7 @@ for (const id of CALC) {
     correct: { text: "Yes, both ways", why: `The gap is only ${minus(c.gap)}, so Keq is near ${sciText(c.keq)}, well inside the 10⁻⁷ to 10⁷ window. Some product always turns back.` },
     wrong: [
       { text: "No, forward only", why: `Forward only needs Keq above 10⁷. With pKa ${c.usedPka} against ${c.formedPka}, Keq is only near ${sciText(c.keq)}.` },
-      { text: "It does not happen at all", why: "A Keq below one favours the reactants, but some alkoxide still forms and turns back." },
+      { text: "It does not happen at all", why: "A Keq below one favors the reactants, but some alkoxide still forms and turns back." },
     ],
     visual: { profiles: [caseProfile(c, false)], label: `${cap(c.acid.name)} plus ${c.base.name}, two wells of nearly equal depth`, reaction: c.row },
     explanation: `Worked example. The acids are ${c.acid.name}, pKa ${c.usedPka} (an alcohol on the course table), and ${c.conjAcid.name}, pKa ${c.formedPka}. Keq ≈ 10^(${c.formedPka} − ${c.usedPka}) = 10^${minus(c.gap)}, inside the window, so the step runs both ways and the diagram shows two wells of nearly equal depth. Compare ${door.acid.name} with ${door.base.name}: Keq near ${sciText(door.keq)}, past 10⁷, a one way door.`,
@@ -633,7 +633,7 @@ function addQuiz(spec: Spec, concepts: readonly string[]): void {
 }
 
 {
-  // Both steps favour the products; only one is past the window. The key is read from classifyKeq, never typed.
+  // Both steps favor the products; only one is past the window. The key is read from classifyKeq, never typed.
   const phenol = caseInfo("phenol-hydroxide");
   const acetic = caseInfo("acetic-hydroxide");
   if (classifyKeq(phenol.keq) !== "reversible" || classifyKeq(acetic.keq) !== "one-way-forward") {
@@ -642,15 +642,15 @@ function addQuiz(spec: Spec, concepts: readonly string[]): void {
   addQuiz({
     id: "u2-qa-door",
     levels: [2],
-    prompt: "Phenol or acetic acid meets hydroxide. Both favour products. Pick the one way door.",
+    prompt: "Phenol or acetic acid meets hydroxide. Both favor products. Pick the one way door.",
     brief: `pKa: phenol ${phenol.usedPka}, acetic acid ${acetic.usedPka}, water ${acetic.formedPka}. The window is 10⁻⁷ to 10⁷.`,
     correct: {
       text: "Acetic acid with hydroxide",
       why: `${acetic.formedPka} − ${acetic.usedPka} = ${acetic.gap}, so Keq is near ${sciText(acetic.keq)}, past 10⁷. The acetate does not come back.`,
     },
     wrong: [
-      { text: "Phenol with hydroxide", why: `${phenol.formedPka} − ${phenol.usedPka} = ${phenol.gap}, a Keq near ${sciText(phenol.keq)}. That favours the products but sits inside the window, so some phenoxide turns back.` },
-      { text: "Both, since both favour the products", why: "Favoured is not the same as one way. Only a Keq past 10⁷ shuts the way back." },
+      { text: "Phenol with hydroxide", why: `${phenol.formedPka} − ${phenol.usedPka} = ${phenol.gap}, a Keq near ${sciText(phenol.keq)}. That favors the products but sits inside the window, so some phenoxide turns back.` },
+      { text: "Both, since both favor the products", why: "Favored is not the same as one way. Only a Keq past 10⁷ shuts the way back." },
     ],
     visual: {
       profiles: [caseProfile(phenol, false), caseProfile(acetic, false)],

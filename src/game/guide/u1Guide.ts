@@ -32,6 +32,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Allylic means the charged carbon sits right next to a C=C. Put the charge on the C=C carbon itself, or one carbon further away, and no pi pair can reach it. That charge gets no resonance.",
+            draw: "none",
             source: "u1-allylic-pick",
             quote: "In both, no pi pair can reach the empty orbital",
           },
@@ -91,6 +92,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "More s character in the lone pair's orbital steadies it, because s electrons sit closer to the nucleus. The order is sp > sp² > sp³.",
+            draw: "s",
             mark: "sp > sp² > sp³",
             source: "u1-ani-why-sp",
             quote: "s electrons sit closer to the nucleus. The order is sp > sp² > sp³.",
@@ -132,7 +134,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Using the cation ladder for a carbanion.",
-        fix: "Alkyl groups help cations but hurt anions, since donation fills an empty orbital and crowds a lone pair.",
+        fix: "Turn the ladder over. Methyl is best for an anion, because a carbon with a lone pair does not want more electrons.",
         source: "u1-qa-shared-rule",
         quote: "Alkyl groups help cations but hurt anions",
       },
@@ -216,6 +218,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "On a real diene, protonate the end carbon that leaves the best allylic cation, because the most stable cation forms fastest.",
+            draw: "cation",
             mark: "the best allylic cation",
             source: "u1-hx-isoprene-site",
             quote: "leaves the best allylic cation, because the most stable cation forms fastest.",
@@ -245,12 +248,14 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The temperature rule is the same as for HX, so cold gives the 1,2 dihalide.",
+            draw: "cold",
             mark: "the 1,2 dihalide",
             source: "u1-x2-cold-cl",
             quote: "The temperature rule is the same as for HX, so cold gives the 1,2 (kinetic) dihalide.",
           },
           {
             text: "Count equivalents, because one Br₂ saturates one C=C. Two Br₂ saturate both C=C bonds.",
+            draw: "both",
             mark: "both C=C bonds",
             source: "u1-x2-two-equiv",
             quote: "Two Br₂ saturate both C=C bonds",
@@ -262,13 +267,13 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Assuming 1,4 is always the major product when it is warm.",
-        fix: "Count the carbons on each product's C=C instead. The more substituted alkene is the more stable product.",
+        fix: "The label does not decide. Compare the two C=C, and pick the one with more carbons on it.",
         source: "u1-qb-rule",
         quote: "Decide the thermodynamic product by alkene substitution. The more substituted alkene is the more stable one, whichever label it has.",
       },
       {
         mistake: "Putting H⁺ on a middle carbon.",
-        fix: "Protonate an end carbon, because only that leaves a cation next to the other C=C.",
+        fix: "Try both. Only an end leaves the + beside the other C=C.",
         source: "u1-12v14-protonate",
         quote: "Protonate an END carbon of the diene",
       },
@@ -298,6 +303,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The allylic C-H breaks first because the radical it leaves spreads over two carbons.",
+            draw: "radical",
             mark: "spreads over two carbons",
             source: "u1-cd-nbs-weakest",
             quote: "The allylic C-H breaks first because the neighbouring pi bond spreads the radical it leaves over two carbons",
@@ -332,7 +338,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Reaching for a bottle of Br₂.",
-        fix: "Concentrated Br₂ adds across the C=C, which is why NBS keeps it dilute.",
+        fix: "Plenty of Br₂ adds across the alkene faster than the radical chain can run.",
         source: "u1-cd-qc-high-br2",
         quote: "With Br₂ concentrated, addition across the alkene outruns the radical chain",
       },
@@ -344,7 +350,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Thinking a peroxide changes the product.",
-        fix: "The initiator only starts the chain. Swap light for a peroxide and the products stay the same.",
+        fix: "Change the starter and the bromides you draw stay the same.",
         source: "u1-cd-qc-peroxide",
         quote: "So swapping light for peroxide leaves the chain and the products the same",
       },
@@ -384,6 +390,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Diene plus an alkene dienophile give a cyclohexene in one step. An alkyne keeps one extra C=C because only one of its pi bonds reacts.",
+            draw: "alkyne",
             mark: "a cyclohexene in one step",
             source: "u1-cd-da-ring",
             quote: "a diene and an alkene dienophile give a cyclohexene in one step",
@@ -414,6 +421,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes. Now the alkene's HOMO feeds the diene's LUMO.",
+            draw: "pair",
             mark: "the alkene's HOMO feeds the diene's LUMO",
             source: "mcq-ied-roles",
             quote: "Swap them and a different gap closes: alkene HOMO to diene LUMO",
@@ -433,6 +441,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "If a diene cannot reach s-cis, its two ends never reach the dienophile together, and no donor group can rescue it.",
+            draw: "locked",
             source: "u1-cd-dienes-edg-locked",
             quote: "A diene that cannot reach s-cis does not react, whatever its donor groups",
           },
@@ -489,12 +498,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Exo is the more stable adduct, yet endo forms faster. Tucked under the diene, the endo approach gets extra orbital overlap, which lowers its barrier.",
+            draw: "endo",
             mark: "endo forms faster",
             source: "u1-cd-st-endo",
             quote: "That extra orbital overlap lowers the barrier. So endo forms faster, though exo is more stable.",
           },
           {
-            text: "A cyclic diene gives a bridged bicycle, because its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one.",
+            text: "A cyclic diene gives a bridged ring system, because its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one.",
             source: "u1-cd-st-bridged",
             quote: "A cyclic diene gives a bridged bicycle, because its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one.",
           },
@@ -527,7 +537,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Trying a diene that is locked s-trans.",
-        fix: "A diene that cannot reach s-cis does no Diels-Alder, whatever its donor groups, because its ends never face the dienophile together.",
+        fix: "Leave it unreacted. A better donor group cannot fix the shape.",
         source: "u1-cd-dienes-strans",
         quote: "does not do a Diels-Alder",
       },
@@ -539,13 +549,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Losing the dienophile's cis or trans.",
-        fix: "Both new bonds form at once, on one face, so no bond gets a chance to rotate. Cis stays cis and trans stays trans.",
+        fix: "Nothing has time to rotate. Copy the alkene's pattern onto the ring.",
         source: "u1-cd-st-cis",
         quote: "cis stays cis and trans stays trans",
       },
       {
         mistake: "Calling exo the major adduct when the reaction is cold.",
-        fix: "Under kinetic control endo forms faster, so it is major even though exo is more stable.",
+        fix: "Cold means the faster product, and that is endo.",
         source: "u1-cd-st-endo",
         quote: "That extra orbital overlap lowers the barrier. So endo forms faster, though exo is more stable.",
       },

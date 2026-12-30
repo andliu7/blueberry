@@ -26,6 +26,7 @@
  * The clicks themselves (lock after CHECK, skip, the recap's verdict and the
  * map rebuild) are pinned in u1PrimingPlay.test.ts, which needs a DOM.
  */
+import { warmUpGiven, warmUpParts } from "../beats/warmUp";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -87,28 +88,17 @@ describe("every Unit 1 lesson opens on its preview", () => {
       expect(planLesson(node.id), node.id).not.toBeNull();
       const html = renderToStaticMarkup(createElement(BeatRunner, { node: node.id, onExit: () => {} }));
       expect(html, node.id).toContain(`data-preview="${node.id}"`);
-      const guess = guessFor(node.id);
-      if (guess === null) {
-        // No guess: the preview opens straight on the intro, and no map.
-        expect(html, node.id).toContain("Today you&#x27;ll learn");
-        expect(html, node.id).toContain("How it works");
-        expect(html, node.id).not.toContain("primer-chain");
-        expect(html, node.id).toContain("Start lesson");
-        expect(html, node.id).not.toContain("mcq-sheet");
-        continue;
-      }
-      expect(html, node.id).toContain("Guess first");
-      // CHECK waits for a pick; SKIP passes the guess.
-      expect(html, node.id).toContain(">Check<");
-      expect(html, node.id).toContain(">Skip<");
-      // renderToStaticMarkup escapes text, so look for the escaped form.
-      const escaped = (text: string) =>
-        text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#x27;");
-      for (const option of guess.options) expect(html, `${node.id}: ${option.text}`).toContain(escaped(option.text));
-      // The question screen itself has not mounted yet.
+      // CHANGED 28 Dec 2026 (owner): the Concept page opens first on every lesson. The guess is an optional warm-up
+      // behind its own key, so nothing of it is on the page until that key is pressed.
+      expect(html, node.id).toContain("Today you&#x27;ll learn");
+      expect(html, node.id).toContain("How it works");
+      expect(html, node.id).toContain("Continue");
+      // CHANGED 29 Dec 2026: never a warm-up the page has just answered (beats/warmUp.ts).
+      expect(html.includes("Warm up first"), node.id).toBe((guessFor(node.id) !== null && !warmUpGiven(node.id)) || warmUpParts(partsFor(node.id)) !== null);
+      expect(html, node.id).not.toContain("Guess first");
+      expect(html, node.id).not.toContain(">Check<");
+      // The question screen itself has not mounted yet, and there is no map at all.
       expect(html, node.id).not.toContain("mcq-sheet");
-      // The intro waits until the guess is checked or skipped, and there is no map at all.
-      expect(html, node.id).not.toContain("lesson-intro__learn");
       expect(html, node.id).not.toContain("primer-chain");
     }
   });

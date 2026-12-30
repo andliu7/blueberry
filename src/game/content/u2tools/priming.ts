@@ -476,12 +476,12 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "Which side chains survive an oxidant, and which are cut back?",
     guess: "u3-box-pxylene",
     ideas: [
-      { label: "A benzylic carbon goes to COOH", source: "u3-box-meet", quote: "KMnO₄ oxidises the benzylic carbon all the way to COOH." },
+      { label: "A benzylic carbon goes to COOH", source: "u3-box-meet", quote: "KMnO₄ oxidizes the benzylic carbon all the way to COOH." },
       { label: "The chain is cut back", via: ", and", source: "u3-box-ethyl", quote: "The whole chain is cut back to one carbon" },
       { label: "Without a benzylic H, nothing reacts", via: ", but", source: "u3-box-tbu-alone", quote: "it has no benzylic H" },
-      { label: "The director flips", via: ", and", source: "u3-box-flip", quote: "Oxidising CH₃ to COOH flips o/p to meta." },
+      { label: "The director flips", via: ", and", source: "u3-box-flip", quote: "Oxidizing CH₃ to COOH flips o/p to meta." },
     ],
-    bridge: { node: "u3-c-to-ch2", text: "Reducing a ketone flipped the director. Oxidising a methyl does the same in the other direction.", source: "u3-ch2-flip", quote: "the order of steps matters in a synthesis" },
+    bridge: { node: "u3-c-to-ch2", text: "Reducing a ketone flipped the director. Oxidizing a methyl does the same in the other direction.", source: "u3-ch2-flip", quote: "the order of steps matters in a synthesis" },
     placeholder: true,
   },
   "u3-sequencing": {
@@ -500,7 +500,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     bigIdea: "Why does a side chain brominate where the ring does not?",
     guess: "u3-bbr-propyl",
     ideas: [
-      { label: "The ring stabilises the radical", source: "u3-bbr-meet", quote: "the sp³ carbon bonded to the ring, whose radical the ring stabilises" },
+      { label: "The ring stabilizes the radical", source: "u3-bbr-meet", quote: "the sp³ carbon bonded to the ring, whose radical the ring stabilizes" },
       { label: "It needs a benzylic H", via: ", so", source: "u3-bbr-tbu", quote: "With no benzylic H there is no benzylic bromination." },
       { label: "Count the benzylic H", via: ", and", source: "u3-bbr-count", quote: "Only the CH₂ bonded to the ring is benzylic" },
     ],
@@ -574,7 +574,7 @@ export const U3_PRIMING: Readonly<Record<string, LessonPriming>> = {
     ideas: [
       { label: "A group can change class", source: "u3-flip-which", quote: "Oxidation and reduction change the first atom on the ring, and with it the class." },
       { label: "Direct, then flip", via: ", so", source: "u3-flip-slip-oxfirst", quote: "Direct while the group still points the right way." },
-      { label: "Flip first for meta", via: ", or", source: "u3-seq-mnba", quote: "This time you want meta, so oxidise first." },
+      { label: "Flip first for meta", via: ", or", source: "u3-seq-mnba", quote: "This time you want meta, so oxidize first." },
     ],
     // 30 Nov 2026 (UNIT-3-PLAN): blocking now sits between sequencing and this lesson.
     bridge: { node: "u3-blocking", text: "The blocker went on, did its job and came off. A flip keeps the group but changes what it directs.", source: "u3-blk-step3", quote: "Hot dilute acid takes off only the SO₃H." },

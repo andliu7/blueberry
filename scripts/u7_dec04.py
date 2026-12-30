@@ -387,9 +387,9 @@ def route_step(s: str, rid: str) -> tuple[list[str], str | None]:
         if not hits:
             if has(s, ALCOHOL):
                 return [], "PCC needs an H on the OH carbon, and this alcohol has none."
-            return [], "PCC oxidises an alcohol, and this molecule has none."
+            return [], "PCC oxidizes an alcohol, and this molecule has none."
         if len(hits) > 1:
-            return [], "Two alcohols would both be oxidised, so routes do not use PCC here."
+            return [], "Two alcohols would both be oxidized, so routes do not use PCC here."
         return [g.canon(g.pcc(s))], None
     imine = has(s, IMINE)
     if rid == "nabh4":
@@ -536,7 +536,7 @@ def routes() -> None:
           "Four carbons became seven, and the product is a ketone, not an alcohol.",
           ("CCCC=O", "butanal"), ("CCCC(=O)CCC", "heptan-4-one"),
           3, ["prm", "h3o", "pcc"],
-          "Add the missing propyl with CH₃CH₂CH₂MgBr, protonate the alkoxide with H₃O⁺ to give heptan-4-ol, then oxidise that CH-OH to the ketone with PCC. PCC works only once the O-H exists, so it comes last.",
+          "Add the missing propyl with CH₃CH₂CH₂MgBr, protonate the alkoxide with H₃O⁺ to give heptan-4-ol, then oxidize that CH-OH to the ketone with PCC. PCC works only once the O-H exists, so it comes last.",
           pv("every step run through rule A (alkoxide kept), protonation and Unit 5's PCC step"), 3, g.SYN)
     route(node, "u7-sy-route-protect",
           "Make 5-hydroxypentan-2-one from methyl 4-oxopentanoate. Add one step at a time.",
@@ -578,7 +578,7 @@ def routes() -> None:
           ("CCCCO", "butan-1-ol"), ("CCCC(=O)CCC", "heptan-4-one"),
           4, ["pcc", "prm", "h3o", "pcc"],
           "PCC stops a primary alcohol at the aldehyde, butanal. CH₃CH₂CH₂MgBr adds the missing three carbons and leaves an alkoxide, "
-          "H₃O⁺ protonates it to heptan-4-ol, and PCC oxidises that secondary alcohol to the ketone.",
+          "H₃O⁺ protonates it to heptan-4-ol, and PCC oxidizes that secondary alcohol to the ketone.",
           pv("every step run through Unit 5's PCC step, rule A (alkoxide kept), protonation and PCC again"), 3, g.SYN)
     # Round 3 (10 Dec 2026, critic): Chad's Wittig retrosynthesis, cyclohexene to butylidenecyclohexane, and an
     # imine retrosynthesis. Work back from the target: the C=C came from a C=O and an ylide; the C=N from a C=O and an amine.
@@ -587,7 +587,7 @@ def routes() -> None:
           "Work back from the C=N. It came from a ketone and an amine, so first make the ketone.",
           ("CCCC=O", "butanal"), ("CCCC(=NC)CC", "N-methylhexan-3-imine"),
           4, ["etm", "h3o", "pcc", "mea"],
-          "Work back: the C=N came from hexan-3-one and CH₃NH₂. Hexan-3-one is hexan-3-ol oxidised by PCC, and hexan-3-ol is butanal plus an ethyl Grignard. "
+          "Work back: the C=N came from hexan-3-one and CH₃NH₂. Hexan-3-one is hexan-3-ol oxidized by PCC, and hexan-3-ol is butanal plus an ethyl Grignard. "
           "Forward: CH₃CH₂MgBr, H₃O⁺, PCC, then CH₃NH₂ with acid.",
           pv("every step run through rule A (alkoxide kept), protonation, Unit 5's PCC step and rule C with a primary amine"), 3, g.SYN)
 

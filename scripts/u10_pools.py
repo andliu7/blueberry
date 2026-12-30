@@ -14,7 +14,7 @@ SMARTS or a graph edit run by RDKit; the script never types a product.
 
 L. Lone pair class (basicity): an N bonded to a C=O carbon is an amide N, an
    N bonded to an aromatic ring is an aryl N, an aromatic N carrying an H is a
-   pyrrole N (lone pair in the sextet), anything else is a localised alkyl N.
+   pyrrole N (lone pair in the sextet), anything else is a localized alkyl N.
    The order alkyl > aryl > amide is the course outline's (a convention).
 R. Reductive amination: C=O of an aldehyde or ketone plus an N-H: the O is
    dropped and the carbonyl carbon bonds to N.
@@ -46,7 +46,7 @@ win (para before ortho), that only a primary aryl amine gives a usable
 diazonium salt, that the azo electrophile needs a strongly activated ring,
 SN2 wanting a primary halide, the Hofmann (less substituted) alkene, that
 NaBH3CN reduces the iminium and not the C=O, that the Hofmann rearrangement
-needs C(=O)NH2, and that H2O2 oxidises only a tertiary amine to the N-oxide.
+needs C(=O)NH2, and that H2O2 oxidizes only a tertiary amine to the N-oxide.
 No mechanism (arrows, the migration step, syn geometry of the Cope) is
 asserted here; the owner report lists what was left out.
 
@@ -898,7 +898,7 @@ EWG = ("ewg_edg_rubric",)
 PROT = ("protecting_group_strategy",)
 OX = ("oxidation_state_ladder",)
 
-BASIC_CONV = ("basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised "
+BASIC_CONV = ("basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized "
               "(the course outline's order)")
 SAND_CONV = ("the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, "
              "water with heat OH, H3PO2 H")
@@ -911,7 +911,7 @@ SN2_CONV = "SN2 by azide, cyanide or phthalimide wants a primary (or methyl) hal
 HOFE_CONV = "Hofmann elimination of a quaternary ammonium hydroxide gives the less substituted alkene"
 CNBH3_CONV = "NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from"
 HOFR_CONV = "the Hofmann rearrangement needs a primary amide, C(=O)NH2"
-COPE_CONV = "H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way"
+COPE_CONV = "H2O2 oxidizes a tertiary amine to its N-oxide; primary and secondary amines are not taken this way"
 NITRO_CONV = "Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone"
 LIAL_CONV = "LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead)"
 RING_CONV = ("a free N lone pair activates the ring most, sharing it with a C=O moderates it, and NO2 "
@@ -1413,7 +1413,7 @@ def ox_values(a: str, b: str) -> tuple[int, int]:
 # ---------------------------------------------------------------------------
 
 CLASS_TEXT = {
-    "alkyl": "Localised lone pair",
+    "alkyl": "Localized lone pair",
     "aryl": "Lone pair spread into the ring",
     "amide": "Lone pair shared with C=O",
     "pyrrole": "Lone pair in the aromatic sextet",
@@ -1437,9 +1437,9 @@ def node_basicity() -> None:
     opts = {"anil": S["aniline"], "chxa": S["chxa"], "mechxa": S["mechxa"]}
     high = max(basic_rank(s) for s in opts.values())
     pick(node, "u10-bas-weakest", "Find the base here that is much weaker than the other two.",
-         [o("anil", S["aniline"], "aniline", "Because the ring delocalises its lone pair, it is the one least ready to take a proton."),
+         [o("anil", S["aniline"], "aniline", "Because the ring delocalizes its lone pair, it is the one least ready to take a proton."),
           o("chxa", S["chxa"], "cyclohexanamine", "It is an alkyl amine, with nothing to pull its lone pair away from N."),
-          o("mechxa", S["mechxa"], "N-methylcyclohexanamine", "Another alkyl amine, with a localised lone pair like cyclohexanamine's.")],
+          o("mechxa", S["mechxa"], "N-methylcyclohexanamine", "Another alkyl amine, with a localized lone pair like cyclohexanamine's.")],
          [s for s in opts.values() if basic_rank(s) == high], "anil",
          "Aniline is the weak base of the three. Its ring spreads the N lone pair out, which alkyl groups do not do.",
          prov("Rule L, the lone pair class of each N", CH_AMINE, BASIC_CONV), lead(S["chxa"], "cyclohexanamine", "an alkyl amine, for reference"),
@@ -1455,7 +1455,7 @@ def node_basicity() -> None:
          ("ring", "The NH₂ on the ring", "With its lone pair spread into the ring, it holds a proton less well than the other N."),
          ("same", "Both equally", "One N sits on the ring while the other is a CH₂ away from it, so their lone pairs are different.")],
         {"ch2": "alkyl", "ring": "aryl", "same": "same"}, derived, "ch2",
-        "Look for the N whose lone pair is not delocalised. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
+        "Look for the N whose lone pair is not delocalized. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
         prov("Rule L on each N of the molecule", CH_AMINE, BASIC_CONV), lead(two, "4-(aminomethyl)aniline", "two kinds of N"),
         level=2, concepts=AMINE + RES, convention=BASIC_CONV)
 
@@ -1478,7 +1478,7 @@ def node_basicity() -> None:
         prov("Rule L, the amide class", CH_AMINE, BASIC_CONV), lead(S["acetamide"], "acetamide", "acetamide"),
         concepts=AMINE + RES, convention=BASIC_CONV)
 
-    rows = [("c", "Cyclohexanamine", S["chxa"], "N carries only alkyl groups, which keeps its lone pair localised on N."),
+    rows = [("c", "Cyclohexanamine", S["chxa"], "N carries only alkyl groups, which keeps its lone pair localized on N."),
             ("a", "Aniline", S["aniline"], "The N sits on the ring, so resonance spreads its lone pair into the ring."),
             ("m", "Acetamide", S["acetamide"], "The N sits on a C=O, which shares its lone pair with the carbonyl."),
             ("p", "Pyrrole", S["pyrrole"], "The N is in the aromatic ring. Its lone pair is two of the six pi electrons.")]
@@ -1487,7 +1487,7 @@ def node_basicity() -> None:
         check_name(smi, left.lower(), f"u10-bas-match {left}")
     match(node, "u10-bas-match", "Match each compound to where its N lone pair sits.",
           "Where the lone pair goes decides how basic the N is.", pairs,
-          "A localised pair makes a strong base because it is free to take a proton. A pair spread into a ring or a C=O, or used in the sextet, makes a weak one.",
+          "A localized pair makes a strong base because it is free to take a proton. A pair spread into a ring or a C=O, or used in the sextet, makes a weak one.",
           prov("Rule L run on each card (RDKit aromaticity for pyrrole)", CH_AMINE, BASIC_CONV), AMINE + RES)
 
     cards = [
@@ -1852,7 +1852,7 @@ def node_diazonium() -> None:
     p = diazotise(S["aniline"])
     pick(node, "u10-dz-meet", "Choose what cold NaNO₂ and HCl turn aniline's NH₂ into.",
          [o("dz", p, "benzenediazonium", "The NH₂ becomes N≡N⁺ on the same ring carbon, which is the diazonium ion."),
-          o("nitro", S["nitrobenzene"], "nitrobenzene", "NaNO₂ turns NH₂ into N≡N⁺. It does not oxidise the N to NO₂."),
+          o("nitro", S["nitrobenzene"], "nitrobenzene", "NaNO₂ turns NH₂ into N≡N⁺. It does not oxidize the N to NO₂."),
           o("phenol", S["phenol"], "phenol", "Phenol forms only if the diazonium salt is later warmed in water.")],
          [p], "dz", "Ar-NH₂ with NaNO₂ and HCl at 0 to 5 °C gives Ar-N₂⁺. The cold matters because the salt falls apart when warm.",
          prov("Rule Z, diazotisation", CH_AMINE, DIAZO_CONV), lead(S["aniline"], "aniline", "NaNO₂, HCl, 0 to 5 °C"),
@@ -1862,7 +1862,7 @@ def node_diazonium() -> None:
     pick(node, "u10-dz-tol", "4-Methylaniline gets cold NaNO₂ and HCl. Find what sits para to the methyl afterwards.",
          [o("dz", p, "4-methylbenzenediazonium", "Only the NH₂ changes, which leaves the methyl para to the new N≡N⁺."),
           o("lost", BZN2, "benzenediazonium", "Nothing in these conditions touches the methyl, but this ring has lost it."),
-          o("nitro", S["pnt"], "1-methyl-4-nitrobenzene", "The N becomes N≡N⁺ and is not oxidised to NO₂.")],
+          o("nitro", S["pnt"], "1-methyl-4-nitrobenzene", "The N becomes N≡N⁺ and is not oxidized to NO₂.")],
          [p], "dz", "NaNO₂ and HCl react with the NH₂ and nothing else, so the methyl rides along, still para to the new N≡N⁺.", prov("Rule Z, diazotisation", CH_AMINE, DIAZO_CONV),
          lead(S["toluidine"], "4-methylaniline", "NaNO₂, HCl, 0 to 5 °C"), concepts=DIAZO, convention=DIAZO_CONV)
 
@@ -2033,7 +2033,7 @@ def node_acyl_protect() -> None:
 
     p = brominate_op(S["acetanilide"], "para")
     pick(node, "u10-ap-para", "N-Phenylacetamide reacts with Br₂. Choose the major product.",
-         [o("para", p, "N-(4-bromophenyl)acetamide", "NHAc still directs ortho and para, but more gently. The bulky group favours para, so one Br goes on there."),
+         [o("para", p, "N-(4-bromophenyl)acetamide", "NHAc still directs ortho and para, but more gently. The bulky group favors para, so one Br goes on there."),
           o("tri", "CC(=O)Nc1c(Br)cc(Br)cc1Br", "N-(2,4,6-tribromophenyl)acetamide", "Sharing the lone pair with C=O calms the ring, so it stops at one Br."),
           o("meta", "CC(=O)Nc1cccc(Br)c1", "N-(3-bromophenyl)acetamide", "NHAc is an ortho/para director, as NH₂ is.")],
          [p], "para", "Sharing the N lone pair with the C=O calms the ring down, so protected aniline brominates once, para.",
@@ -3011,7 +3011,7 @@ def quiz_a() -> None:
          ("ethanol", "Ethanol", f"Ethanol, pKa {et}, is the weaker acid: {amm} {MINUS} {et} = {amm - et}, so Keq is about {power10(amm - et)}. The proton stays on O."),
          ("both", "Both of them", f"Only an acid stronger than the salt, pKa below {amm}, gives its proton up fully. Ethanol is not one.")],
         {"acetic": frozenset({"acetic"}), "ethanol": frozenset({"ethanol"}), "both": frozenset(acids)}, full, "acetic",
-        f"An acid-base reaction favours the weaker acid. Keq is 10 to the power (pKa of the salt {MINUS} pKa of the acid). "
+        f"An acid-base reaction favors the weaker acid. Keq is 10 to the power (pKa of the salt {MINUS} pKa of the acid). "
         f"Acetic acid: {amm} {MINUS} {ac} = {amm - ac}, Keq about {power10(amm - ac)}, so the amine is fully protonated. "
         f"Ethanol: {amm} {MINUS} {et} = {amm - et}, Keq about {power10(amm - et)}, so almost nothing happens.",
         prov("pKa read from packages/curriculum/src/pka.ts, the side with the weaker acid taken", "ch. 24, section 24.3"),
@@ -3039,7 +3039,7 @@ def quiz_a() -> None:
     base = "CC(=O)NCCN"
     acid = protonate_basic_n(base)
     pick(q, "u10-qa-draw-salt", "N-(2-Aminoethyl)acetamide takes one H⁺. Pick the ion it forms.",
-         [o("amine", acid or "C", "2-acetamidoethan-1-aminium", "H⁺ goes on the NH₂ at the chain end. Its lone pair is localised, so it is the basic N.", text="H⁺ on the chain-end NH₂"),
+         [o("amine", acid or "C", "2-acetamidoethan-1-aminium", "H⁺ goes on the NH₂ at the chain end. Its lone pair is localized, so it is the basic N.", text="H⁺ on the chain-end NH₂"),
           o("amide", "CC(=O)[NH2+]CCN", "N-(2-aminoethyl)-1-oxoethan-1-aminium", "This N is an amide N. The C=O shares its lone pair, so it is barely basic.", text="H⁺ on the amide N"),
           o("lost", "CC(=O)NCC[NH-]", "(2-acetamidoethyl)azanide", "This ion has lost an H⁺. Taking one gives a cation, R-NH₃⁺.", text="H⁺ taken off the NH₂")],
          [acid] if acid else None, "amine",
@@ -3054,7 +3054,7 @@ def quiz_a() -> None:
          ("none", "Its N has no lone pair", "The N does have a lone pair. The trouble is where it sits, inside the pi system."),
          ("ring", "Its pair spreads into a benzene ring", "Pyrrole has no benzene ring. Its own five-membered ring uses the pair to be aromatic.")],
         {"sextet": "pyrrole", "none": "none", "ring": "aryl"}, n_class(pyr, the_n(pyr)), "sextet",
-        "Piperidine's lone pair is localised, like any alkyl amine's. Pyridine's sits outside the pi system, still free. Pyrrole's is part of the aromatic sextet, so it is barely basic.",
+        "Piperidine's lone pair is localized, like any alkyl amine's. Pyridine's sits outside the pi system, still free. Pyrrole's is part of the aromatic sextet, so it is barely basic.",
         prov("Rule L, the pyrrole class from RDKit aromaticity", CH_HET, HET_CONV),
         pair(named("c1ccncc1", "pyridine"), named(pyr, "pyrrole")), level=2, concepts=AMINE + RES, convention=HET_CONV)
 

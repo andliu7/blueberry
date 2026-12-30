@@ -23,6 +23,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { seededShuffle } from "@/lib/helpers";
+import { noteCardWorked } from "../../cards/cardLog";
 import type { Card } from "../../cards/types";
 import { glossaryLinksFor } from "../../glossary/cardLinks";
 import { DefinitionSide, TermSide, type OnInfo } from "./CardSides";
@@ -87,7 +88,10 @@ export function Flashcards({
   // The ref holds the latest `go` and flip so the listener, added once, never
   // calls a stale copy (a common way to pair a one-time listener with state).
   const flip = () => {
-    if (!ended) setFlipped((value) => !value);
+    if (ended || card === undefined) return;
+    // Seeing the answer is what counts as working the card (Me's Flip Reaction badge).
+    if (!flipped) noteCardWorked("flashcards", card.id);
+    setFlipped(!flipped);
   };
   const keys = useRef({ go, flip });
   keys.current = { go, flip };
@@ -156,7 +160,7 @@ export function Flashcards({
           key={card.id}
           className={`ct-flip__inner ${slide === null ? "" : `ct-slide-${slide}`}`}
           data-flipped={flipped}
-          onClick={() => setFlipped((value) => !value)}
+          onClick={flip}
         >
           {/* No aria-label here: it would replace the card's own words. The
               hidden face is aria-hidden, so a screen reader reads the face

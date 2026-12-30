@@ -33,7 +33,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-controls",
     "kind": "slip",
     "front": "Spot the slip: Calling any molecule with an O in it an alcohol.",
-    "back": "An alcohol needs an O-H on an sp³ carbon, so an O with no H on it does not count.",
+    "back": "Check that O for an H. An ether's O has none, so an ether does not count.",
     "why": "An alcohol is an O-H on an sp³ carbon."
   },
   {
@@ -49,7 +49,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-controls",
     "kind": "slip",
     "front": "Spot the slip: Giving ethene and ethyne the same H count as ethane.",
-    "back": "Each extra bond between the carbons takes the place of two H, since every carbon still stops at four bonds.",
+    "back": "Count each carbon's bonds to four, then fill in H. Ethane has six, ethene four and ethyne two.",
     "why": "because each carbon still makes only four bonds"
   },
   {
@@ -151,7 +151,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-acids",
     "kind": "slip",
     "front": "Spot the slip: Picking the acid with the bigger pKa as the stronger one.",
-    "back": "It is the other way round. The acid that gives up its H⁺ more easily has the lower pKa, and it is the stronger one.",
+    "back": "Read the scale backwards. The smaller number is the stronger acid.",
     "why": "A lower pKa means a stronger acid."
   },
   {
@@ -254,14 +254,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-subst-elim",
     "kind": "slip",
     "front": "Spot the slip: Calling a 3° bromide with a strong base an SN2.",
-    "back": "The crowded 3° carbon blocks backside attack, so a strong base pulls off a beta H instead. That is E2.",
+    "back": "No nucleophile gets behind it, so the base pulls off a beta H instead. That is E2.",
     "why": "A strong base on a 3° carbon means E2, because three carbons block the backside."
   },
   {
     "id": "sec:u0-stereo:idea:u0-st-count",
     "lesson": "u0-stereo",
     "kind": "idea",
-    "front": "A stereocentre is a carbon holding ____, so a carbon with two identical groups is not one.",
+    "front": "A stereocenter is a carbon holding ____, so a carbon with two identical groups is not one.",
     "back": "four different groups",
     "why": "A stereocentre is a carbon with four different groups."
   },
@@ -277,7 +277,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-stereo:idea:u0-st-mirror",
     "lesson": "u0-stereo",
     "kind": "idea",
-    "front": "The mirror image of an R centre is S, because ____",
+    "front": "The mirror image of an R center is S, because ____",
     "back": "reflecting it reverses the turn.",
     "why": "The mirror image of an R centre is S, because reflecting it reverses the turn."
   },
@@ -341,8 +341,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-preview:slip:u0-pv-u13",
     "lesson": "u0-preview",
     "kind": "slip",
-    "front": "Spot the slip: Counting every carbon of open-chain glucose as a stereocentre.",
-    "back": "Only C2 to C5 hold four different groups, so only they are stereocentres.",
+    "front": "Spot the slip: Counting every carbon of open-chain glucose as a stereocenter.",
+    "back": "Only C2 to C5 hold four different groups, so only they are stereocenters.",
     "why": "C2 to C5 each hold four different groups."
   },
   {

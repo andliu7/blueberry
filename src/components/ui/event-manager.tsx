@@ -51,7 +51,7 @@ import {
 } from "@/lib/calendarCells";
 import { plural } from "@/lib/helpers";
 import { isoOf } from "@/lib/studyPlan/plan";
-import { DRAG_TYPE, ExamFlag, StudyCell, StudyColumn, StudyRows, WeekStrip, type StudyLayer } from "@/components/study/StudyLayer";
+import { DayStudy, DRAG_TYPE, ExamFlag, StudyCell, StudyColumn, StudyRows, WeekStrip, type StudyLayer } from "@/components/study/StudyLayer";
 import { useSlide } from "@/components/study/useSlide";
 
 /**
@@ -259,10 +259,11 @@ export function CourseCalendar({
   className,
 }: CourseCalendarProps) {
   const narrow = useMedia(NARROW);
-  // Null until the student picks a view. A phone with a study plan opens on the
-  // week strip, because a month of assignments does not fit 390px.
+  // Null until the student picks a view. With a study plan it opens on the week:
+  // a month's cells are too small for a day's work, and late in the month its
+  // first weeks are over.
   const [pickedView, setView] = useState<View | null>(null);
-  const view = pickedView ?? (study !== null && narrow ? "week" : defaultView);
+  const view = pickedView ?? (study !== null ? "week" : defaultView);
   const [anchor, setAnchor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
   const [query, setQuery] = useState("");
@@ -378,9 +379,34 @@ export function CourseCalendar({
     setAnchor(new Date(next.getFullYear(), next.getMonth(), 1));
   };
   const weekDays = useMemo(() => {
-    const first = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), selectedDay.getDate() - leadDays(selectedDay));
+    // With a study plan the seven days are today and the next six, so a plan made on a Saturday still shows a week of work.
+    const into = study === null ? leadDays(selectedDay) : ((daysUntil(selectedDay) % 7) + 7) % 7;
+    const first = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), selectedDay.getDate() - into);
     return Array.from({ length: 7 }, (_, i) => new Date(first.getFullYear(), first.getMonth(), first.getDate() + i));
-  }, [selectedDay]);
+  }, [selectedDay, study === null]);
+
+  /** What makes a day take a dropped study item, in the month and in the week. */
+  const dropOn = (iso: string) => ({
+    // A browser only drops where both entering and staying were accepted.
+    onDragEnter: (e: React.DragEvent) => {
+      if (e.dataTransfer.types.includes(DRAG_TYPE)) e.preventDefault();
+    },
+    onDragOver: (e: React.DragEvent) => {
+      if (!e.dataTransfer.types.includes(DRAG_TYPE)) return;
+      e.preventDefault();
+      setDropDay(iso);
+    },
+    onDragLeave: (e: React.DragEvent) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropDay(null);
+    },
+    onDrop: (e: React.DragEvent) => {
+      const id = e.dataTransfer.getData(DRAG_TYPE);
+      setDropDay(null);
+      if (!id) return;
+      e.preventDefault();
+      study?.onMove(id, iso);
+    },
+  });
 
   /**
    * Pressing an item. A slot or a session goes back to the page (the booking
@@ -585,7 +611,7 @@ export function CourseCalendar({
               ))}
             </ul>
           )}
-          {study !== null && <StudyRows items={studyOn(selectedDay)} layer={study} />}
+          {study !== null && <DayStudy items={studyOn(selectedDay)} layer={study} iso={isoOf(selectedDay)} />}
         </div>
       )}
       {study !== null && study.canAdd(isoOf(selectedDay)) && (
@@ -833,25 +859,7 @@ export function CourseCalendar({
                     className={cn("study-cell relative flex min-w-0 flex-col", shell)}
                     // The rest of the cell picks the day too. The keyboard has the day's own button.
                     onClick={(e) => e.target === e.currentTarget && pickDay(day, 0)}
-                    // A browser only drops where both entering and staying were accepted.
-                    onDragEnter={(e) => {
-                      if (e.dataTransfer.types.includes(DRAG_TYPE)) e.preventDefault();
-                    }}
-                    onDragOver={(e) => {
-                      if (!e.dataTransfer.types.includes(DRAG_TYPE)) return;
-                      e.preventDefault();
-                      setDropDay(iso);
-                    }}
-                    onDragLeave={(e) => {
-                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropDay(null);
-                    }}
-                    onDrop={(e) => {
-                      const id = e.dataTransfer.getData(DRAG_TYPE);
-                      setDropDay(null);
-                      if (!id) return;
-                      e.preventDefault();
-                      study.onMove(id, iso);
-                    }}
+                    {...dropOn(iso)}
                   >
                     {cell}
                     <StudyCell iso={iso} items={studied} layer={study} onMore={() => pickDay(day, 1)} />
@@ -884,6 +892,8 @@ export function CourseCalendar({
           onOpen={openItem}
           study={study}
           studyOn={studyOn}
+          columnProps={(iso) => ({ ...dropOn(iso), "data-drop": dropDay === iso || undefined })}
+          gridRef={study === null ? undefined : gridRef}
         />
       ) : (
         <section>
@@ -1013,6 +1023,8 @@ function WeekView({
   onOpen,
   study,
   studyOn,
+  columnProps,
+  gridRef,
 }: {
   days: Date[];
   byDay: Map<number, Item[]>;
@@ -1020,6 +1032,10 @@ function WeekView({
   onOpen: (item: Item) => void;
   study: StudyLayer | null;
   studyOn: (day: Date) => StudyLayer["items"];
+  /** Lets a day's column take a dropped study item. */
+  columnProps: (iso: string) => React.HTMLAttributes<HTMLElement>;
+  /** Where the study items slide when a plan is rebalanced. */
+  gridRef?: React.Ref<HTMLDivElement>;
 }) {
   const listFor = (d: Date) => byDay.get(startOfDay(d).getTime()) ?? [];
   const empty = days.every((d) => listFor(d).length === 0 && studyOn(d).length === 0);
@@ -1076,16 +1092,18 @@ function WeekView({
         {empty ? <Empty>Nothing this week.</Empty> : phone}
       </div>
       <div className="hidden sm:block">
-        <div className="grid grid-cols-7 items-start gap-2">
+        <div ref={gridRef} className={cn("grid grid-cols-7", study === null ? "items-start gap-2" : "gap-1.5")}>
           {days.map((d) => (
             <section
               key={d.getTime()}
               aria-label={d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}
-              className="flex min-w-0 flex-col gap-1.5"
+              className={cn("flex min-w-0 flex-col gap-1.5", study !== null && "study-cell rounded-xl")}
+              data-off={study?.isOff(isoOf(d)) || undefined}
+              {...(study === null ? {} : columnProps(isoOf(d)))}
             >
               <DayHeading day={d} big />
               {items(listFor(d))}
-              {study !== null && <StudyColumn items={studyOn(d)} layer={study} />}
+              {study !== null && <StudyColumn iso={isoOf(d)} items={studyOn(d)} layer={study} />}
             </section>
           ))}
         </div>

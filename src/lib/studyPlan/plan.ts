@@ -36,6 +36,8 @@ export interface StudyItem {
   /** True for a weak spot: cleared before, so only a clear after the plan was made counts. */
   readonly again?: boolean;
   readonly note: string;
+  /** The student chose this day by hand, so spreading missed work leaves it there. */
+  readonly pinned?: boolean;
   readonly color?: OwnColor;
   readonly ref?: StudyRef;
 }
@@ -57,12 +59,14 @@ export interface StudyPlan {
   readonly createdAt: string;
   readonly updatedAt: number;
   readonly start: string;
+  /** The exam, or with `noExam` the day after the plan's last day. */
   readonly exam: { readonly date: string; readonly title: string };
+  /** Made from a number of days, with no exam to say. */
+  readonly noExam?: boolean;
   readonly unitIds: readonly string[];
   readonly daysOff: DaysOff;
   /** The most minutes the student wants in a day. */
   readonly dailyLimit: number;
-  readonly minutesFrom: "rule" | "yours";
   readonly shown: boolean;
   readonly hideDone: boolean;
   readonly items: readonly StudyItem[];
@@ -122,21 +126,42 @@ export function studyDays(start: string, examDate: string, off: DaysOff): string
   return days;
 }
 
+/** Study days a plan can be made from, at most. */
+export const MAX_DAYS = 120;
+
+/** The day after `count` study days, which is where a plan with no exam ends. With every day off, the count as plain days. */
+export function endAfter(start: string, count: number, off: DaysOff): string {
+  let left = count;
+  for (let i = 0; i < 1000; i++) {
+    const day = plusDays(start, i);
+    if (!isDayOff(off, day)) left -= 1;
+    if (left <= 0) return plusDays(day, 1);
+  }
+  return plusDays(start, count);
+}
+
 /* --------------------------------------------------------------- spread */
 
 /**
  * A day for each item, in order. An item lands on the day that holds its
  * midpoint in the running total of minutes, so every day carries close to the
- * same time, order is kept, and no item is split. Empty when there are no days.
+ * same time, order is kept, and no item is split. While there are at least as
+ * many items as days, no day is left empty; with fewer, they sit one to a day
+ * with the free days between them. Empty when there are no days.
  */
 export function spread(items: readonly { readonly minutes: number }[], days: readonly string[]): string[] {
   if (days.length === 0) return [];
+  if (items.length < days.length) return items.map((_, i) => days[Math.floor((i * days.length) / items.length)]!);
   const total = items.reduce((sum, item) => sum + item.minutes, 0);
   let before = 0;
-  return items.map((item) => {
+  let last = -1;
+  return items.map((item, i) => {
     const middle = before + item.minutes / 2;
     before += item.minutes;
-    return days[Math.min(days.length - 1, Math.floor((middle / total) * days.length))]!;
+    // At most one day on from the item before, and never so early that the items left cannot reach the last day.
+    const reach = days.length - (items.length - i);
+    last = Math.max(reach, Math.min(last + 1, Math.floor((middle / total) * days.length)));
+    return days[last]!;
   });
 }
 
@@ -166,8 +191,10 @@ export interface Dates {
 }
 /** One change that makes the days lighter, and the load after it. */
 export interface Fix {
-  readonly kind: "weekday" | "start";
+  readonly kind: "weekday" | "start" | "days";
   readonly weekday?: number;
+  /** For "days": how many study days it takes. */
+  readonly days?: number;
   readonly dates: Dates;
   readonly load: number;
 }
@@ -181,9 +208,10 @@ export type Verdict =
 /**
  * What Bloom says before a plan is made or rebalanced. "heavy" means over the
  * student's own daily limit, never a limit of ours. The fixes are worked out
- * by spreading the same work again, best first.
+ * by spreading the same work again, best first. With a `dayCount` there is no
+ * exam in the way, so the fix is simply more days.
  */
-export function verdictFor(items: readonly { readonly minutes: number }[], dates: Dates, limit: number, today: string): Verdict {
+export function verdictFor(items: readonly { readonly minutes: number }[], dates: Dates, limit: number, today: string, dayCount: number | null = null): Verdict {
   const { start, examDate, daysOff } = dates;
   if (!isIso(examDate) || !isIso(start)) return { kind: "no-date" };
   if (examDate <= today || examDate <= start) return { kind: "past" };
@@ -192,6 +220,14 @@ export function verdictFor(items: readonly { readonly minutes: number }[], dates
   if (items.length === 0) return { kind: "no-work" };
   const load = dailyLoad(items, days);
   if (load <= limit) return { kind: "good", load, days: days.length, fixes: [] };
+  if (dayCount !== null) {
+    for (let count = dayCount + 1; count <= MAX_DAYS; count++) {
+      const longer = { ...dates, examDate: endAfter(start, count, daysOff) };
+      const after = dailyLoad(items, studyDays(start, longer.examDate, daysOff));
+      if (after <= limit) return { kind: "heavy", load, days: days.length, fixes: [{ kind: "days", days: count, dates: longer, load: after }] };
+    }
+    return { kind: "heavy", load, days: days.length, fixes: [] };
+  }
   const tried: Fix[] = [];
   const attempt = (kind: Fix["kind"], next: Dates, weekday?: number) => {
     const after = dailyLoad(items, studyDays(next.start, next.examDate, next.daysOff));
@@ -210,7 +246,7 @@ export function createPlan(input: {
   readonly examTitle: string;
   readonly unitIds: readonly string[];
   readonly dailyLimit: number;
-  readonly minutesFrom: StudyPlan["minutesFrom"];
+  readonly noExam?: boolean;
   readonly now: Date;
 }): StudyPlan | null {
   const { start, examDate, daysOff } = input.dates;
@@ -223,10 +259,10 @@ export function createPlan(input: {
     updatedAt: input.now.getTime(),
     start,
     exam: { date: examDate, title: input.examTitle },
+    ...(input.noExam ? { noExam: true } : {}),
     unitIds: input.unitIds,
     daysOff,
     dailyLimit: input.dailyLimit,
-    minutesFrom: input.minutesFrom,
     shown: true,
     hideDone: false,
     items: input.work.map((work, i) => ({ ...work, date: at[i]!, doneAt: null, doneBy: null, note: "" })),
@@ -253,7 +289,7 @@ export function rebalance(plan: StudyPlan, dates: Dates, today: string): StudyPl
   if (days.length === 0) return plan;
   const left = unfinished(plan);
   const at = spread(left, days);
-  const moved = new Map(left.map((item, i) => [item.id, { ...item, date: at[i]! }]));
+  const moved = new Map(left.map((item, i) => [item.id, { ...item, date: at[i]!, pinned: undefined }]));
   // Unfinished items go back in their new order, so ties on a day keep it.
   const queue = left.map((item) => moved.get(item.id)!);
   return {
@@ -264,11 +300,36 @@ export function rebalance(plan: StudyPlan, dates: Dates, today: string): StudyPl
   };
 }
 
+/** The first day new work should go on: today, or tomorrow once everything set for today is finished. */
+export function openFrom(plan: StudyPlan, today: string): string {
+  const set = plan.items.filter((item) => item.date === today);
+  return set.length > 0 && set.every((item) => item.doneAt !== null) ? plusDays(today, 1) : today;
+}
+
+/**
+ * Missed work finds new days by itself. Everything unfinished is spread over
+ * the days left, in order, except what the student put on a day by hand. With
+ * nothing missed, or no day left, the plan comes back unchanged (the same
+ * object), so running this on every look is safe.
+ */
+export function catchUp(plan: StudyPlan, today: string): StudyPlan {
+  if (behind(plan, today) === 0) return plan;
+  const daysFrom = (from: string) => studyDays(plan.start < from ? from : plan.start, plan.exam.date, plan.daysOff);
+  const later = daysFrom(openFrom(plan, today));
+  const days = later.length > 0 ? later : daysFrom(today);
+  if (days.length === 0) return plan;
+  const stays = (item: StudyItem) => item.doneAt !== null || (item.pinned === true && item.date >= today);
+  const left = unfinished(plan).filter((item) => !stays(item));
+  const at = spread(left, days);
+  return { ...plan, items: [...plan.items.filter(stays), ...left.map((item, i) => ({ ...item, date: at[i]!, pinned: undefined }))] };
+}
+
 /** Why a day cannot take work, in words for the student, or null when it can. */
 export function refusal(plan: StudyPlan, iso: string, today: string): string | null {
   if (!isIso(iso)) return "Pick a day first.";
   const name = dateOf(iso).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
   if (iso < today) return `${name} has already passed.`;
+  if (plan.noExam && iso >= plan.exam.date) return `${name} is after your last day.`;
   if (iso > plan.exam.date) return `${name} is after your exam.`;
   if (isDayOff(plan.daysOff, iso)) return `${name} is a day off, so nothing goes there.`;
   return null;
@@ -279,7 +340,7 @@ export function moveItem(plan: StudyPlan, id: string, iso: string, today: string
   const item = plan.items.find((entry) => entry.id === id);
   if (item === undefined || item.doneAt !== null || item.date === iso || refusal(plan, iso, today) !== null) return plan;
   // Last in the list, so it lands under what the day already holds.
-  return { ...plan, items: [...plan.items.filter((entry) => entry.id !== id), { ...item, date: iso }] };
+  return { ...plan, items: [...plan.items.filter((entry) => entry.id !== id), { ...item, date: iso, pinned: true }] };
 }
 
 /** Tick or untick by hand. What the game saw finished stays finished. */
@@ -295,7 +356,7 @@ export function patchItem(plan: StudyPlan, id: string, change: (item: StudyItem)
 
 export function addOwn(plan: StudyPlan, own: { id: string; title: string; minutes: number; date: string; color: OwnColor; note: string }, today: string): StudyPlan {
   if (refusal(plan, own.date, today) !== null) return plan;
-  return { ...plan, items: [...plan.items, { ...own, kind: "own", doneAt: null, doneBy: null, why: null }] };
+  return { ...plan, items: [...plan.items, { ...own, kind: "own", pinned: true, doneAt: null, doneBy: null, why: null }] };
 }
 
 /**
@@ -309,8 +370,8 @@ export function addWork(plan: StudyPlan, work: readonly StudyWork[], iso: string
   return {
     ...plan,
     items: [
-      ...plan.items.map((item) => (wanted.has(item.id) && item.doneAt === null ? { ...item, date: iso } : item)),
-      ...work.filter((entry) => !have.has(entry.id)).map((entry): StudyItem => ({ ...entry, date: iso, doneAt: null, doneBy: null, note: "" })),
+      ...plan.items.map((item) => (wanted.has(item.id) && item.doneAt === null ? { ...item, date: iso, pinned: true } : item)),
+      ...work.filter((entry) => !have.has(entry.id)).map((entry): StudyItem => ({ ...entry, date: iso, pinned: true, doneAt: null, doneBy: null, note: "" })),
     ],
   };
 }

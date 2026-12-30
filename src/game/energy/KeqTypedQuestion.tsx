@@ -12,6 +12,7 @@
  * student can keep trying, and Continue opens only when both parts are right.
  */
 import { useId, useRef, useState } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { AnswerTray, TrayWhy } from "../beats/AnswerTray";
 import type { BeatResult, MasteryLevel } from "../beats/types";
 import { EnergyFigure } from "./EnergyFigure";
@@ -93,6 +94,8 @@ export function KeqTypedQuestion({ question: q, level = 2, onResult, onContinue 
           <button type="button" disabled={gapText.trim() === ""} onClick={check1} className={btn}>Check</button>
         </div>
       ) : null}
+      {/* Part 1 is right the moment part 2 opens. The tray below plays its own check for the last part. */}
+      {part === 2 ? <AnswerCheck /> : null}
       {part === 2 ? (
         <div className="mt-2 flex flex-wrap items-end gap-2">
           <p className="w-full text-scale-sm font-semibold">Part 2. Keq = 10 to the {q.gap}. Write it as a number times a power of ten.</p>

@@ -113,8 +113,9 @@
 }
 
 .exam-end__topic--clean {
-  background: var(--good-soft);
+  background: var(--good-bright);
   color: var(--ink);
+  color: var(--good-bright-ink);
 }
 
 .exam-end__topic--review {

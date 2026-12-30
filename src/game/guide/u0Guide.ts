@@ -50,7 +50,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Calling any molecule with an O in it an alcohol.",
-        fix: "An alcohol needs an O-H on an sp³ carbon, so an O with no H on it does not count.",
+        fix: "Check that O for an H. An ether's O has none, so an ether does not count.",
         source: "u0-ctl-tap",
         quote: "An alcohol is an O-H on an sp³ carbon.",
       },
@@ -62,7 +62,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Giving ethene and ethyne the same H count as ethane.",
-        fix: "Each extra bond between the carbons takes the place of two H, since every carbon still stops at four bonds.",
+        fix: "Count each carbon's bonds to four, then fill in H. Ethane has six, ethene four and ethyne two.",
         source: "u0-ctl-match",
         quote: "because each carbon still makes only four bonds",
       },
@@ -86,6 +86,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A neutral O makes two bonds and keeps two lone pairs, because two bonds use 2 of its 6 valence electrons.",
+            draw: "water",
             source: "u0-bond-lp-water",
             quote: "Neutral O makes two bonds and keeps two lone pairs",
           },
@@ -217,7 +218,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u0-stereo",
         ideas: [
           {
-            text: "A stereocentre is a carbon holding four different groups, so a carbon with two identical groups is not one.",
+            text: "A stereocenter is a carbon holding four different groups, so a carbon with two identical groups is not one.",
             mark: "four different groups",
             source: "u0-st-count",
             quote: "A stereocentre is a carbon with four different groups.",
@@ -228,7 +229,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "rank by the atomic number of the atom attached",
           },
           {
-            text: "The mirror image of an R centre is S, because reflecting it reverses the turn.",
+            text: "The mirror image of an R center is S, because reflecting it reverses the turn.",
             source: "u0-st-mirror",
             quote: "The mirror image of an R centre is S, because reflecting it reverses the turn.",
           },
@@ -257,13 +258,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Picking the acid with the bigger pKa as the stronger one.",
-        fix: "It is the other way round. The acid that gives up its H⁺ more easily has the lower pKa, and it is the stronger one.",
+        fix: "Read the scale backwards. The smaller number is the stronger acid.",
         source: "u0-acid-stronger",
         quote: "A lower pKa means a stronger acid.",
       },
       {
         mistake: "Calling a 3° bromide with a strong base an SN2.",
-        fix: "The crowded 3° carbon blocks backside attack, so a strong base pulls off a beta H instead. That is E2.",
+        fix: "No nucleophile gets behind it, so the base pulls off a beta H instead. That is E2.",
         source: "u0-se-e2",
         quote: "A strong base on a 3° carbon means E2, because three carbons block the backside.",
       },
@@ -287,11 +288,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Benzene is aromatic because its flat ring of p orbitals holds six pi electrons, and that makes it extra stable.",
+            draw: "benzene",
             source: "u0-pv-u2",
             quote: "Benzene is aromatic",
           },
           {
             text: "Amines add to a carbonyl carbon and water leaves, giving an imine, so the C=O becomes a C=N.",
+            draw: "imine",
             source: "u0-pv-u7",
             quote: "Amines add to the carbonyl carbon and water leaves, giving an imine.",
           },
@@ -307,8 +310,8 @@ const STAGES: readonly GuideStage[] = [
         quote: "Aromatic rings substitute instead of adding",
       },
       {
-        mistake: "Counting every carbon of open-chain glucose as a stereocentre.",
-        fix: "Only C2 to C5 hold four different groups, so only they are stereocentres.",
+        mistake: "Counting every carbon of open-chain glucose as a stereocenter.",
+        fix: "Only C2 to C5 hold four different groups, so only they are stereocenters.",
         source: "u0-pv-u13",
         quote: "C2 to C5 each hold four different groups.",
       },

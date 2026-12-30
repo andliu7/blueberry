@@ -25,7 +25,7 @@ import sys
 from rdkit import Chem
 
 import u4_pools as u4
-from guide_kit import PLUS, RES, arrow, canon, focus, header, mol, named, only, run
+from guide_kit import PLUS, RES, arrow, draw, canon, focus, header, mol, named, only, run
 
 BREAK = {"kind": "break"}
 NITRO = ("[N+](=O)[O-]",)
@@ -69,7 +69,7 @@ def build() -> dict:
     assert len(cresols) == 2, cresols
     meta_cresol, para_cresol = sorted(cresols, key=lambda s: s != canon("Cc1cccc(O)c1"))
     ex["u4-dow"] = {
-        "caption": "Hot NaOH turns chlorobenzene into phenol. With a methyl on the ring, two isomers form, because the aryne spans the old C-Br carbon and its neighbour.",
+        "caption": "Hot NaOH turns chlorobenzene into phenol. With a methyl on the ring, two isomers form, because the aryne spans the old C-Br carbon and its neighbor.",
         "panels": [
             named("Clc1ccccc1", "Chlorobenzene"), arrow("1. NaOH, heat", "2. H₃O⁺"), focus(named(phenol, "Phenol", hi=("[OH]",))),
             BREAK,
@@ -129,10 +129,14 @@ def build() -> dict:
     assert len(labelled) == 2, labelled
     rel = {u4.label_relation(s): s for s in labelled}
     assert set(rel) == {"ipso", "ortho"}, rel
+    lc, lx = u4.site(lab)
+    marked = u4.aryne(lab, lc, lx, u4.ortho_h(lab, lc)[0])
     ex["u4-isotope"] = {
-        "caption": "The aryne joins the labelled carbon to its neighbour. NH₂⁻ adds to either end, so the label lands on C-N or next to it.",
+        "caption": "The aryne joins the labeled carbon to its neighbor. NH₂⁻ adds to either end, so the label lands on C-N or next to it.",
         "panels": [
-            mol(lab, "¹⁴C at C-Cl", hi=("[14#6]-Cl",)), arrow("NaNH₂", "NH₃(l)"),
+            mol(lab, "¹⁴C at C-Cl", hi=("[14#6]-Cl",)), arrow("NaNH₂", "NH₃(l)"), mol(marked, "Aryne, ¹⁴C at one end", hi=("C#C",)),
+            BREAK,
+            mol(marked, "Aryne, ¹⁴C at one end"), arrow("NH₂⁻, then H⁺"),
             focus(mol(rel["ipso"], "¹⁴C on C-N", hi=("[14#6]-N",))), PLUS,
             focus(mol(rel["ortho"], "¹⁴C beside it", hi=("[14#6]~[#6]-N",))),
         ],
@@ -213,6 +217,13 @@ def build() -> dict:
         ],
     }
 
+    # The aryne behind the two methylphenols, and the order that fails.
+    pbt = "Cc1ccc(Br)cc1"
+    bc, bx = u4.site(pbt)
+    draw(ex, "u4-dow", "ends", focus(mol(u4.aryne(pbt, bc, bx, u4.ortho_h(pbt, bc)[0]), "The aryne: HO⁻ adds to either end", hi=("C#C",))))
+    wrong = only([canon(x) for x in u4.u3.eas_major("O=[N+]([O-])c1ccccc1", "Cl")])
+    assert not u4.snar_sites(wrong), wrong
+    draw(ex, "u4-synthesis", "wrong", named("O=[N+]([O-])c1ccccc1", "Nitrobenzene"), arrow("Cl₂, FeCl₃"), focus(named(wrong, "1-Chloro-3-nitrobenzene", label="Cl is meta, so no SNAr", hi=("Cl-[#6]",))))
     assert not u4.FAILURES, u4.FAILURES
     return ex
 

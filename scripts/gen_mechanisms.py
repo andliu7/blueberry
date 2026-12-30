@@ -102,7 +102,7 @@ TABLE = ROOT / "src" / "game" / "sandbox" / "reactions.generated.ts"
 # Step templates (design section 9.2). Hydrogens are explicit, so a proton that moves is a mapped atom.
 # ---------------------------------------------------------------------------
 
-IONISE = "([CX4:1]-[Br:2])>>([C+:1].[Br-:2])"
+IONIZE = "([CX4:1]-[Br:2])>>([C+:1].[Br-:2])"
 ATTACK_W = "([C+:1].[#1:3]-[O+0;X2:4]-[#1:5])>>([C+0:1]-[O+:4](-[#1:3])-[#1:5])"
 E1_ANY = "([C+:1]-[CX4:2]-[#1:3].[#1:5]-[O+0;X2:4]-[#1:6])>>([C+0:1]=[C:2].[#1:3]-[O+:4](-[#1:5])-[#1:6])"
 # Zaitsev pin: the beta carbon must carry a carbon of its own, which picks the CH2 over the methyls.
@@ -155,7 +155,7 @@ class Route:
     id: str
     label: str
     family: str  # chem-core MechanismRoute
-    favoured: bool
+    favored: bool
     why: str
     steps: list[Step]
     product_ref: tuple[str, str]
@@ -204,6 +204,9 @@ class Entry:
     template: str | None = None
     then: str | None = None
     then_from: list[str] | None = None
+    # The line on a card the player shows before step 1: the two resonance forms of the starting carbonyl. Forms are
+    # drawings of one molecule, so they are never a step (gen_reaction_wheel.py start_forms, the Wittig ylide).
+    start_caption: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -233,13 +236,13 @@ def sn2(eid, sub_name, sub, nu_name, nu, nu_label, inv, pair, success, nodes=())
     )
 
 
-def sn1_e1(eid, favoured, sub_name, sub, pair, zaitsev):
-    """Entries 3 to 6: ionise, then a fork at the cation. SN1 (25 C) favours capture; E1 (heat) favours losing H+."""
-    sn1 = favoured == "sn1"
+def sn1_e1(eid, favored, sub_name, sub, pair, zaitsev):
+    """Entries 3 to 6: ionize, then a fork at the cation. SN1 (25 C) favors capture; E1 (heat) favors losing H+."""
+    sn1 = favored == "sn1"
     capture = Route(
-        id="capture", label="Capture by water", family="sn1", favoured=sn1,
+        id="capture", label="Capture by water", family="sn1", favored=sn1,
         why=("Water is a weak base and a willing nucleophile, and without heat it reaches the empty carbon faster than it takes a proton."
-             if sn1 else "Water can still capture the cation, but heat favours losing a proton, which makes two particles from one."),
+             if sn1 else "Water can still capture the cation, but heat favors losing a proton, which makes two particles from one."),
         cause=None if sn1 else "substitution_not_favoured_under_conditions",
         steps=[
             Step("nucleophilic_attack", ATTACK_W, "A water lone pair bonds to the empty carbon, so the oxygen carries the plus.",
@@ -250,8 +253,8 @@ def sn1_e1(eid, favoured, sub_name, sub, pair, zaitsev):
         product_ref=(pair, "sn1"),
     )
     e1 = Route(
-        id="e1", label="Lose a proton, E1", family="e1", favoured=not sn1,
-        why=("Heat favours elimination, and water is base enough to take an H from a carbon next to the cation."
+        id="e1", label="Lose a proton, E1", family="e1", favored=not sn1,
+        why=("Heat favors elimination, and water is base enough to take an H from a carbon next to the cation."
              if not sn1 else "Losing a proton is a real exit, and the one heat pushes toward. Without heat, water captures faster than it takes a proton."),
         cause=None if not sn1 else "elimination_not_favoured_under_conditions",
         steps=[Step("proton_transfer", E1_ZAI if zaitsev else E1_ANY,
@@ -259,23 +262,23 @@ def sn1_e1(eid, favoured, sub_name, sub, pair, zaitsev):
         product_ref=(pair, "e1"),
     )
     if sn1:
-        success = "Ionise, capture, deprotonate: three steps, with the cation waiting between them. The last proton transfer gives the alcohol."
+        success = "Ionize, capture, deprotonate: three steps, with the cation waiting between them. The last proton transfer gives the alcohol."
     elif zaitsev:
         success = "Water took the H from the CH₂, so the more substituted alkene forms (Zaitsev)."
     else:
-        success = "Ionise, then lose a proton next door: the C=C forms where the cation was."
+        success = "Ionize, then lose a proton next door: the C=C forms where the cation was."
     return Entry(
         id=eid,
         name="Sₙ1" if sn1 else "E1",
         long_name="Nucleophilic substitution, unimolecular" if sn1 else "Elimination, unimolecular",
-        family=favoured,
+        family=favored,
         title=f"{sub_name} in water{'' if sn1 else ', heated'}",
         brief="Push each step, one at a time. The next waits until you draw it.",
         reactants=[sub, "O", "O"], reagent_label="H₂O",
         conditions="H₂O, 25 °C" if sn1 else "H₂O, heat",
         source_ref="OpenStax Organic Chemistry, 11.4 (the SN1 reaction)" if sn1 else "OpenStax Organic Chemistry, 11.10 (the E1 reaction)",
-        success_line=success, product_ref=(pair, favoured),
-        trunk=[Step("leaving_group_departure", IONISE, "The C-Br pair leaves with bromine, and the carbon is left with a plus.",
+        success_line=success, product_ref=(pair, favored),
+        trunk=[Step("leaving_group_departure", IONIZE, "The C-Br pair leaves with bromine, and the carbon is left with a plus.",
                     "Step 1 · In water alone, what happens first?",
                     won_line="Bromine left with the pair. The cation waits for you.")],
         fork=Fork(prompt="Step 2 · The cation has two ways out. Which one does water take here?",
@@ -625,6 +628,7 @@ CARBONYL = [
         source_ref="OpenStax Organic Chemistry, 22.1 (keto-enol tautomerism)",
         success_line="Water took an H from the CH₃, and that gave the enol. H₃O⁺ is back. Only a trace is enol at any moment, but that trace is what reacts.",
         product_ref=None, catalogue="9.1", pathway_nodes=["u9-tautomer"],
+        start_caption="These are two drawings of one molecule, and nothing has reacted yet. The second shows why O is δ− and C is δ+, so O's lone pair takes the H⁺.",
         trunk=from_wheel(W.ENOL_ACID,
                          ["The acid is the catalyst. What does it do to the ketone first?",
                           "The enol has a C=C. Which H has to come off to make it?"],
@@ -2156,6 +2160,33 @@ def resonance_rows(state: Chem.Mol, shown: set[int], pos: dict, hit: set[int], w
     return rows
 
 
+def start_forms(entry: Entry, before: Chem.Mol, shown: set[int], first_step: dict) -> dict:
+    """The starting carbonyl's two resonance forms, on the atoms step 1 is drawn on: C=O first, then C⁺ with O⁻. The
+    second is made by moving the pi pair onto O, and the wheel's own rules say which form counts more."""
+    where = f"{entry.id} start forms"
+    pos = {int(a["id"][1:]): (a["x"], a["y"]) for sp in first_step["from"]["species"] for a in sp["atoms"]}
+    split = W.apply_step(before, "([C+0:1]=[O+0:2])>>([C+:1]-[O-:2])", where)
+
+    def carbonyl(state: Chem.Mol) -> Chem.Mol:
+        frags = [f for f in Chem.GetMolFrags(state, asMols=False, sanitizeFrags=False) if any(state.GetAtomWithIdx(i).GetSymbol() == "C" for i in f)]
+        if len(frags) != 1:
+            fail(f"{where}: one molecule with carbon expected, got {len(frags)}")
+        return W.frag_mol(state, frags[0])
+
+    first, second = carbonyl(before), carbonyl(split)
+    best, less = W.score(first), W.score(second)
+    if not best < less:
+        fail(f"{where}: the C=O form should count more")
+    arrows = W.derive_arrows(*W.graph(first), *W.graph(second), where, False)
+    return {
+        "startForms": [
+            {"species": W.species_rows(first, shown, pos), "arrows": [], "contributes": "major", "why": text(W.why_major(best, less, first, second), where)},
+            {"species": W.species_rows(second, shown, pos), "arrows": arrows, "contributes": "minor", "why": text(W.why_minor(less, best, second), where)},
+        ],
+        "startCaption": text(entry.start_caption, where),
+    }
+
+
 def mistakes_for(before: Chem.Mol, st: Step, where: str) -> list[dict]:
     """Each known wrong move on this step, as the bond it would make (atom ids) and the sheet's words."""
     out = []
@@ -2217,12 +2248,12 @@ def build(entry: Entry, table: dict) -> dict:
     product_smiles = None
     route_runs: dict[str, tuple[list, Chem.Mol]] = {}
     if entry.fork is not None:
-        fav = [r for r in entry.fork.routes if r.favoured]
+        fav = [r for r in entry.fork.routes if r.favored]
         if len(fav) != 1:
-            fail(f"{where}: a fork needs exactly one favoured route")
+            fail(f"{where}: a fork needs exactly one favored route")
         for r in entry.fork.routes:
-            if not r.favoured and r.cause not in CAUSES:
-                fail(f"{where} route {r.id}: an unfavoured route names a known cause")
+            if not r.favored and r.cause not in CAUSES:
+                fail(f"{where} route {r.id}: an unfavored route names a known cause")
             runs, end = run(after_trunk, r.steps, f"{where} route {r.id}")
             end_check(end, table_products(table, *r.product_ref), f"{where} route {r.id}")
             route_runs[r.id] = (runs, end)
@@ -2255,7 +2286,7 @@ def build(entry: Entry, table: dict) -> dict:
     trunk_rows, pos = lay_out(trunk_runs, shown, {}, near, where, entry.stereo, back_side=entry.unit in TEXTBOOK_UNITS)
     steps = finish(trunk_rows, "s", 0)
     if entry.fork is not None:
-        fav = next(r for r in entry.fork.routes if r.favoured)
+        fav = next(r for r in entry.fork.routes if r.favored)
         laid = {}
         for r in entry.fork.routes:
             rows, _ = lay_out(route_runs[r.id][0], shown, dict(pos), near, f"{where} route {r.id}")
@@ -2271,7 +2302,7 @@ def build(entry: Entry, table: dict) -> dict:
                 "id": r.id,
                 "label": text(r.label, f"{where} route label"),
                 "route": r.family,
-                "favoured": r.favoured,
+                "favored": r.favored,
                 "why": text(r.why, f"{where} route {r.id} why"),
                 "step": laid[r.id][0],
             }
@@ -2308,6 +2339,7 @@ def build(entry: Entry, table: dict) -> dict:
         "sourceRef": entry.source_ref,
         "review": entry.review,
         "steps": steps,
+        **(start_forms(entry, trunk_runs[0][1], shown, steps[0]) if entry.start_caption is not None else {}),
     }
     if not re.search(r"\d", entry.source_ref):
         fail(f"{where}: source_ref must name a section")

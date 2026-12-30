@@ -405,7 +405,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Alkyl groups stabilise a carbocation by hyperconjugation, in which their C-H and C-C bonds donate into the empty p orbital. An empty orbital gains a lot from that donation, and substitution counts for a lot on a cation.",
+      "explanation": "Alkyl groups stabilize a carbocation by hyperconjugation, in which their C-H and C-C bonds donate into the empty p orbital. An empty orbital gains a lot from that donation, and substitution counts for a lot on a cation.",
       "provenance": "scripts/u1_pools_ab.py: neither species has a second charge position; substitution 3 against 1. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1240,7 +1240,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           },
           "stereo": false,
           "why": "Putting H⁺ on the CH₂ end leaves the + on the carbon that carries three carbons. Three alkyl groups donate into its empty orbital, so this cation forms much faster than the primary one.",
-          "lookAt": "Put the H on the CH₂ end, so the + sits on the central carbon with three carbons around it to stabilise it.",
+          "lookAt": "Put the H on the CH₂ end, so the + sits on the central carbon with three carbons around it to stabilize it.",
           "start": "C=C(C)C",
           "misses": [
             {
@@ -1274,7 +1274,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Alkyl groups destabilise a carbanion. Pick the reason.",
+          "prompt": "Alkyl groups destabilize a carbanion. Pick the reason.",
           "correctOptionId": "push",
           "options": [
             {
@@ -1336,7 +1336,7 @@ export const STAGE_AB_POOLS: UnitPools = {
         }
       },
       "explanation": "The share of s in an orbital is called the s character. It is 50% for sp, about 33% for sp² and 25% for sp³. More s character in the lone pair's orbital steadies a carbanion. s electrons sit closer to the nucleus. The order is sp > sp² > sp³.",
-      "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; neither has a second charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
+      "provenance": "scripts/u1_pools_ab.py: hybridization read from the bonds at the charged carbon; neither has a second charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1490,7 +1490,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "ethyl",
               "text": "The ethyl anion",
-              "why": "Ethyl's lone pair is sp³, the least s character. Nothing else is in its favour here, so it sits below vinyl."
+              "why": "Ethyl's lone pair is sp³, the least s character. Nothing else is in its favor here, so it sits below vinyl."
             }
           ]
         }
@@ -1819,7 +1819,7 @@ export const STAGE_AB_POOLS: UnitPools = {
         }
       ],
       "explanation": "More s character steadies a carbanion, so sp > sp² > sp³. When the orbital ties, the anion with fewer alkyl groups is more stable.",
-      "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
+      "provenance": "scripts/u1_pools_ab.py: hybridization read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
       "id": "u1-ani-ladder-res",
@@ -1939,7 +1939,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Resonance stabilises a carbanion, so the more carbons that share the charge, the better. With no resonance, the anion with fewer alkyl groups comes out ahead.",
+      "explanation": "Resonance stabilizes a carbanion, so the more carbons that share the charge, the better. With no resonance, the anion with fewer alkyl groups comes out ahead.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier, alkyl groups counted per position; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -3152,7 +3152,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Resonance stabilises a carbanion while alkyl groups destabilise it. The allyl anion comes first because it has resonance with no alkyl groups on its charged carbons.",
+      "explanation": "Resonance stabilizes a carbanion while alkyl groups destabilize it. The allyl anion comes first because it has resonance with no alkyl groups on its charged carbons.",
       "provenance": "scripts/u1_pools_ab.py: most stable by dominance over charge positions, orbital and alkyl groups. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3591,7 +3591,7 @@ export const STAGE_AB_POOLS: UnitPools = {
         }
       ],
       "explanation": "For a carbanion, look for more s character first. Then look for fewer alkyl groups, since each one pushes density onto the lone pair.",
-      "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
+      "provenance": "scripts/u1_pools_ab.py: hybridization read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     {
       "id": "u1-qa-draw-protonate",
@@ -3922,7 +3922,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "settle",
               "text": "It returns and settles toward B",
-              "why": "A has the shorter climb out, so it keeps reverting to the cation. Each pass can fall into the deeper well of B instead, so over time the mixture favours B."
+              "why": "A has the shorter climb out, so it keeps reverting to the cation. Each pass can fall into the deeper well of B instead, so over time the mixture favors B."
             },
             {
               "id": "break",
@@ -4061,7 +4061,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-5(2)6(3,4)7/h1H2,2-4H3",
               "smiles": "C=C(C)C(C)(C)Br",
               "name": "the 1,2 product, the kinetic one",
-              "says": "It forms fastest, but at 40 degrees it can ionise again. Given time, the mixture drifts to the more stable alkene."
+              "says": "It forms fastest, but at 40 degrees it can ionize again. Given time, the mixture drifts to the more stable alkene."
             },
             {
               "id": "inner",
@@ -4463,7 +4463,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "Mostly B",
-              "why": "B's hump is taller while its well is no deeper, so nothing favours it."
+              "why": "B's hump is taller while its well is no deeper, so nothing favors it."
             }
           ]
         }
@@ -4966,7 +4966,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c4",
               "text": "C4 holds more of the charge",
-              "why": "C4 is the primary end. It holds less of the charge than C2. Charge does not favour the 1,4 product."
+              "why": "C4 is the primary end. It holds less of the charge than C2. Charge does not favor the 1,4 product."
             },
             {
               "id": "stable",
@@ -5425,7 +5425,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "Both products' C=C carry two carbons",
-              "why": "Warm favours 1,4 only when its C=C is more substituted. Here both alkenes carry two carbons. Stability gives 1,4 nothing extra."
+              "why": "Warm favors 1,4 only when its C=C is more substituted. Here both alkenes carry two carbons. Stability gives 1,4 nothing extra."
             },
             {
               "id": "cold",
@@ -5752,7 +5752,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-3-4-5-6(2)7/h4-6H,3H2,1-2H3",
               "smiles": "CCC=CC(C)Br",
               "name": "the 1,4 product",
-              "says": "The 1,4 product forms through the far end of the allylic cation. Cold favours the near end, beside the new C-H."
+              "says": "The 1,4 product forms through the far end of the allylic cation. Cold favors the near end, beside the new C-H."
             }
           ]
         }
@@ -5877,7 +5877,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Its C=C carries three carbons, against two in the 1,4 product. Heat favours the more substituted alkene. Here it belongs to the 1,2 product.",
+          "why": "Its C=C carries three carbons, against two in the 1,4 product. Heat favors the more substituted alkene. Here it belongs to the 1,2 product.",
           "lookAt": "Decide the thermodynamic product by alkene substitution. Stability is what counts once products can reverse. Here the 1,2 product has the better alkene.",
           "start": "C=CC=C(C)C",
           "misses": [
@@ -5886,7 +5886,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-4-5-6(2,3)7/h4-5H,1-3H3",
               "smiles": "CC=CC(C)(C)Br",
               "name": "the 1,4 product",
-              "says": "Warm conditions often favour the 1,4 product, but only because it usually has the better alkene. Here its C=C carries two carbons and the 1,2 product's carries three."
+              "says": "Warm conditions often favor the 1,4 product, but only because it usually has the better alkene. Here its C=C carries two carbons and the 1,2 product's carries three."
             },
             {
               "id": "loser",
@@ -6453,7 +6453,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "The 1,4 dichloride has the better C=C",
-              "why": "Warm conditions often favour the 1,4 product because it has the better alkene. Here both ring C=C bonds carry two carbons, so it has no edge."
+              "why": "Warm conditions often favor the 1,4 product because it has the better alkene. Here both ring C=C bonds carry two carbons, so it has no edge."
             },
             {
               "id": "same",
@@ -6729,7 +6729,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Br⁺ adds to C1 to leave an allylic cation shared by C2 and C4. Warm and reversible favours the 1,4 product, whose C=C sits in the middle with two carbons on it.",
+          "why": "Br⁺ adds to C1 to leave an allylic cation shared by C2 and C4. Warm and reversible favors the 1,4 product, whose C=C sits in the middle with two carbons on it.",
           "lookAt": "Put one Br on C1. Warm conditions send the second Br to C4, so the double bond moves to C2=C3, where it carries more carbons.",
           "start": "C=CC=C",
           "misses": [

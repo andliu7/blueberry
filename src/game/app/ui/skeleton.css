@@ -61,6 +61,10 @@
     height: 2.875rem;
     border-radius: 0.875rem;
   }
+  /* The road has no rail beside it on a phone either (pathSideTabs.css). */
+  .sk-path--road {
+    display: block;
+  }
   @media (min-width: 48rem) {
     .sk-path {
       display: block;
@@ -70,32 +74,26 @@
     }
   }
   .sk-path__bar {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.35rem 0 0.5rem;
+    height: 110px;
+    padding-top: 6px;
   }
-  /* 90px where the unit name wraps to two lines (a phone), 73px where it fits on one. */
+  /* 76px where the unit name wraps to two lines (a phone), 73px where it fits on one. */
   .sk-path__card {
-    height: 5.625rem;
-    margin-bottom: 4px;
+    height: 76px;
     border-radius: 16px;
   }
-  @media (min-width: 48rem) {
-    .sk-path__card {
-      height: 4.5625rem;
-    }
-  }
-  .sk-path__prog {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0 0.25rem;
-  }
   .sk-path__track {
-    flex: 1 1 auto;
-    height: 0.875rem;
+    height: 0.75rem;
+    margin-top: 12px;
     border-radius: 999px;
+  }
+  @media (min-width: 48rem) {
+    .sk-path__bar {
+      height: 119px;
+    }
+    .sk-path__card {
+      height: 73px;
+    }
   }
   .sk-path__section {
     display: flex;
@@ -107,16 +105,18 @@
     container-type: inline-size;
   }
   .sk-path__divider {
-    width: 14rem;
-    height: 3.4375rem;
-    margin-top: 3px;
-    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 77px;
+    margin: 8px 0 33px;
   }
-  .sk-path__cards-link {
-    width: 16.25rem;
-    height: 2.125rem;
-    margin-top: 0.6875rem;
-    border-radius: 16px;
+  .sk-path__cards {
+    width: 16.5rem;
+    height: 38px;
+    border-radius: 999px;
   }
   /* One stop: the chip (88 x 76 with its lip) in a row padded by the path's
      22px seam, pushed sideways by the wind like .path-row__slab. */
@@ -265,31 +265,16 @@
   .sk-feed__main {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.5rem;
     min-width: 0;
   }
   .sk-feed__welcome {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 1.1rem 1.25rem 1.25rem;
-    margin-bottom: 8px;
+    align-items: center;
+    height: 272px;
+    padding: 1.75rem 1.25rem 1.4rem;
     border: 1px solid var(--bb-border);
-    border-radius: 26px;
-    background: var(--bb-card);
-  }
-  .sk-feed__banner {
-    width: 100%;
-    height: 156px;
-    border-radius: 16px;
-  }
-  .sk-feed__card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 14px 14px 16px;
-    margin-bottom: 28px;
-    border: 1px solid color-mix(in srgb, var(--bb-border) 70%, transparent);
     border-radius: 26px;
     background: var(--bb-card);
   }
@@ -310,6 +295,105 @@
     }
   }
 
+  /* ---- Cards (tabs/cards) and the Sandbox (sandbox) ------------------------ */
+  .sk-shelf {
+    width: 100%;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .sk-shelf__hero {
+    height: 229px;
+    padding: 16px;
+    border: 2px solid var(--bb-border);
+    border-radius: 20px;
+    background: var(--bb-card);
+  }
+  @media (min-width: 48rem) {
+    .sk-shelf__hero {
+      height: 213px;
+    }
+  }
+  .sk-sbx {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .sk-sbx__head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sk-sbx__modes {
+    width: 100%;
+    height: 50px;
+    border-radius: 999px;
+  }
+  .sk-sbx__bar {
+    height: 126px;
+    overflow: hidden;
+    padding: 14px;
+    border: 2px solid var(--bb-border);
+    border-radius: 20px;
+    background: var(--bb-card);
+  }
+  .sk-sbx__switch {
+    align-self: center;
+    width: 138px;
+    height: 42px;
+    border-radius: 999px;
+  }
+  .sk-sbx__stage {
+    display: grid;
+    gap: 12px;
+  }
+  .sk-sbx__flat {
+    display: none;
+  }
+  .sk-sbx__flat,
+  .sk-sbx__solid {
+    height: 400px;
+    border-radius: 20px;
+  }
+  @media (min-width: 768px) {
+    .sk-sbx__head {
+      flex-direction: row;
+      justify-content: space-between;
+      height: 40px;
+    }
+    .sk-sbx__modes {
+      width: 497px;
+      height: 40px;
+    }
+    .sk-sbx__switch {
+      display: none;
+    }
+    .sk-sbx__stage {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sk-sbx__flat {
+      display: block;
+    }
+    .sk-sbx__flat,
+    .sk-sbx__solid {
+      height: 446px;
+    }
+  }
+  .sk-piece {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+    padding: 0.5rem 0;
+  }
+  .sk-piece__box {
+    width: 100%;
+    height: 11rem;
+    margin-top: 0.5rem;
+  }
   /* ---- Me (tabs/me/me.css, SectionPanes) ---------------------------------- */
   .sk-me {
     width: 100%;
@@ -714,79 +798,123 @@
   }
 }
 
-/* ---- The page draws itself ------------------------------------------------
+/* The Path's own side tabs are already on screen around the shop's loading boxes, so they take the shop's place now. */
+@media (max-width: 47.99rem) {
+  .psec:has([data-skeleton="path-shop"]) {
+    display: block;
+  }
+  .psec:has([data-skeleton="path-shop"]) > .psec__rail {
+    position: static;
+    flex-direction: row;
+    padding: 0.75rem 0.5rem 0;
+  }
+}
+.psec .sk-path__rail--row {
+  display: none;
+}
+
+/* ---- The page slides in ---------------------------------------------------
    Outside the layer on purpose, so these win over the plain shimmer in
-   theme.css. Skeleton.tsx gives each block its turn and its move. A box is
-   opened by clipping, so its corners never stretch. */
+   theme.css. Skeleton.tsx gives each block its turn and its move. */
+/* The loading boxes wait 400 ms before they show (owner, 29 Dec 2026). A page that is quicker than that never shows
+   them: it only slides in. On a slower one they come in softly, so they never flash by. */
 .sk {
+  --sk-wait: 400ms;
+  animation: sk-show 320ms var(--sk-wait) ease-out both;
   --sk-sky: color-mix(in srgb, var(--bb-primary) 25%, #7fd0ff);
-  --sk-dash: color-mix(in srgb, var(--bb-primary) 60%, transparent);
+  --sk-plate: color-mix(in srgb, var(--sk-sky) 20%, var(--bb-card));
 }
 .sk .skeleton {
-  background: color-mix(in srgb, var(--sk-sky) 24%, var(--bb-card));
+  background: color-mix(in srgb, var(--sk-sky) 26%, var(--bb-card));
   animation: none;
 }
 .sk [data-draw="box"] {
-  outline: 1.5px dashed var(--sk-dash);
-  outline-offset: -1.5px;
-  animation: sk-draw 620ms var(--sk-at, 0ms) both;
-}
-.sk .skeleton[data-draw="box"] {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+  border-color: transparent;
+  animation: sk-drop 900ms calc(var(--sk-wait) + var(--sk-at, 0ms)) both;
 }
-.sk .skeleton[data-draw="box"]::after {
+/* The light: a pale blue rim that runs clockwise around the box and has faded to nothing by halfway in (owner,
+   29 Dec 2026: "a light thing that fades out toward the center"). The lit part of the ring turns. What it lights is
+   painted by two inner shadows, which are strongest on the edge and gone before the middle. */
+@property --sk-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.sk [data-draw="box"]::before {
   content: "";
   position: absolute;
-  inset: 0 -20%;
-  background: radial-gradient(ellipse 45% 95% at 50% 60%, color-mix(in srgb, var(--sk-sky) 70%, transparent), transparent);
-  animation: sk-cloud 2.4s calc(var(--sk-at, 0ms) + 420ms) cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 14px color-mix(in srgb, var(--sk-sky) 34%, transparent), inset 0 0 44px color-mix(in srgb, var(--sk-sky) 22%, transparent);
+  mask-image: conic-gradient(from var(--sk-turn), transparent 0 10%, #000 34% 44%, transparent 70%);
+  animation: sk-edge 3.2s linear infinite;
 }
 .sk [data-draw="bar"] {
   transform-origin: 0 50%;
-  animation: sk-slide 380ms calc(var(--sk-at, 0ms) + 160ms) cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: sk-slide 660ms calc(var(--sk-wait) + var(--sk-at, 0ms) + 120ms) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .sk [data-draw="dot"] {
-  animation: sk-pop 320ms calc(var(--sk-at, 0ms) + 160ms) cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: sk-pop 620ms calc(var(--sk-wait) + var(--sk-at, 0ms) + 120ms) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-/* A line runs along the top, then the box opens down from it. */
-@keyframes sk-draw {
-  0% {
-    clip-path: inset(0 100% calc(100% - 2px) 0);
-    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+/* Out from behind its own top edge, bottom first: the box moves down while the part above that edge stays cut off.
+   It starts a quarter open and a little stretched, and most of the way is covered early. */
+@keyframes sk-drop {
+  from {
+    opacity: 0;
+    translate: 0 -75%;
+    scale: 1 1.12;
+    clip-path: inset(75% 0 0 0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  45% {
-    clip-path: inset(0 0 calc(100% - 2px) 0);
-    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  100% {
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
     clip-path: inset(0);
   }
 }
-/* The glow comes in from the right edge and leaves by the left. */
-@keyframes sk-cloud {
-  from {
-    transform: translateX(85%);
-  }
+@keyframes sk-edge {
   to {
-    transform: translateX(-85%);
+    --sk-turn: 360deg;
   }
 }
-/* `scale` and not `transform`, because some blocks are placed with a transform. */
+@keyframes sk-show {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes sk-slide {
   from {
-    scale: 0 1;
+    opacity: 0;
+    scale: 0.25 1;
+    translate: 0 -10px;
   }
 }
 @keyframes sk-pop {
   from {
-    scale: 0.5;
     opacity: 0;
+    scale: 0.6 0.8;
+    translate: 0 -16px;
   }
 }
+/* With less motion the boxes still wait, so a fast page never flashes them, but then they are simply there. */
 @media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation-duration: 1ms;
+  }
   .sk [data-draw],
-  .sk [data-draw]::after {
+  .sk [data-draw]::before {
     animation: none;
   }
+}
+html[data-motion="reduced"] .sk {
+  animation-duration: 1ms;
+}
+html[data-motion="reduced"] .sk [data-draw],
+html[data-motion="reduced"] .sk [data-draw]::before {
+  animation: none;
 }

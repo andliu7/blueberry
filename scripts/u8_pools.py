@@ -1378,7 +1378,7 @@ def node_tetrahedral() -> None:
          ("sp", "Linear, sp", "Linear needs two pi bonds on the carbon. This one has none left.")],
         {"sp3": "sp3", "sp2": "sp2", "sp": "sp"}, hyb, "sp3",
         "Addition makes a tetrahedral carbon. The pi bond opens, which leaves the carbon holding four single bonds. Elimination then makes it flat again.",
-        prov("Rule T, RDKit hybridisation of the acyl carbon", CH_DER),
+        prov("Rule T, RDKit hybridization of the acyl carbon", CH_DER),
         lead(s, "acetyl chloride", "acetyl chloride + CH₃O⁻"), level=0, concepts=NAS)
 
     pick(node, "u8-tet-int", "Acetyl chloride and CH₃O⁻ form a tetrahedral intermediate.",
@@ -1685,9 +1685,9 @@ def node_acylcl_all() -> None:
          ("h2", "Both NH₃ bond to the acyl carbon", "The C=O comes back after one substitution, so only one N ends on the carbon.")],
         {"hcl": "hcl", "cl2": "cl2", "h2": None}, hcl, "hcl",
         "Amines are bases, so a second equivalent (or pyridine) mops up the HCl.",
-        prov("RDKit atom balance names HCl; ammonia as the base", CH_DER, "a second equivalent of amine neutralises the HCl"),
+        prov("RDKit atom balance names HCl; ammonia as the base", CH_DER, "a second equivalent of amine neutralizes the HCl"),
         lead(s, "acetyl chloride", "acetyl chloride + 2 NH₃"), level=2, concepts=NAS,
-        convention="a second equivalent of amine neutralises the HCl")
+        convention="a second equivalent of amine neutralizes the HCl")
 
     rows = [("w", "H₂O", "[*]O"), ("a", "CH₃OH", "[*]OC"), ("n", "CH₃NH₂", "[*]NC"), ("c", "CH₃COO⁻", "[*]OC(C)=O")]
     whys = {"carboxylic acid": "Water's O ends on the acyl carbon as OH, which makes the acid.", "ester": "The alcohol's O bonds to the acyl carbon with its CH₃ still attached, which makes an ester.",
@@ -2189,15 +2189,15 @@ def node_dibal() -> None:
         ("ane", "Butane", "CCCC", "butane", "With no bonds to O, it sits at the bottom."),
     ]
     ladder(node, "u8-dib-ladder", cards, lambda s: -c_ox_state(s, sites(s, ESTER_L)[0][0]) if acyl_class(s) == "ester" else -ox_c1(s),
-           "Rank by oxidation level of C1, most oxidised first.",
+           "Rank by oxidation level of C1, most oxidized first.",
            "Count bonds to O minus bonds to H on C1. DIBAL-H steps down once, LiAlH₄ twice.",
-           "oxidation_level", ("Most oxidised", "Least oxidised"),
-           "Rank methyl butanoate, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidised first.",
+           "oxidation_level", ("Most oxidized", "Least oxidized"),
+           "Rank methyl butanoate, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidized first.",
            ("Ester, aldehyde, alcohol, alkane, since C1 loses one bond to O at each step.",
             "Each hydride swaps a bond to O for a bond to H, which lowers the oxidation level.",
             "Count bonds to oxygen on C1, because each one raises its oxidation level."),
            [("reversed", ["ane", "alc", "ald", "est"], "ordering_is_reversed",
-             ("The ladder read from the bottom.", "More bonds to O means more oxidised.", "Put the ester first.")),
+             ("The ladder read from the bottom.", "More bonds to O means more oxidized.", "Put the ester first.")),
             ("ald-alc", ["est", "alc", "ald", "ane"], "ordering_one_adjacent_pair_swapped",
              ("Alcohol above aldehyde.", "The aldehyde has two bonds to O, the alcohol one.", "Compare C1 in butanal and butan-1-ol."))],
            "DIBAL-H stops one step down, while LiAlH₄ goes two, because LiAlH₄ reduces the aldehyde as soon as it forms.",
@@ -2351,7 +2351,7 @@ def node_decarb() -> None:
     s = "CC(=O)CC(=O)O"
     got = decarboxylate(s)
     pick(node, "u8-dec-meet", "Warm 3-oxobutanoic acid.",
-         [o("k", got[0], "propan-2-one", "The CO₂H sits beta to the ketone C=O, so it leaves as CO₂. The enol left behind tautomerises to propanone."),
+         [o("k", got[0], "propan-2-one", "The CO₂H sits beta to the ketone C=O, so it leaves as CO₂. The enol left behind tautomerizes to propanone."),
           o("acid", S["acoh"], "acetic acid", "The carbon lost is the carboxyl carbon, so the ketone part stays."),
           o("ald", "CCC=O", "propanal", "The C=O stays where the ketone was, on C2.")],
          got, "k", "Beta-keto acids lose CO₂ on gentle heating, because the ketone C=O sits beta to the CO₂H and a six-membered cyclic path is open.",
@@ -2400,7 +2400,7 @@ def node_decarb() -> None:
 
     enol = "C=C(C)O"
     pick(node, "u8-dec-enol", "The first product is prop-1-en-2-ol, an enol. It does not stay that way.",
-         [o("k", keto_form(enol), "propan-2-one", "An enol tautomerises, which means its O-H proton moves to carbon, leaving a C=O."),
+         [o("k", keto_form(enol), "propan-2-one", "An enol tautomerizes, which means its O-H proton moves to carbon, leaving a C=O."),
           o("ol", "CC(C)O", "propan-2-ol", "Tautomerism only moves a proton. It cannot add H₂."),
           o("ald", "CCC=O", "propanal", "The C=O forms on the carbon that held the OH, C2.")],
          [keto_form(enol)], "k", "An enol does not last. Its O-H proton moves to carbon and a C=O forms on C2, the carbon that held the OH, so propanone is what you isolate.",
@@ -2837,7 +2837,7 @@ def node_hvz() -> None:
 
     ask(node, "u8-hvz-stereo", "HVZ makes 2-bromopropanoic acid. Decide what that means for its stereochemistry.",
         [("rac", "Racemic", "The new stereocentre forms from achiral starting materials, so both enantiomers form equally."),
-         ("one", "One enantiomer", "Nothing chiral is in the flask to favour one."),
+         ("one", "One enantiomer", "Nothing chiral is in the flask to favor one."),
          ("none", "No stereocentre", "C2 carries four different groups (H, Br, CH₃, CO₂H), so it is a stereocentre.")],
         {"rac": ("racemic", 1), "one": ("single", 1), "none": ("racemic", 0)}, outcome(br, s), "rac",
         "Achiral starting materials give a racemic product, so the new stereocentre forms as both enantiomers in equal amounts.",
@@ -3160,7 +3160,7 @@ def node_acidity() -> None:
     # u8-ste-salt stays in u8-steglich, which would fall under six items without it; this is its twin.
     salt = proton_transfer(pa, "CCN")
     amide, _ = acyl_sub(pa, nu_of("CCN", "[NX3;H2]"), ACID)
-    favoured = [salt] if PKA_TABLE["carboxylic_acid"] < PKA_TABLE["ammonium"] and balances([pa, "CCN"], [salt]) else [pa]
+    favored = [salt] if PKA_TABLE["carboxylic_acid"] < PKA_TABLE["ammonium"] and balances([pa, "CCN"], [salt]) else [pa]
     pick(node, "u8-acd-salt", "Mix propanoic acid with ethanamine at room temperature.",
          [o("salt", salt, "ethylammonium propanoate",
             "The amine is a base and the acid's O-H is the most acidic H in the flask. The proton moves to N and a salt forms.", "A salt: the proton moves to N"),
@@ -3168,7 +3168,7 @@ def node_acidity() -> None:
             "The amine takes the acid's proton before it can attack the C=O. Turning that salt into the amide needs strong heat or DCC.", "An amide: N bonds to the C=O carbon"),
           o("none", pa, "propanoic acid",
             "Something does happen, and fast. An acid meeting a base always trades a proton first.", "No change")],
-         favoured, "salt",
+         favored, "salt",
          f"The acid's O-H has pKa {pk('carboxylic_acid')} and ethylammonium, the amine's conjugate acid, has pKa {pk('ammonium')}. {gap('ammonium', 'carboxylic_acid')}, so the equilibrium leans about {odds('ammonium', 'carboxylic_acid')} to 1 toward the salt. That is why a free acid needs activation (SOCl₂ or DCC) to make an amide.",
          prov("proton moved from the acid O-H to the amine N; both pKa values read off the course ladder; RDKit atom balance", CH_ACID, SALT_CONV),
          pair(named(pa, "propanoic acid"), named("CCN", "ethanamine")), concepts=("pka_keq_viability",), convention=SALT_CONV,
@@ -3567,7 +3567,7 @@ FISCHER_CONV = "the Fischer mechanism order: protonate C=O, the alcohol adds, a 
 SAPON_CONV = "in saponification the additions and losses can run back; only the last proton transfer, with its large pKa gap, is one way (OpenStax ch. 21)"
 KETONE_FIRST = "a ketone is attacked by a Grignard faster than an ester (u8-org-count; OpenStax ch. 21)"
 DONATE_CONV = "nitrogen shares its lone pair with the C=O more than an ester oxygen does (OpenStax ch. 21)"
-BENZYLIC_CONV = "hot KMnO4 oxidises a ring CH3 to CO2H (Unit 3, benzylic oxidation)"
+BENZYLIC_CONV = "hot KMnO4 oxidizes a ring CH3 to CO2H (Unit 3, benzylic oxidation)"
 FISCHER_STEPS = ["protonate", "add", "proton moves", "water leaves", "reform"]
 
 
@@ -3687,7 +3687,7 @@ def quiz_a() -> None:
          ("none", "No reaction: ethoxide takes no proton",
           "Ethoxide is a strong base, and the acid's O-H is the most acidic H here. The proton moves.")],
         {"right": "right", "left": "left", "none": None}, wins, "right",
-        f"Equilibrium favours the side with the weaker acid. Acetic acid has pKa {pk('carboxylic_acid')} and ethanol {pk('alcohol')}: {gap('alcohol', 'carboxylic_acid')}, so acetate and ethanol win by about {odds('alcohol', 'carboxylic_acid')} to 1. That is Unit 2's rule, used on a carboxylic acid.",
+        f"Equilibrium favors the side with the weaker acid. Acetic acid has pKa {pk('carboxylic_acid')} and ethanol {pk('alcohol')}: {gap('alcohol', 'carboxylic_acid')}, so acetate and ethanol win by about {odds('alcohol', 'carboxylic_acid')} to 1. That is Unit 2's rule, used on a carboxylic acid.",
         prov("both pKa values read off the course ladder and compared, as Unit 2 does", "ch. 20, section 20.2", PKA_SRC),
         pair(named(acoh, "acetic acid"), named(eto, "ethanolate", "ethoxide")), level=2, concepts=("pka_keq_viability",))
 
@@ -4023,7 +4023,7 @@ def quiz_d() -> None:
         [("co2", "The bromobenzene route",
           f"Bromobenzene has {carbons(brb)} carbons and benzoic acid {carbons(S['phcooh'])}. CO₂ brings the new one."),
          ("kmno4", "The toluene route",
-          f"Toluene already has {carbons(tol)} carbons. KMnO₄ only oxidises its CH₃ to CO₂H (Unit 3)."),
+          f"Toluene already has {carbons(tol)} carbons. KMnO₄ only oxidizes its CH₃ to CO₂H (Unit 3)."),
          ("both", "Both add one carbon",
           f"Only one does. Toluene has {carbons(tol)} carbons, the same as benzoic acid.")],
         {"co2": "co2", "kmno4": "kmno4", "both": "both"}, one_c[0] if len(one_c) == 1 else None, "co2",
@@ -4042,10 +4042,10 @@ def quiz_d() -> None:
          structure(s, "2-methyl-3-oxobutanoic acid", "2-methyl-3-oxobutanoic acid, heat"), got[0], "butan-2-one",
          "The CO₂H sits on the carbon next to the ketone's C=O, so it leaves as CO₂ through a six-membered ring. The enol formed then settles into the ketone.",
          "Remove the whole CO₂H. Keep the ketone and the four carbons left.",
-         "A beta-keto acid loses CO₂ on gentle heating. The ketone oxygen takes the acid's H in a six-membered ring, CO₂ leaves, and the enol tautomerises to butan-2-one.",
+         "A beta-keto acid loses CO₂ on gentle heating. The ketone oxygen takes the acid's H in a six-membered ring, CO₂ leaves, and the enol tautomerizes to butan-2-one.",
          prov("Rule D; the cyclic path counted by RDKit", CH_ALPHA),
          [("enol", "CC(O)=CC", "but-2-en-2-ol",
-           "That is the enol, the form CO₂ leaves behind. It tautomerises to the ketone, which is what you isolate."),
+           "That is the enol, the form CO₂ leaves behind. It tautomerizes to the ketone, which is what you isolate."),
           ("kept", "CC(=O)C(C)C", "3-methylbutan-2-one",
            "That keeps five carbons. The carboxyl carbon leaves as CO₂, so four are left.")],
          ACIDS)

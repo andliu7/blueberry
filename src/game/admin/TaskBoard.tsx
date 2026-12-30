@@ -1343,7 +1343,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
 
                       {picking === t.id ? (
                         <div className="tb-pop">
-                          <Suspense fallback={<p className="tb-muted">Loading calendar...</p>}>
+                          <Suspense fallback={<p className="bb-loading tb-muted">Loading calendar...</p>}>
                             <Calendar
                               mode="single"
                               label={`Due date for ${t.title}`}
@@ -1550,7 +1550,7 @@ type TaskView = (typeof VIEWS)[number][0];
 function CalendarView() {
   const { tasks, setTasks } = useBoard();
   return (
-    <Suspense fallback={<p className="tb-muted">Loading calendar...</p>}>
+    <Suspense fallback={<p className="bb-loading tb-muted">Loading calendar...</p>}>
       <BoardCalendar tasks={tasks} columns={COLUMNS} onMove={(t, to) => setTasks((all) => placeTask(all, t.id, to, null))} />
     </Suspense>
   );

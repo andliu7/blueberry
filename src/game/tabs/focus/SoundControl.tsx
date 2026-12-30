@@ -5,6 +5,7 @@
  */
 import { SOUND_LABEL, SOUND_ORDER, useAmbience } from "@/lib/ambience";
 import { Sheet } from "./Sheet";
+import { SoundIcon } from "./SoundIcon";
 
 /** `running` is true while focus counts: only then is a silent choice worth pointing out. */
 export function SoundKey({ running, onOpen }: { readonly running: boolean; readonly onOpen: () => void }) {
@@ -14,12 +15,7 @@ export function SoundKey({ running, onOpen }: { readonly running: boolean; reado
   const value = silent ? "Paused" : SOUND_LABEL[sound.sound].split(" ")[0];
   return (
     <button type="button" className="focus-block-pill press" aria-label={`Background sound: ${SOUND_LABEL[sound.sound]}${silent ? ", paused" : ""}`} onClick={onOpen} data-focus-sound={sound.playing ? "on" : "off"}>
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="focus-block-pill__icon">
-        <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
-          {sound.sound === "off" ? <path d="M16 10l4 4M20 10l-4 4" /> : <path d="M15.5 9.5a4 4 0 010 5M18 7a7.5 7.5 0 010 10" />}
-        </g>
-      </svg>
+      <SoundIcon id={sound.sound} size={20} />
       <span className="focus-block-pill__label">{sound.sound === "off" ? "Sound" : value}</span>
     </button>
   );
@@ -29,10 +25,11 @@ export function SoundSheet({ onClose }: { readonly onClose: () => void }) {
   const sound = useAmbience();
   return (
     <Sheet title="Background sound" onClose={onClose}>
-      <div className="focus-presets__chips" role="radiogroup" aria-label="Sound">
+      <div className="focus-sounds" role="radiogroup" aria-label="Sound">
         {SOUND_ORDER.map((id) => (
-          <button key={id} type="button" role="radio" aria-checked={sound.sound === id} className="focus-chip press" onClick={() => sound.choose(id)}>
-            {SOUND_LABEL[id]}
+          <button key={id} type="button" role="radio" aria-checked={sound.sound === id} className="focus-sound press" onClick={() => sound.choose(id)}>
+            <SoundIcon id={id} />
+            <span>{SOUND_LABEL[id]}</span>
           </button>
         ))}
       </div>

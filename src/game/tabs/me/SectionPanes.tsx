@@ -14,8 +14,8 @@
  * instantly, so there is nothing to slow down under reduced motion.
  *
  * REACT PATTERN, named: a controlled component. The screen owns which section
- * is open (useState there) and this only draws it and reports clicks, so a
- * deep link like ?focus=goal is just the screen's starting state.
+ * is open (useSection.ts, which keeps it in the address) and this only draws it
+ * and reports clicks.
  */
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -25,7 +25,7 @@ export interface PaneSection {
   /** The tab's word. */
   readonly label: string;
   readonly icon: ReactNode;
-  /** A short figure on the tab's right, in the column only ("2/5"). */
+  /** A short figure on the tab's right ("2/5"). */
   readonly meta?: string;
   /** The heading over the pane, when it differs from the tab's word. null hides it. */
   readonly title?: string | null;

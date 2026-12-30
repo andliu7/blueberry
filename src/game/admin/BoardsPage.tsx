@@ -100,7 +100,7 @@ export default function BoardsPage() {
         ))}
       </div>
       ) : null}
-      <Suspense fallback={<p className="av-empty">Loading the board...</p>}>
+      <Suspense fallback={<p className="bb-loading av-empty">Loading the board...</p>}>
         {shown === "learners" ? (
           <StatsBoardPage bare onLive={setLive} />
         ) : (

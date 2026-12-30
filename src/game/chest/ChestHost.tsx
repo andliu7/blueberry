@@ -12,10 +12,11 @@ import { Suspense, lazy, useSyncExternalStore } from "react";
 import { bloomChestOn } from "../app/flags";
 import { useProgress, useReducedMotion } from "../app/hooks";
 import { hashParam, PATH_NODE_PARAM, type Route } from "../app/routes";
-import { chestFlow, finishPlay, offersShowOn } from "./chestFlow";
+import { chestFlow, finishPlay, isAppOpenGift, offersShowOn } from "./chestFlow";
 
 const ChestSheet = lazy(() => import("./ChestSheet"));
 const ChestOpening = lazy(() => import("./ChestOpening"));
+const CardGiftSheet = lazy(() => import("./CardGiftSheet"));
 // The Bloom chest moment, a preview behind ?flags=bloomchest (app/flags.ts).
 const ChestMoment = lazy(() => import("../mascot/moments/ChestMoment"));
 
@@ -26,7 +27,9 @@ export function ChestHost({ route }: { readonly route: Route }) {
   const reducedMotion = useReducedMotion();
 
   // Only chests still saved: one opened elsewhere since (Me, the map) drops out.
-  const offered = snapshot.economy.chests.saved.filter((chest) => flow.offer.includes(chest.id));
+  // The gifts for opening the app are the welcome sheet's (welcome/WelcomeHost.tsx), which goes first.
+  const waiting = snapshot.economy.chests.saved.filter((chest) => flow.offer.includes(chest.id));
+  const offered = waiting.some((chest) => isAppOpenGift(chest.source)) ? [] : waiting;
 
   if (flow.play !== null) {
     return (
@@ -36,6 +39,15 @@ export function ChestHost({ route }: { readonly route: Route }) {
         ) : (
           <ChestOpening request={flow.play} reducedMotion={reducedMotion} onClose={finishPlay} />
         )}
+      </Suspense>
+    );
+  }
+  // Flashcards that were inside the present just opened.
+  const cards = flow.cards[0];
+  if (cards !== undefined) {
+    return (
+      <Suspense fallback={null}>
+        <CardGiftSheet key={cards.gift.chestId} opened={cards} reducedMotion={reducedMotion} />
       </Suspense>
     );
   }

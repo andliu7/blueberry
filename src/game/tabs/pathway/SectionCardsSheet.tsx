@@ -22,7 +22,6 @@ import { resolveSectionDeck, sectionDeckSize } from "../../cards/sections/sectio
 import { sectionDeckHref, sectionOnPathHref } from "../../cards/sections/sectionRoute";
 import { PATHWAY_UNITS } from "../../demo/pathwayMap";
 import { plural } from "@/lib/helpers";
-import { aboutMinutes, cardsMinutes } from "@/lib/studyPlan/lessonTimes";
 import "../../charge/charge.css";
 import "./sectionCards.css";
 
@@ -91,7 +90,7 @@ export function SectionCardsSheet({ unitId, number, title, reducedMotion, onClos
     >
       <div className="charge-panel section-cards">
         <p className="section-cards__eyebrow">
-          {deck === null ? "Flashcards" : `${deck.unitLabel} · Section ${number} · ${plural(sectionDeckSize(deck), "card", "cards")}, ${aboutMinutes(cardsMinutes(sectionDeckSize(deck)))}`}
+          {deck === null ? "Flashcards" : `${deck.unitLabel} · Section ${number} · ${plural(sectionDeckSize(deck), "card", "cards")}`}
         </p>
         <h2 id="section-cards-title" className="charge-headline">
           {title}

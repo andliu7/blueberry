@@ -141,6 +141,7 @@ Used by u0-ne-ch3br, u0-ne-acetone, u0-arr-head and the chapter 5 and 6 story dr
 | methanol | `CO` | SN2 SMARTS on bromomethane and hydroxide |
 | 2-methylpropene | `C=C(C)C` | E2 SMARTS on tert-butyl bromide, checked against OPSIN 2-methylprop-1-ene |
 | cyclohexene | `C1=CCCCC1` | Diels-Alder SMARTS on 1,3-butadiene and ethene |
+| the imine | `CN=C(C)C` | imine SMARTS on propanone and methylamine |
 
 ## Items
 

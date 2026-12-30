@@ -44,6 +44,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Two sugars that differ at one stereocenter are epimers; galactose is glucose's C4 epimer.",
+            draw: "epimer",
             source: "u13-fi-galactose",
             quote: "Only C4 differs, so galactose is the C4 **epimer** of glucose: a sugar that differs at one stereocenter.",
           },
@@ -60,7 +61,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Reading D or L at C2, next to the carbonyl.",
-        fix: "Read it at the stereocenter farthest from the carbonyl, C5 in glucose.",
+        fix: "Go to the other end. In glucose the one to read is C5.",
         source: "u13-fi-meet",
         quote: "D or L is read at the stereocenter farthest from the carbonyl carbon. Here that is C5.",
       },
@@ -106,6 +107,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "In fructose the carbonyl is at C2, so the count starts there.",
+            draw: "fructose",
             source: "u13-hc-ketose",
             quote: "Always count from the carbonyl carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring.",
           },
@@ -171,6 +173,11 @@ const STAGES: readonly GuideStage[] = [
             quote: "A **glycoside** is a sugar whose C1 OH became OR.",
           },
           {
+            text: "Both anomers form, and alpha is the major one.",
+            source: "u13-gl-meet",
+            quote: "Both anomers form, mostly alpha.",
+          },
+          {
             text: "An acetal stays shut in neutral water, so a glycoside does not open or mutarotate.",
             source: "u13-gl-mutarot",
             quote: "No opening, no mutarotation. The glycoside is locked as the anomer it was made as.",
@@ -181,7 +188,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Acid with water reverses acetal formation.",
           },
         ],
-        example: { source: "u13-gl-which-o", quote: "Only the anomeric OH, the one on C1, is part of a hemiacetal." },
+        example: { source: "u13-gl-meet", quote: "Both anomers form, mostly alpha." },
       },
       {
         node: "u13-protect",
@@ -194,6 +201,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Acetic anhydride in pyridine turns every OH into an acetate ester.",
+            draw: "acetate",
             source: "u13-pr-acetyl",
             quote: "Acetic anhydride with pyridine as base turns each OH into OC(=O)CH₃, an acetate ester.",
           },
@@ -209,13 +217,13 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Counting the ring from C2 in an aldose, or from C1 in a ketose.",
-        fix: "Count from the carbonyl carbon to the OH carbon, then add the O.",
+        fix: "Start at the C=O carbon, C1 in an aldose and C2 in a ketose.",
         source: "u13-hc-ringsize",
         quote: "Five carbons plus one O makes six.",
       },
       {
         mistake: "Calling the two anomers enantiomers.",
-        fix: "Only C1 differs, so they are diastereomers.",
+        fix: "Mirror images would differ at every center. These differ at one.",
         source: "u13-an-related",
         quote: "Only C1 differs. Stereoisomers that are not mirror images are diastereomers.",
       },
@@ -227,7 +235,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Leaving the anomeric OH free when methylating with CH₃I and Ag₂O.",
-        fix: "C1's OH is capped too.",
+        fix: "Cap that one as well. Glucose ends with five OCH₃.",
         source: "u13-pr-meet",
         quote: "Every OH becomes OCH₃, the C1 OH too.",
       },
@@ -256,6 +264,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "With both ends CH₂OH, some alditols, like galactitol, are meso.",
+            draw: "meso",
             source: "u13-rd-meso",
             quote: "Making both ends CH₂OH gave galactitol that symmetry.",
           },
@@ -267,6 +276,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Kiliani-Fischer adds one carbon at the CHO end, through a cyanohydrin.",
+            draw: "cyanohydrin",
             mark: "adds one carbon at the CHO end",
             source: "u13-kf-meet",
             quote: "The **Kiliani-Fischer synthesis** lengthens an aldose by one carbon.",
@@ -300,6 +310,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The steps run oxime, then nitrile, then loss of HCN.",
+            draw: "steps",
             source: "u13-wo-steps",
             quote: "The oxime forms first, Ac₂O dehydrates it to a nitrile, and base removes HCN.",
           },
@@ -339,6 +350,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Fructose tests positive because base turns it into an aldose.",
+            draw: "fructose",
             source: "u13-ts-fructose",
             quote: "The test runs in base, and base turns it into an aldose, which is oxidized.",
           },
@@ -366,6 +378,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A ketose whose C3 to C5 match gives the same osazone too.",
+            draw: "ketose",
             source: "u13-oz-ketose",
             quote: "If C3 to C5 match, the osazone matches.",
           },
@@ -393,6 +406,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A pyranoside gives one formic acid and a furanoside none, which tells ring size.",
+            draw: "ring",
             source: "u13-pa-ring",
             quote: "A pyranoside has a run of three C-OH carbons, so it gives one. A furanoside has two, so it gives none.",
           },

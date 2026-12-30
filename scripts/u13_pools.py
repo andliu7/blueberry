@@ -1628,6 +1628,7 @@ MUTA_CONV = ("each anomer opens to the chain and recloses; glucose settles at 37
              "catalyzed by acid and base (OpenStax 25.5)")
 GLY_CONV = ("a glycoside is an acetal: stable in neutral water, not in equilibrium with the open chain, no mutarotation, "
             "hydrolyzed by aqueous acid; it is nonreducing (OpenStax 25.6)")
+MIX_CONV = "methanol and acid turn beta-D-glucopyranose into a mixture of the alpha and beta methyl glycosides, about 66% and 33% (OpenStax 25.6)"
 RED_CONV = "NaBH4 reduces an aldose (a sugar whose carbonyl is a CHO) to an alditol, through the open chain in equilibrium with the ring (OpenStax 25.6)"
 OXR_CONV = ("Br2 in buffered water oxidizes the CHO to an aldonic acid; warm dilute HNO3 oxidizes both chain ends to an "
             "aldaric acid; Tollens' and Benedict's reagents test for a reducing sugar (OpenStax 25.6)")
@@ -2138,8 +2139,8 @@ def node_glycoside() -> None:
             "C6's OH is an ordinary alcohol. Acid and methanol swap the hemiacetal OH, the one on C1.", "OCH₃ on C6"),
           o("ring", pyr, "D-glucopyranose", "This is the hemiacetal before methanol reacts. C1 still has its OH.", "No change, OH on C1")],
          [me_flat], "gly",
-         "A **glycoside** is a sugar whose C1 OH became OR. It is the second half of Unit 7's acetal: the hemiacetal OH is swapped for OR.",
-         prov("Rule G at the anomeric O", S256, GLY_CONV), big(pyr, "D-glucopyranose", "Glucose ring; CH₃OH, H⁺"),
+         "A **glycoside** is a sugar whose C1 OH became OR. It is the second half of Unit 7's acetal. Both anomers form, mostly alpha.",
+         prov("Rule G at the anomeric O", S256, GLY_CONV + "; " + MIX_CONV), big(pyr, "D-glucopyranose", "Glucose ring; CH₃OH, H⁺"),
          level=0, concepts=ACETAL)
 
     ask(node, "u13-gl-group", "Which group does C1 carry in this methyl glycoside?",

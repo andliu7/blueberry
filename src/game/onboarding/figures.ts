@@ -628,7 +628,7 @@ const FIGURES: Readonly<Record<string, Figure>> = Object.freeze({
     ],
     labels: [{ x: 54, y: 40, t: "+", size: 17, anchor: "start" }],
   },
-  // 3-methylbutan-2-yl: the secondary cation ionisation gives, unchanged.
+  // 3-methylbutan-2-yl: the secondary cation ionization gives, unchanged.
   [key("org1-carbocation-hydride-shift", "secondary-unchanged")]: {
     bonds: [
       { x1: 16, y1: 60, x2: 38, y2: 46 },

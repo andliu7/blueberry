@@ -30,6 +30,8 @@ import { AvatarPicker } from "@/components/ui/avatar-picker";
 import { BlueberryMark } from "@/components/ui/blueberry-mark";
 import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 import { useProfile } from "@/lib/profile";
+import { useEntitlements } from "@/lib/billing";
+import { pressClassName } from "@/game/app/ui/Press";
 import { useSession } from "@/lib/useSession";
 import { LESSON_TOPICS } from "@/data/lessonTopics";
 import { deckCount, deckHref, type Deck } from "@/data/types";
@@ -118,7 +120,7 @@ export function paneHeading(view: DashboardView): { title?: string; lead?: React
     case "subscriptions":
       return {
         title: "Subscriptions",
-        lead: "Two tiers above the open site, and which side of the line each feature sits on.",
+        lead: "Everything free today stays free. Pro takes the ads away.",
       };
     case "imports":
       return { title: "Imports", lead: "Bringing your own material in." };
@@ -572,10 +574,8 @@ function ProfilePanel({ onClose }: { onClose: () => void }) {
       <AvatarPicker fallback={user?.picture ?? undefined} />
 
       <div className="mt-5">
-        <p className="page-title text-2xl text-slate-900 dark:text-stone-100">
-          {name || user?.name || "Guest"}
-        </p>
-        <p className="truncate text-sm text-slate-500 dark:text-stone-400">
+        <p className="me-name">{name || user?.name || "Guest"}</p>
+        <p className="me-row-detail truncate">
           {user?.email ?? "Not signed in"}
         </p>
       </div>
@@ -586,9 +586,8 @@ function ProfilePanel({ onClose }: { onClose: () => void }) {
         {user ? (
           <HoldToConfirm
             onConfirm={signOut}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+            className={pressClassName({ variant: "secondary" })}
           >
-            <LogIn className="size-4 rotate-180" />
             Hold to sign out
           </HoldToConfirm>
         ) : (
@@ -597,15 +596,14 @@ function ProfilePanel({ onClose }: { onClose: () => void }) {
               <a
                 href="#/signin"
                 onClick={onClose}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full gradient-button px-5 text-sm font-semibold text-white transition hover:brightness-110"
+                className={pressClassName()}
               >
-                <LogIn className="size-4" />
                 Sign in
               </a>
               <a
                 href="#/signup"
                 onClick={onClose}
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+                className={pressClassName({ variant: "secondary" })}
               >
                 Create an account
               </a>
@@ -631,8 +629,8 @@ function ProfilePanel({ onClose }: { onClose: () => void }) {
 /**
  * One line for what you are.
  *
- * Upgrade is only offered to the people it means something for. Showing an
- * owner a button to become Pro would be asking them to buy what they already
+ * The plans link is only for the people it means something for. Showing an
+ * owner a way to become Pro would be asking them to buy what they already
  * outrank.
  */
 function StatusRow({
@@ -642,33 +640,23 @@ function StatusRow({
   role: "member" | "admin" | "owner" | null;
   onNavigate: () => void;
 }) {
-  const tone =
-    role === "owner"
-      ? "bg-amber-400/15 text-amber-600 dark:text-amber-300"
-      : role === "admin"
-        ? "bg-[#3b60d9]/10 text-[#2742a5] dark:text-[#a8b7e9]"
-        : "bg-slate-500/10 text-slate-500 dark:text-stone-400";
+  const { pro } = useEntitlements();
+  const word = role === null ? "Guest" : role === "owner" ? "Owner" : role === "admin" ? "Staff" : pro ? "Pro" : "Member";
 
   return (
-    <div className="mt-5 flex min-h-14 flex-wrap items-center gap-3 border-y border-[var(--site-hairline)] py-3">
-      <span className="text-sm font-semibold text-[var(--bb-deep)]">Status</span>
-      <span
-        className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold uppercase", tone)}
-      >
-        {role ?? "Guest"}
-      </span>
-      {/* A link now that Subscriptions is a page. The event this used to
-          dispatch asked the modal to swap its panel, and there is no modal. */}
+    <div className="mt-5 flex min-h-14 flex-wrap items-center gap-3 border-y-2 border-[var(--site-hairline)] py-3">
+      <span className="me-row-title">Status</span>
+      <span className="me-site__badge">{word}</span>
       {(role === null || role === "member") && (
         <a
           href="#/d/subscriptions"
           onClick={onNavigate}
           className={cn(
-            "ml-auto inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-[var(--bb-blue-ink)] underline-offset-4 hover:underline",
+            "ml-auto inline-flex min-h-11 items-center font-extrabold text-[var(--bb-primary-ink)] underline underline-offset-4",
             RING,
           )}
         >
-          Upgrade
+          {pro ? "Your plan" : "See plans"}
         </a>
       )}
     </div>
@@ -682,13 +670,13 @@ function StatusRow({
  * own job, so this is only what the state actually means.
  */
 function ProfileIdentity() {
-  const { user } = useGoogleAuth();
+  const session = useSession();
 
   return (
-    <p className="text-sm leading-relaxed text-slate-500 dark:text-stone-400">
-      {user
-        ? "Signing in proves who is publishing a deck. Your ratings, notes and progress still live in this browser."
-        : "Everything on the site works without an account. Your ratings, notes and which cards you have reviewed are all held in this browser. An account will move them to the server later."}
+    <p className="me-row-detail">
+      {session
+        ? "Your lessons save to your account. Card ratings and notes stay in this browser."
+        : "Everything on the site works without an account. Sign in to keep your lessons when you change devices. Card ratings and notes stay in this browser."}
     </p>
   );
 }

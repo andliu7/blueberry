@@ -41,9 +41,12 @@ import type { ChargeGateNode } from "../charge/chargeGateModel";
 import { sectionDeckHref } from "../cards/sections/sectionRoute";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
 import { deckKeysFor, guideLessonsOwed, stillToWrite } from "./guideAudit";
+import { readingMinutes } from "./readingTime";
+import { GuideAsk } from "./ask/GuideAsk";
 import { GuideMol } from "./GuideMol";
-import { guideInHash, savedGuideScroll, saveGuideScroll, writeGuideToHash } from "./guideLink";
+import { guideInHash, leaveGuideHash, savedGuideScroll, saveGuideScroll, writeGuideToHash } from "./guideLink";
 import type { GuideExample, GuideIdea, GuideLesson, GuidePanel, GuideStage, LessonDoor, UnitGuide } from "./types";
+import { playerOpen, WatchMechanism } from "./WatchMechanism";
 import "./guide.css";
 import { plural } from "@/lib/helpers";
 
@@ -168,11 +171,12 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
     };
   }, []);
 
-  // Closing on purpose (Back, Escape) takes the guide out of the URL. A route
+  // Closing on purpose (the Back button, Escape) steps off the guide's own
+  // history entry, so the browser's Back and these two all end on the path. A route
   // change (starting a lesson) closes it WITHOUT that, so the path entry the
   // browser's Back returns to still names the guide and reopens it.
   const closeAndForget = () => {
-    writeGuideToHash(null);
+    leaveGuideHash();
     onClose();
   };
 
@@ -180,9 +184,9 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
   // sheet's). Starting a lesson changes the route, and the page goes with it.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !covered) {
+      if (event.key === "Escape" && !covered && !playerOpen()) {
         event.stopPropagation();
-        writeGuideToHash(null);
+        leaveGuideHash();
         onClose();
       }
     };
@@ -197,7 +201,7 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
   // A FOCUS TRAP: Tab off the last control wraps to the first, and Shift+Tab
   // off the first wraps to the last, so focus never leaks to the app behind.
   const trapTab = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Tab" || covered || pageRef.current === null) return;
+    if (event.key !== "Tab" || covered || playerOpen() || pageRef.current === null) return;
     const all = [...pageRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
     const first = all[0];
     const last = all[all.length - 1];
@@ -287,6 +291,7 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
             reducedMotion={reducedMotion}
           />
         ))}
+        <GuideQuestions guide={guide} doors={doors} />
         </div>
       </article>
     </div>
@@ -297,8 +302,20 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
   return typeof document === "undefined" ? dialog : createPortal(dialog, document.body);
 }
 
+/** Ask Blueberry, for this guide. Nothing for a unit with no ready questions yet. Shared with the owner's review page. */
+export function GuideQuestions({ guide, doors }: { readonly guide: UnitGuide; readonly doors: ReadonlyMap<string, LessonDoor> }) {
+  return (
+    <GuideAsk
+      unitId={guide.unitId}
+      titleOf={(node) => doors.get(node)?.title ?? node}
+      drawing={(node, draw) => <IdeaDrawing example={guide.examples[node]} draw={draw} />}
+    />
+  );
+}
+
 /** The top of the guide: the unit's name, its intro line and Bloom. Shared with the owner's review page (signoff/GuideReviewPage.tsx). */
 export function GuideHero({ guide, unitName, reducedMotion }: { readonly guide: UnitGuide; readonly unitName: string; readonly reducedMotion: boolean }) {
+  const minutes = readingMinutes(guide);
   return (
     <header className="ug-hero">
       <div className="ug-hero__text">
@@ -307,6 +324,7 @@ export function GuideHero({ guide, unitName, reducedMotion }: { readonly guide: 
           <Reveal text={unitName} still={reducedMotion} />
         </h1>
         <p className="ug-intro">{guide.intro}</p>
+        {minutes === null ? null : <p className="ug-minutes">{minutes} min read</p>}
         {guide.also !== undefined ? (
           <a className="ug-also" href={guide.also.href}>
             {guide.also.label} →
@@ -495,13 +513,13 @@ function StepKey({ label, flip = false, disabled, onClick }: { readonly label: s
   );
 }
 
-/** Where to practise a section: its checkpoint and its flashcards, or a plain line when it has no checkpoint. */
+/** Where to practice a section: its checkpoint and its flashcards, or a plain line when it has no checkpoint. */
 function Practise({ guide, stage, doors, onStart }: { readonly guide: UnitGuide; readonly stage: GuideStage; readonly doors: ReadonlyMap<string, LessonDoor>; readonly onStart: (gate: ChargeGateNode) => void }) {
   const check = stage.checkpoint === null ? undefined : doors.get(stage.checkpoint);
   const decks = deckKeysFor(guide, stage, doors);
   return (
     <div className="ug-practise">
-      <h3 className="ug-tip__h">Where to practise</h3>
+      <h3 className="ug-tip__h">Where to practice</h3>
       <div className="ug-practise__row">
         <p>{stage.checkpoint === null ? "This section has no checkpoint. Its lessons below hold the practice questions." : (check?.title ?? "The section checkpoint")}</p>
         {stage.checkpoint === null ? null : <LessonKey door={check} label={check?.state === "done" ? "Again" : "Take it"} primary={false} name={check?.title ?? "the checkpoint"} onStart={onStart} />}
@@ -539,7 +557,7 @@ function Reveal({ text, still }: { readonly text: string; readonly still: boolea
 }
 
 /** An idea line with its `mark` words in colour. */
-function Idea({ idea }: { readonly idea: GuideIdea }) {
+export function Idea({ idea }: { readonly idea: GuideIdea }) {
   const at = idea.mark === undefined ? -1 : idea.text.indexOf(idea.mark);
   if (idea.mark === undefined || at < 0) return <>{idea.text}</>;
   return (
@@ -571,6 +589,7 @@ function LessonBlock({
   const state = door?.state ?? "locked";
   const title = door?.title ?? lesson.node;
   const [key, ...more] = lesson.ideas;
+  const drawn = key?.draw;
   const shut = door?.gate == null ? (door?.note ?? "Not open yet.") : null;
   return (
     <article className={`ug-lesson ug-lesson--${state}`} data-lesson={lesson.node} aria-labelledby={`ug-l-${lesson.node}`}>
@@ -592,13 +611,24 @@ function LessonBlock({
       )}
 
       {example === undefined ? null : <Example example={example} />}
+      <WatchMechanism node={lesson.node} title={title} />
 
       {more.length > 0 || shut !== null ? (
         <details className="ug-more" open={unfolded}>
           <summary>{shut === null ? "More on this" : "More on this, and why it is locked"}</summary>
           <ul className="ug-ideas">
+            {drawn === undefined ? null : (
+              <li>
+                The key idea, up close.
+                <IdeaDrawing example={example} draw={drawn} />
+              </li>
+            )}
             {more.map((idea) => (
-              <li key={idea.quote}>{idea.text}</li>
+              <li key={idea.quote}>
+                {idea.text}
+                {idea.bridge === undefined ? null : <p className="ug-bridge">{idea.bridge.text}</p>}
+                <IdeaDrawing example={example} draw={idea.draw} />
+              </li>
             ))}
           </ul>
           {shut === null ? null : <p className="ug-shut">{shut}</p>}
@@ -713,9 +743,21 @@ export function schemeRows(panels: readonly GuidePanel[]): SchemeRow[] {
   });
 }
 
-const leadKey = (row: SchemeRow) => row.lead.map((panel) => (panel.kind === "mol" ? panel.smiles : panel.kind)).join(" ");
+/** The structures in a list, for telling whether two lists draw the same thing. */
+const drawnKey = (panels: readonly GuidePanel[]) => panels.map((panel) => (panel.kind === "mol" ? panel.smiles : panel.kind)).join(" ");
 
-function Example({ example }: { readonly example: GuideExample }) {
+const leadKey = (row: SchemeRow) => drawnKey(row.lead);
+
+/** The same panel at the plain size. */
+const small = (panel: GuidePanel): GuidePanel => (panel.kind === "mol" && panel.focus ? { ...panel, focus: undefined } : panel);
+
+/** Two resonance forms sit side by side. Three or four wrap onto a second line, because one line shrinks them past reading on a phone. */
+function resultClass(result: readonly GuidePanel[]): string {
+  if (result.some((panel) => panel.kind === "beats")) return "ug-result ug-result--compare";
+  return result.filter((panel) => panel.kind === "resonance").length > 1 ? "ug-result ug-result--series" : "ug-result";
+}
+
+export function Example({ example }: { readonly example: GuideExample }) {
   // The caption is the drawing's accessible name. On screen the key idea
   // above already says it, and saying it twice was the clutter.
   //
@@ -724,6 +766,11 @@ function Example({ example }: { readonly example: GuideExample }) {
   // product never shares a cramped row. Two rows that start from the same
   // thing (cold vs warm) share that start and split into two columns.
   const rows = schemeRows(example.panels);
+  //
+  // A route of several steps draws each structure once: when a row starts from
+  // what the row above ended on, its start is left out and its arrow follows on.
+  // The structure passed through is then drawn small, and the last one large.
+  const runsOn = (at: number) => at > 0 && at < rows.length && rows[at]!.lead.length > 0 && leadKey(rows[at]!) === drawnKey(rows[at - 1]!.result);
   const fork = rows.length > 1 && rows.every((row) => row.arrow !== null && leadKey(row) === leadKey(rows[0]!));
   return (
     <figure className="ug-example" role="img" aria-label={example.caption}>
@@ -742,15 +789,27 @@ function Example({ example }: { readonly example: GuideExample }) {
       ) : (
         rows.map((row, at) => (
           <div key={at} className="ug-scheme">
-            {row.lead.length > 0 ? <Group panels={row.lead} className="ug-lead" /> : null}
+            {row.lead.length > 0 && !runsOn(at) ? <Group panels={row.lead} className="ug-lead" /> : null}
             {row.arrow === null ? null : <DownArrow panel={row.arrow} />}
             {/* A comparison ("A is more stable than B") stacks on a phone, so
                 the relation reads as one line between the two drawings. */}
-            <Group panels={row.result} className={row.result.some((panel) => panel.kind === "beats") ? "ug-result ug-result--compare" : "ug-result"} />
+            <Group panels={runsOn(at + 1) ? row.result.map(small) : row.result} className={resultClass(row.result)} />
           </div>
         ))
       )}
     </figure>
+  );
+}
+
+/** The drawing under one idea, when the idea has one. Its accessible name lists what is drawn, since the idea above says the rest. */
+export function IdeaDrawing({ example, draw }: { readonly example: GuideExample | undefined; readonly draw: string | undefined }) {
+  const panels = draw === undefined ? undefined : example?.draws?.[draw];
+  if (panels === undefined) return null;
+  const names = panels.flatMap((panel) => (panel.kind === "mol" && panel.name !== undefined ? [panel.name] : []));
+  return (
+    <div className="ug-ideadraw">
+      <Example example={{ caption: `Drawing: ${names.join(", ")}`, panels, placeholder: true }} />
+    </div>
   );
 }
 

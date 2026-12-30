@@ -34,6 +34,7 @@ import { useEffect, useRef, useState } from "react";
 import { hashParam, hrefForLesson, hrefForSandbox, hrefForTab } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import { progress } from "../../app/progress";
+import { earnChestForClear } from "../../chest/chestFlow";
 import type { MechanismBeat, ResonanceBeat } from "../../beats/types";
 import { economyKindFor, pathwayNodeForPlayable, type PlayableLink } from "../../demo/pathwayMap";
 import type { NodeKind as EconomyNodeKind } from "@blueberry/economy";
@@ -215,6 +216,8 @@ export function TrainerTab({ reducedMotion }: TrainerTabProps) {
     if (banked.current.has(target.nodeId)) return;
     banked.current.add(target.nodeId);
     progress.clearNode(target.nodeId, target.kind, { stepsInOneSitting: steps, spine: target.spine });
+    // The same present a lesson's own ending earns.
+    earnChestForClear(progress, target.nodeId);
   };
 
   if (picked !== null) {

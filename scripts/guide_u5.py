@@ -31,7 +31,7 @@ from __future__ import annotations
 import sys
 
 import u5_pools as u5
-from guide_kit import PLUS, arrow, canon, focus, header, named, only, run
+from guide_kit import charge_edit, draw, mol, react, PLUS, arrow, canon, focus, header, named, only, opsin, run, show_pairs
 
 BREAK = {"kind": "break"}
 S = u5.S
@@ -41,7 +41,19 @@ def oh(smiles: str) -> tuple[int, int]:
     return u5.the_oh(smiles)
 
 
+def read_diol_names() -> None:
+    """Every R/S name the diols below can take, read in one OPSIN run.
+    Asked one at a time, each name starts Java again and the check takes minutes."""
+    names = [f"({a}{x},{b}{y})-{stem}" for stem, a, b in (
+        ("cyclohexane-1,2-diol", 1, 2), ("cyclopentane-1,2-diol", 1, 2), ("butane-2,3-diol", 2, 3),
+    ) for x in "RS" for y in "RS"]
+    for name, smiles in zip(names, u5.run_opsin(names)):
+        assert smiles, name
+        u5._OPSIN[name] = canon(smiles)
+
+
 def build() -> dict:
+    read_diol_names()
     ex: dict[str, dict] = {}
 
     # STAGE A: alcohols.
@@ -73,7 +85,7 @@ def build() -> dict:
             focus(named(ots, "(R)-Butan-2-yl 4-methylbenzenesulfonate", label="(R)-Butan-2-yl tosylate", hi=("[CX4]O[SX4]",))),
             BREAK,
             named(ots, "(R)-Butan-2-yl 4-methylbenzenesulfonate", label="(R)-Butan-2-yl tosylate"), arrow("NaCN", "DMSO"),
-            focus(named(nitrile, "(S)-2-Methylbutanenitrile", hi=("C#N",))),
+            focus(named(nitrile, "(S)-2-Methylbutanenitrile", hi=("[CX4:1]-[C:2]#[N:3]",))),
         ],
     }
 
@@ -92,9 +104,18 @@ def build() -> dict:
     pinacol = "CC(C)(O)C(C)(C)O"
     pinacolone, moved, _ = u5.pinacol(pinacol)
     assert moved == "C"
+    cation = only(react("[C:1](-[OH])-[C:2]-[OH:3]>>[C+:1]-[C:2]-[OH:3]", pinacol))
+    held_ion = only(react("[C+:1]-[C:2](-[OH:3])-[CH3:4]>>[C+0:1](-[C:4])-[C:2]=[OH+:3]", cation))
+    assert charge_edit(held_ion, "O", 1, 0) == canon(pinacolone)
     ex["u5-pinacol"] = {
         "caption": "One OH leaves as water, a methyl shifts to the cation, and the other C-OH becomes C=O.",
-        "panels": [named(pinacol, "2,3-Dimethylbutane-2,3-diol"), arrow("H₂SO₄", "heat"), focus(named(canon(pinacolone), "3,3-Dimethylbutan-2-one", hi=("C=O",)))],
+        "panels": [
+            named(pinacol, "2,3-Dimethylbutane-2,3-diol"), arrow("H₂SO₄", "−H₂O"), mol(cation, "Tertiary cation"),
+            BREAK,
+            mol(cation, "Tertiary cation"), arrow("CH₃ shifts"), mol(held_ion, "O holds the +", hi=("C=[OH+]",)),
+            BREAK,
+            mol(held_ion, "O holds the +"), arrow("−H⁺"), focus(named(canon(pinacolone), "3,3-Dimethylbutan-2-one", hi=("C=O",))),
+        ],
     }
 
     pr = S["propanol"]
@@ -131,7 +152,7 @@ def build() -> dict:
     ether = canon(u5.swap("CI", 0, 1, "OC(C)(C)C"))
     methoxy = canon(u5.o_alkylate(r2, "C"))
     ex["u5-williamson"] = {
-        "caption": "The bulky part rides on the alkoxide and the halide carbon is a methyl. The stereocentre's C-O bond is never broken, so R stays R.",
+        "caption": "The bulky part rides on the alkoxide and the halide carbon is a methyl. The stereocenter's C-O bond is never broken, so R stays R.",
         "panels": [
             named(tbuo, "2-Methylpropan-2-olate"), PLUS, named("CI", "Iodomethane"), arrow("SN2"),
             focus(named(ether, "2-Methoxy-2-methylpropane", hi=("[CH3]O",))),
@@ -212,12 +233,12 @@ def build() -> dict:
     trans_set = u5.open_epoxide(chox, True, "O")
     assert u5.describe_set(trans_set) == "enantiomers"
     ex["u5-ep-acid"] = {
-        "caption": "Under acid, methanol attacks the tertiary carbon. Water attacks from the back, so the two OH end up trans.",
+        "caption": "Under acid, methanol attacks the tertiary carbon. Water attacks from the back, so the two OH end up trans. One enantiomer of two is drawn.",
         "panels": [
             named(canon(dmox), "2,2-Dimethyloxirane"), arrow("CH₃OH", "H₂SO₄"), focus(named(canon(acid_open), "2-Methoxy-2-methylpropan-1-ol", hi=("[CH3]O",))),
             BREAK,
             named(u5.flat(chox), "7-Oxabicyclo[4.1.0]heptane", label="Cyclohexene oxide"), arrow("H₃O⁺"),
-            focus(named(trans_set[0], u5.cip_name(trans_set[0], "cyclohexane-1,2-diol"), label="trans-Cyclohexane-1,2-diol", hi=("[OH]",))),
+            focus(named(trans_set[0], u5.cip_name(trans_set[0], "cyclohexane-1,2-diol"), label="trans-Cyclohexane-1,2-diol, one enantiomer of two", hi=("[OH]",))),
         ],
     }
 
@@ -225,7 +246,7 @@ def build() -> dict:
     rpox = S["rpox"]
     kept = only(u5.open_epoxide(rpox, False, "OC", racemic=False))
     ex["u5-ep-base"] = {
-        "caption": "Methoxide attacks by SN2 at the less crowded CH₂. That carbon is not a stereocentre, so the stereocentre keeps its arrangement.",
+        "caption": "Methoxide attacks by SN2 at the less crowded CH₂. That carbon is not a stereocenter, so the stereocenter keeps its arrangement.",
         "panels": [
             named(canon(dmox), "2,2-Dimethyloxirane"), arrow("NaOCH₃", "CH₃OH"), focus(named(canon(base_open), "1-Methoxy-2-methylpropan-2-ol", hi=("[CH3]O",))),
             BREAK,
@@ -237,12 +258,12 @@ def build() -> dict:
     assert u5.describe_set([z_syn]) == "meso"
     cis_diol = only(u5.add_across(S["cyhexene"], "syn"))
     ex["u5-syn-diol"] = {
-        "caption": "OsO₄ adds both oxygens from one face. On a cis alkene that gives meso, and on a ring it puts both OH on the same face.",
+        "caption": "OsO₄ adds both oxygens from one face. On a cis alkene that gives meso, and on a ring it puts both OH on the same face. NMO goes in with it and turns the used osmium back into OsO₄.",
         "panels": [
-            named(canon(S["zbut"]), "(Z)-But-2-ene"), arrow("1. OsO₄", "2. NMO"),
+            named(canon(S["zbut"]), "(Z)-But-2-ene"), arrow("OsO₄, NMO"),
             focus(named(canon(z_syn), "(2R,3S)-Butane-2,3-diol", label="meso-Butane-2,3-diol", hi=("[OH]",))),
             BREAK,
-            named(S["cyhexene"], "Cyclohexene"), arrow("1. OsO₄", "2. NMO"),
+            named(S["cyhexene"], "Cyclohexene"), arrow("OsO₄, NMO"),
             focus(named(canon(cis_diol), u5.cip_name(cis_diol, "cyclohexane-1,2-diol"), label="cis-Cyclohexane-1,2-diol", hi=("[OH]",))),
         ],
     }
@@ -285,15 +306,73 @@ def build() -> dict:
     route = nov30.run_route(cpol, ["H2SO4", "mCPBA", "H3O+"])
     assert route == u5.add_across("C1=CCCC1", "anti") and u5.describe_set(route) == "enantiomers", route
     ex["u5-synthesis"] = {
-        "caption": "Work back from the target. Two OH on opposite faces come from opening an epoxide, the epoxide from an alkene, and the alkene from the alcohol. Then run it forward.",
+        "caption": "Work back from the target. Two OH on opposite faces come from opening an epoxide, the epoxide from an alkene, and the alkene from the alcohol. One enantiomer of two is drawn.",
         "panels": [
             named(canon(cpol), "Cyclopentanol"), arrow("H₂SO₄", "heat"), named(canon(cpe), "Cyclopentene"),
             BREAK,
             arrow("mCPBA"), named(u5.flat(cpo), "6-Oxabicyclo[3.1.0]hexane", label="Cyclopentene oxide"), arrow("H₃O⁺"),
-            focus(named(route[0], u5.cip_name(route[0], "cyclopentane-1,2-diol"), label="trans-Cyclopentane-1,2-diol", hi=("[OH]",))),
+            focus(named(route[0], u5.cip_name(route[0], "cyclopentane-1,2-diol"), label="trans-Cyclopentane-1,2-diol, one enantiomer of two", hi=("[OH]",))),
         ],
     }
     assert not u5.FAILURES, u5.FAILURES
+    return add_draws(ex)
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    r2, m3, dm = S["r2butanol"], S["3mb2ol"], S["33dmb2ol"]
+    second = only(react("[C;H1:1]-[OH]>>[C+:1]", m3))
+    shifted = only(react("[C+;H1:1]-[CX4;H1:2]>>[CH2+0:1]-[CH0+:2]", second))
+    draw(ex, "u5-roh-rx", "shift", mol(second, "Secondary cation"), arrow("H shifts"), focus(mol(shifted, "Tertiary cation")))
+    draw(ex, "u5-appel", "oxide", focus(named("O=P(c1ccccc1)(c1ccccc1)c1ccccc1", "Triphenylphosphine oxide", hi=("P=O",))))
+    ms = only(react("[OH:1]>>[O:1]S(C)(=O)=O", r2))
+    draw(ex, "u5-tosylate", "mesylate", focus(named(ms, "(R)-Butan-2-yl methanesulfonate", label="(R)-Butan-2-yl mesylate", hi=("[CX4]O[SX4]",))))
+    dm_cat = only(react("[C;H1:1]-[OH]>>[C+:1]", dm))
+    dm_shift = only(react("[C+:1]-[C:2](-[CH3:3])(-[CH3:4])-[CH3:5]>>[C+0:1](-[C:3])-[C+:2](-[C:4])-[C:5]", dm_cat))
+    draw(ex, "u5-dehydration", "shift", mol(dm_cat, "Secondary cation"), arrow("CH₃ shifts"), focus(mol(dm_shift, "Tertiary cation")))
+    pentanal = canon(only(u5.oxidize(S["pentanol"], strong=False)))
+    hydrate = only(react("[CX3H1:1]=[O:2]>>[C:1](-O)-[O:2]", pentanal))
+    draw(ex, "u5-swern", "hydrate", named(pentanal, "Pentanal"), arrow("H₂O"), named(hydrate, "Pentane-1,1-diol", label="The hydrate", hi=("[OH]",)), BREAK,
+         named(hydrate, "Pentane-1,1-diol", label="The hydrate"), arrow("CrO₃, H₂SO₄"), focus(named("CCCCC(=O)O", "Pentanoic acid", hi=("C(=O)O",))))
+    draw(ex, "u5-thiols", "sulfone", named(canon(u5.s_oxidize("CCSCC", 1)), "Diethyl sulfoxide"), arrow("H₂O₂", "excess"), focus(named(canon(u5.s_oxidize("CCSCC", 2)), "Diethyl sulfone", hi=("S=O",))))
+    thiol = "CCCCS"
+    draw(ex, "u5-thiols", "disulfide", named(thiol, "Butane-1-thiol", label="Butane-1-thiol, two"), arrow("I₂", "mild oxidant"), focus(named(only(react("[SH:1].[SH:2]>>[S:1]-[S:2]", thiol, thiol)), "1-(Butyldisulfanyl)butane", label="A disulfide", hi=("S-S",))))
+    bu = canon(S["butanol"])
+    benzyl = only(react("[OH:1]>>[O:1]-Cc1ccccc1", bu))
+    draw(ex, "u5-protecting", "benzyl", named(benzyl, "(Butoxymethyl)benzene", label="A benzyl ether", hi=("O-[CH2]-[#6;R]",)), arrow("H₂", "Pd/C"), focus(named(bu, "Butan-1-ol", hi=("[OH]",))), PLUS, named("Cc1ccccc1", "Toluene"))
+    thp = only(react("[OH:1]>>[O:1]-C1CCCCO1", bu))
+    draw(ex, "u5-protecting", "thp", named(bu, "Butan-1-ol"), PLUS, named("C1=COCCC1", "3,4-Dihydro-2H-pyran", label="Dihydropyran"), arrow("H⁺"), focus(named(thp, "2-Butoxyoxane", label="THP ether", hi=("[O]-[CH1]-[O]",))))
+    draw(ex, "u5-alkoxymerc", "bridge", mol("CC(=O)O[Hg+]1CC1C(C)(C)C", "Mercury holds both carbons", hi=("[Hg]1CC1",)))
+    propane_ox = "CC1CO1"
+    draw(ex, "u5-epoxidation", "halohydrin", named("CC(O)CCl", "1-Chloropropan-2-ol", label="A halohydrin"), arrow("NaOH", "−Cl⁻"), focus(named(only(react("[OH:1]-[C:2]-[CH2:3]-Cl>>[O:1]1-[C:2]-[C:3]-1", "CC(O)CCl")), "2-Methyloxirane", hi=("C1OC1",))))
+    draw(ex, "u5-ep-base", "grignard", named("C1CO1", "Oxirane"), arrow("1. CH₃CH₂MgBr", "2. H₃O⁺"), focus(named(only(react("[C:1]1-[O:2]-[C:3]-1>>[O:2]-[C:1]-[C:3]-CC", "C1CO1")), "Butan-1-ol", hi=("[OH]-[CH2]-[CH2]",))))
+    dmox = canon(S["dmox"])
+    draw(ex, "u5-ep-acid", "oxonium", mol(only(react("[C:1]1-[O:2]-[C:3]-1>>[C:1]1-[OH+:2]-[C:3]-1", dmox)), "O protonated", hi=("[CX4H0:1]-[OH+:2]",)), PLUS, show_pairs(named("CO", "Methanol"), "[OH]"))
+    z_syn = only(u5.add_across(S["zbut"], "syn"))
+    osmate = only(react("[C:1](-[OH:2])-[C:3]-[OH:4]>>[C:1]1-[O:2]-[Os](=O)(=O)-[O:4]-[C:3]-1", z_syn))
+    draw(ex, "u5-syn-diol", "osmate", named(canon(S["zbut"]), "(Z)-But-2-ene"), arrow("OsO₄"), mol(osmate, "Osmate ester", hi=("[O;R]",)), BREAK,
+         mol(osmate, "Osmate ester"), arrow("NMO, H₂O"), focus(named(canon(z_syn), "(2R,3S)-Butane-2,3-diol", label="meso-Butane-2,3-diol", hi=("[OH]",))))
+    pair = sorted(u5.add_across(S["ebut"], "syn"), key=lambda x: u5.cip_name(x, "butane-2,3-diol", ("2", "3")) != "(2R,3R)-butane-2,3-diol")
+    assert u5.describe_set(pair) == "enantiomers"
+    draw(ex, "u5-syn-diol", "trans", named(canon(S["ebut"]), "(E)-But-2-ene"), arrow("OsO₄, NMO"), focus(named(pair[0], "(2R,3R)-Butane-2,3-diol", label="(2R,3R)", hi=("[OH]",))), PLUS, focus(named(pair[1], "(2S,3S)-Butane-2,3-diol", label="(2S,3S)", hi=("[OH]",))))
+    ester = only(react("[C:1](-[OH:2])-[C:3]-[OH:4]>>[C:1]1-[O:2]-I(=O)(=O)(-O)-[O:4]-[C:3]-1", "CC(O)C(C)O"))
+    draw(ex, "u5-diol-cleave", "ester", mol(ester, "The cyclic ester", hi=("[I;R]", "[C;R]-[C;R]")))
+    ipa = "CC(C)O"
+    draw(ex, "u5-oxidation", "ketone", named(ipa, "Propan-2-ol"), arrow("PCC"), focus(named(canon(only(u5.oxidize(ipa, strong=False))), "Propan-2-one", hi=("C=O",))))
+    tbubr = "CC(C)(C)Br"
+    draw(ex, "u5-williamson", "elimination", named(tbubr, "2-Bromo-2-methylpropane"), arrow("CH₃O⁻", "E2"), focus(named(only(react("[Br]-[C:1]-[CH3:2]>>[C:1]=[C:2]", tbubr)), "2-Methylprop-1-ene", hi=("C=C",))))
+    mtbe_h = only(react("[CH3:1]-[O:2]-[CX4H0:3]>>[CH3:1]-[OH+:2]-[C:3]", "COC(C)(C)C"))
+    draw(ex, "u5-cleavage", "cation", mol(mtbe_h, "O protonated", hi=("[CX4H0]-[O+]",)), arrow("C-O breaks"), focus(mol(only(react("[CH3]-[OH+]-[C:3]>>[C+:3]", mtbe_h)), "Tertiary cation")), PLUS, named("CO", "Methanol"))
+    pair_ox = u5.add_across(S["ebut"], "epoxide")
+    assert u5.describe_set(pair_ox) == "enantiomers", pair_ox
+    trans_ox = next(x for x in pair_ox if canon(x) == opsin(["(2R,3R)-2,3-dimethyloxirane"])[0])
+    draw(ex, "u5-anti-diol", "epoxide", named(canon(S["ebut"]), "(E)-But-2-ene"), arrow("mCPBA"), named(trans_ox, "(2R,3R)-2,3-Dimethyloxirane", label="trans-Epoxide, one of a pair", hi=("C1OC1",)), BREAK,
+         named(trans_ox, "(2R,3R)-2,3-Dimethyloxirane", label="trans-Epoxide, one of a pair"), arrow("H₃O⁺", "from behind"), focus(named(canon(only(u5.add_across(S["ebut"], "anti"))), "(2R,3S)-Butane-2,3-diol", label="meso-Butane-2,3-diol", hi=("[OH]",))))
+    # The activated oxygen each lesson talks about, made from the alcohol, and bromide pushing it out.
+    lit = only(react("[OH:1]>>[OH+:1]-P(Br)Br", r2))
+    draw(ex, "u5-roh-rx", "activated", mol(lit, "The activated oxygen", hi=("[OH+]-P",)), arrow("Br⁻", "from behind"), focus(named(canon(u5.sn2_3d(r2, *oh(r2), "Br")), "(S)-2-Bromobutane", hi=("Br",))))
+    phos = only(react("[OH:1]>>[O:1]-[P+](c1ccccc1)(c1ccccc1)c1ccccc1", m3))
+    draw(ex, "u5-appel", "activated", mol(phos, "The activated oxygen, on P", hi=("O-[P+]",)), arrow("Br⁻", "from behind"), focus(named(canon(u5.swap(m3, *oh(m3), "Br")), "2-Bromo-3-methylbutane", hi=("Br",))))
     return ex
 
 

@@ -41,6 +41,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Press } from "../../app/ui/Press";
 import { ChipPress } from "../ChipPress";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { BloomVerdictBerry, type BloomLook } from "../BloomVerdictBerry";
 import { useBerryReactions } from "../../mascot/useBerryReactions";
 import { useTapGuard } from "../tapGuard";
@@ -385,6 +386,7 @@ export function SynthesisGapBeat({
         </ChipPress>
       ) : (
         <div className="flex flex-col gap-4">
+          {result !== null && clearsBeat(result) ? <AnswerCheck /> : null}
           <div role="status" className={`rounded-2xl border p-4 ${TONE_CLASS[explanation.tone]}`}>
             <div className="flex items-start justify-between gap-3">
               <p className={`text-scale-base font-semibold ${TONE_INK[explanation.tone]}`}>

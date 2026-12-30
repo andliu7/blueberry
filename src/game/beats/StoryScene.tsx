@@ -202,7 +202,7 @@ export function StoryScene({
         {step.chart === "sn" ? (
           <SnChart />
         ) : step.explore === "shellAtom" ? (
-          <Suspense fallback={<p role="status" className="text-scale-sm text-bb-muted-foreground">Loading the atom.</p>}>
+          <Suspense fallback={<p role="status" className="bb-loading text-scale-sm text-bb-muted-foreground">Loading the atom.</p>}>
             <ShellAtomExplorer reducedMotion={reducedMotion} />
           </Suspense>
         ) : (

@@ -52,6 +52,7 @@ import { gradeDrawing, hintFor, namedMiss, relativeStereo, withoutStereo } from 
 import type { DrawBeat, DrawMiss } from "./types";
 import type { DrawReader } from "./DrawEditor";
 import { playCorrect } from "../../sound/gameSound";
+import { isReducedMotion } from "@/lib/motionPref";
 import "./draw.css";
 
 const DrawEditor = lazy(() => import("./DrawEditor"));
@@ -140,7 +141,7 @@ export function DrawBeatView({ beat, level, onResult, onContinue }: DrawBeatView
     if (phase !== "retry" || canvas.current === null) return;
     const tray = document.querySelector<HTMLElement>(".answer-tray");
     canvas.current.style.scrollMarginBottom = `${tray?.offsetHeight ?? 0}px`;
-    canvas.current.scrollIntoView({ block: "end", behavior: "smooth" });
+    canvas.current.scrollIntoView({ block: "end", behavior: isReducedMotion() ? "auto" : "smooth" });
   }, [phase]);
 
   /**
@@ -237,7 +238,7 @@ export function DrawBeatView({ beat, level, onResult, onContinue }: DrawBeatView
       </button>
       <div className="draw-beat__boards">
         <div className="draw-beat__canvas" aria-label="Structure editor" ref={canvas}>
-          <Suspense fallback={<p className="draw-beat__wait" role="status">Loading the drawing board</p>}>
+          <Suspense fallback={<p className="bb-loading draw-beat__wait" role="status">Loading the drawing board</p>}>
             <DrawEditor
               stereo={beat.stereo}
               start={beat.start}
@@ -251,7 +252,7 @@ export function DrawBeatView({ beat, level, onResult, onContinue }: DrawBeatView
         </div>
         {scratch ? (
           <div className="draw-beat__scratch" aria-label="Scratch paper">
-            <Suspense fallback={<p className="draw-beat__wait" role="status">Loading scratch paper</p>}>
+            <Suspense fallback={<p className="bb-loading draw-beat__wait" role="status">Loading scratch paper</p>}>
               <ScratchpadCanvas />
             </Suspense>
           </div>

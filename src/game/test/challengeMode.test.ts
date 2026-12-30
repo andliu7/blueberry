@@ -12,14 +12,14 @@ import { CHARGE_COST, CHARGE_ENTRY_COST, deriveEconomy } from "@blueberry/econom
 import { chargeGateModel } from "../charge/chargeGateModel";
 import { createLocalProgress } from "../app/progress";
 import { CHALLENGE_PARAM, hrefForChallenge, parseHash } from "../app/routes";
-import { challengeable, challengeOutcome, planLesson, reportRecycle, reportStep, startRun, type LessonPlan } from "../beats/template";
+import { challengeable, challengeOutcome, planLesson, reportRecycle, reportStep, startRun, recipeProgress, recipeSegments, type LessonPlan } from "../beats/template";
 import { hasChallengeRun, PATHWAY_UNITS, unitCheckpointNode } from "../demo/pathwayMap";
 
-/** A two-step plan built from a real node's own steps, so nothing is invented. */
+/** A two-step plan of graded questions, built from a real node's own steps, so nothing is invented. */
 function twoStepPlan(): LessonPlan {
   const plan = planLesson("u1-kvt");
   expect(plan, "u1-kvt has a lesson plan").not.toBeNull();
-  const step = plan!.steps[0]!;
+  const step = plan!.steps.find((one) => one.beat.kind !== "meet")!;
   return { node: plan!.node, steps: [step, step] };
 }
 
@@ -60,9 +60,17 @@ describe("a Challenge run is harder than Practice in exactly one way: no second 
     expect(challengeOutcome(run)).toBe("failed");
   });
 
-  it("plays the node's own plan: the Challenge asks nothing Practice does not", () => {
+  it("plays the node's own plan less the first-meeting questions, which cannot be missed", () => {
     const plan = planLesson("u1-kvt")!;
-    expect(startRun(plan, "challenge").plan).toBe(plan);
+    expect(plan.steps.some((step) => step.beat.kind === "meet")).toBe(true);
+    expect(startRun(plan, "challenge").plan.steps).toEqual(plan.steps.filter((step) => step.beat.kind !== "meet"));
+    expect(startRun(plan).plan).toBe(plan);
+  });
+
+  it("fills the lesson bar at the end", () => {
+    let run = startRun(twoStepPlan(), "challenge");
+    run = reportStep(reportStep(run, { cleared: 2, total: 2 }), { cleared: 1, total: 1 });
+    expect(recipeProgress(recipeSegments(run))).toBe(1);
   });
 });
 
@@ -157,9 +165,10 @@ describe("the screens call the money rather than computing it", () => {
     expect(src).not.toMatch(/XP_CHALLENGE_PASSED|DIAMONDS_CHALLENGE_PASSED|DIAMONDS_REVIEW_CLEARED/);
   });
 
-  it("the pathway sends the Challenge card through the charge gate to the Challenge run", () => {
+  it("the pathway sends the Challenge key straight to the Challenge run, with its price on the key", () => {
     const src = read("../tabs/pathway/PathwayTab.tsx");
     expect(src).toMatch(/onChallenge=\{[\s\S]{0,200}hrefForChallenge\(/);
+    expect(src).toMatch(/challenge: \{ price: entryPrice\(challenge\), xp: xpRewardOf\(challenge\) \}/);
   });
 });
 
@@ -177,6 +186,7 @@ describe("the charge sheet in front of a Challenge", () => {
     expect(challenge.promise).toContain("Wrong answers cost nothing");
     expect(challenge.promise).not.toMatch(/as many tries/i);
     expect(challenge.promise).toMatch(/miss ends the run/);
+    expect(challenge.kindLabel).toBe("Challenge");
     expect(challenge.promise).not.toMatch(/lost|lose|penalt/i);
     // And no refund is promised: nothing pays one.
     expect(challenge.line).not.toMatch(/come back/i);

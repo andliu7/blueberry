@@ -41,6 +41,13 @@
   width: 1.875rem;
   height: 1.875rem;
 }
+/* Beside the road itself the column is not drawn: the side menu has all three. */
+.psec[data-side="path"] {
+  display: block;
+}
+.psec[data-side="path"] > .psec__rail {
+  display: none;
+}
 @media (min-width: 48rem) {
   .psec {
     display: block;

@@ -57,11 +57,21 @@ export type ChargeEntry = "challenge" | "final";
  *                    checkpoint is cleared; `ref` is the pathway chest id
  *   daily_gift       journalled on the first open of the app in a local day
  *   onboarding_gift  journalled on the first visit; counts once, ever
+ *   plan_extras      derived, never journalled: the day's second study plan
+ *                    extra (`plan_extra`) earns it
+ *   lesson           journalled after a lesson is cleared; `ref` is the lesson.
+ *                    Pays only when the journal holds a clear of it, once ever
+ *   plan_day         journalled when everything planned for today is done. Pays
+ *                    only on a day with study in the journal, once a local day
  */
-export type ChestSource = "daily_quest" | "section_final" | "daily_gift" | "onboarding_gift";
+export type ChestSource = "daily_quest" | "section_final" | "daily_gift" | "onboarding_gift" | "plan_extras" | "lesson" | "plan_day";
 
-/** The sources a client may journal. Daily quest chests are derived, so they are not among them. */
-export type JournalledChestSource = Exclude<ChestSource, "daily_quest">;
+/** The sources a client may journal. Daily quest and plan chests are derived, so they are not among them. */
+export type JournalledChestSource = Exclude<ChestSource, "daily_quest" | "plan_extras">;
+
+/** The optional extras a study plan offers each day (approved plan, 29 Dec 2026, part 3). */
+export type PlanExtra = "daily_reaction" | "gold_redraw" | "side_quest" | "cards";
+export const PLAN_EXTRAS: readonly PlanExtra[] = ["daily_reaction", "gold_redraw", "side_quest", "cards"];
 
 /** The daily goal the student picked at onboarding. It is the streak's bar. */
 export type DailyGoalTier = "casual" | "regular" | "serious" | "exam";
@@ -75,8 +85,9 @@ export type Difficulty = 1 | 2 | 3 | 4 | 5;
 interface EventBase {
   /**
    * A stable id, so a journal held in two places (this device and the account)
-   * can be merged without double counting. Derivation ignores it. Absent on
-   * events written before ids existed.
+   * can be merged without double counting. The one thing the derivation reads
+   * it for is the flashcard roll of a gift (rules.ts, CARD_GIFT_TIERS). Absent
+   * on events written before ids existed.
    */
   readonly id?: string;
   /** Absolute time, ISO 8601 with an offset or Z. */
@@ -146,6 +157,12 @@ export type EconomyEvent =
    * section final the pathway chest id in `ref`. Duplicates earn nothing.
    */
   | (EventBase & { readonly kind: "chest_earned"; readonly source: JournalledChestSource; readonly ref?: string })
+  /**
+   * An extra the student added to today's plan, finished. Paid for showing up,
+   * so it says nothing about right or wrong. Each extra counts once a local
+   * day and only PLAN_EXTRAS_PER_DAY of them count, however often it is written.
+   */
+  | (EventBase & { readonly kind: "plan_extra"; readonly extra: PlanExtra })
   | (EventBase & {
       readonly kind: "attempt";
       readonly nodeId: string;
@@ -172,6 +189,12 @@ export type EconomyEvent =
       readonly reminderHour?: number | null;
       /** Game sounds on or off (src/game/sound). Absent means on, the default. */
       readonly sound?: boolean;
+      /**
+       * Whether a held freeze may cover the local day this event is on. The
+       * last one of the day counts, and it says nothing about any other day,
+       * so a freeze saved tonight is back on tomorrow by itself.
+       */
+      readonly freezeToday?: boolean;
     });
 
 export type EconomyEventKind = EconomyEvent["kind"];
@@ -191,7 +214,7 @@ const SPEND_SINKS: readonly SpendSink[] = [
 
 const CHARGE_ENTRIES: readonly ChargeEntry[] = ["challenge", "final"];
 
-const JOURNALLED_CHEST_SOURCES: readonly JournalledChestSource[] = ["section_final", "daily_gift", "onboarding_gift"];
+const JOURNALLED_CHEST_SOURCES: readonly JournalledChestSource[] = ["section_final", "daily_gift", "onboarding_gift", "lesson", "plan_day"];
 
 const LESSON_RATINGS: readonly LessonRating[] = ["too_easy", "about_right", "too_hard"];
 
@@ -293,8 +316,10 @@ export function isEconomyEvent(x: unknown): x is EconomyEvent {
       return nonEmptyString(x["chestId"]);
     case "chest_earned":
       if (!JOURNALLED_CHEST_SOURCES.includes(x["source"] as JournalledChestSource)) return false;
-      if (x["source"] === "section_final") return nonEmptyString(x["ref"]);
+      if (x["source"] === "section_final" || x["source"] === "lesson") return nonEmptyString(x["ref"]);
       return x["ref"] === undefined || nonEmptyString(x["ref"]);
+    case "plan_extra":
+      return PLAN_EXTRAS.includes(x["extra"] as PlanExtra);
     case "attempt":
       return nonEmptyString(x["nodeId"]) && nonEmptyString(x["problemId"]) && typeof x["correct"] === "boolean";
     case "spend":
@@ -317,7 +342,8 @@ export function isEconomyEvent(x: unknown): x is EconomyEvent {
             Number.isInteger(x["reminderHour"]) &&
             x["reminderHour"] >= 0 &&
             x["reminderHour"] <= 23)) &&
-        (x["sound"] === undefined || typeof x["sound"] === "boolean")
+        (x["sound"] === undefined || typeof x["sound"] === "boolean") &&
+        (x["freezeToday"] === undefined || typeof x["freezeToday"] === "boolean")
       );
     default:
       return false;

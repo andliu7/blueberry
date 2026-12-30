@@ -66,7 +66,7 @@ import { decks, PERSONAL_DECK_ID } from "../cards/store";
 import { isDraftCard, lessonPool } from "./practice/pools";
 import { CORRECT_CAUSE } from "./mcq/grade";
 import { questionForBeat, unaidedLessonQuestion } from "../tabs/trainer/engine/question";
-import { cleanAlone, drawnAlone, markDrawnAlone, type StepTallied } from "./lessonRounds";
+import { drawnAlone, noteSecondDrawing, type StepTallied } from "./lessonRounds";
 import { MATCH_BOARDS } from "./match";
 import { sortContentById } from "./sort";
 // The authored ladders' card drawings sit in the same generated tables as the pool ladders' (u8's acyl sort).
@@ -88,7 +88,7 @@ import { HUMAN_GATE_MARK } from "../pathway-sheet/nodeSheetModel";
 import { showDraftMarks } from "../app/flags";
 import { ChipPress } from "./ChipPress";
 import { Press } from "../app/ui/Press";
-import { ExitMark, GemMark } from "./chromeIcons";
+import { ExitMark } from "./chromeIcons";
 import { RecipeStrip } from "./RecipeStrip";
 import { LessonBar } from "./LessonBar";
 import { LessonPreview } from "./LessonPreview";
@@ -101,6 +101,9 @@ import { PoolItemsStep } from "./PoolItemsStep";
 import { hasReactionLesson } from "../reactionLessons/ids";
 // Straight from story.ts, as demo/pathwayMap.ts does, so the U0 pools never join this chunk.
 import { sceneChapterFor } from "../content/u0/story";
+import { ticketFor, takeTicket } from "../charge/lessonTicket";
+import { spendFinalEntry } from "../charge/challengeEntry";
+import { warmUpParts } from "./warmUp";
 import { introFor, markPrimed, opensOnPreview, primedThisSession, primingFor } from "./priming";
 import {
   challengeable,
@@ -133,7 +136,11 @@ import { ResumePrompt } from "../resume/ResumePrompt";
 import { skipAheadTestId, unitIdForNode, type LessonRating, type Pace } from "./pace";
 import { hashParam, hrefForLesson, hrefForReview, hrefForTab } from "../app/routes";
 import { guideParam } from "../guide/guideLink";
-import { QuestionHelp } from "./QuestionHelp";
+import { LessonGuide } from "./LessonGuide";
+import { lessonReactionFor, passesFor } from "../reactionLessons/lessonPasses";
+import { reactionOpen } from "../reactionLessons/reactionOpen";
+import { navigate } from "../app/useHashRoute";
+import { gradedBeat } from "./gradedRung";
 import { partsFor, skipOffer, startingSkips, type PartSkips } from "./parts/plan";
 import "./beat-chrome.css";
 
@@ -144,6 +151,7 @@ import type { ResolvedBeat } from "./template";
 import type { PoolEntry } from "../content/u1/types";
 import type { StereoPoolEntry } from "../sandbox/stereoWalkSpec";
 import { plural } from "@/lib/helpers";
+import { PieceWait } from "@/game/app/ui/Skeleton";
 
 /** The match boards authored for one pathway node. None gives an empty list. */
 function matchBoardsForNode(node: string) {
@@ -159,6 +167,10 @@ function matchBoardsForNode(node: string) {
 // A Suspense fallback that is a blank rectangle is banned by the same file, so
 // the fallback below says what it is waiting for.
 const LessonHelp = lazy(() => import("./LessonHelp"));
+const ChallengeEnd = lazy(() => import("./ChallengeEnd"));
+const ChallengeDoor = lazy(() => import("./ChallengeDoor"));
+const GoldNote = lazy(() => import("./ChallengeEnd").then((m) => ({ default: m.GoldNote })));
+const LessonReaction = lazy(() => import("../reactionLessons/LessonReaction"));
 const McqRunner = lazy(() => import("./mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
 // Lazy like the rest, and for the reason the header gives for app/progress:
 // StreakScreen reads the progress store, which this file only ever imports
@@ -219,6 +231,22 @@ export interface BeatRunnerProps {
  * nodeHasBeat, but a deep link can still arrive by hand.
  */
 export function BeatRunner(props: BeatRunnerProps) {
+  // "Try again" on a lost Challenge: a new key throws the old run away and mounts a fresh one.
+  const [again, setAgain] = useState(0);
+  // The page was reloaded while the finished lesson's reaction was up: go back to it, then to the path.
+  const [reopened] = useState(() => (props.challenge === true ? null : reactionOpen(props.node)));
+  const reaction = reopened === null ? null : reactionToDraw(props.node);
+  if (reopened !== null && reaction !== null) {
+    return (
+      <Suspense fallback={<PieceWait>Getting the reaction ready.</PieceWait>}>
+        {/* The drawing opens over the page, outside it, and the boot screen waits for words on the page itself. */}
+        <p className="p-4 text-bb-muted-foreground" aria-hidden>
+          Back to your reaction.
+        </p>
+        <LessonReaction node={props.node} mechId={reaction} openDrawing={reopened.drawing} reducedMotion={props.reducedMotion ?? false} onDone={() => navigate(hrefForTab("pathway"))} />
+      </Suspense>
+    );
+  }
   // A LESSON WITH PARTS (documentation/designs/lesson-parts.md): a node with a
   // generated parts row plays Starter, Learn, Practice and Wrap, in its row's
   // order, and none of the seven-slot machinery below mounts for it. A
@@ -229,15 +257,26 @@ export function BeatRunner(props: BeatRunnerProps) {
   if (parts !== null) {
     return (
       <PartsIntro key={props.node} node={props.node} pace={props.pace ?? 0} clearedBefore={props.clearedBefore ?? false} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit}>
-        {(skips) => (
-          <Suspense fallback={<p role="status">Loading the lesson.</p>}>
-            <PartsLesson key={props.node} node={props.node} parts={parts} skips={skips} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
+        {(skips, warm) => (
+          <Suspense fallback={<PieceWait>Loading the lesson.</PieceWait>}>
+            <PartsLesson key={props.node} node={props.node} parts={parts} skips={skips} warm={warm} review={props.clearedBefore ?? false} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
           </Suspense>
         )}
       </PartsIntro>
     );
   }
-  return <SlotRunner {...props} />;
+  const run = (onOver?: () => void) => <SlotRunner key={again} {...props} onAgain={() => setAgain((n) => n + 1)} {...(onOver !== undefined ? { onOver } : {})} />;
+  // A Challenge's address does not start one: the lesson must be finished and the run paid for (ChallengeDoor.tsx).
+  if (props.challenge === true && challengeable(props.node)) {
+    return (
+      <Suspense fallback={<PieceWait>Getting the Challenge ready.</PieceWait>}>
+        <ChallengeDoor key={again} node={props.node} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit}>
+          {run}
+        </ChallengeDoor>
+      </Suspense>
+    );
+  }
+  return run();
 }
 
 /**
@@ -251,38 +290,95 @@ export function BeatRunner(props: BeatRunnerProps) {
  * finished lesson opens on Practice alone, and two lessons in a row without a
  * miss earn the choice on a new one. A visit with that choice always shows the
  * intro, even twice in a session, because the choice is on it.
+ *
+ * Since 28 Dec 2026 the Starter is an optional warm-up on every visit: the
+ * lesson begins on Learn unless the student asks to warm up first. A lesson
+ * with a bookmark never shows this page; it opens where it stopped.
  */
-function PartsIntro({ node, pace, clearedBefore, reducedMotion, onExit, children }: { readonly node: string; readonly pace: Pace; readonly clearedBefore: boolean; readonly reducedMotion: boolean; readonly onExit: () => void; readonly children: (skips: PartSkips) => ReactNode }) {
+/** Pays for this lesson. The path's tap left the ticket (charge/lessonTicket.ts); taking it is what makes it once. */
+function payForStart(node: string): void {
+  const ticket = takeTicket(node);
+  if (ticket === null) return;
+  void import("../app/progress").then(({ progress }) => progress.startNode(ticket.node, ticket.kind, ticket.entry));
+}
+
+/** Pays once the lesson has started: past the Concept page, which carries the price. A checkpoint has none and pays at its first answer. */
+function usePaidStart(node: string, started: boolean): void {
+  useEffect(() => {
+    if (started) payForStart(node);
+  }, [node, started]);
+}
+
+/** A checkpoint's run ended, passed or missed: the entry paid for it is used up. */
+function closeCheckpoint(node: string): void {
+  void import("../app/progress").then(({ progress }) => spendFinalEntry(progress.storedJournal(), node, browserStorage()));
+}
+
+function PartsIntro({ node, pace, clearedBefore, reducedMotion, onExit, children }: { readonly node: string; readonly pace: Pace; readonly clearedBefore: boolean; readonly reducedMotion: boolean; readonly onExit: () => void; readonly children: (skips: PartSkips, warm: boolean) => ReactNode }) {
   // Read once, when the lesson opens: this lesson's own clear must not change the offer under it.
-  const [offer] = useState(() => skipOffer({ clearedBefore, pace, resuming: loadParts(browserStorage(), node) !== null }));
-  const [skips, setSkips] = useState(() => startingSkips(offer));
-  const [open, setOpen] = useState(() => offer !== null || opensOnPreview(node, { challenge: false, seenThisSession: primedThisSession(node) }));
+  const [mark] = useState(() => loadParts(browserStorage(), node));
+  const resuming = mark !== null;
+  const [offer] = useState(() => skipOffer({ clearedBefore, pace, resuming }));
+  const [skips, setSkips] = useState<PartSkips>(() => ({ ...startingSkips(offer), starter: true }));
+  // The warm-up plays before Learn, whatever the lesson's own order: after the rule it is no warm-up.
+  const [warm, setWarm] = useState(mark?.warm === true);
+  const [open, setOpen] = useState(() => !resuming && (offer !== null || opensOnPreview(node, { challenge: false, seenThisSession: clearedBefore && primedThisSession(node) })));
   const intro = introFor(node);
-  if (!open || intro === null) return <>{children(skips)}</>;
+  usePaidStart(node, !open || intro === null);
+  if (!open || intro === null) return <>{children(skips, warm)}</>;
+  const begin = () => {
+    markPrimed(node);
+    setOpen(false);
+  };
   return (
     <LessonPreview
       node={node}
       priming={null}
       intro={intro}
-      strip={<LessonBar fraction={0} label="Lesson progress" reducedMotion={reducedMotion} />}
+      strip={<BarAndGuide node={node} bar={<LessonBar fraction={0} label="Lesson progress" reducedMotion={reducedMotion} />} />}
       reducedMotion={reducedMotion}
       onExit={onExit}
       choose={offer === null ? null : <PartChoice offer={offer} skips={skips} onChange={setSkips} />}
-      startLabel={skips.learn && skips.starter ? "Start practice" : "Start lesson"}
-      onStart={() => {
-        markPrimed(node);
-        setOpen(false);
-      }}
+      startLabel={skips.learn && skips.starter ? "Start practice" : "Continue"}
+      price={ticketFor(node)?.price ?? 0}
+      onStart={begin}
+      {...(offer === null && warmUpParts(partsFor(node)) !== null
+        ? {
+            onWarmUp: () => {
+              setWarm(true);
+              begin();
+            },
+          }
+        : {})}
     />
   );
 }
 
-function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge = false, pace: paceProp = 0 }: BeatRunnerProps) {
+/** The lesson bar with the guide icon at its end, the same place on every screen of a lesson. */
+function BarAndGuide({ node, bar }: { readonly node: string; readonly bar: ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div className="min-w-0 flex-1">{bar}</div>
+      <LessonGuide node={node} />
+    </div>
+  );
+}
+
+/** The lesson's reaction if it has one that is still to be drawn clean, or null. */
+function reactionToDraw(node: string): string | null {
+  const id = lessonReactionFor(node);
+  return id === null || passesFor(id).length === 0 ? null : id;
+}
+
+function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge = false, pace: paceProp = 0, clearedBefore = false, onAgain, onOver }: BeatRunnerProps & { readonly onAgain: () => void; /** The Challenge met its first miss, or was won. */ readonly onOver?: () => void }) {
   // The pace is read ONCE, when the lesson opens: useState keeps its first
   // value and ignores later props. This lesson's own clear and rating change
   // the journal (and so the parent's pace) before it ends, and the plan must
   // not change under a run that is still playing it.
   const [pace] = useState(paceProp);
+  // A lesson finished before is a review, and every question in a review is graded, the first-meeting ones and the
+  // drawing included: a perfect review can turn the lesson gold. Read once too, or this visit's own clear would flip it.
+  const [review] = useState(clearedBefore);
   const plan = useMemo(() => planLesson(node, { pace }), [node, pace]);
   const mode = challenge ? "challenge" : "practice";
 
@@ -311,6 +407,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // step key whose guess-first question is answered, so its story card plays
   // before the step advances. Null while the question is still up.
   const [sceneAt, setSceneAt] = useState<string | null>(null);
+  /** How a review's opening questions went, held while the story card after them plays. */
+  const meetReport = useRef<{ readonly cleared: number; readonly total: number; readonly missed: readonly string[]; readonly hinted: number }>({ cleared: 0, total: 0, missed: [], hinted: 0 });
   /** The scene was skipped: its clear still counts, but it is not called or paid as a perfect score. */
   const [sceneSkipped, setSceneSkipped] = useState(false);
   /**
@@ -340,6 +438,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   /** A passed unit checkpoint's celebration, built when the exam ends. */
   const [unitCelebration, setUnitCelebration] = useState<Celebration | null>(null);
   const startedAt = useRef<number>(performance.now());
+  const [openedAt] = useState(() => Date.now());
   /** The streak screen is up, between the reward and wherever the ending goes. */
   const [streakOpen, setStreakOpen] = useState(false);
   /** Which node this runner has already banked, so a re-render cannot double pay. */
@@ -378,7 +477,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
    * and not on a reopen in the same session (beats/priming.ts says why).
    */
   const [needsPreview, setNeedsPreview] = useState(() =>
-    opensOnPreview(node, { challenge, seenThisSession: primedThisSession(node) }),
+    opensOnPreview(node, { challenge, seenThisSession: clearedBefore && primedThisSession(node) }),
   );
   /**
    * The preview's loop, closed at the end (U1-P2 round 4). `primed` is set
@@ -389,6 +488,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
    */
   const [primed, setPrimed] = useState<{ readonly guess: string | null } | null>(null);
   const [recapOpen, setRecapOpen] = useState(false);
+  /** The lesson's own reaction, still to draw: it comes between the last question and the reward. */
+  const [reaction, setReaction] = useState(() => reactionToDraw(node));
 
   /**
    * SAVE AS YOU GO (resume/lessonSave.ts). `resume` is a saved position found
@@ -416,7 +517,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // See the header: adjust-state-during-render, so a swapped node never plays
   // the previous node's run.
   if (seenNode !== node) {
-    setNeedsPreview(opensOnPreview(node, { challenge, seenThisSession: primedThisSession(node) }));
+    setNeedsPreview(opensOnPreview(node, { challenge, seenThisSession: clearedBefore && primedThisSession(node) }));
+    setReaction(reactionToDraw(node));
     setSceneSkipped(false);
     setPrimed(null);
     setRecapOpen(false);
@@ -547,7 +649,9 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
       const stageBefore = before.xp.stage;
       const lastDay = before.streak.lastCountedDay;
       const daysAway = lastDay === null ? null : daysSince(lastDay, new Date().toLocaleDateString("en-CA"));
-      const diamonds = progress.clearNode(node, "concept", {
+      // A lesson that ends on the trainer is a reaction to the economy, as it was when the trainer banked it.
+      const link = pathwayNode(node)?.playable;
+      const diamonds = progress.clearNode(node, link !== undefined && link.kind !== "beat" && spine ? "reaction" : "concept", {
         flawless,
         // A Unit 0 scene asks no graded question. The journal drops a clear of 0 steps on the next load, so it counts as 1.
         stepsInOneSitting: Math.max(1, run.totalBeats),
@@ -594,6 +698,18 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
       live = false;
     };
   }, [run, node]);
+
+  // Past the resume screen and the Concept page: the lesson is on, so it is paid for. A run of questions with no
+  // Concept page waits for its first answer instead (onFirstAnswer below).
+  usePaidStart(node, !challenge && !practicePlan && plan !== null && resume === null && (!needsPreview || introFor(node) === null));
+
+  // Won or lost, a Challenge that is over has used up its entry. A miss says so sooner, where it is judged.
+  const over = run !== null && challengeOutcome(run) !== null;
+  useEffect(() => {
+    if (over) onOver?.();
+    // `onOver` is a fresh function each render and does the same thing every time.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [over]);
 
   // A Challenge link typed by hand for a node whose steps cannot report a
   // miss: say so, rather than playing a run that would pass on anything.
@@ -701,9 +817,10 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
         node={node}
         priming={priming}
         intro={intro}
-        strip={<RecipeStrip segments={recipeSegments(startRun(plan, mode))} reducedMotion={reducedMotion} />}
+        strip={<BarAndGuide node={node} bar={<RecipeStrip segments={recipeSegments(startRun(plan, mode))} reducedMotion={reducedMotion} />} />}
         reducedMotion={reducedMotion}
         onExit={onExit}
+        price={ticketFor(node)?.price ?? 0}
         onStart={(guess) => {
           markPrimed(node);
           setPrimed({ guess });
@@ -713,15 +830,15 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     );
   }
 
-  // THE RECAP, after the lesson's own ending, on a visit that opened on the
-  // preview. Its Continue (or SKIP, or X) goes where the ending was going.
-  if (recapOpen && primed !== null && priming !== null) {
+  // THE RECAP, after the lesson's own ending, on a visit that warmed up with
+  // the guess: it brings that guess back, so without one there is nothing to show. Its Continue (or SKIP, or X) goes where the ending was going.
+  if (recapOpen && primed?.guess != null && priming !== null) {
     return <LessonRecap node={node} priming={priming} picked={primed.guess} reducedMotion={reducedMotion} onDone={onExit} />;
   }
   // The lesson's ending calls this instead of onExit: a primed visit gets the
   // recap first. The X mid-lesson still calls onExit, so leaving early never
   // lands on a recap of a lesson the student did not finish.
-  const finish = primed !== null && priming !== null ? () => setRecapOpen(true) : onExit;
+  const finish = primed?.guess != null && priming !== null ? () => setRecapOpen(true) : onExit;
 
   /** A passed unit checkpoint ends on the new-unit page; every other practice ends as it did. */
   const finishPractice = async () => {
@@ -779,8 +896,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // run owns its own header, its ending and its banking (clear at 3 in a row).
   if (plan?.steps[0]?.beat.kind === "practice") {
     return (
-      <Suspense fallback={<p role="status">Loading the practice set.</p>}>
-        <PracticeRunner key={node} node={node} onExit={onExit} onFinish={() => void finishPractice()} reducedMotion={reducedMotion} challenge={challenge} />
+      <Suspense fallback={<PieceWait>Loading the practice set.</PieceWait>}>
+        <PracticeRunner key={node} node={node} onExit={onExit} onFinish={() => void finishPractice()} reducedMotion={reducedMotion} challenge={challenge} onChallengeAgain={onAgain} onChallengeOver={onOver} price={challenge ? 0 : (ticketFor(node)?.price ?? 0)} onFirstAnswer={() => payForStart(node)} onRunOver={() => closeCheckpoint(node)} />
       </Suspense>
     );
   }
@@ -796,6 +913,17 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     );
   }
 
+  // THE REACTION, drawn in the lesson: with help, then without (reactionLessons/LessonReaction.tsx). The clear is
+  // already banked by the effect above, so skipping it costs nothing.
+  if (run.phase === "reward" && run.mode === "practice" && reaction !== null) {
+    return (
+      <Suspense fallback={null}>
+        <LessonReaction node={node} mechId={reaction} reducedMotion={reducedMotion} onDone={() => setReaction(null)} />
+      </Suspense>
+    );
+  }
+
+  const challengeEnd = challengeOutcome(run);
   const step = currentStep(run);
   // A trainer step that opens with drawings names the activity on screen, not the trainer still to come.
   const walkId = step?.beat.kind === "mechanism" && step.beat.play.kind === "reaction" && hasReactionLesson(step.beat.play.id) ? step.beat.play.id : null;
@@ -814,8 +942,13 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // The open MCQ step's saved answers, if this is the step that was resumed.
   const stepKey = `${run.phase}:${run.index}`;
   const resumeResults = restoredAt?.step === stepKey ? { resumeResults: restoredAt.save.results } : {};
+  /** A miss ends a Challenge the moment it is judged, so its entry is used up even if the page is reloaded now. */
+  const noteMiss = (result: BeatResult) => {
+    if (challenge && !clearsBeat(result)) onOver?.();
+  };
   /** After every answered question: remember the step's answers and write the position. */
   const saveAnswer = (results: readonly BeatResult[], fraction: number) => {
+    results.forEach(noteMiss);
     mcqSave.current = { results, fraction };
     writePosition(run);
   };
@@ -856,6 +989,12 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     );
   };
 
+  /** The meet step is over. It counts for nothing on a first visit; in a review it counts like any other step. */
+  const advanceMeet = () => {
+    const { cleared, total, missed, hinted } = meetReport.current;
+    advanceStep(cleared, total, missed, undefined, hinted);
+  };
+
   /** One-problem steps (match, sort, synthesis) advance from their Continue. */
   const advanceSingle = () => {
     const result = stepResult.current;
@@ -891,13 +1030,18 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   const strip = (
     <div className="flex items-center gap-2">
       <div className="min-w-0 flex-1">
-        <RecipeStrip
-          segments={segments}
-          {...(inMcq ? { currentFraction: mcqFraction } : {})}
-          reducedMotion={reducedMotion}
-        />
+        {challengeEnd !== null ? (
+          // A won Challenge fills the bar; a lost one stops where the questions stopped.
+          <LessonBar fraction={challengeEnd === "passed" ? 1 : run.clearedBeats / Math.max(1, lessonQuestionTotal(run.plan))} label="Challenge progress" reducedMotion={reducedMotion} />
+        ) : (
+          <RecipeStrip
+            segments={segments}
+            {...(inMcq ? { currentFraction: mcqFraction } : {})}
+            reducedMotion={reducedMotion}
+          />
+        )}
       </div>
-      {challenge ? null : <QuestionHelp node={node} />}
+      {challenge ? null : <LessonGuide node={node} />}
     </div>
   );
 
@@ -911,6 +1055,34 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   const drawEntries =
     drawsPending && (step?.beat.kind === "mechanism" || step?.beat.kind === "resonance") ? lessonPoolItems(step.beat.draws ?? "", "draw") : [];
   const recycleEntries = recyclingDraws ? recyclePoolEntriesFor(run.plan, missedPoolIdsOf(run)) : [];
+
+  // THE MISTAKE-TO-CARD OFFER, HELD UNTIL THE LESSON ENDS (A2
+  // round 4). It used to float up the moment a wrong answer was
+  // graded, on top of the answer tray: it covered CONTINUE and
+  // repeated the tray's explanation word for word. decks.offer
+  // already queued it, so it is shown here instead, in the page
+  // flow under the summary, and it waits until the student
+  // chooses. onSave commits through the seam into the personal
+  // deck; onDismiss is counted so the same card is not pushed twice.
+  const offerSlot = (
+    <>
+      {offer !== null ? (
+        <Suspense fallback={null}>
+          <Recommendation
+            offer={offer}
+            placement="inline"
+            autoDismissMs={0}
+            reducedMotion={reducedMotion}
+            onSave={(card) => decks.saveCard(card, PERSONAL_DECK_ID)}
+            onDismiss={(card) => decks.dismissReco(card.id)}
+          />
+        </Suspense>
+      ) : null}
+      <Suspense fallback={null}>
+        <MistakesOffer />
+      </Suspense>
+    </>
+  );
 
   return (
     <div className="beat-runner">
@@ -947,15 +1119,15 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
           inset and inset the sticky bar. So the class is conditional rather
           than unconditional, and the condition is which surface is playing. */}
       <div className={`beat-runner__stage${inMcq ? "" : " beat-runner__stage--gutter"}`}>
-      <Suspense fallback={<p role="status">Loading the lesson.</p>}>
+      <Suspense fallback={<PieceWait>Loading the lesson.</PieceWait>}>
         {sceneShowing ? (
           <StoryScene
             chapter={sceneChapter}
             reducedMotion={reducedMotion}
-            onDone={() => advanceStep(0, 0)}
+            onDone={advanceMeet}
             onSkip={() => {
               setSceneSkipped(true);
-              advanceStep(0, 0);
+              advanceMeet();
             }}
           />
         ) : null}
@@ -964,10 +1136,12 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
           // pick cannot fail and the how-to shows the answer forming. It
           // reports 0 of 0 so nothing here counts for or against the run;
           // the graded rung-1 questions come next (template.ts lessonMeetBeats).
+          // In a review they are not a first meeting, so they are graded.
           <McqRunner
             node={step.beat.node}
-            level={0}
-            beats={lessonMeetBeats(step.beat.node)}
+            level={review ? "declared" : 0}
+            beats={review ? lessonMeetBeats(step.beat.node).map(gradedBeat) : lessonMeetBeats(step.beat.node)}
+            hints={review && hintsAllowed(node, run.mode)}
             onExit={onExit}
             reducedMotion={reducedMotion}
             progressSlot={
@@ -983,7 +1157,11 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             onProgress={(progress) => setMcqFraction(progress.fraction)}
             {...resumeResults}
             onCommit={(results, progress) => saveAnswer(results, progress.fraction)}
-            onDone={() => (sceneChapter !== null ? setSceneAt(stepKey) : advanceStep(0, 0))}
+            onDone={(results) => {
+              meetReport.current = review ? { cleared: results.filter(rightFirstTry).length, total: results.length, missed: missedMcqIdsFrom(results), hinted: results.filter((r) => clearsBeat(r) && r.hinted === true).length } : { cleared: 0, total: 0, missed: [], hinted: 0 };
+              if (sceneChapter !== null) setSceneAt(stepKey);
+              else advanceMeet();
+            }}
           />
         ) : null}
         {step?.beat.kind === "mcq" ? (
@@ -1010,6 +1188,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             onCommit={(results, progress) => saveAnswer(results, progress.clearedFraction)}
             onOfferCard={handleOfferCard}
             hints={hintsAllowed(node, run.mode)}
+            endOnMiss={run.mode === "challenge"}
             // First-try right counts as cleared; a right answer after a Hint is counted apart (template.ts).
             onDone={(results) =>
               advanceStep(
@@ -1028,6 +1207,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             level={level}
             onComplete={(result) => {
               stepResult.current = result;
+              noteMiss(result);
             }}
             onContinue={advanceSingle}
             bloomLook={bloomLook}
@@ -1040,6 +1220,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             level={level}
             onResult={(result) => {
               stepResult.current = result;
+              noteMiss(result);
             }}
             onContinue={advanceSingle}
             bloomLook={bloomLook}
@@ -1052,6 +1233,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             reducedMotion={reducedMotion}
             onResolved={(result) => {
               stepResult.current = result;
+              noteMiss(result);
             }}
             onOfferCard={(gapOffer) => handleOfferCard(gapOffer.card, gapOffer.reco)}
             onContinue={advanceSingle}
@@ -1065,6 +1247,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             key={`${step.beat.kind}:${run.index}`}
             entries={itemEntries}
             {...poolSaving("items", itemEntries.map((one) => one.id))}
+            endOnMiss={run.mode === "challenge"}
+            onMiss={() => challenge && onOver?.()}
             onDone={(cleared, total, missedDraws) => advanceStep(cleared, total, undefined, missedDraws)}
             bloomLook={bloomLook}
           />
@@ -1094,9 +1278,11 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             node={node}
             level={level}
             rounds={step.beat.kind === "mechanism" && run.mode !== "challenge"}
+            graded={review}
             reducedMotion={reducedMotion}
             onResult={(result) => {
               stepResult.current = result;
+              noteMiss(result);
             }}
             onContinue={step.beat.draws !== undefined ? advanceAfterDraws : advanceSingle}
             onExit={onExit}
@@ -1128,7 +1314,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             node={node}
             level="declared"
             // Each missed question's reason first, at level 0 (beats/sayWhy.ts, Unit 1 review suggestion 3).
-            beats={withSayWhy(recycleBeatsFor(run.plan, run.missedMcqIds), lessonPool(node), Object.values(U1_POOLS).flat())}
+            beats={withSayWhy(recycleBeatsFor(run.plan, run.missedMcqIds).map(gradedBeat), lessonPool(node), Object.values(U1_POOLS).flat())}
             missedBefore={run.missedMcqIds}
             hints={hintsAllowed(node, run.mode)}
             onExit={onExit}
@@ -1157,9 +1343,13 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
           />
         ) : null}
 
-        {run.phase === "reward" ? (
+        {challengeEnd !== null ? (
+          <ChallengeEnd node={node} passed={challengeEnd === "passed"} right={run.clearedBeats} banked={banked} reducedMotion={reducedMotion} onExit={onExit} onAgain={onAgain} offerSlot={offerSlot} />
+        ) : null}
+        {run.phase === "reward" && challengeEnd === null ? (
           <RewardSlot
             run={run}
+            openedAt={openedAt}
             node={node}
             pace={pace}
             banked={banked}
@@ -1168,33 +1358,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             sceneSkipped={sceneSkipped}
             reducedMotion={reducedMotion}
             onExit={clearNote?.streak != null && clearNote.celebration?.id !== "first" ? () => setStreakOpen(true) : afterReward}
-            offerSlot={
-              // THE MISTAKE-TO-CARD OFFER, HELD UNTIL THE LESSON ENDS (A2
-              // round 4). It used to float up the moment a wrong answer was
-              // graded, on top of the answer tray: it covered CONTINUE and
-              // repeated the tray's explanation word for word. decks.offer
-              // already queued it, so it is shown here instead, in the page
-              // flow under the summary, and it waits until the student
-              // chooses. onSave commits through the seam into the personal
-              // deck; onDismiss is counted so the same card is not pushed twice.
-              <>
-                {offer !== null ? (
-                  <Suspense fallback={null}>
-                    <Recommendation
-                      offer={offer}
-                      placement="inline"
-                      autoDismissMs={0}
-                      reducedMotion={reducedMotion}
-                      onSave={(card) => decks.saveCard(card, PERSONAL_DECK_ID)}
-                      onDismiss={(card) => decks.dismissReco(card.id)}
-                    />
-                  </Suspense>
-                ) : null}
-                <Suspense fallback={null}>
-                  <MistakesOffer />
-                </Suspense>
-              </>
-            }
+            offerSlot={offerSlot}
           />
         ) : null}
       </Suspense>
@@ -1226,6 +1390,7 @@ export function TrainerBeat({
   node,
   level,
   rounds,
+  graded = false,
   reducedMotion,
   onResult,
   onContinue,
@@ -1237,6 +1402,8 @@ export function TrainerBeat({
   readonly level: MasteryLevel;
   /** Draw it twice, with help and then without. Off for a resonance find and for a Challenge, which has no help to fade. */
   readonly rounds: boolean;
+  /** A review: a wrong arrow or a hint on the drawing means it was not right the first time. */
+  readonly graded?: boolean;
   readonly reducedMotion: boolean;
   readonly onResult: (result: BeatResult) => void;
   readonly onContinue: () => void;
@@ -1289,18 +1456,20 @@ export function TrainerBeat({
     <TrainerScreen
       key={pass}
       question={pass === "alone" ? unaided : question}
-      {...(pass === "alone" ? { assist: "none" as const, onStepTally: (k: number, tally: StepTallied) => void (tallies.current[k] = tally) } : {})}
+      {...(pass === "alone" ? { assist: "none" as const } : {})}
+      onStepTally={(k: number, tally: StepTallied) => void (tallies.current[k] = tally)}
       reducedMotion={reducedMotion}
       berryState={berryState}
       mindBlown={mindBlown}
       onSolved={() => {
-        if (pass === "alone" && cleanAlone(tallies.current)) markDrawnAlone(question.id);
+        if (pass === "alone") noteSecondDrawing(question.id, tallies.current);
         solved.current = true;
+        const slipped = graded && tallies.current.some((tally) => tally.misses > 0 || tally.helped);
         onResult({
-          kind: "correct",
+          kind: slipped ? "invalid" : "correct",
           beatId: question.id,
           level,
-          cause: CORRECT_CAUSE,
+          cause: slipped ? "no_named_cause_logged" : CORRECT_CAUSE,
           elapsedMs: Math.round(performance.now() - startedAt.current),
           at: new Date().toISOString(),
         });
@@ -1401,8 +1570,11 @@ function RewardSlot({
   reducedMotion,
   onExit,
   offerSlot,
+  openedAt,
 }: {
   readonly run: LessonRun;
+  /** When this visit began, so only gold earned on it is announced. */
+  readonly openedAt: number;
   readonly node: string;
   /** The pace this lesson was planned at. */
   readonly pace: Pace;
@@ -1419,10 +1591,8 @@ function RewardSlot({
   /** The held mistake-to-card offer, laid under the summary card. */
   readonly offerSlot?: ReactNode;
 }) {
-  const cleared = run.clearedBeats + run.recycleCleared;
   const played = run.totalBeats;
   const stillRough = run.recycled ? run.recycleTotal - run.recycleCleared : 0;
-  const outcome = challengeOutcome(run);
   const hinted = run.hintedBeats ?? 0;
   const report = wrapReport({
     perfect: runFlawless(run) && !sceneSkipped,
@@ -1434,50 +1604,6 @@ function RewardSlot({
   });
   const mapNode = pathwayNode(node);
   const lessonNode = mapNode === null ? null : { ...mapNode, final: isSectionFinal(mapNode) };
-  if (outcome !== null) {
-    // The Challenge's own ending. Same card, same Continue; what differs is
-    // the claim. A fail says what happened and what is still open, never
-    // that something was lost: Practice stays open and the node stays done.
-    return (
-      <div className="flex min-h-0 w-full flex-1 flex-col">
-        <div className="flex min-h-0 flex-1 flex-col justify-center gap-4">
-        <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-bb-border bg-bb-card p-6 text-center">
-          <Berry
-            mood={outcome === "passed" ? "cheer" : "focused"}
-            behaviour={outcome === "passed" ? "celebrate" : "idle"}
-            sizePx={96}
-            reducedMotion={reducedMotion}
-          />
-          <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">
-            {outcome === "passed" ? "Challenge passed" : "Not this time"}
-          </h2>
-          <p className="text-scale-base text-bb-foreground">
-            {outcome === "passed"
-              ? played === 1
-                ? "Right on the first try."
-                : `All ${played} right on the first try.`
-              : `A miss ends a Challenge. You had ${cleared} of ${played} right when it stopped.`}
-          </p>
-          {banked !== null && banked > 0 ? (
-            <p className="lesson-banked">
-              <GemMark />
-              <span>
-                +{plural(banked, "coin", "coins")}
-              </span>
-            </p>
-          ) : null}
-          {outcome === "failed" ? (
-            <p className="text-scale-sm text-bb-muted-foreground">
-              This lesson is still cleared. Practice is open.
-            </p>
-          ) : null}
-        </div>
-        {offerSlot}
-        </div>
-        <EndingFooter onExit={onExit} />
-      </div>
-    );
-  }
   return (
     // CENTRED, NOT BOTTOM-PINNED UNDER A HOLE. The previous build put the
     // strip at the top and pushed this card to the bottom with an `mt-auto`,
@@ -1501,6 +1627,10 @@ function RewardSlot({
             </p>
           ) : null}
         </BloomLessonComplete>
+        {/* A lesson with no Challenge turns gold on a perfect review, and hears it here. */}
+        <Suspense fallback={null}>
+          <GoldNote node={node} since={openedAt} />
+        </Suspense>
         {/* THE CHECK CHIP, NOT THE CLAIM CHIP. The committed button-types
             sheet reserves green for `review` and `claim` and gives `continue`
             the same periwinkle as `check`, and this control banks nothing:

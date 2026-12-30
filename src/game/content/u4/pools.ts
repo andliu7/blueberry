@@ -262,7 +262,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilise the intermediate.",
+      "explanation": "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilize the intermediate.",
       "provenance": "scripts/u4_pools.py: Rule 2: C-F carbon has a para acceptor; F swapped for N(CH3)2. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -662,7 +662,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge.",
+      "explanation": "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalized minus charge.",
       "provenance": "scripts/u4_pools.py: Rule 4: OCH3 bonded to the C-Cl carbon, ring pi pair moved to its neighbour; the walk's forms. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -788,7 +788,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The nitro group stabilises the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
+      "explanation": "The nitro group stabilizes the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
       "provenance": "scripts/u4_pools.py: Rule 4 walk: the one form whose moving pair lands on O. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -829,7 +829,7 @@ export const U4_POOLS: UnitPools = {
         }
       },
       "explanation": "Addition makes one sp³ carbon carrying both the nucleophile and the leaving group, so the ring is not aromatic until chloride leaves.",
-      "provenance": "scripts/u4_pools.py: RDKit hybridisation of the complex's ring atoms. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
+      "provenance": "scripts/u4_pools.py: RDKit hybridization of the complex's ring atoms. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -907,7 +907,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor to stabilise what forms.",
+      "explanation": "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor to stabilize what forms.",
       "provenance": "scripts/u4_pools.py: RDKit aromaticity perception on the complex. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1204,7 +1204,7 @@ export const U4_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A meta acceptor gives no oxygen form, so the anion is barely stabilised and the reaction does not go.",
+      "explanation": "A meta acceptor gives no oxygen form, so the anion is barely stabilized and the reaction does not go.",
       "provenance": "scripts/u4_pools.py: Rule 4 walk on the meta isomer: ring relations reached ['ortho', 'para'], groups reached 0. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2296,7 +2296,7 @@ export const U4_POOLS: UnitPools = {
         }
       },
       "explanation": "Adding the nucleophile turns one ring carbon sp³, which breaks the loop of p orbitals. That lost aromaticity is why the first step is slow.",
-      "provenance": "scripts/u4_pools.py: RDKit hybridisation and aromaticity perception on the rule 4 complex. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
+      "provenance": "scripts/u4_pools.py: RDKit hybridization and aromaticity perception on the rule 4 complex. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -3106,7 +3106,7 @@ export const U4_POOLS: UnitPools = {
             {
               "id": "ortho",
               "text": "Nearly all beside C-NH₂",
-              "why": "Nothing favours the unlabelled end either. Equal ends give equal amounts."
+              "why": "Nothing favors the unlabelled end either. Equal ends give equal amounts."
             },
             {
               "id": "half",
@@ -3966,7 +3966,7 @@ export const U4_POOLS: UnitPools = {
             {
               "id": "HCl",
               "text": "HCl",
-              "why": "Strong base would neutralise any HCl at once. The leftover atoms are Na and Cl."
+              "why": "Strong base would neutralize any HCl at once. The leftover atoms are Na and Cl."
             },
             {
               "id": "NaCl",

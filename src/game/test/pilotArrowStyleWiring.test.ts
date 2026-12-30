@@ -309,7 +309,11 @@ describe("with motion, the green mechanism holds before the bond change", () => 
       if (store === undefined) throw new Error("no store");
       drawWin(store);
       check(container);
+      // The large check mark is the one thing that moves on a right answer, so the green rings are simply there.
+      expect(container.querySelectorAll("[data-answer-check]").length).toBe(1);
       act(() => void vi.advanceTimersByTime(2600));
+      expect(container.querySelectorAll('[data-push-mark="good"]').length).toBe(2);
+      expect(container.querySelector(".push-mark-pop")).toBeNull();
       expect(container.querySelector("[data-pilot-canvas]")?.getAttribute("data-win-t")).toBe("0.00");
       const records = [...container.querySelectorAll("[data-push-record]")];
       expect(records.length).toBe(2);

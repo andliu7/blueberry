@@ -33,6 +33,7 @@ export type {
   ChargeEntry,
   ChestSource,
   JournalledChestSource,
+  PlanExtra,
   DailyGoalTier,
   Difficulty,
   EconomyEvent,
@@ -43,14 +44,22 @@ export type {
 } from "./journal.js";
 export { isCalendarDate, isEconomyEvent, readJournal } from "./journal.js";
 
-export type { ChestReward, MasteryRank, QuestDef, QuestMeasure, XpStage } from "./rules.js";
+export type { CardGiftTier, ChestReward, MasteryRank, QuestDef, QuestMeasure, XpStage } from "./rules.js";
 export {
   CHARGE_CAP,
   CHARGE_DAILY_QUEST,
   CHARGE_ENTRY_COST,
   CHARGE_FLAWLESS_KINDS,
   CHARGE_REVIEW_CLEARED,
+  CARD_GIFT_SOURCES,
+  CARD_GIFT_TIERS,
   CHEST_REWARD,
+  FIRST_CARD_GIFT_CARDS,
+  lessonGiftChestId,
+  planDayChestId,
+  DIAMONDS_PLAN_EXTRA,
+  PLAN_EXTRAS_PER_DAY,
+  planExtrasChestId,
   DERIVED_CHEST_PREFIXES,
   ONBOARDING_GIFT_CHEST_ID,
   QUEST_MINUTES_PER_ACTIVITY,
@@ -121,7 +130,11 @@ export {
 } from "./rules.js";
 
 export type {
+  CardGift,
   ChestState,
+  EconomyNotes,
+  Midnight,
+  StreakSavedDay,
   QuestState,
   QuestsState,
   SavedChest,
@@ -139,11 +152,15 @@ export type {
 } from "./derive.js";
 export {
   canAfford,
+  cardTierFor,
   chargeCostFor,
   crackingNodes,
   deriveEconomy,
+  deriveNotes,
   flawlessBonusOpen,
   emptyEconomy,
+  isStudyEvent,
+  midnightFor,
   nextDay,
   questsFor,
   receiptFor,

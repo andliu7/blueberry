@@ -154,7 +154,7 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
       // 2026-09-29). Split over two rows because a side lane holds two items
       // (pathwayBranchDensity): the explainer waits for X2, its practice and check for the Stage B
       // quiz the whiteboard hangs them off. mcq-nbs-position is tagged resonance_delocalisation:
-      // its answer is the delocalised allylic radical, which Stage A teaches.
+      // its answer is the delocalized allylic radical, which Stage A teaches.
       { id: "u1-nbs", kind: "branch", role: "video", title: "Allylic halogenation", blurb: "NBS, hν; low [Br₂] is the whole trick.", playable: { kind: "beat", id: "u1-nbs" }, after: ["u1-x2"] },
       { id: "u1-nbs-practice", kind: "branch", role: "practice", title: "NBS bromination", blurb: "Find the allylic H's, draw every product, spot the initiator.", playable: { kind: "beat", id: "u1-nbs-practice" }, after: ["u1-nbs", "u1-quiz-b"] },
       { id: "u1-quiz-c", kind: "branch", role: "quiz", title: "Allylic halogenation checkpoint", blurb: "NBS, start to finish.", playable: { kind: "beat", id: "u1-quiz-c" }, after: ["u1-nbs-practice"] },

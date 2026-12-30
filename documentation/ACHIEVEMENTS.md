@@ -18,6 +18,105 @@ And one rule of its own, which is the whole design in a sentence:
 3. **An achievement pays nothing and never moves down.** It is a dated record of a specific
    act, not a sixth currency. The reasoning is in the next section, and it is load bearing.
 
+## The ladder that ships (29 Dec 2026)
+
+This section is what is built. Everything below "The question an achievement answers" is the
+2026-09-24 design it grew from. **Where the two disagree, this section wins.**
+
+Ten badges, three stars each, on Me under Achievements. The three closest to their next star show
+first, the rest sit behind one tap. Code: `src/game/tabs/me/badgeLadder.ts` (rules, no React),
+`badgeStore.ts` (memory), `badgeLinks.ts` (where each row goes), `BadgeList.tsx` (drawing),
+`src/game/cards/cardLog.ts` (cards worked), `src/game/test/badgeLadder.test.ts`.
+
+| Badge | Stars at | Counts | Read from | Third star: Bloom's hat |
+|---|---|---|---|---|
+| Fresh Picked | 5 / 50 / every main lesson | main lessons finished or tested out of, once each | journal | Straw hat |
+| Bond Villain | 3 / 25 / 76 | reactions drawn to the end with no help, once each. Wrong arrows are fine | device | Bowler |
+| Going for Gold | 1 / 15 / 50 | gold lessons, by the path's own rule (`tabs/pathway/gold.ts`) | journal | Gold laurel |
+| Flip Reaction | 20 / 250 / 2,000 | flashcards worked, in every study mode (see below) | device, and the journal for finished review runs | Grad cap |
+| Activation Energy | 100 / 1,000 / 4,000 | total XP | journal | Hard hat |
+| Unboxing | 3 / 25 / 100 | presents opened, once each, the ones saved as a lesson before presents had an event included | journal | Gift bow |
+| Second Attempt | 1 / 25 / 100 | missed questions later got right in Mistakes, once each | device | Sweatband |
+| Steady State | 3 / 20 / 60 | days studied in total, never in a row. A day of drawings, cards or Mistakes practice counts | journal and device | Beanie |
+| Side Product | 1 / 5 / 15 | side quests finished, once each | journal | Explorer hat |
+| Daily Dose | 1 / 14 / 60 | days with a Reaction of the Day finished | device | Chef hat |
+
+**Can the top be reached?** Counted 29 Dec 2026. The first five lines below are held by the test.
+
+- Fresh Picked: 204 main lessons are playable. The number follows the map, so it moves as lessons are added.
+- Bond Villain: the Sandbox alone has 76 reactions, so the top is reachable there. If one is ever removed the test
+  fails. Reactions drawn only inside lessons add a few more.
+- Side Product: 52 side quests are playable. Going for Gold: every playable lesson can turn gold, so 50 of 256.
+- Activation Energy: each lesson once plus the Challenges passes 4,000 XP with no replay.
+- Second Attempt: the mistake bank holds 200 questions, so 100 fits.
+- Flip Reaction: reviews repeat, so there is no ceiling.
+- Unboxing: one daily present and up to three quest presents a day, so 100 takes 25 busy days or more.
+- Steady State and Daily Dose need 60 calendar days. That fits a semester, not the last two weeks before an exam.
+
+No number had to change.
+
+**What counts as a reaction drawn with no help.** The whole reaction, no ring, no hint, no answer shown. A wrong arrow
+that the student then puts right still counts. That is wider than the Sandbox's own card, which wants a clean drawing
+(`soloAt`). It is saved as `aloneAt` in `sandbox/mechanismProgress.ts`, from the Sandbox, the Reaction of the Day and the
+reaction at a lesson's end, and as `alone` in `beats/lessonRounds.ts` for lessons that draw in their own trainer. A
+reaction drawn in both places counts once, matched through the lesson. Before 29 Dec 2026 only clean drawings were
+saved, so an older one with a slip cannot be counted. A Challenge drawing is left out: its text names the moves.
+
+**Why Fresh Picked counts main lessons only, on every star.** The last star is the whole course. When the first two also
+counted side quests, the number fell after the second star. Side quests have Side Product. Topic lessons from the
+Courses page are not on the Path, so they count toward XP and study days, not here.
+
+**What counts as reviewing a flashcard.** Turning a card to its answer in Flashcards, answering it in Learn,
+Test or Write, pairing it in Match, or grading it in the review run. A card counts once a day in each of those,
+so flipping one back and forth adds nothing. Leaving a review run early keeps the cards already graded. The
+reaction drill deals new problems, not cards, so it is not in the count.
+
+This is not the number the coins use. Coins still read the journal's `cards_reviewed`, which leaves out cards
+that could be farmed. The badge keeps its own count, and a day takes the larger of the two, never the sum.
+From before the count existed, each card with a rating in its saved schedule counts once, on the day it was
+last rated. Older flips, tests and repeat ratings were never saved, so they cannot be counted.
+
+**The rules, as built**
+
+1. A badge pays no XP and no coins. The economy package does not know badges exist.
+2. Never down. The highest count and star are kept per account in `blueberry.badges.v1`. A question
+   missed again, or a course that grows, takes nothing back.
+3. Past work counts the first time Me opens. The first look names only finished badges, because each has a
+   hat waiting. Other stars from past work are not called new.
+4. No toast, no dot, no nudge. One "New star" line, only on the ladder, for one look. The badges it names lead
+   the list for that look, so a new hat and its Wear button are on screen with the line. Never more than three
+   rows show before the tap: with more new hats than that, the line gives the number and they lead the rest.
+5. A hat waits for the student to press Wear. It never replaces their pick, and it joins the shelf in
+   the level sheet (`bloomHats.ts`, `BADGE_HATS`). The level sheet counts the ladder itself, so the hat is there
+   without a visit to Me. A hat not yet earned is drawn in grey with its name under it.
+6. "Device" rows do not follow a student to a new phone, and the ladder says so under any row on screen that
+   is one. To fix it, those five records have to reach the journal first. A star already earned on this device stays.
+7. Two students on one device do not share those rows. When another account signs in, reactions drawn
+   (in the Sandbox or a lesson), the Reaction of the Day, missed questions and cards worked are put away under the last account and come back with
+   it (`src/game/app/deviceRecords.ts`, called by `progressSync.ts`). What was done signed out, the stars and
+   badge hats included, goes to the first account at the moment it signs in, whether or not it opens Me. No later
+   account can find it. The saved decks themselves are still shared by everyone on a device.
+8. The ladder remembers study days and fixed questions by name, because the mistake bank drops its oldest rows
+   at 200. It learns a fix the moment it is made (`noteFix`), and again when Me or the level sheet opens.
+9. A row not finished yet is a link to where it is earned: the next side quest, a finished lesson that is not gold
+   yet, Cards, Mistakes, today's reaction. Presents go to the Feed, where the daily quests are. Back returns to the same list, open or not, with that row where it was.
+   The open section of Me is in the address (`?section=achievements`, `useSection.ts`).
+10. On a phone the Achievements tab shows the star count too. A waiting hat is still not announced outside the ladder.
+
+**What changed from the old five badges.** Pathfinder is now Fresh Picked, Card sharp is Flip Reaction
+and Scholar is Activation Energy, with new thresholds. On fire and the rank badge are gone: a streak
+badge pulls against "never a streak". The best streak is on Me under Progress and the rank is in Statistics.
+
+**Where this departs from the older design, by the owner's 28 Dec list:** XP and opened presents each
+have a badge, though the older text refused both. Neither can be farmed for anything, because a badge pays nothing.
+
+**The bar: Clash of Clans.** Three stars per achievement, one plain count, steep jumps (Wall Buster is
+10 / 100 / 2,000 walls, [Pocket Gamer](https://www.pocketgamer.com/clash-of-clans/the-clash-of-clans-community-ultimate-guide-to-achievements/)).
+Taken: three stars, one count per badge, the reward shown on the row. Left: gems and XP for a star.
+The Clash of Clans wiki refused automated reading, so its page was not compared. From Mobbin:
+[Imprint](https://mobbin.com/screens/9b9b488e-ebf9-48e7-88d4-bc11cc1cb41f) shows four and a View All, and
+[stoic](https://mobbin.com/screens/cdac23ad-0402-4063-adf0-619120f32867) prints the count beside a thin bar.
+
 ## The question an achievement answers
 
 `ECONOMY.md` gives each of the five systems exactly one question a student is actually

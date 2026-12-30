@@ -36,7 +36,7 @@ const PLAIN: Card = {
   id: "c2",
   front: "Which is more acidic?",
   back: "The carboxylic acid.",
-  why: "The conjugate base is delocalised over two oxygens.",
+  why: "The conjugate base is delocalized over two oxygens.",
   tags: ["acidity"],
   source: { kind: "lesson", lessonId: "l1", beatId: "b2" },
 };

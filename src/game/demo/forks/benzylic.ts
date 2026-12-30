@@ -213,7 +213,7 @@ const DEHYDRATION_PROTONATE: MechanismStep = createStep({
 });
 
 const DEHYDRATION_IONISE: MechanismStep = createStep({
-  id: "bz-dehydration-ionise",
+  id: "bz-dehydration-ionize",
   from: createState({ id: "bzd2-before", members: [{ species: bzOxoniumH3O, role: "intermediate" }] }),
   to: createState({
     id: "bzd2-after",
@@ -226,7 +226,7 @@ const DEHYDRATION_IONISE: MechanismStep = createStep({
   arrows: [createArrow({ id: "a-water-leaves", source: fromBond("b-ao"), sink: toAtom("o1") })],
 });
 
-/* Favoured exit under heat: water takes the beta hydrogen on the ethyl CH2
+/* Favored exit under heat: water takes the beta hydrogen on the ethyl CH2
    and the C-H electrons fold into the C=C. Zaitsev: the trisubstituted
    alkene, the key's (E)-2-phenylbut-2-ene. The key does not name the base;
    water is the textbook choice (see the header). */
@@ -269,7 +269,7 @@ const DEHYDRATION_E1: MechanismStep = createStep({
 });
 
 /* The other exit: water re-adds to the cation. Real, reversible, and under
-   heat it only reforms the protonated alcohol, which ionises again; the
+   heat it only reforms the protonated alcohol, which ionizes again; the
    alkene is what you isolate. */
 const DEHYDRATION_RECAPTURE: MechanismStep = createStep({
   id: "bz-dehydration-recapture",
@@ -344,7 +344,7 @@ const DEHYDRATION_FORK: StepFork = {
       step: DEHYDRATION_E1,
       fromHints: DEHYDRATION_E1_FROM,
       toHints: DEHYDRATION_E1_TO,
-      favoured: true,
+      favored: true,
       why: "Heat and a non-nucleophilic acid: the bases present are weak ones, water or HSO₄⁻; water takes the CH₂ hydrogen, and the trisubstituted alkene is the Zaitsev product the key draws.",
     },
     {
@@ -354,9 +354,9 @@ const DEHYDRATION_FORK: StepFork = {
       step: DEHYDRATION_RECAPTURE,
       fromHints: DEHYDRATION_RECAPTURE_FROM,
       toHints: DEHYDRATION_RECAPTURE_TO,
-      favoured: false,
+      favored: false,
       cause: "substitution_not_favoured_under_conditions",
-      why: "Water does re-add, but that only reforms the protonated alcohol, which ionises again under heat. Substitution here is a loop; elimination is the exit.",
+      why: "Water does re-add, but that only reforms the protonated alcohol, which ionizes again under heat. Substitution here is a loop; elimination is the exit.",
     },
   ],
 };
@@ -402,7 +402,7 @@ const HCL_PROTONATE: MechanismStep = createStep({
 });
 
 const HCL_IONISE: MechanismStep = createStep({
-  id: "bz-hcl-ionise",
+  id: "bz-hcl-ionize",
   from: createState({ id: "bzh2-before", members: [{ species: bzOxoniumHCl, role: "intermediate" }] }),
   to: createState({
     id: "bzh2-after",
@@ -415,7 +415,7 @@ const HCL_IONISE: MechanismStep = createStep({
   arrows: [createArrow({ id: "a-water-leaves-hcl", source: fromBond("b-ao"), sink: toAtom("o1") })],
 });
 
-/* Favoured exit in cold HCl: chloride takes the empty carbon. The cation is
+/* Favored exit in cold HCl: chloride takes the empty carbon. The cation is
    flat, so the chloride is racemic (the key draws Q3's product with no
    stereochemistry); the key's acetate comes from a second SN1 in CH3COOH
    that this sequence does not reach. */
@@ -509,7 +509,7 @@ const HCL_FORK: StepFork = {
       step: HCL_CAPTURE,
       fromHints: HCL_CAPTURE_FROM,
       toHints: HCL_CAPTURE_TO,
-      favoured: true,
+      favored: true,
       why: "Cold, and a good nucleophile sitting right there: chloride reaches the flat cation from either face, so the alkyl chloride is racemic.",
     },
     {
@@ -519,7 +519,7 @@ const HCL_FORK: StepFork = {
       step: HCL_E1,
       fromHints: HCL_E1_FROM,
       toHints: HCL_E1_TO,
-      favoured: false,
+      favored: false,
       cause: "elimination_not_favoured_under_conditions",
       why: "Chloride is a poor base and there is no heat to drive the alkene out. Cold HCl captures the cation instead.",
     },

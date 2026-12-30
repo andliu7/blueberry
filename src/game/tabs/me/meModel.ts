@@ -19,17 +19,13 @@
 
 import {
   DAILY_GOAL_XP,
-  MASTERY_RANKS,
-  STREAK_MILESTONES,
   addDays,
   deriveEconomy,
   endOfLocalDayMs,
   localDate,
   type DailyGoalTier,
   type EconomyEvent,
-  type EconomySnapshot,
 } from "@blueberry/economy";
-import { plural } from "@/lib/helpers";
 
 /** The journal without the beta preview's epoch stamped events. */
 export function realJournal(journal: readonly EconomyEvent[]): readonly EconomyEvent[] {
@@ -153,91 +149,8 @@ export function activeCount(month: string, activeDays: readonly string[]): numbe
   return activeDays.filter((date) => date.startsWith(month)).length;
 }
 
-/* ------------------------------------------------------- achievements -- */
-
+/** The badge tints, named after the shared icon colours. The badges themselves are in badgeLadder.ts. */
 export type BadgeColour = "orange" | "yellow" | "purple" | "green" | "blue";
-
-export interface Badge {
-  readonly id: string;
-  readonly title: string;
-  readonly colour: BadgeColour;
-  /** Tiers reached, 0 when the first is still ahead. */
-  readonly level: number;
-  readonly maxLevel: number;
-  /** Where the student is, and the next tier's target. Equal at the top. */
-  readonly value: number;
-  readonly target: number;
-  /** One line saying what the next tier asks for, or that it is complete. */
-  readonly line: string;
-  /**
-   * A word printed before the count when the count is not "right now", so a
-   * best-ever streak of 2 beside a current streak of 1 does not read as a
-   * contradiction. Empty for every other badge.
-   */
-  readonly countLabel: string;
-}
-
-function tiered(
-  id: string,
-  title: string,
-  colour: BadgeColour,
-  value: number,
-  tiers: readonly number[],
-  next: (target: number) => string,
-): Badge {
-  const level = tiers.filter((tier) => value >= tier).length;
-  const top = level >= tiers.length;
-  const target = top ? (tiers[tiers.length - 1] as number) : (tiers[level] as number);
-  return { id, title, colour, level, maxLevel: tiers.length, value: Math.min(value, target), target, line: top ? "Every level earned" : next(target), countLabel: "" };
-}
-
-const CLEAR_TIERS = [1, 5, 10, 25, 50, 100] as const;
-const CARD_RUN_TIERS = [1, 5, 15, 40, 100] as const;
-const XP_TIERS = [50, 250, 1000, 2500, 5000, 10000] as const;
-
-/**
- * Five badges, each a ladder of levels read from the real journal.
- *
- * The streak ladder IS the economy's own STREAK_MILESTONES and the rank ladder
- * IS MASTERY_RANKS, so a badge level and the reward moment that fired for it
- * can never disagree. The other three ladders are display only: they pay
- * nothing, so they are free to be friendly round numbers.
- */
-export function badgesFor(economy: EconomySnapshot, journal: readonly EconomyEvent[]): readonly Badge[] {
-  const real = realJournal(journal);
-  const clears = Object.keys(economy.firstClears).length;
-  const cardRuns = real.filter((event) => event.kind === "cards_reviewed").length;
-
-  const rankIndex = Math.max(0, MASTERY_RANKS.findIndex((rank) => rank.name === economy.mastery.floorRank));
-  const nextRank = MASTERY_RANKS[rankIndex + 1];
-  const rankBadge: Badge = {
-    id: "rank",
-    title: MASTERY_RANKS[rankIndex]?.name ?? "Reader",
-    colour: "purple",
-    level: rankIndex,
-    maxLevel: MASTERY_RANKS.length - 1,
-    value: nextRank === undefined ? 100 : Math.floor(Math.min(economy.mastery.visible, nextRank.at)),
-    target: nextRank === undefined ? 100 : nextRank.at,
-    line: nextRank === undefined ? "Top rank reached" : `Reach ${nextRank.at} mastery to become ${nextRank.name}`,
-    countLabel: "",
-  };
-
-  // The streak ladder is earned by the BEST run ever, not today's, so its
-  // count says "Best" and its line names the number outright.
-  const best = economy.streak.best;
-  const streakBadge: Badge = {
-    ...tiered("streak", "On fire", "orange", best, STREAK_MILESTONES, (t) => `Best streak ${plural(best, "day", "days")}. Reach ${t} to level up`),
-    countLabel: "Best",
-  };
-
-  return [
-    streakBadge,
-    rankBadge,
-    tiered("clears", "Pathfinder", "green", clears, CLEAR_TIERS, (t) => `Finish ${plural(t, "lesson", "lessons")} for the first time`),
-    tiered("cards", "Card sharp", "blue", cardRuns, CARD_RUN_TIERS, (t) => `Finish ${t} card ${t === 1 ? "review" : "reviews"}`),
-    tiered("xp", "Scholar", "yellow", economy.xp.total, XP_TIERS, (t) => `Earn ${t.toLocaleString("en-US")} XP`),
-  ];
-}
 
 /* ------------------------------------------------------------ settings -- */
 
@@ -265,23 +178,6 @@ export function examDateFrom(journal: readonly EconomyEvent[]): string | null {
     if (event.kind === "settings" && event.examDate !== undefined) found = event.examDate;
   }
   return found;
-}
-
-/**
- * The local dates the student STUDIED on, sorted.
- *
- * Narrower than progress.ts's activeDays on purpose: that list counts any
- * event, so changing the daily goal on a settings screen would light a day on
- * the calendar. A settings event is not studying, so it is left out here.
- */
-export function studyDays(journal: readonly EconomyEvent[]): readonly string[] {
-  const days = new Set<string>();
-  for (const event of realJournal(journal)) {
-    if (event.kind === "settings") continue;
-    const ms = Date.parse(event.at);
-    if (Number.isFinite(ms)) days.add(localDate(ms, event.tz));
-  }
-  return [...days].sort();
 }
 
 /**

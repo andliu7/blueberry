@@ -26,10 +26,12 @@
  *
  * PENDING IS AN ANIMATION CUE AND NOT A RESULT. The moment a pair lands it is in
  * `landed` and the counter has already moved: progress is never held back for a
- * transition. `pending` exists so the view knows which two cards are on their
- * way out or shaking, and `settle` is the view saying the animation is over. A
+ * transition. `pending` exists so the view knows which two cards are green on
+ * their way out or shaking, and `settle` is the view saying that is over. A
  * board with `pending` set ignores further picks, so a tap during the shake
- * cannot race the settle.
+ * cannot race the settle. The LAST pair leaves nothing pending: the board is
+ * over on that press, and the result shows at once instead of after an empty
+ * board.
  */
 
 import {
@@ -194,13 +196,14 @@ export function reduceBoard(
       if (judgePair(spec, promptId, targetId) === "correct") {
         const pair: MatchingPair = { promptId, targetId };
         const message = messageForLanding(spec, promptId, targetId);
+        const landed = [...state.landed, pair];
         return {
           ...state,
-          landed: [...state.landed, pair],
+          landed,
           selected: null,
           attempts,
           lastMessage: message,
-          pending: { promptId, targetId, outcome: "landed", message },
+          pending: landed.length === spec.answer.prompts.length ? null : { promptId, targetId, outcome: "landed", message },
         };
       }
 
@@ -228,9 +231,9 @@ export function reduceBoard(
 /* ------------------------------------------------------------------ */
 
 /**
- * A landed card stays on screen for exactly as long as its animation, which is
- * why `pending` is consulted here. Without that the pair would vanish on the
- * frame it landed and there would be nothing to animate.
+ * A landed card stays on screen, green, until the settle, which is why
+ * `pending` is consulted here. Without that the pair would vanish on the frame
+ * it landed and the student would never see it turn green.
  */
 export function visiblePromptIds(
   spec: MatchBoardSpec,

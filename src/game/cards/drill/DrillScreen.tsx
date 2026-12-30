@@ -33,6 +33,7 @@
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { hrefForSandbox, hrefForTab } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import type { DrawReader } from "../../beats/draw/DrawEditor";
@@ -611,6 +612,7 @@ export function Result({
   const stereo = stereoLine(item);
   return (
     <section className={`dr-card dr-result ${right ? "is-right" : "is-wrong"}`} aria-live="polite">
+      {right ? <AnswerCheck /> : null}
       <h2 className="dr-result__title">{answered.gaveUp ? "Here it is." : answered.self === true ? SELF_WORDS[right ? "right" : "wrong"] : VERDICT_WORDS[answered.verdict]}</h2>
       {!right && picked !== null && picked.why !== null && <p className="dr-result__why">{whyWrong(item, picked.why, picked.from)}</p>}
       {!right && answered.picked === null && !answered.gaveUp && answered.verdict === "wrong" && answered.self !== true && <p className="dr-result__why">Look again at which bonds break and form.</p>}
@@ -685,7 +687,7 @@ function DrawSheet({ onClose, onInchi }: { readonly onClose: () => void; readonl
           </button>
         </div>
         <div className="draw-beat__canvas dr-sheet__board">
-          <Suspense fallback={<p className="draw-beat__wait" role="status">Loading the drawing board</p>}>
+          <Suspense fallback={<p className="bb-loading draw-beat__wait" role="status">Loading the drawing board</p>}>
             <DrawEditor
               stereo
               onReady={(r) => {

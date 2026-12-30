@@ -34,11 +34,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Acetate spreads its charge over two oxygens by resonance and ethoxide keeps it on one, which is why acetic acid is far more acidic than ethanol.",
+            draw: "bases",
             source: "u8-acd-why-res",
             quote: "Acetate spreads its charge over two oxygens by resonance, while ethoxide keeps it on one, so acetate is the more stable base.",
           },
           {
             text: "An acid-base equilibrium lies on the side of the weaker acid, so NaHCO₃ pulls a carboxylic acid into water and leaves a phenol behind.",
+            draw: "phenol",
             mark: "the side of the weaker acid",
             source: "u8-acd-why-bicarb",
             quote: "The equilibrium lies on the side of the weaker acid.",
@@ -84,6 +86,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "The better the leaving group, the higher the rung, which puts anhydride above ester and ester above amide.",
+            draw: "rungs",
             mark: "the higher the rung",
             source: "u8-lad-top",
             quote: "Anhydride sits above ester and ester above amide, because the better the leaving group, the higher the rung.",
@@ -117,11 +120,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A group on an amide's nitrogen takes the locant N, not a number, so it never joins the chain.",
+            draw: "locant",
             source: "u8-nm-amide",
             quote: "A group on the nitrogen takes the locant N, not a number",
           },
           {
             text: "An acid's C=O carbon is C1, so count the chain from there.",
+            draw: "count",
             source: "u8-nm-acid",
             quote: "An acid ends in -oic acid, and its C=O carbon is C1.",
           },
@@ -138,13 +143,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Letting the nucleophile leave again from the tetrahedral intermediate.",
-        fix: "The group that leaves is the one that takes the molecule down the ladder, so the nucleophile stays.",
+        fix: "Compare the two groups. The better leaving group goes, and here that is chloride.",
         source: "u8-tet-leave",
         quote: "The group that leaves is the one that takes the molecule down the ladder.",
       },
       {
         mistake: "Treating acyl substitution as an addition.",
-        fix: "The C=O comes back, so the net change is a swap of the group on it.",
+        fix: "Draw the C=O back in at the end. One group has been swapped for another.",
         source: "u8-tet-net",
         quote: "The net change is a substitution, because the C=O survives and the group on it changes.",
       },
@@ -172,6 +177,12 @@ const STAGES: readonly GuideStage[] = [
             quote: "SOCl₂ ends up as SO₂ plus HCl. Both are gases that escape the flask, which drives the reaction forward.",
           },
           {
+            text: "Oxalyl chloride, (COCl)₂, does the same job. It leaves as CO, CO₂ and HCl, all gases.",
+            draw: "oxalyl",
+            source: "u8-acl-oxalyl",
+            quote: "Oxalyl chloride does the same job as SOCl₂. It also leaves only gases, which escape as the acyl chloride forms.",
+          },
+          {
             text: "Uphill moves need activation, since OH has to become a better leaving group first. Downhill is free except from a free acid.",
             mark: "Downhill is free except from a free acid",
             source: "u8-acl-uphill",
@@ -190,6 +201,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "HVZ puts one Br on the alpha carbon of an acid, because it runs through the enol of the acyl bromide.",
+            draw: "enol",
             mark: "the alpha carbon",
             source: "u8-hvz-meet",
             quote: "HVZ puts one Br on the alpha carbon of an acid.",
@@ -201,6 +213,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The alpha bromide is a handle for SN2. NH₃ displaces it, which turns the acid into an amino acid.",
+            draw: "amino",
             mark: "an amino acid",
             source: "u8-hvz-amino",
             quote: "The alpha bromide is a handle for SN2, and here that SN2 makes an amino acid.",
@@ -224,6 +237,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A secondary amine gives an N,N-disubstituted amide, since the N keeps both of its carbon groups when it bonds to the acyl carbon.",
+            draw: "secondary",
             source: "u8-all-dimethyl",
             quote: "A secondary amine gives an N,N-disubstituted amide, since the N keeps both of its carbon groups when it bonds to the acyl carbon.",
           },
@@ -246,6 +260,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "DCC drives the ester to form because it takes up the water that joining an acid to an alcohol gives off.",
+            draw: "dcc",
             mark: "takes up the water",
             source: "u8-ste-water",
             quote: "Joining the acid to the alcohol gives off that water, and taking it up is how DCC drives the ester to form.",
@@ -269,6 +284,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A carboxylate plus an acyl chloride gives an anhydride, which puts two acyl groups on one O.",
+            draw: "salt",
             source: "u8-anm-meet",
             quote: "A carboxylate plus an acyl chloride gives an anhydride.",
           },
@@ -302,6 +318,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A cyclic anhydride opens to one molecule that is an ester at one end and an acid at the other, because the leaving carboxylate stays tied to the same chain.",
+            draw: "cyclic",
             mark: "an ester at one end and an acid at the other",
             source: "u8-anh-cyclic",
             quote: "A cyclic anhydride opens to one molecule that is an ester at one end and an acid at the other, because the leaving carboxylate stays tied to the same chain.",
@@ -313,19 +330,19 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Expecting an acid to climb to an acyl chloride on its own.",
-        fix: "Uphill needs an activating reagent such as SOCl₂, because OH has to become a better leaving group first.",
+        fix: "Add SOCl₂. OH is too poor a leaving group to go by itself.",
         source: "u8-acl-uphill",
         quote: "Uphill moves on the ladder need activation, because OH has to become a better leaving group first.",
       },
       {
         mistake: "Brominating a carbon past the alpha carbon in HVZ.",
-        fix: "HVZ brominates the alpha carbon only, since the enol of the acyl bromide reacts there.",
+        fix: "Stop at the carbon next to the C=O. That is the one the enol reacts at.",
         source: "u8-hvz-where",
         quote: "HVZ brominates the alpha carbon only, because it works through the enol of the acyl bromide and that enol reacts at the alpha carbon.",
       },
       {
         mistake: "Using one NH₃ per acyl chloride.",
-        fix: "HCl forms, so a second equivalent, acting as a base, mops it up.",
+        fix: "Use two. One bonds to the carbon and the other takes the HCl.",
         source: "u8-all-two",
         quote: "Amines are bases, so a second equivalent (or pyridine) mops up the HCl.",
       },
@@ -361,6 +378,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "An intramolecular Fischer esterification gives a lactone, since the molecule's own OH attacks its acyl carbon and the ester closes as a ring.",
+            draw: "lactone",
             source: "u8-fis-lactone",
             quote: "An intramolecular Fischer esterification gives a lactone, since the molecule's own OH attacks its acyl carbon and the ester closes as a ring.",
           },
@@ -383,6 +401,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Intramolecular O-alkylation makes a lactone, since the O and the CH₂Br sit on the same chain.",
+            draw: "lactone",
             source: "u8-cxa-ring",
             quote: "Intramolecular O-alkylation makes a lactone.",
           },
@@ -394,6 +413,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Diazomethane turns an acid into its methyl ester, because the carboxylate takes the CH₃ once the acid has protonated CH₂N₂.",
+            draw: "steps",
             mark: "its methyl ester",
             source: "u8-dzm-meet",
             quote: "Diazomethane turns an acid into its methyl ester.",
@@ -434,6 +454,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Saponifying a lactone gives a hydroxy carboxylate, since the leaving O belongs to the same molecule.",
+            draw: "lactone",
             source: "u8-hyd-lactone",
             quote: "Saponifying a lactone gives a hydroxy carboxylate.",
           },
@@ -471,13 +492,13 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Expecting saponification to run back to the ester.",
-        fix: "It ends on the carboxylate, the bottom rung, which has no leaving group to lose.",
+        fix: "Stop at the carboxylate. It is the bottom rung, with nothing to push it back up.",
         source: "u8-hyd-irrev",
         quote: "Saponification ends at a carboxylate, the bottom rung.",
       },
       {
         mistake: "Swapping the acyl part in a transesterification.",
-        fix: "Keep the acyl part and trade the alkoxy part, since the new alcohol only replaces the group on the single-bonded O.",
+        fix: "Circle the C=O side and keep it. Only the OR group changes.",
         source: "u8-tre-propyl",
         quote: "Keep the acyl part and trade the alkoxy part, because the new alcohol only replaces the group on the single-bonded O.",
       },
@@ -500,7 +521,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u8-amide-hyd",
         ideas: [
           {
-            text: "Amides need long heating to hydrolyse because nitrogen is a worse leaving group than an ester's oxygen and donates more into the C=O.",
+            text: "Amides need long heating to hydrolyze because nitrogen is a worse leaving group than an ester's oxygen and donates more into the C=O.",
             mark: "long heating",
             source: "u8-amh-why",
             quote: "That puts amides a rung lower, which is why they need long heating to hydrolyse.",
@@ -512,11 +533,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A peptide bond is an amide, so hydrolysis splits it into the two amino acids.",
+            draw: "peptide",
             source: "u8-amh-peptide",
             quote: "A peptide bond is an amide, so hydrolysis splits it into the two amino acids.",
           },
           {
-            text: "Hydrolysing a lactam gives an amino carboxylate, since the N stays on the same chain when the ring opens.",
+            text: "Hydrolyzing a lactam gives an amino carboxylate, since the N stays on the same chain when the ring opens.",
+            draw: "lactam",
             source: "u8-amh-lactam",
             quote: "Hydrolysing a lactam gives an amino carboxylate.",
           },
@@ -539,11 +562,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The amide is the halfway point between nitrile and acid, because one water makes the amide and a second step makes the acid.",
+            draw: "halfway",
             source: "u8-nit-partial",
             quote: "The amide is the halfway point between nitrile and acid, because one water turns C≡N into C(=O)NH₂ and the acid needs a second step.",
           },
           {
             text: "A Grignard on a nitrile gives a ketone after hydrolysis, since it adds once to make an imine anion that workup turns into C=O.",
+            draw: "grignard",
             source: "u8-nit-grignard",
             quote: "A Grignard on a nitrile gives a ketone after hydrolysis.",
           },
@@ -555,6 +580,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Beta-keto acids lose CO₂ on gentle heating, because the ketone C=O sits beta to the CO₂H and a six-membered cyclic path is open.",
+            draw: "path",
             mark: "Beta-keto acids",
             source: "u8-dec-meet",
             quote: "Beta-keto acids lose CO₂ on gentle heating, because the ketone C=O sits beta to the CO₂H and a six-membered cyclic path is open.",
@@ -563,11 +589,6 @@ const STAGES: readonly GuideStage[] = [
             text: "Only a CO₂H whose alpha carbon bonds to another C=O carbon (a beta-keto acid or a malonic acid) loses CO₂ easily, since that second C=O is what makes the six-membered cyclic path possible.",
             source: "u8-dec-which",
             quote: "Only a CO₂H whose alpha carbon bonds to another C=O carbon (a beta-keto acid or a malonic acid) loses CO₂ easily, since that second C=O is what makes the six-membered cyclic path possible.",
-          },
-          {
-            text: "Beta-keto acids lose CO₂ easily because their atoms, from the acid H round to the ketone O, can close a six-membered ring.",
-            source: "u8-dec-ring",
-            quote: "A beta-keto acid can close that six-membered ring, and the open path is what lets it lose CO₂ so easily.",
           },
           {
             text: "The enol does not last, because its O-H proton moves to carbon and leaves a C=O, so the keto form is what you isolate.",
@@ -582,6 +603,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "In a Kolbe electrolysis two R-CO₂⁻ give R-R and two CO₂, since each loses CO₂ to leave an R radical.",
+            draw: "radical",
             mark: "R-R",
             source: "u8-kol-meet",
             quote: "In a Kolbe electrolysis two R-CO₂⁻ give R-R and two CO₂.",
@@ -610,11 +632,6 @@ const STAGES: readonly GuideStage[] = [
             quote: "In a Hunsdiecker reaction RCO₂Ag and Br₂ give R-Br.",
           },
           {
-            text: "One carbon shorter, every time, because the carboxyl carbon leaves as CO₂.",
-            source: "u8-hun-count",
-            quote: "The product is one carbon shorter every time, because the carboxyl carbon leaves as CO₂.",
-          },
-          {
             text: "HVZ and Hunsdiecker both use Br₂ on an acid, but only Hunsdiecker shortens the chain, since it loses the carboxyl carbon as CO₂.",
             mark: "only Hunsdiecker shortens the chain",
             source: "u8-hun-vs",
@@ -627,25 +644,25 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Heating an acid whose alpha carbon is not bonded to another C=O carbon (an alpha-keto acid, say) and expecting CO₂ to leave.",
-        fix: "The second C=O must sit beta to the CO₂H, as in a beta-keto acid or a malonic acid, since only then can the six-membered cyclic path form.",
+        fix: "Count from the CO₂H. The second C=O has to be two carbons along, or the acid just sits there.",
         source: "u8-dec-which",
         quote: "Only a CO₂H whose alpha carbon bonds to another C=O carbon (a beta-keto acid or a malonic acid) loses CO₂ easily, since that second C=O is what makes the six-membered cyclic path possible.",
       },
       {
         mistake: "Drawing the enol as the decarboxylation product.",
-        fix: "The enol tautomerises, so isolate the keto form.",
+        fix: "Draw the C=O form. The enol is gone before you could collect it.",
         source: "u8-dec-enol",
         quote: "Its O-H proton moves to carbon and a C=O forms on C2",
       },
       {
         mistake: "Keeping the carboxyl carbon in a Hunsdiecker product.",
-        fix: "It leaves as CO₂, which makes the product one carbon shorter.",
+        fix: "Count again. Butanoate has four carbons, and its bromide has three.",
         source: "u8-hun-count",
         quote: "The product is one carbon shorter every time, because the carboxyl carbon leaves as CO₂.",
       },
       {
         mistake: "Expecting one product from a mixed Kolbe.",
-        fix: "Expect a mixture, because the radicals pair at random.",
+        fix: "Draw all three pairings: A-A, A-B and B-B.",
         source: "u8-kol-mixed",
         quote: "A mixed Kolbe gives a statistical mixture, because the two kinds of radical pair up at random.",
       },
@@ -674,11 +691,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Nitriles reduce to primary amines, since two hydrides add across C≡N and leave CH₂ on carbon and NH₂ on nitrogen.",
+            draw: "nitrile",
             source: "u8-lah-nitrile",
             quote: "Nitriles reduce to primary amines, since two hydrides add across C≡N and leave CH₂ on carbon and NH₂ on nitrogen.",
           },
           {
             text: "A lactone reduces to a diol, since it is an ester whose ring O ends as a second OH.",
+            draw: "lactone",
             source: "u8-lah-lactone",
             quote: "A lactone reduces to a diol.",
           },
@@ -695,12 +714,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "NaBH₄ is for aldehydes and ketones only, because an ester sits too low on the ladder for a mild hydride.",
           },
           {
-            text: "In a keto ester, NaBH₄ reduces only the ketone, because the ester sits too low on the ladder for a mild hydride.",
-            source: "u8-nab-meet",
-            quote: "An ester sits too low on the ladder for it, so only the ketone becomes an alcohol.",
-          },
-          {
             text: "Swap NaBH₄ for LiAlH₄ and the ester goes too, since LiAlH₄ reduces both groups, the ketone to CH-OH and the ester to CH₂OH.",
+            draw: "both",
             source: "u8-nab-lah",
             quote: "Swap NaBH₄ for LiAlH₄ and the ester goes too, since LiAlH₄ reduces both groups, the ketone to CH-OH and the ester to CH₂OH.",
           },
@@ -712,6 +727,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "One equivalent of DIBAL-H, cold, takes an ester to an aldehyde, because the intermediate holds until workup.",
+            draw: "held",
             mark: "an ester to an aldehyde",
             source: "u8-dib-meet",
             quote: "One equivalent of DIBAL-H, cold, takes an ester to an aldehyde.",
@@ -724,6 +740,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "DIBAL-H on a nitrile gives an aldehyde, since the C=O only appears at workup, after the hydride is gone.",
+            draw: "nitrile",
             source: "u8-dib-nitrile",
             quote: "DIBAL-H on a nitrile gives an aldehyde.",
           },
@@ -735,6 +752,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Esters take two Grignards and give tertiary alcohols, since the ketone formed in between is more reactive than the ester.",
+            draw: "between",
             mark: "two Grignards",
             source: "u8-org-meet",
             quote: "Esters take two Grignards and give tertiary alcohols.",
@@ -751,6 +769,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A formate ester gives a secondary alcohol with two identical groups, since its acyl carbon keeps its H through both additions.",
+            draw: "formate",
             source: "u8-org-formate",
             quote: "A formate ester gives a secondary alcohol with two identical groups.",
           },
@@ -767,12 +786,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "Only the Weinreb amide protects the ketone from a second addition.",
           },
           {
-            text: "Weinreb amide plus Grignard gives a ketone, because a chelate holds the intermediate after one addition and only workup releases the C=O.",
-            source: "u8-wei-ketone",
-            quote: "Weinreb amide plus Grignard gives a ketone, because a chelate holds the intermediate after one addition and only workup releases the C=O.",
-          },
-          {
-            text: "Weinreb amide plus hydride gives an aldehyde, since the same chelate holds the intermediate after one hydride.",
+            text: "Swap the Grignard for a hydride and the same hold gives an aldehyde.",
+            draw: "hydride",
             source: "u8-wei-aldehyde",
             quote: "Weinreb amide plus hydride gives an aldehyde.",
           },
@@ -793,12 +808,6 @@ const STAGES: readonly GuideStage[] = [
             source: "u8-gil-meet",
             quote: "Gilman reagents turn acyl chlorides into ketones.",
           },
-          {
-            text: "A Grignard adds again to the ketone it makes, which is why chemists use a cuprate to stop at the ketone.",
-            mark: "a cuprate to stop at the ketone",
-            source: "u8-gil-vs",
-            quote: "That gives the tertiary alcohol, which is why chemists use a cuprate to stop at the ketone.",
-          },
         ],
         example: { source: "u8-gil-vs", quote: "The ketone forms while Grignard is still in the flask, and a second methyl adds to it." },
       },
@@ -818,6 +827,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "SOCl₂ is the one way up the ladder. From the acyl chloride every other step runs downhill.",
+            draw: "climb",
             source: "u8-syn-meet",
             quote: "SOCl₂ is the reagent that climbs from the acid to the acyl chloride.",
           },
@@ -839,7 +849,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Using LiAlH₄ to stop at an aldehyde.",
-        fix: "One cold DIBAL-H stops there. LiAlH₄ goes two steps because it reduces the aldehyde as soon as it forms.",
+        fix: "Use one equivalent of cold DIBAL-H. LiAlH₄ carries on to the alcohol.",
         source: "u8-dib-ladder",
         quote: "DIBAL-H stops one step down, while LiAlH₄ goes two, because LiAlH₄ reduces the aldehyde as soon as it forms.",
       },
@@ -851,7 +861,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Adding a Grignard to a free carboxylic acid.",
-        fix: "The O-H destroys it first, since a Grignard is a strong base.",
+        fix: "It takes the acid's proton and is used up. No C=O gets attacked.",
         source: "u8-org-acid",
         quote: "A Grignard reagent never survives an O-H.",
       },

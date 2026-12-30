@@ -48,16 +48,16 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-basicity:idea:u10-bas-two",
     "lesson": "u10-basicity",
     "kind": "idea",
-    "front": "With two N in one molecule, the one whose lone pair is not delocalised takes the proton first, because ____",
+    "front": "With two N in one molecule, the one whose lone pair is not delocalized takes the proton first, because ____",
     "back": "that pair is free to bond to H⁺.",
-    "why": "Look for the N whose lone pair is not delocalised. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first."
+    "why": "Look for the N whose lone pair is not delocalized. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first."
   },
   {
     "id": "sec:u10-basicity:slip:u10-bas-weakest",
     "lesson": "u10-basicity",
     "kind": "slip",
     "front": "Spot the slip: Treating aniline as as basic as cyclohexanamine.",
-    "back": "The ring spreads aniline's lone pair out, so it is the weaker base.",
+    "back": "Aniline's lone pair is partly in the ring. Cyclohexanamine's stays on N, ready to take H⁺.",
     "why": "Aniline is the weak base of the three."
   },
   {
@@ -84,14 +84,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Over alkylation happens because every amine product is another nucleophile."
   },
   {
-    "id": "sec:u10-direct-alk:idea:u10-da-meet",
-    "lesson": "u10-direct-alk",
-    "kind": "idea",
-    "front": "With excess R-X, direct alkylation of NH₃ runs to the quaternary salt, because ____",
-    "back": "each amine it makes is still a nucleophile.",
-    "why": "Every amine the reaction makes is still a nucleophile. With excess R-X, direct alkylation of NH₃ keeps going all the way to the quaternary salt."
-  },
-  {
     "id": "sec:u10-direct-alk:idea:u10-da-once",
     "lesson": "u10-direct-alk",
     "kind": "idea",
@@ -104,7 +96,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-direct-alk",
     "kind": "slip",
     "front": "Spot the slip: Making a primary amine by alkylating NH₃ directly.",
-    "back": "Every product is another nucleophile, so it over alkylates. Use Gabriel or azide.",
+    "back": "It keeps reacting past the primary amine. Use Gabriel or azide.",
     "why": "Over alkylation happens because every amine product is another nucleophile."
   },
   {
@@ -166,7 +158,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-hofmann-e",
     "kind": "slip",
     "front": "Spot the slip: Picking the Zaitsev alkene in a Hofmann elimination.",
-    "back": "The less substituted alkene wins, because hydroxide reaches the less hindered H first.",
+    "back": "Pick the C=C with fewer carbons on it. That is the Hofmann product.",
     "why": "Hofmann elimination prefers the less substituted alkene."
   },
   {
@@ -197,14 +189,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-cope",
     "kind": "reaction",
     "front": "The N-oxide, with heat: what forms?",
-    "back": "Cyclohexene",
+    "back": "Cyclohexene + N,N-Dimethylhydroxylamine",
     "why": "As the C-N bond breaks, the O⁻ takes a β-H. Heating the N-oxide gives an alkene and a hydroxylamine.",
     "fig": 1,
     "reactants": [
       "C[N+](C)([O-])C1CCCCC1"
     ],
     "products": [
-      "C1=CCCCC1"
+      "C1=CCCCC1",
+      "CN(C)O"
     ]
   },
   {
@@ -391,7 +384,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-gabriel",
     "kind": "slip",
     "front": "Spot the slip: Adding a carbon in the Gabriel or azide route.",
-    "back": "Both keep the carbon count, because each adds only N. The nitrile route is the one that adds a carbon.",
+    "back": "The bromide and the amine have the same carbons. Only cyanide brings an extra one.",
     "why": "Gabriel swaps Br for NH₂ and adds no carbon, which means the bromide has the same skeleton as the amine."
   },
   {
@@ -492,7 +485,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-hofmann-r",
     "kind": "slip",
     "front": "Spot the slip: Keeping the C=O carbon in a Hofmann rearrangement.",
-    "back": "It is lost, which leaves the amine one carbon shorter.",
+    "back": "Leave it out. It goes off as CO₂.",
     "why": "A Hofmann rearrangement loses the C=O carbon, so the amine has one carbon fewer than the amide."
   },
   {
@@ -702,7 +695,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-diazonium",
     "kind": "slip",
     "front": "Spot the slip: Making a diazonium salt from a secondary aryl amine.",
-    "back": "Only a primary aryl amine works, because reaching N≡N⁺ takes two N-H.",
+    "back": "Check for NH₂ first. One N-H is not enough to reach N≡N⁺.",
     "why": "Reaching N≡N⁺ takes two N-H, so the amine has to be primary. It also has to sit on an aromatic ring. An alkyl diazonium ion, like the one cyclohexanamine would give, loses N₂ almost at once, while the aryl salt lasts long enough to use."
   },
   {
@@ -835,14 +828,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-azo",
     "kind": "slip",
     "front": "Spot the slip: Coupling a diazonium salt onto plain benzene.",
-    "back": "The partner needs OH or NR₂ on the ring, because Ar-N₂⁺ is a weak electrophile.",
+    "back": "Benzene is too weak a partner. Use a phenol or an aryl amine.",
     "why": "Ar-N₂⁺ is a weak electrophile, and only a strongly activated ring will attack it. The partner needs OH or NR₂ on its ring."
   },
   {
     "id": "sec:u10-diazo-route:rx0",
     "lesson": "u10-diazo-route",
     "kind": "reaction",
-    "front": "4-Methylaniline, with 1. Ac₂O, 2. Br₂, 3. H₃O⁺, heat: what forms?",
+    "front": "4-Methylaniline, with 1. Ac₂O, 2. Br₂, 3. H₃O⁺, heat, 4. base: what forms?",
     "back": "2-Bromo-4-methylaniline",
     "why": "An ortho/para director cannot put a group meta to itself.",
     "fig": 0,
@@ -874,14 +867,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-diazo-route",
     "kind": "idea",
     "front": "The N has to steer the Br in before it leaves, so ____",
-    "back": "diazotise last.",
+    "back": "diazotize last.",
     "why": "The borrowed N has to steer the Br in before it leaves."
   },
   {
     "id": "sec:u10-diazo-route:slip:u10-dr-early",
     "lesson": "u10-diazo-route",
     "kind": "slip",
-    "front": "Spot the slip: Diazotising the borrowed NH₂ before the new group goes on.",
+    "front": "Spot the slip: Diazotizing the borrowed NH₂ before the new group goes on.",
     "back": "The N has to steer the group in first, then leave.",
     "why": "The borrowed N has to steer the Br in before it leaves."
   },
@@ -981,7 +974,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-retro",
     "kind": "slip",
     "front": "Spot the slip: Planning a Gabriel or azide route to a secondary amine.",
-    "back": "Both make primary amines only. Use reductive amination or amide reduction.",
+    "back": "Neither can put a second carbon on N. Use reductive amination or amide reduction.",
     "why": "Gabriel and azide make primary amines only."
   }
 ];

@@ -133,7 +133,7 @@ function TodayDrawing({ mech, reducedMotion, onFinished }: { readonly mech: Sand
   }, []);
   return createPortal(
     <div ref={ref} className="rxd-full bb-ground" role="dialog" aria-modal="true" aria-label="Reaction of the Day" tabIndex={-1}>
-      <Suspense fallback={<p className="rxd-wait">Getting the reaction ready</p>}>
+      <Suspense fallback={<p className="bb-loading rxd-wait">Getting the reaction ready</p>}>
         <MechanismDrawing mech={mech} assist="hint" showGoal={false} reducedMotion={reducedMotion} onExit={() => navigate(HOME)} onFinished={onFinished} />
       </Suspense>
     </div>,

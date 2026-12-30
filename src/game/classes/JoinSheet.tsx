@@ -202,6 +202,7 @@ function Confirm({ preview, code, email, busy, onJoin, onBack, onClose }: {
           <dd><b>{classmates.name}</b><span>{classmates.note}</span></dd>
         </div>
       </dl>
+      <p className="cls-line">Your teacher can also see which questions the class misses most. That list has no names.</p>
       <p className="cls-line">
         {email === null ? null : <>Joining as {email}. </>}
         <a className="cls-link" href={hrefForTab("me", "account")} onClick={() => keepCodeInHistory(code)}>Change your names</a>

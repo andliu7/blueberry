@@ -26,7 +26,7 @@ from rdkit import Chem
 
 import u2_pools as u2
 import u2_tools_pools as tools
-from guide_kit import canon, focus, header, mol, named, pool_smiles, run, arrow
+from guide_kit import RES, draw, forms, only, react, canon, focus, header, mol, named, pool_smiles, run, arrow, show_pairs
 
 POOL = pool_smiles("u2")
 
@@ -129,9 +129,9 @@ def build() -> dict:
     ex["u2-hetero"] = {
         "caption": "Pyridine's N is in a C=N bond, so its pair sits out in the plane. Pyrrole's N has no ring double bond, so its pair joins in. Both have 6 π electrons.",
         "panels": [
-            focus(named(species("pyridine"), "Pyridine", f"pair {where(pyridine)}", hi=RING_N)),
+            focus(show_pairs(named(species("pyridine"), "Pyridine", f"pair {where(pyridine)}", hi=RING_N), "[#7]")),
             BREAK,
-            focus(named(species("pyrrole"), "Pyrrole", f"pair {where(pyrrole)}", hi=RING_N)),
+            focus(show_pairs(named(species("pyrrole"), "Pyrrole", f"pair {where(pyrrole)}", hi=RING_N), "[#7]")),
         ],
     }
 
@@ -200,7 +200,7 @@ def build() -> dict:
     ex["u2-ewg-edg"] = {
         "caption": "A lone pair next to the ring donates into it by resonance. A group with a pi bond leading out of the ring withdraws by resonance. Donors speed an electrophile's attack and withdrawers slow it.",
         "panels": [
-            focus(named(anisole, "Anisole", "donor, ring richer", hi=("[OX2]",))),
+            focus(show_pairs(named(anisole, "Anisole", "donor, ring richer", hi=("[OX2]",)), "[OX2]")),
             BREAK,
             focus(mol(nitro, "Nitrobenzene: withdrawer, ring poorer")),
         ],
@@ -225,6 +225,50 @@ def build() -> dict:
         "caption": "When a ring has an acid and an alcohol, the acid sets the suffix and the OH becomes the prefix hydroxy. Number the ring so the lowest locants go to the rest.",
         "panels": [focus(named(hba, "4-hydroxybenzoic acid", "acid first", hi=("[CX3](=O)[OX2H1]",)))],
     }
+    return add_draws(ex)
+
+
+def annulene(key: str, smiles: str, label: str) -> dict:
+    """An annulene with its inside H drawn, in the shape the unit's own questions use (u2_pools.annulene_figure),
+    scaled so one bond is the guide's 24 units and cut to its ink."""
+    fig = u2.annulene_figure(key)
+    ring = [b for b in fig["bonds"] if "order" in b][0]
+    k = 24 / ((ring["x1"] - ring["x2"]) ** 2 + (ring["y1"] - ring["y2"]) ** 2) ** 0.5
+    pad = 8
+    xs = [b[e] * k for b in fig["bonds"] for e in ("x1", "x2")]
+    ys = [b[e] * k for b in fig["bonds"] for e in ("y1", "y2")]
+    x0, y0 = min(xs) - pad, min(ys) - pad
+    bonds = [{**b, **{e: round(b[e] * k - x0, 1) for e in ("x1", "x2")}, **{e: round(b[e] * k - y0, 1) for e in ("y1", "y2")}} for b in fig["bonds"]]
+    labels = [{**lab, "x": round(lab["x"] * k - x0, 1), "y": round(lab["y"] * k - y0, 1), "size": 12} for lab in fig["labels"]]
+    return {"kind": "mol", "smiles": canon(smiles), "name": label, "figure": {"w": round(max(xs) + pad - x0, 1), "h": round(max(ys) + pad - y0, 1), "bonds": bonds, "labels": labels}}
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    draw(ex, "u2-induction", "three", focus(named("ClC(Cl)(Cl)C(=O)O", "Trichloroacetic acid", hi=("[Cl]",))))
+    draw(ex, "u2-charged", "tropylium", focus(mol("C1=CC=C[CH+]C=C1", "Tropylium: 6 π, aromatic")))
+    draw(ex, "u2-hetero", "furan", focus(show_pairs(named("c1ccoc1", "Furan", "one pair joins in, one points out"), "[#8]")))
+    phenoxide, seen = "[O-]c1ccccc1", []
+
+    def spot(m: Chem.Mol, atom: Chem.Atom) -> str:
+        if atom.GetSymbol() == "O":
+            return "− on O"
+        o = next(a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "O")
+        if len(Chem.GetShortestPath(m, o, atom.GetIdx())) == 5:
+            return "− on para"
+        seen.append(atom.GetIdx())
+        return "− on ortho" if len(seen) == 1 else "− on the other ortho"
+
+    draw(ex, "u2-phenol", "forms", *forms(phenoxide, spot))
+    draw(ex, "u2-nomen", "branches", mol("[CH3]c1ccccc1".replace("[CH3]", "Br"), "Phenyl bromide: Br on the ring", hi=("Br",)), BREAK, mol("BrCc1ccccc1", "Benzyl bromide: one CH₂ between", hi=("[CH2]",)))
+    draw(ex, "u2-nomen", "names", named("Oc1ccccc1", "Phenol"), BREAK, named("Nc1ccccc1", "Aniline"), BREAK, named("COc1ccccc1", "Anisole"))
+    draw(ex, "u2-resonance", "tub", mol("C1=CC=CC=CC=C1", "Cyclooctatetraene: bonds alternate"))
+    draw(ex, "u2-huckel", "anti", focus(named("C1=CC=C1", "Cyclobutadiene", "4 π, flat, antiaromatic")))
+    draw(ex, "u2-annulene", "eighteen", annulene("ann18", "C1=CC=CC=CC=CC=CC=CC=CC=CC=C1", "[18]Annulene: 18 π"))
+    draw(ex, "u2-annulene", "ten", annulene("ann10", "C1=CC=CC=CC=CC=C1", "[10]Annulene: inner H clash"))
+    draw(ex, "u2-hetero", "imidazole", show_pairs(named("c1c[nH]cn1", "1H-Imidazole", label="Imidazole: one N of each kind"), "[#7]"))
+    draw(ex, "u2-phenol", "donor", named("COc1ccc(O)cc1", "4-Methoxyphenol", "donor, weaker acid than phenol", hi=("[CH3]O",)))
+    draw(ex, "u2-nomen", "rate", named("Cc1ccccc1", "Toluene", "fastest", hi=("[CH3]",)), BREAK, named("c1ccccc1", "Benzene"), BREAK, named("O=[N+]([O-])c1ccccc1", "Nitrobenzene", "slowest", hi=("[N+](=O)[O-]",)))
     return ex
 
 

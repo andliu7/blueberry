@@ -61,10 +61,11 @@ import { AtomSphere, BondCapsule, ChargeBadge, DepthDefs, SHADOW_FILTER_ID } fro
 import { createHitTester, atomCentre, atomRadius, bondIdFor, bondMidpoint, bowAwayFrom, mix as mixPx, pointerInputFrom, PX, rimPoint, sceneCentroid, toPx, type DrawTarget } from "../hitLayout";
 import { TaperedArrow } from "./arrow/TaperedArrowSvg";
 import { pairText } from "./pairText";
+import { CANVAS_LABEL, KeyboardStops } from "./KeyboardStops";
 import "./push.css";
 import { createDragSmoother, type DragSmoother, type SmoothedArrow } from "./drag/smoothing";
 import { replayArrows, type RecordedStep } from "./screenModel";
-import { COMMITTED_MIN_CHORD_PX, committedArrowGeometry, targetAnchorPx, writtenHOnLeft, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
+import { COMMITTED_MIN_CHORD_PX, committedArrowGeometry, labelled, methylOnMetal, targetAnchorPx, writtenHOnLeft, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
 import { mechanismColorVars } from "../../../render/mechanismColors";
 import type { PolarBond, StepStereo, StereoBondMark } from "./question";
 import { fillViewBox, medianBondUnits, type StageSize, type ViewRect } from "./stageArrange";
@@ -135,6 +136,8 @@ export interface TrainerCanvasProps {
   readonly stage?: StageSize | null;
   /** Wedges and hashes to draw at the step's start and end (skeletal only). */
   readonly stereo?: StepStereo;
+  /** What a screen reader says for a drawing that is only looked at. */
+  readonly label?: string;
 }
 
 /** A verdict on the molecule: `good` is the win's green, `near` the miss sheet's amber (never red). */
@@ -146,6 +149,9 @@ export interface CanvasMarks {
 }
 
 const TONE_COLOUR: Record<CanvasMarks["tone"], string> = { good: "var(--good)", near: "var(--not-requested)" };
+
+/** One empty list, so the keyboard layer is not rebuilt on every pointer move. */
+const NO_POLAR: readonly PolarBond[] = [];
 
 /** How long a fresh record takes to draw itself in. Under the 250 ms a commit may take to feel instant. */
 const COMMIT_MS = 220;
@@ -164,6 +170,8 @@ const PAD = 44;
  * line cap and the wide end of a wedge, which is all that is drawn past its point.
  */
 const BARE_PAD = 16;
+/** And of an atom with a partial charge written beside it. */
+const DELTA_PAD = 60;
 
 /** Expose drop sites for the capture script, same family as __blueberryTargets. */
 const EXPOSE_TARGETS = new URLSearchParams(window.location.search).get("targets") === "1";
@@ -194,10 +202,11 @@ export function TrainerCanvas({
   reducedMotion,
   skeletal = false,
   fair = false,
-  polar = [],
+  polar = NO_POLAR,
   coach = null,
   stage = null,
   stereo,
+  label = "The drawing",
 }: TrainerCanvasProps) {
   const curvedDrag = dragStyle === "curved";
   const svgRef = useRef<SVGSVGElement>(null);
@@ -323,6 +332,7 @@ export function TrainerCanvas({
         })
         .filter((n) => n > 0),
     );
+    const marked = new Set(polar.flatMap((mark) => [mark.pos, mark.neg]));
     const boxOf = (side: "from" | "to"): ViewRect => {
       let minX = Infinity;
       let minY = Infinity;
@@ -335,8 +345,10 @@ export function TrainerCanvas({
         // width as padding beside the ethyl end of 2-bromobutane.
         const bare =
           atom.element === "C" &&
+          !(skeletal && methylOnMetal(scene, atom.id, side)) &&
           (side === "from" ? atom.fromLonePairs === 0 && atom.fromCharge === 0 : atom.toLonePairs === 0 && atom.toCharge === 0);
-        const pad = bare ? BARE_PAD : PAD;
+        // A partial charge is written past the atom, so the frame leaves room for it (29 Dec critic: one touched the edge).
+        const pad = side === "from" && marked.has(atom.id) ? DELTA_PAD : bare ? BARE_PAD : PAD;
         minX = Math.min(minX, q.x - pad);
         maxX = Math.max(maxX, q.x + pad);
         minY = Math.min(minY, q.y - pad);
@@ -345,7 +357,7 @@ export function TrainerCanvas({
       return fillViewBox({ x: minX, y: minY, w: maxX - minX, h: maxY - minY }, 0, stage, bondUnits);
     };
     return { from: boxOf("from"), to: boxOf("to") };
-  }, [scene, stage, atomById]);
+  }, [scene, stage, atomById, polar, skeletal]);
 
   const staticViewBox = useMemo(() => {
     let minX = Infinity;
@@ -395,7 +407,7 @@ export function TrainerCanvas({
   const grabbedRef = useRef(new Map<string, number>());
   const lastArmedRef = useRef<typeof armedTarget>(undefined);
   if (armedTarget !== undefined) lastArmedRef.current = armedTarget;
-  const geometryOf = (arrow: ElectronFlowArrow) => committedArrowGeometry(step, scene, annotations, arrow, centroid, grabbedRef.current.get(arrow.id));
+  const geometryOf = (arrow: ElectronFlowArrow) => committedArrowGeometry(step, scene, annotations, arrow, centroid, grabbedRef.current.get(arrow.id), skeletal);
 
   // What the student is holding, for the skeletal drawing: which bond turns dashed, and where the line to the finger starts.
   const pull: Pull | null = (() => {
@@ -499,16 +511,23 @@ export function TrainerCanvas({
   const toneOf = (id: string): CanvasMarks["tone"] | undefined =>
     marks !== null && marks.arrowIds.includes(id) ? marks.tone : undefined;
 
+  /* ---------------- the keyboard and the screen reader ---------------- */
+
+  // What the canvas last did, for the live region below. The count makes a repeated line a new line, so it is read again.
+  const [said, setSaid] = useState({ line: "", n: 0 });
+  const say = useCallback((line: string) => setSaid((now) => ({ line, n: now.n + 1 })), []);
+
   /* ---------------- render ---------------- */
 
   return (
+    <>
     <svg
       ref={svgRef}
       data-pilot-canvas
       data-win-t={t.toFixed(2)}
       viewBox={viewBox}
-      role="application"
-      aria-label="Draw the electron pushes. Tap or drag a lone pair or a bond to pick the electrons up, then drop them where they go."
+      role={interactive ? "application" : "img"}
+      aria-label={interactive ? CANVAS_LABEL : label}
       className={`h-full w-full select-none${skeletal ? " push-skeletal" : ""}`}
       style={skeletal ? { ...SKELETAL_VARS, touchAction: "none" } : { touchAction: "none" }}
       onPointerDown={interactive ? onPointerDown : undefined}
@@ -520,7 +539,7 @@ export function TrainerCanvas({
         <DepthDefs />
       </defs>
 
-      {skeletal ? <SkeletalBody pull={pull} scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} annotations={annotations} toAnnotations={toAnnotations} /> : null}
+      {skeletal ? <SkeletalBody pull={pull} scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} annotations={annotations} toAnnotations={toAnnotations} coached={coach?.atoms} /> : null}
 
       {/* Bonds, with the win's bond change on t. */}
       {skeletal ? null : (
@@ -779,7 +798,7 @@ export function TrainerCanvas({
                 key={`coach-${id}`}
                 cx={at.x}
                 cy={at.y}
-                r={atomRadius(atom.element) + 9}
+                r={atomRadius(atom.element) + COACH_GAP}
                 fill="none"
                 stroke="var(--bb-primary-bright)"
                 strokeWidth={3}
@@ -869,7 +888,21 @@ export function TrainerCanvas({
 
       {/* The answer to a tap on an atom: how many lone pairs it has. */}
       {skeletal && interactive && asked !== null && draft.armed === null && t <= 0 ? <PairTag at={centreOf(asked)} text={pairText(atomById.get(asked)?.element ?? "", annotations.get(asked)?.lonePairs.length ?? 0)} viewBox={viewBox} /> : null}
+
+      {/* The keyboard's stops, last so their ring is never under an atom. */}
+      {interactive && t <= 0 ? (
+        <KeyboardStops step={step} scene={scene} targets={targets} draft={draft} refusals={refusals} polar={skeletal ? polar : undefined} stereo={skeletal ? stereo?.from : undefined} ringed={coach?.atoms.join(" ") ?? ""} dispatch={dispatch} say={say} />
+      ) : null}
     </svg>
+    {interactive ? (
+      <>
+        <p className="sr-only" aria-live="polite" data-canvas-said><span key={said.n}>{said.line}</span></p>
+        <p className="push-keytip" aria-hidden>
+          Arrow keys or letters move. Enter {draft.armed === null ? "picks up" : "drops"}.{draft.armed === null ? "" : " Esc lets go."}
+        </p>
+      </>
+    ) : null}
+    </>
   );
 }
 
@@ -999,11 +1032,15 @@ function Record({
   if (layer === "mark") {
     if (tone === undefined || t < 1) return null;
     const target = geometry.targetAtom;
+    // An arrow into a bond next door is about as long as this ring is wide, and the ring hid its head. The arrow's own
+    // colour says which one it is.
+    if (target === null && tone === "near") return null;
     const element = target === null ? null : (scene.atoms.find((atom) => atom.id === target)?.element ?? "C");
     const centre = target === null ? geometry.landing : atomCentre(scene, target);
     return (
       <circle
-        className={reducedMotion ? undefined : "push-mark-pop"}
+        // A right answer keeps its rings still: the large check mark is the one thing that moves.
+        className={reducedMotion || tone === "good" ? undefined : "push-mark-pop"}
         data-push-mark={tone}
         cx={centre.x}
         cy={centre.y}
@@ -1195,12 +1232,6 @@ const SKELETAL_VARS = mechanismColorVars() as CSSProperties;
 const SKELETAL_FONT = 26;
 const SUBSCRIPT = "₀₁₂₃₄₅₆₇₈₉";
 
-/** Where an element letter is written, as skeletal structures do: every atom but carbon, and a carbon that is charged, carries a lone pair, or stands alone. */
-function labelled(element: string, charge: number, lonePairs: number, degree: number): boolean {
-  if (element !== "C") return true;
-  return charge !== 0 || lonePairs > 0 || degree === 0;
-}
-
 /** The hydrogens written beside an atom's letter: "", "H", "H₂". */
 function hydrogenText(h: number): string {
   return h <= 0 ? "" : h === 1 ? "H" : `H${SUBSCRIPT[h] ?? h}`;
@@ -1222,19 +1253,43 @@ export function clearRadius(c: Point2, angle: number, base: number, rings: reado
   return base + 30;
 }
 
+/** How far outside an atom's own radius the hint's ring is drawn, px. */
+const COACH_GAP = 9;
+
+/**
+ * The spot `r` px from `c` that is furthest from every point in `others`, never within half a radian of an angle in
+ * `lines` (bonds, and the arrow still to come). Pure, so a test reads it.
+ */
+export function clearestSpot(c: Point2, r: number, lines: readonly number[], others: readonly Point2[]): Point2 {
+  let best = { x: c.x, y: c.y + r, room: -1 };
+  for (let i = 0; i < 48; i += 1) {
+    const angle = (i * Math.PI) / 24;
+    if (lines.some((a) => Math.abs(Math.atan2(Math.sin(angle - a), Math.cos(angle - a))) < 0.5)) continue;
+    const at = { x: c.x + r * Math.cos(-angle), y: c.y + r * Math.sin(-angle) };
+    // Past 60 px everything is clear enough; the first such angle is as good as any.
+    const room = Math.min(60, ...others.map((p) => Math.hypot(p.x - at.x, p.y - at.y)));
+    if (room > best.room + 0.5) best = { ...at, room };
+  }
+  return { x: best.x, y: best.y };
+}
+
 /**
  * The middle of the widest gap between the angles already taken round an atom (bonds, lone pairs, written
  * hydrogens, a charge), and how wide that gap is. Scene angles, y up. With nothing taken, `prefer` and a full turn.
  */
-export function freeAngle(taken: readonly number[], prefer: number): { readonly angle: number; readonly gap: number } {
+export function freeAngle(taken: readonly number[], prefer: number, away?: number): { readonly angle: number; readonly gap: number } {
   if (taken.length === 0) return { angle: prefer, gap: Math.PI * 2 };
   const TAU = Math.PI * 2;
   const sorted = taken.map((a) => ((a % TAU) + TAU) % TAU).sort((x, y) => x - y);
   let best = { angle: prefer, gap: -1 };
+  /** How far a gap's middle is from the direction to keep clear of, 0 to a half turn. */
+  const apart = (angle: number): number => (away === undefined ? 0 : Math.abs(Math.atan2(Math.sin(angle - away), Math.cos(angle - away))));
   for (let i = 0; i < sorted.length; i += 1) {
     const lo = sorted[i]!;
     const hi = i + 1 < sorted.length ? sorted[i + 1]! : sorted[0]! + TAU;
-    if (hi - lo > best.gap) best = { angle: (lo + hi) / 2, gap: hi - lo };
+    const here = { angle: (lo + hi) / 2, gap: hi - lo };
+    const even = Math.abs(here.gap - best.gap) < 0.2;
+    if (even ? apart(here.angle) > apart(best.angle) + 0.01 : here.gap > best.gap) best = here;
   }
   return best;
 }
@@ -1249,6 +1304,7 @@ function SkeletalBody({
   stereo,
   annotations,
   toAnnotations,
+  coached = [],
 }: {
   readonly pull: Pull | null;
   readonly scene: StepScene;
@@ -1259,14 +1315,17 @@ function SkeletalBody({
   readonly stereo?: StepStereo;
   readonly annotations: ReadonlyMap<AtomId, AtomAnnotations>;
   readonly toAnnotations: ReadonlyMap<AtomId, AtomAnnotations>;
+  /** The atoms the hint has ringed: a partial charge is written outside that ring, never under its line. */
+  readonly coached?: readonly AtomId[];
 }) {
   const side = t < 0.5 ? "from" : "to";
   const degree = (id: AtomId): number =>
     scene.bonds.filter((b) => (b.a === id || b.b === id) && (side === "from" ? b.phase !== "forming" : b.phase !== "breaking")).length;
   const shownLabel = (atom: SceneAtom): boolean =>
-    side === "from"
+    methylOnMetal(scene, atom.id, side) ||
+    (side === "from"
       ? labelled(atom.element, atom.fromCharge, atom.fromLonePairs, degree(atom.id))
-      : labelled(atom.element, atom.toCharge, atom.toLonePairs, degree(atom.id));
+      : labelled(atom.element, atom.toCharge, atom.toLonePairs, degree(atom.id)));
   // How far a bond stops short of a written letter, so the line never runs through it.
   const trim = (atom: SceneAtom | undefined) => (atom !== undefined && shownLabel(atom) ? SKELETAL_FONT * 0.55 : 0);
   const lines = (a: Point2, b: Point2, ta: number, tb: number, order: number, extra: number, key: string, held = false) => {
@@ -1294,9 +1353,67 @@ function SkeletalBody({
   };
   const deltaOpacity = Math.max(0, 1 - t * 4);
   const signs = new Map<AtomId, "+" | "-">();
+  /** The atom at the other end of each marked bond. */
+  const partners = new Map<AtomId, AtomId>();
   for (const mark of polar) {
+    partners.set(mark.pos, mark.neg);
+    partners.set(mark.neg, mark.pos);
     signs.set(mark.pos, "+");
     signs.set(mark.neg, "-");
+  }
+  /** The angles already drawn on round an atom: its bonds, its lone pairs and its written hydrogens. */
+  const anglesTaken = (atom: SceneAtom, which: "from" | "to"): number[] => {
+    const c = posOf(atom);
+    const out: number[] = [];
+    for (const bond of scene.bonds) {
+      if (which === "from" ? bond.phase === "forming" : bond.phase === "breaking") continue;
+      const otherId = bond.a === atom.id ? bond.b : bond.b === atom.id ? bond.a : null;
+      const other = otherId === null ? undefined : atomById.get(otherId);
+      if (other === undefined) continue;
+      const q = posOf(other);
+      out.push(Math.atan2(-(q.y - c.y), q.x - c.x));
+    }
+    const bondOnly = [...out];
+    for (const slot of (which === "from" ? annotations : toAnnotations).get(atom.id)?.lonePairs ?? []) out.push(slot.angleSceneRad);
+    const hs = which === "from" ? atom.fromImplicitH : atom.toImplicitH;
+    if (hs > 0 && shownLabel(atom)) out.push(writtenHOnLeft(bondOnly, hs) ? Math.PI : 0);
+    return out;
+  };
+  /** Where an atom's lone pairs are drawn, px. */
+  const pairPoints = (id: AtomId, which: "from" | "to"): Point2[] => ((which === "from" ? annotations : toAnnotations).get(id)?.lonePairs ?? []).map((slot) => slot.posPx);
+  /**
+   * Where each partial charge is written. An atom the hint has ringed is placed last and outside its ring, at the
+   * angle furthest from every other atom, lone pair and mark (29 Dec critic: it sat under the ring's line).
+   */
+  const deltaSpots = new Map<AtomId, Point2>();
+  const isCoached = (atom: SceneAtom): boolean => coached.includes(atom.id);
+  const signed = scene.atoms.filter((atom) => signs.has(atom.id));
+  for (const atom of [...signed.filter((a) => !isCoached(a)), ...signed.filter(isCoached)]) {
+    const c = posOf(atom);
+    const takenFrom = anglesTaken(atom, "from");
+    // The side a new bond comes in from is taken too: the student's arrow lands there, and it used to be drawn
+    // straight over the partial charge (owner, 25 Dec).
+    const incoming = scene.bonds
+      .filter((b) => b.phase === "forming" && (b.a === atom.id || b.b === atom.id))
+      .flatMap((b) => {
+        const other = atomById.get(b.a === atom.id ? b.b : b.a);
+        if (other === undefined) return [];
+        const q = posOf(other);
+        return [Math.atan2(-(q.y - c.y), q.x - c.x)];
+      });
+    const deltaTaken = [...takenFrom, ...incoming, ...(atom.fromCharge === 0 ? [] : [freeAngle(takenFrom, atom.from.badgeAngle).angle])];
+    // Of equal gaps, the one across from its partner, so the mark is never crowded onto the bond it describes.
+    const mate = atomById.get(partners.get(atom.id) ?? "");
+    const matePos = mate === undefined ? null : posOf(mate);
+    const delta = freeAngle(deltaTaken, atom.from.badgeAngle + Math.PI * 0.45, matePos === null ? undefined : Math.atan2(-(matePos.y - c.y), matePos.x - c.x));
+    // A two-letter symbol (Br, Cl) is wider, so its mark stands further out.
+    const deltaR = clearRadius(c, delta.angle, (shownLabel(atom) ? (atom.element.length > 1 ? 34 : 24) : 20) + (delta.gap < 1.3 ? 16 : 0), pairPoints(atom.id, "from"), PAIR_RING_R + 10);
+    if (!isCoached(atom)) {
+      deltaSpots.set(atom.id, { x: c.x + deltaR * Math.cos(-delta.angle), y: c.y + deltaR * Math.sin(-delta.angle) });
+      continue;
+    }
+    const others = [...scene.atoms.filter((a) => a.id !== atom.id).flatMap((a) => [posOf(a), ...pairPoints(a.id, "from")]), ...deltaSpots.values()];
+    deltaSpots.set(atom.id, clearestSpot(c, atomRadius(atom.element) + COACH_GAP + 17, [...takenFrom.slice(0, degree(atom.id)), ...incoming], others));
   }
   return (
     <g className="push-skel" style={{ pointerEvents: "none" }}>
@@ -1372,25 +1489,10 @@ function SkeletalBody({
         // What is already drawn round this atom, as scene angles (y up): its bonds, its lone pairs, its written
         // hydrogens. The charge sign takes the widest gap left, then the partial charge takes the next, so neither
         // sits on a lone pair (22 Dec critic: delta minus on Br's pairs, ethoxide's minus on a pair ring).
-        const takenOn = (which: "from" | "to"): number[] => {
-          const out: number[] = [];
-          for (const bond of scene.bonds) {
-            if (which === "from" ? bond.phase === "forming" : bond.phase === "breaking") continue;
-            const otherId = bond.a === atom.id ? bond.b : bond.b === atom.id ? bond.a : null;
-            const other = otherId === null ? undefined : atomById.get(otherId);
-            if (other === undefined) continue;
-            const q = posOf(other);
-            out.push(Math.atan2(-(q.y - c.y), q.x - c.x));
-          }
-          const bondOnly = [...out];
-          for (const slot of (which === "from" ? annotations : toAnnotations).get(atom.id)?.lonePairs ?? []) out.push(slot.angleSceneRad);
-          const hs = which === "from" ? atom.fromImplicitH : atom.toImplicitH;
-          if (hs > 0 && shownLabel(atom)) out.push(writtenHOnLeft(bondOnly, hs) ? Math.PI : 0);
-          return out;
-        };
+        const takenOn = (which: "from" | "to"): number[] => anglesTaken(atom, which);
         const takenFrom = takenOn("from");
         // Where this atom's pair rings are drawn, px: a sign is set out along its angle until it clears them all.
-        const ringsOn = (which: "from" | "to"): Point2[] => ((which === "from" ? annotations : toAnnotations).get(atom.id)?.lonePairs ?? []).map((slot) => slot.posPx);
+        const ringsOn = (which: "from" | "to"): Point2[] => pairPoints(atom.id, which);
         const chargeFrom = freeAngle(takenFrom, atom.from.badgeAngle);
         const chargeTo = freeAngle(takenOn("to"), atom.to.badgeAngle);
         const charge = (value: number, spot: { readonly angle: number; readonly gap: number }, opacity: number, key: string) => {
@@ -1411,20 +1513,7 @@ function SkeletalBody({
         };
         const h = side === "from" ? atom.fromImplicitH : atom.toImplicitH;
         const sign = signs.get(atom.id);
-        // The side a new bond comes in from is taken too: the student's arrow lands there, and it used to be drawn
-        // straight over the partial charge (owner, 25 Dec).
-        const incoming = scene.bonds
-          .filter((b) => b.phase === "forming" && (b.a === atom.id || b.b === atom.id))
-          .flatMap((b) => {
-            const other = atomById.get(b.a === atom.id ? b.b : b.a);
-            if (other === undefined) return [];
-            const q = posOf(other);
-            return [Math.atan2(-(q.y - c.y), q.x - c.x)];
-          });
-        const deltaTaken = [...takenFrom, ...(sign === undefined ? [] : incoming), ...(atom.fromCharge === 0 ? [] : [chargeFrom.angle])];
-        const delta = freeAngle(deltaTaken, atom.from.badgeAngle + Math.PI * 0.45);
-        // A two-letter symbol (Br, Cl) is wider, so its mark stands further out.
-        const deltaR = clearRadius(c, delta.angle, (shownLabel(atom) ? (atom.element.length > 1 ? 34 : 24) : 20) + (delta.gap < 1.3 ? 16 : 0), ringsOn("from"), PAIR_RING_R + 10);
+        const deltaAt = deltaSpots.get(atom.id);
         // The element's own letter sits on the atom; its hydrogens are written beside it, on the side clear of its bonds.
         const hLeft = writtenHOnLeft(takenOn(side).slice(0, degree(atom.id)), h);
         const letterHalf = SKELETAL_FONT * 0.33 * (atom.element.length > 1 ? 1.7 : 1);
@@ -1442,12 +1531,12 @@ function SkeletalBody({
             ) : null}
             {charge(atom.fromCharge, chargeFrom, 1 - toward, "qf")}
             {charge(atom.toCharge, chargeTo, toward, "qt")}
-            {sign !== undefined && deltaOpacity > 0.01 ? (
+            {sign !== undefined && deltaAt !== undefined && deltaOpacity > 0.01 ? (
               <text
                 className="push-skel__delta"
                 data-sign={sign === "+" ? "pos" : "neg"}
-                x={c.x + deltaR * Math.cos(-delta.angle)}
-                y={c.y + deltaR * Math.sin(-delta.angle)}
+                x={deltaAt.x}
+                y={deltaAt.y}
                 dy="0.35em"
                 textAnchor="middle"
                 fontSize={17}

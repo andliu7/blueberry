@@ -70,25 +70,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-snar:idea:u4-snar-amine",
     "lesson": "u4-snar",
     "kind": "idea",
-    "front": "Amines do SNAr too, so ____, while the nitro group stays to stabilise the intermediate.",
+    "front": "Amines do SNAr too, so ____, while the nitro group stays to stabilize the intermediate.",
     "back": "N bonds where the halogen was",
-    "why": "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilise the intermediate."
+    "why": "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilize the intermediate."
   },
   {
     "id": "sec:u4-snar:slip:u4-snar-oh",
     "lesson": "u4-snar",
     "kind": "slip",
     "front": "Spot the slip: Moving the new group to a different carbon.",
-    "back": "SNAr keeps the pattern, because the new group takes the halogen's carbon.",
+    "back": "Put it exactly where the halogen was.",
     "why": "SNAr keeps the substitution pattern, because the new group takes the halogen's carbon."
   },
   {
     "id": "sec:u4-meisenheimer:idea:u4-meis-meet",
     "lesson": "u4-meisenheimer",
     "kind": "idea",
-    "front": "The Meisenheimer complex has the nucleophile and the leaving group ____, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge.",
+    "front": "The Meisenheimer complex has the nucleophile and the leaving group ____, because methoxide adds before chloride leaves. Until then the ring carries a delocalized minus charge.",
     "back": "on one sp³ carbon",
-    "why": "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge."
+    "why": "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalized minus charge."
   },
   {
     "id": "sec:u4-meisenheimer:idea:u4-meis-sites",
@@ -102,9 +102,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-meisenheimer:idea:u4-meis-oxygen",
     "lesson": "u4-meisenheimer",
     "kind": "idea",
-    "front": "The nitro group stabilises the complex by taking the charge ____, which holds a minus well. That form is the one to draw on an exam.",
+    "front": "The nitro group stabilizes the complex by taking the charge ____, which holds a minus well. That form is the one to draw on an exam.",
     "back": "onto oxygen",
-    "why": "The nitro group stabilises the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam."
+    "why": "The nitro group stabilizes the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam."
   },
   {
     "id": "sec:u4-activation:rx0",
@@ -166,14 +166,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Expecting a meta nitro group to activate the halogen.",
     "back": "Only ortho and para acceptors take the charge, so a meta nitro group gives no oxygen form.",
-    "why": "A meta acceptor gives no oxygen form, so the anion is barely stabilised and the reaction does not go."
+    "why": "A meta acceptor gives no oxygen form, so the anion is barely stabilized and the reaction does not go."
   },
   {
     "id": "sec:u4-activation:slip:u4-snar-two-cl",
     "lesson": "u4-activation",
     "kind": "slip",
     "front": "Spot the slip: Replacing a halogen that has no acceptor ortho or para to it.",
-    "back": "Read each halogen's relation to the acceptor first, because only a halogen ortho or para to it gets swapped.",
+    "back": "Find the NO₂, then check its ortho and para carbons. A halogen anywhere else stays.",
     "why": "Read each halogen's relation to the acceptor. Only the Cl ortho or para to NO₂ gets swapped, because only its intermediate can push the charge onto the nitro oxygens."
   },
   {
@@ -215,14 +215,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
-    "id": "sec:u4-lg-order:idea:u4-lg-slowest",
-    "lesson": "u4-lg-order",
-    "kind": "idea",
-    "front": "The SNAr order runs F > Cl > Br > I, ____, because addition is the slow step.",
-    "back": "the reverse of SN2",
-    "why": "The SNAr order runs F > Cl > Br > I, the reverse of SN2. Addition is the slow step, so the halogen that makes its carbon most electron poor reacts fastest."
-  },
-  {
     "id": "sec:u4-lg-order:idea:u4-lg-bromo-fluoro",
     "lesson": "u4-lg-order",
     "kind": "idea",
@@ -243,7 +235,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u4-lg-order",
     "kind": "slip",
     "front": "Spot the slip: Using the SN2 leaving group order, with iodide fastest.",
-    "back": "In SNAr fluoride is fastest, because addition is the slow step.",
+    "back": "Put fluoride first. It speeds the addition, and leaving comes later.",
     "why": "Leaving-group ability barely matters in SNAr because the slow step is addition, and F speeds that up."
   },
   {
@@ -289,7 +281,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-benzyne:idea:u4-bz-aryne",
     "lesson": "u4-benzyne",
     "kind": "idea",
-    "front": "The aryne's two carbons are the old C-Cl carbon and ____, because the base takes an H next to Cl and chloride leaves from its neighbour.",
+    "front": "The aryne's two carbons are the old C-Cl carbon and ____, because the base takes an H next to Cl and chloride leaves from its neighbor.",
     "back": "the ortho carbon that lost its H",
     "why": "The aryne's two carbons are the old C-Cl carbon and the ortho carbon that lost its H, because the base takes an H next to Cl and chloride leaves from its neighbour."
   },
@@ -314,15 +306,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u4-isotope",
     "kind": "reaction",
     "front": "¹⁴C at C-Cl, with NaNH₂, NH₃(l): what forms?",
-    "back": "¹⁴C on C-N + ¹⁴C beside it",
-    "why": "The aryne joins the labelled carbon to its neighbour. NH₂⁻ adds to either end, so the label lands on C-N or next to it.",
+    "back": "Aryne, ¹⁴C at one end",
+    "why": "Half the aniline has the label on C-N and half has it next door, which is what a symmetric intermediate would give.",
     "fig": 0,
     "reactants": [
       "Cl[14c]1ccccc1"
     ],
     "products": [
-      "N[14c]1ccccc1",
-      "Nc1cccc[14cH]1"
+      "c1cccc[14c]#1"
     ]
   },
   {
@@ -332,6 +323,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "Half the aniline has the label on C-N and half next to it, which is what ____ would give.",
     "back": "a symmetric intermediate",
     "why": "Half the aniline has the label on C-N and half has it next door, which is what a symmetric intermediate would give."
+  },
+  {
+    "id": "sec:u4-isotope:rx1",
+    "lesson": "u4-isotope",
+    "kind": "reaction",
+    "front": "Aryne, ¹⁴C at one end, with NH₂⁻, then H⁺: what forms?",
+    "back": "¹⁴C on C-N + ¹⁴C beside it",
+    "why": "Half the aniline has the label on C-N and half has it next door, which is what a symmetric intermediate would give.",
+    "fig": 1,
+    "reactants": [
+      "c1cccc[14c]#1"
+    ],
+    "products": [
+      "N[14c]1ccccc1",
+      "Nc1cccc[14cH]1"
+    ]
   },
   {
     "id": "sec:u4-isotope:idea:u4-iso-ratio",
@@ -346,7 +353,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u4-isotope",
     "kind": "idea",
     "front": "A one-step swap keeps every carbon in place, so it gives ____. Seeing two rules it out.",
-    "back": "one labelled product",
+    "back": "one labeled product",
     "why": "A one-step swap keeps every carbon in place, so it predicts one labelled product. Seeing two rules it out."
   },
   {
@@ -401,7 +408,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u4-bz-regio",
     "kind": "slip",
     "front": "Spot the slip: Forgetting the second aryne when both ortho carbons carry an H.",
-    "back": "Each ortho C-H gives its own aryne, so draw both, then add to both ends of each.",
+    "back": "Draw one aryne for each ortho H, then add to both ends of each.",
     "why": "Each of the two ortho C-H gives its own aryne with two ends."
   },
   {
@@ -447,8 +454,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-dow:idea:u4-dow-pbt",
     "lesson": "u4-dow",
     "kind": "idea",
-    "front": "With no acceptor, hot hydroxide goes through benzyne, so ____",
-    "back": "two isomers form.",
+    "front": "Benzyne has two ends, so ____",
+    "back": "a ring that already carries a group gives two isomers.",
     "why": "Hot hydroxide on an unactivated aryl halide goes through benzyne, so two isomers form."
   },
   {
@@ -549,7 +556,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u4-predict",
     "kind": "slip",
     "front": "Spot the slip: Treating Br₂/FeBr₃ like a nucleophile and swapping the halogen.",
-    "back": "An electrophile replaces a ring H. Only a nucleophile swaps an activated halogen.",
+    "back": "Br₂/FeBr₃ swaps a ring H and leaves the halogen alone.",
     "why": "SNAr only happens with a nucleophile."
   },
   {
@@ -635,7 +642,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u4-mechanism",
     "kind": "slip",
     "front": "Spot the slip: Thinking the C-F bond breaking sets the rate.",
-    "back": "Addition is the slow step, which is why F beats I.",
+    "back": "The bond breaks after the slow step, so its strength does not hold the reaction back.",
     "why": "The slow step sets the rate. In SNAr that is the addition"
   }
 ];

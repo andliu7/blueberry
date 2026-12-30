@@ -187,8 +187,9 @@ function TimerScreen() {
   // Bloom notices a return and is glad, never cross; FocusProvider clears it after a few seconds.
   const mood: BerryMood = session.returned !== null ? "happy" : PHASE_MOOD[t.phase];
 
-  // The stopwatch has nothing to run out of, so its arc stays whole and the minute ring carries the motion.
-  const progress = ended || fresh || open ? 1 : ringProgress(t.remainingMs, t.totalMs);
+  // A stopwatch has no end to fill toward, so it draws no ring at all, only Bloom and the time (owner, 29 Dec 2026).
+  const stopwatch = open || (ended && session.last !== null && isOpenEnded(session.last.plannedMs));
+  const progress = ended || fresh ? 1 : ringProgress(t.remainingMs, t.totalMs);
   // A 25 minute arc moves 4 percent a minute, too slow to see, so a thin inner ring
   // drains once a minute while the clock runs (Forest's "time is passing" cue).
   const running = t.phase === "focus" || t.phase === "break";
@@ -323,7 +324,7 @@ function TimerScreen() {
       <div className="focus-hero">
         <div ref={ringRef} className="focus-ring" data-reduced={reduced ? "on" : "off"}>
           {/* A margin round the drawing, so the knob at the end of the arc is never cut off. */}
-          <svg viewBox="-5 -5 130 130" className="focus-ring__svg" aria-hidden>
+          {stopwatch ? null : <svg viewBox="-5 -5 130 130" className="focus-ring__svg" aria-hidden>
             <circle cx="60" cy="60" r="54" className="focus-ring__track" />
             <circle
               cx="60"
@@ -354,7 +355,7 @@ function TimerScreen() {
                 />
               </>
             ) : null}
-          </svg>
+          </svg>}
           <span className="focus-ring__bloom" aria-hidden data-mood={mood}>
             <Berry mood={mood} sizePx={bloomPx} reducedMotion={reduced} />
           </span>

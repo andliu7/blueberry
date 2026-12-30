@@ -19,6 +19,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { progress } from "../app/progress";
+import PartsLesson, { type PartsLessonProps } from "../beats/parts/PartsLesson";
 import { BeatRunner } from "../beats/BeatRunner";
 import { DailyGoalNote } from "../beats/parts/WrapScreen";
 import { asksForCarbons, carbonPick } from "../beats/mcq/carbonPick";
@@ -34,6 +35,12 @@ import { saveKey } from "../resume/lessonSave";
 
 // Every case mounts the whole lesson runner. In the full suite the first mount can pass 5s, so the file gets room.
 vi.setConfig({ testTimeout: 30000 });
+
+// The drawing board needs a real canvas. One key that answers right stands in for it.
+vi.mock("../beats/draw/DrawBeatView", () => ({
+  DrawBeatView: ({ beat, onResult, onContinue }: { beat: { id: string }; onResult: (r: unknown) => void; onContinue: () => void }) =>
+    createElement("button", { onClick: () => { onResult({ kind: "correct", beatId: beat.id, level: 1, cause: "matches_requested_route", elapsedMs: 1, at: "" }); onContinue(); } }, "Drawn right"),
+}));
 
 const NODE = "u1-allylic";
 const PARTS = partsFor(NODE)!;
@@ -102,8 +109,13 @@ async function press(label: string): Promise<boolean> {
   return true;
 }
 
-function mount(): void {
+function open(): void {
   act(() => root.render(createElement(BeatRunner, { node: NODE, onExit: () => {}, reducedMotion: true })));
+}
+
+/** The lesson with its Starter in, in the lesson's own order: what a student who switched the Starter on plays. */
+function mount(props: Partial<PartsLessonProps> = {}): void {
+  act(() => root.render(createElement(PartsLesson, { node: NODE, parts: PARTS, pace: 0, reducedMotion: true, onExit: () => {}, ...props })));
 }
 
 function bookmark(fields: Record<string, unknown>): void {
@@ -161,16 +173,61 @@ async function answer(right: boolean): Promise<boolean> {
 }
 
 describe("a lesson with parts opens on the intro first (owner, 4 Dec 2026)", () => {
-  it("shows today's list with no guess and no map, then START hands on to the parts", async () => {
+  it("shows today's list with no guess and no map, then CONTINUE goes to Learn with no Starter (owner, 28 Dec 2026)", async () => {
     window.sessionStorage.clear();
-    mount();
+    open();
     expect(host.querySelector(`[data-preview="${NODE}"]`)).not.toBeNull();
     expect(text()).toContain("Today you'll learn");
     for (const item of introFor(NODE)!.learn) expect(text()).toContain(item);
     for (const gone of ["Guess first", "Still agree", "The map of this lesson"]) expect(text(), gone).not.toContain(gone);
-    await press("Start lesson");
+    await press("Continue");
     await settle(() => text().includes("The takeaway"));
     expect(host.querySelector("[data-preview]")).toBeNull();
+    // A part nobody is playing is not listed, and the visit pays for the steps it plays.
+    expect([...host.querySelectorAll(".parts-bar__names li")].map(said)).toEqual(["Learn", "Practice", "Wrap"]);
+    expect(saved()?.starterSkipped).toBe(true);
+  });
+
+  it("goes back to where it stopped, with no first page, when there is a bookmark", async () => {
+    bookmark({ part: "learn", starterDone: true, flawlessLost: false, hintsUsed: 0 });
+    open();
+    expect(host.querySelector("[data-preview]")).toBeNull();
+    await settle(() => text().includes("Learn, card 1 of"));
+    expect(currentPart()).toBe("Learn");
+  });
+});
+
+describe("the warm-up is a warm-up (critic, 28 Dec 2026)", () => {
+  it("comes before Learn even where the lesson teaches first, counts for nothing, and leads to Learn", async () => {
+    // CHANGED 29 Dec 2026: this lesson's Concept page answers both its warm-up steps, so its key is not offered there.
+    // The rule under test is the same for any lesson, so the warm-up is started directly.
+    mount({ warm: true, skips: { learn: false, starter: true } });
+    await settle(() => text().includes("Warm-up, step 1"));
+    expect(PARTS.order).toBe("learn-first");
+    expect(text()).toContain(`Warm-up, step 1 of ${PARTS.starter.steps.length}`);
+    expect(text()).not.toContain(PARTS.takeaway.text);
+    // A wrong pick and a hint cost nothing: the visit is not paid for the warm-up, so it is not marked down either.
+    await answer(false);
+    await press("Hint");
+    expect(saved()).toMatchObject({ part: "starter", warm: true, starterSkipped: true, flawlessLost: false, hintsUsed: 0 });
+    // Left half way, it comes back to the warm-up, and Learn is still to come.
+    act(() => root.unmount());
+    root = createRoot(host);
+    open();
+    await settle(() => text().includes("Warm-up, step 1"));
+    for (let i = 0; i < 12 && currentPart() === "Warm-up"; i += 1) if (!(await press("Continue"))) await answer(true);
+    expect(currentPart()).toBe("Learn");
+  });
+});
+
+describe("a review that can turn the lesson gold", () => {
+  it("asks for every question it has, not only the number that clears it", async () => {
+    mount({ review: true, skips: { learn: true, starter: true } });
+    await settle(() => currentPart() === "Practice", 600);
+    for (let i = 0; i < 2; i += 1) await answer(true);
+    expect(clears()).toEqual([]);
+    for (let i = 0; i < 12 && clears().length === 0; i += 1) if (button("Drawn right") === undefined) await answer(true); else await press("Drawn right");
+    expect(clears()).toMatchObject([{ kind: "node_cleared", flawless: true }]);
   });
 });
 
@@ -179,7 +236,7 @@ describe("a lesson with parts opens on its named parts", () => {
     mount();
     await settle(() => text().includes("The takeaway"));
     expect(PARTS.order).toBe("learn-first");
-    expect([...host.querySelectorAll(".parts-bar__names li")].map(said)).toEqual(["Learn", "Starter", "Practice", "Wrap"]);
+    expect([...host.querySelectorAll(".parts-bar__names li")].map(said)).toEqual(["Learn", "Warm-up", "Practice", "Wrap"]);
     expect(currentPart()).toBe("Learn");
     expect(text()).toContain(PARTS.takeaway.text);
     for (const gone of ["Guess first", "Stop here", "Still agree", "The map of this lesson", "for Pro", "for Master", "for Prodigy"]) {
@@ -196,9 +253,9 @@ describe("a lesson with parts opens on its named parts", () => {
     expect(total).toBeLessThanOrEqual(6);
     for (let card = 1; card < total; card += 1) expect(await press("Next")).toBe(true);
     expect(text()).toContain(`card ${total} of ${total}`);
-    expect(await press("Starter")).toBe(true);
-    await settle(() => currentPart() === "Starter");
-    expect(text()).toContain(`Starter, step 1 of ${PARTS.starter.steps.length}`);
+    expect(await press("Warm-up")).toBe(true);
+    await settle(() => currentPart() === "Warm-up");
+    expect(text()).toContain(`Warm-up, step 1 of ${PARTS.starter.steps.length}`);
     expect(saved()?.part).toBe("starter");
   });
 });
@@ -222,8 +279,8 @@ describe("Learn's cards can be skipped by anyone, the first time included (owner
     mount();
     await settle(() => text().includes("Learn, card 1 of"));
     await press("Skip to the questions");
-    await settle(() => currentPart() === "Starter");
-    expect(text()).toContain("Starter, step 1");
+    await settle(() => currentPart() === "Warm-up");
+    expect(text()).toContain("Warm-up, step 1");
     expect(saved()).toMatchObject({ part: "starter", starterDone: false, flawlessLost: false, hintsUsed: 0 });
     expect(saved()?.starterSkipped).not.toBe(true);
     expect(progress.storedJournal().length).toBe(events);
@@ -272,7 +329,7 @@ describe("the Starter counts", () => {
   it("a wrong pick shows where to look, not the answer, and loses the flawless bonus", async () => {
     bookmark({ part: "starter", starterDone: false, flawlessLost: false, hintsUsed: 0 });
     mount();
-    await settle(() => text().includes("Starter, step 1"));
+    await settle(() => text().includes("Warm-up, step 1"));
     expect(button("Skip")).toBeUndefined();
     const right = beat!.options.find((o) => o.id === beat!.correctOptionId)!;
     const wrong = options().find((b) => !said(b).includes(right.text) && b.getAttribute("aria-label") !== right.text)!;
@@ -290,14 +347,14 @@ describe("the Starter counts", () => {
     expect(saved()?.starterDone).toBe(false);
     // Try again: the same question, still unanswered.
     await press("Try again");
-    expect(text()).toContain("Starter, step 1");
+    expect(text()).toContain("Warm-up, step 1");
     expect(clears()).toEqual([]);
   });
 
   it("a pressed hint is kept in the bookmark, and survives leaving and coming back", async () => {
     bookmark({ part: "starter", starterDone: false, flawlessLost: false, hintsUsed: 0 });
     mount();
-    await settle(() => text().includes("Starter, step 1"));
+    await settle(() => text().includes("Warm-up, step 1"));
     await press("Hint. Using one loses the flawless bonus");
     await settle(() => saved()?.hintsUsed === 1);
     expect(text()).toContain(PARTS.starter.steps[0]!.hints[0]);
@@ -306,7 +363,7 @@ describe("the Starter counts", () => {
     act(() => root.unmount());
     root = createRoot(host);
     mount();
-    await settle(() => text().includes("Starter, step 1"));
+    await settle(() => text().includes("Warm-up, step 1"));
     await press("Hint. Using one loses the flawless bonus");
     await settle(() => saved()?.hintsUsed === 2);
     expect(saved()).toMatchObject({ hintsUsed: 2, flawlessLost: true });
@@ -316,9 +373,9 @@ describe("the Starter counts", () => {
 describe("a bookmark is a claim and never banks", () => {
   const cases: readonly [string, Record<string, unknown>, string][] = [
     ["says Wrap with the Starter done", { part: "wrap", starterDone: true, flawlessLost: false, hintsUsed: 0 }, "Practice"],
-    ["says Wrap with the Starter not done", { part: "wrap", starterDone: false }, "Starter"],
+    ["says Wrap with the Starter not done", { part: "wrap", starterDone: false }, "Warm-up"],
     ["holds an unknown part", { part: "cleared", starterDone: true }, "Practice"],
-    ["holds a malformed part", { part: { name: "wrap" }, starterDone: "yes" }, "Starter"],
+    ["holds a malformed part", { part: { name: "wrap" }, starterDone: "yes" }, "Warm-up"],
     ["holds no part at all", { starterDone: true }, "Practice"],
   ];
   for (const [name, fields, opens] of cases) {

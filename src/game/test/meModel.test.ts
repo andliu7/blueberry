@@ -9,7 +9,6 @@ import { describe, expect, it } from "vitest";
 import { deriveEconomy, type EconomyEvent } from "@blueberry/economy";
 import {
   activeCount,
-  badgesFor,
   goalOptions,
   joinedLabel,
   lastSevenDaysXp,
@@ -18,8 +17,8 @@ import {
   shiftMonth,
   examDateFrom,
   goalDaysInMonth,
-  studyDays,
 } from "../tabs/me/meModel";
+import { studyDays } from "../tabs/me/badgeLadder";
 
 const TZ = "UTC";
 
@@ -106,29 +105,6 @@ describe("monthGrid", () => {
 
   it("counts active days inside the month only", () => {
     expect(activeCount("2026-10", ["2026-09-30", "2026-10-01", "2026-10-02"])).toBe(2);
-  });
-});
-
-describe("badgesFor", () => {
-  it("reads every level from the same economy, with previews excluded", () => {
-    const journal = [clear(EPOCH, "preview"), clear("2026-10-14T10:00:00.000Z", "a")];
-    const economy = deriveEconomy(realJournal(journal), "2026-10-16T15:00:00.000Z");
-    const badges = badgesFor(economy, journal);
-    const clears = badges.find((b) => b.id === "clears");
-    expect(clears?.level).toBe(1);
-    expect(clears?.target).toBe(5);
-    expect(badges.find((b) => b.id === "cards")?.level).toBe(0);
-    expect(badges.find((b) => b.id === "rank")?.title).toBe(economy.mastery.floorRank);
-  });
-
-  it("labels the streak badge as the best streak, so it never reads as today's", () => {
-    const journal = [clear("2026-10-14T10:00:00.000Z", "a")];
-    const economy = deriveEconomy(realJournal(journal), "2026-10-16T15:00:00.000Z");
-    const streak = badgesFor(economy, journal).find((b) => b.id === "streak");
-    expect(streak?.countLabel).toBe("Best");
-    expect(streak?.value).toBe(Math.min(economy.streak.best, streak?.target ?? 0));
-    expect(streak?.line).toContain(`Best streak ${economy.streak.best}`);
-    expect(badgesFor(economy, journal).filter((b) => b.id !== "streak").every((b) => b.countLabel === "")).toBe(true);
   });
 });
 

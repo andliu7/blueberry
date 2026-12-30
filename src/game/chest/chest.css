@@ -50,6 +50,22 @@
   margin: 0.25rem auto 0;
 }
 
+/* Each present with what earned it, when there are several. */
+.chest-offer__why {
+  display: grid;
+  gap: 0.375rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-scale-sm);
+  line-height: 1.4;
+  text-align: left;
+  color: var(--bb-muted-foreground);
+}
+.chest-offer__why strong { color: var(--bb-foreground); }
+.chest-inv__why { margin-top: 0.625rem; }
+
 /* ---------------------------------------------- the inventory, in Me -- */
 
 .chest-inv__row {

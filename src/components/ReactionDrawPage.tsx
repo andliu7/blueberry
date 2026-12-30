@@ -21,8 +21,16 @@ import { drawCardFor } from "@/game/cards/reactionCard";
 import { migrateLegacySavedCards } from "@/game/cards/migrateSavedCards";
 import { decks, PERSONAL_DECK_ID } from "@/game/cards/store";
 import { sameStructure } from "@/lib/checkAnswer";
+import { useReducedMotionPref } from "@/lib/motionPref";
 import { reactionHref } from "@/lib/reactionSearch";
-import { cn } from "@/lib/utils";
+import { AnswerTray } from "@/game/beats/AnswerTray";
+import { ChipPress } from "@/game/beats/ChipPress";
+import { BloomVerdictBerry } from "@/game/beats/BloomVerdictBerry";
+import { useBerryReactions } from "@/game/mascot/useBerryReactions";
+// The tray's colours are the game's.
+import "@/game/theme.css";
+// The two white cards that compare drawings are the lessons' own.
+import "@/game/beats/draw/draw.css";
 
 /**
  * Draw the product, then have it marked.
@@ -34,14 +42,31 @@ import { cn } from "@/lib/utils";
  * The marking is Ketcher's own Indigo, not a string comparison. `sameStructure`
  * pushes both the drawing and the expected answer through the same
  * canonicaliser, which is the only comparison that means anything here.
+ *
+ * The verdict is the lessons' answer tray: the large check on a right drawing,
+ * the red glow and Bloom's head-down shake on a wrong one. It sticks to the
+ * bottom of the screen, so it is in view without the page moving.
  */
 
 type Verdict =
   | { kind: "idle" }
   | { kind: "checking" }
-  | { kind: "right"; smiles: string }
-  | { kind: "wrong"; mine: string; theirs: string }
+  | { kind: "empty" }
+  | { kind: "right" }
+  /** Both structures as pictures; null when the editor could not draw one. */
+  | { kind: "wrong"; mine: string | null; theirs: string | null }
   | { kind: "error"; message: string };
+
+/** A structure as an SVG picture. The student's and the answer go through this one renderer, so they differ only where the structures do. */
+async function pictureOf(ketcher: Ketcher, smiles: string): Promise<string | null> {
+  try {
+    const blob = await ketcher.generateImage(smiles, { outputFormat: "svg", "bond-length": 32, "bond-length-unit": "px" });
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(await blob.text())}`;
+  } catch (error) {
+    console.warn("[draw page] could not picture the structure", error);
+    return null;
+  }
+}
 
 export default function ReactionDrawPage({ reactionId }: { reactionId: string }) {
   const reaction = REACTIONS.find((r) => r.id === reactionId);
@@ -49,6 +74,8 @@ export default function ReactionDrawPage({ reactionId }: { reactionId: string })
   const [verdict, setVerdict] = useState<Verdict>({ kind: "idle" });
   const [peeked, setPeeked] = useState(false);
   const [saved, setSaved] = useState(false);
+  const reducedMotion = useReducedMotionPref();
+  const bloom = useBerryReactions(reducedMotion, "idle");
 
   // Anything still under the dead savedCards.ts key walks into the game's
   // personal deck, once, whichever surface the student reaches first. See
@@ -81,11 +108,17 @@ export default function ReactionDrawPage({ reactionId }: { reactionId: string })
       setVerdict({ kind: "error", message: result.error });
       return;
     }
-    setVerdict(
-      result.ok
-        ? { kind: "right", smiles: result.mine }
-        : { kind: "wrong", mine: result.mine, theirs: result.theirs },
-    );
+    if (result.mine === "") {
+      // An empty board is not a wrong answer, and must not show the right one.
+      setVerdict({ kind: "empty" });
+      return;
+    }
+    // Pictured before the tray opens, so the tray does not change size once it is up.
+    const pictures = result.ok
+      ? { mine: null, theirs: null }
+      : { mine: await pictureOf(ketcher, result.mine), theirs: await pictureOf(ketcher, result.theirs) };
+    bloom.react(result.ok ? "correct" : "wrong");
+    setVerdict(result.ok ? { kind: "right" } : { kind: "wrong", ...pictures });
   };
 
   // The save lands in the game's own deck system as a reaction card: it is
@@ -192,7 +225,7 @@ export default function ReactionDrawPage({ reactionId }: { reactionId: string })
             </section>
           </aside>
 
-          <div className="min-w-0">
+          <div className="draw-page__work min-w-0">
             <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-950">
               {/* Height reserved so the page does not jump when the editor
                   finishes loading its engine. */}
@@ -204,7 +237,23 @@ export default function ReactionDrawPage({ reactionId }: { reactionId: string })
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            {/* Above the keys, where the press just was, so it is in view and covers nothing. */}
+            {(verdict.kind === "empty" || verdict.kind === "error") && (
+              <p
+                className="mt-4 flex items-start gap-2 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+                role="status"
+              >
+                <TriangleAlert className="mt-0.5 size-5 shrink-0" />
+                <span>
+                  {verdict.kind === "empty"
+                    ? "Draw something first. The board is empty."
+                    : `The editor could not read that drawing. ${verdict.message}`}
+                </span>
+              </p>
+            )}
+
+            {/* Hidden while the tray is up, which has its own keys. Hidden and not removed, so the page keeps its height. */}
+            <div className={`my-4 flex flex-wrap items-center gap-2${verdict.kind === "right" || verdict.kind === "wrong" ? " invisible" : ""}`}>
               <Button onClick={() => void check()} disabled={verdict.kind === "checking"}>
                 {verdict.kind === "checking" ? (
                   <Loader variant="dots" size="sm" text="Checking" />
@@ -246,65 +295,58 @@ export default function ReactionDrawPage({ reactionId }: { reactionId: string })
               </Button>
             </div>
 
-            <VerdictNote verdict={verdict} productLabel={reaction.product_label} />
+            {verdict.kind === "right" && (
+              <AnswerTray
+                tone="right"
+                title="Correct"
+                actionLabel="Done"
+                onAction={() => {
+                  window.location.hash = reactionHref(reaction.id, reaction.family);
+                }}
+                secondary={
+                  <ChipPress variant="quiet" onClick={save}>
+                    {saved ? "Saved" : "Save as card"}
+                  </ChipPress>
+                }
+                mascot={<BloomVerdictBerry bloom={bloom} reducedMotion={reducedMotion} />}
+              >
+                <p>That is {reaction.product_label}.</p>
+              </AnswerTray>
+            )}
+
+            {verdict.kind === "wrong" && (
+              <AnswerTray
+                tone="wrong"
+                title="Not this one yet"
+                actionLabel="Try again"
+                onAction={() => setVerdict({ kind: "idle" })}
+                mascot={<BloomVerdictBerry bloom={bloom} reducedMotion={reducedMotion} />}
+              >
+                {/* Both drawings, side by side. The difference is usually one atom, and it is easy to see in a picture. */}
+                <div className="draw-beat__compare">
+                  <figure className="draw-beat__card">
+                    {verdict.mine === null ? (
+                      <span className="draw-beat__card-empty">It is still on the board.</span>
+                    ) : (
+                      <img src={verdict.mine} alt="The structure you drew" className="draw-beat__mine" />
+                    )}
+                    <figcaption>You drew</figcaption>
+                  </figure>
+                  <figure className="draw-beat__card draw-beat__card--answer">
+                    <img
+                      src={verdict.theirs ?? import.meta.env.BASE_URL + reaction.art.product_light}
+                      alt={`Structure of ${reaction.product_label}`}
+                      className="draw-beat__mine"
+                    />
+                    <figcaption>{reaction.product_label}</figcaption>
+                  </figure>
+                </div>
+              </AnswerTray>
+            )}
           </div>
         </div>
       </div>
 
     </main>
-  );
-}
-
-function VerdictNote({ verdict, productLabel }: { verdict: Verdict; productLabel: string }) {
-  if (verdict.kind === "idle" || verdict.kind === "checking") return null;
-
-  const tone =
-    verdict.kind === "right"
-      ? "border-emerald-300 bg-emerald-50/80 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100"
-      : verdict.kind === "wrong"
-        ? "border-amber-300 bg-amber-50/80 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
-        : "border-destructive/40 bg-destructive/5 text-destructive";
-
-  return (
-    <div className={cn("mt-4 rounded-2xl border-2 p-4", tone)} role="status" aria-live="polite">
-      {verdict.kind === "right" && (
-        <p className="flex items-center gap-2 font-semibold">
-          <CircleCheck className="size-5 shrink-0" />
-          That is {productLabel}. Correct.
-        </p>
-      )}
-
-      {verdict.kind === "wrong" && (
-        <>
-          <p className="flex items-center gap-2 font-semibold">
-            <TriangleAlert className="size-5 shrink-0" />
-            Not this one yet.
-          </p>
-          {/* Both strings shown. Being told "wrong" without being able to see
-              what the checker read is the most frustrating way to fail, and the
-              difference is usually one atom the student can spot instantly. */}
-          <dl className="mt-3 grid gap-2 font-mono text-xs sm:grid-cols-2">
-            <div>
-              <dt className="font-sans font-semibold">You drew</dt>
-              <dd className="mt-0.5 break-all">{verdict.mine || "(nothing)"}</dd>
-            </div>
-            <div>
-              <dt className="font-sans font-semibold">Expected</dt>
-              <dd className="mt-0.5 break-all">{verdict.theirs}</dd>
-            </div>
-          </dl>
-          <p className="mt-2 text-sm">
-            Both are canonical, so a difference here is a different structure.
-          </p>
-        </>
-      )}
-
-      {verdict.kind === "error" && (
-        <p className="flex items-start gap-2">
-          <TriangleAlert className="mt-0.5 size-5 shrink-0" />
-          <span>The editor could not read that drawing. {verdict.message}</span>
-        </p>
-      )}
-    </div>
   );
 }

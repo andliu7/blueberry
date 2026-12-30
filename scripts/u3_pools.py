@@ -276,7 +276,7 @@ def relation(m: Chem.Mol, a: int, b: int) -> str:
     return {1: "ortho", 2: "meta", 3: "para"}[d]
 
 
-def favoured(klass: str, rel: str) -> bool:
+def favored(klass: str, rel: str) -> bool:
     return rel in ("ortho", "para") if DIRECTS[klass] == "op" else rel == "meta"
 
 
@@ -288,7 +288,7 @@ def major_sites(smi: str) -> list[int]:
         return sites
     best = min(TIER[k] for _, _, k in subs)
     leaders = [(r, k) for r, _, k in subs if TIER[k] == best]
-    picked = [s for s in sites if all(favoured(k, relation(m, r, s)) for r, k in leaders)]
+    picked = [s for s in sites if all(favored(k, relation(m, r, s)) for r, k in leaders)]
     for s in picked:
         flank = sum(1 for r, _, _ in subs if relation(m, r, s) == "ortho")
         if flank >= 2:
@@ -1388,13 +1388,13 @@ def node_arenium() -> None:
 
     hyb = mol(sig["base"]).GetAtomWithIdx(sig["attack"]).GetHybridization()
     derived = {Chem.HybridizationType.SP3: "sp3", Chem.HybridizationType.SP2: "sp2"}.get(hyb)
-    mcq(node, "u3-aren-sp3", "Work out the hybridisation of the ring carbon that took the Br.",
+    mcq(node, "u3-aren-sp3", "Work out the hybridization of the ring carbon that took the Br.",
         [("sp2", "sp2, still part of the ring's pi system", "It was sp2 before the attack. Its pi electrons went into the new C-Br bond, which leaves four sigma bonds on it."),
          ("sp3", "sp3, with an H and a Br on it", "Four sigma bonds (two ring carbons, H, Br) make it sp3, which is why the ring has stopped being aromatic for this step."),
          ("sp", "sp, like a carbon in a triple bond", "An sp carbon has two pi bonds. This carbon has none left after the attack.")],
         derived, "sp3",
         "The attacked carbon goes sp3. One sp3 carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic.",
-        prov("RDKit hybridisation of the attacked carbon in the sanitised sigma complex", sec), vis, concepts=concepts)
+        prov("RDKit hybridization of the attacked carbon in the sanitised sigma complex", sec), vis, concepts=concepts)
 
     k = Chem.Mol(mol(sig["base"]))
     Chem.Kekulize(k, clearAromaticFlags=True)
@@ -1416,10 +1416,10 @@ def node_arenium() -> None:
     derived = "sub" if is_aromatic(prod_sub) and not is_aromatic(prod_add) else None
     mcq(node, "u3-aren-rearom", "The sigma complex needs one more step to get its aromatic ring back.",
         [("sub", "Lose H+ from the sp3 carbon", "Losing that H+ puts its bond pair back into the ring. With six pi electrons on six sp2 carbons the ring is aromatic again, and the product is bromobenzene."),
-         ("add", "Add Br- to a + carbon", "That is what an alkene's cation does. Here it would leave two sp3 ring carbons in a nonaromatic diene, throwing away the ring's stabilisation."),
+         ("add", "Add Br- to a + carbon", "That is what an alkene's cation does. Here it would leave two sp3 ring carbons in a nonaromatic diene, throwing away the ring's stabilization."),
          ("lose-br", "Lose Br+ from the sp3 carbon", "That runs the first step backwards, giving benzene again. It can happen, but it gets you no product.")],
         derived, "sub",
-        "A base takes the H+ off the sp3 carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H+ wins because it gets the aromatic stabilisation back.",
+        "A base takes the H+ off the sp3 carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H+ wins because it gets the aromatic stabilization back.",
         prov("RDKit aromatic flags: bromobenzene aromatic, 5,6-dibromocyclohexa-1,3-diene not", sec), vis, concepts=concepts)
 
     vis2 = pair(named(prod_sub, "bromobenzene"), named(prod_add, "5,6-dibromocyclohexa-1,3-diene"))
@@ -1523,7 +1523,7 @@ def node_halo() -> None:
     mcq(node, "u3-halo-nitro", "Show where one Br goes when nitrobenzene reacts with Br₂ and FeBr₃.",
         [("ortho", "The ortho product", "Ortho attack puts one form's + right beside the N+ of the nitro group. Two positive centres side by side make the worst cation, so the ring avoids this route."),
          ("meta", "The meta product", "Meta attack is the only route whose + never sits beside the nitro group. That is why NO2 directs meta."),
-         ("para", "The para product", "Para attack, like ortho, puts a + on the carbon bonded to N+. That form is badly destabilised.")],
+         ("para", "The para product", "Para attack, like ortho, puts a + on the carbon bonded to N+. That form is badly destabilized.")],
         key_in(smis, major), "meta",
         "NO2 withdraws electrons and directs meta, because only meta attack keeps the + away from the carbon bonded to N+.",
         prov("Rule 1: NO2 is a withdrawer (N+). Rule 2 major site meta", sec), structure(nb, N("nitrobenzene"), "nitrobenzene + Br₂, FeBr₃"),
@@ -1896,7 +1896,7 @@ def node_directing() -> None:
          {"op-act": "The O bonded to the ring has lone pairs. Ortho or para attack lets oxygen share one with the + (an extra form with full octets), so the ring reacts faster and at o/p.",
           "op-deact": "Halogens are the o/p deactivators. Oxygen's lone pair donation into the ring outweighs its pull, so OH activates strongly.",
           "m-deact": "Meta directors have a + or a multiple bond to O or N on the first atom. OH has neither. Its O has lone pairs to give instead."},
-         "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex."),
+         "OH is an o/p director and a strong activator because oxygen's lone pair stabilizes the sigma complex."),
         ("u3-dir-acetanilide", "acetanilide", "Sort the circled NHCOCH₃ group into one of the three EAS classes.",
          {"op-act": "The N bonded to the ring still has a lone pair to share with the +, so it directs o/p and activates. The C=O next door shares that pair too, which makes it weaker than NH2.",
           "op-deact": "Only halogens sit in that box. This group activates because the N's lone pair still reaches the ring.",
@@ -1986,7 +1986,7 @@ def node_activation() -> None:
     mcq(node, "u3-dir-cl-why", "Chlorobenzene is slower than benzene yet still goes o/p, and one of these explains both.",
         [("lonepair", "Para attack gets an extra Cl+ form", "Para (and ortho) attack puts the + on the carbon holding Cl. A Cl lone pair can then make a C=Cl+ form with full octets, which meta attack never gets."),
          ("induction", "Cl pulls more weakly at o/p", "Its pull through the sigma bond makes every position slower. The lone pair form is what sets the position."),
-         ("steric", "Crowding blocks meta", "Meta is further from Cl than ortho is. Crowding would favour meta if anything.")],
+         ("steric", "Crowding blocks meta", "Meta is further from Cl than ortho is. Crowding would favor meta if anything.")],
         derived, "lonepair",
         "Induction makes chlorobenzene slower than benzene. Resonance from Cl's lone pair still makes o/p the least bad positions, because only those attacks put the + on the carbon holding Cl, where a lone pair can share it.",
         prov(f"sigma complex walk on chlorobenzene: para {p['total']} forms, meta {mt['total']}", sec),
@@ -2585,7 +2585,7 @@ STEP = {
     "nitrate": lambda s: eas_major(s, "NO2"),
     "brominate": lambda s: eas_major(s, "Br"),
     "reduce": lambda s: [reduce_nitro(s)],
-    "oxidise": lambda s: [benzylic_oxidation(s)],
+    "oxidize": lambda s: [benzylic_oxidation(s)],
     "acylate": lambda s: eas_major(s, "Ac"),
 }
 
@@ -2657,23 +2657,23 @@ def node_sequencing() -> None:
     tol = S("toluene")
     cases = [
         ("u3-seq-pnba", "4-nitrobenzoic acid", "O=C(O)c1ccc([N+](=O)[O-])cc1",
-         [("no", "Nitrate, then KMnO₄", ["nitrate", "oxidise"],
+         [("no", "Nitrate, then KMnO₄", ["nitrate", "oxidize"],
            "CH3 sends the nitro group para (and ortho), then KMnO4 turns CH3 into COOH."),
-          ("on", "KMnO₄, then nitrate", ["oxidise", "nitrate"],
-           "Oxidising first makes COOH, a meta director. Nitration would then go meta."),
+          ("on", "KMnO₄, then nitrate", ["oxidize", "nitrate"],
+           "Oxidizing first makes COOH, a meta director. Nitration would then go meta."),
           ("either", "Either order works", None,
            "CH3 directs o/p while COOH directs meta. Whichever is on the ring during nitration decides the pattern.")], 1,
          "Order the steps that turn toluene into 4-nitrobenzoic acid.",
          "Nitrate while the group on the ring points where you need it. CH3 sends NO2 para, so nitrate first, then let KMnO4 turn the CH3 into COOH."),
         ("u3-seq-mnba", "3-nitrobenzoic acid", "O=C(O)c1cccc([N+](=O)[O-])c1",
-         [("on", "KMnO₄, then nitrate", ["oxidise", "nitrate"],
+         [("on", "KMnO₄, then nitrate", ["oxidize", "nitrate"],
            "COOH goes on first and is a meta director, so nitration then goes meta to it."),
-          ("no", "Nitrate, then KMnO₄", ["nitrate", "oxidise"],
+          ("no", "Nitrate, then KMnO₄", ["nitrate", "oxidize"],
            "If CH3 is still there, it sends NO2 o/p. The acid would end up ortho or para to the nitro group."),
           ("either", "Either order works", None,
            "Oxidation flips the CH3 (o/p) into COOH (meta). The order decides the pattern.")], 2,
          "Toluene has to end up as 3-nitrobenzoic acid, using the same two steps.",
-         "This time you want meta, so oxidise first. KMnO4 turns CH3 into COOH, a meta director, and nitration then goes meta to it."),
+         "This time you want meta, so oxidize first. KMnO4 turns CH3 into COOH, a meta director, and nitration then goes meta to it."),
     ]
     # 30 Nov (UNIT-3-PLAN, the split): the two flip routes play in u3-seq-flip now.
     for id, tname, tsmi, opts, level, prompt, expl in cases:
@@ -2970,18 +2970,18 @@ def node_seq_flip() -> None:
                "ketone": named(opts["ketone"], "1-(3-bromophenyl)ethan-1-one")},
         level=1, concepts=concepts)
 
-    # Say-why mix-up 2 (plan): "oxidise CH3 first, because COOH is the group the target has".
+    # Say-why mix-up 2 (plan): "oxidize CH3 first, because COOH is the group the target has".
     tol = S("toluene")
     tname, tsmi = "4-bromobenzoic acid", "O=C(O)c1ccc(Br)cc1"
-    routes = {"bo": ["brominate", "oxidise"], "ob": ["oxidise", "brominate"]}
+    routes = {"bo": ["brominate", "oxidize"], "ob": ["oxidize", "brominate"]}
     good = [k for k, st in routes.items() if route_gives(tol, st, tsmi)]
     derived = good[0] if len(good) == 1 else None
     mcq(node, "u3-flip-slip-oxfirst", "Toluene has to become 4-bromobenzoic acid. Pick the order.",
         [("bo", "Brominate, then KMnO₄", "CH3 sends Br para while it is still CH3. Then KMnO4 turns it into the COOH the target needs."),
-         ("ob", "KMnO₄, then brominate", "The target does carry COOH, but COOH sends Br meta. Oxidise last, after CH3 has done the steering."),
+         ("ob", "KMnO₄, then brominate", "The target does carry COOH, but COOH sends Br meta. Oxidize last, after CH3 has done the steering."),
          ("either", "Either order works", "The group on the ring during bromination decides where Br goes. CH3 and COOH point to different carbons.")],
         derived, "bo",
-        "Direct while the group still points the right way. CH3 sends Br para, so brominate first, then oxidise CH3 to COOH. Oxidising first would send the Br meta.",
+        "Direct while the group still points the right way. CH3 sends Br para, so brominate first, then oxidize CH3 to COOH. Oxidizing first would send the Br meta.",
         prov("routes run through Rules 2 and 4 step by step", sec),
         structure(tsmi, tname, f"target: {tname}"), level=2, concepts=concepts)
 
@@ -2990,7 +2990,7 @@ def node_seq_flip() -> None:
     acid = benzylic_oxidation(tol)
     ans = only_one(eas_major(acid, "Br"), "u3-flip-draw-mcba")
     para_miss = canon("O=C(O)c1ccc(Br)cc1")
-    if not route_gives(tol, ["brominate", "oxidise"], para_miss):
+    if not route_gives(tol, ["brominate", "oxidize"], para_miss):
         fail("u3-flip-draw-mcba: the reverse order does not give the para acid the miss names")
     draw(node, "u3-flip-draw-mcba", "Toluene: (1) KMnO₄, heat, (2) Br₂, FeBr₃. Draw the product.",
          "Ask what the group is when the Br goes on.",
@@ -3249,17 +3249,17 @@ def node_benzylic_br() -> None:
     concepts = ("radical_stability",)
     cases = [
         ("u3-bbr-meet", "toluene", S("toluene"),
-         {"bn": ("(bromomethyl)benzene", "The benzylic C-H breaks, because the ring stabilises the radical it leaves. Br goes on the CH3 carbon."),
+         {"bn": ("(bromomethyl)benzene", "The benzylic C-H breaks, because the ring stabilizes the radical it leaves. Br goes on the CH3 carbon."),
           "ring": ("1-bromo-4-methylbenzene", "Ring bromination needs a Lewis acid to make an electrophile. NBS with light makes radicals, which take the benzylic H."),
           "none": ("toluene", "Toluene has three benzylic H, which is why the reaction runs.")}, "bn", 0,
          "Predict what NBS and light do to toluene.",
-         "NBS and light brominate the benzylic carbon, the sp3 carbon bonded to the ring, whose radical the ring stabilises. Toluene has only one such carbon, so Br goes on the CH3."),
+         "NBS and light brominate the benzylic carbon, the sp3 carbon bonded to the ring, whose radical the ring stabilizes. Toluene has only one such carbon, so Br goes on the CH3."),
         ("u3-bbr-ethyl", "ethylbenzene", S("ethylbenzene"),
-         {"alpha": ("(1-bromoethyl)benzene", "Only the CH2 next to the ring is benzylic. Br goes there because the ring stabilises its radical."),
+         {"alpha": ("(1-bromoethyl)benzene", "Only the CH2 next to the ring is benzylic. Br goes there because the ring stabilizes its radical."),
           "beta": ("(2-bromoethyl)benzene", "The CH3 carbon is one bond further out. Its radical gets no help from the ring."),
           "ring": ("1-bromo-4-ethylbenzene", "Radical conditions leave the ring C-H alone because the benzylic C-H is far weaker.")}, "alpha", 1,
          "With NBS and light, ethylbenzene takes one Br on a particular carbon.",
-         "Only the CH2 next to the ring is benzylic, so its radical is the one the ring stabilises. Br goes there, giving (1-bromoethyl)benzene."),
+         "Only the CH2 next to the ring is benzylic, so its radical is the one the ring stabilizes. Br goes there, giving (1-bromoethyl)benzene."),
         ("u3-bbr-cumene", "isopropylbenzene", S("cumene"),
          {"tert": ("(2-bromopropan-2-yl)benzene", "The one benzylic H sits on a carbon that becomes a tertiary benzylic radical, the best radical on offer."),
           "prim": ("(1-bromopropan-2-yl)benzene", "The CH3 carbons are not benzylic. Their radicals are primary and get no ring help."),
@@ -3319,7 +3319,7 @@ def node_benzylic_ox() -> None:
     concepts = ("oxidation_state_ladder",)
     cases = [
         ("u3-box-meet", "toluene", S("toluene"),
-         {"acid": ("benzoic acid", "KMnO4 oxidises the benzylic carbon all the way to COOH."),
+         {"acid": ("benzoic acid", "KMnO4 oxidizes the benzylic carbon all the way to COOH."),
           "ald": ("benzaldehyde", "Hot KMnO4 does not stop at the aldehyde. It goes on to the acid."),
           "phenol": ("phenol", "Nothing touches the ring. No O goes onto it; the CH3 carbon becomes COOH.")}, "acid", 0,
          "Toluene heated with KMnO₄, then acidified, gives one product.",
@@ -3333,7 +3333,7 @@ def node_benzylic_ox() -> None:
         ("u3-box-pxylene", "1,4-dimethylbenzene", S("pxylene"),
          {"di": ("terephthalic acid", "Each CH3 carries benzylic H, so KMnO4 turns both into COOH."),
           "mono": ("4-methylbenzoic acid", "KMnO4 is in excess, and the second CH3 has benzylic H too."),
-          "none": ("1,4-dimethylbenzene", "Each methyl has three benzylic H. KMnO4 oxidises both.")}, "di", 1,
+          "none": ("1,4-dimethylbenzene", "Each methyl has three benzylic H. KMnO4 oxidizes both.")}, "di", 1,
          "Predict the product of heating 1,4-dimethylbenzene with KMnO₄, then acid.",
          "Each CH3 carries benzylic H, so each one becomes COOH. Two methyls give two acids, terephthalic acid."),
         ("u3-box-tbu", "1-tert-butyl-4-methylbenzene", S("tbutoluene"),
@@ -3361,7 +3361,7 @@ def node_benzylic_ox() -> None:
     mcq(node, "u3-box-tbu-alone", "Say what hot KMnO₄ does to tert-butylbenzene.",
         [("none", "No oxidation", "KMnO4 has nowhere to start, because the carbon bonded to the ring has no H."),
          ("acid", "Benzoic acid", "That needs a benzylic H to begin. This carbon carries three CH3 and no H."),
-         ("ring", "KMnO₄ oxidises the ring", "KMnO4 attacks only benzylic C-H bonds. The aromatic ring resists it.")],
+         ("ring", "KMnO₄ oxidizes the ring", "KMnO4 attacks only benzylic C-H bonds. The aromatic ring resists it.")],
         derived, "none",
         "A tert-butyl group survives KMnO4 because it has no benzylic H.",
         prov(f"benzylic H count {benzylic_h_count(tb)}", sec), structure(tb, N("tbubenzene"), "tert-butylbenzene + KMnO₄, heat"),
@@ -3375,7 +3375,7 @@ def node_benzylic_ox() -> None:
          ("same", "Nothing, both are carbon groups", "The first carbon went from CH3 to C=O with an OH. That makes it a withdrawer."),
          ("more", "It made the ring more activated", "The carbonyl pulls electrons out of the ring. A poorer ring reacts slower.")],
         derived, "flip",
-        "Oxidising CH3 to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH3 donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
+        "Oxidizing CH3 to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH3 donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
         prov("Rule 1 on both structures", sec), pair(named(tol, "toluene"), named(ba, "benzoic acid")), concepts=("ewg_edg_rubric",))
 
 
@@ -3448,7 +3448,7 @@ def node_birch() -> None:
          ("six", "6", "That is cyclohexane, which takes full hydrogenation. Birch stops at a diene.")],
         derived, "two",
         "The product has two sp3 carbons, para to each other, between the two C=C. They are the two carbons that each picked up an H, which is why there are two and not more.",
-        prov(f"RDKit hybridisation count: {n_sp3}", sec), structure(p, "cyclohexa-1,4-diene"), level=0, concepts=concepts)
+        prov(f"RDKit hybridization count: {n_sp3}", sec), structure(p, "cyclohexa-1,4-diene"), level=0, concepts=concepts)
 
 
 # ---------------------------------------------------------------------------
@@ -3481,7 +3481,7 @@ def exam_boards() -> None:
     pairs = [
         ("fe", "Br₂, FeBr₃", "Br on the ring", "A Lewis acid makes an electrophile, which attacks the ring's pi electrons.", what_changed(ring_br)),
         ("nbs", "NBS, light", "Br on the CH₃ carbon", "Light makes bromine radicals, which take the weak benzylic C-H.", what_changed(benzylic_bromination(tol))),
-        ("kmno4", "KMnO₄, heat", "CH₃ becomes COOH", "KMnO4 oxidises the benzylic carbon all the way to the acid.", what_changed(benzylic_oxidation(tol))),
+        ("kmno4", "KMnO₄, heat", "CH₃ becomes COOH", "KMnO4 oxidizes the benzylic carbon all the way to the acid.", what_changed(benzylic_oxidation(tol))),
         ("birch", "Na, NH₃(l), EtOH", "the ring loses aromaticity", "Birch adds H to two para ring carbons, which leaves a 1,4-diene.", what_changed(birch(tol))),
     ]
     match("u3-exam", "u3-exam-match-toluene", "Match each reagent to what it does to toluene.",
@@ -3887,7 +3887,7 @@ def quiz_c() -> None:
     hits = [k for k, ps in outs.items() if target in {canon(x) for x in ps}]
     mcq(QC, "u3-qc-reagent", "1-(4-tert-Butylphenyl)ethan-1-one becomes 1-tert-butyl-4-ethylbenzene. Pick the reagent.",
         [("zn", "Zn(Hg), HCl", "Clemmensen reduction turns the ketone's C=O into CH2, so the acetyl group becomes an ethyl group."),
-         ("kmno4", "KMnO₄, heat, then H₃O⁺", "KMnO4 oxidises. It needs a benzylic H, and neither group here has one, so nothing changes."),
+         ("kmno4", "KMnO₄, heat, then H₃O⁺", "KMnO4 oxidizes. It needs a benzylic H, and neither group here has one, so nothing changes."),
          ("no2", "HNO₃, H₂SO₄", "That puts a nitro group on the ring. The change here is C=O to CH2.")],
         hits[0] if len(hits) == 1 else None, "zn",
         "Read what changed: the C=O became CH2 and nothing else moved. Zn(Hg) and HCl do exactly that.",
@@ -3982,15 +3982,15 @@ def quiz_d() -> None:
 
     # u3-qd-flip-why (plan, the stage's why item).
     target = canon("OC(=O)c1cccc(Cl)c1")
-    ok = target in route_set(tol, ["oxidise", "chlorinate"])
-    bad = target in route_set(tol, ["chlorinate", "oxidise"])
-    para = canon("OC(=O)c1ccc(Cl)cc1") in route_set(tol, ["chlorinate", "oxidise"])
+    ok = target in route_set(tol, ["oxidize", "chlorinate"])
+    bad = target in route_set(tol, ["chlorinate", "oxidize"])
+    para = canon("OC(=O)c1ccc(Cl)cc1") in route_set(tol, ["chlorinate", "oxidize"])
     mcq(QD, "u3-qd-flip-why", "Toluene to 3-chlorobenzoic acid: KMnO₄ goes before Cl₂. Pick the reason.",
-        [("steer", "COOH, not CH₃, has to steer the Cl", "The target has Cl meta to the acid. COOH is a meta director, so oxidise first and let the COOH steer."),
+        [("steer", "COOH, not CH₃, has to steer the Cl", "The target has Cl meta to the acid. COOH is a meta director, so oxidize first and let the COOH steer."),
          ("fail", "Cl₂ and FeCl₃ do not react with toluene", "They do, but CH3 sends the Cl ortho and para. The target has it meta."),
-         ("ring", "KMnO₄ only works on a ring with one group", "KMnO4 needs a benzylic H, not a bare ring. Chlorinating first would still oxidise, just to the para acid.")],
+         ("ring", "KMnO₄ only works on a ring with one group", "KMnO4 needs a benzylic H, not a bare ring. Chlorinating first would still oxidize, just to the para acid.")],
         "steer" if ok and not bad and para else None, "steer",
-        "Use the flip on purpose. KMnO4 turns CH3 into COOH, a meta director, so oxidise first and the Cl then goes meta.",
+        "Use the flip on purpose. KMnO4 turns CH3 into COOH, a meta director, so oxidize first and the Cl then goes meta.",
         prov("routes run through Rules 2 and 4 step by step", sec),
         structure(target, "3-chlorobenzoic acid", "target: 3-chlorobenzoic acid"), level=2, concepts=concepts)
 
@@ -4011,7 +4011,7 @@ def quiz_d() -> None:
     # u3-qd-start (plan, F16 starting material).
     target = canon("OC(=O)c1ccc(Cl)cc1")
     starts = {"tol": ("toluene", tol), "acid": ("benzoic acid", S("benzoic")), "cl": ("chlorobenzene", S("chlorobenzene")), "tbu": ("tert-butylbenzene", S("tbubenzene"))}
-    hits = [k for k, (_, s) in starts.items() if target in route_set(s, ["chlorinate", "oxidise"])]
+    hits = [k for k, (_, s) in starts.items() if target in route_set(s, ["chlorinate", "oxidize"])]
     mcq(QD, "u3-qd-start", "(1) Cl₂, FeCl₃ (2) KMnO₄, heat; H₃O⁺ gave 4-chlorobenzoic acid. Pick the start.",
         [("tol", "Toluene", "CH3 sends the Cl para (and ortho) while it is still CH3. KMnO4 then turns the CH3 into COOH."),
          ("acid", "Benzoic acid", "COOH would send the Cl meta, giving 3-chlorobenzoic acid."),
@@ -4041,11 +4041,11 @@ def quiz_d() -> None:
     # u3-qd-syn-1 (plan: synthesis). Built as a route choice, as u3-synthesis asks its routes: the pools
     # have no synthesis kind, and an MCQ serves L2 at most.
     target = canon("OC(=O)c1ccc(C(C)(C)C)cc1")
-    routes = {"tb": ["alkylate_tbu", "oxidise"], "ox": ["oxidise", "alkylate_tbu"], "nb": ["alkylate_nbu", "oxidise"]}
+    routes = {"tb": ["alkylate_tbu", "oxidize"], "ox": ["oxidize", "alkylate_tbu"], "nb": ["alkylate_nbu", "oxidize"]}
     good = [k for k, st in routes.items() if target in route_set(tol, st)]
     mcq(QD, "u3-qd-syn-1", "Toluene has to become 4-tert-butylbenzoic acid. Pick the route.",
         [("tb", "(CH₃)₃CCl, AlCl₃, then KMnO₄", "Alkylate while the ring still reacts. The tert-butyl cation cannot shift, and KMnO4 then turns CH3 into COOH and leaves the tert-butyl group alone."),
-         ("ox", "KMnO₄, then (CH₃)₃CCl, AlCl₃", "Oxidising first puts COOH on the ring, a withdrawer, and Friedel-Crafts fails on it."),
+         ("ox", "KMnO₄, then (CH₃)₃CCl, AlCl₃", "Oxidizing first puts COOH on the ring, a withdrawer, and Friedel-Crafts fails on it."),
          ("nb", "CH₃(CH₂)₃Cl, AlCl₃, then KMnO₄", "That cation shifts to a secondary one, and its carbon bonded to the ring keeps an H. KMnO4 would turn both chains into COOH.")],
         good[0] if len(good) == 1 else None, "tb",
         "Do the Friedel-Crafts step while the ring still reacts, with a cation that cannot shift. Then KMnO4 turns the CH3 into COOH and leaves the tert-butyl group, which has no benzylic H.",
@@ -4054,7 +4054,7 @@ def quiz_d() -> None:
         concepts=("ewg_edg_rubric",), convention="Friedel-Crafts fails on a ring carrying a withdrawer")
 
     # u3-qd-syn-2 (plan: synthesis L3), drawn: follow a three-step route to its product.
-    made = route_set(eb, ["oxidise", "nitrate", "reduce"])
+    made = route_set(eb, ["oxidize", "nitrate", "reduce"])
     ans = only_one(sorted(made), "u3-qd-syn-2")
     draw(QD, "u3-qd-syn-2", "Ethylbenzene: (1) KMnO₄, heat; H₃O⁺ (2) HNO₃, H₂SO₄ (3) H₂, Pd/C. Draw it.",
          "Draw the product of step 3.",
@@ -4062,7 +4062,7 @@ def quiz_d() -> None:
          ans, "3-aminobenzoic acid",
          "KMnO4 makes COOH, a meta director, so the NO2 goes meta to it. H2 and Pd/C then turn the NO2 into NH2.",
          "Name the group on the ring before each step.",
-         "Oxidise, nitrate, reduce. The COOH from step 1 steers the NO2 meta, and step 3 turns the NO2 into NH2, which gives 3-aminobenzoic acid.",
+         "Oxidize, nitrate, reduce. The COOH from step 1 steers the NO2 meta, and step 3 turns the NO2 into NH2, which gives 3-aminobenzoic acid.",
          prov("routes run through Rules 2 and 4 step by step", sec),
          [("para", "Nc1ccc(C(=O)O)cc1", "4-aminobenzoic acid", "That is what nitrating first would give. Here KMnO4 runs first, so the COOH steers the NO2 meta."),
           ("no2", "O=C(O)c1cccc([N+](=O)[O-])c1", "3-nitrobenzoic acid", "That stops after step 2. H2 and Pd/C turn the NO2 into NH2.")],
@@ -4137,14 +4137,14 @@ RING_NO2 = Chem.MolFromSmarts("c[N+](=O)[O-]")
 # exception, is a model fault: it fails the generator instead of becoming a chemistry claim.
 ROUTE_REFUSALS = (
     ("the leading groups disagree on every site", "The groups on this ring pull different ways, so routes here do not use this step."),
-    ("a major site sits between two groups", "One seat these groups favour sits between them, so routes here do not use this step."),
+    ("a major site sits between two groups", "One seat these groups favor sits between them, so routes here do not use this step."),
 )
 
 
 # Why each ring step is kept off a ring with a free NH2 (10 Dec 2026, critic round 3: the old shared note said
 # bromination "fails" on aniline; it goes, fast, to 2,4,6-tribromoaniline). One note per reagent, each true of
 # that reagent on that ring (OpenStax 24.8: aniline brominates at every o/p seat with no catalyst; nitric acid
-# oxidises it; strong acid protonates it; the NH2 bonds AlCl3, so Friedel-Crafts fails).
+# oxidizes it; strong acid protonates it; the NH2 bonds AlCl3, so Friedel-Crafts fails).
 _FC_AMINE = "The NH₂ bonds to the AlCl₃ and shuts the ring down, so Friedel-Crafts fails on it. Routes put the NH₂ on last."
 AMINE_NOTE = {
     "br": "A free NH₂ makes the ring so reactive that Br₂ adds at every ortho and para seat at once. Routes put the NH₂ on last.",
@@ -4206,7 +4206,7 @@ def route_step(s: str, rid: str) -> tuple[list[str], str | None]:
         return ([out], None) if out != canon(s) else ([], "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none.")
     if rid == "kmno4":
         if amine:
-            return [], "KMnO₄ would attack the NH₂ too, so routes oxidise before the amine is made."
+            return [], "KMnO₄ would attack the NH₂ too, so routes oxidize before the amine is made."
         if not benzylic_carbons(s):
             return [], "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
         return [canon(benzylic_oxidation(s))], None
@@ -4499,7 +4499,7 @@ def synthesis_routes() -> None:
           "The NO₂ is para to the COOH, and COOH sends groups meta. Direct while the group is still CH₃.",
           (S("toluene"), N("toluene")), ("O=C(O)c1ccc([N+](=O)[O-])cc1", "4-nitrobenzoic acid"),
           2, ["no2", "kmno4"],
-          "Nitrate while the CH₃ still sends groups ortho and para, take the para product, then oxidise the CH₃ to COOH with KMnO₄. Oxidising first gives benzoic acid, which sends the NO₂ meta.",
+          "Nitrate while the CH₃ still sends groups ortho and para, take the para product, then oxidize the CH₃ to COOH with KMnO₄. Oxidizing first gives benzoic acid, which sends the NO₂ meta.",
           prov("every step run through Rules 1 and 2 and the benzylic oxidation edit; para taken from the o/p pair", sec, ROUTE_CONV), 2)
     # 10 Dec 2026 (critic round 3: three routes against Chad's Prep 18.7's worked set): a cation shift to dodge,
     # a meta director that has to come off, and a blocking group for a pure ortho product.

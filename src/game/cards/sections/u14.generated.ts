@@ -17,14 +17,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u14-orthogonal",
     "kind": "reaction",
     "front": "Boc-Ala-Gly-OBn, with TFA: what forms?",
-    "back": "H-Ala-Gly-OBn",
+    "back": "H-Ala-Gly-OBn, TFA salt",
     "why": "Orthogonality means each protecting group answers to something the others ignore",
     "fig": 0,
     "reactants": [
       "C[C@H](NC(=O)OC(C)(C)C)C(=O)NCC(=O)OCc1ccccc1"
     ],
     "products": [
-      "C[C@H](N)C(=O)NCC(=O)OCc1ccccc1"
+      "C[C@H]([NH3+])C(=O)NCC(=O)OCc1ccccc1"
     ]
   },
   {
@@ -62,12 +62,20 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u14-orthogonal:idea:syn-u14-boc-orthogonality++",
     "lesson": "u14-orthogonal",
     "kind": "idea",
+    "front": "TFA leaves the nitrogen as NH₃⁺, ____. A mild base then frees the amine.",
+    "back": "an ammonium salt",
+    "why": "TFA is a strong acid, so the freed nitrogen comes off as its ammonium salt, and a mild base then frees the amine."
+  },
+  {
+    "id": "sec:u14-orthogonal:idea:syn-u14-boc-orthogonality+++",
+    "lesson": "u14-orthogonal",
+    "kind": "idea",
     "front": "Cbz and benzyl esters come off with ____.",
     "back": "H₂ over palladium",
     "why": "Cbz and benzyl esters to hydrogen over palladium"
   },
   {
-    "id": "sec:u14-orthogonal:idea:syn-u14-boc-orthogonality+++",
+    "id": "sec:u14-orthogonal:idea:syn-u14-boc-orthogonality++++",
     "lesson": "u14-orthogonal",
     "kind": "idea",
     "front": "Fmoc comes off with ____, such as piperidine.",
@@ -103,7 +111,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u14-orthogonal",
     "kind": "slip",
     "front": "Spot the slip: Adding LiAlH₄ while the ketone is still bare.",
-    "back": "LiAlH₄ reduces the ketone and the ester. Make the acetal first.",
+    "back": "Both carbonyls would go. Cover the ketone first.",
     "why": "LiAlH₄ reduces both carbonyls on this molecule. Only one of them is meant to change."
   },
   {
@@ -111,7 +119,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u14-orthogonal",
     "kind": "slip",
     "front": "Spot the slip: Adding aqueous acid before the hydride step.",
-    "back": "Aqueous acid takes the acetal off. Save it for last.",
+    "back": "That uncovers the ketone too early. Keep acid for the last step.",
     "why": "it comes off in aqueous acid"
   }
 ];

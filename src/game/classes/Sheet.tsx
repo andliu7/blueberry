@@ -5,7 +5,8 @@ import { closeOnBackdrop } from "../app/ui/dismiss";
 import "../charge/charge.css";
 import "./classes.css";
 
-export function Sheet({ label, onClose, children }: { readonly label: string; readonly onClose: () => void; readonly children: ReactNode }) {
+/** `className` goes on the dialog, for a screen that lays its sheet out its own way. */
+export function Sheet({ label, onClose, children, className = "" }: { readonly label: string; readonly className?: string; readonly onClose: () => void; readonly children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
 
   // What had focus before the sheet, read on the first render because by the
@@ -39,7 +40,7 @@ export function Sheet({ label, onClose, children }: { readonly label: string; re
   }, []);
 
   return (
-    <dialog ref={ref} className="charge-sheet cls-sheet" aria-label={label} onClose={onClose} onClick={closeOnBackdrop(ref, onClose)}>
+    <dialog ref={ref} className={`charge-sheet cls-sheet ${className}`.trim()} aria-label={label} onClose={onClose} onClick={closeOnBackdrop(ref, onClose)}>
       <div className="charge-panel" tabIndex={-1}>
         <span className="charge-grabber" aria-hidden />
         {children}

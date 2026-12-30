@@ -44,6 +44,7 @@ POOL_FILES = sorted((ROOT / "src" / "game" / "content" / "u1").glob("*.ts"))
 # 1px (a plain structure) or 1.45px (the focus one), so every bond on the page
 # is one of two lengths, never shrunk to fit a box.
 BOND = 24.0
+PAIR = "··"  # one lone pair, a mark the site's renderer reads as two dots (onboarding/houseStyle.ts)
 LABEL = 14.0   # atom labels
 SIGN_R = 6.5   # radius of the circle round a charge sign
 SIGN_AT = 15.0  # how far a charge sign's centre sits from its carbon
@@ -261,10 +262,12 @@ def huckel_ladder(n: int, electrons: int) -> dict:
 def atom_label(atom: Chem.Atom, lone: bool) -> str | None:
     sym = atom.GetSymbol()
     charge = atom.GetFormalCharge()
-    if sym == "C" and not lone:
+    # A carbon between two double bonds is written out: with no letter, N=C=N looks like N=N.
+    if sym == "C" and not lone and sum(b.GetBondType() == Chem.BondType.DOUBLE for b in atom.GetBonds()) < 2:
         return None
     hs = atom.GetTotalNumHs()
     text = sym if hs == 0 else (sym + "H" if hs == 1 else f"{sym}H_{hs}")
+    assert abs(charge) <= 1, f"{sym} carries {charge}: the label would show one sign only"
     if lone and charge:
         text += "^+" if charge > 0 else "^" + MINUS
     elif charge and sym != "C":
@@ -316,9 +319,44 @@ def choose_wedges(smiles: str, xy: np.ndarray) -> list[tuple[int, int, str]]:
     raise AssertionError(f"no wedge drawing reads back as {smiles}")
 
 
+class Letters(list):
+    """A drawing's labels, which also remember the atom each one is written on
+    (`atoms`, in the same order), so show_pairs can find one OH among five.
+    json writes it as a plain list, so nothing extra reaches the page."""
+
+    def __init__(self, labels: list[dict], atoms: list[int]):
+        super().__init__(labels)
+        self.atoms = atoms
+
+
+def turned_like(smiles: str, start: str) -> np.ndarray:
+    """Coordinates for `smiles` with every carbon it shares with `start` left
+    where `start` is drawn, so a student sees only what the reaction changed.
+    Same frame as figure(): screen y grows down."""
+    from rdkit.Chem import rdFMCS
+
+    old, new = Chem.MolFromSmiles(start), Chem.MolFromSmiles(smiles)
+    rdDepictor.SetPreferCoordGen(True)
+    rdDepictor.Compute2DCoords(old)
+    shared = rdFMCS.FindMCS([old, new], ringMatchesRingOnly=True, completeRingsOnly=True)
+    core = Chem.MolFromSmarts(shared.smartsString)
+    was, now = old.GetSubstructMatch(core), new.GetSubstructMatch(core)
+    assert len(was) >= 6, (smiles, start)
+    from rdkit.Geometry import Point2D
+
+    at = old.GetConformer()
+    fixed = {j: Point2D(at.GetAtomPosition(i).x, at.GetAtomPosition(i).y) for i, j in zip(was, now)}
+    rdDepictor.SetPreferCoordGen(False)
+    rdDepictor.Compute2DCoords(new, canonOrient=False, coordMap=fixed)
+    rdDepictor.SetPreferCoordGen(True)
+    got = new.GetConformer().GetPositions()[:, :2].copy()
+    got[:, 1] *= -1
+    return got
+
+
 def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | None = None,
            hi: tuple[str, ...] = (), explicit_h: bool = False, level: str | None = None,
-           ester_label: bool = True) -> tuple[dict, np.ndarray]:
+           ester_label: bool = True, links: tuple[tuple[int, int], ...] = ()) -> tuple[dict, np.ndarray]:
     """A GuideFigure for `smiles`, plus the RDKit coordinates used (so a second
     contributor can be drawn on the same skeleton).
 
@@ -329,17 +367,32 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
         carbon, never on a bond, and that carbon gets a coloured halo;
       - a methyl ester is written CO2CH3 (one label) so wedges stay clear;
       - `hi` SMARTS mark the atoms the example is about: their labels, and
-        the bonds between two of them, are drawn in the accent colour.
+        the bonds between two of them, are drawn in the accent colour. A
+        pattern with atom map numbers marks only its numbered atoms, so the
+        rest can say WHICH ethyl or C=C is meant without being coloured. A
+        tuple of atom numbers in place of a pattern marks those atoms. A bond
+        is coloured only when one match holds both its ends.
     `source` draws that Mol as is, so two contributors keep one atom order.
     `explicit_h` draws every H (the methyl anion, which has no skeleton).
     `level` turns the drawing so the bond that SMARTS matches lies flat, with
     the rest of the molecule above it (a rotation, so no stereo changes).
     `ester_label` False draws a methyl ester bond by bond (the later units'
-    guides use that for a small chain ester, where the label left a stub)."""
+    guides use that for a small chain ester, where the label left a stub).
+    `links` are pairs of atoms drawn joined by a dashed line: a hydrogen bond,
+    or a metal held by a lone pair. A carbon-14 gets its mark written beside it."""
     mol = Chem.Mol(source) if source is not None else Chem.MolFromSmiles(smiles)
     if explicit_h:
         mol = Chem.AddHs(mol)
     Chem.Kekulize(mol, clearAromaticFlags=True)
+    # RDKit rewrites I(=O)(=O) as iodine 2+ with two O minus. Books draw the double bonds, so put them back.
+    for a in mol.GetAtoms():
+        if a.GetSymbol() == "I" and a.GetFormalCharge() > 0:
+            for n in a.GetNeighbors():
+                if n.GetFormalCharge() == -1:
+                    mol.GetBondBetweenAtoms(a.GetIdx(), n.GetIdx()).SetBondType(Chem.BondType.DOUBLE)
+                    n.SetFormalCharge(0)
+                    a.SetFormalCharge(a.GetFormalCharge() - 1)
+    mol.UpdatePropertyCache(strict=False)
     if coords is None:
         rdDepictor.SetPreferCoordGen(True)
         rdDepictor.Compute2DCoords(mol)
@@ -372,6 +425,13 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
         hidden.update((o1, o2, me))
         rightward = xy[carbonyl][0] >= xy[attach][0]
         labels[carbonyl] = ("CO_2CH_3", "start") if rightward else ("CH_3O_2C", "end")
+    # One carbon and one other atom (methanal, methanol, iodomethane) is a lone line with a letter on it, so its H are written, as a textbook writes H₂C=O.
+    if mol.GetNumAtoms() == 2 and not explicit_h and sorted(a.GetSymbol() == "C" for a in mol.GetAtoms()) == [False, True]:
+        c = next(a for a in mol.GetAtoms() if a.GetSymbol() == "C")
+        if c.GetFormalCharge() == 0 and c.GetNumRadicalElectrons() == 0:
+            n, i = c.GetTotalNumHs(), c.GetIdx()
+            h = "" if n == 0 else "H" if n == 1 else f"H_{n}"
+            labels[i] = (h + "C", "end") if xy[i][0] <= xy[1 - i][0] else ("C" + h, "start")
     for a in mol.GetAtoms():
         i = a.GetIdx()
         if i in hidden or i in labels:
@@ -381,13 +441,21 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
             labels[i] = (t, "middle")
 
     marked: set[int] = set()
+    groups: list[set[int]] = []
     for pattern in hi:
+        if isinstance(pattern, tuple):
+            groups.append(set(pattern))
+            marked.update(pattern)
+            continue
         q = Chem.MolFromSmarts(pattern)
         assert q is not None, pattern
         hits = mol.GetSubstructMatches(q)
         assert hits, f"{smiles}: highlight {pattern} matches nothing"
+        numbered = [k for k, a in enumerate(q.GetAtoms()) if a.GetAtomMapNum()]
         for match in hits:
-            marked.update(match)
+            group = {match[k] for k in numbered} if numbered else set(match)
+            groups.append(group)
+            marked.update(group)
 
     def end_gap(idx: int) -> float:
         if idx not in labels:
@@ -418,7 +486,7 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
                 bond["inner"] = 1 if np.dot(centre - p, normal) > 0 else -1
         if wedge is not None:
             bond["stereo"] = wedge[1]
-        if i in marked and j in marked:
+        if any(i in group and j in group for group in groups):
             bond["hi"] = True
         bonds.append(bond)
 
@@ -436,12 +504,36 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
         else:
             box = (x - width / 2, y - LABEL * 0.6, x + width / 2, y + LABEL * 0.6)
         ink.append(box)
+        # The site draws the H of an N-H between two bonds above or below its N
+        # (onboarding/houseStyle.ts), so the frame has to leave room for it.
+        atom = mol.GetAtomWithIdx(idx)
+        if atom.GetDegree() == 2 and atom.GetSymbol() != "C" and atom.GetTotalNumHs() and not lone:
+            open_side = widest_gap(xy[idx], [xy[nb.GetIdx()] for nb in atom.GetNeighbors()])
+            if abs(open_side[1]) > 0.7:
+                at = y + float(np.sign(open_side[1])) * LABEL
+                ink.append((x - 5, at - LABEL * 0.5, x + 5, at + LABEL * 0.5))
         lab = {"x": x, "y": y + LABEL * 0.36, "t": t}
         if anchor != "middle":
             lab["anchor"] = anchor
         if idx in marked:
             lab["hi"] = True
         text.append(lab)
+
+    dashes = []
+    for i, j in links:
+        u = (xy[j] - xy[i]) / float(np.linalg.norm(xy[j] - xy[i]))
+        p, q = xy[i] + u * (end_gap(i) + 2), xy[j] - u * (end_gap(j) + 2)
+        dashes.append({"x1": float(p[0]), "y1": float(p[1]), "x2": float(q[0]), "y2": float(q[1])})
+
+    on = list(labels)
+    for a in mol.GetAtoms():
+        if a.GetSymbol() != "C" or a.GetIsotope() != 14:
+            continue
+        # The mark goes in the widest gap outside the ring, small, like a carbon number.
+        spot = xy[a.GetIdx()] + widest_gap(xy[a.GetIdx()], [xy[nb.GetIdx()] for nb in a.GetNeighbors()]) * 15
+        on.append(a.GetIdx())
+        text.append({"x": float(spot[0]), "y": float(spot[1]) + 4, "t": "¹⁴C", "size": 11, "tone": "number"})
+        ink.append((spot[0] - 11, spot[1] - 7, spot[0] + 11, spot[1] + 7))
 
     halos = []
     signs = []
@@ -478,7 +570,7 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
     def r(v: float) -> float:
         return round(v, 1)
 
-    for bd in bonds:
+    for bd in bonds + dashes:
         bd["x1"], bd["x2"] = r(bd["x1"] - x0), r(bd["x2"] - x0)
         bd["y1"], bd["y2"] = r(bd["y1"] - y0), r(bd["y2"] - y0)
     for lab in text:
@@ -487,7 +579,9 @@ def figure(smiles: str, coords: np.ndarray | None = None, source: Chem.Mol | Non
         h["x"], h["y"] = r(h["x"] - x0), r(h["y"] - y0)
     fig: dict = {"w": r(x1 - x0), "h": r(y1 - y0), "bonds": bonds}
     if text:
-        fig["labels"] = text
+        fig["labels"] = Letters(text, on)
+    if dashes:
+        fig["links"] = dashes
     if halos:
         fig["halos"] = halos
     if signs:
@@ -532,33 +626,53 @@ def text_width(t: str, size: float) -> float:
 
 
 def equalize(panels: list[dict]) -> list[dict]:
-    """Give every drawn structure in an example of one kind (the larger focus
-    ones, or the plain ones) the same height, centred, so the names under a
-    row of structures sit on one line."""
-    for want in (True, False):
-        group = [p for p in panels if p["kind"] == "mol" and bool(p.get("focus")) is want]
-        if not group:
-            continue
-        tallest = max(p["figure"]["h"] for p in group)
-        for p in group:
-            fig = p["figure"]
-            shift = round((tallest - fig["h"]) / 2, 1)
-            if shift == 0:
+    """Give drawings that sit side by side one height, centred, so the names
+    under them share a line. Only those: a structure further down the page
+    does not pad this one. Two rows with one start are drawn as columns under
+    it (UnitGuide.tsx Example), so their products share a line too."""
+    rows: list[list[dict]] = [[]]
+    for p in panels:
+        if p["kind"] == "break":
+            rows.append([])
+        else:
+            rows[-1].append(p)
+    lines: list[list[dict]] = []
+    for row in rows:
+        lines.append([])
+        for p in row:
+            if p["kind"] == "arrow":
+                lines.append([])
+            else:
+                lines[-1].append(p)
+    starts = [[p.get("smiles", p["kind"]) for p in row[: next((k for k, p in enumerate(row) if p["kind"] == "arrow"), 0)]] for row in rows]
+    if len(rows) > 1 and starts[0] and all(s == starts[0] for s in starts):
+        cut = len(starts[0])
+        lines = [[p for row in rows for p in row[:cut]], [p for row in rows for p in row[cut:]]]
+    for line in lines:
+        for want in (True, False):
+            group = [p for p in line if p["kind"] == "mol" and bool(p.get("focus")) is want]
+            if not group:
                 continue
-            for bd in fig["bonds"]:
-                bd["y1"], bd["y2"] = round(bd["y1"] + shift, 1), round(bd["y2"] + shift, 1)
-            for lab in fig.get("labels", []):
-                lab["y"] = round(lab["y"] + shift, 1)
-            for h in fig.get("halos", []) + fig.get("signs", []):
-                h["y"] = round(h["y"] + shift, 1)
-            fig["h"] = tallest
+            tallest = max(p["figure"]["h"] for p in group)
+            for p in group:
+                fig = p["figure"]
+                shift = round((tallest - fig["h"]) / 2, 1)
+                if shift == 0:
+                    continue
+                for bd in fig["bonds"] + fig.get("links", []):
+                    bd["y1"], bd["y2"] = round(bd["y1"] + shift, 1), round(bd["y2"] + shift, 1)
+                for lab in fig.get("labels", []):
+                    lab["y"] = round(lab["y"] + shift, 1)
+                for h in fig.get("halos", []) + fig.get("signs", []):
+                    h["y"] = round(h["y"] + shift, 1)
+                fig["h"] = tallest
     return panels
 
 
 def mol_panel(smiles: str, name: str | None = None, coords: np.ndarray | None = None,
               source: Chem.Mol | None = None, hi: tuple[str, ...] = (), explicit_h: bool = False,
-              level: str | None = None, ester_label: bool = True) -> tuple[dict, np.ndarray]:
-    fig, pts = figure(smiles, coords, source, hi, explicit_h, level, ester_label)
+              level: str | None = None, ester_label: bool = True, links: tuple[tuple[int, int], ...] = ()) -> tuple[dict, np.ndarray]:
+    fig, pts = figure(smiles, coords, source, hi, explicit_h, level, ester_label, links)
     panel = {"kind": "mol", "smiles": smiles, "figure": fig}
     if name:
         panel["name"] = name
@@ -566,8 +680,61 @@ def mol_panel(smiles: str, name: str | None = None, coords: np.ndarray | None = 
 
 
 def mol(smiles: str, name: str | None = None, hi: tuple[str, ...] = (), explicit_h: bool = False,
-        level: str | None = None, ester_label: bool = True) -> dict:
-    return mol_panel(smiles, name, hi=hi, explicit_h=explicit_h, level=level, ester_label=ester_label)[0]
+        level: str | None = None, ester_label: bool = True, like: str | None = None) -> dict:
+    """`like` keeps the drawing turned the way that starting material is drawn."""
+    coords = None if like is None else turned_like(smiles, like)
+    return mol_panel(smiles, name, coords, hi=hi, explicit_h=explicit_h, level=level, ester_label=ester_label)[0]
+
+
+def lone_pairs(atom: Chem.Atom) -> int:
+    """Pairs on an atom: its valence electrons, less one for each bond it makes and its charge, two at a time."""
+    outer = Chem.GetPeriodicTable().GetNOuterElecs(atom.GetAtomicNum())
+    left = outer - atom.GetFormalCharge() - atom.GetTotalValence() - atom.GetNumRadicalElectrons()
+    assert left >= 0 and left % 2 == 0, (atom.GetSymbol(), left)
+    return left // 2
+
+
+def show_pairs(panel: dict, smarts: str) -> dict:
+    """The same drawing with every lone pair on the matched atoms, for a
+    structure whose line in the guide is about those electrons. RDKit counts
+    them; the site's own renderer draws each as two dots clear of the bonds."""
+    m = Chem.MolFromSmiles(panel["smiles"])
+    hits = sorted({i for match in m.GetSubstructMatches(Chem.MolFromSmarts(smarts)) for i in match})
+    assert hits, (panel["smiles"], smarts)
+    fig = panel["figure"]
+    letters = fig["labels"]
+    written = letters.atoms if isinstance(letters, Letters) else None
+    marks = []
+    for i in hits:
+        atom = m.GetAtomWithIdx(i)
+        assert lone_pairs(atom), (panel["smiles"], smarts, "that atom has no lone pair")
+        if written is not None:
+            lab = letters[written.index(i)]
+        else:
+            # A drawing with no record of its atoms: only certain when one letter fits.
+            same = [lab for lab in letters if lab["t"] == atom_label(atom, m.GetNumAtoms() == 1)]
+            assert len(same) == 1, (panel["smiles"], len(same))
+            lab = same[0]
+        here = np.array([lab["x"], lab["y"] - LABEL * 0.36])
+        ends = [np.array(e) for b in fig["bonds"] for e in ((b["x1"], b["y1"]), (b["x2"], b["y2"])) if np.linalg.norm(np.array(e) - here) < 11]
+        taken = list(ends)
+        for _ in range(lone_pairs(atom)):
+            way = widest_gap(here, taken) if taken else np.array([0.0, -1.0])
+            spot = here + way * 13
+            taken.append(spot)
+            marks.append({"x": round(float(spot[0]), 1), "y": round(float(spot[1]) + LABEL * 0.36, 1), "t": PAIR})
+    # Grow the frame where a pair would touch its edge, so it stays clear of the arrow above and the name below.
+    ys = [m["y"] - LABEL * 0.36 for m in marks]
+    top = round(max(0.0, 8 - min(ys)), 1)
+    foot = round(max(0.0, max(ys) + 8 - fig["h"]), 1)
+    down = lambda item, *keys: {**item, **{k: round(item[k] + top, 1) for k in keys}}  # noqa: E731
+    out = {**fig, "h": round(fig["h"] + top + foot, 1), "bonds": [down(b, "y1", "y2") for b in fig["bonds"]], "labels": Letters([down(lab, "y") for lab in list(letters) + marks], (written or [-1] * len(letters)) + [-1] * len(marks))}
+    if "links" in fig:
+        out["links"] = [down(b, "y1", "y2") for b in fig["links"]]
+    for key in ("halos", "signs"):
+        if key in fig:
+            out[key] = [down(h, "y") for h in fig[key]]
+    return {**panel, "figure": out}
 
 
 def arrow(over: str, under: str | None = None) -> dict:
@@ -667,7 +834,7 @@ def build() -> dict:
     p12 = add_across("C=CC=C", None, "Br", "1,2")
     p14 = in_pool(add_across("C=CC=C", None, "Br", "1,4"))
     assert alkene_substitution(Chem.MolFromSmiles(p14)) > alkene_substitution(Chem.MolFromSmiles(p12))
-    ex["u1-kvt"] = {"caption": "Cold locks in the faster 1,2 product. Warm and reversible gives the more substituted alkene, 1,4.",
+    ex["u1-kvt"] = {"caption": "Cold keeps the faster 1,2 product. Warm and reversible gives the more substituted alkene, 1,4.",
                     "panels": [mol("C=CC=C", "Butadiene"), arrow("HBr", "−80 °C"), focus(mol(p12, "1,2 (kinetic)", hi=BR_CC)),
                                {"kind": "break"},
                                mol("C=CC=C", "Butadiene"), arrow("HBr", "40 °C"), focus(mol(p14, "1,4 (thermodynamic)", hi=BR_CC))]}
@@ -710,11 +877,11 @@ def build() -> dict:
     dimethyl = diels_alder("C=C(C)C(C)=C", "C=C")
     assert len(dimethyl) == 1
     ex["u1-dienes"] = {"caption": "The diene's ends make the new bonds, and its middle single bond becomes the ring's C=C.",
-                       "panels": [mol("C=C(C)C(C)=C", "2,3-Dimethylbutadiene"), PLUS, mol("C=C"), arrow("heat"), focus(mol(in_pool(dimethyl[0]), "1,2-Dimethylcyclohexene", hi=("C=C",)))]}
+                       "panels": [mol("C=C(C)C(C)=C", "2,3-Dimethylbutadiene"), PLUS, mol("C=C", "Ethene"), arrow("heat"), focus(mol(in_pool(dimethyl[0]), "1,2-Dimethylcyclohexene", hi=("C=C",)))]}
     nitrile = diels_alder("C=CC=C", "C=CC#N")
     assert len(nitrile) == 1
     ex["u1-dienophiles"] = {"caption": "The CN withdraws, activates the dienophile, and ends up on the new ring.",
-                            "panels": [mol("C=CC=C", "Butadiene"), PLUS, mol("C=CC#N", "Acrylonitrile"), arrow("heat"), focus(mol(in_pool(nitrile[0]), hi=("[C;R]C#N",)))]}
+                            "panels": [mol("C=CC=C", "Butadiene"), PLUS, mol("C=CC#N", "Acrylonitrile"), arrow("heat"), focus(mol(in_pool(nitrile[0]), "Cyclohex-3-ene-1-carbonitrile", hi=("[C;R]C#N",)))]}
     regio = diels_alder("C=C(C)C=C", "C=CC=O")
     assert len(regio) == 2, regio
     para = [s for s in regio if ring_distance(s, "[CH0;R](C)=C", "[CH1;R]C=O") == 3]
@@ -740,9 +907,34 @@ def build() -> dict:
                       "panels": [mol("COC(=O)/C=C/C(=O)OC", "Dimethyl fumarate", hi=ESTER, level="C=C"), arrow("butadiene", "heat"), focus(mol(trans, "Trans, one enantiomer of two", hi=ESTER))]}
 
     ex["u1-ied"] = {"caption": "An O on the C=C donates its lone pair. That makes an electron-rich alkene and a poor normal-demand dienophile.",
-                    "panels": [focus(mol("C=COC", "Methyl vinyl ether", hi=("C=CO",)))]}
+                    "panels": [focus(show_pairs(mol("C=COC", "Methyl vinyl ether", hi=("C=CO",)), "[OX2]"))]}
     for example in ex.values():
         equalize(example["panels"])
+    return add_draws(ex)
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    def draw(node: str, key: str, *panels: dict) -> None:
+        ex[node].setdefault("draws", {})[key] = list(panels)
+
+    brk = {"kind": "break"}
+    draw("u1-allylic", "none", mol("C=[CH+]", "On the C=C carbon itself"), brk, mol("C=CC[CH2+]", "One carbon too far"))
+    draw("u1-x2", "both", mol("C=CC=C", "Butadiene"), arrow("2 Br₂"), focus(mol("BrCC(Br)C(Br)CBr", "1,2,3,4-Tetrabromobutane", hi=("[Br]",))))
+    draw("u1-x2", "cold", mol("C=CC=C", "Butadiene"), arrow("Br₂", "cold"), focus(mol(add_across("C=CC=C", "Br", "Br", "1,2"), "1,2 dibromide", hi=("[Br]",))))
+    # The same six atoms in the same order, so both forms sit on one skeleton.
+    one, at = mol_panel("[CH]1C=CCCC1", "The dot on one end")
+    draw("u1-nbs", "radical", focus(one), RES, focus(mol_panel("C1=C[CH]CCC1", "The dot on the other end", at)[0]))
+    draw("u1-da", "alkyne", mol("C=CC=C", "Diene"), PLUS, mol("C#C", "Ethyne"), arrow("heat"), focus(mol("C1=CCC=CC1", "Cyclohexa-1,4-diene", hi=("C=C",))))
+    draw("u1-dienes", "locked", mol("C1=CCC=C1", "Locked s-cis: reacts fastest", hi=("C=C",)), brk, mol("C=C1C=CCCC1", "Locked s-trans: no reaction", hi=("C=C",)))
+    draw("u1-rank-anion", "s", mol("[C-]#C", "sp: 50% s, steadiest"), brk, mol("[CH-]=C", "sp²: 33% s"), brk, mol("[CH2-]C", "sp³: 25% s"))
+    isoprene_ion = protonated_cation("C=C(C)C=C")
+    assert charged_carbon_profile(isoprene_ion) == (3, True), isoprene_ion
+    draw("u1-hx-dienes", "cation", *contributors(isoprene_ion, lambda m, i: "+ on a 3° carbon" if m.GetAtomWithIdx(i).GetDegree() == 3 else "+ on the CH₂ end"))
+    draw("u1-ied", "pair", mol("C=CC=CC(=O)OC", "Diene: C=O pulls", hi=("C(=O)O",)), PLUS, show_pairs(mol("C=COC", "Alkene: O gives", hi=("C=CO",)), "[OX2]"))
+    from guide_u12 import adducts
+
+    draw("u1-da-stereo", "endo", *adducts())
     return ex
 
 
@@ -762,6 +954,9 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = '''
 
 
 def render(ex: dict) -> str:
+    for example in ex.values():
+        for panels in example.get("draws", {}).values():
+            equalize(panels)
     body = {k: {**v, "placeholder": True} for k, v in ex.items()}
     return HEADER + json.dumps(pretty(body), indent=2, ensure_ascii=False) + ";\n"
 

@@ -24,7 +24,7 @@
  * quote content/u1/priming.ts already carries. The picture is the generated
  * drawing of the takeaway's own question. Nothing is typed here.
  */
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { U1_EXPLAINERS } from "../../content/u1/lessonExplainers";
 import { EnergyFigure } from "../../energy/EnergyFigure";
@@ -171,15 +171,21 @@ export interface LearnPartProps {
   /** The part that follows, named on the last card's button. */
   readonly next: LessonPartName;
   readonly reducedMotion: boolean;
+  /** The card a half-done lesson stopped on. One this lesson no longer has opens the first card. */
+  readonly openOn?: string;
+  /** The card now on screen, for the bookmark. */
+  readonly onCard?: (key: string) => void;
   readonly onDone: () => void;
   readonly onExit: () => void;
 }
 
-export function LearnPart({ node, parts, bar, next, reducedMotion, onDone, onExit }: LearnPartProps) {
+export function LearnPart({ node, parts, bar, next, reducedMotion, openOn, onCard, onDone, onExit }: LearnPartProps) {
   const cards = useMemo(() => buildCards(node, parts), [node, parts]);
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(() => Math.max(0, cards.findIndex((one) => one.key === openOn)));
   const card = cards[Math.min(at, cards.length - 1)]!;
   const last = at >= cards.length - 1;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onCard?.(card.key), [card.key]);
   // The cards the student has opened, so going back finds them still open.
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const toggle = () =>

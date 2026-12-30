@@ -18,7 +18,7 @@
  *
  * Points to: adminHomeLive.ts (reads the figures from Supabase), adminHomeData.ts (their
  * shape and formatting), honesty.tsx (the Live badge, source notes and empty states),
- * TaskBoard.tsx (the Tasks card), AdminDock.tsx (phone navigation), ../app/routes.ts (links),
+ * AdminMotion.tsx (the page's moves), TaskBoard.tsx (the Tasks card), AdminDock.tsx (phone navigation), ../app/routes.ts (links),
  * src/lib/AuthContext.tsx (the name in the greeting), and the three stylesheets adminHome.css,
  * adminHomeExtra.css and adminHomeDesk.css.
  * Used by: AdminViewer.tsx. It shows this page at /home, and wraps every other admin page in
@@ -51,7 +51,10 @@ import { EMPTY_COPY, EmptyValue, ExampleWash, LiveBadge, SOURCES, SourceNote, ty
 import "./adminHome.css";
 import "./adminHomeExtra.css";
 import "./adminHomeDesk.css";
+import { FunnelStage, GrowthBars, HelloTitle, StatPanel, stepTone, useMakeRoom, ViewKey } from "./AdminMotion";
 import "./adminPanel.css";
+// Last, so its rules win over the older sheets.
+import "./adminMotion.css";
 
 // The date picker and the Tasks card are fetched only when they are needed.
 const Calendar = lazy(() => import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })));
@@ -76,27 +79,6 @@ function reducedMotion(): boolean {
   if (typeof document === "undefined") return true;
   if (document.documentElement.dataset.motion === "reduced") return true;
   return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-/** Counts up to `target` once on mount; shows the final number straight away when motion is reduced. */
-function useCountUp(target: number, ms = 800): number {
-  const [value, setValue] = useState(() => (reducedMotion() ? target : 0));
-  useEffect(() => {
-    if (reducedMotion()) {
-      setValue(target);
-      return;
-    }
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / ms);
-      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, ms]);
-  return value;
 }
 
 // The small up or down change beside a number, as a percent or in points.
@@ -130,6 +112,12 @@ function Sparkline({ points, label }: { points: number[]; label: string }) {
     <svg className="ah-spark" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label}>
       <path d={`${linePath(pts)} L${w} ${h} L0 ${h} Z`} className="ah-spark__fill" />
       <path d={linePath(pts)} className="ah-spark__line" vectorEffect="non-scaling-stroke" />
+      {/* Seen only on opening: a bar per day rises to the line's own point, then gives way to the line. */}
+      <g className="ah-spark__bars" aria-hidden>
+        {pts.map(([x, y], i) => (
+          <rect key={i} x={Math.min(w - 3, Math.max(0, x - 1.5))} y={y} width="3" height={h - y} rx="1.5" style={{ ["--ahm-i" as string]: i }} />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -321,12 +309,21 @@ const STAT_SOURCE: Record<string, string> = { active: SOURCES.active, signups: S
 
 // One cell of the top strip: a label, the number, its change and a small graph. When the
 // number was not read from the database it shows a dash, and the graph is marked as an example.
-function StatCellView({ cell, live }: { cell: StatCell; live: boolean }) {
-  const shown = useCountUp(cell.kind === "money" ? Math.round(cell.value) : cell.value);
-  const text = cell.kind === "money" ? formatMoney(shown * 100) : shown.toLocaleString("en-US");
+// A read figure's tile is also a key: pressing it opens the days behind the number (StatPanel).
+const statText = (cell: StatCell): string => (cell.kind === "money" ? formatMoney(Math.round(cell.value) * 100) : cell.value.toLocaleString("en-US"));
+
+function StatCellView({ cell, live, at, open, panelId, onToggle }: { cell: StatCell; live: boolean; at: number; open: boolean; panelId: string; onToggle: () => void }) {
+  const text = statText(cell);
   const source = STAT_SOURCE[cell.id] ?? SOURCES.money;
   return (
-    <li className={`ah-stat${live ? "" : " is-example"}`}>
+    <li className={`ah-stat${live ? " is-openable" : " is-example"}`} data-stat={cell.id} style={{ ["--ahm-at" as string]: at }}>
+      {live ? (
+        <button type="button" className="ahm-tile__key" aria-expanded={open} aria-controls={open ? panelId : undefined} aria-label={`${cell.label}, day by day`} onClick={onToggle}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden focusable="false">
+            <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </button>
+      ) : null}
       <p className="ah-stat__label">
         {cell.label}
         <SourceNote live={live} source={source} />
@@ -356,6 +353,30 @@ function StatCellView({ cell, live }: { cell: StatCell; live: boolean }) {
   );
 }
 
+/** The strip of figures, and the panel the pressed tile opens. `end` is the last day of the period. */
+function StatStrip({ data, end }: { data: AdminHomeData; end: Date }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const panelId = useId();
+  const makeRoom = useMakeRoom(list, openId);
+  const cells = data.stats.filter((s) => s.id !== "revenue");
+  const isRead = (s: StatCell) => data.liveParts.includes(`stat:${s.id}`);
+  const at = cells.findIndex((s) => s.id === openId && isRead(s));
+  const opened = cells[at];
+  const show = (id: string | null) => {
+    makeRoom();
+    setOpenId(id);
+  };
+  return (
+    <ul className="ah-strip" aria-label="The numbers that matter" ref={list} onKeyDown={(e) => e.key === "Escape" && openId !== null && show(null)}>
+      {cells.map((s, i) => (
+        <StatCellView key={s.id} cell={s} live={isRead(s)} at={i} open={opened === s} panelId={panelId} onToggle={() => show(opened === s ? null : s.id)} />
+      ))}
+      {opened ? <StatPanel key={opened.id} id={panelId} cell={opened} text={statText(opened)} end={end} at={at} /> : null}
+    </ul>
+  );
+}
+
 /* ------------------------------------------------------------------ growth chart */
 
 // The big sign-ups chart: this period as a solid line, the period before as a dotted one.
@@ -369,15 +390,20 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
   const total = cur.reduce((a, b) => a + b, 0);
   const totalPrev = prev.reduce((a, b) => a + b, 0);
   const delta = totalPrev === 0 ? null : total / totalPrev - 1;
-  const shown = useCountUp(total, 600);
   const live = isLive(data, "growth");
+  // The same daily counts as a line or as one bar per day. A single day stays a line.
+  const [wantBars, setWantBars] = useState(false);
+  const bars = wantBars && data.signups.length > 1;
 
   // The chart is drawn in a 600 by 220 box and stretched to fit. `xy` turns a list of daily
   // counts into points in that box.
   const W = 600;
   const H = 220;
   const max = Math.max(...cur, ...prev, 1) * 1.15;
-  const xy = (series: number[]): Array<[number, number]> => series.map((v, i) => [(i / (series.length - 1)) * W, H - 6 - (v / max) * (H - 18)]);
+  const yOf = (v: number) => H - 6 - (v / max) * (H - 18);
+  // A line runs edge to edge; a bar needs its own slot, so in bars each day sits mid-slot.
+  const xOf = (i: number, n: number) => (bars ? (i + 0.5) / n : i / (n - 1)) * W;
+  const xy = (series: number[]): Array<[number, number]> => series.map((v, i) => [xOf(i, series.length), yOf(v)]);
   const curPts = xy(cur);
   const prevPts = xy(prev);
   const ref = useRef<HTMLDivElement>(null);
@@ -386,7 +412,8 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
   const idxFromX = (clientX: number) => {
     const r = ref.current?.getBoundingClientRect();
     if (!r || r.width === 0) return null;
-    return Math.max(0, Math.min(cur.length - 1, Math.round(((clientX - r.left) / r.width) * (cur.length - 1))));
+    const across = (clientX - r.left) / r.width;
+    return Math.max(0, Math.min(cur.length - 1, bars ? Math.floor(across * cur.length) : Math.round(across * (cur.length - 1))));
   };
   const onMove = (e: PointerEvent) => setHover(idxFromX(e.clientX));
   const onKey = (e: KeyboardEvent) => {
@@ -404,13 +431,18 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
       title="New sign-ups"
       className={`ah-growth${live ? "" : " is-example"}`}
       info={<SourceNote live={live} source={SOURCES.signups} />}
-      aside={<SampleTag data={data} part="growth" />}
+      aside={
+        <span className="ahm-aside">
+          <SampleTag data={data} part="growth" />
+          {live && data.signups.length > 1 ? <ViewKey view={bars ? "bars" : "line"} other={bars ? "line" : "bars"} onChange={() => setWantBars(!bars)} what="sign-ups" /> : null}
+        </span>
+      }
     >
       <div className="ah-growth__top">
         <div>
           {live ? (
             <>
-              <p className="ah-big">{shown.toLocaleString("en-US")}</p>
+              <p className="ah-big">{total.toLocaleString("en-US")}</p>
               <p className="ah-muted">
                 <Delta value={delta} /> <span>vs the {range === 1 ? "day" : `${range} days`} before ({totalPrev.toLocaleString("en-US")})</span>
               </p>
@@ -443,20 +475,24 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
             <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="ah-chart__grid" vectorEffect="non-scaling-stroke" />
           ))}
           {live ? (
-            <>
-              <path d={`${linePath(curPts)} L${W} ${H} L0 ${H} Z`} className="ah-chart__area" />
-              <path d={linePath(prevPts)} className="ah-chart__prev" vectorEffect="non-scaling-stroke" />
-              <path d={linePath(curPts)} className="ah-chart__line" vectorEffect="non-scaling-stroke" />
-            </>
+            <path d={linePath(prevPts)} className="ah-chart__prev" vectorEffect="non-scaling-stroke" />
           ) : (
             // Nothing read: a flat baseline at zero, like Stripe's empty chart. No invented shape.
             <line x1="0" x2={W} y1={H - 2} y2={H - 2} className="ah-chart__zero" vectorEffect="non-scaling-stroke" />
           )}
         </svg>
+        {/* The line has its own layer, so it can be drawn in and step aside while the card holds still. */}
+        {live ? (
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden focusable="false" className={`ahm-lines${bars ? " is-off" : ""}`}>
+            <path d={`${linePath(curPts)} L${W} ${H} L0 ${H} Z`} className="ah-chart__area" />
+            <path d={linePath(curPts)} className="ah-chart__line" vectorEffect="non-scaling-stroke" />
+          </svg>
+        ) : null}
+        {live && bars ? <GrowthBars days={cur} top={(v) => (yOf(v) / H) * 100} base={((H - 6) / H) * 100} hover={hover} /> : null}
         {hover !== null ? (
           <>
-            <span className="ah-chart__rule" style={{ left: `${(at / (cur.length - 1)) * 100}%` }} />
-            <span className="ah-chart__dot" style={{ left: `${(at / (cur.length - 1)) * 100}%`, top: `${(curPts[at]![1] / H) * 100}%` }} />
+            <span className="ah-chart__rule" style={{ left: `${(curPts[at]![0] / W) * 100}%` }} />
+            <span className="ah-chart__dot" style={{ left: `${(curPts[at]![0] / W) * 100}%`, top: `${(curPts[at]![1] / H) * 100}%` }} />
           </>
         ) : null}
       </div>
@@ -466,7 +502,7 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
       </div>
       {live ? (
         <p className="ah-legend">
-          <span className="ah-legend__key is-now" /> This period <span className="ah-legend__key is-before" /> The period before
+          <span className={`ah-legend__key is-now${bars ? " is-bar" : ""}`} /> This period <span className="ah-legend__key is-before" /> The period before
         </p>
       ) : null}
     </Card>
@@ -476,17 +512,17 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
 /* ------------------------------------------------------------------ funnel */
 
 // One step of the funnel: its count, a bar sized against the first step, and the share kept from the step before.
-function FunnelRow({ label, count, top, rate, delta, index, last }: { label: string; count: number; top: number; rate: number; delta: number; index: number; last: boolean }) {
-  const shown = useCountUp(count, 700);
-  const pct = Math.max(4, (count / top) * 100);
+function FunnelRow({ label, count, top, rate, delta, index, steps }: { label: string; count: number; top: number; rate: number; delta: number; index: number; steps: number }) {
+  // A step nobody reached has no bar; any other keeps at least a dot.
+  const pct = count === 0 ? 0 : Math.max(4, (count / top) * 100);
   return (
     <li className="ah-fn">
       <div className="ah-fn__text">
         <span className="ah-fn__label">{label}</span>
-        <span className="ah-fn__count">{shown.toLocaleString("en-US")}</span>
+        <span className="ah-fn__count">{count.toLocaleString("en-US")}</span>
       </div>
       <div className="ah-fn__track" aria-hidden>
-        <span className={`ah-fn__bar${last ? " is-last" : ""}`} style={{ width: `${pct}%`, ["--ah-step" as string]: index }} />
+        <span className="ah-fn__bar" style={{ width: `${pct}%`, background: stepTone(index, steps), ["--ah-step" as string]: index }} />
       </div>
       <div className="ah-fn__meta">
         <span>{index === 0 ? "Everyone who arrived" : `${rate}% of the step before`}</span>
@@ -513,12 +549,14 @@ function worstStep(f: AdminHomeData["funnel"]): string {
 // The learner funnel card: visited, signed up, first lesson, paid.
 function Funnel({ data }: { data: AdminHomeData }) {
   const live = isLive(data, "funnel");
+  // The steps as bars, or as parts of one ring: how many stopped at each step.
+  const [view, setView] = useState<"bars" | "ring">("bars");
   const top = data.funnel[0]!.count;
   const first = data.funnel[0]!;
   const last = data.funnel[data.funnel.length - 1]!;
   const sources = ["profiles", "progress_events", ...(data.funnel.some((f) => f.id === "visited") ? ["analytics_events (visits)"] : []), ...(data.funnel.some((f) => f.id === "paid") ? ["entitlements (Pro)"] : [])].join(", ");
   return (
-    <Card title="Learner funnel" id="ah-funnel" className={live ? "" : "is-example"} info={<SourceNote live={live} source={sources} />} aside={<><SampleTag data={data} part="funnel" /><a className="ah-link" href={hrefForAdmin("stats")}>See learners</a></>}>
+    <Card title="Learner funnel" id="ah-funnel" className={live ? "" : "is-example"} info={<SourceNote live={live} source={sources} />} aside={<span className="ahm-aside"><SampleTag data={data} part="funnel" />{live && data.funnel.length > 1 && top > 0 ? <ViewKey view={view} other={view === "bars" ? "ring" : "bars"} onChange={() => setView(view === "bars" ? "ring" : "bars")} what="the funnel" /> : null}<a className="ah-link" href={hrefForAdmin("stats")}>See learners</a></span>}>
       <p className="ah-muted ah-card__lede">
         {!live
           ? "Visited, signed up, first lesson, paid. Counts fill in once figures are read."
@@ -527,11 +565,13 @@ function Funnel({ data }: { data: AdminHomeData }) {
             : `Of every 100 who ${first.id === "visited" ? "visited" : "signed up"}, about ${Math.round((last.count / first.count) * 100)} reach "${last.label}". The biggest drop is at "${worstStep(data.funnel)}".`}
       </p>
       {live ? (
+        <FunnelStage stages={data.funnel} view={view}>
         <ol className="ah-funnel">
           {data.funnel.map((s, i) => (
-            <FunnelRow key={s.id} label={s.label} count={s.count} top={top} rate={stepRate(s.count, data.funnel[i - 1]?.count)} delta={s.delta} index={i} last={i === data.funnel.length - 1} />
+            <FunnelRow key={s.id} label={s.label} count={s.count} top={top} rate={stepRate(s.count, data.funnel[i - 1]?.count)} delta={s.delta} index={i} steps={data.funnel.length} />
           ))}
         </ol>
+        </FunnelStage>
       ) : (
         // Nothing read: the steps in the real layout, each count a quiet dash and each
         // track empty. No bar widths, because any width would be an invented figure.
@@ -630,7 +670,12 @@ function FiguresNote({ reason, onRetry }: { reason: FailReason | "ok" | null; on
       <div className="ahd-note__top" aria-live="polite">
         <span className="ahd-note__icon" aria-hidden>
           <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
-            <path d="M4 19V10M10 19V5M16 19v-6M21 19H3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M4 19V10" />
+              <path d="M10 19V5" />
+              <path d="M16 19v-6" />
+              <path d="M21 19H3" />
+            </g>
           </svg>
         </span>
         <h2 id="ahd-note-h" className="ahd-note__title">
@@ -665,7 +710,7 @@ function FiguresNote({ reason, onRetry }: { reason: FailReason | "ok" | null; on
 function EmptyDesk({ reason, onRetry }: { reason: FailReason | "ok" | null; onRetry: () => void }) {
   return (
     <div className="ahd" data-testid="empty-layout">
-      <Suspense fallback={<p className="ah-muted">Loading tasks...</p>}>
+      <Suspense fallback={<p className="bb-loading ah-muted">Loading tasks...</p>}>
         <TaskSummary />
       </Suspense>
       <FiguresNote reason={reason} onRetry={onRetry} />
@@ -871,7 +916,7 @@ function PeriodBar({ period, preset, now, onPreset, onRange }: { period: Period;
       {open ? (
         <div className="ah-pop ah-pop--float" id={panel} role="dialog" aria-label="Pick a date range">
           <p className="ah-muted">Click a start day, then an end day.</p>
-          <Suspense fallback={<p className="ah-muted">Loading calendar...</p>}>
+          <Suspense fallback={<p className="bb-loading ah-muted">Loading calendar...</p>}>
             <Calendar mode="range" label="Date range" selected={draft} onSelect={choose} defaultMonth={period.to} weekStartsOn={1} disabled={(d) => d > now} />
           </Suspense>
         </div>
@@ -941,7 +986,7 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
       <main className="ah-main" id="ah-main">
         <header className="ah-hello">
           <div>
-            <h1 className="ah-hello__title">{firstName === "" ? greeting() : `${greeting()}, ${firstName}`}</h1>
+            <HelloTitle text={firstName === "" ? greeting() : `${greeting()}, ${firstName}`} />
             <p className="ah-muted" id="ah-today">
               {isLive(data, "today")
                 ? `${data.today.learningNow.toLocaleString("en-US")} learning right now, ${data.today.activeToday.toLocaleString("en-US")} active today. `
@@ -989,11 +1034,7 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
           }}
         />
 
-        <ul className="ah-strip" aria-label="The numbers that matter">
-          {data.stats.filter((s) => s.id !== "revenue").map((s) => (
-            <StatCellView key={s.id} cell={s} live={data.liveParts.includes(`stat:${s.id}`)} />
-          ))}
-        </ul>
+        <StatStrip data={data} end={period.to} />
 
         <NeedsYou data={data} />
 
@@ -1006,7 +1047,7 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
           <Feed data={data} />
         </div>
 
-        <Suspense fallback={<p className="ah-muted">Loading tasks...</p>}>
+        <Suspense fallback={<p className="bb-loading ah-muted">Loading tasks...</p>}>
           <TaskSummary />
         </Suspense>
 

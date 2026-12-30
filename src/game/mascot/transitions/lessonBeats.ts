@@ -48,10 +48,12 @@ export interface BeatWords {
 }
 
 /** "Part 2 of 4: Learn", what it asks, and "2/3" for the sign in Bloom's hand. */
-export function partWords(parts: LessonParts, stage: LessonStage): BeatWords {
-  const n = partOrder(parts).indexOf(stage) + 1;
+/** `withStarter` is false on a visit that left the Starter out, which the lesson bar does not list then either. */
+export function partWords(parts: LessonParts, stage: LessonStage, withStarter = true): BeatWords {
+  const order = partOrder(parts).filter((part) => withStarter || part !== "starter" || stage === "starter");
+  const n = order.indexOf(stage) + 1;
   // The lesson bar lists Wrap as the last part, so the count does too.
-  const of = partOrder(parts).length + 1;
+  const of = order.length + 1;
   return { line: `Part ${n} of ${of}: ${PART_LABEL[stage]}`, sub: partAsk(parts, stage), badge: `${n}/${of}` };
 }
 

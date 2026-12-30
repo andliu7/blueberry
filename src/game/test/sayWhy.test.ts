@@ -276,7 +276,7 @@ describe("say why first", () => {
         "u1-qa-ladder-anion": /./,
         "u1-ani-ladder-res": /./,
         "u1-ani-ring": /./,
-        "u1-rad-benzyl-vs-3": /substitution beats resonance|Alkyl groups destabilise/,
+        "u1-rad-benzyl-vs-3": /substitution beats resonance|Alkyl groups destabilize/,
         "u1-rad-ring": /p orbital is empty|substitution beats resonance/,
       };
       for (const [id, bad] of Object.entries(negation)) {

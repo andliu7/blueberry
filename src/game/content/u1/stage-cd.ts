@@ -880,7 +880,7 @@ const U1_QUIZ_C: readonly Spec[] = [
       {
         id: "shared",
         text: "Its radical spreads over two carbons",
-        why: "Breaking it leaves a radical that overlaps with the pi bond, spread over C1 as well as C3. A delocalised radical is cheaper to make.",
+        why: "Breaking it leaves a radical that overlaps with the pi bond, spread over C1 as well as C3. A delocalized radical is cheaper to make.",
       },
       {
         id: "polar",
@@ -888,7 +888,7 @@ const U1_QUIZ_C: readonly Spec[] = [
         why: "There is no heteroatom in cyclohexene. The weakening comes from the pi bond next door, not from polarity.",
       },
     ],
-    explanation: "Bond strength follows the radical left behind. The pi bond delocalises the allylic radical, so the allylic C-H is the easiest to break.",
+    explanation: "Bond strength follows the radical left behind. The pi bond delocalizes the allylic radical, so the allylic C-H is the easiest to break.",
     provenance: P_NBS,
     visual: structure("cyclohexene-allylic", "cyclohexene, allylic carbons circled"),
   },
@@ -1203,8 +1203,8 @@ const U1_MO: readonly Spec[] = [
       },
       {
         id: "unstable",
-        text: "The anion cannot be delocalised",
-        why: "A node does not stop delocalisation. ψ1 spreads over all three carbons and ψ2 over both ends. Between them the charge stays spread out.",
+        text: "The anion cannot be delocalized",
+        why: "A node does not stop delocalization. ψ1 spreads over all three carbons and ψ2 over both ends. Between them the charge stays spread out.",
       },
     ],
     explanation: "ψ2 of allyl has zero on C2. So whatever fills it lives on C1 and C3: the anion's extra pair or the radical's single electron. That matches the resonance picture from stage A.",
@@ -2415,7 +2415,7 @@ const U1_DA_3D: readonly Spec[] = [
       {
         id: "one",
         text: "The (R,R) enantiomer only",
-        why: "Nothing in the flask is chiral. With nothing to favour one face over its mirror image, both enantiomers form in equal amounts.",
+        why: "Nothing in the flask is chiral. With nothing to favor one face over its mirror image, both enantiomers form in equal amounts.",
       },
       {
         id: "racemate",
@@ -2525,7 +2525,7 @@ const U1_DA_3D: readonly Spec[] = [
     ],
     explanation: "Endo is the kinetic product. Under reversible conditions exo builds up because it is the more stable adduct. For this pair the edge is small, about 55:45 exo to endo at 190 degrees.",
     conditions: "Prolonged heating at a temperature where the retro Diels-Alder is fast (about 190 degrees), so thermodynamic control.",
-    provenance: `${P_STEREO} Exo favoured at equilibrium is NOT computed by the script. Literature equilibrium for the cyclopentadiene and maleic anhydride adduct at 190 degrees is 54 to 57 percent exo (US patent 4126738, Craig's equilibration); the owner should confirm the item still earns its place with so small a margin.`,
+    provenance: `${P_STEREO} Exo favored at equilibrium is NOT computed by the script. Literature equilibrium for the cyclopentadiene and maleic anhydride adduct at 190 degrees is 54 to 57 percent exo (US patent 4126738, Craig's equilibration); the owner should confirm the item still earns its place with so small a margin.`,
     visual: structure("norborneneanhydride", "the endo adduct"),
   },
   {

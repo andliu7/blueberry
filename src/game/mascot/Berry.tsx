@@ -890,7 +890,7 @@ export function Berry({
   useLayoutEffect(() => {
     writtenRef.current.parts = null;
   });
-  // True for the boot loader's berry, which keeps the classic face; found before the first paint.
+  // True for the boot loader's berry, which wears no hat; found before the first paint.
   const [onBoot, setOnBoot] = useState(false);
   useLayoutEffect(() => {
     setOnBoot(nodeRef.current?.closest("#boot") != null);
@@ -1871,7 +1871,7 @@ export function Berry({
         hat={shownHat}
         goggles={working ? "down" : "up"}
         vivid
-        face={onBoot ? "classic" : "reel"}
+        face="reel"
         eyeSize={eyeSize}
         pursed={pursed}
         className="h-full w-full drop-shadow-md"

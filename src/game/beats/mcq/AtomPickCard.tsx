@@ -142,6 +142,7 @@ export function AtomPickCard({
             className="atom-stage__markers"
             data-picked={selectedId !== null && !answered ? "true" : undefined}
             data-still={reducedMotion ? "true" : undefined}
+            data-held={answered ? "true" : undefined}
             // One drawing unit, in pixels: the stage's width shared out over the units it shows.
             // The glass on each marker is sized from it (atomPick.css).
             style={{ "--atom-unit": `calc(100cqw / ${box.w})` } as CSSProperties}

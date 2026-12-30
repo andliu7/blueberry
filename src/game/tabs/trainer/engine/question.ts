@@ -36,7 +36,7 @@ export type QuestionKind = "reaction" | "sequence" | "resonance";
  * One arm of a decision point. A route is a complete step of its own: from
  * the intermediate the fork sits on, through its own arrows, to its own
  * product, laid out with its own hints. Exactly one route on a fork is
- * favoured under the fork's stated conditions; every other route names the
+ * favored under the fork's stated conditions; every other route names the
  * cause a student earns for choosing it, so a wrong branch is graded through
  * the same registry a wrong arrow is.
  */
@@ -48,8 +48,8 @@ export interface ForkRoute {
   readonly step: MechanismStep;
   readonly fromHints: LayoutHints;
   readonly toHints: LayoutHints;
-  readonly favoured: boolean;
-  /** Required when the route is not favoured: the advisory cause for picking it here. */
+  readonly favored: boolean;
+  /** Required when the route is not favored: the advisory cause for picking it here. */
   readonly cause?: CauseId;
   /** One line under the arm: why this branch wins or loses under the conditions. */
   readonly why: string;
@@ -62,7 +62,7 @@ export interface StepFork {
   /**
    * The line above the canvas while the fork is open and while a route is
    * being drawn. It asks the question without answering it: the step's own
-   * prompt names the favoured route and must not show until the win.
+   * prompt names the favored route and must not show until the win.
    */
   readonly prompt: string;
   /** The stated conditions, in the exam's own words: "H2O, 25 C" or "warm, 40 C, allowed to equilibrate". */
@@ -82,7 +82,7 @@ export interface TrainerQuestionStep {
   readonly wonLine?: string;
   /**
    * Present when the chemistry genuinely forks here. `step` above is then the
-   * favoured route, so a linear read of the question (the strip, the record,
+   * favored route, so a linear read of the question (the strip, the record,
    * a lesson's plan) always describes the mechanism that actually wins.
    */
   readonly fork?: StepFork;
@@ -112,10 +112,10 @@ export interface StepStereo {
   readonly to: readonly StereoBondMark[];
 }
 
-/** The one favoured route on a fork. Authoring is held to exactly one by the registry test. */
+/** The one favored route on a fork. Authoring is held to exactly one by the registry test. */
 export function favouredRoute(fork: StepFork): ForkRoute {
-  const found = fork.routes.find((route) => route.favoured);
-  if (found === undefined) throw new Error("a fork must carry exactly one favoured route");
+  const found = fork.routes.find((route) => route.favored);
+  if (found === undefined) throw new Error("a fork must carry exactly one favored route");
   return found;
 }
 

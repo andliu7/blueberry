@@ -26,18 +26,21 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Phenoxide shares its negative charge with three ring carbons. A shared charge is easier to make, so phenol is the stronger acid.",
+            draw: "forms",
             mark: "shares its negative charge with three ring carbons",
             source: "mcq-phenol-reason",
             quote: "Phenoxide puts the negative charge onto three ring carbons as well as the oxygen. A charge that is shared is a charge that is easier to make, and the acid that makes it is stronger.",
           },
           {
             text: "Phenol's pKa is about 10 and cyclohexanol's is about 16.",
+            draw: "alcohol",
             mark: "about 10",
             source: "mcq-phenol-meet",
             quote: "Phenol sits near pKa 10 and cyclohexanol near 16",
           },
           {
             text: "A para nitro group takes the charge onto its own oxygens by resonance, and the pKa drops to about 7.",
+            draw: "nitro",
             mark: "para nitro group",
             source: "mcq-phenol-substituted",
             quote: "From the para position the nitro group takes the negative charge right off the oxygen and onto its own oxygens by resonance. That is the strongest stabilization on this list, and the pKa drops to about 7.",
@@ -85,7 +88,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Giving a nitro group the same effect wherever it sits on the ring.",
-        fix: "From para it takes the charge by resonance, the strongest help of the four phenols in the question.",
+        fix: "From para it takes the charge by resonance, so the phenol is a stronger acid than the meta one.",
         source: "mcq-phenol-substituted",
         quote: "From the para position the nitro group takes the negative charge right off the oxygen and onto its own oxygens by resonance.",
       },

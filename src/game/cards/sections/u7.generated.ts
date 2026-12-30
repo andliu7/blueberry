@@ -62,7 +62,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-mechanism:idea:u7-mech-reactive",
     "lesson": "u7-mechanism",
     "kind": "idea",
-    "front": "Alkyl groups feed electron density to the carbonyl carbon and crowd it. Methanal has none, so ____; propanone, with two, is the slowest of the three.",
+    "front": "Alkyl groups feed electron density to the carbonyl carbon and crowd it. Methanal has none, so ____; ethanal, with one, is slower, and propanone, with two, is slower still.",
     "back": "it reacts fastest",
     "why": "Every alkyl group on the carbonyl carbon feeds it electron density. It also gets in the nucleophile's way. Methanal has none, ethanal has one and propanone has two, which is why the rates fall in that order."
   },
@@ -70,7 +70,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-mechanism:idea:u7-mech-racemic",
     "lesson": "u7-mechanism",
     "kind": "idea",
-    "front": "A nucleophile can reach a flat carbonyl from either face. Nothing chiral in the flask favours one face, so a new stereocentre comes out as ____, equal amounts of both enantiomers.",
+    "front": "A nucleophile can reach a flat carbonyl from either face. Nothing chiral in the flask favors one face, so a new stereocenter comes out as ____, equal amounts of both enantiomers.",
     "back": "a racemate",
     "why": "A flat carbonyl carbon has two faces and the ethyl reaches both equally well. With nothing chiral in the flask to tip the balance, the two enantiomers come out in equal amounts"
   },
@@ -79,7 +79,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-mechanism",
     "kind": "slip",
     "front": "Spot the slip: Writing the alcohol before any workup.",
-    "back": "Addition stops at the alkoxide, because nothing can protonate the oxygen until H₃O⁺ arrives in its own step.",
+    "back": "Draw O⁻ until the workup. The H comes from H₃O⁺, a step of its own.",
     "why": "Nothing has protonated that oxygen yet, so it is an alkoxide."
   },
   {
@@ -221,7 +221,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-hydride",
     "kind": "slip",
     "front": "Spot the slip: Drawing one enantiomer from an achiral ketone and hydride.",
-    "back": "Hydride reaches both faces equally, so both enantiomers form.",
+    "back": "Draw both. The flat C=O is hit from either side equally.",
     "why": "Both enantiomers form, since hydride reaches the flat carbonyl from either face equally."
   },
   {
@@ -230,7 +230,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Cyclohexanone + Propan-2-ol, with Al(OiPr)₃: what forms?",
     "back": "Cyclohexanol + Propanone",
-    "why": "Propan-2-ol hands a hydride to the ketone through aluminium. The ketone goes down to the alcohol and propan-2-ol goes up to propanone.",
+    "why": "Propan-2-ol hands a hydride to the ketone through aluminum. The ketone goes down to the alcohol and propan-2-ol goes up to propanone.",
     "fig": 0,
     "reactants": [
       "O=C1CCCCC1",
@@ -261,9 +261,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-mpv:idea:u7-mpv-enal",
     "lesson": "u7-mpv",
     "kind": "idea",
-    "front": "The aluminium complex delivers its hydride to the carbonyl carbon only, so MPV ____.",
+    "front": "The aluminum complex delivers its hydride to the carbonyl carbon only, so MPV ____.",
     "back": "leaves a C=C untouched",
-    "why": "The aluminium complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact."
+    "why": "The aluminum complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact."
   },
   {
     "id": "sec:u7-cannizzaro:rx0",
@@ -271,7 +271,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Benzaldehyde, with conc. NaOH: what forms?",
     "back": "Phenylmethanol + Benzoate",
-    "why": "Benzaldehyde has no alpha H. In strong base one molecule is reduced to the alcohol and another oxidised to the carboxylate.",
+    "why": "Benzaldehyde has no alpha H. In strong base one molecule is reduced to the alcohol and another oxidized to the carboxylate.",
     "fig": 0,
     "reactants": [
       "O=Cc1ccccc1"
@@ -301,7 +301,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-cannizzaro:idea:u7-can-crossed",
     "lesson": "u7-cannizzaro",
     "kind": "idea",
-    "front": "Add methanal and it is the aldehyde oxidised to ____. It is the more reactive of the two, so hydroxide adds to it and it gives its hydride away.",
+    "front": "Add methanal and it is the aldehyde oxidized to ____. It is the more reactive of the two, so hydroxide adds to it and it gives its hydride away.",
     "back": "formate",
     "why": "In a crossed Cannizzaro, methanal ends up as formate. It is the more reactive aldehyde, so hydroxide adds to it first."
   },
@@ -435,7 +435,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-cyanohydrin:idea:u7-cyn-acid",
     "lesson": "u7-cyanohydrin",
     "kind": "idea",
-    "front": "Hot aqueous acid hydrolyses the nitrile to COOH and leaves the OH alone, so a cyanohydrin becomes ____.",
+    "front": "Hot aqueous acid hydrolyzes the nitrile to COOH and leaves the OH alone, so a cyanohydrin becomes ____.",
     "back": "an alpha-hydroxy acid",
     "why": "Hot aqueous acid turns C≡N into COOH while the OH stays, which gives an alpha-hydroxy acid."
   },
@@ -506,7 +506,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-acetal",
     "kind": "slip",
     "front": "Spot the slip: Stopping at the hemiacetal with excess alcohol and the water removed.",
-    "back": "Acid lets the hemiacetal's OH leave as water, and because alcohol is in excess a second one takes its place.",
+    "back": "That is only halfway. While water is being taken out, the reaction goes on to two OR.",
     "why": "Acid protonates the hemiacetal's OH, which leaves as water. A second methanol takes its place"
   },
   {
@@ -631,7 +631,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-protect",
     "kind": "slip",
     "front": "Spot the slip: Taking an acetal off with aqueous base.",
-    "back": "An acetal oxygen has to be protonated before it can leave, so only aqueous acid takes the acetal off.",
+    "back": "Base leaves it alone. Reach for H₃O⁺.",
     "why": "Acetals survive base and come off only in aqueous acid."
   },
   {
@@ -669,7 +669,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-imine:idea:u7-imn-hydrolysis",
     "lesson": "u7-imine",
     "kind": "idea",
-    "front": "To hydrolyse an imine, split the C=N. Water's oxygen goes to the carbon, which becomes the carbonyl, and ____.",
+    "front": "To hydrolyze an imine, split the C=N. Water's oxygen goes to the carbon, which becomes the carbonyl, and ____.",
     "back": "the nitrogen half leaves as the amine",
     "why": "Hydrolysis splits the C=N at the double bond. The carbon half takes water's oxygen and becomes the carbonyl"
   },
@@ -678,7 +678,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-imine",
     "kind": "slip",
     "front": "Spot the slip: Making an imine from a secondary amine.",
-    "back": "A secondary amine has only one N-H, and making C=N takes two.",
+    "back": "Count its N-H. There is only one, so draw the enamine.",
     "why": "A primary amine has two H on N."
   },
   {
@@ -724,9 +724,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-derivative-tests:idea:u7-der-which",
     "lesson": "u7-derivative-tests",
     "kind": "idea",
-    "front": "An ester's OR group stabilises its C=O, so it does not react under test conditions, and an alcohol has no C=O at all. That leaves ____ as what 2,4-DNP picks out.",
+    "front": "An ester's OR group stabilizes its C=O, so it does not react under test conditions, and an alcohol has no C=O at all. That leaves ____ as what 2,4-DNP picks out.",
     "back": "aldehydes and ketones",
-    "why": "The OR group stabilises an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all."
+    "why": "The OR group stabilizes an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all."
   },
   {
     "id": "sec:u7-ald-to-acid:rx0",
@@ -747,32 +747,24 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-ald-to-acid:idea:u7-ox-meet",
     "lesson": "u7-ald-to-acid",
     "kind": "idea",
-    "front": "An aldehyde still has a C-H on its carbonyl carbon, and that C-H is easy to turn into C-OH. That is why aldehydes oxidise so readily to ____.",
+    "front": "An aldehyde still has a C-H on its carbonyl carbon, and that C-H is easy to turn into C-OH. That is why aldehydes oxidize so readily to ____.",
     "back": "carboxylic acids",
-    "why": "Aldehydes oxidise easily to carboxylic acids because the carbonyl carbon still carries a C-H"
+    "why": "Aldehydes oxidize easily to carboxylic acids because the carbonyl carbon still carries a C-H"
   },
   {
     "id": "sec:u7-ald-to-acid:idea:u7-ox-tollens",
     "lesson": "u7-ald-to-acid",
     "kind": "idea",
-    "front": "Tollens reagent only oxidises an aldehyde's C-H. A ketone has no such H and an alcohol is beyond so mild a reagent, which makes Tollens ____.",
+    "front": "Tollens reagent only oxidizes an aldehyde's C-H. A ketone has no such H and an alcohol is beyond so mild a reagent, which makes Tollens ____.",
     "back": "a test for aldehydes",
     "why": "It can turn an aldehyde's C-H into C-OH, but it cannot touch a ketone, which has no H on its carbonyl carbon, or an alcohol, which needs a stronger oxidant."
-  },
-  {
-    "id": "sec:u7-ald-to-acid:idea:u7-ox-ketone",
-    "lesson": "u7-ald-to-acid",
-    "kind": "idea",
-    "front": "A ketone's carbonyl carbon carries two carbon groups and no H, which leaves Tollens reagent ____.",
-    "back": "no C-H to turn into C-OH",
-    "why": "The carbonyl carbon holds two carbon groups and no H. There is no C-H to turn into C-OH."
   },
   {
     "id": "sec:u7-ald-to-acid:slip:u7-ox-ketone",
     "lesson": "u7-ald-to-acid",
     "kind": "slip",
     "front": "Spot the slip: Expecting a ketone to pass the Tollens test.",
-    "back": "A ketone has no aldehyde C-H for Tollens to oxidise.",
+    "back": "Look for a C-H on the C=O carbon. A ketone has none, so no silver forms.",
     "why": "There is no C-H to turn into C-OH."
   },
   {
@@ -802,8 +794,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-enamine:idea:u7-enm-site",
     "lesson": "u7-enamine",
     "kind": "idea",
-    "front": "Which proton goes last decides the product. Losing N-H gives an imine; with no H on N, an alpha C-H goes and ____.",
-    "back": "an enamine forms",
+    "front": "Which proton goes last decides the product. An N-H gives an imine, and an alpha C-H gives ____.",
+    "back": "an enamine",
     "why": "The last proton lost decides the product. Take N-H and you get an imine. This N⁺ has no H, which is why the alpha C-H goes and an enamine forms."
   },
   {
@@ -866,14 +858,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-to-ch2",
     "kind": "slip",
     "front": "Spot the slip: Using hot acid on a molecule that carries an acetal.",
-    "back": "Use Wolff-Kishner, because the acetal survives base.",
+    "back": "The acid would open it. Take the C=O to CH₂ in base instead, with Wolff-Kishner.",
     "why": "The acetal survives base"
   },
   {
     "id": "sec:u7-wittig:rx0",
     "lesson": "u7-wittig",
     "kind": "reaction",
-    "front": "Cyclohexanone, with Ph₃P=CH₂: what forms?",
+    "front": "Cyclohexanone, with Ph₃P=CH₂, −Ph₃P=O: what forms?",
     "back": "Methylenecyclohexane",
     "why": "The ylide carbon takes the place of the carbonyl oxygen: C=O becomes C=CH₂ exactly where the C=O was.",
     "fig": 0,
@@ -920,15 +912,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-hwe:rx0",
     "lesson": "u7-hwe",
     "kind": "reaction",
-    "front": "Benzaldehyde, with (EtO)₂P(O)CH₂CO₂Et, NaH: what forms?",
-    "back": "Ethyl (E)-3-phenylpropenoate",
-    "why": "The phosphonate carbanion joins the aldehyde carbon in a new C=C. With an ester on the carbanion, the E alkene is the main product.",
+    "front": "Phosphonate, with NaH: what forms?",
+    "back": "Its carbanion",
+    "why": "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilizing the carbanion, the E alkene is the main product.",
     "fig": 0,
     "reactants": [
-      "O=Cc1ccccc1"
+      "CCOC(=O)CP(=O)(OCC)OCC"
     ],
     "products": [
-      "CCOC(=O)/C=C/c1ccccc1"
+      "CCOC(=O)[CH-]P(=O)(OCC)OCC"
     ]
   },
   {
@@ -937,7 +929,23 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The phosphonate carbanion adds to the C=O and the phosphate leaves, which forms the C=C. With an ester on the carbanion, ____ is the main product.",
     "back": "the E alkene",
-    "why": "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilising the carbanion, the E alkene is the main product."
+    "why": "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilizing the carbanion, the E alkene is the main product."
+  },
+  {
+    "id": "sec:u7-hwe:rx1",
+    "lesson": "u7-hwe",
+    "kind": "reaction",
+    "front": "Its carbanion + Benzaldehyde, with −phosphate: what forms?",
+    "back": "Ethyl (E)-3-phenylpropenoate",
+    "why": "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilizing the carbanion, the E alkene is the main product.",
+    "fig": 1,
+    "reactants": [
+      "CCOC(=O)[CH-]P(=O)(OCC)OCC",
+      "O=Cc1ccccc1"
+    ],
+    "products": [
+      "CCOC(=O)/C=C/c1ccccc1"
+    ]
   },
   {
     "id": "sec:u7-hwe:idea:u7-hwe-byproduct",
@@ -1022,7 +1030,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-12v14",
     "kind": "slip",
     "front": "Spot the slip: Adding a Grignard 1,4 to an enone.",
-    "back": "A Grignard is hard, so it adds 1,2. Use a cuprate for 1,4.",
+    "back": "Put its carbon on the C=O. A cuprate is the one that adds 1,4.",
     "why": "A Grignard is a hard nucleophile, so it goes straight to the carbonyl carbon"
   },
   {
@@ -1077,7 +1085,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u7-bv",
     "kind": "slip",
     "front": "Spot the slip: Moving the methyl in a Baeyer-Villiger of a methyl ketone.",
-    "back": "Methyl is the worst migrator, so the O goes to the other group.",
+    "back": "Let the phenyl move. The O goes between it and the C=O.",
     "why": "Phenyl migrates in preference to methyl"
   },
   {
@@ -1130,7 +1138,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u7-synthesis:idea:u7-sy-carbons",
     "lesson": "u7-synthesis",
     "kind": "idea",
-    "front": "On the course's synthesis page the starting material must supply ____.",
+    "front": "Start from the biggest piece you can. A starting material that already holds ____ leaves less to build.",
     "back": "most of the product's carbons",
     "why": "On the course's synthesis page the starting material must supply most of the product's carbons."
   },

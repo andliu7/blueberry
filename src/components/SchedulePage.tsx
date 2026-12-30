@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CalendarCheck, ChevronLeft, Timer, TriangleAlert } from "lucide-react";
 import { CourseCalendar, type CourseDate, type ScheduleItem } from "@/components/ui/event-manager";
 import { BookingSheet, type SheetState } from "@/components/BookingSheet";
@@ -7,6 +7,7 @@ import { StudyPlanner } from "@/components/study/StudyPlanner";
 import { SyllabusImportTicket } from "@/components/ui/syllabus-import-ticket";
 import { StaffSignInNotice } from "@/components/ui/staff-signin-notice";
 import { PageHeader } from "@/components/ui/page-header";
+import { studyPlanStore } from "@/lib/studyPlan/store";
 import { useSession } from "@/lib/useSession";
 import { deleteDate, loadDates, saveDates } from "@/lib/calendar";
 import {
@@ -246,6 +247,20 @@ export default function SchedulePage() {
   const [dayDock, setDayDock] = useState<HTMLElement | null>(null);
   const [dayOpen, setDayOpen] = useState(false);
 
+  // With a study plan, a phone shows today's work first and these two links under the calendar.
+  const planned = useSyncExternalStore(studyPlanStore.subscribe, studyPlanStore.getSnapshot, () => null) !== null;
+  const links = (
+    <>
+      <a href="#/tutors" className="sch-ghost">
+        Book a tutor
+      </a>
+      {/* Every visitor: the game keeps the plan on the device when signed out (STATUS C1). */}
+      <a href={hrefForTab("me", "settings", "syllabus")} className="sch-ghost">
+        Plan Blueberry from your syllabus
+      </a>
+    </>
+  );
+
   return (
     <main className="schedule mx-auto w-full max-w-7xl px-4 pb-10 text-foreground sm:px-6 lg:px-8">
       {/* The shared page header (shell round 3), with the staff tools at its right. */}
@@ -260,13 +275,7 @@ export default function SchedulePage() {
         }
         actions={
           <>
-            <a href="#/tutors" className="sch-ghost">
-              Book a tutor
-            </a>
-            {/* Every visitor: the game keeps the plan on the device when signed out (STATUS C1). */}
-            <a href={hrefForTab("me", "settings", "syllabus")} className="sch-ghost">
-              Plan Blueberry from your syllabus
-            </a>
+            <div className={cn("flex-wrap gap-2", planned ? "hidden lg:flex" : "flex")}>{links}</div>
             {isStaff && (
               <>
                 <a href="#/d/hours" className="sch-ghost">
@@ -381,6 +390,7 @@ export default function SchedulePage() {
             )}
           </div>
           <FocusCard />
+          {planned && <div className="flex flex-wrap gap-2 lg:hidden">{links}</div>}
         </aside>
       </div>
 

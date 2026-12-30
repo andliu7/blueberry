@@ -378,7 +378,6 @@
   padding: 4px 8px;
   border-radius: 16px;
   background: var(--tray-good-bg);
-  animation: dr-arrive var(--bb-dur-ui, 200ms) var(--bb-ease-out, ease-out);
 }
 @keyframes dr-arrive {
   from {

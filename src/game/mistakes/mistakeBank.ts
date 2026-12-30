@@ -53,6 +53,8 @@ export interface BankedMistake {
   readonly why: WhyId | null;
   /** ISO 8601 when practice got it right, or null while it is open. */
   readonly fixedAt: string | null;
+  /** Got right in practice once, then missed again. The Second Attempt badge still counts it. */
+  readonly fixedBefore?: true;
 }
 
 export interface MistakeSnapshot {
@@ -99,6 +101,7 @@ export function withMisses(entries: readonly BankedMistake[], missed: readonly M
       misses: (found?.misses ?? 0) + 1,
       why: found?.why ?? null,
       fixedAt: null,
+      ...(found !== undefined && (typeof found.fixedAt === "string" || found.fixedBefore === true) ? { fixedBefore: true as const } : {}),
     };
     next = [...next.filter((entry) => entry.key !== key), row];
   }
@@ -127,6 +130,8 @@ export interface MistakeBank {
   setWhy(key: string, why: WhyId): void;
   markFixed(key: string): void;
   clear(): void;
+  /** Read storage again: another account has taken this device. */
+  reload(): void;
 }
 
 export function createMistakeBank(storage: MistakeStorage | null, now: () => string = () => new Date().toISOString()): MistakeBank {
@@ -167,6 +172,10 @@ export function createMistakeBank(storage: MistakeStorage | null, now: () => str
     setWhy: (key, why) => patch(key, { why }),
     markFixed: (key) => patch(key, { fixedAt: now() }),
     clear: () => commit([]),
+    reload() {
+      snapshot = { entries: storage === null ? [] : safeRead(storage) };
+      listeners.forEach((listener) => listener());
+    },
   };
 }
 

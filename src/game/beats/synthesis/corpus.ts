@@ -187,7 +187,7 @@ const methylenecyclohexaneToKetone = createSynthesisGapProblem({
     ],
     placeholder: "Type both parts, numbered",
   },
-  why: "Hydroboration is the one hydration that goes anti-Markovnikov, and it is stereospecifically syn. The secondary alcohol it leaves is exactly what PCC can lift to the ketone; the Markovnikov alcohol cannot be oxidised at all.",
+  why: "Hydroboration is the one hydration that goes anti-Markovnikov, and it is stereospecifically syn. The secondary alcohol it leaves is exactly what PCC can lift to the ketone; the Markovnikov alcohol cannot be oxidized at all.",
   source: { file: SYNTHESIS_KEY, locator: "problem 1" },
   diamonds: 12,
 });
@@ -418,7 +418,7 @@ const nitrateBeforeOxidising = createSynthesisGapProblem({
       text: "NBS, hν",
       answer: [["NBS", "hv"]],
       builds: "1-(bromomethyl)-4-nitrobenzene",
-      why: "NBS does work at the benzylic carbon, but it swaps one H for Br. The carbon is not oxidised to COOH.",
+      why: "NBS does work at the benzylic carbon, but it swaps one H for Br. The carbon is not oxidized to COOH.",
     },
     {
       id: "opt-sn",
@@ -431,7 +431,7 @@ const nitrateBeforeOxidising = createSynthesisGapProblem({
       id: "opt-clemmensen",
       text: "Zn(Hg), HCl",
       answer: [["Zn(Hg)", "HCl"]],
-      why: "Clemmensen takes a C=O down to CH₂. There is no C=O here, and the target needs the carbon oxidised, not reduced.",
+      why: "Clemmensen takes a C=O down to CH₂. There is no C=O here, and the target needs the carbon oxidized, not reduced.",
     },
   ],
   correctOptionId: "opt-kmno4",
@@ -524,7 +524,7 @@ const decarboxylationOrder = createSynthesisGapProblem({
       id: "s2",
       over: "Δ",
       produces: null,
-      note: "The ketone sits beta to the acid, which gives the carboxyl a six membered path to hand its proton over. CO₂ leaves and the enol tautomerises back to the ketone.",
+      note: "The ketone sits beta to the acid, which gives the carboxyl a six membered path to hand its proton over. CO₂ leaves and the enol tautomerizes back to the ketone.",
     },
     { id: "s3", over: "LDA, -78 °C", produces: "The cyclohexanone enolate" },
     { id: "s4", over: "CH₃Br", produces: "2-Methylcyclohexanone" },
@@ -553,7 +553,7 @@ const decarboxylationOrder = createSynthesisGapProblem({
     {
       id: "rsn-enol",
       text: "The enol tautomer is more stable than the ketone",
-      why: "The enol is on the path rather than the reason: it is what forms as CO₂ leaves, and it tautomerises straight back to the ketone.",
+      why: "The enol is on the path rather than the reason: it is what forms as CO₂ leaves, and it tautomerizes straight back to the ketone.",
     },
     {
       id: "rsn-strain",
@@ -684,7 +684,7 @@ const bocOrthogonality = createSynthesisGapProblem({
     ],
     placeholder: "Type the deprotection reagent",
   },
-  why: "Orthogonality means each protecting group answers to something the others ignore: Boc to acid, Cbz and benzyl esters to hydrogen over palladium, Fmoc to a secondary amine. Once that is in your head the coupling order stops being something to memorise.",
+  why: "Orthogonality means each protecting group answers to something the others ignore: Boc to acid, Cbz and benzyl esters to hydrogen over palladium, Fmoc to a secondary amine. TFA is a strong acid, so the freed nitrogen comes off as its ammonium salt, and a mild base then frees the amine. Once that is in your head the coupling order stops being something to memorise.",
   source: { file: REAGENT_REFERENCE, locator: "topic 14, the deprotection line" },
   diamonds: 14,
 });

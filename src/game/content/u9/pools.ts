@@ -9,7 +9,7 @@
  * Claisen, Dieckmann, alkylation, malonic and acetoacetic routes, conjugate
  * addition, enamines, Mannich and Reformatsky; pKa from the course table in
  * packages/curriculum/src/pka.ts; RDKit resonance forms, ring sizes,
- * hybridisation and atom balance; every name read back by OPSIN), and the
+ * hybridization and atom balance; every name read back by OPSIN), and the
  * script refuses to write this file when an authored key disagrees with what
  * it derived. Where an answer rests on an authored convention RDKit cannot
  * check (kinetic against thermodynamic enolates, acid against base
@@ -156,7 +156,7 @@ export const U9_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "A trace of acid lets propan-2-one tautomerise. Spot its enol.",
+          "prompt": "A trace of acid lets propan-2-one tautomerize. Spot its enol.",
           "correctOptionId": "enol",
           "options": [
             {
@@ -289,7 +289,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "ol",
               "text": "Cyclohexanol",
-              "why": "Cyclohexanol has two more H, but tautomerisation only moves one."
+              "why": "Cyclohexanol has two more H, but tautomerization only moves one."
             },
             {
               "id": "enone",
@@ -299,7 +299,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The keto form is the favoured tautomer. Left to itself, a simple enol settles back to it.",
+      "explanation": "The keto form is the favored tautomer. Left to itself, a simple enol settles back to it.",
       "provenance": "scripts/u9_pools.py: keto form from RDKit's tautomer canonicaliser. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -379,7 +379,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Tautomers share one formula because all that moves between them is an H and a double bond.",
-      "provenance": "scripts/u9_pools.py: formula and hybridisation compared by RDKit. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u9_pools.py: formula and hybridization compared by RDKit. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -497,7 +497,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "end",
               "text": "An H on an end CH₃",
-              "why": "An end CH₃ gives a carbanion stabilised by one C=O only, near pKa 20."
+              "why": "An end CH₃ gives a carbanion stabilized by one C=O only, near pKa 20."
             }
           ]
         }
@@ -566,28 +566,28 @@ export const U9_POOLS: UnitPools = {
             1
           ],
           "prompt": "Choose a base strong enough to deprotonate diethyl malonate fully.",
-          "brief": "pKa: malonate CH₂ 10, ethanol 16, carbonic acid 6.4, hydronium -1.7.",
+          "brief": "pKa: malonate CH₂ 13, ethanol 16, carbonic acid 6.4, hydronium -1.7.",
           "correctOptionId": "NaOEt",
           "options": [
             {
               "id": "NaHCO3",
               "text": "NaHCO₃",
-              "why": "Carbonic acid, pKa 6.4, is a stronger acid than the C-H at 10. Keq ≈ 10^(6.4 − 10) = 10^-3.6, so the proton stays put."
+              "why": "Carbonic acid, pKa 6.4, is a stronger acid than the C-H at 13. Keq ≈ 10^(6.4 − 13) = 10^-6.6, so the proton stays put."
             },
             {
               "id": "H2O",
               "text": "Water alone",
-              "why": "The acid formed would be hydronium, pKa -1.7, far stronger than the C-H at 10. Keq ≈ 10^(-1.7 − 10) = 10^-11.7, so water barely removes it."
+              "why": "The acid formed would be hydronium, pKa -1.7, far stronger than the C-H at 13. Keq ≈ 10^(-1.7 − 13) = 10^-14.7, so water barely removes it."
             },
             {
               "id": "NaOEt",
               "text": "NaOEt",
-              "why": "The CH₂ between two esters is pKa 10. Ethanol, pKa 16, is the weaker acid, so the equilibrium lands on the enolate: Keq ≈ 10^(16 − 10) = 10^6."
+              "why": "The CH₂ between two esters is pKa 13. Ethanol, pKa 16, is the weaker acid, so the equilibrium lands on the enolate: Keq ≈ 10^(16 − 13) = 10^3."
             }
           ]
         }
       },
-      "explanation": "A doubly activated C-H needs only an alkoxide. At about pKa 10 it is a stronger acid than ethanol, so ethoxide takes the proton and keeps it. The C-H is pKa 10 and ethanol is 16. Ethanol has the higher pKa, so it is the weaker acid: Keq ≈ 10^(16 − 10) = 10^6.",
+      "explanation": "A doubly activated C-H needs only an alkoxide. At about pKa 13, malonate is a stronger acid than ethanol, so ethoxide takes nearly every proton. The C-H is pKa 13 and ethanol is 16. Ethanol has the higher pKa, so it is the weaker acid: Keq ≈ 10^(16 − 13) = 10^3.",
       "provenance": "scripts/u9_pools.py: Rule P on the course pKa table. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -714,7 +714,7 @@ export const U9_POOLS: UnitPools = {
       "solution": {
         "whatHappened": "Acetic acid is the most acidic and ethyl acetate the least. In between come the dione, then ethanol, then propan-2-one.",
         "why": "Each step down has a conjugate base that holds its charge less well, so its H is harder to remove.",
-        "lookAt": "Look for the O-H or C-H whose anion is best stabilised, since that H is the most acidic one."
+        "lookAt": "Look for the O-H or C-H whose anion is best stabilized, since that H is the most acidic one."
       },
       "distractors": [
         {
@@ -999,7 +999,7 @@ export const U9_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Decide the hybridisation of an α-carbon once it is part of an enolate.",
+          "prompt": "Decide the hybridization of an α-carbon once it is part of an enolate.",
           "correctOptionId": "sp2",
           "options": [
             {
@@ -1021,7 +1021,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Deprotonation leaves the enolate carbon planar. A stereocentre at that carbon is lost as a result.",
-      "provenance": "scripts/u9_pools.py: hybridisation from RDKit. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u9_pools.py: hybridization from RDKit. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1169,7 +1169,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "cOO",
               "text": "The central C and both C=O oxygens",
-              "why": "The carbanion delocalises into each C=O, so the charge sits on carbon and on both carbonyl oxygens."
+              "why": "The carbanion delocalizes into each C=O, so the charge sits on carbon and on both carbonyl oxygens."
             },
             {
               "id": "cO",
@@ -1519,7 +1519,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Thermodynamic means most stable, which for an enolate is the most substituted C=C. Alkyl groups stabilise it the same way they stabilise an alkene.",
+      "explanation": "Thermodynamic means most stable, which for an enolate is the most substituted C=C. Alkyl groups stabilize it the same way they stabilize an alkene.",
       "provenance": "scripts/u9_pools.py: alkene substitution counted on each enolate. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LDA at -78 C removes the alpha H on the carbon with more H (kinetic); an alkoxide, warm, equilibrates to the more substituted enolate (thermodynamic).",
       "placeholder": true
     },
@@ -1877,7 +1877,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "enol",
               "text": "The neutral enol",
-              "why": "Acid speeds up tautomerisation to the enol, whose C=C is the nucleophile. The ketone itself does not attack Br₂."
+              "why": "Acid speeds up tautomerization to the enol, whose C=C is the nucleophile. The ketone itself does not attack Br₂."
             }
           ]
         }
@@ -2748,7 +2748,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "H2",
               "text": "Hydrogen gas",
-              "why": "Nothing gets oxidised here. Removing H₂ would need a catalyst or an oxidant."
+              "why": "Nothing gets oxidized here. Removing H₂ would need a catalyst or an oxidant."
             },
             {
               "id": "MeOH",
@@ -3748,7 +3748,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "ket",
               "text": "A ketone is more stable than an ester",
-              "why": "The ketone is less stabilised than the ester, which is why the earlier steps are uphill."
+              "why": "The ketone is less stabilized than the ester, which is why the earlier steps are uphill."
             },
             {
               "id": "deprot",
@@ -4926,7 +4926,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "I2",
               "text": "I₂",
-              "why": "Iodide leaves as the anion, since nothing gets oxidised here."
+              "why": "Iodide leaves as the anion, since nothing gets oxidized here."
             },
             {
               "id": "CH3Li",
@@ -5680,11 +5680,11 @@ export const U9_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "jones": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "h3o": {
                 "to": [],
@@ -6449,11 +6449,11 @@ export const U9_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "jones": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "h3o": {
                 "to": [],
@@ -6597,7 +6597,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Step 1: PCC oxidises the secondary alcohol to cyclohexanone. Chromic acid (Na₂Cr₂O₇, H₂SO₄) does the same here, so it counts too. Step 2: LDA turns the ketone into its enolate. Step 3: the enolate's α-carbon attacks CH₃COCl, and Cl leaves, giving the 1,3-diketone. LDA on the alcohol would only take the O-H proton.",
+      "explanation": "Step 1: PCC oxidizes the secondary alcohol to cyclohexanone. Chromic acid (Na₂Cr₂O₇, H₂SO₄) does the same here, so it counts too. Step 2: LDA turns the ketone into its enolate. Step 3: the enolate's α-carbon attacks CH₃COCl, and Cl leaves, giving the 1,3-diketone. LDA on the alcohol would only take the O-H proton.",
       "provenance": "scripts/u9_pools.py: every step run through the oxidation, enolate and acylation steps; Chad's Prep 21.10 asks for this target. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step; LDA makes the whole enolate, at the carbon with more H, and an alkoxide base is not used for alkylation; an LDA enolate takes an acyl chloride at carbon; Br2 in acid adds one Br on the more substituted alpha carbon; pyridine and heat remove HBr from an alpha-bromo ketone to give the enone; cuprates add 1,4 and Grignard reagents add 1,2. Accepted routes found by the model: 2.",
       "placeholder": true
     },
@@ -6777,7 +6777,7 @@ export const U9_POOLS: UnitPools = {
           ],
           "prompt": "Say why NaOEt is strong enough for diethyl malonate.",
           "brief": "pKa: ethanol 16, diisopropylamine 35.",
-          "correctOptionId": "ten",
+          "correctOptionId": "two",
           "options": [
             {
               "id": "strong",
@@ -6785,9 +6785,9 @@ export const U9_POOLS: UnitPools = {
               "why": "It is much weaker, since ethanol is pKa 16 and diisopropylamine 35."
             },
             {
-              "id": "ten",
-              "text": "Its central C-H is near pKa 10",
-              "why": "Ethanol, pKa 16, is the weaker acid, so ethoxide takes the proton fully: Keq ≈ 10^(16 − 10) = 10^6."
+              "id": "two",
+              "text": "Its central C-H is near pKa 13",
+              "why": "Ethanol, pKa 16, is the weaker acid, so nearly every malonate becomes its enolate: Keq ≈ 10^(16 − 13) = 10^3."
             },
             {
               "id": "twenty",
@@ -6797,7 +6797,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "With two carbonyls beside it, the C-H drops to about pKa 10, below ethanol. That means a mild base is enough. Ethanol, the acid ethoxide forms, is 16 and the C-H is 10. Ethanol has the higher pKa, so it is the weaker acid: Keq ≈ 10^(16 − 10) = 10^6.",
+      "explanation": "With two ester carbonyls beside it, the C-H drops to about pKa 13, below ethanol. That means a mild base is enough. Ethanol, the acid ethoxide forms, is 16 and the C-H is 13. Ethanol has the higher pKa, so it is the weaker acid: Keq ≈ 10^(16 − 13) = 10^3.",
       "provenance": "scripts/u9_pools.py: Rule P on the course pKa table. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -7150,12 +7150,12 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "me",
               "text": "An H on the acetyl CH₃",
-              "why": "Only one C=O stabilises that anion, which puts this H at pKa 20."
+              "why": "Only one C=O stabilizes that anion, which puts this H at pKa 20."
             },
             {
               "id": "et",
               "text": "An H on the ethyl group",
-              "why": "That H is not next to a C=O at all, so nothing stabilises its anion. It is an alkane C-H, pKa 50."
+              "why": "That H is not next to a C=O at all, so nothing stabilizes its anion. It is an alkane C-H, pKa 50."
             },
             {
               "id": "mid",
@@ -7285,13 +7285,13 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "12",
               "text": "The 1,2-adduct",
-              "why": "This is 1,2-addition at the C=O, but stabilised enolates add 1,4."
+              "why": "This is 1,2-addition at the C=O, but stabilized enolates add 1,4."
             }
           ]
         }
       },
-      "explanation": "Conjugation with the C=O leaves the β-carbon electron-poor. In a Michael addition, a soft, stabilised nucleophile adds there.",
-      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "explanation": "Conjugation with the C=O leaves the β-carbon electron-poor. In a Michael addition, a soft, stabilized nucleophile adds there.",
+      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7330,7 +7330,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Conjugate addition is at the β-carbon, because resonance with the C=O puts a partial positive charge there.",
-      "provenance": "scripts/u9_pools.py: Rule K, the beta carbon of the acceptor. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K, the beta carbon of the acceptor. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7413,7 +7413,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "C≡N pulls electrons out of the C=C the way a C=O does, so the β-carbon is electron-poor here too. That makes an unsaturated nitrile a Michael acceptor.",
-      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7432,7 +7432,7 @@ export const U9_POOLS: UnitPools = {
             1
           ],
           "prompt": "NaOEt is the base. Pick the best Michael donor.",
-          "brief": "pKa: C-H between two C=O 10, ketone α-H 20, ethanol 16.",
+          "brief": "pKa: malonate C-H 13, ketone α-H 20, ethanol 16.",
           "correctOptionId": "mal",
           "options": [
             {
@@ -7448,13 +7448,13 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "mal",
               "text": "Diethyl propanedioate",
-              "why": "Its C-H is pKa 10, below ethanol's 16, so ethoxide makes the stabilised enolate fully. That enolate adds 1,4."
+              "why": "Its C-H is pKa 13, below ethanol's 16, so ethoxide makes the stabilized enolate fully. That enolate adds 1,4."
             }
           ]
         }
       },
-      "explanation": "A mild base deprotonates a 1,3-dicarbonyl fully, and its stabilised enolate adds 1,4. That is why Michael donors are usually 1,3-dicarbonyls. Ethoxide forms ethanol, pKa 16. The malonate C-H is pKa 10, so Keq ≈ 10^(16 − 10) = 10^6 and it is deprotonated fully. The ketone C-H is pKa 20, so Keq ≈ 10^(16 − 20) = 10^-4 and only a trace forms.",
-      "provenance": "scripts/u9_pools.py: most acidic C-H from pka.ts. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "explanation": "A mild base deprotonates a 1,3-dicarbonyl fully, and its stabilized enolate adds 1,4. That is why Michael donors are usually 1,3-dicarbonyls. Ethoxide forms ethanol, pKa 16. The malonate C-H is pKa 13, so Keq ≈ 10^(16 − 13) = 10^3 and it is deprotonated fully. The ketone C-H is pKa 20, so Keq ≈ 10^(16 − 20) = 10^-4 and only a trace forms.",
+      "provenance": "scripts/u9_pools.py: most acidic C-H from pka.ts. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7493,7 +7493,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "An ester C=O pulls on the C=C the same way a ketone's does, so the acrylate's β-carbon is where the dione's carbon adds.",
-      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7526,13 +7526,13 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "12",
               "text": "The ring alcohol from 1,2-addition",
-              "why": "That is 1,2-addition to the ring C=O, whereas a stabilised enolate adds 1,4."
+              "why": "That is 1,2-addition to the ring C=O, whereas a stabilized enolate adds 1,4."
             }
           ]
         }
       },
       "explanation": "In a cyclic enone, C3 is the β-carbon of the C=C-C=O. A Michael donor adds there.",
-      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7572,7 +7572,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Michael, then the malonic ester ending. Hot acid hydrolyses both esters, and one CO₂H leaves because two sit on the same carbon.",
-      "provenance": "scripts/u9_pools.py: Rule K, then Rule M. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K, then Rule M. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7611,7 +7611,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A Stork enamine is a soft carbon nucleophile, like a stabilised enolate, so it does Michael additions too.",
+      "explanation": "A Stork enamine is a soft carbon nucleophile, like a stabilized enolate, so it does Michael additions too.",
       "provenance": "scripts/u9_pools.py: Rule N with Rule K, then hydrolysis. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a secondary amine gives an enamine; a primary amine gives an imine; the enamine carbon is the nucleophile.",
       "placeholder": true
     },
@@ -7653,7 +7653,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "A cuprate is soft, so it adds 1,4. The methyl goes to the β-carbon, and the C=O comes back on workup.",
-      "provenance": "scripts/u9_pools.py: Rule K with methyl. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K with methyl. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7692,7 +7692,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Here the reagent decides 1,2 against 1,4. A Grignard is hard, so it goes straight for the C=O carbon.",
-      "provenance": "scripts/u9_pools.py: Rule A at the C=O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule A at the C=O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7731,7 +7731,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "The soft cuprate goes to the β-carbon, while the hard Grignard and RLi go to the C=O carbon. Reach for the cuprate for 1,4 and the Grignard or RLi for 1,2.",
-      "provenance": "scripts/u9_pools.py: the course's reagent rule. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: the course's reagent rule. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7770,7 +7770,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "In any C=C-C=O the β-carbon is electron-poor, ring or no ring. So a cuprate adds 1,4 to this acyclic enone as well.",
-      "provenance": "scripts/u9_pools.py: Rule K with ethyl. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K with ethyl. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7810,7 +7810,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "The group on copper is the group that arrives, so read the cuprate off the new substituent at C3.",
-      "provenance": "scripts/u9_pools.py: Rule K run for each cuprate. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K run for each cuprate. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -7849,7 +7849,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "A cuprate still adds to a β-carbon that already carries two groups. A 1,4-addition can build a quaternary carbon that way.",
-      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     match({
@@ -7884,12 +7884,12 @@ export const U9_POOLS: UnitPools = {
             "id": "mal",
             "left": "Malonate enolate on an enone",
             "right": "β-carbon gains CH(CO₂Et)₂",
-            "why": "A stabilised enolate adds 1,4, which is a Michael addition."
+            "why": "A stabilized enolate adds 1,4, which is a Michael addition."
           }
         ]
       },
-      "explanation": "Cuprates and stabilised enolates add 1,4 because they are soft. Grignards are hard, so they add 1,2.",
-      "provenance": "scripts/u9_pools.py: Rule K and Rule A run on cyclohexenone. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2."
+      "explanation": "Cuprates and stabilized enolates add 1,4 because they are soft. Grignards are hard, so they add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K and Rule A run on cyclohexenone. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2."
     }),
     {
       "id": "u9-cu-trap",
@@ -7928,7 +7928,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Until water goes in, the enolate left by a 1,4-addition is still a nucleophile at C2. An alkyl halide added then can trap it.",
-      "provenance": "scripts/u9_pools.py: Rule K, then Rule H at the enolate carbon Rule K leaves. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K, then Rule H at the enolate carbon Rule K leaves. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -9161,11 +9161,11 @@ export const U9_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "jones": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "h3o": {
                 "to": [],
@@ -9216,11 +9216,11 @@ export const U9_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "jones": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "h3o": {
                 "to": [],
@@ -9269,11 +9269,11 @@ export const U9_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "jones": {
                 "to": [],
-                "note": "This oxidises an alcohol, and this molecule has no O-H."
+                "note": "This oxidizes an alcohol, and this molecule has no O-H."
               },
               "h3o": {
                 "to": [],
@@ -9388,7 +9388,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Step one is a Michael addition, which makes a 1,5-diketone because the enolate adds to the β-carbon of the enone.",
-      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -9540,7 +9540,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "H2",
               "text": "H₂",
-              "why": "No H₂ comes off, because nothing in this step gets oxidised."
+              "why": "No H₂ comes off, because nothing in this step gets oxidized."
             }
           ]
         }
@@ -9828,7 +9828,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "A cuprate attacks an enone at the β-carbon. So a group β to a ketone hints that a conjugate addition put it there.",
-      "provenance": "scripts/u9_pools.py: Rule K run for each option. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K run for each option. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -10215,7 +10215,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "H2",
               "text": "H₂",
-              "why": "No H₂ comes off, because enamine formation oxidises nothing."
+              "why": "No H₂ comes off, because enamine formation oxidizes nothing."
             },
             {
               "id": "NH3",
@@ -10818,7 +10818,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "H2",
               "text": "H₂",
-              "why": "Giving off H₂ would be an oxidation, but nothing here gets oxidised."
+              "why": "Giving off H₂ would be an oxidation, but nothing here gets oxidized."
             },
             {
               "id": "MeOH",
@@ -10947,7 +10947,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A Knoevenagel is an aldol condensation with a stabilised donor, which is why a weak amine base is enough.",
+      "explanation": "A Knoevenagel is an aldol condensation with a stabilized donor, which is why a weak amine base is enough.",
       "provenance": "scripts/u9_pools.py: Rule A then E1cb. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -11007,7 +11007,7 @@ export const U9_POOLS: UnitPools = {
             1
           ],
           "prompt": "A Knoevenagel uses a weak amine base. Pick the donor that base can enolise.",
-          "brief": "pKa: C-H between two C=O 10, ketone α-H 20, ester α-H 25, protonated amine 10.",
+          "brief": "pKa: malonate C-H 13, ketone α-H 20, ester α-H 25, protonated amine 10.",
           "correctOptionId": "mal",
           "options": [
             {
@@ -11023,12 +11023,12 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "mal",
               "text": "Diethyl propanedioate",
-              "why": "Its C-H, pKa 10, matches the protonated amine at 10, so it is acidic enough for a weak base."
+              "why": "Its C-H, pKa 13, is only a little above the protonated amine at 10, so a weak base makes a little enolate at a time, and it is used up as it forms."
             }
           ]
         }
       },
-      "explanation": "Knoevenagel donors sit between two withdrawing groups, because a weak amine base needs a C-H near pKa 10. A weak amine base forms a protonated amine, pKa 10. Malonate: Keq ≈ 10^(10 − 10) = 10^0, enough enolate to react. Ketone: Keq ≈ 10^(10 − 20) = 10^-10. Ester: Keq ≈ 10^(10 − 25) = 10^-15.",
+      "explanation": "Knoevenagel donors sit between two withdrawing groups, because a weak amine base needs a C-H that is far more acidic than a plain ketone's. A weak amine base forms a protonated amine, pKa 10. Malonate: Keq ≈ 10^(10 − 13) = 10^-3, a little enolate at a time, and it is used up as it forms. Ketone: Keq ≈ 10^(10 − 20) = 10^-10. Ester: Keq ≈ 10^(10 − 25) = 10^-15.",
       "provenance": "scripts/u9_pools.py: most acidic site from pka.ts. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -11125,13 +11125,13 @@ export const U9_POOLS: UnitPools = {
             1
           ],
           "prompt": "Diethyl malonate and propanal condense with piperidine. Work out the product.",
-          "brief": "pKa: malonate CH₂ 10, aldehyde α-H 20, protonated amine 10.",
+          "brief": "pKa: malonate CH₂ 13, aldehyde α-H 20, protonated amine 10.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "self",
               "text": "2-methylpent-2-enal",
-              "why": "2-Methylpent-2-enal is propanal with itself. The malonate, pKa 10, is far more acidic than propanal's α-H at 20, so it is the donor."
+              "why": "2-Methylpent-2-enal is propanal with itself. The malonate, pKa 13, is far more acidic than propanal's α-H at 20, so it is the donor."
             },
             {
               "id": "ald",
@@ -11146,7 +11146,7 @@ export const U9_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Aliphatic aldehydes work as acceptors too. The malonate is so much more acidic that propanal never gets to be the donor. Piperidine forms a protonated amine, pKa 10. The malonate C-H is pKa 10, so Keq ≈ 10^(10 − 10) = 10^0. Propanal's α-H is pKa 20, so Keq ≈ 10^(10 − 20) = 10^-10.",
+      "explanation": "Aliphatic aldehydes work as acceptors too. The malonate is so much more acidic that propanal never gets to be the donor. Piperidine forms a protonated amine, pKa 10. The malonate C-H is pKa 13, so Keq ≈ 10^(10 − 13) = 10^-3. Propanal's α-H is pKa 20, so Keq ≈ 10^(10 − 20) = 10^-10.",
       "provenance": "scripts/u9_pools.py: Rule A then E1cb. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -12168,13 +12168,13 @@ export const U9_POOLS: UnitPools = {
             2
           ],
           "prompt": "NaOEt alkylates diethyl malonate, but cyclohexanone needs LDA. Choose why.",
-          "brief": "pKa: malonate C-H 10, ketone α-H 20, ethanol 16, diisopropylamine 35.",
+          "brief": "pKa: malonate C-H 13, ketone α-H 20, ethanol 16, diisopropylamine 35.",
           "correctOptionId": "gap",
           "options": [
             {
               "id": "weak",
               "text": "NaOEt cannot take any C-H",
-              "why": "It takes the malonate C-H fully: Keq ≈ 10^(16 − 10) = 10^6."
+              "why": "It takes the malonate C-H fully: Keq ≈ 10^(16 − 13) = 10^3."
             },
             {
               "id": "ester",
@@ -12184,12 +12184,12 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "gap",
               "text": "Ethanol's pKa lies between the two C-H",
-              "why": "Ethanol, 16, sits above the malonate C-H at 10 and below the ketone C-H at 20."
+              "why": "Ethanol, 16, sits above the malonate C-H at 13 and below the ketone C-H at 20."
             }
           ]
         }
       },
-      "explanation": "Compare each C-H with ethanol, the acid that ethoxide forms. Malonate: Keq ≈ 10^(16 − 10) = 10^6, so ethoxide takes it fully. Cyclohexanone: Keq ≈ 10^(16 − 20) = 10^-4, so only a trace forms. LDA's diisopropylamine fixes that: Keq ≈ 10^(35 − 20) = 10^15.",
+      "explanation": "Compare each C-H with ethanol, the acid that ethoxide forms. Malonate: Keq ≈ 10^(16 − 13) = 10^3, so ethoxide takes it fully. Cyclohexanone: Keq ≈ 10^(16 − 20) = 10^-4, so only a trace forms. LDA's diisopropylamine fixes that: Keq ≈ 10^(35 − 20) = 10^15.",
       "provenance": "scripts/u9_pools.py: Rule P on the course pKa table. OpenStax Organic Chemistry ch. 22 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -14017,7 +14017,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "On an enone the reagent decides. A cuprate adds 1,4, at the β-carbon; a Grignard adds 1,2, at the C=O carbon.",
-      "provenance": "scripts/u9_pools.py: Rule K with ethyl, against Rule A at the C=O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K with ethyl, against Rule A at the C=O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -14098,7 +14098,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Find the 1,5-dicarbonyl and cut the bond from its middle carbon to the β-carbon. The side with the most acidic C-H was the donor; the other side was the enone.",
-      "provenance": "scripts/u9_pools.py: Rule K run forward on each pair. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2.",
+      "provenance": "scripts/u9_pools.py: Rule K run forward on each pair. OpenStax Organic Chemistry ch. 23 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2.",
       "placeholder": true
     },
     {
@@ -14122,7 +14122,7 @@ export const U9_POOLS: UnitPools = {
             {
               "id": "12",
               "text": "A 1,2-adduct",
-              "why": "That adds 1,2 to the enone's C=O. A stabilised enolate adds 1,4."
+              "why": "That adds 1,2 to the enone's C=O. A stabilized enolate adds 1,4."
             },
             {
               "id": "p",
@@ -14218,7 +14218,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Look for the branch β to the C=O. A cuprate can put a group there in one step. The acetoacetic route would need a secondary halide for the same carbons.",
-      "provenance": "scripts/u9_pools.py: Rule K, Rule A and the acetoacetic route run on each option, with the halide class read by RDKit. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2; SN2 by an enolate wants a methyl or primary halide; a tertiary halide eliminates and an aryl halide does not react.",
+      "provenance": "scripts/u9_pools.py: Rule K, Rule A and the acetoacetic route run on each option, with the halide class read by RDKit. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2; SN2 by an enolate wants a methyl or primary halide; a tertiary halide eliminates and an aryl halide does not react.",
       "placeholder": true
     },
     {
@@ -14514,7 +14514,7 @@ export const U9_POOLS: UnitPools = {
         }
       },
       "explanation": "Michael first, then the malonic ending. Most of the carbons come from the ring you started with, and the malonate adds a CH₂CO₂H.",
-      "provenance": "scripts/u9_pools.py: Rule K, then Rule M. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2; a beta-keto or malonic acid loses CO2 on heating.",
+      "provenance": "scripts/u9_pools.py: Rule K, then Rule M. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2; a beta-keto or malonic acid loses CO2 on heating.",
       "placeholder": true
     },
     {

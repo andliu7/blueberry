@@ -40,14 +40,14 @@ export const ORDERING_PROBLEMS: readonly Problem[] = Object.freeze([
     difficulty: 1300,
     prompt:
       "Put these four acidic sites in order, most acidic first: a carboxylic acid O-H, a phenol " +
-      "O-H, the C-H between two carbonyls of a malonic ester, and the alpha C-H of a plain ketone. " +
+      "O-H, the C-H between two carbonyls, and the alpha C-H of a plain ketone. " +
       "Two of them sit on the same rung, so either order between those two is accepted.",
     answer: createOrderingAnswer({
       criterion: "most acidic",
       items: [
         { id: "carboxylic-acid", text: "A carboxylic acid O-H" },
         { id: "phenol", text: "A phenol O-H" },
-        { id: "beta-dicarbonyl", text: "The C-H between the two carbonyls of a malonic ester" },
+        { id: "beta-dicarbonyl", text: "The C-H between two carbonyls" },
         { id: "ketone-alpha", text: "The alpha C-H of a plain ketone" },
       ],
       correctOrder: ["carboxylic-acid", "phenol", "beta-dicarbonyl", "ketone-alpha"],
@@ -65,13 +65,13 @@ export const ORDERING_PROBLEMS: readonly Problem[] = Object.freeze([
     ],
     solution: {
       whatHappened:
-        "Carboxylic acid at about 5, then phenol and the malonic ester C-H level with each other at " +
+        "Carboxylic acid at about 5, then phenol and the C-H between two carbonyls level with each other at " +
         "about 10, then the plain ketone alpha C-H at about 20.",
       why:
         "Each rung is an argument about where the negative charge goes once the proton is gone. The " +
         "carboxylate splits its charge evenly between two oxygens, which is the best of the four. " +
         "The phenoxide spreads its charge into the ring, onto three carbons that hold it less " +
-        "willingly than oxygen does. The malonic ester anion sits between two carbonyls and sends " +
+        "willingly than oxygen does. The carbanion between two carbonyls sends " +
         "its charge onto two oxygens, which is why one extra carbonyl is worth ten orders of " +
         "magnitude. A plain ketone enolate has only one carbonyl to lean on.",
       lookAt:
@@ -110,12 +110,12 @@ export const ORDERING_PROBLEMS: readonly Problem[] = Object.freeze([
         explanation: {
           whatHappened:
             "The top two are placed correctly and the last two are exchanged, putting the plain " +
-            "ketone alpha C-H above the malonic ester C-H.",
+            "ketone alpha C-H above the C-H between two carbonyls.",
           why:
-            "Both of those protons are alpha to a carbonyl, and the malonic ester C-H is alpha to " +
+            "Both of those protons are alpha to a carbonyl, and the C-H between two carbonyls is alpha to " +
             "two. The second carbonyl gives the anion a second oxygen to put the charge on, which " +
             "is worth about ten orders of magnitude: about 10 against about 20. That single gap is " +
-            "the reason the malonic ester synthesis runs with sodium ethoxide while a plain ketone " +
+            "the reason sodium ethoxide is enough for a C-H between two carbonyls while a plain ketone " +
             "needs a much stronger base.",
           lookAt:
             "Count the carbonyls flanking each alpha carbon before ranking those two. One carbonyl " +
@@ -131,17 +131,17 @@ export const ORDERING_PROBLEMS: readonly Problem[] = Object.freeze([
         },
         explanation: {
           whatHappened:
-            "This puts the malonic ester C-H first, ahead of the carboxylic acid, with the rest of " +
+            "This puts the C-H between two carbonyls first, ahead of the carboxylic acid, with the rest of " +
             "the ladder in an accepted order.",
           why:
             "Both anions spread their charge over two oxygens, so the two look alike on paper, and " +
             "the carboxylate still wins by five orders of magnitude. Its two oxygens are attached " +
             "directly to the carbon that lost the proton and they are identical, so the charge is " +
-            "split evenly. The malonic ester anion has a carbon between it and each oxygen, so the " +
+            "split evenly. The carbanion between two carbonyls has a carbon between it and each oxygen, so the " +
             "charge starts on carbon and is only shared outward from there.",
           lookAt:
             "Ask where the charge STARTS in each conjugate base. On the carboxylate it starts on " +
-            "oxygen, and on the malonic ester anion it starts on carbon.",
+            "oxygen, and on the carbanion between two carbonyls it starts on carbon.",
         },
       },
     ],

@@ -1,0 +1,158 @@
+/*
+ * The site's Me pages (#/d and #/d/...) wear the game's Me tab and Settings.
+ *
+ * The game's own files draw the card, the section tabs and the rows
+ * (game/theme.css, game/tabs/me/me.css, game/app/ui/press.css). This file only
+ * points the site's color names at the game's, so the older panels follow, and
+ * adds what the game's screen has no need for: links as tabs, the name at the
+ * top of the column, and the line under a title.
+ */
+
+.me-site {
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-display);
+  --site-display: var(--font-display);
+  --site-hairline: var(--btn-line);
+  --site-border: var(--btn-line);
+  --site-quiet: var(--bb-muted-foreground);
+  --site-faint: var(--bb-muted-foreground);
+  --site-nav-wash: var(--bb-muted);
+  --site-nav-wash-press: var(--bb-muted);
+  --site-nav-ink: var(--bb-primary-ink);
+  --bb-deep: var(--bb-foreground);
+  --bb-sheet: var(--bb-card);
+  --bb-wash: var(--bb-muted);
+  --bb-blue-ink: var(--bb-primary-ink);
+  --bb-progress-edge: var(--good);
+  font-family: var(--font-display);
+  color: var(--bb-foreground);
+}
+
+/* The page already sets the width and the side margins. */
+.me-site .me {
+  --me-nav-top: 3.8125rem;
+  max-width: none;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .me-site .me {
+    --me-nav-top: 4.8125rem;
+  }
+}
+
+/* The page title sits above the tabs here, so the tabs keep clear of it. */
+.me-site .me--panes > .me-panes-host:first-child .me-nav {
+  margin-top: 0;
+}
+
+/* Each section here has its own address, so a tab is a link. */
+.me-site .me-nav-item[aria-current="page"] {
+  background: var(--tab-active);
+  border-color: var(--tab-active-line);
+  color: var(--bb-primary-ink);
+}
+@media (hover: hover) {
+  .me-site .me-nav-item[aria-current="page"]:hover {
+    background: var(--tab-active);
+    color: var(--bb-primary-ink);
+  }
+}
+
+.me-site__lead {
+  max-width: 38rem;
+  margin: -0.25rem 0 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--bb-muted-foreground);
+}
+/* Reading width for the text panels. The plans use the whole pane. */
+.me-site__narrow {
+  max-width: 42rem;
+}
+.me-site__group + .me-site__group {
+  margin-top: 1.75rem;
+}
+
+/* Who you are, and sign in or out: in the column only. A phone has them on Profile. */
+.me-site__who,
+.me-site__out {
+  display: none;
+}
+@container me-panes (min-width: 42rem) {
+  .me-site__who,
+  .me-site__out {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.625rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .me-site__who {
+    margin-bottom: 0.5rem;
+  }
+  .me-site__out {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+    border: 0;
+    background: transparent;
+    font: 800 0.9375rem/1.2 var(--font-display);
+    text-align: left;
+    cursor: pointer;
+  }
+}
+@media (hover: hover) {
+  .me-site__who:hover,
+  .me-site__out:hover {
+    background: var(--bb-muted);
+  }
+}
+.me-site__who:focus-visible,
+.me-site__out:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: -3px;
+}
+.me-site__face {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--bb-muted);
+  color: var(--bb-primary-ink);
+}
+.me-site__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A switch on its own, next to its words. The invisible edge makes it 44px tall. */
+.me-site__switch {
+  padding: 0.375rem 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+}
+.me-site__switch:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+/* Your state in a word: the outlined badge the plans use. */
+.me-site__badge {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  color: var(--bb-primary-ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.5;
+}

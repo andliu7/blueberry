@@ -898,9 +898,12 @@ main:has(> * > .lesson-frame) {
      full-bleed gutter; this is the tray's own padding anywhere else. */
   padding: 1rem 1rem 1rem;
   z-index: 5;
-  animation: answer-tray-in 260ms cubic-bezier(0.35, 1.5, 0.45, 0.95) both;
 }
+/* Only a wrong tray moves: it rises with its glow. On a right answer the check
+   mark in the middle of the screen is the one thing that moves (owner, 29 Dec
+   2026), so that tray is simply there and the progress bar jumps to its place. */
 .answer-tray--wrong {
+  animation: answer-tray-in 260ms cubic-bezier(0.35, 1.5, 0.45, 0.95) both;
   --tray-bg: var(--tray-bad-bg);
   --tray-line: var(--tray-bad-line);
   --tray-ink: var(--tray-bad-ink);
@@ -911,7 +914,8 @@ main:has(> * > .lesson-frame) {
    panel's top edge as it slides up, brightest while Bloom shakes, then a faint
    warmth that stays with the panel. Only its strength changes, so it is cheap
    to draw, and it never takes a tap from the answers above. */
-.answer-tray--wrong::before {
+.answer-tray--wrong::before,
+.answer-sheet--wrong::before {
   content: "";
   position: absolute;
   inset: auto 0 100%;
@@ -926,6 +930,14 @@ main:has(> * > .lesson-frame) {
   22% { opacity: 0.85; }
   55% { opacity: 0.85; }
   100% { opacity: 0.22; }
+}
+/* Bloom's topic look (two ghosts for resonance, sparks for a cation) loops on its own. Beside a right answer it holds
+   one frame, picked so the look can still be read. */
+:is(.answer-tray--right, [data-answer-sheet="good"]) .berry-origin[data-motion="still"] :is(.berry-ghost, .berry-halo, .berry-half--l, .berry-half--r, .berry-spark, .berry-puff, .berry-fishhook *) {
+  animation-play-state: paused;
+}
+:is(.answer-tray--right, [data-answer-sheet="good"]) .berry-origin[data-motion="still"] :is(.berry-ghost, .berry-fishhook *) {
+  animation-delay: -800ms;
 }
 .answer-tray__row {
   display: flex;
@@ -965,9 +977,11 @@ main:has(> * > .lesson-frame) {
      dark,  wrong  #a4b4ca on #45182a  7.03:1
    The label, the big answer and the Why key inside the body keep the tray's
    own ink; only the running text goes grey. */
+/* The right padding keeps the outline of the answer drawing inside this scrolling box. */
 .answer-tray__body {
   margin-top: 0.5rem;
   padding-left: 0.5rem;
+  padding-right: 0.25rem;
   max-height: 32vh;
   overflow-y: auto;
   color: var(--bb-muted-foreground);
@@ -1082,20 +1096,8 @@ main:has(> * > .lesson-frame) {
   text-transform: uppercase;
   white-space: nowrap;
 }
-/* The ring pulse: one outline that grows off the key and fades, after the
-   tray has slid in (the 260ms delay), so it never moves during the slide. */
-.answer-tray__pulse {
-  position: absolute;
-  inset: 0 0 4px;
-  border-radius: 1rem;
-  border: 3px solid var(--tray-disc);
-  pointer-events: none;
-  opacity: 0;
-  animation: answer-tray-pulse 650ms ease-out 260ms 1 both;
-}
-@keyframes answer-tray-pulse {
-  0% { opacity: 0.9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.12, 1.5); }
+body:has(.answer-tray--right) .lesson-bar__fill {
+  transition: none;
 }
 /* On a phone every line of the wrong panel hides part of a molecule, so its spacing is tighter there. */
 @media (max-width: 767px) {
@@ -1135,10 +1137,34 @@ main:has(> * > .lesson-frame) {
   to { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .answer-tray,
+  .answer-tray--wrong,
   .answer-tray--wrong::before,
-  .answer-tray__pulse {
+  .answer-sheet--wrong::before {
     animation: none;
+  }
+}
+html[data-motion="reduced"] :is(.answer-tray--wrong, .answer-tray--wrong::before, .answer-sheet--wrong::before) {
+  animation: none;
+}
+
+/* On the site's "Draw the product" page (ReactionDrawPage.tsx) the tray stands on the bottom of the
+   screen, over the drawing column. Two classes, because .beat-action-bar sets position: relative. */
+.draw-page__work > .answer-tray {
+  position: sticky;
+  bottom: 0;
+  border: 2px solid var(--tray-line);
+  border-bottom: 0;
+  padding-bottom: 1rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+/* Room between the two drawings and the ring around the focused key. */
+.draw-page__work > .answer-tray .answer-tray__row {
+  row-gap: 0.75rem;
+}
+/* On a phone the site's own bar is fixed to that edge, so the tray stands on top of it. */
+@media (max-width: 767px) {
+  .draw-page__work > .answer-tray {
+    bottom: calc(var(--site-bar-h) + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -1180,6 +1206,21 @@ main:has(> * > .lesson-frame) {
   font-weight: 800;
   font-size: var(--text-scale-sm);
   color: var(--bb-foreground);
+}
+/* What a checkpoint's first answer costs, under its bar until that answer is given. */
+.run-price {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.125rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-scale-sm);
+  font-weight: 700;
+  color: var(--bb-foreground);
+}
+.run-price__bolt {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 /* ------------------------------------------------------------------ */

@@ -18,8 +18,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { plural } from "@/lib/helpers";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { REACTIONS } from "../../../data/reactions";
 import { Berry } from "../../mascot/Berry";
+import { noteCardWorked } from "../../cards/cardLog";
 import { SectionFigure } from "../../cards/sections/SectionFigure";
 import type { Card, DeckSnapshot } from "../../cards/types";
 import { Drawing } from "../../cards/ui/CardFace";
@@ -169,6 +171,7 @@ function LearnRun({ deckId, cards, deckCards, snapshot, answerWith, scopeLabel, 
 
   const answer = (right: boolean, showTray: boolean) => {
     if (card === undefined || entry === undefined) return;
+    noteCardWorked("learn", card.id);
     const next = learnStep(entry, right, pickable(card));
     setProgress((current) => ({ ...current, [card.id]: next }));
     if (right) setRoundRight((value) => value + 1);
@@ -406,6 +409,8 @@ function LearnRun({ deckId, cards, deckCards, snapshot, answerWith, scopeLabel, 
 
       {feedback !== null && (
         <div className={`ct-tray ${feedback.right ? "ct-tray--right" : "ct-tray--wrong"}`} role={feedback.right ? "status" : "alert"}>
+          {/* Only for an answer the app graded: "I knew it" is the student's own word. */}
+          {feedback.right && feedback.rung !== "flash" && <AnswerCheck />}
           <div className="ct-tray__text">
             <span className="ct-tray__title">{feedback.gotIt ? "Got it." : feedback.right ? "Right." : "Not quite."}</span>
             {feedback.rung === "write" && !feedback.right && (

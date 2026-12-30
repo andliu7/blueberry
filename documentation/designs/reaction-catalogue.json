@@ -1081,7 +1081,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "3: ionise, attack, deprotonate (neutral Nu)",
+    "plan_text": "3: ionize, attack, deprotonate (neutral Nu)",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "carbocation, oxonium",
     "student_draws": "1: σ C-LG → LG. 2: lp(O) → C+. 3: lp(base) → H; σ O-H → O",
@@ -1503,7 +1503,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "2: ionise, deprotonate β-H",
+    "plan_text": "2: ionize, deprotonate β-H",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "carbocation",
     "student_draws": "1: σ C-LG → LG. 2: lp(base) → H; σ C-H → C+",
@@ -1661,7 +1661,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "1 inserted step, a fork after ionisation",
+    "plan_text": "1 inserted step, a fork after ionization",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "the more stable cation",
     "student_draws": "σ C-H (or C-C) → C+",
@@ -3563,7 +3563,7 @@
    "mechanism": {
     "plan_text": "initiation, 2 propagation, plus Br2 regeneration from NBS",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
-    "intermediates": "allylic radical, delocalised",
+    "intermediates": "allylic radical, delocalized",
     "student_draws": "fishhooks",
     "steps": [
      {
@@ -5367,7 +5367,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "5 to 6: hydrazone formation (as 7.15), deprotonate N, tautomerise, deprotonate, lose N2, protonate",
+    "plan_text": "5 to 6: hydrazone formation (as 7.15), deprotonate N, tautomerize, deprotonate, lose N2, protonate",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "hydrazone, diazene, carbanion",
     "student_draws": "two-electron arrows per step",
@@ -6475,7 +6475,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "3: protonate OH, ionise, attack",
+    "plan_text": "3: protonate OH, ionize, attack",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "oxonium, carbocation",
     "student_draws": "1: lp(O) → H; σ H-X → X. 2: σ C-O → O. 3: lp(X−) → C+",
@@ -8726,7 +8726,7 @@
     }
    ],
    "mechanism": {
-    "plan_text": "SN2 branch: protonate, SN2 at the less crowded C. SN1 branch (benzylic, 3°): protonate, ionise, attack",
+    "plan_text": "SN2 branch: protonate, SN2 at the less crowded C. SN1 branch (benzylic, 3°): protonate, ionize, attack",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "oxonium, cation on SN1 branch",
     "student_draws": "",
@@ -14672,7 +14672,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "2: cyclic 6-centre loss of CO2, tautomerise",
+    "plan_text": "2: cyclic 6-centre loss of CO2, tautomerize",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "enol",
     "student_draws": "",
@@ -19649,7 +19649,7 @@
    "mechanism": {
     "plan_text": "5: enolate, attack, collapse expels RO−, RO− deprotonates the β-ketoester, workup",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
-    "intermediates": "tetrahedral, stabilised enolate",
+    "intermediates": "tetrahedral, stabilized enolate",
     "student_draws": "",
     "steps": [
      {
@@ -20261,7 +20261,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "deprotonate, SN2, saponify both esters (8.13 x2), acidify, decarboxylate (8.4), tautomerise",
+    "plan_text": "deprotonate, SN2, saponify both esters (8.13 x2), acidify, decarboxylate (8.4), tautomerize",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "enolate, diacid, enol",
     "student_draws": "",
@@ -20724,7 +20724,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "3: enolate (1,3-dicarbonyl), 1,4 attack, protonate (tautomerise)",
+    "plan_text": "3: enolate (1,3-dicarbonyl), 1,4 attack, protonate (tautomerize)",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "enolate, new enolate",
     "student_draws": "",
@@ -24067,7 +24067,7 @@
    "outcomes": [],
    "other_examples": [],
    "mechanism": {
-    "plan_text": "1 concerted [3,3], tautomerise",
+    "plan_text": "1 concerted [3,3], tautomerize",
     "plan_from": "sandbox-reaction-trainer.md section 3 (an authoring plan, parsed by the build)",
     "intermediates": "dienone",
     "student_draws": "",

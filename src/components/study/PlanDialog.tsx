@@ -1,11 +1,11 @@
 /**
  * Making a study plan, and spreading one out again. One dialog for both,
- * because they ask the same thing: from when, until when, which days off, and
- * is that a sane amount a day. Bloom answers the last one as the choices
- * change, before anything is saved.
+ * because they ask the same thing: how many days, and is that a sane amount a
+ * day. Bloom answers the last one as the choices change, before anything is
+ * saved. An exam date is optional, and days off sit under "More choices".
  */
 import { useId, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Minus, Plus, Sparkles } from "lucide-react";
 import { Berry } from "@/game/mascot/Berry";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -14,9 +14,11 @@ import { leadDays, WEEKDAY_NAMES } from "@/lib/calendarCells";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import {
   dateOf,
+  endAfter,
   isDayOff,
   isIso,
   isoOf,
+  MAX_DAYS,
   minutesText,
   plusDays,
   toggleDate,
@@ -43,7 +45,15 @@ export interface PlanChoice {
   readonly examTitle: string;
   readonly unitIds: readonly string[];
   readonly dailyLimit: number;
+  /** Study days, or null when the plan runs up to an exam date instead. */
+  readonly days: number | null;
 }
+
+/** The dates a choice means. With a number of days, the plan ends after that many study days, so a day off never costs one. */
+export function datesOf({ dates, days }: Pick<PlanChoice, "dates" | "days">): Dates {
+  return days === null || !isIso(dates.start) ? dates : { ...dates, examDate: endAfter(dates.start, days, dates.daysOff) };
+}
+const DAY_CHOICES = [3, 7, 14, 30] as const;
 
 export const LIMITS = [30, 60, 120, 180, 240] as const;
 const longDay = (iso: string) => dateOf(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
@@ -59,6 +69,7 @@ export function PlanDialog({
   estimate,
   onDone,
   onClose,
+  onCloseAutoFocus,
 }: {
   mode: "create" | "rebalance";
   today: string;
@@ -71,69 +82,52 @@ export function PlanDialog({
   estimate: string;
   onDone: (choice: PlanChoice) => void;
   onClose: () => void;
+  onCloseAutoFocus: (event: Event) => void;
 }) {
   const [choice, setChoice] = useState(initial);
-  const { dates, unitIds, dailyLimit } = choice;
+  const { unitIds, dailyLimit, days } = choice;
   const setDates = (next: Partial<Dates>) => setChoice((c) => ({ ...c, dates: { ...c.dates, ...next } }));
   const work = useMemo(() => workFor(unitIds), [workFor, unitIds]);
-  const verdict = verdictFor(work, dates, dailyLimit, today);
+  // More days than things to do would leave days with nothing on them, so the plan ends sooner and says so.
+  const fitDays = days === null || work.length === 0 ? days : Math.min(days, work.length);
+  const dates = useMemo(() => datesOf({ dates: choice.dates, days: fitDays }), [choice.dates, fitDays]);
+  const verdict = verdictFor(work, dates, dailyLimit, today, fitDays);
   const ready = verdict.kind === "good" || verdict.kind === "heavy";
+  const fix = verdict.kind === "heavy" ? verdict.fixes[0] : undefined;
   const id = useId();
   const creating = mode === "create";
 
   const done = (
-    <button type="button" className="sch-btn md:w-full" disabled={!ready} onClick={() => onDone(choice)}>
+    <button type="button" className="sch-btn md:w-full" disabled={!ready} onClick={() => onDone({ ...choice, days: fitDays })}>
       <Sparkles aria-hidden className="size-4" />
       {creating ? "Create my plan" : "Rebalance"}
     </button>
   );
+
+  const setDays = (count: number) => setChoice((c) => ({ ...c, days: count }));
+  const applyFix = (picked: Fix) => (picked.kind === "days" ? setDays(picked.days!) : setDates(picked.dates));
+  const offCount = dates.daysOff.weekdays.length + dates.daysOff.dates.length;
+  const moreSaid = `${offCount === 0 ? "no days off" : `${offCount === 1 && dates.daysOff.weekdays.length === 1 ? `${WEEKDAY_LONG[dates.daysOff.weekdays[0]!]}s` : "some days"} off`}, up to ${minutesText(dailyLimit)} a day`;
 
   const pickExam = (exam: KnownExam) =>
     setChoice((c) => ({ ...c, examTitle: exam.title, unitIds: exam.unitIds ?? c.unitIds, dates: { ...c.dates, examDate: exam.date } }));
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="schedule w-[min(58rem,calc(100vw-1.5rem))]! rounded-3xl!">
+      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="schedule w-[min(58rem,calc(100vw-1.5rem))]! rounded-3xl!">
         <DialogHeader>
           <DialogTitle className="title-face text-xl! font-extrabold! text-[var(--bb-deep)]!">{creating ? "Make a study plan" : "Rebalance your plan"}</DialogTitle>
           <DialogDescription>
             {creating
-              ? "Your lessons, cards, practice and unit exams, spread out before the exam."
-              : "Spreads everything unfinished evenly up to your exam. What you finished stays where it is."}
+              ? "Pick your units and how many days. Each day gets its lessons."
+              : "Spreads everything unfinished evenly over your days. What you finished stays where it is."}
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_19rem]">
           <div className="flex min-w-0 flex-col gap-5">
-            {exams.length > 0 && (
-              <fieldset>
-                <legend className="mb-2 text-sm font-semibold">Exams we know about</legend>
-                <div className="flex flex-wrap gap-2">
-                  {exams.map((exam) => (
-                    <button key={exam.date + exam.title} type="button" className="study-chipkey" aria-pressed={exam.date === dates.examDate} onClick={() => pickExam(exam)}>
-                      <span>
-                        {exam.title}
-                        <span className="block pt-0.5 text-xs font-semibold text-[var(--site-quiet)]">
-                          {dateOf(exam.date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}, {exam.from}
-                        </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            )}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <Label htmlFor={`${id}-start`}>{creating ? "Start" : "Spread from"}</Label>
-                <Input id={`${id}-start`} type="date" min={today} value={dates.start} onChange={(e) => setDates({ start: e.target.value })} />
-              </div>
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <Label htmlFor={`${id}-exam`}>Exam day</Label>
-                <Input id={`${id}-exam`} type="date" min={plusDays(today, 1)} value={dates.examDate} onChange={(e) => setDates({ examDate: e.target.value })} />
-              </div>
-            </div>
             {creating && (
               <fieldset>
-                <legend className="mb-2 text-sm font-semibold">What is on it?</legend>
+                <legend className="mb-2 text-sm font-semibold">What do you want to cover?</legend>
                 <div className="flex flex-wrap gap-1.5">
                   {units.map((unit) => {
                     const on = unitIds.includes(unit.id);
@@ -160,31 +154,96 @@ export function PlanDialog({
                 )}
               </fieldset>
             )}
-            <DaysOffMonth dates={dates} today={today} onChange={(daysOff) => setDates({ daysOff })} />
-            <fieldset>
-              <legend className="mb-2 text-sm font-semibold">The most you want in a day</legend>
-              <div className="flex flex-wrap gap-1.5">
-                {LIMITS.map((minutes) => (
-                  <button
-                    key={minutes}
-                    type="button"
-                    className="study-chipkey px-3!"
-                    aria-pressed={dailyLimit === minutes}
-                    onClick={() => setChoice((c) => ({ ...c, dailyLimit: minutes }))}
-                  >
-                    {minutesText(minutes)}
-                  </button>
-                ))}
+            {days !== null ? (
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold">Over how many days?</legend>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {DAY_CHOICES.map((count) => (
+                    <button key={count} type="button" className="study-chipkey px-4!" aria-pressed={days === count} aria-label={`${count} days`} onClick={() => setDays(count)}>
+                      {count}
+                    </button>
+                  ))}
+                  <DayStepper days={days} onChange={setDays} />
+                </div>
+                {fitDays !== null && fitDays < days && (
+                  <p role="status" className="mt-2 text-sm text-[var(--site-quiet)]">
+                    {fitDays === 1 ? "There is 1 thing to do, so 1 day is enough." : `There are ${fitDays} things to do, so ${fitDays} days is enough.`}
+                  </p>
+                )}
+                <button type="button" className="sch-quiet -ml-3 mt-1" onClick={() => setChoice((c) => ({ ...c, days: null }))}>
+                  I have an exam date
+                </button>
+              </fieldset>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {exams.length > 0 && (
+                  <fieldset>
+                    <legend className="mb-2 text-sm font-semibold">Exams we know about</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {exams.map((exam) => (
+                        <button key={exam.date + exam.title} type="button" className="study-chipkey" aria-pressed={exam.date === dates.examDate} onClick={() => pickExam(exam)}>
+                          <span>
+                            {exam.title}
+                            <span className="block pt-0.5 text-xs font-semibold text-[var(--site-quiet)]">
+                              {dateOf(exam.date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}, {exam.from}
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <Label htmlFor={`${id}-exam`}>Exam day</Label>
+                  <Input id={`${id}-exam`} type="date" min={plusDays(today, 1)} value={dates.examDate} onChange={(e) => setDates({ examDate: e.target.value })} />
+                </div>
+                <button type="button" className="sch-quiet -ml-3 self-start" onClick={() => setDays(7)}>
+                  Use a number of days instead
+                </button>
               </div>
-            </fieldset>
+            )}
+            <details className="study-more">
+              <summary>
+                <ChevronDown aria-hidden className="size-4" />
+                More choices
+                <span>{moreSaid}</span>
+              </summary>
+              <div className="mt-3 flex flex-col gap-5">
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <Label htmlFor={`${id}-start`}>{creating ? "Start" : "Spread from"}</Label>
+                  <Input id={`${id}-start`} type="date" min={today} value={dates.start} onChange={(e) => setDates({ start: e.target.value })} />
+                </div>
+                <DaysOffMonth dates={dates} today={today} hasExam={days === null} onChange={(daysOff) => setDates({ daysOff })} />
+                <fieldset>
+                  <legend className="mb-2 text-sm font-semibold">The most you want in a day</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {LIMITS.map((minutes) => (
+                      <button
+                        key={minutes}
+                        type="button"
+                        className="study-chipkey px-3!"
+                        aria-pressed={dailyLimit === minutes}
+                        onClick={() => setChoice((c) => ({ ...c, dailyLimit: minutes }))}
+                      >
+                        {minutesText(minutes)}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+            </details>
           </div>
 
           <div className="md:sticky md:top-0">
             <h3 className="title-face mb-3 text-lg font-extrabold text-[var(--bb-deep)]">{creating ? "Your plan" : "After rebalancing"}</h3>
             <div className="study-line">
               <Stop label={isIso(dates.start) ? longDay(dates.start) : "No start day"} note={creating ? "Start" : "Spread from here"} />
-              <VerdictCard verdict={verdict} dates={dates} limit={dailyLimit} rebalancing={!creating} onFix={(fix) => setDates(fix.dates)} />
-              <Stop label={isIso(dates.examDate) ? longDay(dates.examDate) : "Pick a day"} note={choice.examTitle} />
+              <VerdictCard free={verdict.kind === "good" ? Math.max(0, verdict.days - work.length) : 0} verdict={verdict} dates={dates} limit={dailyLimit} rebalancing={!creating} onFix={applyFix} />
+              {days === null ? (
+                <Stop label={isIso(dates.examDate) ? longDay(dates.examDate) : "Pick a day"} note={choice.examTitle} />
+              ) : (
+                <Stop label={isIso(dates.examDate) ? longDay(plusDays(dates.examDate, -1)) : "No start day"} note={`Last day, ${fitDays} study ${fitDays === 1 ? "day" : "days"}`} />
+              )}
             </div>
             <div className="mt-5 hidden md:block">{done}</div>
             {work.length > 0 && (
@@ -194,12 +253,19 @@ export function PlanDialog({
             )}
           </div>
         </DialogBody>
-        {/* Phone: the answer and the button stay in view while the choices above scroll. */}
+        {/* Phone: the answer and the button stay in view while the choices above scroll, and so does the fix when a day is too full. */}
         <div className="flex items-center gap-3 border-t border-border px-4 pb-4 pt-3 md:hidden">
-          <p className="title-face min-w-0 flex-1 text-sm font-extrabold text-[var(--bb-deep)]">
-            {ready && <span aria-hidden className={cn("mr-1.5 inline-block size-2.5 rounded-full", verdict.kind === "good" ? "bg-[var(--bb-progress-edge)]" : "bg-[var(--destructive)]")} />}
-            {ready ? `About ${minutesText(verdict.load)} a day` : words(verdict, dates, !creating, dailyLimit).title}
-          </p>
+          <div className="min-w-0 flex-1">
+            <p className="title-face text-sm font-extrabold text-[var(--bb-deep)]">
+              {ready && <span aria-hidden className={cn("mr-1.5 inline-block size-2.5 rounded-full", verdict.kind === "good" ? "bg-[var(--bb-progress-edge)]" : "bg-[var(--destructive)]")} />}
+              {ready ? `About ${minutesText(verdict.load)} a day` : words(verdict, dates, !creating, dailyLimit).title}
+            </p>
+            {fix !== undefined && (
+              <button type="button" className="sch-quiet -ml-3" onClick={() => applyFix(fix)}>
+                {fixName(fix)}
+              </button>
+            )}
+          </div>
           {done}
         </div>
       </DialogContent>
@@ -226,7 +292,7 @@ function Stop({ label, note }: { label: string; note: string }) {
   );
 }
 
-const fixName = (fix: Fix) => (fix.kind === "start" ? "Start today" : `Study on ${WEEKDAY_LONG[fix.weekday!]}s too`);
+const fixName = (fix: Fix) => (fix.kind === "start" ? "Start today" : fix.kind === "days" ? `Take ${fix.days} days` : `Study on ${WEEKDAY_LONG[fix.weekday!]}s too`);
 
 function words(verdict: Verdict, dates: Dates, rebalancing: boolean, limit: number): { readonly title: string; readonly body: string } {
   switch (verdict.kind) {
@@ -249,7 +315,7 @@ function words(verdict: Verdict, dates: Dates, rebalancing: boolean, limit: numb
   }
 }
 
-function VerdictCard({ verdict, dates, limit, rebalancing, onFix }: { verdict: Verdict; dates: Dates; limit: number; rebalancing: boolean; onFix: (fix: Fix) => void }) {
+function VerdictCard({ free, verdict, dates, limit, rebalancing, onFix }: { free: number; verdict: Verdict; dates: Dates; limit: number; rebalancing: boolean; onFix: (fix: Fix) => void }) {
   const reducedMotion = useReducedMotionPref();
   const { title, body } = words(verdict, dates, rebalancing, limit);
   const tone = verdict.kind === "good" || verdict.kind === "heavy" ? verdict.kind : undefined;
@@ -262,7 +328,7 @@ function VerdictCard({ verdict, dates, limit, rebalancing, onFix }: { verdict: V
       <div className="min-w-0 flex-1">
         <div role="status">
           <p className="title-face font-extrabold">{title}</p>
-          <p className="text-sm">{body}</p>
+          <p className="text-sm">{free > 0 ? `${free === 1 ? "1 day stays" : `${free} days stay`} free, because there is less to do than days.` : body}</p>
         </div>
         {verdict.kind === "heavy" && verdict.fixes.length > 0 && (
           <div className="mt-2 flex flex-col gap-1.5">
@@ -281,8 +347,25 @@ function VerdictCard({ verdict, dates, limit, rebalancing, onFix }: { verdict: V
   );
 }
 
+/** One day more or fewer, for a count the chips do not have. */
+function DayStepper({ days, onChange }: { days: number; onChange: (days: number) => void }) {
+  return (
+    <div role="group" aria-label="Number of days" className="study-stepper">
+      <button type="button" aria-label="One day fewer" disabled={days <= 1} onClick={() => onChange(days - 1)}>
+        <Minus aria-hidden className="size-4" strokeWidth={3} />
+      </button>
+      <span aria-live="polite">
+        {days} {days === 1 ? "day" : "days"}
+      </span>
+      <button type="button" aria-label="One day more" disabled={days >= MAX_DAYS} onClick={() => onChange(days + 1)}>
+        <Plus aria-hidden className="size-4" strokeWidth={3} />
+      </button>
+    </div>
+  );
+}
+
 /** One month of the plan's days. Press a weekday's name for all of them, or one day. */
-function DaysOffMonth({ dates, today, onChange }: { dates: Dates; today: string; onChange: (next: DaysOff) => void }) {
+function DaysOffMonth({ dates, today, hasExam, onChange }: { dates: Dates; today: string; hasExam: boolean; onChange: (next: DaysOff) => void }) {
   const { start, examDate, daysOff } = dates;
   const first = isIso(start) ? start : today;
   const [turned, setTurned] = useState(0);
@@ -326,7 +409,7 @@ function DaysOffMonth({ dates, today, onChange }: { dates: Dates; today: string;
         {Array.from({ length: count }, (_, i) => {
           const iso = isoOf(new Date(month.getFullYear(), month.getMonth(), i + 1));
           const inside = isIso(examDate) && iso >= first && iso < examDate;
-          const isExam = iso === examDate;
+          const isExam = hasExam && iso === examDate;
           return inside ? (
             <button
               key={iso}

@@ -44,13 +44,14 @@ const STAGES: readonly GuideStage[] = [
             quote: "The oxygen stays negative until a separate workup step, because a Grignard flask has nothing that can give it a proton.",
           },
           {
-            text: "Alkyl groups feed electron density to the carbonyl carbon and crowd it. Methanal has none, so it reacts fastest; propanone, with two, is the slowest of the three.",
+            text: "Alkyl groups feed electron density to the carbonyl carbon and crowd it. Methanal has none, so it reacts fastest; ethanal, with one, is slower, and propanone, with two, is slower still.",
+            draw: "trio",
             mark: "it reacts fastest",
             source: "u7-mech-reactive",
             quote: "Every alkyl group on the carbonyl carbon feeds it electron density. It also gets in the nucleophile's way. Methanal has none, ethanal has one and propanone has two, which is why the rates fall in that order.",
           },
           {
-            text: "A nucleophile can reach a flat carbonyl from either face. Nothing chiral in the flask favours one face, so a new stereocentre comes out as a racemate, equal amounts of both enantiomers.",
+            text: "A nucleophile can reach a flat carbonyl from either face. Nothing chiral in the flask favors one face, so a new stereocenter comes out as a racemate, equal amounts of both enantiomers.",
             mark: "a racemate",
             source: "u7-mech-racemic",
             quote: "A flat carbonyl carbon has two faces and the ethyl reaches both equally well. With nothing chiral in the flask to tip the balance, the two enantiomers come out in equal amounts",
@@ -63,6 +64,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Read the ending first. -al means an aldehyde, with its C=O at the end of the chain, and the stem says how many carbons the chain has.",
+            draw: "al",
             mark: "Read the ending first",
             source: "u7-nm-al",
             quote: "Read the ending first. The -al ending means an aldehyde, so the C=O sits at the end of the chain, and pentan- says the chain has five carbons.",
@@ -87,6 +89,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Only one group gets the ending. An aldehyde outranks a ketone, so beside an aldehyde the ketone is written oxo, with its number, in front.",
+            draw: "oxo",
             mark: "oxo",
             source: "u7-nm-oxo",
             quote: "Only one group gets the ending. The aldehyde outranks the ketone, so the name ends in -al, the aldehyde carbon is C1, and the ketone is written oxo in front with its number, 5.",
@@ -99,6 +102,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "A Grignard adds one carbon group to the carbonyl carbon. Methanal gives a primary alcohol, other aldehydes a secondary one, a ketone a tertiary one, and CO₂ a carboxylic acid.",
+            draw: "classes",
             mark: "a ketone a tertiary one",
             source: "u7-grg-match",
             quote: "Count the groups already on the carbonyl carbon, because the Grignard adds one more. Methanal gives a primary alcohol, any other aldehyde a secondary one, a ketone a tertiary one and CO₂ a carboxylic acid.",
@@ -129,6 +133,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "LiAlH₄ is strong enough to reduce an ester too, which takes its carbon all the way down to CH₂OH.",
+            draw: "both",
             mark: "strong enough to reduce an ester too",
             source: "u7-hdr-lah-ester",
             quote: "LiAlH₄ reduces esters as well as ketones. That means the ketone becomes CH-OH and the ester carbon CH₂OH.",
@@ -147,6 +152,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "In MPV the hydride comes from propan-2-ol. Its isopropoxide passes the H on its carbon to the ketone carbon, which reduces the ketone.",
+            draw: "isopropoxide",
             mark: "from propan-2-ol",
             source: "u7-mpv-meet",
             quote: "In an MPV reduction, propan-2-ol is the hydride source. Its isopropoxide passes the H on its carbon to the ketone carbon, which reduces the ketone.",
@@ -158,10 +164,10 @@ const STAGES: readonly GuideStage[] = [
             quote: "Oppenauer is MPV run backwards. The alcohol hands its C-H hydride to propanone and becomes the ketone. It runs this way because the excess of propanone pushes the equilibrium.",
           },
           {
-            text: "The aluminium complex delivers its hydride to the carbonyl carbon only, so MPV leaves a C=C untouched.",
+            text: "The aluminum complex delivers its hydride to the carbonyl carbon only, so MPV leaves a C=C untouched.",
             mark: "leaves a C=C untouched",
             source: "u7-mpv-enal",
-            quote: "The aluminium complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact.",
+            quote: "The aluminum complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact.",
           },
         ],
         example: { source: "u7-mpv-byproduct", quote: "Propan-2-ol has given up the H on its carbon, so it becomes propanone." },
@@ -171,6 +177,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Cannizzaro needs an aldehyde with no alpha H. Without one no enolate can form, so hydroxide adds to the C=O instead.",
+            draw: "adduct",
             mark: "no alpha H",
             source: "u7-can-meet",
             quote: "Cannizzaro needs an aldehyde with no alpha H, because without one no enolate can form and hydroxide adds to the C=O instead.",
@@ -182,7 +189,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "One aldehyde goes up in oxidation level while the other goes down. So the products always come as a pair, one carboxylate with one alcohol.",
           },
           {
-            text: "Add methanal and it is the aldehyde oxidised to formate. It is the more reactive of the two, so hydroxide adds to it and it gives its hydride away.",
+            text: "Add methanal and it is the aldehyde oxidized to formate. It is the more reactive of the two, so hydroxide adds to it and it gives its hydride away.",
+            draw: "crossed",
             mark: "formate",
             source: "u7-can-crossed",
             quote: "In a crossed Cannizzaro, methanal ends up as formate. It is the more reactive aldehyde, so hydroxide adds to it first.",
@@ -224,7 +232,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Writing the alcohol before any workup.",
-        fix: "Addition stops at the alkoxide, because nothing can protonate the oxygen until H₃O⁺ arrives in its own step.",
+        fix: "Draw O⁻ until the workup. The H comes from H₃O⁺, a step of its own.",
         source: "u7-mech-alkoxide",
         quote: "Nothing has protonated that oxygen yet, so it is an alkoxide.",
       },
@@ -242,7 +250,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Drawing one enantiomer from an achiral ketone and hydride.",
-        fix: "Hydride reaches both faces equally, so both enantiomers form.",
+        fix: "Draw both. The flat C=O is hit from either side equally.",
         source: "u7-hdr-racemic",
         quote: "Both enantiomers form, since hydride reaches the flat carbonyl from either face equally.",
       },
@@ -290,6 +298,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Cyanide bonds to the carbonyl carbon through its own carbon. The alkoxide then takes H from HCN, which leaves OH and CN on the same carbon.",
+            draw: "alkoxide",
             mark: "OH and CN",
             source: "u7-cyn-meet",
             quote: "Cyanide's carbon bonds to the carbonyl carbon, and the alkoxide that forms takes an H from HCN.",
@@ -301,7 +310,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "Because cyanide bonds through its own carbon, the C≡N carbon joins the molecule",
           },
           {
-            text: "Hot aqueous acid hydrolyses the nitrile to COOH and leaves the OH alone, so a cyanohydrin becomes an alpha-hydroxy acid.",
+            text: "Hot aqueous acid hydrolyzes the nitrile to COOH and leaves the OH alone, so a cyanohydrin becomes an alpha-hydroxy acid.",
+            draw: "acid",
             mark: "an alpha-hydroxy acid",
             source: "u7-cyn-acid",
             quote: "Hot aqueous acid turns C≡N into COOH while the OH stays, which gives an alpha-hydroxy acid.",
@@ -320,6 +330,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Acid turns the hemiacetal's OH into water, which leaves. Then a second alcohol bonds in its place, pushed along by the excess alcohol and by taking the water out.",
+            draw: "cation",
             mark: "a second alcohol bonds in its place",
             source: "u7-acl-acetal",
             quote: "Acid protonates the hemiacetal's OH and it leaves as water. A second methanol bonds where it was. Excess methanol pushes that step forward, and so does taking the water out.",
@@ -332,6 +343,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Both OH groups of a 1,2-diol bond to the same carbonyl carbon, so the acetal is a five-membered ring, a 1,3-dioxolane.",
+            draw: "ring",
             mark: "a 1,3-dioxolane",
             source: "u7-acl-diol",
             quote: "Both OH groups end up on the same carbon, giving a cyclic acetal with a five-membered 1,3-dioxolane ring.",
@@ -392,6 +404,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "To reduce an ester and keep a ketone, protect the ketone as an acetal first. The acetal has no C=O, so LiAlH₄ passes it by, and acid takes it off afterwards.",
+            draw: "ester",
             mark: "protect the ketone as an acetal",
             source: "u7-pro-ester",
             quote: "The ketone comes through untouched because it sat as an acetal while LiAlH₄ reduced the ester",
@@ -403,7 +416,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Stopping at the hemiacetal with excess alcohol and the water removed.",
-        fix: "Acid lets the hemiacetal's OH leave as water, and because alcohol is in excess a second one takes its place.",
+        fix: "That is only halfway. While water is being taken out, the reaction goes on to two OR.",
         source: "u7-acl-acetal",
         quote: "Acid protonates the hemiacetal's OH, which leaves as water. A second methanol takes its place",
       },
@@ -415,7 +428,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Taking an acetal off with aqueous base.",
-        fix: "An acetal oxygen has to be protonated before it can leave, so only aqueous acid takes the acetal off.",
+        fix: "Base leaves it alone. Reach for H₃O⁺.",
         source: "u7-pro-base",
         quote: "Acetals survive base and come off only in aqueous acid.",
       },
@@ -433,6 +446,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "A primary amine adds to the ketone, then the carbinolamine loses water, which leaves a C=N, an imine.",
+            draw: "carbinolamine",
             mark: "an imine",
             source: "u7-imn-meet",
             quote: "First the amine adds. The carbinolamine then loses water, leaving N double bonded to the old carbonyl carbon. That C=N is an imine.",
@@ -444,7 +458,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Imine formation spends two N-H bonds, one in the carbinolamine step and one when the C=N forms. Propan-1-amine is the only primary amine here, which makes it the only one with two to spend.",
           },
           {
-            text: "To hydrolyse an imine, split the C=N. Water's oxygen goes to the carbon, which becomes the carbonyl, and the nitrogen half leaves as the amine.",
+            text: "To hydrolyze an imine, split the C=N. Water's oxygen goes to the carbon, which becomes the carbonyl, and the nitrogen half leaves as the amine.",
             mark: "the nitrogen half leaves as the amine",
             source: "u7-imn-hydrolysis",
             quote: "Hydrolysis splits the C=N at the double bond. The carbon half takes water's oxygen and becomes the carbonyl",
@@ -468,10 +482,11 @@ const STAGES: readonly GuideStage[] = [
             quote: "NH₂OH acts like a primary amine, so its N ends double bonded to the carbonyl carbon as water leaves. C=N-OH is an oxime.",
           },
           {
-            text: "An ester's OR group stabilises its C=O, so it does not react under test conditions, and an alcohol has no C=O at all. That leaves aldehydes and ketones as what 2,4-DNP picks out.",
+            text: "An ester's OR group stabilizes its C=O, so it does not react under test conditions, and an alcohol has no C=O at all. That leaves aldehydes and ketones as what 2,4-DNP picks out.",
+            draw: "dnp",
             mark: "aldehydes and ketones",
             source: "u7-der-which",
-            quote: "The OR group stabilises an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all.",
+            quote: "The OR group stabilizes an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all.",
           },
         ],
         example: { source: "u7-der-meet", quote: "C=N-OH is an oxime." },
@@ -480,22 +495,16 @@ const STAGES: readonly GuideStage[] = [
         node: "u7-ald-to-acid",
         ideas: [
           {
-            text: "An aldehyde still has a C-H on its carbonyl carbon, and that C-H is easy to turn into C-OH. That is why aldehydes oxidise so readily to carboxylic acids.",
+            text: "An aldehyde still has a C-H on its carbonyl carbon, and that C-H is easy to turn into C-OH. That is why aldehydes oxidize so readily to carboxylic acids.",
             mark: "carboxylic acids",
             source: "u7-ox-meet",
-            quote: "Aldehydes oxidise easily to carboxylic acids because the carbonyl carbon still carries a C-H",
+            quote: "Aldehydes oxidize easily to carboxylic acids because the carbonyl carbon still carries a C-H",
           },
           {
-            text: "Tollens reagent only oxidises an aldehyde's C-H. A ketone has no such H and an alcohol is beyond so mild a reagent, which makes Tollens a test for aldehydes.",
+            text: "Tollens reagent only oxidizes an aldehyde's C-H. A ketone has no such H and an alcohol is beyond so mild a reagent, which makes Tollens a test for aldehydes.",
             mark: "a test for aldehydes",
             source: "u7-ox-tollens",
             quote: "It can turn an aldehyde's C-H into C-OH, but it cannot touch a ketone, which has no H on its carbonyl carbon, or an alcohol, which needs a stronger oxidant.",
-          },
-          {
-            text: "A ketone's carbonyl carbon carries two carbon groups and no H, which leaves Tollens reagent no C-H to turn into C-OH.",
-            mark: "no C-H to turn into C-OH",
-            source: "u7-ox-ketone",
-            quote: "The carbonyl carbon holds two carbon groups and no H. There is no C-H to turn into C-OH.",
           },
         ],
         example: { source: "u7-ox-meet", quote: "The aldehyde C-H becomes C-OH. That is one more bond to oxygen, which makes a carboxylic acid." },
@@ -505,13 +514,14 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "With a secondary amine the iminium has no N-H to lose, so an alpha C-H goes instead and the product is an enamine, N-C=C.",
+            draw: "iminium",
             mark: "an enamine, N-C=C",
             source: "u7-enm-meet",
             quote: "Pyrrolidine is a secondary amine, so the iminium it forms has no N-H left to lose. A proton comes off an alpha carbon instead",
           },
           {
-            text: "Which proton goes last decides the product. Losing N-H gives an imine; with no H on N, an alpha C-H goes and an enamine forms.",
-            mark: "an enamine forms",
+            text: "Which proton goes last decides the product. An N-H gives an imine, and an alpha C-H gives an enamine.",
+            mark: "an enamine",
             source: "u7-enm-site",
             quote: "The last proton lost decides the product. Take N-H and you get an imine. This N⁺ has no H, which is why the alpha C-H goes and an enamine forms.",
           },
@@ -535,6 +545,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Wolff-Kishner does the same job in hot base, in two steps, since the hydrazone has to form before the base can pull off N₂.",
+            draw: "hydrazone",
             mark: "in hot base",
             source: "u7-ch2-wk",
             quote: "Wolff-Kishner takes C=O to CH₂ in hot base in two steps, since the hydrazone has to form before the base can pull off N₂ and leave the CH₂.",
@@ -552,7 +563,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Making an imine from a secondary amine.",
-        fix: "A secondary amine has only one N-H, and making C=N takes two.",
+        fix: "Count its N-H. There is only one, so draw the enamine.",
         source: "u7-imn-which",
         quote: "A primary amine has two H on N.",
       },
@@ -570,13 +581,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Expecting a ketone to pass the Tollens test.",
-        fix: "A ketone has no aldehyde C-H for Tollens to oxidise.",
+        fix: "Look for a C-H on the C=O carbon. A ketone has none, so no silver forms.",
         source: "u7-ox-ketone",
         quote: "There is no C-H to turn into C-OH.",
       },
       {
         mistake: "Using hot acid on a molecule that carries an acetal.",
-        fix: "Use Wolff-Kishner, because the acetal survives base.",
+        fix: "The acid would open it. Take the C=O to CH₂ in base instead, with Wolff-Kishner.",
         source: "u7-ch2-acetal",
         quote: "The acetal survives base",
       },
@@ -594,12 +605,14 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "In a Wittig the ylide carbon takes the oxygen's place. =O becomes =CHR at the very same carbon.",
+            draw: "forms",
             mark: "at the very same carbon",
             source: "u7-wit-meet",
             quote: "The ylide carbon takes the place of the carbonyl oxygen, so C=O becomes C=CH₂, exactly where the C=O was.",
           },
           {
             text: "Every Wittig makes Ph₃P=O, since the carbonyl oxygen has to end on phosphorus, and that very strong P=O bond drives the reaction.",
+            draw: "oxide",
             mark: "Ph₃P=O",
             source: "u7-wit-byproduct",
             quote: "In every Wittig the carbonyl oxygen ends on phosphorus as triphenylphosphine oxide, because forming that very strong P=O bond is what drives the reaction.",
@@ -620,10 +633,11 @@ const STAGES: readonly GuideStage[] = [
             text: "The phosphonate carbanion adds to the C=O and the phosphate leaves, which forms the C=C. With an ester on the carbanion, the E alkene is the main product.",
             mark: "the E alkene",
             source: "u7-hwe-meet",
-            quote: "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilising the carbanion, the E alkene is the main product.",
+            quote: "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilizing the carbanion, the E alkene is the main product.",
           },
           {
             text: "The HWE leaves its oxygen on phosphorus as a phosphate salt. That salt washes out in water, so it is easier to get rid of than Ph₃P=O.",
+            draw: "phosphate",
             mark: "a phosphate salt",
             source: "u7-hwe-byproduct",
             quote: "The carbonyl oxygen ends on phosphorus as a phosphate salt. It washes out in water, which makes it easier to remove than Ph₃P=O.",
@@ -654,12 +668,14 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "In C=C-C=O the carbonyl's positive charge spreads out to the beta carbon, which is where conjugate addition happens.",
+            draw: "beta",
             mark: "the beta carbon",
             source: "u7-cj-site",
             quote: "Soft cuprates go to the beta carbon because C=C-C=O spreads the carbonyl's positive charge out to it",
           },
           {
             text: "The enol from a 1,4-addition moves its O-H proton to the alpha carbon and becomes the more stable ketone, so the product is drawn as the ketone.",
+            draw: "enol",
             mark: "the more stable ketone",
             source: "u7-cj-keto",
             quote: "An enol moves its O-H proton to the alpha carbon and becomes the ketone, which is far more stable.",
@@ -678,6 +694,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "mCPBA slips an O into the ring next to the carbonyl carbon, so a cyclic ketone becomes a lactone one atom bigger.",
+            draw: "ring",
             mark: "a lactone one atom bigger",
             source: "u7-bv-meet",
             quote: "An O slips in beside the carbonyl carbon, so the six-membered ring grows to a seven-membered lactone.",
@@ -707,7 +724,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Work backwards: remove the group the Grignard added from the OH carbon and turn that carbon back into C=O.",
           },
           {
-            text: "On the course's synthesis page the starting material must supply most of the product's carbons.",
+            text: "Start from the biggest piece you can. A starting material that already holds most of the product's carbons leaves less to build.",
             mark: "most of the product's carbons",
             source: "u7-sy-carbons",
             quote: "On the course's synthesis page the starting material must supply most of the product's carbons.",
@@ -719,7 +736,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Each step needs what the step before made.",
           },
         ],
-        example: { source: "u7-sy-order", quote: "workup turns the alkoxide into hexan-3-ol, and only then is there an alcohol for PCC to oxidise to hexan-3-one." },
+        example: { source: "u7-sy-order", quote: "workup turns the alkoxide into hexan-3-ol, and only then is there an alcohol for PCC to oxidize to hexan-3-one." },
       },
     ],
     mistakes: [
@@ -731,7 +748,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Adding a Grignard 1,4 to an enone.",
-        fix: "A Grignard is hard, so it adds 1,2. Use a cuprate for 1,4.",
+        fix: "Put its carbon on the C=O. A cuprate is the one that adds 1,4.",
         source: "u7-cj-meet",
         quote: "A Grignard is a hard nucleophile, so it goes straight to the carbonyl carbon",
       },
@@ -743,7 +760,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Moving the methyl in a Baeyer-Villiger of a methyl ketone.",
-        fix: "Methyl is the worst migrator, so the O goes to the other group.",
+        fix: "Let the phenyl move. The O goes between it and the C=O.",
         source: "u7-bv-ph",
         quote: "Phenyl migrates in preference to methyl",
       },

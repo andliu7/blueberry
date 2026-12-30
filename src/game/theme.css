@@ -478,9 +478,14 @@
      the ground, 6.98:1 on the cream card, and carries white at 7.68:1.
      --good-ink is one step darker again because a NUMBER is text and text is
      held to 4.5: 4.49:1 on the ground and 8.82:1 on the card. */
-  --good: #065f46;
-  --good-ink: #064e3b;
-  --good-soft: #d1fae5;
+  /* 29 Dec 2026, the owner: "a more vibrant green like spotify". The emerald and its pale mint became a true green.
+     --good carries white words, --good-soft is a wide tint, and --good-bright is the chip: the full green with
+     near-black words on it, since white on it would not be readable. */
+  --good: #0a7d3c;
+  --good-ink: #06552a;
+  --good-soft: #b4f5ca;
+  --good-bright: #1ed760;
+  --good-bright-ink: #04260f;
   --alt-route: #0f766e;
   --alt-route-soft: #ccfbf1;
   --not-requested: #92400e;
@@ -774,9 +779,9 @@
   --warn-soft-solid: #453a12;
   --warn-ink-strong: #fcd34d;
   --warn: #f59e0b;
-  --good: #34d399;
-  --good-ink: #6ee7b7;
-  --good-soft: rgba(52, 211, 153, 0.16);
+  --good: #1ed760;
+  --good-ink: #63f29a;
+  --good-soft: rgba(30, 215, 96, 0.2);
   --alt-route: #5eead4;
   --alt-route-soft: rgba(94, 234, 212, 0.16);
   --not-requested: #fbbf24;
@@ -1490,9 +1495,9 @@
    the rule 7 note in streak.css for why every small coloured word in this app
    moved the same way. */
 .reward-badge {
-  background: var(--good-soft);
-  color: var(--bb-foreground);
-  border: 1.5px solid color-mix(in srgb, var(--good) 45%, transparent);
+  background: var(--good-bright);
+  color: var(--good-bright-ink);
+  border: 1.5px solid transparent;
 }
 
 /* The cards, the bar's shape: an outlined card whose header band carries the

@@ -521,24 +521,23 @@
   outline-offset: 2px;
 }
 
-/* After a won step the player's header offers the next step, so getting on takes one tap (24 Dec critic). */
+/* The two ways on after a won step, held at the foot of the screen in the same column and at the same height as the
+   answer sheet's keys, which this player covers. */
+.mch-player__foot {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px max(16px, calc(50% - 17rem)) 20px;
+  background: var(--ground, var(--bb-background));
+}
 .mch-player__next {
-  flex: none;
+  flex: 1;
   white-space: nowrap;
 }
-
-/* On a phone the title keeps its own row beside the close button, and the two buttons share the row under it. */
-@media (max-width: 720px) {
-  .mch-player .rxw-mp-head {
-    flex-wrap: wrap;
-  }
-  .mch-player .rxw-mp-head__text {
-    flex-basis: calc(100% - 54px);
-  }
-  .mch-player__next {
-    order: 1;
-    flex: 1;
-  }
+.mch-player:has(.mch-player__foot) .rxw-mp__inner {
+  padding-bottom: 104px;
 }
 
 /* The N of SN1, SN2: a real subscript, small and low, not the Unicode glyph the display font drew as a dot. */

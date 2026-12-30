@@ -156,8 +156,8 @@
   margin: 0;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: var(--good-soft);
-  color: var(--good-ink);
+  background: var(--good-bright);
+  color: var(--good-bright-ink);
   font-size: var(--text-scale-sm);
   font-family: var(--font-display);
   font-weight: 700;

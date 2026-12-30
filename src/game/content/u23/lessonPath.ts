@@ -160,8 +160,8 @@ export const U23_EXPLAINERS: Readonly<Record<string, Explainer>> = {
     uses: ["u3:arenium", "u2:donor-withdrawer", "u2:induction"],
     cards: [
       { heading: "Why position matters", body: "A substituted ring has more than one place left to react, and which one wins sets what you can make. You already know donors and withdrawers. Now see what they do to the arenium cation." },
-      { heading: "Donors favour ortho and para", body: "Ortho or para attack lets one form put the + on the carbon carrying the group. A group that can stabilise a cation there adds an extra, better form, which meta attack never gets.", draw: [{ beat: "u3-aren-tert" }] },
-      { heading: "Lone pair on the first atom", body: "OH is an o/p director and a strong activator, because oxygen's lone pair stabilises the sigma complex.", draw: [{ beat: "u3-dir-phenol" }] },
+      { heading: "Donors favor ortho and para", body: "Ortho or para attack lets one form put the + on the carbon carrying the group. A group that can stabilize a cation there adds an extra, better form, which meta attack never gets.", draw: [{ beat: "u3-aren-tert" }] },
+      { heading: "Lone pair on the first atom", body: "OH is an o/p director and a strong activator, because oxygen's lone pair stabilizes the sigma complex.", draw: [{ beat: "u3-dir-phenol" }] },
       { heading: "Withdrawers send meta", body: "A nitrile is a meta director and a deactivator. Meta attack is the only one that keeps the + away from the carbon carrying the withdrawer, so it is the least bad choice.", draw: [{ beat: "u3-dir-cn" }] },
       { heading: "The halogen exception", body: "Halogens deactivate the ring but direct o/p, since two effects pull different ways. Induction sets the rate and the lone pair sets the position.", draw: [{ beat: "u3-dir-bromo" }] },
       { heading: "Reason it, do not recall it", body: "For any group, ask which attack lets the + sit beside the group, then whether the group helps or hurts there. The two answers give you the position and the speed.", draw: [{ beat: "u3-dir-why-nitro" }] },
@@ -253,7 +253,7 @@ export const U23_EXPLAINERS: Readonly<Record<string, Explainer>> = {
       { heading: "Benzylic is the allylic idea again", body: "A carbon next to a ring has a radical or cation the ring can share, the way an allylic carbon does in Unit 1, so this carbon is the one that reacts." },
       { heading: "Cut back to COOH", body: "Every side chain with a benzylic H is cut back to COOH, since KMnO₄ starts at that H. A side chain with no benzylic H survives.", draw: [{ beat: "u3-box-ethyl" }] },
       { heading: "Nothing to start on", body: "The carbon bonded to the ring has no H, so KMnO₄ has nowhere to start. tert-Butyl groups survive.", draw: [{ beat: "u3-box-tbu-alone" }] },
-      { heading: "The director flips", body: "Oxidising CH₃ to COOH flips o/p to meta, which lets you reach meta patterns an alkyl group cannot give.", draw: [{ beat: "u3-box-flip" }] },
+      { heading: "The director flips", body: "Oxidizing CH₃ to COOH flips o/p to meta, which lets you reach meta patterns an alkyl group cannot give.", draw: [{ beat: "u3-box-flip" }] },
     ],
   },
   "u3-activation": {
@@ -271,7 +271,7 @@ export const U23_EXPLAINERS: Readonly<Record<string, Explainer>> = {
     minutes: 2,
     uses: ["u3:activation", "u3:directing"],
     cards: [
-      { heading: "Why two groups", body: "Many exam rings carry two groups already. Each group has its own favourite carbons, so you need a rule for whose carbons win." },
+      { heading: "Why two groups", body: "Many exam rings carry two groups already. Each group has its own favorite carbons, so you need a rule for whose carbons win." },
       { heading: "When they agree", body: "Sometimes both groups point at the same carbons. CH₃ sends Br ortho to itself and NO₂ sends it meta to itself, and on 4-nitrotoluene those are the same carbons.", draw: [{ beat: "u3-dir-agree" }] },
       { heading: "When they disagree", body: "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most. A methyl outranks a chlorine.", draw: [{ beat: "u3-two-alkyl-halo" }] },
       { heading: "One product, not a mess", body: "Two groups do not always give a mixture. When both point at one carbon, or one group clearly outranks the other, one carbon is the main site.", draw: [{ beat: "u3-two-one-site" }] },
@@ -285,7 +285,7 @@ export const U23_EXPLAINERS: Readonly<Record<string, Explainer>> = {
       { heading: "Why flip on purpose", body: "Sometimes no group you can put on points where the target needs. A group that changes class later lets you steer first and convert it after." },
       { heading: "The three flips", body: "Oxidation and reduction change the first atom on the ring, and with it the class. KMnO₄ turns o/p CH₃ into meta COOH. Reducing NO₂ or a ketone turns a meta group into an o/p one.", draw: [{ beat: "u3-flip-which" }] },
       { heading: "Steer, then flip", body: "Nitrate while the group on the ring points where you need it. CH₃ sends NO₂ para, so nitrate first, then let KMnO₄ turn the CH₃ into COOH.", draw: [{ beat: "u3-seq-pnba" }] },
-      { heading: "Flip first for meta", body: "For a meta target, oxidise first. KMnO₄ turns CH₃ into COOH, a meta director, and nitration then goes meta to it.", draw: [{ beat: "u3-seq-mnba" }] },
+      { heading: "Flip first for meta", body: "For a meta target, oxidize first. KMnO₄ turns CH₃ into COOH, a meta director, and nitration then goes meta to it.", draw: [{ beat: "u3-seq-mnba" }] },
       { heading: "Take this with you", body: "Ask what the group is now and what it will become. Do the directing step while it points the right way." },
     ],
   },
@@ -338,7 +338,7 @@ export const U23_EXPLAINERS: Readonly<Record<string, Explainer>> = {
     uses: ["u3:halogenation", "u1:allylic-halogenation"],
     cards: [
       { heading: "Same element, other place", body: "Ring bromination and side-chain bromination both put Br on a molecule, but the conditions choose the place. Light with NBS goes after the side chain, for the same reason an allylic C-H reacts in Unit 1." },
-      { heading: "The benzylic carbon", body: "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring. That carbon reacts because the ring stabilises its radical.", draw: [{ beat: "u3-bbr-meet" }] },
+      { heading: "The benzylic carbon", body: "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring. That carbon reacts because the ring stabilizes its radical.", draw: [{ beat: "u3-bbr-meet" }] },
       { heading: "A longer chain", body: "In propylbenzene the Br still goes on the carbon bonded to the ring, because that is the one whose radical the ring can share.", draw: [{ beat: "u3-bbr-propyl" }] },
       { heading: "Nothing for the radical to take", body: "With no benzylic H there is no benzylic bromination. In tert-butylbenzene the carbon bonded to the ring holds no H, so the radical has nothing to take.", draw: [{ beat: "u3-bbr-tbu" }] },
       { heading: "Take this with you", body: "Find the carbon bonded to the ring and count its H. With one or more, Br goes there, since that is the radical the ring can share. With none, nothing happens." },
@@ -498,7 +498,7 @@ export const U23_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
   "u3-benzylic-ox": [
     step("Find the benzylic H", "Look at the carbon bonded to the ring. It needs at least one H, since that H is where KMnO₄ starts.", "u3-box-tbu-alone", "A tert-butyl group survives KMnO₄ because it has no benzylic H."),
     step("Cut back to COOH", "However long the chain, it is cut back to one carbon, which ends up as COOH.", "u3-box-ethyl", "Every side chain with a benzylic H is cut back to COOH"),
-    step("Note the flip", "A CH₃ that was o/p becomes a COOH that is meta, so the next group lands somewhere else.", "u3-box-flip", "Oxidising CH₃ to COOH flips o/p to meta."),
+    step("Note the flip", "A CH₃ that was o/p becomes a COOH that is meta, so the next group lands somewhere else.", "u3-box-flip", "Oxidizing CH₃ to COOH flips o/p to meta."),
   ],
   "u3-sequencing": [
     step("Start from the director you need", "Put the group that directs where you need on first, because every group you add changes where the next one goes.", "u3-seq-mbr", "Put the group that directs where you need on first."),
@@ -525,7 +525,7 @@ export const U23_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
     step("Write reagents and products", "For each step, write what you add and what it makes.", "u3-syn-exam-rule", "A synthesis answer lists the reagents and the product of each step."),
   ],
   "u3-benzylic-br": [
-    step("Find the benzylic carbon", "It is the sp³ carbon bonded to the ring, the one whose radical the ring can share.", "u3-bbr-meet", "the sp³ carbon bonded to the ring, whose radical the ring stabilises"),
+    step("Find the benzylic carbon", "It is the sp³ carbon bonded to the ring, the one whose radical the ring can share.", "u3-bbr-meet", "the sp³ carbon bonded to the ring, whose radical the ring stabilizes"),
     step("Check for a benzylic H", "The radical has to take an H from that carbon. With none there, nothing reacts.", "u3-bbr-tbu", "With no benzylic H there is no benzylic bromination."),
   ],
   "u3-birch": [

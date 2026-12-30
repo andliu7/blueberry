@@ -229,7 +229,7 @@ REAGENT_STRUCTURES: dict[str, tuple[str, str]] = {
     "CN": ("CN", "the stage's only reagent; acidchloride-to-amide names it methylamine"),
     "OCCO": ("OCCO", "the stage's only reagent"),
     "[BH4-]": ("[BH4-]", "the borohydride anion of the NaBH4 the stage names"),
-    "[AlH4-]": ("[AlH4-]", "the aluminium hydride anion of the LiAlH4 the stage names"),
+    "[AlH4-]": ("[AlH4-]", "the aluminum hydride anion of the LiAlH4 the stage names"),
     "NN": ("NN", "the stage's only reagent, hydrazine"),
     "O=S(Cl)Cl": ("O=S(Cl)Cl", "the stage's only reagent; the reaction id is socl2-acid-to-chloride"),
     "CO": ("CO", "the stage's only reagent; fischer-esterification names it methanol"),
@@ -612,7 +612,7 @@ REACTIONS = [
     },
     {
         "id": "lialh4-reduction",
-        "name": "Lithium aluminium hydride reduction",
+        "name": "Lithium aluminum hydride reduction",
         "family": "carbonyls/reduction",
         "tier": 2,
         "reactants": ["O=C(OC)c1ccccc1"],
@@ -695,7 +695,7 @@ REACTIONS = [
         "stages": [
             stage(1, "reagent", ["H2CrO4"], "acidic", solvent="water/acetone",
                   notes="Aqueous chromium goes all the way to the acid, because the aldehyde "
-                        "hydrate is what gets oxidised the second time. PCC in dry DCM stops "
+                        "hydrate is what gets oxidized the second time. PCC in dry DCM stops "
                         "at the aldehyde for exactly that reason."),
         ],
         "intermediates": ["O=Cc1ccccc1"],
@@ -918,7 +918,7 @@ REACTIONS = [
         "reactant_labels": ["benzonitrile"],
         "stages": [
             stage(1, "reagent", ["[OH-]", "NaOH"], "basic", temperature_c=100, solvent="water",
-                  notes="Harsh. Goes through the amide and includes a tautomerisation. The "
+                  notes="Harsh. Goes through the amide and includes a tautomerization. The "
                         "steps before the committed hydration are reversible detours.",
                   byproducts=["N"]),
         ],
@@ -1049,7 +1049,7 @@ REACTIONS = [
         "reactant_labels": ["but-3-en-2-one", "acetone"],
         "stages": [
             stage(1, "catalyst", ["[OH-]"], "basic",
-                  notes="1,4 rather than 1,2 because a stabilised, soft enolate adds "
+                  notes="1,4 rather than 1,2 because a stabilized, soft enolate adds "
                         "conjugately. A Grignard on the same substrate adds 1,2 instead."),
         ],
         "intermediates": [],
@@ -1237,7 +1237,7 @@ REACTIONS = [
         "stages": [
             stage(1, "reagent", ["PCC"], "neutral", solvent="dichloromethane",
                   notes="Anhydrous, which is the entire point. With no water there is no "
-                        "aldehyde hydrate, and with no hydrate there is nothing to oxidise a "
+                        "aldehyde hydrate, and with no hydrate there is nothing to oxidize a "
                         "second time. Jones is aqueous and runs on to the acid."),
         ],
         "intermediates": [],
@@ -1341,7 +1341,7 @@ REACTIONS = [
             stage(1, "reagent", ["BrN1C(=O)CCC1=O", "NBS"], "neutral",
                   solvent="carbon tetrachloride", temperature_c=80,
                   notes="NBS rather than Br2 because it holds the bromine concentration very "
-                        "low, which favours the radical allylic substitution over ionic "
+                        "low, which favors the radical allylic substitution over ionic "
                         "addition across the double bond.",
                   byproducts=["O=C1CCC(=O)N1"]),
         ],

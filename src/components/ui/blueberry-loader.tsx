@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  *
  * ONE LOADER FAMILY (owner, 9 Nov). A cold load of the site gets Bloom and the
  * count (index.html, #boot). Everything after that gets this: the same Bloom on
- * the same ground, doing the same six moves, with no number, because a page
+ * the same ground, doing the same moves, with no number, because a page
  * change has nothing honest to count. It draws with index.html's own `.boot-*`
  * classes and `--boot-*` colours, so the two cannot drift apart: change Bloom's
  * hop there and it changes here.
@@ -45,7 +45,7 @@ function BloomStage() {
       <div className="boot-air" />
       <div className="boot-hop">
         <div className="boot-mark">
-          <BlueberryMark eyes mood="curious" className="h-full w-full" />
+          <BlueberryMark eyes gameFace mood="curious" className="h-full w-full" />
         </div>
       </div>
       <div className="boot-floor" />
@@ -191,6 +191,8 @@ export function LoaderGate({ children, waiting = false }: { children?: ReactNode
       setLate(false);
       return;
     }
+    // Under the startup loader nobody can see this one, and the startup loader would then wait for it to fade out.
+    if (document.documentElement.hasAttribute("data-boot")) return;
     const id = window.setTimeout(() => setLate(true), SHOW_AFTER_MS);
     return () => window.clearTimeout(id);
   }, [busy]);

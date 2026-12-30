@@ -7,10 +7,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { CHEST_REWARD, DIAMONDS_STREAK_MILESTONE, STREAK_MILESTONES, deriveEconomy, type ChestSource, type EconomyEvent } from "@blueberry/economy";
+import { CARD_GIFT_TIERS, CHEST_REWARD, DIAMONDS_STREAK_MILESTONE, STREAK_MILESTONES, deriveEconomy, type ChestSource, type EconomyEvent } from "@blueberry/economy";
 import { ChancesSheet } from "../chest/PresentChances";
 import { CHEST_COPY } from "../chest/chestFlow";
-import { TIER_NAME, TIERS, bestTier, chanceRows, percentLabel, streakRows, tierForCoins, tierForStreak } from "../chest/presentTiers";
+import { TIER_NAME, TIERS, bestTier, cardChanceRows, chanceRows, percentLabel, streakRows, tierForCoins, tierForStreak } from "../chest/presentTiers";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 afterEach(() => {
@@ -31,15 +31,18 @@ describe("the chances table", () => {
 
   it("matches what opening each present really pays", () => {
     const at = "2026-12-25T12:00:00.000Z";
-    for (const row of chanceRows().filter((r) => r.source !== "daily_quest")) {
-      const id = row.source === "daily_gift" ? "daily-gift:2026-12-25" : row.source === "onboarding_gift" ? "onboarding-gift" : "tier-test-section";
-      const earned = { kind: "chest_earned", at, source: row.source, ...(row.source === "section_final" ? { ref: id } : {}) } as unknown as EconomyEvent;
+    for (const row of chanceRows().filter((r) => r.source !== "daily_quest" && r.source !== "plan_extras")) {
+      const id = row.source === "daily_gift" ? "daily-gift:2026-12-25" : row.source === "onboarding_gift" ? "onboarding-gift" : row.source === "lesson" ? "lesson-gift:tier-test" : row.source === "plan_day" ? "plan-day:2026-12-25" : "tier-test-section";
+      // A lesson gift and a schedule gift are only real beside a cleared lesson.
+      const study = { kind: "node_cleared", at, nodeId: "tier-test", nodeKind: "concept" } as unknown as EconomyEvent;
+      const earned = { kind: "chest_earned", at, source: row.source, ...(row.source === "section_final" ? { ref: id } : row.source === "lesson" ? { ref: "tier-test" } : {}) } as unknown as EconomyEvent;
       const opened = { kind: "chest_opened", at: "2026-12-25T12:00:01.000Z", chestId: id } as unknown as EconomyEvent;
       const pay = (events: EconomyEvent[]) => deriveEconomy(events, at, { timeZone: "UTC" } as never).diamonds.balance;
-      expect(pay([earned, opened]) - pay([earned]), row.source).toBe(row.coins);
+      expect(pay([study, earned, opened]) - pay([study, earned]), row.source).toBe(row.coins);
     }
-    // A quest present is never journalled as earned, so it is read off the reward table itself.
+    // Quest and plan extra presents are never journalled as earned, so they are read off the reward table itself.
     expect(chanceRows().find((r) => r.source === "daily_quest")?.coins).toBe(CHEST_REWARD.daily_quest.diamonds);
+    expect(chanceRows().find((r) => r.source === "plan_extras")?.coins).toBe(CHEST_REWARD.plan_extras.diamonds);
   });
 
   it("draws those rows, with the tier written as a word", () => {
@@ -47,11 +50,13 @@ describe("the chances table", () => {
     const root = createRoot(host);
     const onClose = vi.fn();
     act(() => root.render(createElement(ChancesSheet, { reducedMotion: false, onClose })));
-    const [presents, streaks] = [...host.querySelectorAll("table")].map((table) =>
+    const [presents, streaks, cards] = [...host.querySelectorAll("table")].map((table) =>
       [...table.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map((cell) => cell.textContent)),
     );
     expect(presents).toEqual(chanceRows().map((r) => [CHEST_COPY[r.source].title, TIER_NAME[r.tier], `${r.coins} coins`, percentLabel(r.chance)]));
     expect(streaks).toEqual(STREAK_MILESTONES.map((d) => [`${d} days`, TIER_NAME[tierForStreak(d)], `${DIAMONDS_STREAK_MILESTONE} coins`]));
+    expect(cards).toEqual([...CARD_GIFT_TIERS.map((r) => [TIER_NAME[r.tier], `${r.cards} cards`, percentLabel(r.perThousand / 1000)]), ["No cards", "Coins only", "92%"]]);
+    expect(cardChanceRows().reduce((sum, row) => sum + row.chance, 0)).toBeCloseTo(1, 10);
     act(() => [...host.querySelectorAll("button")].find((b) => b.textContent === "Close")!.click());
     expect(onClose).toHaveBeenCalledTimes(1);
     act(() => root.unmount());

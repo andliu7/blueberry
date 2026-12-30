@@ -25,7 +25,10 @@ import { hrefForLesson, hrefForTab } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import { ChargeGate } from "../../charge/ChargeGate";
 import type { ChargeGateNode } from "../../charge/chargeGateModel";
-import { economyKindFor, pathwayNode } from "../../demo/pathwayMap";
+import { enterLesson } from "../../charge/enterLesson";
+import { progress } from "../../app/progress";
+import { canTurnGold, goldNodes } from "../../tabs/pathway/gold";
+import { economyKindFor, hasChallengeRun, isSectionFinal, pathwayNode } from "../../demo/pathwayMap";
 import { CelebrationPage } from "../../lesson/CelebrationPage";
 import type { Celebration } from "../../lesson/celebrations";
 import { daysSince, liveCelebration } from "../../lesson/celebrationLive";
@@ -34,17 +37,21 @@ import { BloomTransition, BloomWait } from "../../mascot/transitions/BloomTransi
 import { beatForScreen, partWords, retryWords, scoreOf, type BeatWords, type FirstAnswer } from "../../mascot/transitions/lessonBeats";
 import { browserStorage, clearSave, loadParts, saveParts } from "../../resume/lessonSave";
 import { ChipPress } from "../ChipPress";
+import { LessonGuide } from "../LessonGuide";
+import { lessonReactionFor, passesFor } from "../../reactionLessons/lessonPasses";
 import type { Pace } from "../pace";
 import type { PracticeLesson, PracticeLessonEnd } from "../practice/PracticeRunner";
 import { LearnPart } from "./LearnPart";
 import { PartsBar, PartsFrame } from "./PartsFrame";
 import { NO_SKIPS, clearAtFor, firstStage, lessonFraction, lessonRule, mixQueue, nextStage, offersStarter, openingStage, stepsPlayed, type LessonStage, type MixItem, type PartSkips } from "./plan";
 import { earlierQuestionFor, nextLessonAfter, partsPool } from "./pool";
+import { warmUpParts } from "../warmUp";
 import { StarterPart } from "./StarterPart";
 import type { LessonParts } from "./types";
 import { WrapScreen, type WrapPay } from "./WrapScreen";
 
 const PracticeRunner = lazy(() => import("../practice/PracticeRunner").then((m) => ({ default: m.PracticeRunner })));
+const LessonReaction = lazy(() => import("../../reactionLessons/LessonReaction"));
 const StreakScreen = lazy(() => import("../../lesson/StreakScreen").then((m) => ({ default: m.StreakScreen })));
 
 type Screen = LessonStage | "offerStarter" | "wrap" | "notCleared" | "more" | "streak" | "celebrate";
@@ -63,6 +70,10 @@ export interface PartsLessonProps {
   readonly onExit: () => void;
   /** The parts the student left out on the intro screen (plan.ts skipOffer). */
   readonly skips?: PartSkips;
+  /** "Warm up first": the Starter plays before Learn and counts for nothing, for or against. */
+  readonly warm?: boolean;
+  /** The lesson was finished before. Where it has no Challenge, a perfect review turns it gold. */
+  readonly review?: boolean;
 }
 
 /**
@@ -78,17 +89,18 @@ export interface PartsLessonProps {
  */
 type LessonBeat = { readonly id: "nextPart" | "retry"; readonly words: BeatWords; readonly key: number };
 
-export default function PartsLesson(props: PartsLessonProps) {
+export default function PartsLesson(given: PartsLessonProps) {
+  const props = useMemo<PartsLessonProps>(() => (given.warm === true ? { ...given, parts: { ...given.parts, order: "starter-first" } } : given), [given]);
   const [beat, setBeat] = useState<LessonBeat | null>(null);
   const last = useRef<Screen | null>(null);
-  const onScreen = (screen: Screen, tries: number) => {
+  const onScreen = (screen: Screen, tries: number, starter: boolean) => {
     const was = last.current;
     last.current = screen;
     const stage = screen === "starter" || screen === "learn" || screen === "practice" ? screen : null;
     if (was === null) return;
     const next = beatForScreen(was, screen);
     if (next === null || stage === null) return;
-    const words = next === "retry" ? retryWords(props.parts, tries + 1) : partWords(props.parts, stage);
+    const words = next === "retry" ? retryWords(props.parts, tries + 1) : partWords(props.parts, stage, starter);
     setBeat((b) => ({ id: next, words, key: (b?.key ?? 0) + 1 }));
   };
   return (
@@ -101,7 +113,7 @@ export default function PartsLesson(props: PartsLessonProps) {
   );
 }
 
-function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_SKIPS, onScreen }: PartsLessonProps & { readonly onScreen: (screen: Screen, tries: number) => void }) {
+function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_SKIPS, warm = false, review = false, onScreen }: PartsLessonProps & { readonly onScreen: (screen: Screen, tries: number, starter: boolean) => void }) {
   const pool = useMemo(() => partsPool(node), [node]);
   const earlier = useMemo(() => earlierQuestionFor(node), [node]);
   const next = useMemo(() => nextLessonAfter(node), [node]);
@@ -109,11 +121,11 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
   const [mark] = useState(() => loadParts(browserStorage(), node));
 
   const steps = parts.starter.steps.length;
-  const [screen, setScreen] = useState<Screen>(() => (mark === null ? firstStage(parts, skips) : openingStage(parts, mark)));
+  const [screen, setScreen] = useState<Screen>(() => (mark === null ? (warm ? "starter" : firstStage(parts, skips)) : openingStage(parts, mark)));
   // A skipped Starter counts as behind them, and the clear pays for the steps they played (plan.ts stepsPlayed).
   const [starterSkipped, setStarterSkipped] = useState(mark === null ? skips.starter : mark.starterSkipped === true);
-  const starterOffered = useRef(false);
-  const [starterDone, setStarterDone] = useState(mark?.starterDone === true || (mark === null && skips.starter));
+  const starterOffered = useRef(warm);
+  const [starterDone, setStarterDone] = useState(mark?.starterDone === true || (mark === null && skips.starter && !warm));
   const [starterSteps, setStarterSteps] = useState(mark?.starterDone === true ? steps : 0);
   // Starter steps right on the first pick this visit. A resumed Starter claims none.
   const starterRight = useRef(0);
@@ -129,25 +141,37 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
     setFirsts((all) => (all[key] === undefined || (all[key] === "hint" && answer === "wrong") ? { ...all, [key]: answer } : all));
   /** The Starter step on screen, for the key above. */
   const starterAt = useRef(0);
+  /** The Learn card on screen, so a lesson left half way opens on it again. */
+  const [learnCard, setLearnCard] = useState(mark?.part === "learn" ? mark.learnCard : undefined);
+  /** Gold is still to be won here and only a perfect review wins it, so the review asks all it has (run.ts LessonRule.full). */
+  const [forGold] = useState(() => {
+    const row = pathwayNode(node);
+    return review && row !== null && !hasChallengeRun(row) && canTurnGold(node) && !goldNodes(progress.storedJournal()).has(node);
+  });
   /** Which try of Practice this is. Each new try reshuffles the queue. */
   const [tries, setTries] = useState(0);
   /** The idea the last try missed, for the next queue to open on. */
   const [openOn, setOpenOn] = useState<number | null>(null);
   const [note, setNote] = useState<ClearNote | null>(null);
-  /** "Next lesson" was pressed: the screens after Wrap end on the next lesson's start sheet, not the path. */
+  /** "Next lesson" was pressed: the screens after Wrap end in the next lesson, not on the path. */
   const wantsNext = useRef(false);
-  /** The next lesson's start sheet (charge/ChargeGate.tsx), open over Wrap. It journals the entry and spends the charge, as the path does. */
+  /** The next lesson's start sheet (charge/ChargeGate.tsx), open over Wrap only when there is not enough energy to go straight in. */
   const [gate, setGate] = useState<ChargeGateNode | null>(null);
   const startedAt = useRef<number>(performance.now());
+  /** The lesson's own reaction, still to draw: it comes between the clear and Wrap. */
+  const [reaction, setReaction] = useState(() => {
+    const id = lessonReactionFor(node);
+    return id === null || passesFor(id).length === 0 ? null : id;
+  });
   // Before paint, so the beat covers the new part from its first frame.
-  useLayoutEffect(() => onScreen(screen, tries), [screen]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => onScreen(screen, tries, !starterSkipped), [screen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // THE BOOKMARK. Written whenever the part or a mark changes, never after the
   // clear (the lesson is done then, and the bookmark is removed).
   useEffect(() => {
     if (screen !== "starter" && screen !== "learn" && screen !== "practice" && screen !== "notCleared") return;
-    saveParts(browserStorage(), node, { part: screen === "notCleared" ? "practice" : screen, starterDone, flawlessLost, hintsUsed, starterSkipped, firsts });
-  }, [screen, starterDone, flawlessLost, hintsUsed, starterSkipped, firsts, node]);
+    saveParts(browserStorage(), node, { part: screen === "notCleared" ? "practice" : screen, starterDone, flawlessLost, hintsUsed, starterSkipped, warm, firsts, ...(screen === "learn" && learnCard !== undefined ? { learnCard } : {}) });
+  }, [screen, starterDone, flawlessLost, hintsUsed, starterSkipped, warm, firsts, learnCard, node]);
 
   const items: readonly MixItem[] = useMemo(() => pool.map((entry) => ({ id: entry.id, kind: entry.item.kind })), [pool]);
   const practice: PracticeLesson = useMemo(() => {
@@ -160,7 +184,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
       fixedSteps: stepsPlayed(parts, starterSkipped),
       starterRight: starterRight.current,
       flawlessLost,
-      bar: (counted) => <PartsBar parts={parts} current="practice" fraction={starterSkipped ? Math.min(1, counted / clearAtFor(parts)) : lessonFraction(parts, steps, counted)} reducedMotion={reducedMotion} />,
+      bar: (counted) => bar("practice", steps, counted),
       onMiss: (run) => {
         setFlawlessLost(true);
         // Two wrong to open with, and no Starter: offer it. Nothing right is lost, because nothing was right yet.
@@ -219,21 +243,36 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, pool, earlier, parts, tries, openOn, steps, reducedMotion, node, starterSkipped]);
   // The live value, for the run to read at its end without rebuilding the queue.
-  const live = useMemo(() => ({ ...practice, flawlessLost }), [practice, flawlessLost]);
+  const live = useMemo(() => {
+    const full = forGold && !flawlessLost && tries === 0;
+    if (!full) return { ...practice, flawlessLost };
+    const asks = practice.queue.filter((id) => !practice.rule.uncounted.includes(id)).length;
+    return { ...practice, flawlessLost, rule: { ...practice.rule, full }, bar: (counted: number) => bar("practice", steps, counted, asks) };
+    // `bar` is rebuilt every render from values already listed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [practice, flawlessLost, forGold, tries, steps]);
 
-  const bar = (current: "starter" | "learn" | "practice" | "wrap", done: number, counted = 0) => (
-    <PartsBar parts={parts} current={current} fraction={starterSkipped ? Math.min(1, counted / clearAtFor(parts)) : lessonFraction(parts, done, counted)} reducedMotion={reducedMotion} />
+  const bar = (current: "starter" | "learn" | "practice" | "wrap", done: number, counted = 0, toClear = clearAtFor(parts)) => (
+    <div className="flex items-start gap-2">
+      <div className="min-w-0 flex-1">
+        <PartsBar parts={parts} current={current} starter={!starterSkipped} fraction={starterSkipped || toClear !== clearAtFor(parts) ? Math.min(1, counted / toClear) : lessonFraction(parts, done, counted)} reducedMotion={reducedMotion} />
+      </div>
+      <LessonGuide node={node} />
+    </div>
   );
   const toPath = () => navigate(hrefForTab("pathway"));
-  // Where the screens after Wrap end: the path, or, after "Next lesson", Wrap again with the next lesson's start sheet open.
+  // Where the screens after Wrap end: the path, or, after "Next lesson", the next lesson.
   const toEnd = () => {
     const nextNode = next === null ? null : pathwayNode(next.node);
     if (!wantsNext.current || next === null || nextNode === null || nextNode.playable === undefined) {
       toPath();
       return;
     }
+    // Straight in, as a tap on the path goes. The start sheet only when there is not enough energy.
+    const charge: ChargeGateNode = { id: next.node, kind: economyKindFor(nextNode.kind, nextNode.playable), title: next.title, href: hrefForLesson(next.node), ...(isSectionFinal(nextNode) ? { final: true } : {}) };
+    if (enterLesson(charge)) return;
     setScreen("wrap");
-    setGate({ id: next.node, kind: economyKindFor(nextNode.kind, nextNode.playable), title: next.title, href: hrefForLesson(next.node) });
+    setGate(charge);
   };
   // After Wrap: the streak screen on the day's first clear, then the celebration page, then the path or the next lesson.
   const shown = useRef(false);
@@ -254,11 +293,14 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
     return (
       <StarterPart
         node={node}
-        parts={parts}
+        // An optional warm-up leaves out the steps the Concept page has just answered.
+        parts={warm && starterSkipped ? (warmUpParts(parts) ?? parts) : parts}
         pool={pool}
         bar={(done) => bar("starter", done)}
         reducedMotion={reducedMotion}
+        free={warm && starterSkipped}
         onStep={(firstPick) => {
+          if (starterSkipped) return;
           setStarterSteps((n) => n + 1);
           if (firstPick) {
             starterRight.current += 1;
@@ -267,6 +309,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
           starterAt.current += 1;
         }}
         onLost={(why) => {
+          if (starterSkipped) return;
           setFlawlessLost(true);
           countFirst(`step${starterAt.current}`, why === "hint" ? "hint" : "wrong");
           if (why === "hint") setHintsUsed((n) => n + 1);
@@ -284,7 +327,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
   if (screen === "learn") {
     // "See the idea again" comes here with the Starter done: Learn then leads back to Practice.
     const after: LessonStage = starterDone ? "practice" : nextStage(parts, "learn", skips);
-    return <LearnPart node={node} parts={parts} bar={bar("learn", starterSteps)} next={after} reducedMotion={reducedMotion} onDone={() => setScreen(after)} onExit={onExit} />;
+    return <LearnPart node={node} parts={parts} bar={bar("learn", starterSteps)} next={after} reducedMotion={reducedMotion} {...(learnCard !== undefined ? { openOn: learnCard } : {})} onCard={setLearnCard} onDone={() => { setLearnCard(undefined); setScreen(after); }} onExit={onExit} />;
   }
 
   if (screen === "practice") {
@@ -324,7 +367,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
                 setScreen("starter");
               }}
             >
-              Do the Starter
+              Do the warm-up
             </ChipPress>
             <ChipPress variant="quiet" className="w-full" onClick={() => setScreen("practice")}>
               Keep practicing
@@ -336,7 +379,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
           <Berry mood="reading" behaviour="idle" sizePx={96} reducedMotion={reducedMotion} />
           <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Want to warm up first?</h2>
           <p className="parts-end__next">
-            The Starter has {steps} short {steps === 1 ? "step" : "steps"} on the same ideas. Practice will be here when you finish.
+            The warm-up has {steps} short {steps === 1 ? "step" : "steps"} on the same ideas. Practice will be here when you finish.
           </p>
         </div>
       </PartsFrame>
@@ -375,7 +418,7 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
           <p className="parts-end__next">
             Get {clearAtFor(parts)} right, on 2 different ideas, to clear this lesson. No XP yet.
           </p>
-          <p className="parts-end__next">Your Starter stays done. The next try opens on the idea you missed.</p>
+          <p className="parts-end__next">Your warm-up stays done. The next try opens on the idea you missed.</p>
         </div>
       </PartsFrame>
     );
@@ -390,6 +433,14 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, skips = NO_
   }
   if (screen === "celebrate" && note?.celebration != null) {
     return <CelebrationPage c={note.celebration} reducedMotion={reducedMotion} onCta={toEnd} />;
+  }
+
+  if (screen === "wrap" && reaction !== null) {
+    return (
+      <Suspense fallback={null}>
+        <LessonReaction node={node} mechId={reaction} reducedMotion={reducedMotion} onDone={() => setReaction(null)} />
+      </Suspense>
+    );
   }
 
   // WRAP. Reached only from the live clear above, never from a bookmark.

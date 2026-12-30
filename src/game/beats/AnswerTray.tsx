@@ -5,7 +5,7 @@
  * a lilac card inside the scrolling column and the ladder used to answer in a
  * yellow footer with no icon, so the same moment looked like two products. Now
  * both dock this tray in the slot CHECK sat in: a full-width footer, green
- * when right and red when wrong, with an icon disc, a short title, the
+ * when right and red when wrong, with a short title (and a cross on a miss), the
  * explanation and one key in the tray's own colour (CONTINUE, or whatever the
  * next step is). Owner direction 2026-10-15, item 2.
  *
@@ -16,21 +16,26 @@
  * the quieter line that belongs under the title. The drawing and the measured
  * contrast are in beat-chrome.css, at the tray's rules.
  *
+ * ONE MOVING THING ON A RIGHT ANSWER (owner, 29 Dec 2026). The large check in
+ * the middle of the screen (AnswerCheck) plays once and is gone in 800 ms. The
+ * right tray itself is simply there: no slide, no pulse off the key, no chip pop.
+ * A wrong tray still rises with its red glow.
+ *
  * Accessibility: either verdict is a polite `status` (owner, 25 Dec 2026: a tap
  * grades at once, so the result must not talk over the screen reader), and focus moves to the key when the tray appears, so a keyboard user is one
  * Enter from moving on and a screen reader hears the verdict. Colour never
- * carries the meaning alone: the icon is a tick or a cross and the title says
- * it in words.
+ * carries the meaning alone: the title says it in words, and a miss adds a cross.
  */
 
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { ChipPress } from "./ChipPress";
 import "./beat-chrome.css";
 import "./bloom-tray.css";
 
 /** How long after the tray opens a press still counts as the second half of a double tap. */
-const DOUBLE_TAP_MS = 350;
+export const DOUBLE_TAP_MS = 350;
 
 export type TrayTone = "right" | "wrong";
 
@@ -118,15 +123,12 @@ export function TrayWhy({ lead, more = [], yours, ring }: { readonly lead: strin
   );
 }
 
-function TrayIcon({ tone }: { readonly tone: TrayTone }) {
+/** The cross on a miss. A right answer needs no small tick here: the large check has just said it. */
+function TrayIcon() {
   return (
     <span className="answer-tray__icon" aria-hidden>
       <svg viewBox="0 0 24 24" width="22" height="22">
-        {tone === "right" ? (
-          <path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
-        ) : (
-          <path d="M7 7 17 17M17 7 7 17" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
-        )}
+        <path d="M7 7 17 17M17 7 7 17" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
       </svg>
     </span>
   );
@@ -162,17 +164,13 @@ export function AnswerTray({ tone, title, children, actionLabel, onAction, actio
       }}
       data-answer-tray={tone}
     >
+      {tone === "right" ? <AnswerCheck /> : null}
       <div className="answer-tray__row">
         <div className="answer-tray__text">
           <div className="answer-tray__head">
-            <TrayIcon tone={tone} />
+            {tone === "wrong" ? <TrayIcon /> : null}
             <h2 className="answer-tray__title bb-h2">{title}</h2>
-            {/* The chip pops in (0 to 1.15 to 1) on a combo milestone, the beat Bloom bounces on. */}
-            {showCombo ? (
-              <span className="answer-tray__combo" data-milestone={combo === 3 || combo === 5 || combo === 8 ? "" : undefined}>
-                {combo} in a row
-              </span>
-            ) : null}
+            {showCombo ? <span className="answer-tray__combo">{combo} in a row</span> : null}
             {!showCombo && badge !== undefined ? <span className="answer-tray__badge">{badge}</span> : null}
             {mascot !== undefined ? (
               <span className="answer-tray__bloom" aria-hidden>
@@ -184,9 +182,6 @@ export function AnswerTray({ tone, title, children, actionLabel, onAction, actio
         </div>
         <div className="answer-tray__actions">
           {secondary}
-          {/* ONE ring pulse off the key on a right answer. CSS only, and it runs
-              once because the tray mounts once per answer. */}
-          {tone === "right" ? <span className="answer-tray__pulse" aria-hidden /> : null}
           <ChipPress
             ref={keyRef}
             variant={tone === "right" ? "won" : "near"}

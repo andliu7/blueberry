@@ -620,13 +620,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bb-primary) 55%, var(--bb-card));
-  transform-origin: left;
-  animation: ah-grow 600ms var(--ease-spring) both;
-  animation-delay: calc(var(--ah-step, 0) * 70ms);
-}
-.ah-fn__bar.is-last {
-  background: var(--bb-primary);
+  /* Its colour comes from stepTone and its opening move from adminMotion.css. */
 }
 .ah-fn__meta {
   display: flex;
@@ -636,11 +630,6 @@
   color: var(--bb-muted-foreground);
   font-size: var(--text-scale-xs);
   font-weight: 500;
-}
-@keyframes ah-grow {
-  from {
-    transform: scaleX(0);
-  }
 }
 
 /* ---------------------------------------------------------------- feed */
@@ -655,8 +644,6 @@
   gap: 0.125rem 0.75rem;
   padding: 0.625rem 0;
   border-top: 2px solid var(--btn-line);
-  animation: ah-in 360ms var(--ease-spring) both;
-  animation-delay: calc(var(--ah-i, 0) * 60ms);
 }
 .ah-feed__item:first-child {
   border-top: 0;
@@ -671,12 +658,6 @@
   color: var(--bb-muted-foreground);
   font-size: var(--text-scale-xs);
   font-weight: 500;
-}
-@keyframes ah-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 
 /* ---------------------------------------------------------------- system status */

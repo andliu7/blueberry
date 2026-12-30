@@ -120,6 +120,39 @@ function budgetSubjects(): Plugin {
 }
 
 /**
+ * On an address inside the game, ask for the game's files with the very first ones. Without it the browser finds them
+ * one step at a time: the site's code asks for the gate, the gate asks for the game, the game asks for the Path. Each
+ * step costs a round trip. The list comes from budgetSubjects, so it is always this build's own files.
+ */
+function preloadGame(): Plugin {
+  return {
+    name: 'blueberry-preload-game',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const listed = bundle?.['budget-subjects.json']
+        if (!bundle || listed?.type !== 'asset') throw new Error('preload-game: budget-subjects.json is not in the build yet')
+        const { routeChunks } = JSON.parse(String(listed.source)) as { routeChunks: string[] }
+        const files = new Set<string>()
+        const queue = [...routeChunks]
+        while (queue.length > 0) {
+          const name = queue.shift()!
+          const chunk = bundle[name]
+          if (files.has(name) || chunk?.type !== 'chunk') continue
+          files.add(name)
+          queue.push(...chunk.imports)
+          for (const sheet of chunk.viteMetadata?.importedCss ?? []) files.add(sheet)
+        }
+        const names = JSON.stringify([...files].filter((name) => !html.includes(name)))
+        const script = `<script>if(/^#\\/app(?:[\\/?]|$)/.test(location.hash))${names}.forEach(function(f){var l=document.createElement('link');l.rel=/css$/.test(f)?'preload':'modulepreload';if(/css$/.test(f))l.as='style';l.crossOrigin='';l.href='./'+f;document.head.appendChild(l)})</script>`
+        return html.replace('</head>', () => script + '</head>')
+      },
+    },
+  }
+}
+
+/**
  * DEV ONLY: the Unit 1 sign-off page (#/signoff, src/game/signoff/) keeps its
  * verdicts in documentation/unit1-signoff.json, and the guide review page
  * (#/signoff/guides) keeps its ticks and notes in documentation/guide-review.json,
@@ -228,7 +261,7 @@ export default defineConfig(({ mode }) => ({
     // file it finds, so a chemistry script's temp file reloaded the open page 34 times on 25 Dec 2026.
     watch: { ignored: ['**/*.txt', '**/*.py', '**/scripts/**', '**/documentation/**', '**/.ship-check/**', '**/supabase/**'] },
   },
-  plugins: [react(), tailwindcss(), budgetSubjects(), signoffStore()],
+  plugins: [react(), tailwindcss(), budgetSubjects(), preloadGame(), signoffStore()],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

@@ -40,7 +40,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - how: Protonation gives an allylic cation with + on two carbons. Cold keeps the faster 1,2 product; warm lets the more stable alkene win.
 
 ## u1-kvt · Kinetic vs thermodynamic control
-- learn: The kinetic product forms fastest | The thermodynamic product is most stable | Cold favours kinetic, warm favours stable
+- learn: The kinetic product forms fastest | The thermodynamic product is most stable | Cold favors kinetic, warm favors stable
 - how: Cold, the products can't go back, so the faster one stays. Warm, they re-form the cation and the mix drifts to the more stable one.
 
 ## u1-energy-diagram · Energy diagrams and reaction coordinate
@@ -53,7 +53,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - how: H⁺ adds to the end carbon that gives the best allylic cation. Then the temperature decides between the 1,2 and 1,4 products.
 
 ## u1-x2 · X₂ addition to dienes
-- learn: X adds to an end carbon first | The 1,2 and 1,4 dihalides | Which one warm conditions favour
+- learn: X adds to an end carbon first | The 1,2 and 1,4 dihalides | Which one warm conditions favor
 - how: Br₂ or Cl₂ adds X to one end, leaving an allylic cation. X⁻ then adds at either end, just as with HX.
 
 ## u1-nbs · Allylic halogenation
@@ -105,7 +105,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 
 ## u2-keq-pka · pKa and equilibrium
 - learn: Higher pKa means a weaker acid | The equilibrium rests on the weaker acid | The pKa gap says how far
-- how: Compare the pKa of the acid on each side. The equilibrium favours the side with the weaker acid, the one with the higher pKa.
+- how: Compare the pKa of the acid on each side. The equilibrium favors the side with the weaker acid, the one with the higher pKa.
 - keep: acidity, electronegativity, resonance
 
 ## u2-energy · Energy diagrams and Keq
@@ -233,7 +233,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 
 ## u3-seq-flip · Director flips
 - learn: A group can change class | Direct with it, then flip it | Flip first when you need meta
-- how: Oxidising an alkyl or reducing a nitro switches a group between o/p and meta. Flip before or after, as the pattern needs.
+- how: Oxidizing an alkyl or reducing a nitro switches a group between o/p and meta. Flip before or after, as the pattern needs.
 - keep: ewg-edg, oxidation
 
 ## u3-synthesis · Synthesis routes
@@ -362,7 +362,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - keep: sn2-e2, acidity, sterics
 
 ## u5-thiols · Thiols and sulfides
-- learn: Thiols, R-SH | Oxidising to sulfoxide and sulfone | Why thiols are more acidic than alcohols
+- learn: Thiols, R-SH | Oxidizing to sulfoxide and sulfone | Why thiols are more acidic than alcohols
 - how: Sulfur is bigger than oxygen, so thiols are more acidic and better nucleophiles. Oxidation adds one O to a sulfide, then a second.
 - keep: acidity, nucleophile, oxidation
 
@@ -517,18 +517,18 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - keep: stereochemistry, carbonyl
 
 ## u7-mpv · Meerwein–Ponndorf–Verley
-- learn: An aluminium alkoxide moves a hydride | Ketone to alcohol with isopropanol | Oppenauer runs it backward
-- how: An aluminium alkoxide passes a hydride from one alcohol to a ketone. Each step runs both ways, so the partner in excess sets the direction.
+- learn: An aluminum alkoxide moves a hydride | Ketone to alcohol with isopropanol | Oppenauer runs it backward
+- how: An aluminum alkoxide passes a hydride from one alcohol to a ketone. Each step runs both ways, so the partner in excess sets the direction.
 - keep: oxidation, carbonyl
 
 ## u7-cannizzaro · Cannizzaro
-- learn: An aldehyde with no α-H | One molecule oxidised, one reduced | A carboxylate and an alcohol
+- learn: An aldehyde with no α-H | One molecule oxidized, one reduced | A carboxylate and an alcohol
 - how: Hydroxide adds to one aldehyde, which then hands a hydride to a second one. One becomes a carboxylate, the other an alcohol.
 - keep: oxidation, carbonyl
 
 ## u7-hydration · Hydration
-- learn: Water adds to C=O to give a hydrate | Withdrawing groups favour the hydrate | Why formaldehyde and chloral form hydrates
-- how: Water adds to the C=O carbon, giving a carbon with two OH groups. The hydrate is favoured when the C=O is very electron-poor or uncrowded.
+- learn: Water adds to C=O to give a hydrate | Withdrawing groups favor the hydrate | Why formaldehyde and chloral form hydrates
+- how: Water adds to the C=O carbon, giving a carbon with two OH groups. The hydrate is favored when the C=O is very electron-poor or uncrowded.
 - keep: carbonyl, ewg-edg, sterics
 
 ## u7-cyanohydrin · Cyanohydrin formation
@@ -562,7 +562,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - keep: carbonyl, nucleophile
 
 ## u7-ald-to-acid · Aldehyde → carboxylic acid
-- learn: Aldehydes oxidise easily | Tollens: the silver mirror | Ketones don't react
+- learn: Aldehydes oxidize easily | Tollens: the silver mirror | Ketones don't react
 - how: An aldehyde still has an H on its C=O carbon, and that C-H can become C-OH. A ketone has no such H.
 - keep: oxidation, carbonyl
 
@@ -852,7 +852,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - keep: acidity, carbonyl
 
 ## u9-michael · Michael addition
-- learn: A stabilised enolate as nucleophile | Adding to the β-carbon of an enone | A 1,5-dicarbonyl product
+- learn: A stabilized enolate as nucleophile | Adding to the β-carbon of an enone | A 1,5-dicarbonyl product
 - how: Resonance with the C=O makes an enone's β-carbon electron-poor. A soft nucleophile, like a malonate enolate, adds there.
 - keep: conjugation, acidity, nucleophile
 
@@ -887,7 +887,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - keep: sn2-e2, sterics, leaving-group
 
 ## u10-cope · Cope elimination
-- learn: Oxidise the amine to an amine oxide | Heat it to eliminate | A syn elimination in one step
+- learn: Oxidize the amine to an amine oxide | Heat it to eliminate | A syn elimination in one step
 - how: The amine oxide's O⁻ reaches over and takes a β-H from the same side. The C=C forms and a hydroxylamine leaves.
 - keep: stereochemistry, basicity
 
@@ -1012,8 +1012,8 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 - keep: stereochemistry, carbonyl
 
 ## u13-glycoside · Glycosides
-- learn: C1's OH becomes OR | A full acetal | Locked as one anomer
-- how: With an alcohol and acid, the anomeric OH is swapped for OR. As an acetal the ring can't open, so the anomer is fixed.
+- learn: C1's OH becomes OR | A full acetal | Both anomers, mostly alpha
+- how: With an alcohol and acid, the anomeric OH is swapped for OR. Both anomers form. Each is an acetal, so its ring then stays shut.
 - keep: acid-catalysis, stereochemistry
 
 ## u13-reduction · Reduction to alditols
@@ -1023,7 +1023,7 @@ Text rules: plain, short, no em dashes, no "not X but Y".
 
 ## u13-oxidation · Oxidation and reducing sugars
 - learn: Aldonic acids from the CHO | Aldaric acids from both ends | Reducing sugars
-- how: A sugar that can open has a free CHO to oxidise. A glycoside is locked shut, so it is not a reducing sugar.
+- how: A sugar that can open has a free CHO to oxidize. A glycoside is locked shut, so it is not a reducing sugar.
 - keep: oxidation, carbonyl
 
 ## u13-fischer · Fischer projections and D/L

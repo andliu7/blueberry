@@ -13,30 +13,35 @@ import { Textarea } from "@/components/ui/textarea";
 import { dateOf, minutesText, OWN_COLORS, type OwnColor, type StudyItem } from "@/lib/studyPlan/plan";
 import { hrefForItem } from "@/lib/studyPlan/work";
 import { KIND, toneOf } from "./StudyLayer";
+import type { OnStart } from "./TodayCard";
 
 export type ItemEdit = Pick<StudyItem, "title" | "minutes" | "date" | "note"> & { readonly color?: OwnColor };
 
 export function ItemDialog({
   item,
   isNew = false,
-  examDate,
+  lastDate,
   today,
   refuse,
   onSave,
   onToggle,
   onRemove,
+  onStart,
   onClose,
+  onCloseAutoFocus,
 }: {
   item: StudyItem;
   isNew?: boolean;
-  examDate: string;
+  lastDate: string;
   today: string;
   /** Why a day cannot take work, or null. */
   refuse: (iso: string) => string | null;
   onSave: (edit: ItemEdit) => void;
   onToggle: () => void;
   onRemove: () => void;
+  onStart: OnStart;
   onClose: () => void;
+  onCloseAutoFocus: (event: Event) => void;
 }) {
   const id = useId();
   const [draft, setDraft] = useState<ItemEdit>({ title: item.title, minutes: item.minutes, date: item.date, note: item.note, color: item.color });
@@ -59,7 +64,7 @@ export function ItemDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="schedule w-[min(27rem,calc(100vw-1.5rem))]! rounded-3xl!">
+      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="schedule w-[min(27rem,calc(100vw-1.5rem))]! rounded-3xl!">
         <DialogHeader>
           <p data-study={own ? (draft.color ?? "clay") : toneOf(item)} className="flex items-center gap-1.5 text-sm font-semibold text-[var(--site-quiet)]">
             <Icon aria-hidden className="study-mark size-4" strokeWidth={2.5} />
@@ -112,7 +117,7 @@ export function ItemDialog({
                   id={`${id}-date`}
                   type="date"
                   min={today}
-                  max={examDate}
+                  max={lastDate}
                   disabled={done}
                   value={draft.date}
                   onChange={(e) => {
@@ -158,7 +163,7 @@ export function ItemDialog({
               {isNew ? "Add it" : draft.date !== item.date ? `Move to ${shortDay(draft.date)}` : "Save"}
             </button>
           ) : href !== null ? (
-            <a href={href} className="sch-btn">
+            <a href={href} className="sch-btn" onClick={(event) => onStart(event, item.ref?.node)}>
               Go to it
               <ArrowRight aria-hidden className="size-4" />
             </a>

@@ -57,7 +57,7 @@ export const REACTION_LESSONS: readonly ReactionLesson[] = [
   {"node":"u9-aldol-cond","title":"Aldol condensation","plays":[{"source":"sandbox","id":"aldol-condensation-acetaldehyde","label":"Aldol condensation","steps":5,"ends":["Enolate",null,null,"Enolate"]}]},
   {"node":"u9-crossed","title":"Crossed aldol","plays":[{"source":"sandbox","id":"crossed-aldol-acetone-benzaldehyde","label":"Crossed aldol","steps":5,"ends":[null,null,null,null]}]},
   {"node":"u9-intra","title":"Intramolecular aldol","plays":[{"source":"sandbox","id":"intramolecular-aldol-hexanedione","label":"Intramolecular aldol","steps":5,"ends":[null,null,null,null]}]},
-  {"node":"u9-claisen","title":"Claisen condensation","plays":[{"source":"sandbox","id":"claisen-ethyl-acetate","label":"Claisen condensation","steps":5,"ends":[null,"Tetrahedral intermediate",null,"Stabilised enolate"]}]},
+  {"node":"u9-claisen","title":"Claisen condensation","plays":[{"source":"sandbox","id":"claisen-ethyl-acetate","label":"Claisen condensation","steps":5,"ends":[null,"Tetrahedral intermediate",null,"Stabilized enolate"]}]},
   {"node":"u9-dieckmann","title":"Dieckmann","plays":[{"source":"sandbox","id":"dieckmann-diethyl-adipate","label":"Dieckmann condensation","steps":5,"ends":[null,null,null,null]}]},
   {"node":"u9-crossed-claisen","title":"Crossed Claisen","plays":[{"source":"sandbox","id":"crossed-claisen-ethyl-benzoate","label":"Crossed Claisen","steps":5,"ends":[null,null,null,null]}]},
   {"node":"u9-michael","title":"Michael addition","plays":[{"source":"sandbox","id":"michael-diethyl-malonate-mvk","label":"Michael addition","steps":3,"ends":["Enolate","New enolate"]}]},

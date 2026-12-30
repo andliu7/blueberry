@@ -226,7 +226,7 @@ export function DeckSet({
       />
     );
   } else if (mode === "match") {
-    panel = <MatchMode deckId={deckId} cards={visible} reducedMotion={reducedMotion} />;
+    panel = <MatchMode deckId={deckId} cards={visible} />;
   } else {
     panel = <WriteMode cards={visible} reducedMotion={reducedMotion} onInfo={setPeek} answerWith={answerWith} />;
   }

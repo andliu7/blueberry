@@ -8,6 +8,11 @@
  * is a bottom bar there and they must not join it, so the Path screens carry
  * a slim column of icon tabs on their left edge instead, drawn here. Both
  * read the same list, so the routes and the labels cannot drift apart.
+ *
+ * On a phone the column is not drawn beside the road itself (29 Dec 2026):
+ * three boxed icons next to START took the eye off the one thing to press.
+ * All three are in the side menu there (app/menu.ts), and the column is back
+ * on the pages it opens.
  */
 import { useEffect, useRef, type ReactNode } from "react";
 import type { EconomyEvent } from "@blueberry/economy";
@@ -70,7 +75,7 @@ export function PathSections({ active, children }: { readonly active: PathSide; 
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="psec">
+    <div className="psec" data-side={active}>
       <nav ref={ref} className="psec__rail" aria-label="Path sections">
         {PATH_SECTION_TABS.map((section) => (
           <a

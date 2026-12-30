@@ -25,7 +25,7 @@ import { GuideMol } from "../guide/GuideMol";
 import { pkaSettings } from "../settings/pka";
 import { prefetchNameDrawBoard } from "./draw/surface";
 import { ACID_BASE, ACID_BASE_RULE, ARIO, ARIO_INTRO, PREFIX_ONLY, PRIORITY, RULES, type PriorityRow } from "./namingContent";
-import { NAMING_DECK_ID, fillPka, focusMol, namingCards, namingDeck, panelsFor } from "./namingModel";
+import { NAMING_DECK_ID, fillPka, focusMol, namingCards, namingDeck, namingMinutes, panelsFor } from "./namingModel";
 import "../guide/guide.css";
 import "../glossary/glossary.css";
 import "./naming.css";
@@ -147,6 +147,7 @@ export default function NamingPage() {
       </div>
 
       <main className="gl-main nm-main">
+        <p className="ug-minutes">{namingMinutes()} min read</p>
         <section className="nm-sec" aria-labelledby="nm-built">
           <h2 id="nm-built" className="nm-h">
             Parts of a name

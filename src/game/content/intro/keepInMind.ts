@@ -101,7 +101,7 @@ export const KEEP_IN_MIND = {
   },
   "sn2-e2": {
     label: "SN2 and E2",
-    line: "SN2 is one step with attack from the back, fastest at CH₃ and 1° carbons. A strong, bulky base favours E2.",
+    line: "SN2 is one step with attack from the back, fastest at CH₃ and 1° carbons. A strong, bulky base favors E2.",
   },
   radical: {
     label: "Radical stability",

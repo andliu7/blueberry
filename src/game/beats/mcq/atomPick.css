@@ -135,6 +135,12 @@
     transform var(--bb-dur-ui, 200ms) var(--bb-ease-ui, cubic-bezier(0.2, 0, 0, 1));
 }
 
+/* Once checked, the markers stop where they are: on a right answer only the large check mark moves. */
+.atom-stage__markers[data-held] .atom-marker__glass {
+  animation-play-state: paused;
+  transition: none;
+}
+
 /* A slow wander of two or three pixels, like something small afloat. */
 @keyframes atom-drift {
   from {

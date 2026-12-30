@@ -289,7 +289,7 @@ REACTIONS: list[Rx] = [
     Rx(
         "hydrate", "carbonyl", "Hydrate", "add-o", ["H₂O, H⁺ or OH⁻"],
         f"{CO}.[OH2:3]>>[C:1](-[O:3])-[O:2]",
-        Var(ALD, ["O"], note="Favoured only for very reactive aldehydes such as H₂C=O."),
+        Var(ALD, ["O"], note="Favored only for very reactive aldehydes such as H₂C=O."),
         Var(KET, ["O"], note="Reversible. For most ketones very little hydrate is there at equilibrium."),
         ["MOC reaction guide: hydrate", "Chad's Prep 19.3", "Chad's Prep summary wheel"],
         related=["hemiacetal"],

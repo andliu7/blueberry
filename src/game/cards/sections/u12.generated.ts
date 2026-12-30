@@ -89,7 +89,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u12-da",
     "kind": "slip",
     "front": "Spot the slip: Trying a Diels-Alder with a diene that a ring holds s-trans.",
-    "back": "Its ends cannot reach one alkene. The diene has to be able to sit s-cis.",
+    "back": "Expect no reaction. Those ends point away from each other for good.",
     "why": "The ring holds its two C=C pointing away from each other, s-trans. The ends cannot reach one alkene."
   },
   {
@@ -97,7 +97,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u12-da",
     "kind": "slip",
     "front": "Spot the slip: Drawing trans esters from fumarate as cis on the ring.",
-    "back": "The ring keeps the alkene's pattern. Trans stays trans.",
+    "back": "Copy the alkene. Trans in gives trans out, as a racemic pair.",
     "why": "Suprafacial addition keeps the alkene's pattern. E groups become trans on the ring, as a racemic pair."
   },
   {
@@ -161,7 +161,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u12-22",
     "kind": "slip",
     "front": "Spot the slip: Heating two simple alkenes and expecting a cyclobutane.",
-    "back": "Two pi pairs is even. Use light.",
+    "back": "Heat does nothing useful here. Shine light on them.",
     "why": "Two pi pairs is even. Light makes the suprafacial path allowed."
   },
   {
@@ -271,7 +271,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The side with the ____ is favored.",
     "back": "more substituted alkene",
-    "why": "A more substituted alkene favours this side."
+    "why": "A more substituted alkene favors this side."
   },
   {
     "id": "sec:u12-cope:idea:u12-cope-oxy",
@@ -294,7 +294,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u12-cope",
     "kind": "slip",
     "front": "Spot the slip: Stopping an oxy-Cope at the enol.",
-    "back": "The enol turns into its aldehyde. Draw the aldehyde.",
+    "back": "Move the O-H proton to carbon and draw the aldehyde.",
     "why": "The [3,3] shift makes an enol, and the enol turns into its aldehyde."
   },
   {
@@ -372,7 +372,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u12-claisen",
     "kind": "slip",
     "front": "Spot the slip: Moving a methyl that is already on the ring during an aryl Claisen.",
-    "back": "Only the allyl group moves, to the carbon beside the O.",
+    "back": "Leave the methyl where it is. Find the carbon beside the O and put the allyl there.",
     "why": "The methyl does not move. The allyl goes to the carbon beside the O, and the ring becomes a phenol again."
   },
   {

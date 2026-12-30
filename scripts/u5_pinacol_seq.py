@@ -70,7 +70,7 @@ STEPS = [
     ("pn-protonate", [("diol", "substrate"), ("h3o", "acid")], [("oxonium", "intermediate"), ("water-acid", "byproduct")],
      ("proton_transfer", "acid_base_proton_transfer", ["hx3"]),
      [("lp", "o2", "between", ("o2", "hx3")), ("bond", bond("ox", "hx3"), "atom", "ox")]),
-    ("pn-ionise", [("oxonium", "intermediate")], [("cation", "intermediate"), ("water-left", "leaving_group")],
+    ("pn-ionize", [("oxonium", "intermediate")], [("cation", "intermediate"), ("water-left", "leaving_group")],
      ("leaving_group_departure", "carbocation_rearrangement", ["c2"]),
      [("bond", bond("c2", "o2"), "atom", "o2")]),
     ("pn-shift", [("cation", "intermediate")], [("shifted", "intermediate")],

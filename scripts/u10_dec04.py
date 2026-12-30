@@ -18,7 +18,7 @@ WHAT IT ADDS, through u10_pools.py's own rules (S, D, Z) and Unit 3's EAS model:
    reductions) plus PBr3 on a C-OH. The plan's ASK on the base workup is
    answered the way Unit 3 answered it: "Sn, HCl, then NaOH" and "LiAlH4,
    then H2O" are each one step, so a route never strands an ammonium salt or
-   an aluminium salt.
+   an aluminum salt.
 2. The plan's chosen 20-item unit exam (UNIT-10-PLAN "Unit exam sources"),
    one list per stage, written as U10_EXAM_SOURCES. Side quests stay off the
    base exam (the owner's 24 Oct rule); the plan's three side-quest items lend

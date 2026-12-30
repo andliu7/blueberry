@@ -1,6 +1,16 @@
 import { cn } from "@/lib/utils";
 import type { BerryMood } from "@/lib/berryMood";
 
+function GameEyes() {
+  return [23.2, 40.8].map((x) => (
+    <g key={x}>
+      <rect x={x - 4.8} y="25.6" width="9.6" height="14.8" rx="4.8" fill="url(#bb-iris)" />
+      <circle cx={x - 1.82} cy="28.86" r="1.63" fill="#ffffff" />
+      <circle cx={x + 1.92} cy="34.92" r="0.55" fill="#ffffff" opacity="0.85" />
+    </g>
+  ));
+}
+
 /**
  * The site's logo, drawn inline.
  *
@@ -19,6 +29,7 @@ export function BlueberryMark({
   eyes = false,
   loved = false,
   mood,
+  gameFace = false,
 }: {
   className?: string;
   /**
@@ -41,6 +52,8 @@ export function BlueberryMark({
    * favicon is a distraction; the places that want a face ask for one.
    */
   eyes?: boolean;
+  /** The game's Bloom: tall eyes with a warm lower edge and a small smile, the same numbers as VIVID_FACE. The loader asks for it. */
+  gameFace?: boolean;
   /** Swaps the eyes for hearts, e.g. while the mark is being pressed. */
   loved?: boolean;
 }) {
@@ -68,6 +81,15 @@ export function BlueberryMark({
           <stop offset="0%" stopColor="#2f5ad4" />
           <stop offset="100%" stopColor="#0f2462" />
         </linearGradient>
+        {gameFace && (
+          <linearGradient id="bb-iris" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#0b0907" />
+            <stop offset="64%" stopColor="#120b08" />
+            <stop offset="80%" stopColor="#6e3610" />
+            <stop offset="91%" stopColor="#d9801f" />
+            <stop offset="100%" stopColor="#ffc24d" />
+          </linearGradient>
+        )}
       </defs>
 
       <circle cx="32" cy="34" r="23" fill="url(#bb-berry)" />
@@ -136,10 +158,12 @@ export function BlueberryMark({
                   already does. Set a little wider apart than the first pass,
                   which had them crowding the middle of the face. */}
               <g className="bb-eye-open">
+                {gameFace ? <GameEyes /> : <>
                 <ellipse cx="23.5" cy="33" rx="3.2" ry="5.7" fill="#0b0b14" />
                 <ellipse cx="40.5" cy="33" rx="3.2" ry="5.7" fill="#0b0b14" />
                 <ellipse cx="22.4" cy="30.4" rx="1" ry="1.5" fill="#ffffff" opacity="0.9" />
                 <ellipse cx="39.4" cy="30.4" rx="1" ry="1.5" fill="#ffffff" opacity="0.9" />
+                </>}
               </g>
 
               {/* Closed: arcs bulging upward, the shape a face makes when it is
@@ -161,7 +185,7 @@ export function BlueberryMark({
               turns the berry into a cartoon mouth; this reads as contentment. */}
           <path
             className="bb-smile"
-            d="M26.5 42.4 Q32 46.2 37.5 42.4"
+            d={gameFace ? "M28.4 43.6 Q32 46.4 35.6 43.6" : "M26.5 42.4 Q32 46.2 37.5 42.4"}
             fill="none"
             stroke="#0b0b14"
             strokeWidth="2.2"

@@ -39,8 +39,8 @@ const MCQ: BeatSpec = {
   levels: [1, 2],
   prompt: "Which proton comes off first?",
   options: [
-    { id: "o1", text: "The alpha proton", why: "It sits between two carbonyls, so its conjugate base is delocalised over both." },
-    { id: "o2", text: "The vinyl proton", why: "Nothing stabilises that anion." },
+    { id: "o1", text: "The alpha proton", why: "It sits between two carbonyls, so its conjugate base is delocalized over both." },
+    { id: "o2", text: "The vinyl proton", why: "Nothing stabilizes that anion." },
   ],
   correctOptionId: "o1",
 };
@@ -117,7 +117,7 @@ describe("a card from each kind that can carry one", () => {
     const card = cardFromBeat(MCQ, "l1")!;
     expect(card.front).toBe("Which proton comes off first?");
     expect(card.back).toBe("The alpha proton");
-    expect(card.why).toContain("delocalised over both");
+    expect(card.why).toContain("delocalized over both");
   });
 
   it("sort: the answer is the authored order, read in the authored direction", () => {

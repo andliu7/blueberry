@@ -186,15 +186,16 @@ describe("the mascot's four beats are wired to the trainer's verdicts", () => {
     expect(mood(container)).toBe("focused");
   });
 
-  it("celebrates a correct mechanism, with the sparkles a correct answer owns", () => {
-    // Beat 2. reactionFor("correct") is happy + squash then bounce + sparkles.
+  it("smiles and stays still on a correct mechanism, beside one check mark", () => {
+    // Beat 2. The large check mark is the one thing that moves (owner, 29 Dec 2026), so no sparkles.
     const { container, store } = mount(true);
     drawFirstArrow(store);
     drawSecondArrow(store);
     press(container, "Check");
 
     expect(mood(container)).toBe("happy");
-    expect(hasSparkles(container)).toBe(true);
+    expect(hasSparkles(container)).toBe(false);
+    expect(container.querySelectorAll("[data-answer-check]")).toHaveLength(1);
     expect(berryRoot(container).getAttribute("aria-label")).toContain("looking happy");
     // The win is not a char, and a correct answer never scolds.
     expect(berryRoot(container).getAttribute("data-state")).toBe("neutral");
@@ -262,11 +263,10 @@ describe("the reaction rides the sheet's existing clock, not a parallel one", ()
     expect(mood(container)).toBe("thinking");
   });
 
-  it("on a win, the face is happy at the grade and the sparkles wait for the sheet", () => {
+  it("on a win, the face is happy at the grade and no body motion follows it", () => {
     /*
-     * The other half of Q8: only the FACE moved to the grading update. The
-     * body motion and the sparkles a correct answer owns still ride RISE_MS,
-     * so they land as the sheet arrives rather than under it. Advancing
+     * Only the face answers a win: the check mark is the one thing that moves
+     * (owner, 29 Dec 2026), so nothing arrives when RISE_MS passes. Advancing
      * exactly RISE_MS stops short of WIN_HOLD_MS, so the bond tween never
      * starts inside this test.
      */
@@ -281,7 +281,7 @@ describe("the reaction rides the sheet's existing clock, not a parallel one", ()
 
     act(() => void vi.advanceTimersByTime(RISE_MS));
     expect(mood(container)).toBe("happy");
-    expect(hasSparkles(container)).toBe(true);
+    expect(hasSparkles(container)).toBe(false);
   });
 
   it("reacts on the commit frame under reduced motion, deferring nothing", () => {

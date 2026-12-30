@@ -16,7 +16,7 @@
  * canvas. Acetic acid stands in for pentanoic acid so the substrate fits the
  * scene; the acid's chain plays no part in either route.
  *
- * One step, one fork. The favoured arm is the proton transfer the keys draw;
+ * One step, one fork. The favored arm is the proton transfer the keys draw;
  * the other arm is the carbonyl addition a student reaches for by reflex.
  */
 
@@ -80,7 +80,7 @@ const GA_FROM_HINTS: LayoutHints = {
   cm: { x: 1.85, y: -0.35 },
 };
 
-/* ---------------- favoured: take the acidic proton ---------------- */
+/* ---------------- favored: take the acidic proton ---------------- */
 
 const acetate = createSpecies({
   id: "sp-acetate-ga",
@@ -129,7 +129,7 @@ const GA_DEPROTONATION_TO_HINTS: LayoutHints = {
   cm: { x: 2.0, y: -0.35 },
 };
 
-/* ---------------- not favoured: add to the carbonyl ---------------- */
+/* ---------------- not favored: add to the carbonyl ---------------- */
 
 const tetrahedralAlkoxide = createSpecies({
   id: "sp-tetrahedral-ga",
@@ -183,7 +183,7 @@ const GRIGNARD_ACID_FORK: StepFork = {
       step: GA_DEPROTONATION,
       fromHints: GA_FROM_HINTS,
       toHints: GA_DEPROTONATION_TO_HINTS,
-      favoured: true,
+      favored: true,
       why: "The carbanion is the conjugate base of methane, pKa about 50, and the acid's proton sits at pKa about 5: a 45 unit gap, Keq about 10^45, and the proton is gone on contact.",
     },
     {
@@ -193,7 +193,7 @@ const GRIGNARD_ACID_FORK: StepFork = {
       step: GA_ADDITION,
       fromHints: GA_FROM_HINTS,
       toHints: GA_ADDITION_TO_HINTS,
-      favoured: false,
+      favored: false,
       cause: "acid_base_step_outruns_addition",
       why: "The proton transfer wins the race outright: it is over before any addition starts, and it spends the carbanion that would have attacked.",
     },

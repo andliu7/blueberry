@@ -65,7 +65,7 @@ SHORT = {"hydrate-formaldehyde-water": "In acid", "enol-acetone-acid": "In acid"
 PATTERNS = {
     "enolate": ["[O-]-[#6]=[#6]"],
     "new enolate": ["[O-]-[#6]=[#6]"],
-    "stabilised enolate": ["[O-]-[#6]=[#6]-[#6]=O"],
+    "stabilized enolate": ["[O-]-[#6]=[#6]-[#6]=O"],
     "enol": ["[OX2H]-[#6]=[#6;!$(C=O)]"],
     "alkoxide": ["[O-]-[CX4]"],
     "carbocation": ["[C+;X3]"],

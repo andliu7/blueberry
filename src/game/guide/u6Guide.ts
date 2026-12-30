@@ -92,6 +92,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Carboxylic acids pair up through two strong hydrogen bonds, and that smears the O-H band so wide it runs down to 2500 cm⁻¹. Only an acid shows that band alongside a C=O near 1710.",
+            draw: "pair",
             mark: "runs down to 2500 cm⁻¹",
             source: "u6-ir-acid",
             quote: "Acid molecules pair up, held by two strong hydrogen bonds, and that spreads the O-H stretch so far it runs down to 2500 cm⁻¹.",
@@ -155,13 +156,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Leaving out carbons with no H in a ¹³C count.",
-        fix: "Count them anyway. ¹³C NMR reads the carbon itself, so a carbon with no H still gives a signal.",
+        fix: "Count them anyway. A C=O and a quaternary carbon each give a ¹³C peak.",
         source: "u6-cnmr-xylene",
         quote: "have no H, yet they still give a ¹³C signal.",
       },
       {
         mistake: "Expecting the ¹H and ¹³C signal counts to match.",
-        fix: "A quaternary carbon has no H, so it shows in ¹³C but not in ¹H. The two counts need not match.",
+        fix: "A quaternary carbon shows only in ¹³C, so the two counts can differ.",
         source: "u6-cnmr-neopentane",
         quote: "¹H and ¹³C counts can differ, because a quaternary carbon shows only in ¹³C.",
       },
@@ -213,7 +214,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "A signal splits into n + 1 lines, n being the H on neighbouring carbons. An isopropyl CH has two CH₃ next door, six H, which makes it a septet.",
           },
           {
-            text: "When the couplings on both sides are about the same size, the n + 1 rule adds the neighbours together. In 1-chloropropane that means five neighbours for the middle CH₂ and six lines.",
+            text: "When the couplings on both sides are about the same size, the n + 1 rule adds the neighbors together. In 1-chloropropane that means five neighbors for the middle CH₂ and six lines.",
+            draw: "sextet",
             source: "u6-hnmr-sextet",
             quote: "Neighbours on both sides add up under the n + 1 rule when the couplings are similar, so the middle CH₂ counts five H and shows six lines.",
           },
@@ -256,25 +258,25 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Giving each ethyl group of a symmetric molecule its own signals.",
-        fix: "If a mirror swaps the two groups, then their H sit in identical surroundings and share one signal.",
+        fix: "Look for a mirror first. In pentan-3-one the two ethyls match, so count them once.",
         source: "u6-hnmr-symmetry",
         quote: "Symmetry cuts the signal count",
       },
       {
         mistake: "Counting a set's own H when you work out its splitting.",
-        fix: "Count only the H on the carbons next door. H in one set never split each other.",
+        fix: "Cover the set you are reading and count only its neighbors.",
         source: "u6-split-why-own",
         quote: "Count only the H on the neighbouring carbons, never the H of the set itself.",
       },
       {
         mistake: "Reading downfield as more shielded.",
-        fix: "Downfield is to the left, at larger ppm, where H have less electron density around them.",
+        fix: "Turn it round. Downfield is a larger ppm and a deshielded H.",
         source: "u6-shift-meet",
         quote: "The ppm scale grows to the left.",
       },
       {
-        mistake: "Using shift to count neighbours.",
-        fix: "Shift reads what sits on the carbon. The neighbours' H set the splitting instead.",
+        mistake: "Using shift to count neighbors.",
+        fix: "Shift reads what sits on the carbon. The neighbors' H set the splitting instead.",
         source: "u6-shift-why-ewg",
         quote: "Shift reads an H's surroundings.",
       },
@@ -373,7 +375,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "A new group brings its band with it.",
           },
           {
-            text: "A lost band proves a group reacted. When an alcohol is oxidised, the O-H band at 3400 to 3650 cm⁻¹ goes.",
+            text: "A lost band proves a group reacted. When an alcohol is oxidized, the O-H band at 3400 to 3650 cm⁻¹ goes.",
             source: "u6-rx-why-oh",
             quote: "A lost band is proof a group reacted.",
           },
@@ -441,6 +443,24 @@ const STAGES: readonly GuideStage[] = [
             source: "u6-ms-nitrogen",
             quote: "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd.",
           },
+          {
+            text: "Each carbon has about a 1% chance of being ¹³C, so the small M+1 peak grows with the number of carbons.",
+            source: "u6-ms-m1",
+            quote: "Each carbon has about a one percent chance of being ¹³C, so M+1 grows with the carbon count.",
+          },
+          {
+            text: "Alpha cleavage breaks a bond to the C=O carbon. The C=O piece keeps the charge as an acylium ion, R-C≡O⁺.",
+            mark: "Alpha cleavage",
+            source: "u6-ms-alpha",
+            quote: "Alpha cleavage breaks a bond to the C=O carbon. The C=O piece keeps the charge as an acylium ion, R-C≡O⁺, which resonance holds steady.",
+          },
+          {
+            text: "McLafferty needs an H three carbons from the C=O. That H moves to the O, the α-β bond breaks, and the enol piece shows at an even m/z.",
+            draw: "mclafferty",
+            mark: "McLafferty",
+            source: "u6-ms-mclafferty",
+            quote: "An even-mass fragment from a molecule with no N is the McLafferty sign.",
+          },
         ],
         example: { source: "u6-ms-br", quote: "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br." },
       },
@@ -482,7 +502,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Enantiotopic H share one signal in an ordinary solvent, because their surroundings are mirror images.",
           },
           {
-            text: "Next to a stereocentre, no symmetry swaps the two H of a CH₂. They are diastereotopic and can give two signals.",
+            text: "Next to a stereocenter, no symmetry swaps the two H of a CH₂. They are diastereotopic and can give two signals.",
             source: "u6-top-why",
             quote: "Next to a stereocentre, the two H of a CH₂ never trade places by any symmetry.",
           },
@@ -493,7 +513,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u6-2d",
         ideas: [
           {
-            text: "COSY pairs up H that couple to each other. Coupling runs between H on neighbouring carbons, so in a chain the pairs are H on bonded carbons.",
+            text: "COSY pairs up H that couple to each other. Coupling runs between H on neighboring carbons, so in a chain the pairs are H on bonded carbons.",
             mark: "H on bonded carbons",
             source: "u6-2d-meet-cosy",
             quote: "COSY pairs H that couple, which for a chain means H on bonded carbons.",
@@ -534,7 +554,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Treating the two H of every CH₂ as one signal.",
-        fix: "Next to a stereocentre they are diastereotopic, and their signals can differ.",
+        fix: "Look for a stereocenter. Beside one, the two H are diastereotopic and can differ.",
         source: "u6-top-why",
         quote: "They are diastereotopic, and their signals can differ.",
       },

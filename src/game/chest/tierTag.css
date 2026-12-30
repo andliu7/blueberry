@@ -1,7 +1,7 @@
 /*
  * One colour per tier (presentTiers.ts). Common, Rare, Epic and Legendary are
  * the shop tiles' own colours (shop.css, data-rarity), so a name means the same
- * colour in both places. Super rare is new here. The writing is at least 4.5:1
+ * colour in both places. Super rare and Mythic are new here. The writing is at least 4.5:1
  * on its colour, in light and dark alike.
  *
  * --tier is the solid colour and --tier-light is the light a present gives off.
@@ -11,6 +11,7 @@
 [data-tier="super"] { --tier: #a3245f; --tier-ink: #ffffff; --tier-light: 255 142 190; }
 [data-tier="epic"] { --tier: #2c42b6; --tier-ink: #ffffff; --tier-light: 150 168 255; }
 [data-tier="legendary"] { --tier: #f2b705; --tier-ink: #3a2600; --tier-light: 255 214 84; }
+[data-tier="mythic"] { --tier: #7fe0f7; --tier-ink: #062b3d; --tier-light: 127 224 247; }
 
 .tier-tag {
   display: inline-block;

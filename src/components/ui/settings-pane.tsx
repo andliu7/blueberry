@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils";
  * rows split by hairlines, never a card inside the card. A row is words on the left and
  * its control on the right, and the control drops under the words when the row runs out
  * of room (a phone).
+ *
+ * Owner, 29 Dec 2026: "keep the profile page and everything consistent with the app."
+ * So the titles, rows and switches are the game's own (game/tabs/me/me.css).
  */
 
 /** The 3px ring the shell uses (site-shell.css), for controls outside `.page-header`. */
@@ -21,9 +24,9 @@ export const RING =
 export function PaneHeader({ title, lead }: { title?: ReactNode; lead?: ReactNode }) {
   if (!title && !lead) return null;
   return (
-    <header className="mb-6">
-      {title && <h2 className="page-title text-xl text-[var(--bb-deep)]">{title}</h2>}
-      {lead && <p className={cn("max-w-xl text-sm leading-6 text-[var(--site-quiet)]", title && "mt-1")}>{lead}</p>}
+    <header className={lead ? undefined : "mb-5"}>
+      {title && <h2 className="me-pane-title">{title}</h2>}
+      {lead && <p className="me-site__lead">{lead}</p>}
     </header>
   );
 }
@@ -41,14 +44,10 @@ export function SettingsGroup({
   className?: string;
 }) {
   return (
-    <section className={cn("mt-8 first:mt-0", className)}>
-      {(title || description) && (
-        <div className="mb-1">
-          {title && <h3 className="text-[0.8125rem] font-bold text-[var(--bb-deep)]">{title}</h3>}
-          {description && <p className="mt-0.5 text-[0.8125rem] text-[var(--site-quiet)]">{description}</p>}
-        </div>
-      )}
-      <div className="divide-y divide-[var(--site-hairline)] border-y border-[var(--site-hairline)]">{children}</div>
+    <section className={cn("me-site__group", className)}>
+      {title && <h3 className="me-h2">{title}</h3>}
+      {description && <p className="me-site__lead">{description}</p>}
+      <div className="me-rows">{children}</div>
     </section>
   );
 }
@@ -76,30 +75,12 @@ export function SettingsRow({
   labelId?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "flex min-h-14 gap-x-4 gap-y-3 py-3.5",
-        stacked ? "flex-col" : "flex-wrap items-center justify-between",
-      )}
-    >
-      <div className={cn("min-w-0", !stacked && "flex-[1_1_14rem]")}>
-        <p
-          id={labelId}
-          className={cn(
-            "flex items-center gap-2 text-sm font-semibold",
-            disabled ? "text-[var(--site-quiet)]" : "text-[var(--bb-deep)]",
-          )}
-        >
-          {label}
-          {meta && (
-            <span className="rounded-full border border-[var(--site-border)] px-1.5 text-[0.6875rem] font-semibold text-[var(--site-quiet)]">
-              {meta}
-            </span>
-          )}
+    <div className={cn("me-row me-row-static", stacked && "flex-col !items-stretch")}>
+      <div className="me-row-text">
+        <p id={labelId} className={cn("me-row-title", disabled && "me-muted")}>
+          {label} {meta && <span className="me-site__badge">{meta}</span>}
         </p>
-        {description && (
-          <p className="mt-0.5 text-[0.8125rem] leading-5 text-[var(--site-quiet)]">{description}</p>
-        )}
+        {description && <p className="me-row-detail">{description}</p>}
       </div>
       {control && <div className={cn("shrink-0", stacked && "w-full")}>{control}</div>}
     </div>
@@ -124,43 +105,33 @@ export function LinkRow({
 }) {
   const body = (
     <>
-      {icon && <span className="flex size-8 shrink-0 items-center justify-center text-[var(--site-nav-ink)]">{icon}</span>}
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-[var(--bb-deep)]">{label}</span>
-        {description && (
-          <span className="mt-0.5 block text-[0.8125rem] leading-5 text-[var(--site-quiet)]">{description}</span>
-        )}
+      {icon && (
+        <span className="me-row-icon" aria-hidden>
+          {icon}
+        </span>
+      )}
+      <span className="me-row-text">
+        <span className="me-row-title">{label}</span>
+        {description && <span className="me-row-detail">{description}</span>}
       </span>
       {trailing}
-      <ChevronRight aria-hidden className="size-4 shrink-0 text-[var(--site-quiet)]" />
+      <ChevronRight aria-hidden className="me-row-chevron size-5" strokeWidth={3} />
     </>
   );
-  const cls = cn(
-    "-mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-left",
-    "transition-colors duration-[var(--bb-dur-ui)] ease-[var(--bb-ease-ui)] hover:bg-[var(--site-nav-wash)] active:bg-[var(--site-nav-wash-press)]",
-    RING,
-  );
-  // The wrapper takes the group's hairline; the row inside reaches 8px past it each side
-  // so its hover wash has room, without the hairline bending round its corners.
-  return (
-    <div className="py-1">
-      {href ? (
-        <a href={href} onClick={onClick} className={cls}>
-          {body}
-        </a>
-      ) : (
-        <button type="button" onClick={onClick} className={cls}>
-          {body}
-        </button>
-      )}
-    </div>
+  return href ? (
+    <a href={href} onClick={onClick} className="me-row">
+      {body}
+    </a>
+  ) : (
+    <button type="button" onClick={onClick} className="me-row">
+      {body}
+    </button>
   );
 }
 
 /**
- * A small switch: a 32 by 18 pill, the thumb slides, the track fills with ink when on.
- * A plain `role="switch"` button, so a screen reader says "on" or "off". The drawing
- * stays small; an invisible ::after reaches 44 by 44 so a thumb can hit it.
+ * The game's switch: a grey track, green when on. A plain `role="switch"` button, so a
+ * screen reader says "on" or "off".
  */
 export function SmallSwitch({
   on,
@@ -181,23 +152,11 @@ export function SmallSwitch({
       aria-label={labelledBy ? undefined : label}
       aria-labelledby={labelledBy}
       onClick={onToggle}
-      className={cn(
-        "relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer items-center rounded-full border-[1.5px] p-px",
-        "after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 after:content-['']",
-        "transition-colors duration-[var(--bb-dur-ui)] ease-[var(--bb-ease-ui)]",
-        "[html[data-motion=reduced]_&]:transition-none",
-        on ? "border-[var(--bb-deep)] bg-[var(--bb-deep)]" : "border-[var(--bb-border,var(--site-border))] bg-[var(--bb-wash)]",
-        RING,
-      )}
+      className="me-site__switch"
     >
-      <span
-        aria-hidden
-        className={cn(
-          "block size-3 rounded-full transition-[translate] duration-[var(--bb-dur-ui)] ease-[var(--bb-ease-ui)]",
-          "[html[data-motion=reduced]_&]:transition-none",
-          on ? "translate-x-[14px] bg-[var(--bb-sheet)]" : "translate-x-0 bg-[var(--bb-border,var(--site-border))]",
-        )}
-      />
+      <span className="me-switch block" aria-hidden>
+        <span className="me-switch-knob" />
+      </span>
     </button>
   );
 }

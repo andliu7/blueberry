@@ -136,6 +136,18 @@ describe("where a visit opens", () => {
   });
 });
 
+describe("a lesson left inside Learn", () => {
+  it("keeps the card on screen, and ignores one that is not a key", () => {
+    const store = new Map<string, string>();
+    const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+    const mark = { part: "learn", starterDone: false, flawlessLost: false, hintsUsed: 0 } as const;
+    saveParts(storage, "u1-rank-cation", { ...mark, learnCard: "worked:1" });
+    expect(loadParts(storage, "u1-rank-cation")?.learnCard).toBe("worked:1");
+    saveParts(storage, "u1-rank-cation", mark);
+    expect(loadParts(storage, "u1-rank-cation")?.learnCard).toBeUndefined();
+  });
+});
+
 describe("skipping Learn and the Starter (owner, 25 Dec 2026)", () => {
   it("offers the choice after a clear or a good run, and never over a lesson left half way", () => {
     expect(skipOffer({ clearedBefore: false, pace: 0, resuming: false })).toBeNull();

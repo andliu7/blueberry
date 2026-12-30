@@ -5,13 +5,13 @@
  * scripts/gen_mechanisms.py derives every step with RDKit and runs its own
  * checks. This file re-checks the output from the TypeScript side and pins:
  *   - each of the nine entries' steps: kinds, arrow counts, the fork and its
- *     favoured route (a template that drifts fails here);
+ *     favored route (a template that drifts fails here);
  *   - chem-core agrees with the generator on every step and every fork route
  *     (the arrows explain the change exactly, atoms and charge conserved);
  *   - every step grades its own arrows correct, and the generated symmetry
  *     classes accept any equivalent H or water while still telling the CH2 of
  *     2-methylbutane from its methyls (Zaitsev);
- *   - an unfavoured route drawn right is the "right arrows, other route wins" verdict;
+ *   - an unfavored route drawn right is the "right arrows, other route wins" verdict;
  *   - the charge colours: a plus and a delta plus in the positive colour, a
  *     minus and a delta minus in the negative colour, each its own colour,
  *     readable on every paper, and wired into both drawings;
@@ -63,7 +63,7 @@ function shape(m: SandboxMechanism): string[] {
   return m.steps.map((s) => {
     const own = `${s.kind}:${s.arrows.length}`;
     if (s.fork === undefined) return own;
-    const routes = s.fork.routes.map((r) => `${r.id}${r.favoured ? "*" : ""}=${r.step.kind}:${r.step.arrows.length}`).join(",");
+    const routes = s.fork.routes.map((r) => `${r.id}${r.favored ? "*" : ""}=${r.step.kind}:${r.step.arrows.length}`).join(",");
     return `${own} [${routes}]`;
   });
 }
@@ -106,7 +106,7 @@ describe("the slice's steps (pinned)", () => {
     }
   });
 
-  it("Sn1 is three steps: ionise, capture (the favoured route at the cation), deprotonate", () => {
+  it("Sn1 is three steps: ionize, capture (the favored route at the cation), deprotonate", () => {
     for (const id of ["sn1-tert-butyl-bromide-water", "sn1-2-bromo-2-methylbutane-water"]) {
       expect(shape(mech(id)), id).toEqual([
         "leaving_group_departure:1",
@@ -116,7 +116,7 @@ describe("the slice's steps (pinned)", () => {
     }
   });
 
-  it("E1 is two steps: ionise, then lose a proton next door (the favoured route at the cation)", () => {
+  it("E1 is two steps: ionize, then lose a proton next door (the favored route at the cation)", () => {
     for (const id of ["e1-tert-butyl-bromide-water", "e1-2-bromo-2-methylbutane-water"]) {
       expect(shape(mech(id)), id).toEqual(["leaving_group_departure:1", "proton_transfer:2 [e1*=proton_transfer:2,capture=nucleophilic_attack:1]"]);
     }
@@ -265,18 +265,18 @@ describe("grading: equivalent atoms from RDKit's symmetry classes", () => {
 });
 
 describe("the fork at the cation", () => {
-  it("each fork has one favoured route, and the right arrows on the other route are graded 'other route wins'", () => {
+  it("each fork has one favored route, and the right arrows on the other route are graded 'other route wins'", () => {
     for (const m of MECHANISMS_U0) {
       const q = questionFromMechanism(m);
       for (const qs of q.steps) {
         if (qs.fork === undefined) continue;
-        expect(qs.fork.routes.filter((r) => r.favoured), m.id).toHaveLength(1);
+        expect(qs.fork.routes.filter((r) => r.favored), m.id).toHaveLength(1);
         expect(favouredRoute(qs.fork).route, m.id).toBe(m.family);
         for (const r of qs.fork.routes) {
           const drawn = gradeDrawing(r.step, r.step.arrows, r.symmetry);
           expect(drawn.kind, `${m.id} ${r.id}`).toBe("correct");
           const branch = gradeBranch(qs.fork, r, drawn);
-          expect(branch?.kind, `${m.id} ${r.id}`).toBe(r.favoured ? "favoured" : "not_favoured");
+          expect(branch?.kind, `${m.id} ${r.id}`).toBe(r.favored ? "favored" : "not_favoured");
         }
       }
     }
@@ -361,7 +361,7 @@ describe("the count-first beat", () => {
     const el = new Map(sn2.from.species.flatMap((sp) => sp.atoms).map((a) => [a.id, a.el]));
     expect(reactingAtoms(sn2).map((id) => el.get(id))).toEqual(["O", "C", "Br"]);
     expect(targetCarbons(sn2).map((id) => el.get(id))).toEqual(["C"]);
-    // Ionisation makes no new bond, so nothing is ringed as a target.
+    // Ionization makes no new bond, so nothing is ringed as a target.
     expect(targetCarbons(mech("sn1-tert-butyl-bromide-water").steps[0]!)).toEqual([]);
   });
 

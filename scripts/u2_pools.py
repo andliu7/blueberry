@@ -1857,7 +1857,7 @@ def node_hetero() -> None:
         "Say where pyrrole's nitrogen keeps its lone pair.",
         [
             ("sp2", "In an sp2 orbital, in the ring plane", "You are describing pyridine's N, the one with a C=N bond. Pyrrole's N has an H instead and no ring double bond."),
-            ("sp3", "In an sp3 orbital", "If the N were sp3 the ring would have no p orbital there and would not be aromatic. It rehybridises to sp2 so the pair can join."),
+            ("sp3", "In an sp3 orbital", "If the N were sp3 the ring would have no p orbital there and would not be aromatic. It rehybridizes to sp2 so the pair can join."),
             ("p", "In a p orbital, part of the pi system", f"With no ring double bond, the N keeps its pair in the p orbital, where it joins the ring. 4 from the two C=C bonds plus 2 from N is {pyr['pi']}."),
         ],
         home_opt.get(home_of("pyrrole", "N")), "p",
@@ -2263,7 +2263,7 @@ def node_charged() -> None:
         ["cyclopentadiene", "cp_anion"],
         concepts=("aromaticity", "conjugate_base_stability_argument"),
     )
-    # Level 2 (23 Oct audit, section 6): which bromide ionises. Each cation is
+    # Level 2 (23 Oct audit, section 6): which bromide ionizes. Each cation is
     # built from its bromide with RDKit (Br off, + on its carbon) and must be the
     # species the lesson already classifies; the key is that cation's class.
     def cation_of(smi: str) -> str | None:
@@ -2294,7 +2294,7 @@ def node_charged() -> None:
         ranked = sorted((CLASS_RANK[H(nm)["klass"]], o) for o, nm in cat.items())
     mcq(
         node, "u2-chg-bromide",
-        "Each can lose a bromide ion to leave a ring cation. Pick the one that ionises most easily.",
+        "Each can lose a bromide ion to leave a ring cation. Pick the one that ionizes most easily.",
         [
             ("c5ene", cap1(bromides["c5ene"][1]), "Losing bromide leaves an allylic cation, but the ring keeps two sp3 CH2 carbons. It is nonaromatic, so the ring neither helps nor hurts."),
             ("c7", cap1(bromides["c7"][1]), f"Losing bromide leaves tropylium, which has {pi_of('tropylium')} pi electrons on seven p orbitals and is aromatic. The most stable cation forms most easily."),
@@ -3414,17 +3414,17 @@ def quiz_b() -> None:
         struct_visual("thiazole", "thiazole, lone pairs drawn", pairs=True), ["thiazole"],
         brief="For each N, O or S, ask whether it already has a ring double bond.", level=L2, concepts=ring)
 
-    # 4. Which bromide ionises (L2): the plan's 3-bromocyclopropene against bromocyclopropane, plus the five-ring diene.
+    # 4. Which bromide ionizes (L2): the plan's 3-bromocyclopropene against bromocyclopropane, plus the five-ring diene.
     brs = {"c3ene": ("BrC1C=C1", "3-bromocycloprop-1-ene", "c3_cation"),
            "c3": ("BrC1CC1", "bromocyclopropane", "c3_sat_cation"),
            "c5": ("BrC1C=CC=C1", "5-bromocyclopenta-1,3-diene", "cp_cation")}
     built_ok = all(cation_from(s) == canon(SPECIES[sp][0]) for s, _, sp in brs.values())
     ranked = sorted((CLASS_RANK[H(sp)["klass"]], o) for o, (_, _, sp) in brs.items())
     mcq(node, "u2-qb-sn1",
-        "Each bromide can lose Br⁻ to leave a ring cation. Pick the one that ionises most easily.",
+        "Each bromide can lose Br⁻ to leave a ring cation. Pick the one that ionizes most easily.",
         [("c3", "Bromocyclopropane", "Its cation keeps two sp3 CH2 carbons, so the ring is nonaromatic and gives no help."),
          ("c5", "5-Bromocyclopenta-1,3-diene", f"Its cation has {pi_of('cp_cation')} pi electrons in a flat ring. That is 4n, antiaromatic, the hardest cation to make."),
-         ("c3ene", "3-Bromocyclopropene", f"Its cation has {pi_of('c3_cation')} pi electrons on three p orbitals, 4n + 2 with {nn('c3_cation')}. An aromatic cation is the steadiest, so this bromide ionises fastest.")],
+         ("c3ene", "3-Bromocyclopropene", f"Its cation has {pi_of('c3_cation')} pi electrons on three p orbitals, 4n + 2 with {nn('c3_cation')}. An aromatic cation is the steadiest, so this bromide ionizes fastest.")],
         ranked[0][1] if built_ok and ranked[0][0] != ranked[1][0] else None, "c3ene",
         "Judge a bromide by the cation it leaves, as an acid by its base. An SN1 step is fastest when that cation is steadiest: aromatic beats nonaromatic, nonaromatic beats antiaromatic.",
         prov("each cation built from its bromide with RDKit (Br off, + on its carbon), ranked by the counter's class; no rate typed", OS_15_4, ["c3_cation", "c3_sat_cation", "cp_cation"]),
@@ -3570,7 +3570,7 @@ def dec04_stage_b() -> None:
          ("arom", "The cation left behind is aromatic", f"With Br gone, that carbon has an empty p orbital, and the ring holds {pi_of('tropylium')} pi electrons on seven p orbitals. Tropylium is aromatic, so it forms easily."),
          ("minus", "The ring takes a minus charge", "Bromide leaves with the bonding pair, so the ring is left with a plus, not a minus.")],
         "arom" if trop["klass"] == "aromatic" else None, "arom",
-        "Judge a leaving group's ring by the ion it leaves. Losing Br⁻ here leaves tropylium, an aromatic cation, so the bromide ionises far more easily than an ordinary alkyl bromide.",
+        "Judge a leaving group's ring by the ion it leaves. Losing Br⁻ here leaves tropylium, an aromatic cation, so the bromide ionizes far more easily than an ordinary alkyl bromide.",
         prov("Br removed with RDKit gives tropylium; Huckel counter: tropylium aromatic", OS_15_4, ["tropylium"]),
         {"kind": "structure", "figure": figure(br7), "name": "7-bromocyclohepta-1,3,5-triene", "large": True},
         ["tropylium"], brief="Take the Br off and classify the cation that is left.", level=1)
@@ -3630,7 +3630,7 @@ def dec04_quiz_b() -> None:
     gap = round(ph - pyh, 1)
     derived = "react" if pyh < ph else None
     mcq(node, "u2-qb-space-keq",
-        f"Phenol (pKa {ph:g}) meets pyridine (pyridinium pKa {pyh:.1f}). Pick the favoured side.",
+        f"Phenol (pKa {ph:g}) meets pyridine (pyridinium pKa {pyh:.1f}). Pick the favored side.",
         [("prod", "Phenoxide and pyridinium", f"Pyridinium, pKa {pyh:.1f}, is the stronger acid of the two. An equilibrium rests on the weaker acid's side."),
          ("react", "Phenol and pyridine", f"Phenol, pKa {ph:g}, is the weaker acid, so the proton stays on it. Pyridine is too weak a base to take it."),
          ("even", "Neither side", f"The two pKa values are {gap:g} units apart. One side clearly wins.")],

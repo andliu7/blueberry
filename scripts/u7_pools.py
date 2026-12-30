@@ -61,8 +61,8 @@ run: which carbonyl is more reactive or more hydrated (counted from alkyl and
 halogen substituents; RDKit's Gasteiger charges disagree, see the owner
 report), hard nucleophiles add 1,2 and cuprates 1,4, NaBH4 leaves an ester,
 acetals survive base and fall apart in aqueous acid, an HWE gives the E alkene,
-migratory aptitude, which reagents oxidise only aldehydes (Tollens), and that
-formaldehyde is the one oxidised in a crossed Cannizzaro.
+migratory aptitude, which reagents oxidize only aldehydes (Tollens), and that
+formaldehyde is the one oxidized in a crossed Cannizzaro.
 
 CHECK SOURCE, never adapted: OpenStax Organic Chemistry (CC BY-NC-SA 4.0)
 chapter 19 is NAMED as the check for each entry. It was not read in this
@@ -1204,13 +1204,13 @@ def node_mechanism() -> None:
     pm = mol(prod)
     cc = [a for a in pm.GetAtoms() if a.GetSymbol() == "C" and any(n.GetSymbol() == "O" for n in a.GetNeighbors())][0]
     hyb = str(cc.GetHybridization()).lower()
-    ask(node, "u7-mech-sp3", "State the hybridisation of the old carbonyl carbon after addition.",
+    ask(node, "u7-mech-sp3", "State the hybridization of the old carbonyl carbon after addition.",
         [("sp3", "sp³, four single bonds", "It now bonds to O, to the nucleophile, to both of its old groups. Four sigma bonds make it tetrahedral."),
          ("sp2", "sp², still trigonal", "The pi bond is gone, so nothing keeps it flat. Trigonal was the starting carbonyl."),
          ("sp", "sp, linear", "sp needs two pi bonds, as in a nitrile or alkyne carbon. This carbon has none.")],
         {"sp3": "sp3", "sp2": "sp2", "sp": "sp"}, hyb, "sp3",
         "After addition the carbon has four sigma bonds (to O, to the nucleophile and to its two old groups) and no pi bond, which makes it tetrahedral sp³ instead of flat sp².",
-        prov("RDKit hybridisation of the carbinol carbon in the product", CH),
+        prov("RDKit hybridization of the carbinol carbon in the product", CH),
         lead(prod, "2-methylpropan-2-ol", "after addition"), concepts=CARB)
 
     trio = {"hcho": S["hcho"], "mecho": S["mecho"], "acetone": S["acetone"]}
@@ -1277,12 +1277,12 @@ def node_hydration() -> None:
           ("mecho", S["mecho"], "acetaldehyde", "Ethanal",
            "Ethanal has a plain methyl where trichloroethanal has CCl₃. Without the chlorines the C=O holds on better, so less hydrate forms."),
           ("acetone", S["acetone"], "propan-2-one", "Propanone",
-           "Two alkyl groups stabilise the C=O. They also crowd the hydrate, so very little of it forms.")],
+           "Two alkyl groups stabilize the C=O. They also crowd the hydrate, so very little of it forms.")],
          [trio[best]], "chloral",
          "The CCl₃ group pulls electron density off the carbonyl carbon, which makes the C=O less stable than its hydrate. Ethanal's methyl and propanone's two alkyl groups push the other way, toward the carbonyl.",
-         prov("halogens on the alpha carbon and alkyl groups on C=O counted", CH, "electron-withdrawing groups favour the hydrate"),
+         prov("halogens on the alpha carbon and alkyl groups on C=O counted", CH, "electron-withdrawing groups favor the hydrate"),
          lead(S["chloral"], "2,2,2-trichloroacetaldehyde", "three carbonyls in water"), level=2, concepts=EWG,
-         convention="electron-withdrawing groups favour the hydrate")
+         convention="electron-withdrawing groups favor the hydrate")
 
     # 18O exchange: the hydrate's two OH are equal, so losing either one is allowed.
     s = S["acetone"]
@@ -1321,16 +1321,16 @@ def node_hydration() -> None:
     best = max(trio, key=lambda k: reactivity(trio[k]))
     pick(node, "u7-hyd-fluoro", "In water, one of these ketones is mostly hydrate. Spot it.",
          [("hfa", trio["hfa"], "1,1,1,3,3,3-hexafluoropropan-2-one", "Hexafluoropropanone",
-           "Six fluorines strip electron density from the carbonyl carbon. The C=O is so destabilised that the hydrate dominates."),
+           "Six fluorines strip electron density from the carbonyl carbon. The C=O is so destabilized that the hydrate dominates."),
           ("acetone", trio["acetone"], "propan-2-one", "Propanone",
-           "Two methyls feed electron density to the carbonyl carbon, which stabilises the C=O. The hydrate stays a tiny fraction."),
+           "Two methyls feed electron density to the carbonyl carbon, which stabilizes the C=O. The hydrate stays a tiny fraction."),
           ("pent3", trio["pent3"], "pentan-3-one", "Pentan-3-one",
            "Two ethyls donate as much as propanone's methyls, with more bulk around the carbon, so even less hydrate forms.")],
          [trio[best]], "hfa",
          "Six fluorines pull so much electron density off the carbonyl carbon that the hydrate takes over, while the electron-donating alkyl groups of propanone and pentan-3-one hold on to the C=O.",
-         prov("halogens on the alpha carbons counted", CH, "electron-withdrawing groups favour the hydrate"),
+         prov("halogens on the alpha carbons counted", CH, "electron-withdrawing groups favor the hydrate"),
          lead(S["acetone"], "propan-2-one", "three ketones in water"), level=2, concepts=EWG,
-         convention="electron-withdrawing groups favour the hydrate")
+         convention="electron-withdrawing groups favor the hydrate")
 
 
 def hydrate(smi: str) -> str:
@@ -1352,7 +1352,7 @@ def node_acetal() -> None:
           ("acetal", acetal, "1,1-dimethoxypropane", "1,1-Dimethoxypropane",
            "Getting there takes a second methanol plus the loss of water. With one equivalent, the first adduct is the hemiacetal."),
           ("ester", "CCC(=O)OC", "methyl propanoate", "Methyl propanoate",
-           "An ester still has a C=O, but addition uses the C=O up. Nothing here oxidises the carbon either.")],
+           "An ester still has a C=O, but addition uses the C=O up. Nothing here oxidizes the carbon either.")],
          [hemi], "hemi",
          "With only one methanol to add, the C=O opens once, which leaves the old carbonyl carbon holding one OCH₃ and one OH. A carbon with an OR and an OH is a hemiacetal; the acetal needs a second methanol and the loss of water.",
          prov("Rule A with methanol", CH), lead(s, "propanal", "propanal + CH₃OH"), level=0, concepts=OXY)
@@ -1645,7 +1645,7 @@ def node_imine() -> None:
           ("propanal", "CCC=O", "propanal", "Propanal",
            "Propanal would have to come from the propyl group on nitrogen. The C=O forms on the carbon that held the C=N."),
           ("amide", "CCCNC(C)=O", "N-propylacetamide", "N-Propylacetamide",
-           "An amide would need a carbon to be oxidised. Hydrolysis only swaps =N for =O.")],
+           "An amide would need a carbon to be oxidized. Hydrolysis only swaps =N for =O.")],
          back, "acetone",
          "Hydrolysis splits the C=N at the double bond. The carbon half takes water's oxygen and becomes the carbonyl, which is propanone since it carries two methyls, while the N half leaves as the amine.",
          prov("Rule H on the imine", CH), lead(s, "N-propylpropan-2-imine", "imine + H₃O⁺"), concepts=NIT)
@@ -1746,7 +1746,7 @@ def node_enamine() -> None:
     iminium = one(rw)
     nh = mol(iminium).GetAtomWithIdx(match_one(iminium, "[N+]")[0]).GetTotalNumHs()
     ask(node, "u7-enm-site", "The iminium from cyclohexanone and pyrrolidine loses H⁺. Say which atom gives it up.",
-        [("alpha", "A carbon next to the C=N⁺ carbon", "The N⁺ carries no H, so the base takes an alpha C-H. Those electrons form the C=C, neutralising the N."),
+        [("alpha", "A carbon next to the C=N⁺ carbon", "The N⁺ carries no H, so the base takes an alpha C-H. Those electrons form the C=C, neutralizing the N."),
          ("n", "The nitrogen", "In this iminium the N holds two ring carbons plus the C=N, with no H left. A primary amine would leave one H there, which gives an imine."),
          ("cn", "The C=N⁺ carbon itself", "Its bonds go to N and two ring carbons, which leaves it no H to give up.")],
         {"alpha": 0, "n": 1, "cn": -1}, nh, "alpha",
@@ -1836,7 +1836,7 @@ def node_grignard() -> None:
           ("one", "CCCCO", "butan-1-ol", "Butan-1-ol",
            "A primary alcohol would need methanal. The aldehyde carbon keeps its ethyl, so it ends secondary."),
           ("ket", "CCC(C)=O", "butan-2-one", "Butan-2-one",
-           "Workup only protonates the alkoxide. Nothing in the flask could oxidise it to a ketone.")],
+           "Workup only protonates the alkoxide. Nothing in the flask could oxidize it to a ketone.")],
          [p], "p", "Propanal's carbonyl carbon already holds an ethyl, and the Grignard adds a methyl. Two carbon groups on the carbon bearing the OH make a secondary alcohol, which is what every aldehyde except methanal gives.",
          prov("Rule A with a methyl nucleophile", CH), lead(s, "propanal", "propanal + CH₃MgBr"), concepts=NUC)
 
@@ -1989,7 +1989,7 @@ def node_hydride() -> None:
     p = reduce_co(S["butanone"])
     ask(node, "u7-hdr-racemic", "NaBH₄ reduces butanone to butan-2-ol. Choose the right description of it.",
         [("rac", "Racemic butan-2-ol", "Both enantiomers form, since hydride reaches the flat carbonyl from either face equally."),
-         ("one", "One enantiomer of butan-2-ol", "Nothing favours one face, because neither NaBH₄ nor butanone is chiral."),
+         ("one", "One enantiomer of butan-2-ol", "Nothing favors one face, because neither NaBH₄ nor butanone is chiral."),
          ("none", "Butan-2-ol with no stereocentre", "Count what C2 holds after reduction. H, OH, a methyl, an ethyl make four different groups.")],
         {"rac": ("racemic", 1), "one": ("single", 1), "none": ("racemic", 0)}, outcome(p, S["butanone"]), "rac",
         "C2 of butan-2-ol is a new stereocentre, and the hydride that makes it reaches the flat carbonyl from either face equally. Since attack from both faces is equally likely, the product is a racemate.",
@@ -2003,14 +2003,14 @@ def node_hydride() -> None:
         ("ane", "Butane", "CCCC", "butane", "No bonds to O at all, which puts it at the bottom."),
     ]
     ladder(node, "u7-hdr-ladder", cards, lambda s: -ox_c1(s),
-           "Rank by oxidation level of C1, most oxidised first.",
+           "Rank by oxidation level of C1, most oxidized first.",
            "Count bonds to O minus bonds to H on C1. Hydride walks a carbon down this ladder.",
-           "oxidation_level", ("Most oxidised", "Least oxidised"),
-           "Rank butanoic acid, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidised first.",
+           "oxidation_level", ("Most oxidized", "Least oxidized"),
+           "Rank butanoic acid, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidized first.",
            ("Acid, aldehyde, alcohol, alkane, because the bonds to O on C1 fall from three to none.", "Each hydride step swaps one bond to O for a bond to H, so every step moves C1 one rung down.",
             "Count bonds to oxygen on C1, which is the number that sets the order."),
            [("reversed", ["ane", "alc", "ald", "acid"], "ordering_is_reversed",
-             ("The ladder read from the bottom.", "More bonds to O means more oxidised.", "Put the acid first.")),
+             ("The ladder read from the bottom.", "More bonds to O means more oxidized.", "Put the acid first.")),
             ("ald-alc", ["acid", "alc", "ald", "ane"], "ordering_one_adjacent_pair_swapped",
              ("Alcohol above aldehyde.", "The aldehyde has two bonds to O, the alcohol one.", "Compare C1 in butanal with C1 in butan-1-ol."))],
            "Every rung down swaps one of C1's bonds to O for a bond to H. A hydride makes exactly that swap, which is why reduction walks C1 down the ladder one rung at a time.",
@@ -2199,8 +2199,8 @@ def node_12v14() -> None:
           ("enol", enol, "3-methylcyclohex-1-en-1-ol", "It stays the enol",
            "Simple enols are only a tiny fraction at equilibrium, which means the C=O form wins."),
           ("alc", "CC1CCCC(O)C1", "3-methylcyclohexan-1-ol", "3-Methylcyclohexanol",
-           "3-Methylcyclohexanol has two extra H. Tautomerisation only moves one H from O to C.")],
-         [keto], "keto", "Tautomerisation moves one H, from the enol's O to the alpha carbon. That gives the ketone, which is far more stable than a simple enol. It is also why 1,4-addition products are drawn as ketones.",
+           "3-Methylcyclohexanol has two extra H. Tautomerization only moves one H from O to C.")],
+         [keto], "keto", "Tautomerization moves one H, from the enol's O to the alpha carbon. That gives the ketone, which is far more stable than a simple enol. It is also why 1,4-addition products are drawn as ketones.",
          prov("RDKit tautomer canonicalisation of the enol", CH), lead(enol, "3-methylcyclohex-1-en-1-ol", "the enol after addition"),
          concepts=CONJ)
 
@@ -2352,10 +2352,10 @@ def node_cyanohydrin() -> None:
     p = add(S["etcho"], "[*]C#N")
     ask(node, "u7-cyn-racemic", "HCN and NaCN add to propanal. Describe the new carbon's stereochemistry.",
         [("rac", "A racemic cyanohydrin", "The new carbon carries four different groups. CN reaches both faces equally, so both enantiomers form."),
-         ("one", "One enantiomer", "Nothing chiral is present to favour one face over the other."),
+         ("one", "One enantiomer", "Nothing chiral is present to favor one face over the other."),
          ("none", "No stereocentre", "Four different groups sit on that carbon, which makes it a stereocentre.")],
         {"rac": ("racemic", 1), "one": ("single", 1), "none": ("racemic", 0)}, outcome(p, S["etcho"], "C#N"), "rac",
-        "Propanal's flat carbonyl carbon becomes a stereocentre when CN adds. Cyanide reaches both faces equally and nothing chiral is present to favour one, which makes the product racemic.",
+        "Propanal's flat carbonyl carbon becomes a stereocentre when CN adds. Cyanide reaches both faces equally and nothing chiral is present to favor one, which makes the product racemic.",
         prov("Rule A, then RDKit counts stereocentres", CH), lead(S["etcho"], "propanal", "propanal + HCN"), level=2,
         concepts=("prochirality_re_si",))
 
@@ -2558,9 +2558,9 @@ def node_derivatives() -> None:
           ("alc", subs["alc"], "butan-2-ol", "Butan-2-ol",
            "An alcohol has no C=O to condense with."),
           ("ester", subs["ester"], "ethyl acetate", "Ethyl acetate",
-           "The OR group stabilises an ester's C=O, so it does not form the hydrazone under test conditions.")],
+           "The OR group stabilizes an ester's C=O, so it does not form the hydrazone under test conditions.")],
          [subs[k] for k, v in has.items() if v], "ket",
-         "2,4-DNP condenses with aldehydes and ketones. The OR group stabilises an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all.",
+         "2,4-DNP condenses with aldehydes and ketones. The OR group stabilizes an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all.",
          prov("SMARTS for an aldehyde or ketone C=O on each compound", CH, "esters and acids do not give a DNP test"),
          lead(subs["ket"], "butan-2-one", "three compounds + 2,4-DNP"), concepts=NIT,
          convention="esters and acids do not give a DNP test")
@@ -2583,13 +2583,13 @@ def node_hwe() -> None:
          [("e", e, "ethyl (2E)-3-phenylprop-2-enoate", "Ethyl (E)-3-phenylpropenoate",
            "The phosphonate carbanion adds, then the phosphate leaves to form the C=C. With an ester on the carbanion the E alkene dominates."),
           ("z", z, "ethyl (2Z)-3-phenylprop-2-enoate", "Ethyl (Z)-3-phenylpropenoate",
-           "Same connectivity, but this is the Z isomer, phenyl on the same side of the C=C as the ester. A stabilised phosphonate gives mostly E, where they sit on opposite sides."),
+           "Same connectivity, but this is the Z isomer, phenyl on the same side of the C=C as the ester. A stabilized phosphonate gives mostly E, where they sit on opposite sides."),
           ("ald", "CCOC(=O)CC(O)c1ccccc1", "ethyl 3-hydroxy-3-phenylpropanoate", "Ethyl 3-hydroxy-3-phenylpropanoate",
            "This is the addition step without the elimination. The phosphate still has to leave, and it takes the oxygen with it.")],
-         [e], "e", "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilising the carbanion, the E alkene is the main product.",
-         prov("Rule C; E isomer chosen by RDKit CIP label", CH, "a stabilised HWE gives the E alkene"),
+         [e], "e", "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilizing the carbanion, the E alkene is the main product.",
+         prov("Rule C; E isomer chosen by RDKit CIP label", CH, "a stabilized HWE gives the E alkene"),
          lead(s, "benzaldehyde", "benzaldehyde + phosphonate, NaH"), level=0, concepts=NUC,
-         convention="a stabilised HWE gives the E alkene")
+         convention="a stabilized HWE gives the E alkene")
 
     s = S["chx"]
     p = condense(s, PHOS)
@@ -2621,13 +2621,13 @@ def node_hwe() -> None:
          [("e", e, "ethyl (2E)-pent-2-enoate", "Ethyl (E)-pent-2-enoate",
            "Three carbons from propanal plus two from the phosphonate make a five-carbon enoate, E."),
           ("z", label_ez(flatp, "Z"), "ethyl (2Z)-pent-2-enoate", "Ethyl (Z)-pent-2-enoate",
-           "The Z isomer is minor with a stabilised phosphonate."),
+           "The Z isomer is minor with a stabilized phosphonate."),
           ("short", label_ez(condense(S["mecho"], PHOS), "E"), "ethyl (2E)-but-2-enoate", "Ethyl (E)-but-2-enoate",
            "Ethanal would give the but-2-enoate. Propanal keeps its ethyl, so its product is one carbon longer.")],
-         [e], "e", "Only the carbanion carbon and its ester stay once the phosphorus part leaves, which means propanal's three carbons plus those two make a five-carbon enoate, and a stabilised phosphonate makes it the E isomer.",
-         prov("Rule C; E isomer chosen by RDKit CIP label", CH, "a stabilised HWE gives the E alkene"),
+         [e], "e", "Only the carbanion carbon and its ester stay once the phosphorus part leaves, which means propanal's three carbons plus those two make a five-carbon enoate, and a stabilized phosphonate makes it the E isomer.",
+         prov("Rule C; E isomer chosen by RDKit CIP label", CH, "a stabilized HWE gives the E alkene"),
          lead(s, "propanal", "propanal + phosphonate"), level=2, concepts=NUC,
-         convention="a stabilised HWE gives the E alkene")
+         convention="a stabilized HWE gives the E alkene")
 
     target = canon(label_ez(condense(S["mecho"], PHOS), "E"))
     alds = {"mecho": S["mecho"], "hcho": S["hcho"], "etcho": S["etcho"]}
@@ -2678,7 +2678,7 @@ def node_bv() -> None:
          [("lac", p, "oxepan-2-one", "Oxepan-2-one",
            "An O slips in beside the carbonyl carbon, so the six-membered ring grows to a seven-membered lactone."),
           ("ep", "C1CCC2OC2C1", "7-oxabicyclo[4.1.0]heptane", "Cyclohexene oxide",
-           "mCPBA epoxidises alkenes, but cyclohexanone has no C=C. With a ketone it inserts O instead."),
+           "mCPBA epoxidizes alkenes, but cyclohexanone has no C=C. With a ketone it inserts O instead."),
           ("acid", "O=C(O)CCCCC(=O)O", "hexanedioic acid", "Hexanedioic acid",
            "Cutting the ring open to a diacid takes a much harsher oxidation. Baeyer-Villiger keeps the ring.")],
          [p], "lac", "mCPBA slips one O into the ring beside the carbonyl carbon. Because that O becomes a ring atom, six-membered cyclohexanone turns into a seven-membered lactone, and a Baeyer-Villiger grows any cyclic ketone by one atom the same way.",
@@ -2763,31 +2763,31 @@ def node_ald_to_acid() -> None:
     node = "u7-ald-to-acid"
     s = "CCCC=O"
     p = oxidise_ald(s)
-    pick(node, "u7-ox-meet", "Jones reagent (CrO₃, H₂SO₄, water) oxidises butanal. Identify the product.",
+    pick(node, "u7-ox-meet", "Jones reagent (CrO₃, H₂SO₄, water) oxidizes butanal. Identify the product.",
          [("acid", p[0], "butanoic acid", "Butanoic acid",
            "The aldehyde C-H becomes C-OH. That is one more bond to oxygen, which makes a carboxylic acid."),
           ("alc", "CCCCO", "butan-1-ol", "Butan-1-ol",
            "Butan-1-ol would need a reduction, and Jones reagent is an oxidant."),
           ("ester", "CCCC(=O)OCCCC", "butyl butanoate", "Butyl butanoate",
            "An ester needs an alcohol partner. Jones in water stops at the acid.")],
-         p, "acid", "Aldehydes oxidise easily to carboxylic acids because the carbonyl carbon still carries a C-H, which becomes C-OH, one more bond to oxygen.",
+         p, "acid", "Aldehydes oxidize easily to carboxylic acids because the carbonyl carbon still carries a C-H, which becomes C-OH, one more bond to oxygen.",
          prov("Rule O: O inserted into the aldehyde C-H", CH), lead(s, "butanal", "butanal + Jones reagent"), level=0,
          concepts=RED)
 
     subs = {"ald": S["phcho"], "ket": S["acph"], "alc": "OCc1ccccc1"}
     pos = {k: bool(co_sites(v)) and bool(oxidise_ald(v)) for k, v in subs.items()}
-    pick(node, "u7-ox-tollens", "Tollens reagent oxidises one of these and leaves the others alone. Spot which.",
+    pick(node, "u7-ox-tollens", "Tollens reagent oxidizes one of these and leaves the others alone. Spot which.",
          [("ald", subs["ald"], "benzaldehyde", "Benzaldehyde",
            "Its aldehyde C-H turns into C-OH, giving the acid, while Ag⁺ goes down to silver."),
           ("ket", subs["ket"], "1-phenylethan-1-one", "Acetophenone",
-           "A ketone has no H on its carbonyl carbon, so mild Tollens cannot oxidise it."),
+           "A ketone has no H on its carbonyl carbon, so mild Tollens cannot oxidize it."),
           ("alc", subs["alc"], "phenylmethanol", "Phenylmethanol",
-           "Only aldehydes react, because Tollens is too mild to oxidise an alcohol.")],
+           "Only aldehydes react, because Tollens is too mild to oxidize an alcohol.")],
          [subs[k] for k, v in pos.items() if v], "ald",
          "Tollens reagent is mild. It can turn an aldehyde's C-H into C-OH, but it cannot touch a ketone, which has no H on its carbonyl carbon, or an alcohol, which needs a stronger oxidant.",
-         prov("SMARTS finds an aldehyde C-H; rule O", CH, "Tollens oxidises aldehydes only"),
+         prov("SMARTS finds an aldehyde C-H; rule O", CH, "Tollens oxidizes aldehydes only"),
          lead(subs["ald"], "benzaldehyde", "three compounds + Tollens"), concepts=RED,
-         convention="Tollens oxidises aldehydes only")
+         convention="Tollens oxidizes aldehydes only")
 
     s = S["acph"]
     got = no_rxn(s, oxidise_ald(s))
@@ -2798,29 +2798,29 @@ def node_ald_to_acid() -> None:
            "Benzoic acid would mean breaking a C-C bond, which Tollens cannot do."),
           ("ester", "CC(=O)Oc1ccccc1", "phenyl acetate", "Phenyl acetate",
            "Phenyl acetate is the Baeyer-Villiger product, and that takes a peracid.")],
-         got, "none", "Tollens needs an aldehyde C-H to turn into C-OH. Acetophenone's carbonyl carbon holds two carbon groups and no H, so there is nothing there to oxidise.",
+         got, "none", "Tollens needs an aldehyde C-H to turn into C-OH. Acetophenone's carbonyl carbon holds two carbon groups and no H, so there is nothing there to oxidize.",
          prov("Rule O: no C-H on the carbonyl carbon", CH), lead(s, "1-phenylethan-1-one", "acetophenone + Tollens"),
          concepts=RED)
 
     s = "O=CC1CCCCC1"
     p = oxidise_ald(s)
-    pick(node, "u7-ox-ring", "Jones reagent oxidises cyclohexanecarbaldehyde. Pick out the product.",
+    pick(node, "u7-ox-ring", "Jones reagent oxidizes cyclohexanecarbaldehyde. Pick out the product.",
          [("acid", p[0], "cyclohexanecarboxylic acid", "Cyclohexanecarboxylic acid",
            "The CHO becomes COOH. The ring is left as it was."),
           ("ket", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
            "Cyclohexanone is one carbon short. This oxidation keeps every carbon, the CHO carbon included."),
           ("alc", "OCC1CCCCC1", "cyclohexylmethanol", "Cyclohexylmethanol",
-           "A reduction with NaBH₄ would give this alcohol. Jones reagent oxidises.")],
-         p, "acid", "Jones reagent oxidises only the aldehyde C-H, turning it into C-OH. The ring and every carbon stay where they were, so the CHO becomes COOH and nothing else changes.",
+           "A reduction with NaBH₄ would give this alcohol. Jones reagent oxidizes.")],
+         p, "acid", "Jones reagent oxidizes only the aldehyde C-H, turning it into C-OH. The ring and every carbon stay where they were, so the CHO becomes COOH and nothing else changes.",
          prov("Rule O", CH), lead(s, "cyclohexanecarbaldehyde", "cyclohexanecarbaldehyde + Jones"), concepts=RED)
 
     s = S["phcho"]
     p = oxidise_ald(s, charge=-1)
     pick(node, "u7-ox-tollens-product", "Benzaldehyde reacts with Tollens reagent (Ag⁺, NH₃, water). Name the product.",
          [("ate", p[0], "benzoate", "Benzoate",
-           "Tollens oxidises the aldehyde. In basic ammonia solution, the acid exists as its carboxylate."),
+           "Tollens oxidizes the aldehyde. In basic ammonia solution, the acid exists as its carboxylate."),
           ("alc", "OCc1ccccc1", "phenylmethanol", "Phenylmethanol",
-           "Silver gets reduced here, which means the organic partner must be oxidised."),
+           "Silver gets reduced here, which means the organic partner must be oxidized."),
           ("acid", "OC(=O)c1ccccc1", "benzoic acid", "Benzoic acid",
            "The oxidation is right but the form is wrong. In the basic ammonia solution the acid loses its proton; benzoic acid only appears after acid workup.")],
          p, "ate", "Tollens runs in basic ammonia, so the acid it makes sits there as the carboxylate until an acid workup gives the acid itself.",
@@ -2828,20 +2828,20 @@ def node_ald_to_acid() -> None:
          lead(s, "benzaldehyde", "benzaldehyde + Tollens"), level=2, concepts=RED)
 
     cards = [
-        ("co2", "Carbon dioxide", "O=C=O", "carbon dioxide", "Four bonds to O, as oxidised as carbon gets."),
+        ("co2", "Carbon dioxide", "O=C=O", "carbon dioxide", "Four bonds to O, as oxidized as carbon gets."),
         ("acid", "Methanoic acid", "O=CO", "formic acid", "Three bonds to O, one H."),
         ("ald", "Methanal", "C=O", "formaldehyde", "Two bonds to O with two H."),
         ("alc", "Methanol", "CO", "methanol", "Only one bond to O, three H, which puts it at the bottom here."),
     ]
     ladder(node, "u7-ox-ladder", cards, lambda s: -head_ox(s),
-           "Rank one-carbon compounds by oxidation level, most oxidised first.",
+           "Rank one-carbon compounds by oxidation level, most oxidized first.",
            "Count bonds to O minus bonds to H on the carbon.",
-           "oxidation_level", ("Most oxidised", "Least oxidised"),
-           "Rank four one-carbon compounds (carbon dioxide, methanoic acid, methanal, methanol) by oxidation level, most oxidised first.",
-           ("CO₂, acid, aldehyde, alcohol, because the bonds to O fall from four to one down that list.", "Each step up swaps a C-H for another bond to O, so the carbon gets more oxidised.",
+           "oxidation_level", ("Most oxidized", "Least oxidized"),
+           "Rank four one-carbon compounds (carbon dioxide, methanoic acid, methanal, methanol) by oxidation level, most oxidized first.",
+           ("CO₂, acid, aldehyde, alcohol, because the bonds to O fall from four to one down that list.", "Each step up swaps a C-H for another bond to O, so the carbon gets more oxidized.",
             "Count bonds to oxygen on the one carbon. It has four bonds in all, so every bond to O is one fewer bond to H."),
            [("reversed", ["alc", "ald", "acid", "co2"], "ordering_is_reversed",
-             ("The ladder read from the bottom.", "More bonds to O means more oxidised.", "Put carbon dioxide first.")),
+             ("The ladder read from the bottom.", "More bonds to O means more oxidized.", "Put carbon dioxide first.")),
             ("ald-acid", ["co2", "ald", "acid", "alc"], "ordering_one_adjacent_pair_swapped",
              ("Aldehyde above acid.", "The acid has one more bond to O.", "Compare methanal with methanoic acid."))],
            "Going from aldehyde to acid swaps the C-H on the carbon for C-OH, which adds one more bond to oxygen. That is one rung up the ladder.",
@@ -2871,7 +2871,7 @@ def node_cannizzaro() -> None:
     got = cannizzaro(s)
     ask(node, "u7-can-pair", "Benzaldehyde left in concentrated NaOH gives a pair of products. Pick them.",
         [("both", "Phenylmethanol and benzoate", "One aldehyde goes down to the alcohol while the other goes up to the carboxylate."),
-         ("alc", "Two phenylmethanol", "Something must be oxidised for one aldehyde to be reduced. Hydride comes from the other aldehyde."),
+         ("alc", "Two phenylmethanol", "Something must be oxidized for one aldehyde to be reduced. Hydride comes from the other aldehyde."),
          ("acid", "Two benzoate", "Two benzoates would need an outside oxidant, and none is present.")],
         {"both": sorted([canon("OCc1ccccc1"), canon("[O-]C(=O)c1ccccc1")]), "alc": [canon("OCc1ccccc1")] * 2,
          "acid": [canon("[O-]C(=O)c1ccccc1")] * 2}, [canon(x) for x in got], "both",
@@ -2884,11 +2884,11 @@ def node_cannizzaro() -> None:
     s = S["pivald"]
     got = cannizzaro(s)
     ox = [g for g in got if "-" in g]
-    pick(node, "u7-can-piv", "2,2-Dimethylpropanal goes into concentrated NaOH. Find the oxidised product.",
+    pick(node, "u7-can-piv", "2,2-Dimethylpropanal goes into concentrated NaOH. Find the oxidized product.",
          [("ate", ox[0] if ox else s, "2,2-dimethylpropanoate", "2,2-Dimethylpropanoate",
            "The alpha carbon is quaternary, so no enolate forms. Half the aldehyde becomes this carboxylate."),
           ("alc", "CC(C)(C)CO", "2,2-dimethylpropan-1-ol", "2,2-Dimethylpropan-1-ol",
-           "The alcohol is the reduced half. The question asks for the oxidised one."),
+           "The alcohol is the reduced half. The question asks for the oxidized one."),
           ("aldol", "CC(C)(C)C(O)C(C)(C)C=O", "3-hydroxy-2,2,4,4-tetramethylpentanal", "An aldol",
            "An aldol needs an alpha H to make the enolate. This aldehyde has none.")],
          ox, "ate", "With three methyls and no H on the alpha carbon, no enolate can form, so hydroxide adds to the C=O instead, the Cannizzaro takes over, and half the aldehyde ends as the carboxylate.",
@@ -2896,14 +2896,14 @@ def node_cannizzaro() -> None:
 
     ask(node, "u7-can-crossed", "Benzaldehyde and excess methanal sit in concentrated NaOH. Say what benzaldehyde becomes.",
         [("alc", "Phenylmethanol", "Methanal is the more reactive aldehyde, so hydroxide adds to it first. Methanal then delivers the hydride, which benzaldehyde takes to become the alcohol."),
-         ("ate", "Benzoate", "Benzoate is what forms when benzaldehyde reacts with itself, but with methanal present it is methanal that gets oxidised."),
+         ("ate", "Benzoate", "Benzoate is what forms when benzaldehyde reacts with itself, but with methanal present it is methanal that gets oxidized."),
          ("same", "Unchanged benzaldehyde", "It does react, because it is the hydride acceptor here.")],
-        {"alc": "reduced", "ate": "oxidised", "same": "none"},
-        "reduced" if reactivity(S["hcho"]) > reactivity(S["phcho"]) else "oxidised", "alc",
+        {"alc": "reduced", "ate": "oxidized", "same": "none"},
+        "reduced" if reactivity(S["hcho"]) > reactivity(S["phcho"]) else "oxidized", "alc",
         "In a crossed Cannizzaro, methanal ends up as formate. It is the more reactive aldehyde, so hydroxide adds to it first. Methanal then hands its hydride to benzaldehyde, which becomes phenylmethanol.",
-        prov("reactivity counted from carbons on each C=O", CH, "the more reactive aldehyde is the one oxidised"),
+        prov("reactivity counted from carbons on each C=O", CH, "the more reactive aldehyde is the one oxidized"),
         lead(S["phcho"], "benzaldehyde", "benzaldehyde + methanal, NaOH"), level=2, concepts=RED,
-        convention="the more reactive aldehyde is the one oxidised")
+        convention="the more reactive aldehyde is the one oxidized")
 
     s = S["phcho"]
     c, _ = the_co(s)
@@ -2912,7 +2912,7 @@ def node_cannizzaro() -> None:
     deltas = [c_ox_state(g, [a.GetIdx() for a in mol(g).GetAtoms() if a.GetSymbol() == "C" and any(n.GetSymbol() == "O" for n in a.GetNeighbors())][0]) - start for g in got]
     states = sorted((d > 0) - (d < 0) for d in deltas)
     ask(node, "u7-can-redox", "Track the two carbonyl carbons through the Cannizzaro of benzaldehyde.",
-        [("split", "One oxidised, one reduced", "The alcohol carbon drops one oxidation level while the carboxylate carbon rises one."),
+        [("split", "One oxidized, one reduced", "The alcohol carbon drops one oxidation level while the carboxylate carbon rises one."),
          ("down", "Both reduced", "With no outside reductant present, one aldehyde has to be the reductant for the other."),
          ("none", "Neither changes", "The alcohol carbon has gained an H, the carboxylate carbon an O, so both have changed level.")],
         {"split": [-1, 1], "down": [-1, -1], "none": [0, 0]}, states, "split",
@@ -2970,7 +2970,7 @@ def node_mpv() -> None:
            "This is MPV run backwards. The alcohol gives its C-H hydride to the excess propanone, becoming the ketone itself."),
           # Two near misses replace a dehydration product and "No reaction" (audit 23 Oct, 2b).
           ("hemi", "CC(C)(O)OC1CCCCC1", "2-(cyclohexyloxy)propan-2-ol", "Hemiketal",
-           "The alcohol can add to propanone's C=O, but that hemiketal is a reversible dead end. The aluminium passes a hydride instead, turning the alcohol carbon into C=O."),
+           "The alcohol can add to propanone's C=O, but that hemiketal is a reversible dead end. The aluminum passes a hydride instead, turning the alcohol carbon into C=O."),
           ("diacid", "OC(=O)CCCCC(=O)O", "hexanedioic acid", "Hexanedioic acid",
            "Hexanedioic acid needs a ring C-C bond broken. Oppenauer only moves a hydride, so it stops at the ketone.")],
          [the_reverse("OC1CCCCC1")], "ket", "Oppenauer is MPV run backwards. The alcohol hands its C-H hydride to propanone and becomes the ketone. It runs this way because the excess of propanone pushes the equilibrium.",
@@ -2981,12 +2981,12 @@ def node_mpv() -> None:
     p = reduce_co(s)
     pick(node, "u7-mpv-enal", "Al(OiPr)₃ in propan-2-ol reduces (E)-3-phenylprop-2-enal. Decide what survives.",
          [("ol", p, "(2E)-3-phenylprop-2-en-1-ol", "(E)-3-Phenylprop-2-en-1-ol",
-           "The C=C survives because the hydride goes only to the C=O carbon, through the aluminium complex."),
+           "The C=C survives because the hydride goes only to the C=O carbon, through the aluminum complex."),
           ("sat", "O=CCCc1ccccc1", "3-phenylpropanal", "3-Phenylpropanal",
            "3-Phenylpropanal has the C=C reduced and the C=O kept, the opposite selectivity."),
           ("both", "OCCCc1ccccc1", "3-phenylpropan-1-ol", "3-Phenylpropan-1-ol",
-           "MPV delivers hydride only to the C=O carbon, through the aluminium complex. The conjugated C=C stays, so this fully reduced alcohol cannot form.")],
-         [p], "ol", "The aluminium complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact.",
+           "MPV delivers hydride only to the C=O carbon, through the aluminum complex. The conjugated C=C stays, so this fully reduced alcohol cannot form.")],
+         [p], "ol", "The aluminum complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact.",
          prov("Rule R on the C=O only", CH, "MPV leaves C=C alone"), lead(s, "(2E)-3-phenylprop-2-enal", "cinnamaldehyde + Al(OiPr)₃"),
          level=2, concepts=RED, convention="MPV leaves C=C alone")
 
@@ -3355,7 +3355,7 @@ def node_faces() -> None:
 
     # u7-fa-why-both: the say-why pair of u7-fa-both.
     ask(node, "u7-fa-why-both", "NaBH₄ gives both enantiomers of pentan-2-ol. Choose why.",
-        [("faces", "Hydride reaches both faces equally", "The C=O is flat and nothing chiral is in the flask, so neither face is favoured. Half the molecules are hit from each face."),
+        [("faces", "Hydride reaches both faces equally", "The C=O is flat and nothing chiral is in the flask, so neither face is favored. Half the molecules are hit from each face."),
          ("twice", "Each molecule takes hydride from both sides", "Each carbonyl takes one hydride and becomes an alcohol. Once it is sp³, there is no C=O left to add to again."),
          ("flip", "The alcohol flips after it forms", "Nothing here breaks a bond at the new stereocentre, so it cannot flip. Both forms come from the addition itself.")],
         {"faces": ("racemic", 1), "twice": ("racemic", 2), "flip": ("single", 1)}, outcome(re_p, pent, "[BH4-]"), "faces",
@@ -3519,10 +3519,10 @@ def node_synthesis() -> None:
     routes = {"right": ["RMgBr:CCC", "H3O+", "PCC"], "pcc1": ["PCC", "RMgBr:CCC", "H3O+"], "pcc2": ["RMgBr:CCC", "PCC", "H3O+"]}
     ask(node, "u7-sy-order", "Propanal to hexan-3-one. Pick the order of steps.",
         [("right", "1. CH₃CH₂CH₂MgBr 2. H₃O⁺ 3. PCC", "The Grignard adds three carbons to the aldehyde, workup makes hexan-3-ol, and PCC turns that CH-OH into the ketone."),
-         ("pcc1", "1. PCC 2. CH₃CH₂CH₂MgBr 3. H₃O⁺", "PCC oxidises an alcohol, and propanal has no OH yet. The route then ends at hexan-3-ol, not the ketone."),
+         ("pcc1", "1. PCC 2. CH₃CH₂CH₂MgBr 3. H₃O⁺", "PCC oxidizes an alcohol, and propanal has no OH yet. The route then ends at hexan-3-ol, not the ketone."),
          ("pcc2", "1. CH₃CH₂CH₂MgBr 2. PCC 3. H₃O⁺", "Before workup the oxygen is an alkoxide with no O-H for PCC to act on. Workup then leaves hexan-3-ol.")],
         {k: run_route(st5, r) for k, r in routes.items()}, canon(tg5), "right",
-        "Each step needs what the step before made. The Grignard needs the aldehyde's C=O, workup turns the alkoxide into hexan-3-ol, and only then is there an alcohol for PCC to oxidise to hexan-3-one.",
+        "Each step needs what the step before made. The Grignard needs the aldehyde's C=O, workup turns the alkoxide into hexan-3-ol, and only then is there an alcohol for PCC to oxidize to hexan-3-one.",
         pv("each order run through rule A, protonation and Unit 5's alcohol oxidation; only one order ends at the target"),
         pair(named(st5, "propanal"), named(tg5, "hexan-3-one")), level=2, concepts=SYN)
 
@@ -3531,7 +3531,7 @@ def node_synthesis() -> None:
     ask(node, "u7-sy-why-order", "The route puts PCC after the Grignard, not before. Choose why.",
         [("needs", "The alcohol PCC needs exists only later", "Propanal has a C=O for the Grignard but no OH for PCC. The alcohol appears only after the Grignard and workup."),
          ("adds", "PCC adds the missing carbons", "PCC adds no carbon. It turns CH-OH into C=O, so the carbon count stays the same."),
-         ("last", "PCC has to come after workup in any route", "There is no such rule. PCC comes last here only because the alcohol it oxidises is made by the steps before it.")],
+         ("last", "PCC has to come after workup in any route", "There is no such rule. PCC comes last here only because the alcohol it oxidizes is made by the steps before it.")],
         {"needs": "needs", "adds": "adds", "last": "always"}, reason, "needs",
         "Each reagent needs a group to act on. The Grignard needs propanal's C=O, and PCC needs an alcohol, which exists only once the Grignard and workup have made hexan-3-ol. So the Grignard comes first and PCC last.",
         pv("RDKit finds no alcohol in propanal and one C=O; PCC on hexan-3-ol keeps the carbon count"),
@@ -3680,7 +3680,7 @@ def quiz_a() -> None:
          ("alkox", "The alkoxide is the stronger base, so it stays", f"The alcohol (pKa {alc:g}) is the stronger acid, so its alkoxide is the weaker base. The weaker base is the side that wins."),
          ("mg", "Mg holds the oxygen too tightly to let go", "Mg does pair with the oxygen, but the pKa values decide it: CH₃⁻ is far the stronger base, so it never leaves.")],
         {"base": "carbanion", "alkox": "alkoxide", "mg": "metal"}, "carbanion" if alk > alc else "alkoxide", "base",
-        f"Subtract the two pKa values: {alk:g} {MINUS} {alc:g} = {gap:g}. Equilibrium favours the side with the weaker base, the alkoxide, by a factor of about 10 to the {gap:g}, so the methyl never comes off again. That is Unit 2's rule, used on a new reaction.",
+        f"Subtract the two pKa values: {alk:g} {MINUS} {alc:g} = {gap:g}. Equilibrium favors the side with the weaker base, the alkoxide, by a factor of about 10 to the {gap:g}, so the methyl never comes off again. That is Unit 2's rule, used on a new reaction.",
         prov(f"pKa values read from packages/curriculum/src/pka.ts (alkane_ch {alk:g}, alcohol {alc:g}), compared as Unit 2 does", SEC_ALCOHOL),
         lead("CC(C)=O", "propan-2-one", "propanone + CH₃MgBr"), level=2, concepts=("pka_keq_viability",))
 
@@ -3783,10 +3783,10 @@ def quiz_b() -> None:
           ("pent", *trio["pent"][:2], trio["pent"][2],
            "A ketone carbon carries two alkyl groups, which feed it electrons and crowd the hydrate. It forms the least, so it goes last.")],
          [second] if second else None, "prop",
-         "Electron-withdrawing groups favour the hydrate and alkyl groups favour the C=O. So the order is trifluoroethanal, then propanal, then pentan-2-one, and propanal sits in the middle.",
-         prov("halogens on the alpha carbon, then alkyl groups on C=O, counted for each", CH, "electron-withdrawing groups favour the hydrate"),
+         "Electron-withdrawing groups favor the hydrate and alkyl groups favor the C=O. So the order is trifluoroethanal, then propanal, then pentan-2-one, and propanal sits in the middle.",
+         prov("halogens on the alpha carbon, then alkyl groups on C=O, counted for each", CH, "electron-withdrawing groups favor the hydrate"),
          lead("CCC=O", "propanal", "three carbonyls in water"), level=2, concepts=EWG,
-         convention="electron-withdrawing groups favour the hydrate")
+         convention="electron-withdrawing groups favor the hydrate")
 
     # u7-qb-pg (L2): which conditions take a dioxolane off.
     s = "CCC1(C)OCCO1"
@@ -4107,12 +4107,12 @@ def quiz_d() -> None:
          ans, "1-phenylpentan-1-one",
          "The phenyl adds to the aldehyde carbon, workup gives the secondary alcohol, and PCC turns that CH-OH into a ketone.",
          "Add the phenyl to the C=O carbon first, then turn the new OH into C=O.",
-         "Each step needs what the one before made. The Grignard needs the aldehyde's C=O, workup makes 1-phenylpentan-1-ol, and PCC oxidises that secondary alcohol to the ketone.",
+         "Each step needs what the one before made. The Grignard needs the aldehyde's C=O, workup makes 1-phenylpentan-1-ol, and PCC oxidizes that secondary alcohol to the ketone.",
          prov("each step run through rule A, protonation and Unit 5's alcohol oxidation", CH),
          [("alc", "CCCCC(O)c1ccccc1", "1-phenylpentan-1-ol",
            "That is the product after step 2. PCC then turns the CH-OH into C=O."),
           ("acid", "CCCCC(=O)O", "pentanoic acid",
-           "PCC never meets pentanal here. The Grignard adds first, and PCC oxidises the alcohol it leaves.")],
+           "PCC never meets pentanal here. The Grignard adds first, and PCC oxidizes the alcohol it leaves.")],
          concepts=SYN)
 
     # u7-qd-draw (L3 FB): the cuprate product.

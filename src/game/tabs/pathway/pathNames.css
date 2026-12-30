@@ -1,8 +1,8 @@
 /*
  * THE NAME BESIDE EVERY NODE (owner, 25 Dec 2026). The words are in
- * pathNames.ts. The live lesson keeps its bordered card (.path-label in
- * pathway.css); everything else wears this: small text on a plain solid card,
- * solid because the stars run behind it.
+ * pathNames.ts. The live lesson's is dark and larger (.path-label in
+ * pathway.css); everything else wears this: small muted words on the page
+ * itself, with no card since 29 Dec 2026, so START is the only sign on the road.
  *
  * It sits where the live lesson's name sits, on the side the chip leaned away
  * from, level with the chip, so it never meets the road: the road leaves a
@@ -14,19 +14,17 @@
   color: var(--bb-muted-foreground);
   font-family: var(--font-display);
   font-size: 0.75rem;
-  font-weight: 800;
-  /* The exact height Nunito paints behind a line, so two lines' cards meet without covering a letter. */
-  line-height: 1.364;
+  font-weight: 700;
+  line-height: 1.25;
   text-wrap: balance;
   pointer-events: none;
 }
-/* The card follows the words, line by line, so a name on two lines has no empty end. */
 .path-name__text {
   padding: 0 0.375rem;
-  border-radius: 0.375rem;
-  background: var(--bb-card);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+}
+/* Its popup is open and says this name in its title. */
+[data-in-popup] {
+  visibility: hidden;
 }
 /* Nothing hangs between a quiet name and its chip, so it can stand closer than START does. */
 .path-row__name--quiet {

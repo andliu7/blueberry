@@ -114,6 +114,11 @@ function sameOrder(a: readonly string[], b: readonly string[]): boolean {
 }
 
 /** The two cards that traded places, written out for a student. */
+/** A track end written inside a sentence: only its first letter drops, so "Most bonds to O" keeps its oxygen. */
+function midSentence(end: string): string {
+  return end.charAt(0).toLowerCase() + end.slice(1);
+}
+
 function labelOf(content: SortContent, id: string): string {
   return content.beat.items.find((item) => item.id === id)?.label ?? id;
 }
@@ -167,7 +172,7 @@ export function judgeSort(
         result: { ...base, kind: "correct", cause: "matches_requested_route" },
         tier: null,
         explanation: grading.explanation,
-        headline: `Every rung in place, ${content.trackEnds.first.toLowerCase()} at the top.`,
+        headline: `Every rung in place, ${midSentence(content.trackEnds.first)} at the top.`,
         breakdown,
       };
     }
@@ -211,7 +216,7 @@ export function judgeSort(
     // plain correction the unauthored reversal gets below (A2 round 6).
     const reversed = sameOrder(state.order, [...content.spec.correctOrder].reverse());
     const headline = reversed
-      ? `The ladder is right and it is upside down. Flip it so ${content.trackEnds.first.toLowerCase()} is at the top.`
+      ? `The ladder is right and it is upside down. Flip it so ${midSentence(content.trackEnds.first)} is at the top.`
       : built === undefined
         ? "Close. This one catches a lot of people, and here is the comparison it turns on."
         : `That is ${built}, built soundly. It answers the other question.`;
@@ -240,7 +245,7 @@ export function judgeSort(
   const tier: FeedbackTier = grading.kind === "named_cause" ? 1 : 3;
 
   if (cause === "order_fully_reversed") {
-    const last = content.trackEnds.last.toLowerCase();
+    const last = midSentence(content.trackEnds.last);
     return {
       status: "judged",
       result: {
@@ -251,7 +256,7 @@ export function judgeSort(
       },
       tier,
       explanation: null,
-      headline: `The ladder is right and it is upside down. Flip it so ${content.trackEnds.first.toLowerCase()} is at the top.`,
+      headline: `The ladder is right and it is upside down. Flip it so ${midSentence(content.trackEnds.first)} is at the top.`,
       breakdown,
     };
   }
@@ -276,7 +281,7 @@ export function judgeSort(
     explanation: null,
     headline:
       placed === 0
-        ? `None are on the right rung yet. Start from the ends: drag the card you are surest is ${content.trackEnds.first.toLowerCase()} to the top.`
+        ? `None are on the right rung yet. Start from the ends: drag the card you are surest is ${midSentence(content.trackEnds.first)} to the top.`
         : `${placed} of ${breakdown.total} are already on the right rung. Work down the track and check each neighbouring pair.`,
     breakdown,
   };

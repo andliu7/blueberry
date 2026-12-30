@@ -16,6 +16,7 @@
  * the focus ring is the browser's own, themed by the token ring below.
  */
 import { useId, useState } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { EnergyFigure } from "./EnergyFigure";
 import { ReactionRow, type ReactionItem } from "./ReactionRow";
 import { U2E_BUTADIENE, U2E_CASE_IDS, caseInfo, caseProfile } from "../content/u2energy";
@@ -168,6 +169,7 @@ export function RealReactions() {
       </div>
       <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator. Decimals count.</p>
       <p aria-live="polite" className="mt-1 min-h-[1.5rem] text-scale-sm font-semibold">
+        {shown === "right" ? <AnswerCheck /> : null}
         {message}
       </p>
       {reveal ? (
@@ -356,6 +358,8 @@ export function WorkItOut() {
       ) : null}
       <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator.</p>
       <p aria-live="polite" className="mt-1 min-h-[1.5rem] text-scale-sm font-semibold">{note}</p>
+      {/* A part opens only when the one before it is right, so each new part plays the check once. */}
+      {part > 1 ? <AnswerCheck key={part} /> : null}
       {part === 4 ? (
         <div className="mt-2">
           <ol className="list-decimal rounded-xl border-2 border-bb-border bg-bb-card p-3 pl-8 text-scale-sm">

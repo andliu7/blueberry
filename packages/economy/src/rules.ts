@@ -218,13 +218,49 @@ export interface ChestReward {
  *   daily_quest       5, the "five diamonds fly one by one" chest moment (C1)
  *   daily_gift        5, the same small chest, once a local day
  *   onboarding_gift  50, once ever
+ *   plan_extras       5, for both of the day's study plan extras
+ *   lesson            3, PROPOSED 2026-12-29: a clear already pays its own coins
+ *   plan_day         10, PROPOSED 2026-12-29: a whole planned day done
  */
 export const CHEST_REWARD: Readonly<Record<ChestSource, ChestReward>> = Object.freeze({
   section_final: Object.freeze({ diamonds: DIAMONDS_CHEST }),
   daily_quest: Object.freeze({ diamonds: 5 }),
   daily_gift: Object.freeze({ diamonds: 5 }),
   onboarding_gift: Object.freeze({ diamonds: 50 }),
+  plan_extras: Object.freeze({ diamonds: 5 }),
+  lesson: Object.freeze({ diamonds: 3 }),
+  plan_day: Object.freeze({ diamonds: 10 }),
 });
+
+/* ------------------------------------------- FLASHCARDS INSIDE A GIFT ---- */
+
+export type CardGiftTier = "common" | "rare" | "legendary" | "mythic";
+
+/**
+ * The only place the odds are written. A gift from CARD_GIFT_SOURCES has these
+ * chances of holding flashcards as well as its coins; the rest of the thousand
+ * is coins only. The app's Chances sheet prints this same table. PROPOSED
+ * 2026-12-29 (documentation/designs/gifts-with-reasons.md).
+ */
+export const CARD_GIFT_TIERS: readonly { readonly tier: CardGiftTier; readonly perThousand: number; readonly cards: number }[] = Object.freeze([
+  Object.freeze({ tier: "common", perThousand: 50, cards: 3 } as const),
+  Object.freeze({ tier: "rare", perThousand: 20, cards: 5 } as const),
+  Object.freeze({ tier: "legendary", perThousand: 8, cards: 8 } as const),
+  Object.freeze({ tier: "mythic", perThousand: 2, cards: 12 } as const),
+]);
+/** Gifts that can hold flashcards. */
+export const CARD_GIFT_SOURCES: readonly ChestSource[] = Object.freeze(["daily_gift", "lesson"]);
+/** The first lesson gift a student opens always holds the first set, this many cards. Nothing is rolled before it. */
+export const FIRST_CARD_GIFT_CARDS = 5;
+
+/** The gift a finished lesson earns, one per lesson. */
+export function lessonGiftChestId(nodeId: string): string {
+  return `lesson-gift:${nodeId}`;
+}
+/** The gift for a day's planned work, one per local day. */
+export function planDayChestId(date: string): string {
+  return `plan-day:${date}`;
+}
 
 /** The chest id a daily gift gets, one per local day. */
 export function dailyGiftChestId(date: string): string {
@@ -236,12 +272,23 @@ export const ONBOARDING_GIFT_CHEST_ID = "onboarding-gift";
 export function questChestId(date: string, questId: string): string {
   return `quest:${date}:${questId}`;
 }
+/** The chest both of a day's plan extras earn, one per local day. */
+export function planExtrasChestId(date: string): string {
+  return `plan-extras:${date}`;
+}
+/**
+ * One finished study plan extra. PROPOSED 2026-12-29 ("each extra adds a few
+ * coins"): under a lesson's replay plus a gift, so it never beats studying.
+ */
+export const DIAMONDS_PLAN_EXTRA = 3;
+/** Extras that count in one local day. The last of them earns the plan_extras chest. */
+export const PLAN_EXTRAS_PER_DAY = 2;
 /**
  * Chest id prefixes the derivation mints. A `chest_opened` for one of these
  * pays only if that chest was earned first; any other id is a pathway chest
  * and keeps the pre-2026-10-20 rule (DIAMONDS_CHEST once per id).
  */
-export const DERIVED_CHEST_PREFIXES: readonly string[] = Object.freeze(["daily-gift:", ONBOARDING_GIFT_CHEST_ID, "quest:"]);
+export const DERIVED_CHEST_PREFIXES: readonly string[] = Object.freeze(["daily-gift:", ONBOARDING_GIFT_CHEST_ID, "quest:", "plan-extras:", "lesson-gift:", "plan-day:"]);
 
 /* -------------------------------------------------------- DAILY QUESTS ---- */
 

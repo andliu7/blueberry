@@ -43,7 +43,7 @@ export default function SpectraTab() {
             ← Range chart
           </button>
         </div>
-        <Suspense fallback={<p className="pt-hint sp-back">Loading compound spectra…</p>}>
+        <Suspense fallback={<p className="bb-loading pt-hint sp-back">Loading compound spectra…</p>}>
           <SpectrumSimulator />
         </Suspense>
       </>

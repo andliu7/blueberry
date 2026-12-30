@@ -63,7 +63,7 @@ export const U1_WALKTHROUGHS: Readonly<Record<string, readonly WalkStep[]>> = {
     { title: "Check the middle", text: "The middle carbon keeps four bonds in every contributor, so it never carries the charge.", source: "u1-allylic-where", quote: "The middle carbon keeps four bonds in every contributor, so it carries none of it." },
   ],
   "u1-rank-cation": [
-    { title: "Count the alkyl groups", text: "More alkyl groups on the charged carbon means more donation into the empty p orbital.", source: "u1-cat-hyperconj", quote: "Alkyl groups stabilise a carbocation by hyperconjugation" },
+    { title: "Count the alkyl groups", text: "More alkyl groups on the charged carbon means more donation into the empty p orbital.", source: "u1-cat-hyperconj", quote: "Alkyl groups stabilize a carbocation by hyperconjugation" },
     { title: "Look for a C=C next door", text: "A C=C helps only when it is next to the charged carbon. On the alkene carbon itself it does nothing, because that empty orbital points at right angles to the pi bond.", source: "u1-cat-vinyl", quote: "A C=C helps only when it is NEXT to the charged carbon." },
     { title: "Break a tie with resonance", text: "If substitution ties, the allylic cation is the more stable one, because resonance spreads its charge over a second carbon.", source: "u1-cat-allyl-vs-2", quote: "Resonance spreads the allylic charge over a second carbon" },
   ],

@@ -20,6 +20,7 @@ Run after any change:
 | Part | Rule | Check |
 |---|---|---|
 | Intro | Two full sentences, 45 words at most. The first says what the unit is about, the second what you learn to do | Coverage |
+| Reading time | "N min read" under the intro, worked out from the guide's own words at 200 a minute (`readingTime.ts`). Never typed, never added to a lesson's time | Coverage |
 | Lessons | One section for every lesson a student can play, in the order the path draws them | Coverage |
 | Key idea | The first idea of each lesson. One thing to remember, 30 words at most, with the words to remember marked | Coverage |
 | Other ideas | At least one more behind "More on this" | Coverage |

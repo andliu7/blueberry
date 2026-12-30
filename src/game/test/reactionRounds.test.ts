@@ -31,7 +31,9 @@ describe("reaction rounds", () => {
   it("never takes a round back", () => {
     const gold = withDrawing(withDrawing(EMPTY, "a", CLEAN, T), "a", CLEAN, T + GOLD_AFTER_MS);
     const worse = withDrawing(gold, "a", { helped: true, misses: 5 }, T + 2 * GOLD_AFTER_MS);
-    expect(worse.byId.a).toEqual(gold.byId.a);
+    // drawnAt and days move on, because the reaction was drawn again. The rounds do not.
+    const { helpedAt, soloAt, goldAt, status } = gold.byId.a!;
+    expect(worse.byId.a).toMatchObject({ helpedAt, soloAt, goldAt, status });
     expect(withStatus(gold, "a", "watched", T)).toBe(gold);
   });
 

@@ -20,7 +20,7 @@ WHAT RDKIT DERIVES
   formula             rdMolDescriptors.CalcMolFormula
   formal charge       Atom.GetFormalCharge
   lone pairs          (valence electrons - formal charge - bonds and H) / 2
-  hybridisation       Atom.GetHybridization
+  hybridization       Atom.GetHybridization
   resonance forms     Chem.ResonanceMolSupplier (KEKULE_ALL), counted
   conjugate base      remove H+ from the named site (RWMol edit), conjugate acid adds one
   delta+ carbon       bond polarity rule on the cited EN table: carbon bonded to a more electronegative atom
@@ -1022,10 +1022,10 @@ def ch2() -> None:
         c = next(a for a in mol(species(key)).GetAtoms() if a.GetSymbol() == "C")
         derived = hyb.get(c.GetHybridization())
         pairs.append((pid, f"Carbon in {name_of(key)}", f"{derived}", why, derived, key))
-    match(node, "u0-bond-match-hyb", "Match each carbon to its hybridisation.",
+    match(node, "u0-bond-match-hyb", "Match each carbon to its hybridization.",
           "Count the groups around carbon. There will be four, three or two.",
-          pairs, "Only single bonds means sp3. One double bond means sp2, and a triple bond means sp, because each pi bond needs one p orbital left unhybridised.",
-          prov("hybridisation from RDKit Atom.GetHybridization", "1.8 to 1.10"), "structure_and_bonding")
+          pairs, "Only single bonds means sp3. One double bond means sp2, and a triple bond means sp, because each pi bond needs one p orbital left unhybridized.",
+          prov("hybridization from RDKit Atom.GetHybridization", "1.8 to 1.10"), "structure_and_bonding")
 
 
 # ---------------------------------------------------------------------------
@@ -1158,7 +1158,7 @@ def ch4() -> None:
 
     left, right = PKA["acetic_acid"][0], PKA["water"][0]
     side = "right" if left < right else "left"
-    mcq(node, "u0-acid-equilibrium", "Mix acetic acid with hydroxide. Pick the side the equilibrium favours.",
+    mcq(node, "u0-acid-equilibrium", "Mix acetic acid with hydroxide. Pick the side the equilibrium favors.",
         [("right", "Acetate and water", f"Water (pKa {right:g}) is a weaker acid than acetic acid ({left:g})."),
          ("left", "Acetic acid and hydroxide", f"Equilibrium runs toward the WEAKER acid. Here that is water, at {right:g} against {left:g}."),
          ("neither", "Neither side", f"The pKa values sit {right - left:.2f} units apart, about eleven. With a gap that big, the equilibrium lies almost all the way to one side.")],
@@ -1977,11 +1977,11 @@ def build_guide() -> dict:
     ex["u0-controls"] = {"caption": "Ethanol is two carbons and an O-H. Every control in Unit 0 starts from a drawing like this.",
                          "panels": [g.focus(gm("ethanol", hi=("[OX2H]",)))]}
     ex["u0-bonding"] = {"caption": "Ammonia keeps one lone pair. Give it an H⁺ and N carries +1.",
-                        "panels": [gm("ammonia"), g.arrow("H⁺"), g.focus(gm("ammonium", hi=("[N+]",)))]}
+                        "panels": [g.show_pairs(gm("ammonia"), "[#7]"), g.arrow("H⁺"), g.focus(gm("ammonium", hi=("[N+]",)))]}
     ac = species("acetate")
     forms = resonance_forms(ac)
-    pa, pts = g.mol_panel(Chem.MolToSmiles(forms[0]), "acetate", source=forms[0], hi=("[O-]",))
-    pb, _ = g.mol_panel(Chem.MolToSmiles(forms[1]), None, coords=pts, source=forms[1], hi=("[O-]",))
+    pa, pts = g.mol_panel(Chem.MolToSmiles(forms[0]), "acetate, form 1", source=forms[0], hi=("[O-]",))
+    pb, _ = g.mol_panel(Chem.MolToSmiles(forms[1]), "acetate, form 2", coords=pts, source=forms[1], hi=("[O-]",))
     ex["u0-resonance"] = {"caption": "Acetate has two contributors. The minus sits on one O, then the other. Only electrons move.",
                           "panels": [pa, g.RES, pb]}
     ex["u0-acids"] = {"caption": "Acetic acid gives up its O-H proton. Acetate shares the charge over two O.",
@@ -1999,14 +1999,23 @@ def build_guide() -> dict:
     GUIDE_PRODUCTS.append(("2-methylpropene", e2[0], "E2 SMARTS on tert-butyl bromide, checked against OPSIN 2-methylprop-1-ene"))
     ex["u0-subst-elim"] = {"caption": "A strong bulky base on a 3° bromide goes E2 and makes the alkene.",
                            "panels": [gm("tbubr", hi=("[CX4][Br]",)), g.arrow("t-BuO⁻", "E2"), g.focus(gm(e2[0], "2-methylpropene"))]}
-    ex["u0-stereo"] = {"caption": "(R)- and (S)-2-butanol are mirror images. One stereocentre gets two labels.",
+    ex["u0-stereo"] = {"caption": "(R)- and (S)-2-butanol are mirror images. One stereocenter gets two labels.",
                        "panels": [gm("r_butan2ol", "(R)-2-butanol"), gm("s_butan2ol", "(S)-2-butanol")]}  # no connector: a resonance arrow would say they are one molecule
     da = only(react(DA_SMARTS, species("butadiene"), species("ethene")), "guide DA")[0]
     GUIDE_PRODUCTS.append(("cyclohexene", da, "Diels-Alder SMARTS on 1,3-butadiene and ethene"))
     ex["u0-preview"] = {"caption": "A first taste of Unit 1. A diene and a C=C close a six-membered ring.",
                         "panels": [gm("butadiene"), g.PLUS, gm("ethene"), g.arrow("heat"), g.focus(gm(da, "cyclohexene"))]}
+    # The drawings behind "More on this": what an idea names and the main drawing leaves out.
+    imine = only(react("[CX3:1]=[OX1].[NH2:2]>>[C:1]=[N:2]", "CC(C)=O", "CN"), "guide imine")[0]
+    GUIDE_PRODUCTS.append(("the imine", imine, "imine SMARTS on propanone and methylamine"))
+    ex["u0-preview"]["draws"] = {
+        "benzene": [g.focus(g.mol("c1ccccc1", "benzene: six pi electrons"))],
+        "imine": [g.mol("CC(C)=O", "propanone", hi=("C=O",)), g.PLUS, g.show_pairs(g.mol("CN", "methylamine"), "[#7]"), g.arrow(f"{MINUS}H₂O"), g.focus(g.show_pairs(g.mol(imine, "an imine", hi=("C=N",)), "[#7]"))],
+    }
+    ex["u0-bonding"]["draws"] = {"water": [g.focus(g.show_pairs(g.mol("O", "water: two bonds, two pairs"), "[#8]"))]}
     for e in ex.values():
-        g.equalize(e["panels"])
+        for panels in (e["panels"], *e.get("draws", {}).values()):
+            g.equalize(panels)
     return ex
 
 

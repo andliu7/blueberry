@@ -22,7 +22,8 @@ from __future__ import annotations
 
 import sys
 
-from guide_kit import PLUS, arrow, focus, header, mol, named, only, react, run
+from guide_kit import RES, draw, forms, held, show_pairs, PLUS, arrow, focus, header, mol, named, only, react, run
+from rdkit import Chem
 
 # An acyl carbon with its leaving group L: C(=O)-L.
 ACID = "[CX3:1](=[OX1:2])-[OX2H1]"
@@ -32,9 +33,10 @@ METHYL_ESTER = "[CX3:1](=[OX1:2])-[OX2]-[CH3]"
 KETONE = "[CX3;$(C([#6])[#6]):1]=[OX1:2]"
 ALCOHOL = "[OX2H1:3]-[#6:4]"
 
-# What each example colours: the acyl group's new partner.
-NEW_O = ("[CX3](=O)-[OX2]-[#6]",)
-NEW_N = ("[CX3](=O)-[#7]",)
+# What each example colours: the acyl group's new partner and the bond to it.
+NEW_O = ("[CX3:1](=O)-[OX2:2]-[#6]",)
+NEW_N = ("[CX3:1](=O)-[#7:2]",)
+NEW_CH3 = ("[CX3:1](=O)-[CH3:2]",)
 
 
 def substitute(acyl: str, leaving: str, nu: str, *partner: str) -> str:
@@ -68,9 +70,9 @@ def build() -> dict:
     ex["u8-synthesis"] = {
         "caption": "Count carbons: six become eight. CO₂ on the Grignard adds one, SOCl₂ climbs to the acyl chloride, and the cuprate adds the methyl and stops at the ketone.",
         "panels": [
-            named(bromide, "Bromocyclohexane"), arrow("1. Mg, ether", "2. CO₂ 3. H₃O⁺"), focus(named(cyc_acid, "Cyclohexanecarboxylic acid", hi=("C(=O)O",))),
+            named(bromide, "Bromocyclohexane"), arrow("1. Mg, ether", "2. CO₂ 3. H₃O⁺"), focus(named(cyc_acid, "Cyclohexanecarboxylic acid", hi=("[#6;R:1]-[C:2](=[O:3])[O:4]",))),
             {"kind": "break"},
-            named(cyc_acid, "Cyclohexanecarboxylic acid"), arrow("1. SOCl₂", "2. (CH₃)₂CuLi"), focus(named(substitute(cyc_cl, ACYL_CL, "C"), "1-Cyclohexylethan-1-one", hi=("C(=O)[CH3]",))),
+            named(cyc_acid, "Cyclohexanecarboxylic acid"), arrow("1. SOCl₂", "2. (CH₃)₂CuLi"), focus(named(substitute(cyc_cl, ACYL_CL, "C"), "1-Cyclohexylethan-1-one", hi=NEW_CH3)),
         ],
     }
 
@@ -85,7 +87,7 @@ def build() -> dict:
     ex["u8-tetrahedral"] = {
         "caption": "Methoxide adds and the carbon goes tetrahedral, still holding Cl. The C=O reforms and pushes chloride out: add, then eliminate.",
         "panels": [
-            named(acetyl_cl, "Acetyl chloride"), arrow("CH₃O⁻"), focus(mol(tetrahedral, "Tetrahedral intermediate", hi=("[CX4]",))),
+            named(acetyl_cl, "Acetyl chloride"), arrow("CH₃O⁻"), focus(mol(tetrahedral, "Tetrahedral intermediate", hi=("[O-:3][CX4:1]([Cl])-[OX2:2]",))),
             {"kind": "break"},
             mol(tetrahedral, "Tetrahedral intermediate"), arrow("−Cl⁻"), focus(named(methyl_acetate, "Methyl acetate", hi=NEW_O)),
         ],
@@ -158,14 +160,14 @@ def build() -> dict:
         ],
     }
     ex["u8-amide-hyd"] = {
-        "caption": "Amides are low on the ladder, so hydrolysis needs a long time in hot acid. Water replaces NH₂ and the acid forms.",
-        "panels": [named("CC(N)=O", "Acetamide"), arrow("H₃O⁺", "heat, a long time"), focus(named(substitute("CC(N)=O", "[CX3:1](=[OX1:2])-[NH2]", "O"), "Acetic acid", hi=("C(=O)[OH]",)))],
+        "caption": "Amides are low on the ladder, so hydrolysis needs a long time in hot acid. Water replaces NH₂ and the acid forms. The N ends as NH₄⁺, because the flask is acidic.",
+        "panels": [named("CC(N)=O", "Acetamide"), arrow("H₃O⁺", "heat, a long time"), focus(named(substitute("CC(N)=O", "[CX3:1](=[OX1:2])-[NH2]", "O"), "Acetic acid", hi=("C(=O)[OH]",))), PLUS, named(only(react("[NH3:1]>>[NH4+:1]", "N")), "Ammonium")],
     }
     nitrile = only(react("[CH2:1]-Br>>[C:1]-C#N", "CCCCBr"))
     ex["u8-nitrile"] = {
         "caption": "Cyanide displaces bromide in an SN2, one carbon longer. Heated in acid, the nitrile goes all the way to the carboxylic acid.",
         "panels": [
-            named("CCCCBr", "1-Bromobutane"), arrow("NaCN", "SN2"), focus(named(nitrile, "Pentanenitrile", hi=("C#N",))),
+            named("CCCCBr", "1-Bromobutane"), arrow("NaCN", "SN2"), focus(named(nitrile, "Pentanenitrile", hi=("[CH2:1]-[C:2]#[N:3]",))),
             {"kind": "break"},
             named(nitrile, "Pentanenitrile"), arrow("H₃O⁺", "heat"), focus(named(only(react("[C:1]#N>>[C:1](=O)O", nitrile)), "Pentanoic acid", hi=("C(=O)O",))),
         ],
@@ -195,7 +197,11 @@ def build() -> dict:
     weinreb = "CON(C)C(=O)c1ccccc1"
     ex["u8-weinreb"] = {
         "caption": "One methyl adds to the Weinreb amide and a chelate holds the intermediate until workup, so the ketone never meets a second Grignard.",
-        "panels": [named(weinreb, "N-Methoxy-N-methylbenzamide"), arrow("1. CH₃MgBr", "2. H₃O⁺"), focus(named(substitute(weinreb, "[CX3:1](=[OX1:2])-N(-C)-O-C", "C"), "1-Phenylethan-1-one", hi=("C(=O)[CH3]",)))],
+        "panels": [
+            named(weinreb, "N-Methoxy-N-methylbenzamide", label="Weinreb amide"), arrow("CH₃MgBr"), held("CC(c1ccccc1)(O[Mg:1]Br)N(C)[O:2]C", "The chelate"),
+            {"kind": "break"},
+            held("CC(c1ccccc1)(O[Mg:1]Br)N(C)[O:2]C", "The chelate"), arrow("H₃O⁺", "workup"), focus(named(substitute(weinreb, "[CX3:1](=[OX1:2])-N(-C)-O-C", "C"), "1-Phenylethan-1-one", hi=NEW_CH3)),
+        ],
     }
     butanoyl = "CCCC(=O)Cl"
     gilman = substitute(butanoyl, ACYL_CL, "C")
@@ -203,17 +209,23 @@ def build() -> dict:
     ex["u8-gilman"] = {
         "caption": "A cuprate adds one methyl and stops at the ketone. Excess Grignard overshoots: it adds again and gives the tertiary alcohol.",
         "panels": [
-            named(butanoyl, "Butanoyl chloride"), arrow("(CH₃)₂CuLi"), focus(named(gilman, "Pentan-2-one", hi=("C(=O)[CH3]",))),
+            named(butanoyl, "Butanoyl chloride"), arrow("(CH₃)₂CuLi"), focus(named(gilman, "Pentan-2-one", hi=NEW_CH3)),
             {"kind": "break"},
-            named(butanoyl, "Butanoyl chloride"), arrow("1. excess CH₃MgBr", "2. H₃O⁺"), focus(named(overshoot, "2-Methylpentan-2-ol", hi=("[CX4]-[OH]",))),
+            named(butanoyl, "Butanoyl chloride"), arrow("1. excess CH₃MgBr", "2. H₃O⁺"), focus(named(overshoot, "2-Methylpentan-2-ol", hi=("[OH:3]-[CX4:1]-[CH3:2]",))),
         ],
     }
 
     # STAGE D: losing CO2.
     keto_acid = "CC(=O)CC(=O)O"
+    # The CO2H's H lands on the ketone O as the C-C bond breaks, so the enol comes first.
+    DECARB_ENOL = only(react("[CX3:1](=[OX1:2])-[C:3]-C(=O)[OH]>>[C:1](-[O:2])=[C:3]", keto_acid))
     ex["u8-decarb"] = {
         "caption": "The CO₂H sits beta to the ketone C=O, so on gentle warming it leaves as CO₂ through a six-membered path. The enol settles as the ketone.",
-        "panels": [named(keto_acid, "3-Oxobutanoic acid"), arrow("warm", "−CO₂"), focus(named(only(react("[CX3:1](=[OX1:2])-[C:3]-C(=O)[OH]>>[C:1](=[O:2])-[C:3]", keto_acid)), "Propan-2-one"))],
+        "panels": [
+            named(keto_acid, "3-Oxobutanoic acid"), arrow("warm", "−CO₂"), named(DECARB_ENOL, "Prop-1-en-2-ol", label="The enol", hi=("C=C[OH]",)),
+            {"kind": "break"},
+            named(DECARB_ENOL, "Prop-1-en-2-ol", label="The enol"), arrow("H⁺ moves to C"), focus(named(only(react("[CX3:1](=[OX1:2])-[C:3]-C(=O)[OH]>>[C:1](=[O:2])-[C:3]", keto_acid)), "Propan-2-one", hi=("C=O",))),
+        ],
     }
     propanoate = "CCC(=O)[O-]"
     ex["u8-kolbe-e"] = {
@@ -224,6 +236,75 @@ def build() -> dict:
         "caption": "The carboxyl carbon leaves as CO₂ and Br goes where it was: one carbon shorter.",
         "panels": [named("CCCC(=O)[O-]", "Butanoate"), arrow("Ag⁺ salt, Br₂", "−CO₂, −AgBr"), focus(named(only(react("[C:1]-C(=O)[O-]>>[C:1]-Br", "CCCC(=O)[O-]")), "1-Bromopropane", hi=("[#6]-Br",)))],
     }
+    return add_draws(ex)
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    brk = {"kind": "break"}
+    acetate, count = "CC(=O)[O-]", []
+
+    def one_o(m: Chem.Mol, atom: Chem.Atom) -> str:
+        count.append(atom.GetIdx())
+        return "Acetate, − on one O" if len(count) == 1 else "− on the other O"
+
+    draw(ex, "u8-acidity", "bases", *forms(acetate, one_o), brk, named("CC[O-]", "Ethoxide", "− stays on one O"))
+    draw(ex, "u8-ladder", "rungs", named("CC(=O)Cl", "Acetyl chloride", "top"), brk, named("CC(=O)OC(C)=O", "Acetic anhydride"), brk,
+         named("CC(=O)OCC", "Ethyl acetate"), brk, named("CC(N)=O", "Acetamide"))
+    draw(ex, "u8-naming", "locant", focus(named("CCC(=O)NC", "N-Methylpropanamide", hi=("N-[CH3]",))))
+    draw(ex, "u8-naming", "count", focus(named("CC(C)CC(=O)O", "3-Methylbutanoic acid", hi=("C(=O)O",))))
+    acyl_br = "CCC(=O)Br"
+    enol = only(react("[C;!H0:1]-[CX3:2]=[OX1:3]>>[C:1]=[C:2]-[O:3]", acyl_br))
+    draw(ex, "u8-hvz", "enol", mol(enol, "Enol of the acyl bromide", hi=("C=C[OH]",)), arrow("Br₂"), focus(named("CC(Br)C(=O)Br", "2-Bromopropanoyl bromide", hi=("[CX4]-Br",))))
+    draw(ex, "u8-hvz", "amino", named("CC(Br)C(=O)O", "2-Bromopropanoic acid"), arrow("excess NH₃"), focus(named(only(react("[CX4:1]-Br>>[C:1]-N", "CC(Br)C(=O)O")), "2-Aminopropanoic acid", label="Alanine", hi=("[CX4]-[NH2]",))))
+    joined = only(react(f"{ACYL_CL}.[O-:3]-[CX3:4]=[OX1:5]>>[C:1](=[O:2])-[O+0:3]-[C:4]=[O:5]", "CC(=O)Cl", acetate))
+    draw(ex, "u8-to-anhydride", "salt", named(acetate, "Acetate"), PLUS, named("CC(=O)Cl", "Acetyl chloride"), arrow("−Cl⁻"), focus(named(joined, "Acetic anhydride", hi=("C(=O)OC(=O)",))))
+    # The same swap with oxalyl chloride. The atoms on both sides must match: CO, CO2 and HCl leave.
+    count = lambda *s: sorted(a.GetSymbol() for x in s for a in Chem.AddHs(Chem.MolFromSmiles(x)).GetAtoms())  # noqa: E731
+    oxalyl, made = "O=C(Cl)C(=O)Cl", substitute("CCCC(=O)O", ACID, "Cl")
+    assert count("CCCC(=O)O", oxalyl) == count(made, "[C-]#[O+]", "O=C=O", "Cl")
+    draw(ex, "u8-to-acylcl", "oxalyl", named("CCCC(=O)O", "Butanoic acid"), PLUS, named(oxalyl, "Oxalyl chloride"), arrow("−CO, −CO₂", "−HCl"), focus(named(made, "Butanoyl chloride", hi=("C(=O)Cl",))))
+    draw(ex, "u8-acylcl-all", "secondary", named("CC(=O)Cl", "Acetyl chloride"), PLUS, show_pairs(named("CCNCC", "N-Ethylethanamine", label="Diethylamine, 2 equiv"), "[#7]"), arrow("−HCl"),
+         focus(named(substitute("CC(=O)Cl", ACYL_CL, "N(CC)CC"), "N,N-Diethylacetamide", hi=NEW_N)))
+    half = only(react("[CX3;R:1](=[OX1:2])-[OX2;R:3].[OH:4]-[CH3:5]>>([C:1](=[O:2])-[O:4]-[C:5].[O:3])", "O=C1CCC(=O)O1", "CO"))
+    draw(ex, "u8-anhydride", "cyclic", named("O=C1CCC(=O)O1", "Oxolane-2,5-dione"), PLUS, named("CO", "Methanol"), arrow("opens"), focus(named(half, "4-Methoxy-4-oxobutanoic acid", label="Ester one end, acid the other")))
+    lactone = only(react("[OH:1]-[CH2:2]-[C:3]-[C:4]-[C:5]-[C:6](=[O:7])-[OH]>>[O:1]1-[C:2]-[C:3]-[C:4]-[C:5]-[C:6]1=[O:7]", "OCCCCC(=O)O"))
+    draw(ex, "u8-fischer", "lactone", named("OCCCCC(=O)O", "5-Hydroxypentanoic acid"), arrow("H⁺", "−H₂O"), focus(named(lactone, "Oxan-2-one", label="A lactone", hi=("C(=O)-[O;R]",))))
+    draw(ex, "u8-carboxylate-alk", "lactone", named("O=C([O-])CCCCBr", "5-Bromopentanoate"), arrow("−Br⁻"), focus(named(lactone, "Oxan-2-one", label="A lactone", hi=("[O;R]-[CH2]",))))
+    draw(ex, "u8-hydrolysis", "lactone", named(lactone, "Oxan-2-one"), arrow("NaOH"), focus(named(only(react("[CX3;R:1](=[OX1:2])-[OX2;R:3]>>([C:1](=[O:2])-[O-].[O:3])", lactone)), "5-Hydroxypentanoate", hi=("C(=O)[O-]",))))
+    diazo, benzoic = "C=[N+]=[N-]", "O=C(O)c1ccccc1"
+    draw(ex, "u8-diazomethane", "steps", named(benzoic, "Benzoic acid"), PLUS, mol(diazo, "Diazomethane"), arrow("H⁺ moves"), named("O=C([O-])c1ccccc1", "Benzoate"), PLUS, mol("C[N+]#N", "Methyldiazonium"), brk,
+         show_pairs(named("O=C([O-])c1ccccc1", "Benzoate"), "[O-]"), PLUS, mol("C[N+]#N", "Methyldiazonium"), arrow("−N₂"), focus(named("COC(=O)c1ccccc1", "Methyl benzoate", hi=("O-[CH3]",))))
+    peptide = "NCC(=O)NCC(=O)O"
+    split = react("[CX3:1](=[OX1:2])-[NH:3]>>([C:1](=[O:2])-O.[N:3])", peptide)
+    pieces = sorted(set(only(split).split(".")))
+    assert pieces == ["NCC(=O)O"], pieces
+    draw(ex, "u8-amide-hyd", "peptide", named(peptide, "2-(2-aminoacetamido)acetic acid", label="Glycylglycine", hi=("[CH2]C(=O)[NH:1]", "[C:1](=O)[NH]",)), arrow("H₃O⁺", "heat"), focus(named("[NH3+]CC(=O)O", "Carboxymethanaminium", label="Glycine as its salt, two")))
+    draw(ex, "u8-amide-hyd", "lactam", named("O=C1CCCN1", "Pyrrolidin-2-one", label="A lactam"), arrow("NaOH", "heat"), focus(named(only(react("[CX3;R:1](=[OX1:2])-[N;R:3]>>([C:1](=[O:2])-[O-].[N:3])", "O=C1CCCN1")), "4-Aminobutanoate", hi=("[NH2]",))))
+    nitrile = "CCCCC#N"
+    amide = only(react("[C:1]#[N:2]>>[C:1](=O)-[N:2]", nitrile))
+    draw(ex, "u8-nitrile", "halfway", named(nitrile, "Pentanenitrile"), arrow("H₂O", "H⁺, heat"), named(amide, "Pentanamide", hi=("C(=O)[NH2]",)), brk, named(amide, "Pentanamide"), arrow("H₂O", "H⁺, heat"), focus(named("CCCCC(=O)O", "Pentanoic acid", hi=("C(=O)O",))))
+    imine_ion = only(react("[C:1]#[N:2]>>[C:1](-C)=[N-:2]", nitrile))
+    draw(ex, "u8-nitrile", "grignard", named(nitrile, "Pentanenitrile"), arrow("CH₃MgBr"), mol(imine_ion, "Imine anion", hi=("C=[N-]",)), brk, mol(imine_ion, "Imine anion"), arrow("H₃O⁺"),
+         focus(named(only(react("[C:1]=[N-]>>[C:1]=O", imine_ion)), "Hexan-2-one", hi=("C=O",))))
+    draw(ex, "u8-decarb", "path", held("CC(=[O:2])CC(=O)O[H:1]", "The six atoms in the ring"))
+    draw(ex, "u8-kolbe-e", "radical", named("CCC(=O)[O-]", "Propanoate"), arrow("−e⁻, −CO₂"), focus(mol("[CH2]C", "Ethyl radical")))
+    benzonitrile = "N#Cc1ccccc1"
+    draw(ex, "u8-lialh4", "nitrile", named(benzonitrile, "Benzonitrile"), arrow("1. LiAlH₄", "2. H₂O"), focus(named(only(react("[C:1]#[N:2]>>[C:1]-[N:2]", benzonitrile)), "Phenylmethanamine", hi=("[CH2]-[NH2]",))))
+    draw(ex, "u8-lialh4", "lactone", named(lactone, "Oxan-2-one"), arrow("1. LiAlH₄", "2. H₂O"), focus(named(only(react("[CX3;R:1](=[OX1:2])-[OX2;R:3]>>([C:1]-[O:2].[O:3])", lactone)), "Pentane-1,5-diol", hi=("[OH]",))))
+    both = only(react(f"{METHYL_ESTER}>>[C:1]-[O:2]", only(react(f"{KETONE}>>[C:1]-[O:2]", "COC(=O)CC(C)=O"))))
+    draw(ex, "u8-nabh4", "both", named("COC(=O)CC(C)=O", "Methyl 3-oxobutanoate"), arrow("1. LiAlH₄", "2. H₂O"), focus(named(both, "Butane-1,3-diol", hi=("[OH]",))))
+    draw(ex, "u8-dibal", "held", mol("COC([O-])c1ccccc1", "Held until workup", hi=("[CH1]-[O-]",)), arrow("H₂O", "workup"), focus(named("O=Cc1ccccc1", "Benzaldehyde", hi=("[CH]=O",))))
+    draw(ex, "u8-dibal", "nitrile", named(benzonitrile, "Benzonitrile"), arrow("1. DIBAL-H", "2. H₂O"), focus(named(only(react("[C:1]#N>>[C:1]=O", benzonitrile)), "Benzaldehyde", hi=("[CH]=O",))))
+    draw(ex, "u8-organomet", "between", named("COC(C)=O", "Methyl acetate"), arrow("CH₃MgBr"), named("CC(C)=O", "Propan-2-one", label="The ketone, more reactive", hi=("C=O",)), brk, named("CC(C)=O", "Propan-2-one", label="The ketone, more reactive"), arrow("1. CH₃MgBr", "2. H₃O⁺"), focus(named("CC(C)(C)O", "2-Methylpropan-2-ol", hi=("[CX4]-[OH]",))))
+    draw(ex, "u8-organomet", "formate", named("COC=O", "Methyl formate"), arrow("1. excess CH₃MgBr", "2. H₃O⁺"), focus(named(only(react("[CX3H1:1](=[OX1:2])-O-C>>[C:1](-C)(-C)-[O:2]", "COC=O")), "Propan-2-ol", hi=("[CX4]-[OH]",))))
+    draw(ex, "u8-weinreb", "hydride", named("CON(C)C(=O)c1ccccc1", "N-Methoxy-N-methylbenzamide", label="Weinreb amide"), arrow("1. LiAlH₄, cold", "2. H₃O⁺"), focus(named("O=Cc1ccccc1", "Benzaldehyde", hi=("[CH]=O",))))
+    draw(ex, "u8-acidity", "phenol", named("Oc1ccccc1", "Phenol", "keeps its H, stays in ether", hi=("[OH]",)))
+    dcc = "C(=NC1CCCCC1)=NC1CCCCC1"
+    draw(ex, "u8-steglich", "dcc", named(dcc, "Dicyclohexylcarbodiimide", label="DCC", hi=("N=C=N",)), arrow("takes up H₂O"), focus(named(only(react("[N:1]=[C:2]=[N:3]>>[N:1]-[C:2](=O)-[N:3]", dcc)), "1,3-Dicyclohexylurea", label="The urea it becomes", hi=("NC(=O)N",))))
+    ring_acid = "O=C(O)C1CCCCC1"
+    chloride = only(react("[C:1](=[O:2])-[OH]>>[C:1](=[O:2])-Cl", ring_acid))
+    draw(ex, "u8-synthesis", "climb", named(ring_acid, "Cyclohexanecarboxylic acid"), arrow("SOCl₂"), named(chloride, "Cyclohexanecarbonyl chloride", hi=("C(=O)Cl",)), arrow("(CH₃)₂CuLi"), focus(named(only(react("[C:1](=[O:2])-Cl>>[C:1](=[O:2])-C", chloride)), "1-Cyclohexylethan-1-one", hi=("C(=O)[CH3]",))))
     return ex
 
 

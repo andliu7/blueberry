@@ -18,6 +18,7 @@ import { progress } from "../app/progress";
 import { hrefForTab } from "../app/routes";
 import { navigate } from "../app/useHashRoute";
 import { chestFlow } from "../chest/chestFlow";
+import { guideInHash } from "../guide/guideLink";
 import { clearedLessons, hearAsked, hearCardDue } from "../onboarding/afterClear";
 import { upsellFlow } from "../upsell/upsellFlow";
 import { deviceStorage } from "../upsell/upsellRule";
@@ -127,7 +128,8 @@ export function TourHost({ onPath, reducedMotion }: { readonly onPath: boolean; 
   const cleared = clearedLessons(journal);
   const chestUp = chests.play !== null || snapshot.economy.chests.saved.some((chest) => chests.offer.includes(chest.id));
   const hearPending = hearCardDue({ cleared, asked: hearAsked(storage), onPath });
-  const somethingElseUp = chestUp || offer !== null || hearPending;
+  // A guidebook opens over the path, so the path is still the route: neither ask may land on what is being read.
+  const somethingElseUp = guideInHash() !== null || chestUp || offer !== null || hearPending;
   const appSeen = tourSeen(storage, profile);
   const due = tourOfferDue({
     onboarded: snapshot.onboardingDone,

@@ -44,7 +44,7 @@ export function AccountSettings({ backHref }: { backHref?: string }) {
   const { user, loading } = useAuth();
   const session = useSession();
 
-  if (loading) return <p className="acct-quiet">Loading your account…</p>;
+  if (loading) return <p className="bb-loading acct-quiet">Loading your account…</p>;
   if (!user || !session) {
     return (
       <div className="acct">

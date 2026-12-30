@@ -639,5 +639,37 @@ html[data-motion="reduced"] .rxw-mp-res {
   color: var(--bb-muted-foreground);
 }
 .rxw-mp-stage--video .rxw-mp-canvas {
+  position: relative;
   cursor: pointer;
+}
+/* The starting molecule's resonance forms, shown where the drawing is until step 1 starts (MechanismPlayer formsOnStage). */
+.rxw-mp-leadforms {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  /* safe: a panel taller than the stage starts at its title and scrolls. */
+  align-content: safe center;
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--bb-card);
+  cursor: default;
+}
+/* On a phone both cards get the same width and lose the slack round the drawing, so the whole panel fits the stage. */
+@media (max-width: 420px) {
+  .rxw-mp-leadforms {
+    padding: 8px 12px;
+  }
+  .rxw-mp-leadforms .rxw-mp-res {
+    gap: 6px;
+  }
+  .rxw-mp-leadforms .rxw-mp-res__item {
+    flex-basis: 120px;
+  }
+  .rxw-mp-leadforms .rxw-mp-res__item + .rxw-mp-res__item {
+    flex-basis: 160px;
+  }
+  .rxw-mp-leadforms .rxw-mp-res__draw {
+    margin-block: -8px;
+  }
 }

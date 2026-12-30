@@ -404,8 +404,8 @@ describe("the pinacol lesson pushes every arrow", () => {
   });
 
   it("draws the 3° cation on C2, moves the H onto C2, and ends on the aldehyde C=O at C1", () => {
-    const ionised = seq?.steps[1]?.step.to.members.find((m) => m.role === "intermediate")?.species;
-    expect(ionised?.atoms.find((a) => a.id === "c2")?.formalCharge).toBe(1);
+    const ionized = seq?.steps[1]?.step.to.members.find((m) => m.role === "intermediate")?.species;
+    expect(ionized?.atoms.find((a) => a.id === "c2")?.formalCharge).toBe(1);
     const shifted = seq?.steps[2]?.step.to.members[0]?.species;
     expect(shifted?.bonds.some((b) => [b.a, b.b].sort().join() === "c2,hm")).toBe(true);
     expect(shifted?.atoms.find((a) => a.id === "c1")?.formalCharge).toBe(1);

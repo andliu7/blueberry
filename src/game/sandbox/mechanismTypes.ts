@@ -15,7 +15,7 @@
  */
 
 import type { CauseId, MechanismRoute } from "@blueberry/chem-core";
-import type { WheelStep } from "../cards/wheel/types";
+import type { WheelMechanism, WheelStep } from "../cards/wheel/types";
 import type { Family } from "./reactionTypes";
 
 /** A polar bond: delta plus sits on `pos`, delta minus on `neg`. chem-core atom ids. */
@@ -34,7 +34,7 @@ export interface SandboxStep extends WheelStep {
   readonly symmetry: Readonly<Record<string, number>>;
   /** Polar bonds near the reaction on this step's start. */
   readonly polar: readonly PolarMark[];
-  /** The cation's two ways out (Sn1 against E1). The step itself is the favoured route. */
+  /** The cation's two ways out (Sn1 against E1). The step itself is the favored route. */
   readonly fork?: SandboxFork;
   /** Known wrong moves on this step (gen_mechanisms.py Mistake): the bond each would make, and the sheet's words. */
   readonly mistakes?: readonly StepMistake[];
@@ -61,7 +61,7 @@ export interface SandboxRoute {
   readonly id: string;
   readonly label: string;
   readonly route: MechanismRoute;
-  readonly favoured: boolean;
+  readonly favored: boolean;
   readonly cause?: CauseId;
   readonly why: string;
   /** The route's first step, from the same intermediate as the fork step. */
@@ -100,6 +100,9 @@ export interface SandboxMechanism {
   readonly pathwayNodes: readonly string[];
   readonly sourceRef: string;
   readonly review: "standard" | "chemist_checked";
-  /** The favoured path, in order. */
+  /** The favored path, in order. */
   readonly steps: readonly SandboxStep[];
+  /** Resonance forms of the starting molecule, shown before step 1, and their one line (cards/wheel/types.ts). */
+  readonly startForms?: WheelMechanism["startForms"];
+  readonly startCaption?: string;
 }

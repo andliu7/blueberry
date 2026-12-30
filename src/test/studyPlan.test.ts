@@ -3,19 +3,23 @@
  * no work lost, none on a day off or after the exam, finished work never
  * moves, and the work itself comes from the course in the agreed order.
  */
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
 import type { EconomyEvent } from "@blueberry/economy";
 import {
   addOwn,
   addWork,
   behind,
+  catchUp,
   createPlan,
   dailyLoad,
+  endAfter,
   isDayOff,
   isoOf,
   minutesText,
   moveItem,
   NO_DAYS_OFF,
+  openFrom,
   plusDays,
   rebalance,
   refusal,
@@ -27,12 +31,19 @@ import {
   toggleWeekday,
   verdictFor,
   type DaysOff,
+  type StudyItem,
   type StudyWork,
 } from "@/lib/studyPlan/plan";
 import { createStudyPlanStore, parsePlan, STUDY_PLAN_KEY } from "@/lib/studyPlan/store";
-import { buildWork, gameFacts, hrefForItem, isFinished, ownLessonMinutes, planUnits } from "@/lib/studyPlan/work";
+import { buildWork, gameFacts, hrefForItem, isFinished, lessonDoor, ownPace, planUnits, settle } from "@/lib/studyPlan/work";
+import { lessonMinutes } from "@/lib/studyPlan/lessonTimes";
+import { todaysLessons } from "@/lib/studyPlan/today";
 import { EMPTY_DECKS } from "@/game/cards/types";
-import { parseHash } from "@/game/app/routes";
+import { hrefForLesson, parseHash } from "@/game/app/routes";
+import { enterLesson } from "@/game/charge/enterLesson";
+import { gateNodeFor } from "@/game/charge/gateNode";
+import { ticketFor } from "@/game/charge/lessonTicket";
+import { isSectionFinal, PATHWAY_UNITS } from "@/game/demo/pathwayMap";
 import { unitExamId } from "@/game/tabs/pathway/testOuts";
 import type { BankedMistake } from "@/game/mistakes/mistakeBank";
 
@@ -42,7 +53,9 @@ const SUNDAYS: DaysOff = { weekdays: [0], dates: ["2027-01-13"], except: [] };
 const work = (n: number, minutes = 5): StudyWork[] =>
   Array.from({ length: n }, (_, i) => ({ id: `w${i}`, kind: "lesson", title: `Lesson ${i}`, minutes: minutes + (i % 4) * 5, why: null }));
 const make = (n = 40, off = SUNDAYS) =>
-  createPlan({ work: work(n), dates: { start: TODAY, examDate: EXAM, daysOff: off }, examTitle: "Midterm", unitIds: ["u1"], dailyLimit: 120, minutesFrom: "rule", now: new Date(2027, 0, 4, 9) })!;
+  createPlan({ work: work(n), dates: { start: TODAY, examDate: EXAM, daysOff: off }, examTitle: "Midterm", unitIds: ["u1"], dailyLimit: 120, now: new Date(2027, 0, 4, 9) })!;
+
+const facts0 = () => gameFacts([], [], EMPTY_DECKS);
 
 describe("adding course work to one day", () => {
   it("adds new work, moves work already on the plan, and leaves finished work alone", () => {
@@ -226,7 +239,6 @@ describe("the work is real Blueberry work", () => {
   const at = (min: number) => new Date(Date.UTC(2027, 0, 1, 12, min)).toISOString();
   const cleared = (nodeId: string, min = 0) =>
     ({ kind: "node_cleared", at: at(min), tz: "UTC", nodeId, nodeKind: "concept", flawless: false, stepsInOneSitting: 1, spine: true, difficulty: 2 }) as unknown as EconomyEvent;
-  const started = (nodeId: string, min: number) => ({ kind: "node_started", at: at(min), tz: "UTC", nodeId, nodeKind: "concept" }) as unknown as EconomyEvent;
   const miss = (node: string, why: BankedMistake["why"], n: number): BankedMistake[] =>
     Array.from({ length: n }, (_, i) => ({ key: `mcq:${node}${i}`, id: `${node}${i}`, kind: "mcq", node, at: at(0), misses: 1, why, fixedAt: null }));
   const facts = (journal: EconomyEvent[] = [], mistakes: BankedMistake[] = []) => gameFacts(journal, mistakes, EMPTY_DECKS);
@@ -243,6 +255,39 @@ describe("the work is real Blueberry work", () => {
       const route = parseHash(href!);
       expect(route.kind === "tab" && route.tab === "pathway", w.id).toBe(false);
     }
+  });
+
+  it("opens every planned lesson on the page its stop on the Path opens, never the bare arrow trainer", () => {
+    // Side quests are only planned when a syllabus covers them, so every written stop is checked, not just the ones in this list.
+    const stops = PATHWAY_UNITS.flatMap((u) => u.nodes).filter((n) => n.playable !== undefined);
+    expect(stops.some((n) => n.playable!.kind !== "beat")).toBe(true);
+    for (const stop of stops) {
+      const item: StudyItem = { id: stop.id, kind: "lesson", title: stop.title, minutes: 5, date: TODAY, doneAt: null, doneBy: null, why: null, note: "", ref: { unit: "u1", node: stop.id } };
+      expect(hrefForItem(item), stop.id).toBe(hrefForLesson(stop.id));
+      expect(gateNodeFor(stop)!.href, stop.id).toBe(hrefForItem(item));
+    }
+    // The Path builds its door with the same function.
+    expect(readFileSync("src/game/tabs/pathway/PathwayTab.tsx", "utf8")).toContain("return clickable ? gateNodeFor(node) : null;");
+  });
+
+  it("asks the Path's price for a planned lesson and a planned checkpoint", () => {
+    const stops = PATHWAY_UNITS.flatMap((u) => u.nodes).filter((n) => n.playable !== undefined);
+    const plain = stops.find((n) => n.kind === "spine" && !isSectionFinal(n))!;
+    const last = stops.find((n) => isSectionFinal(n))!;
+    const kept = new Map<string, string>();
+    vi.stubGlobal("sessionStorage", { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) });
+    const went: string[] = [];
+    for (const [node, price] of [[plain.id, 3], [last.id, 6]] as const) {
+      expect(enterLesson(lessonDoor(node)!, (href) => went.push(href))).toBe(true);
+      expect(ticketFor(node)?.price, node).toBe(price);
+    }
+    vi.unstubAllGlobals();
+    expect(went).toEqual([hrefForLesson(plain.id), hrefForLesson(last.id)]);
+    // Every link into a lesson hands its press to the planner, which goes in through enterLesson.
+    const card = readFileSync("src/components/study/TodayCard.tsx", "utf8");
+    expect(card.match(/onClick=\{\(event\) => onStart\(/g)).toHaveLength(3);
+    expect(readFileSync("src/components/study/ItemDialog.tsx", "utf8")).toContain("onStart(event, item.ref?.node)");
+    expect(readFileSync("src/components/study/StudyPlanner.tsx", "utf8")).toContain("if (enterLesson(door)) return;");
   });
 
   it("puts weak spots first (gaps before slips), then skipped, then the rest, exam last", () => {
@@ -275,9 +320,103 @@ describe("the work is real Blueberry work", () => {
     expect(isFinished(exam, facts([passed]), made)).toBe(true);
   });
 
-  it("uses the student's own time only after three real runs, ignoring one left open", () => {
-    const run = (id: string, from: number, mins: number) => [started(id, from), cleared(id, from + mins)];
-    expect(ownLessonMinutes([...run("a", 0, 8), ...run("b", 60, 6)])).toBeNull();
-    expect(ownLessonMinutes([...run("a", 0, 8), ...run("b", 60, 6), ...run("c", 120, 11), ...run("d", 200, 55)])).toBe(8);
+  it("uses the student's measured pace only after three finished lessons, each against its own estimate", () => {
+    const [a, b, c, d] = buildWork(["u1"], facts(), null).filter((w) => w.kind === "lesson").map((w) => w.ref!.node!).filter((node) => lessonMinutes(node) !== null) as [string, string, string, string];
+    const from = Date.parse(at(0));
+    const timed = (node: string, scale: number) => [{ from, seconds: lessonMinutes(node)! * 60 * scale }];
+    const two = { [a]: timed(a, 1.5), [b]: timed(b, 1.5), [d]: timed(d, 1.5) };
+    expect(ownPace([cleared(a, 5), cleared(b, 5)], two)).toBeNull(); // d was never finished
+    const three = { ...two, [c]: [...timed(c, 1.5), { from: Date.parse(at(30)), seconds: 9000 }] };
+    const journal = [cleared(a, 5), cleared(b, 5), cleared(c, 5), cleared(c, 40)];
+    expect(ownPace(journal, three)).toBeCloseTo(1.5); // the repeat after the first finish is left out
+    const slow = gameFacts(journal, [], EMPTY_DECKS, three);
+    const minutes = (f: typeof slow) => buildWork(["u1"], f, null).find((w) => w.id === `lesson:${d}`)!.minutes;
+    expect(minutes(slow)).toBeGreaterThan(minutes(facts(journal)));
+  });
+});
+
+describe("a plan with no exam", () => {
+  const days = (count: number, off = NO_DAYS_OFF) => {
+    const examDate = endAfter(TODAY, count, off);
+    return createPlan({ work: work(12), dates: { start: TODAY, examDate, daysOff: off }, examTitle: "My exam", unitIds: ["u1"], dailyLimit: 60, noExam: true, now: new Date(2027, 0, 4, 9) })!;
+  };
+  it("gives exactly the number of study days asked for, days off or not", () => {
+    const off = { weekdays: [0, 6], dates: ["2027-01-06"], except: [] };
+    for (const [count, rest] of [[7, NO_DAYS_OFF], [7, off], [1, off]] as const) expect(studyDays(TODAY, endAfter(TODAY, count, rest), rest)).toHaveLength(count);
+    expect(new Set(days(4).items.map((i) => i.date)).size).toBe(4);
+  });
+  it("takes nothing after its last day, and offers more days when a day is too long", () => {
+    expect(refusal(days(3), "2027-01-06", TODAY)).toBeNull();
+    expect(refusal(days(3), "2027-01-07", TODAY)).toContain("last day");
+    const items = work(40, 10);
+    const heavy = verdictFor(items, { start: TODAY, examDate: endAfter(TODAY, 3, NO_DAYS_OFF), daysOff: NO_DAYS_OFF }, 60, TODAY, 3);
+    expect(heavy).toMatchObject({ kind: "heavy", fixes: [{ kind: "days" }] });
+    if (heavy.kind === "heavy") expect(heavy.fixes[0]!.load).toBeLessThanOrEqual(60);
+  });
+});
+
+describe("no empty days", () => {
+  it("gives every day something while there is enough to go round, however uneven the minutes", () => {
+    const days = studyDays(TODAY, EXAM, NO_DAYS_OFF); // 28
+    for (const n of [28, 29, 40]) {
+      const items = Array.from({ length: n }, (_, i) => ({ minutes: i === 3 ? 200 : 1 + (i % 5) }));
+      const at = spread(items, days);
+      expect(new Set(at).size, String(n)).toBe(28);
+      expect(at).toEqual([...at].sort());
+    }
+    const few = spread(Array.from({ length: 5 }, () => ({ minutes: 5 })), days);
+    expect(new Set(few).size).toBe(5);
+    expect(few[0]).toBe(TODAY);
+  });
+});
+
+describe("a plan already made", () => {
+  const list = buildWork(["u1"], facts0(), null);
+  const plan = createPlan({ work: list, dates: { start: TODAY, examDate: endAfter(TODAY, 7, NO_DAYS_OFF), daysOff: NO_DAYS_OFF }, examTitle: "", unitIds: ["u1"], dailyLimit: 60, noExam: true, now: new Date(2027, 0, 4) })!;
+  const lessonsIn = (p: typeof plan) => p.items.filter((i) => i.kind === "lesson" && i.doneAt === null);
+  it("takes the student's pace into its unfinished lessons, moves nothing, and settles once", () => {
+    const facts = { ...facts0(), pace: 2 };
+    const done = toggleDone(plan, lessonsIn(plan)[0]!.id, new Date());
+    const next = settle(done, facts, TODAY, new Date()).plan;
+    for (const item of lessonsIn(next)) expect(item.minutes).toBe(lessonMinutes(item.ref!.node!, 2) ?? item.minutes);
+    expect(next.items.filter((i) => i.doneAt !== null)).toEqual(done.items.filter((i) => i.doneAt !== null));
+    expect(next.items.map((i) => i.date)).toEqual(done.items.map((i) => i.date));
+    expect(settle(next, facts, TODAY, new Date()).plan).toBe(next);
+  });
+  it("puts new work on tomorrow once today is finished", () => {
+    let done = plan;
+    for (const item of plan.items) if (item.date === TODAY) done = toggleDone(done, item.id, new Date());
+    expect(openFrom(plan, TODAY)).toBe(TODAY);
+    expect(openFrom(done, TODAY)).toBe(plusDays(TODAY, 1));
+  });
+});
+
+describe("missed work", () => {
+  it("spreads over the days left in order, keeps what was put on a day by hand, and never runs twice", () => {
+    let plan = moveItem(toggleDone(make(), "w0", new Date()), "w39", "2027-01-22", TODAY);
+    const later = "2027-01-11";
+    const next = catchUp(plan, later);
+    expect(behind(next, later)).toBe(0);
+    expect(next.items.map((i) => i.id).sort()).toEqual(plan.items.map((i) => i.id).sort());
+    expect(next.items.find((i) => i.id === "w39")!.date).toBe("2027-01-22");
+    expect(next.items.find((i) => i.id === "w0")).toEqual(plan.items.find((i) => i.id === "w0"));
+    const order = next.items.filter((i) => i.doneAt === null && !i.pinned).map((i) => i.date);
+    expect(order).toEqual([...order].sort());
+    expect(catchUp(next, later)).toBe(next);
+    plan = make();
+    expect(catchUp(plan, TODAY)).toBe(plan);
+    expect(catchUp(plan, "2027-03-01")).toBe(plan); // no day left: the student decides
+  });
+  it("tells the Path today's lessons without the Schedule page being opened", () => {
+    const list = buildWork(["u1"], facts0(), null);
+    const plan = createPlan({ work: list, dates: { start: TODAY, examDate: endAfter(TODAY, 5, NO_DAYS_OFF), daysOff: NO_DAYS_OFF }, examTitle: "", unitIds: ["u1"], dailyLimit: 60, noExam: true, now: new Date(2027, 0, 4) })!;
+    const first = list.find((w) => w.kind === "lesson")!.ref!.node!;
+    const now = new Date(2027, 0, 6, 9);
+    const on = (day: string, facts = facts0()) => todaysLessons(settle(plan, facts, day, now).plan, day);
+    expect(on(TODAY).has(first)).toBe(true);
+    const done = gameFacts([{ kind: "node_cleared", at: now.toISOString(), tz: "UTC", nodeId: first } as unknown as EconomyEvent], [], EMPTY_DECKS);
+    expect(on(TODAY, done).has(first)).toBe(false);
+    expect(on("2027-01-06").has(first)).toBe(true); // missed on Monday, so it is up first on Wednesday
+    expect(todaysLessons(null, TODAY).size).toBe(0);
   });
 });

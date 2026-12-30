@@ -187,8 +187,8 @@ const PROTONATE: MechanismStep = createStep({
   ],
 });
 
-const IONISE: MechanismStep = createStep({
-  id: "dh-ionise",
+const IONIZE: MechanismStep = createStep({
+  id: "dh-ionize",
   from: createState({ id: "dh2-before", members: [{ species: oxonium, role: "intermediate" }] }),
   to: createState({
     id: "dh2-after",
@@ -285,7 +285,7 @@ export const ACID_DEHYDRATION_SEQUENCE: TrainerSequence = {
       toHints: PROTONATE_TO,
     },
     {
-      step: IONISE,
+      step: IONIZE,
       stepBrief: "Step 2 · Send the C-O electrons onto oxygen. Water leaves and the tertiary cation is left behind.",
       wonLine: "Water left; the cation is here.",
       hint: "Tertiary: the cation forms on its own.",

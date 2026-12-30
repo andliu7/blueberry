@@ -17,6 +17,7 @@
  */
 
 import type { ReactNode } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { ChipPress } from "../beats/ChipPress";
 import { Berry, type BerryProps } from "../mascot/Berry";
 import type { ReactionOutcome } from "../mascot/berryReaction";
@@ -35,6 +36,9 @@ export interface ReactionStripProps {
 /** 80 px, above the 72 floor the spec sets so the face reads. */
 const STRIP_BERRY_PX = 80;
 
+/** On a right answer the check mark is the one thing that moves, so Bloom only smiles (owner, 29 Dec 2026). */
+const STILL = { behaviour: "idle", chain: [], sparkleKey: 0, flashKey: 0, reducedMotion: true } as const;
+
 export function ReactionStrip({ outcome, headline, caption = null, berry, continueLabel, onContinue, children }: ReactionStripProps) {
   return (
     <section
@@ -44,12 +48,13 @@ export function ReactionStrip({ outcome, headline, caption = null, berry, contin
          four and outlined on all four, it reads as the object it is: a panel
          that rises out of the card when an answer lands. */
       className="reaction-strip -mx-5 -mb-5 mt-1 flex flex-col gap-3 rounded-2xl border-2 p-4 md:p-5"
-      style={{ background: "var(--strip-bg)", borderColor: "var(--strip-rule)" }}
+      style={{ background: "var(--strip-bg)", borderColor: "var(--strip-rule)", ...(outcome === "correct" ? { animation: "none" } : {}) }}
       data-reaction={outcome}
       aria-live="polite"
     >
+      {outcome === "correct" ? <AnswerCheck /> : null}
       <div className="flex items-center gap-4">
-        <Berry {...berry} sizePx={STRIP_BERRY_PX} className="shrink-0" />
+        <Berry {...berry} {...(outcome === "correct" ? STILL : {})} sizePx={STRIP_BERRY_PX} className="shrink-0" />
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="text-scale-lg font-semibold leading-tight" style={{ color: "var(--bb-foreground)" }}>
             {headline}

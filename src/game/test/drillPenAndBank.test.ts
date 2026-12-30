@@ -90,9 +90,11 @@ describe("Draw it: the self-mark is scored like a pick", () => {
     const item = unit.items[0]!;
     const sketch = [[{ x: 10, y: 10, p: 0.6 }, { x: 60, y: 40, p: 0.6 }]];
     const got = renderToStaticMarkup(createElement(Result, { item, answered: { verdict: "right", picked: null, gaveUp: false, self: true }, options: [], saved: false, canSave: false, sketch, onSave: () => {} }));
+    expect(got).toContain("data-answer-check");
     expect(got).toContain("Got it.");
     expect(got).toContain("Your sketch");
     const notYet = renderToStaticMarkup(createElement(Result, { item, answered: { verdict: "wrong", picked: null, gaveUp: false, self: true }, options: [], saved: false, canSave: true, sketch, onSave: () => {} }));
+    expect(notYet).not.toContain("data-answer-check");
     expect(notYet).toContain("Not yet.");
     expect(notYet).not.toContain("Look again at which bonds");
   });

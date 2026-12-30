@@ -327,6 +327,8 @@ export function McqBeatView({
   // critic). Measured against the column's own bottom edge rather than the
   // tray's, because the tray is still sliding in when this runs. A ref is a
   // handle on the rendered DOM node; the effect runs after React has painted.
+  // On a right answer it jumps there: the check mark is the one thing that moves.
+  const right = reveal?.matchedAnswer === true;
   const scrollRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!answered) return;
@@ -339,8 +341,8 @@ export function McqBeatView({
     const overlap = Math.max(...graded.map((box) => box.bottom)) - (view.bottom - 12);
     const roomAbove = Math.min(...graded.map((box) => box.top)) - (view.top + 8);
     const top = Math.min(overlap, roomAbove);
-    if (top > 0) scroller.scrollBy({ top, behavior: reducedMotion ? "auto" : "smooth" });
-  }, [answered, reducedMotion]);
+    if (top > 0) scroller.scrollBy({ top, behavior: reducedMotion || right ? "auto" : "smooth" });
+  }, [answered, right, reducedMotion]);
 
   const chips = isNumberChips(beat);
   const drawn = chips

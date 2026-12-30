@@ -30,18 +30,15 @@ const STAGES: readonly GuideStage[] = [
         node: "u5-roh-rx",
         ideas: [
           {
-            text: "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon, inverted at a stereocentre.",
+            text: "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon, inverted at a stereocenter.",
+            draw: "activated",
             mark: "the no-cation route",
             source: "u5-rx-meet",
             quote: "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon.",
           },
           {
-            text: "PBr₃ is SN2 at carbon, so a stereocentre that goes in comes out inverted.",
-            source: "u5-rx-invert",
-            quote: "As it bonds, the other three groups fold over to the far side, which is how (R) comes out as (S).",
-          },
-          {
             text: "HX makes a cation. When one shift would make it more substituted, and so more stable, it moves before the halide arrives.",
+            draw: "shift",
             source: "u5-rx-shift",
             quote: "A tertiary cation is more stable than a secondary one, and here a tertiary C-H sits right next door.",
           },
@@ -58,17 +55,19 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "The Appel reaction is another OH to Br swap at the same carbon, with no cation. Bromide walks in from behind as the activated oxygen leaves.",
+            draw: "activated",
             mark: "with no cation",
             source: "u5-ap-meet",
             quote: "Bromide pushes it out from behind, so Br lands on the carbon that held the OH and no cation ever forms.",
           },
           {
-            text: "Bromide attacks from behind, so at a stereocentre the Appel inverts, as PBr₃ does.",
+            text: "Bromide attacks from behind, so at a stereocenter the Appel inverts, as PBr₃ does.",
             source: "u5-ap-invert",
             quote: "Bromide comes in behind the C-O bond while the oxygen leaves as Ph₃P=O, and the other three groups flip through.",
           },
           {
             text: "Phosphorus ends up as Ph₃P=O. The P=O bond is strong, so forming it pays for the reaction.",
+            draw: "oxide",
             mark: "Ph₃P=O",
             source: "u5-ap-byproducts",
             quote: "That P=O bond is strong, so forming it pays for the reaction.",
@@ -93,6 +92,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Mesylate and tosylate do the same job. Each turns OH into a leaving group, and since only the O-H reacts, carbon is never touched.",
+            draw: "mesylate",
             source: "u5-ts-mesyl",
             quote: "MsCl reacts at the O-H the same way TsCl did, so the ring carbon keeps its oxygen.",
           },
@@ -115,6 +115,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "In acid a cation forms, so rearrange first, then eliminate toward the most substituted alkene.",
+            draw: "shift",
             source: "u5-dh-shift",
             quote: "One methyl moves over to make the cation tertiary, and only then does an H leave, from the side that puts four carbons on the C=C.",
           },
@@ -131,7 +132,7 @@ const STAGES: readonly GuideStage[] = [
         node: "u5-pinacol",
         ideas: [
           {
-            text: "In a pinacol rearrangement the diol loses water and a group shifts, which leaves an O-stabilised cation that ends as a C=O.",
+            text: "In a pinacol rearrangement the diol loses water and a group shifts, which leaves an O-stabilized cation that ends as a C=O.",
             mark: "ends as a C=O",
             source: "u5-pn-meet",
             quote: "The charge now sits on the carbon that still has its OH, where the oxygen's lone pair steadies it, and that carbon ends as the C=O of pinacolone.",
@@ -159,7 +160,7 @@ const STAGES: readonly GuideStage[] = [
         quote: "A hydride shift needs a cation, and the Appel never makes one, so Br takes the activated oxygen's place on C2.",
       },
       {
-        mistake: "Inverting the stereocentre when the tosylate is made.",
+        mistake: "Inverting the stereocenter when the tosylate is made.",
         fix: "Tosylation is an O-H reaction, so carbon stays untouched until a nucleophile arrives.",
         source: "u5-ts-bond",
         quote: "So the O-H bond breaks, and the carbon is left alone until a nucleophile arrives later.",
@@ -186,21 +187,22 @@ const STAGES: readonly GuideStage[] = [
             text: "PCC runs without water, so it takes a primary alcohol one level up, to the aldehyde, and no further.",
             mark: "to the aldehyde",
             source: "u5-ox-meet",
-            quote: "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again.",
+            quote: "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidize again.",
           },
           {
-            text: "A secondary alcohol stops at the ketone, since its carbon then has no C-H left to oxidise.",
+            text: "A secondary alcohol stops at the ketone, since its carbon then has no C-H left to oxidize.",
+            draw: "ketone",
             source: "u5-ox-sec",
             quote: "No C-H is left on that carbon, so it can go no further.",
           },
           {
-            text: "Every oxidant here works by removing an H from the carbinol carbon. With no C-H there, a tertiary alcohol has nothing to oxidise.",
-            mark: "nothing to oxidise",
+            text: "Every oxidant here works by removing an H from the carbinol carbon. With no C-H there, a tertiary alcohol has nothing to oxidize.",
+            mark: "nothing to oxidize",
             source: "u5-ox-tert",
             quote: "Every oxidant in this lesson works by taking an H off the C-OH carbon.",
           },
         ],
-        example: { source: "u5-ox-jones", quote: "In water it adds H₂O to make a hydrate with a fresh C-OH, and Jones oxidises that too, which takes it two steps up the ladder to the carboxylic acid." },
+        example: { source: "u5-ox-jones", quote: "In water it adds H₂O to make a hydrate with a fresh C-OH, and Jones oxidizes that too, which takes it two steps up the ladder to the carboxylic acid." },
       },
       {
         node: "u5-swern",
@@ -209,7 +211,7 @@ const STAGES: readonly GuideStage[] = [
             text: "The Swern runs dry. With no water there is no hydrate, so it stops a primary alcohol at the aldehyde.",
             mark: "stops a primary alcohol at the aldehyde",
             source: "u5-sw-meet",
-            quote: "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidise.",
+            quote: "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidize.",
           },
           {
             text: "A tertiary C-OH carbon has no H to remove, so tertiary alcohols resist every oxidant on this list.",
@@ -217,13 +219,19 @@ const STAGES: readonly GuideStage[] = [
             quote: "Without that H the Swern has nothing to remove, so the alcohol comes back as it went in.",
           },
           {
-            text: "Water decides it. The dry Swern stops at the aldehyde, while aqueous Jones carries on through the hydrate to the acid.",
-            mark: "Water decides it",
+            text: "Aqueous Jones is the opposite case. The aldehyde takes up water, and that hydrate is oxidized to the acid.",
+            draw: "hydrate",
+            mark: "that hydrate",
             source: "u5-sw-pair",
-            quote: "Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidised again to pentanoic acid, while the dry Swern leaves pentanal alone.",
+            quote: "Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidized again to pentanoic acid, while the dry Swern leaves pentanal alone.",
+          },
+          {
+            text: "Dess-Martin periodinane (DMP) and TEMPO with NaOCl are mild too. Each takes a primary alcohol to the aldehyde and stops.",
+            source: "u5-sw-tempo",
+            quote: "TEMPO is a mild oxidant like PCC or the Swern, so it takes a primary alcohol to the aldehyde and stops.",
           },
         ],
-        example: { source: "u5-sw-meet", quote: "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidise." },
+        example: { source: "u5-sw-meet", quote: "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidize." },
       },
       {
         node: "u5-williamson",
@@ -236,6 +244,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Three methyls block the back of a tertiary carbon. Add an alkoxide and you get elimination, not an ether.",
+            draw: "elimination",
             mark: "elimination",
             source: "u5-wl-e2",
             quote: "Three methyls wall off the back of the C-Br carbon, so methoxide cannot get in to substitute.",
@@ -260,14 +269,16 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Sulfide goes to sulfoxide and then sulfone, one O at a time, so one equivalent of H₂O₂ stops at the sulfoxide.",
+            draw: "sulfone",
             mark: "one O at a time",
             source: "u5-th-ox1",
             quote: "Sulfide goes to sulfoxide and then sulfone, one O at a time, so one equivalent of H₂O₂ stops at the sulfoxide.",
           },
           {
             text: "A mild oxidant takes the H off each S and the two sulfurs bond to each other, which is how thiols become disulfides.",
+            draw: "disulfide",
             source: "u5-th-disulfide",
-            quote: "Thiols oxidise to disulfides because a mild oxidant takes the H off each S, leaving the two sulfurs to bond.",
+            quote: "Thiols oxidize to disulfides because a mild oxidant takes the H off each S, leaving the two sulfurs to bond.",
           },
         ],
         example: { source: "u5-th-nash", quote: "HS⁻ is a strong nucleophile on a primary carbon, which makes for a clean SN2. Br leaves as SH takes its place." },
@@ -288,8 +299,16 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Fluoride attacks only silicon, and H₂ on Pd cuts only the benzylic C-O. That is what lets orthogonal groups come off one at a time.",
+            draw: "benzyl",
             source: "u5-pg-orthogonal",
             quote: "Fluoride attacks only silicon, and the benzyl ether has none, so it sits through TBAF untouched.",
+          },
+          {
+            text: "Dihydropyran and a trace of acid turn R-OH into a THP ether. It is an acetal, so aqueous acid takes it off.",
+            draw: "thp",
+            mark: "a THP ether",
+            source: "u5-pg-thp",
+            quote: "A THP ether is an acetal. The alcohol bonds to the carbon beside the ring O, the one carbon where that oxygen can stabilize the cation with its lone pair.",
           },
         ],
         example: { source: "u5-pg-tbaf", quote: "Fluoride attacks silicon, breaking the Si-O bond. The alcohol comes back unchanged." },
@@ -298,9 +317,9 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Stopping a primary alcohol at the aldehyde with Jones reagent.",
-        fix: "In water the aldehyde forms its hydrate, which Jones oxidises again to the acid.",
+        fix: "Jones has water in it. The aldehyde picks some up and is oxidized again, so expect the acid.",
         source: "u5-ox-jones",
-        quote: "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidises again.",
+        quote: "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidizes again.",
       },
       {
         mistake: "Classifying cyclohexylmethanol as secondary because of the ring.",
@@ -316,7 +335,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Forming a Grignard next to an unprotected OH.",
-        fix: "Protect the OH first. Otherwise the Grignard takes that proton and destroys itself.",
+        fix: "It would take that proton and destroy itself. Cover the OH as a silyl ether first.",
         source: "u5-pg-why",
         quote: "Formed next to an O-H, it takes that proton, destroying itself.",
       },
@@ -345,8 +364,9 @@ const STAGES: readonly GuideStage[] = [
             quote: "The carbon with two methyls holds the partial + charge on the mercurinium ion best, so ethanol bonds there.",
           },
           {
-            text: "Mercury bridges both alkene carbons and no free cation ever forms. That means no rearrangement, and it is the reason to choose mercury.",
-            mark: "no rearrangement",
+            text: "Mercury holds both alkene carbons at once. That bridge is the reason to choose it.",
+            draw: "bridge",
+            mark: "That bridge",
             source: "u5-am-noshift",
             quote: "Mercury bridges both alkene carbons, so there is never a free cation for a methyl to shift toward.",
           },
@@ -370,6 +390,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Once acid protonates the oxygen, a tertiary carbon on the ether can let go as a cation, and that SN1 route beats SN2, so look for it first.",
+            draw: "cation",
             mark: "that SN1 route beats SN2",
             source: "u5-cl-sn1",
             quote: "Once acid protonates the oxygen, the bond to the tertiary carbon can break on its own and leave a tertiary cation.",
@@ -393,6 +414,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Halohydrin plus base is the second way into an epoxide, since the alkoxide pushes out the halide next door by an intramolecular SN2.",
+            draw: "halohydrin",
             mark: "an intramolecular SN2",
             source: "u5-ep-halohydrin",
             quote: "The base makes an alkoxide, which pushes out the halide next door by an intramolecular SN2.",
@@ -433,7 +455,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Letting a methyl shift during alkoxymercuration.",
-        fix: "Mercury bridges both alkene carbons, so no free cation forms and the skeleton stays as drawn.",
+        fix: "There is no cation to shift toward, so keep the skeleton as drawn.",
         source: "u5-am-noshift",
         quote: "Mercury bridges both alkene carbons, so there is never a free cation for a methyl to shift toward.",
       },
@@ -445,7 +467,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Turning a cis alkene into a trans epoxide.",
-        fix: "Both C-O bonds form at once, so cis stays cis.",
+        fix: "The old C=C never gets a chance to rotate, so draw the epoxide cis.",
         source: "u5-ep-cis",
         quote: "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate.",
       },
@@ -469,12 +491,13 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "A Grignard opens an epoxide by SN2, so it goes to the less hindered carbon, which gives a two-carbon extension with an OH.",
+            draw: "grignard",
             mark: "a two-carbon extension with an OH",
             source: "u5-eb-grignard",
             quote: "Seen from the Grignard's side, it gains a two-carbon piece with an OH on the far carbon.",
           },
           {
-            text: "Only the carbon that gets attacked can invert, so find it first and check whether it is the stereocentre at all.",
+            text: "Only the carbon that gets attacked can invert, so find it first and check whether it is the stereocenter at all.",
             mark: "the carbon that gets attacked",
             source: "u5-eb-stereo",
             quote: "Only the carbon that gets attacked can invert, and methoxide goes for the CH₂, which is not a stereocentre.",
@@ -487,6 +510,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Once acid protonates the O, the more substituted carbon carries the most + charge, and that is where the nucleophile goes in an acidic opening.",
+            draw: "oxonium",
             mark: "the more substituted carbon",
             source: "u5-ea-meet",
             quote: "Once acid protonates the ring oxygen, the C-O bond to the tertiary carbon stretches and that carbon carries most of the + charge.",
@@ -509,18 +533,20 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Both oxygens arrive together through a cyclic osmate ester, so OsO₄ puts both OH on one face. That is syn dihydroxylation.",
+            draw: "osmate",
             mark: "both OH on one face",
             source: "u5-sd-meet",
             quote: "OsO₄ grabs both alkene carbons at once from one side, forming a cyclic osmate ester, so both oxygens land on the face the osmium came from.",
           },
           {
-            text: "Cold dilute KMnO₄ also delivers both O from one face through a cyclic ester, so it does the same reaction as OsO₄, syn dihydroxylation.",
-            mark: "syn dihydroxylation",
+            text: "Cold dilute KMnO₄ also gives the syn diol, through a cyclic ester of its own.",
+            mark: "syn diol",
             source: "u5-sd-kmno4",
             quote: "Permanganate forms a cyclic manganate ester the way OsO₄ forms an osmate ester, and that ring hands both oxygens to one face.",
           },
           {
             text: "A trans alkene plus syn addition gives a chiral diol. The two faces react equally, so it comes out as the racemic pair.",
+            draw: "trans",
             source: "u5-sd-e",
             quote: "Starting from the trans alkene, syn addition leaves the diol with no mirror plane, so it is chiral.",
           },
@@ -538,6 +564,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Periodate cleavage needs OH groups on adjacent carbons, because the two have to bridge to iodine as a cyclic ester.",
+            draw: "ester",
             source: "u5-dc-which",
             quote: "Periodate has to grab both OH groups at once as a cyclic ester, which only works when they sit on neighbouring carbons.",
           },
@@ -555,6 +582,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Epoxidation then acid opening adds the two oxygens from opposite faces, since water opens the epoxide from the side away from its O. This is anti dihydroxylation.",
+            draw: "epoxide",
             mark: "anti dihydroxylation",
             source: "u5-ad-meet",
             quote: "Water then opens the protonated epoxide from the other face, so the two OH groups finish on opposite sides of the ring.",
@@ -604,13 +632,13 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Putting the nucleophile on the same carbon under acid and under base.",
-        fix: "Acid sends it to the more substituted carbon, base to the less substituted one. Charge rules under acid, crowding under base.",
+        fix: "Check for acid first. With acid it goes to the crowded carbon, and with base to the open one.",
         source: "u5-ea-conditions",
         quote: "Under acid the tertiary carbon wins because it holds the most charge. Under base methoxide goes to the open CH₂ because crowding decides there.",
       },
       {
         mistake: "Drawing a cis product from an epoxide opening on a ring.",
-        fix: "Opening is backside attack, so the groups end up trans.",
+        fix: "Put the nucleophile on the face opposite the epoxide O. The product is trans.",
         source: "u5-eb-trans",
         quote: "Methoxide comes in on the face opposite the epoxide oxygen.",
       },

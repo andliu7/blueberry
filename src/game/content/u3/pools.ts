@@ -241,7 +241,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Work out the hybridisation of the ring carbon that took the Br.",
+          "prompt": "Work out the hybridization of the ring carbon that took the Br.",
           "correctOptionId": "sp3",
           "options": [
             {
@@ -263,7 +263,7 @@ export const U3_POOLS: UnitPools = {
         }
       },
       "explanation": "The attacked carbon goes sp³. One sp³ carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic.",
-      "provenance": "scripts/u3_pools.py: RDKit hybridisation of the attacked carbon in the sanitised sigma complex. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
+      "provenance": "scripts/u3_pools.py: RDKit hybridization of the attacked carbon in the sanitised sigma complex. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -330,7 +330,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "add",
               "text": "Add Br- to a + carbon",
-              "why": "That is what an alkene's cation does. Here it would leave two sp³ ring carbons in a nonaromatic diene, throwing away the ring's stabilisation."
+              "why": "That is what an alkene's cation does. Here it would leave two sp³ ring carbons in a nonaromatic diene, throwing away the ring's stabilization."
             },
             {
               "id": "lose-br",
@@ -340,7 +340,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilisation back.",
+      "explanation": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilization back.",
       "provenance": "scripts/u3_pools.py: RDKit aromatic flags: bromobenzene aromatic, 5,6-dibromocyclohexa-1,3-diene not. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -605,7 +605,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "The para product",
-              "why": "Para attack, like ortho, puts a + on the carbon bonded to N+. That form is badly destabilised."
+              "why": "Para attack, like ortho, puts a + on the carbon bonded to N+. That form is badly destabilized."
             },
             {
               "id": "ortho",
@@ -1962,7 +1962,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex.",
+      "explanation": "OH is an o/p director and a strong activator because oxygen's lone pair stabilizes the sigma complex.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is O, class donor. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3170,7 +3170,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "steric",
               "text": "Crowding blocks meta",
-              "why": "Meta is further from Cl than ortho is. Crowding would favour meta if anything."
+              "why": "Meta is further from Cl than ortho is. Crowding would favor meta if anything."
             }
           ]
         }
@@ -5821,7 +5821,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "on",
               "text": "KMnO₄, then nitrate",
-              "why": "Oxidising first makes COOH, a meta director. Nitration would then go meta."
+              "why": "Oxidizing first makes COOH, a meta director. Nitration would then go meta."
             }
           ]
         }
@@ -5865,7 +5865,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "This time you want meta, so oxidise first. KMnO₄ turns CH₃ into COOH, a meta director, and nitration then goes meta to it.",
+      "explanation": "This time you want meta, so oxidize first. KMnO₄ turns CH₃ into COOH, a meta director, and nitration then goes meta to it.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5972,7 +5972,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ob",
               "text": "KMnO₄, then brominate",
-              "why": "The target does carry COOH, but COOH sends Br meta. Oxidise last, after CH₃ has done the steering."
+              "why": "The target does carry COOH, but COOH sends Br meta. Oxidize last, after CH₃ has done the steering."
             },
             {
               "id": "either",
@@ -5982,7 +5982,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Direct while the group still points the right way. CH₃ sends Br para, so brominate first, then oxidise CH₃ to COOH. Oxidising first would send the Br meta.",
+      "explanation": "Direct while the group still points the right way. CH₃ sends Br para, so brominate first, then oxidize CH₃ to COOH. Oxidizing first would send the Br meta.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -9899,7 +9899,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Nitrate while the CH₃ still sends groups ortho and para, take the para product, then oxidise the CH₃ to COOH with KMnO₄. Oxidising first gives benzoic acid, which sends the NO₂ meta.",
+      "explanation": "Nitrate while the CH₃ still sends groups ortho and para, take the para product, then oxidize the CH₃ to COOH with KMnO₄. Oxidizing first gives benzoic acid, which sends the NO₂ meta.",
       "provenance": "scripts/u3_pools.py: every step run through Rules 1 and 2 and the benzylic oxidation edit; para taken from the o/p pair. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: a ring with a free NH2 is not put through EAS or KMnO4 in these routes, and NO2 is reduced only with Sn, HCl, then NaOH, so Zn(Hg), HCl is not used on a ring with NO2 (OpenStax 16.3 and 24.8); each only marks a step as not used. Accepted routes found by the model: 1.",
       "placeholder": true
     },
@@ -12211,19 +12211,19 @@ export const U3_POOLS: UnitPools = {
             "s10": {
               "br": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "cl": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "no2": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "so3": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "ac": {
                 "to": [],
@@ -13580,19 +13580,19 @@ export const U3_POOLS: UnitPools = {
             "s9": {
               "br": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "cl": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "no2": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "so3": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "ac": {
                 "to": [],
@@ -15949,7 +15949,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "bn",
               "text": "(bromomethyl)benzene",
-              "why": "The benzylic C-H breaks, because the ring stabilises the radical it leaves. Br goes on the CH₃ carbon."
+              "why": "The benzylic C-H breaks, because the ring stabilizes the radical it leaves. Br goes on the CH₃ carbon."
             },
             {
               "id": "ring",
@@ -15959,7 +15959,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilises. Toluene has only one such carbon, so Br goes on the CH₃.",
+      "explanation": "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilizes. Toluene has only one such carbon, so Br goes on the CH₃.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -15988,7 +15988,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "alpha",
               "text": "(1-bromoethyl)benzene",
-              "why": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical."
+              "why": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilizes its radical."
             },
             {
               "id": "beta",
@@ -15998,7 +15998,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Only the CH₂ next to the ring is benzylic, so its radical is the one the ring stabilises. Br goes there, giving (1-bromoethyl)benzene.",
+      "explanation": "Only the CH₂ next to the ring is benzylic, so its radical is the one the ring stabilizes. Br goes there, giving (1-bromoethyl)benzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16180,7 +16180,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Benzoic acid",
-              "why": "KMnO₄ oxidises the benzylic carbon all the way to COOH."
+              "why": "KMnO₄ oxidizes the benzylic carbon all the way to COOH."
             },
             {
               "id": "ald",
@@ -16263,7 +16263,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "1,4-dimethylbenzene",
-              "why": "Each methyl has three benzylic H. KMnO₄ oxidises both."
+              "why": "Each methyl has three benzylic H. KMnO₄ oxidizes both."
             },
             {
               "id": "di",
@@ -16335,7 +16335,7 @@ export const U3_POOLS: UnitPools = {
           "options": [
             {
               "id": "ring",
-              "text": "KMnO₄ oxidises the ring",
+              "text": "KMnO₄ oxidizes the ring",
               "why": "KMnO₄ attacks only benzylic C-H bonds. The aromatic ring resists it."
             },
             {
@@ -16390,7 +16390,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Oxidising CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
+      "explanation": "Oxidizing CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
       "provenance": "scripts/u3_pools.py: Rule 1 on both structures. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -16627,7 +16627,7 @@ export const U3_POOLS: UnitPools = {
         }
       },
       "explanation": "The product has two sp³ carbons, para to each other, between the two C=C. They are the two carbons that each picked up an H, which is why there are two and not more.",
-      "provenance": "scripts/u3_pools.py: RDKit hybridisation count: 2. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
+      "provenance": "scripts/u3_pools.py: RDKit hybridization count: 2. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
   ],
@@ -17318,7 +17318,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "kmno4",
               "text": "KMnO₄, heat, then H₃O⁺",
-              "why": "KMnO₄ oxidises. It needs a benzylic H, and neither group here has one, so nothing changes."
+              "why": "KMnO₄ oxidizes. It needs a benzylic H, and neither group here has one, so nothing changes."
             },
             {
               "id": "no2",
@@ -17888,7 +17888,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "steer",
               "text": "COOH, not CH₃, has to steer the Cl",
-              "why": "The target has Cl meta to the acid. COOH is a meta director, so oxidise first and let the COOH steer."
+              "why": "The target has Cl meta to the acid. COOH is a meta director, so oxidize first and let the COOH steer."
             },
             {
               "id": "fail",
@@ -17898,12 +17898,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ring",
               "text": "KMnO₄ only works on a ring with one group",
-              "why": "KMnO₄ needs a benzylic H, not a bare ring. Chlorinating first would still oxidise, just to the para acid."
+              "why": "KMnO₄ needs a benzylic H, not a bare ring. Chlorinating first would still oxidize, just to the para acid."
             }
           ]
         }
       },
-      "explanation": "Use the flip on purpose. KMnO₄ turns CH₃ into COOH, a meta director, so oxidise first and the Cl then goes meta.",
+      "explanation": "Use the flip on purpose. KMnO₄ turns CH₃ into COOH, a meta director, so oxidize first and the Cl then goes meta.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -18059,7 +18059,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ox",
               "text": "KMnO₄, then (CH₃)₃CCl, AlCl₃",
-              "why": "Oxidising first puts COOH on the ring, a withdrawer, and Friedel-Crafts fails on it."
+              "why": "Oxidizing first puts COOH on the ring, a withdrawer, and Friedel-Crafts fails on it."
             }
           ]
         }
@@ -18257,7 +18257,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Oxidise, nitrate, reduce. The COOH from step 1 steers the NO₂ meta, and step 3 turns the NO₂ into NH₂, which gives 3-aminobenzoic acid.",
+      "explanation": "Oxidize, nitrate, reduce. The COOH from step 1 steers the NO₂ meta, and step 3 turns the NO₂ into NH₂, which gives 3-aminobenzoic acid.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -18488,7 +18488,7 @@ export const U3_UNWIRED: UnitPools = {
             "id": "kmno4",
             "left": "KMnO₄, heat",
             "right": "CH₃ becomes COOH",
-            "why": "KMnO₄ oxidises the benzylic carbon all the way to the acid."
+            "why": "KMnO₄ oxidizes the benzylic carbon all the way to the acid."
           },
           {
             "id": "birch",

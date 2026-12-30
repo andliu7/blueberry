@@ -56,7 +56,7 @@ HAND = {
     "N#[N+][N-]C(=O)c1ccccc1": "benzoyl azide",  # OPSIN writes its other resonance form
     "[BH3-]C#N": "the BH₃CN⁻ of NaBH₃CN",
     "[AlH4-]": "the AlH₄⁻ of LiAlH₄", "[BH4-]": "the BH₄⁻ of NaBH₄", "[Br][Fe]([Br])[Br]": "iron(III) bromide (FeBr₃)",
-    "[Cl][Al]([Cl])[Cl]": "aluminium chloride (AlCl₃)", "[Cl][Fe]([Cl])[Cl]": "iron(III) chloride (FeCl₃)",
+    "[Cl][Al]([Cl])[Cl]": "aluminum chloride (AlCl₃)", "[Cl][Fe]([Cl])[Cl]": "iron(III) chloride (FeCl₃)",
     "[CH3][Mg][Br]": "the Grignard reagent CH₃MgBr", "*C(=O)OCC": "ethyl benzoate", "*C(C)=O": "acetophenone", "*C=O": "benzaldehyde",
 }
 

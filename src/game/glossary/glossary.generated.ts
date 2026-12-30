@@ -338,17 +338,23 @@ export const GLOSSARY_DATA: GlossaryData = {
    "use": "A CH3 group.",
    "smiles": "*C",
    "figure": {
-    "w": 41.6,
+    "w": 58.0,
     "h": 26.8,
     "bonds": [
      {
       "x1": 18.6,
       "y1": 13.4,
-      "x2": 33.6,
+      "x2": 26.6,
       "y2": 13.4
      }
     ],
     "labels": [
+     {
+      "x": 28.6,
+      "y": 18.4,
+      "t": "CH_3",
+      "anchor": "start"
+     },
      {
       "x": 9.6,
       "y": 18.4,
@@ -2220,7 +2226,7 @@ export const GLOSSARY_DATA: GlossaryData = {
    "aliases": [
     "LAH"
    ],
-   "full": "lithium aluminium hydride",
+   "full": "lithium aluminum hydride",
    "kind": "reagent",
    "use": "A strong hydride: also esters, acids and amides. Dry ether first, then the H3O+ workup.",
    "smiles": "[AlH4-].[Li+]",
@@ -2407,13 +2413,13 @@ export const GLOSSARY_DATA: GlossaryData = {
      {
       "x1": 104.1,
       "y1": 84.5,
-      "x2": 91.1,
-      "y2": 92.0,
+      "x2": 98.9,
+      "y2": 87.5,
       "order": 2
      },
      {
-      "x1": 91.1,
-      "y1": 92.0,
+      "x1": 83.3,
+      "y1": 96.4,
       "x2": 78.1,
       "y2": 99.4,
       "order": 2
@@ -2472,6 +2478,11 @@ export const GLOSSARY_DATA: GlossaryData = {
       "x": 111.9,
       "y": 85.0,
       "t": "N"
+     },
+     {
+      "x": 91.1,
+      "y": 97.0,
+      "t": "C"
      },
      {
       "x": 70.3,
@@ -2574,7 +2585,7 @@ export const GLOSSARY_DATA: GlossaryData = {
    ],
    "full": "Tollens' reagent, Ag(NH3)2+",
    "kind": "reagent",
-   "use": "Oxidises an aldehyde to the acid and leaves a silver mirror: the aldehyde test.",
+   "use": "Oxidizes an aldehyde to the acid and leaves a silver mirror: the aldehyde test.",
    "smiles": "N.N.[Ag+]",
    "figure": {
     "w": 130.4,
@@ -7789,20 +7800,26 @@ export const GLOSSARY_DATA: GlossaryData = {
     "aldehyde"
    ],
    "figure": {
-    "w": 41.6,
+    "w": 58.0,
     "h": 26.8,
     "bonds": [
      {
-      "x1": 8.0,
+      "x1": 31.3,
       "y1": 13.4,
-      "x2": 23.0,
+      "x2": 39.3,
       "y2": 13.4,
       "order": 2
      }
     ],
     "labels": [
      {
-      "x": 32.0,
+      "x": 29.4,
+      "y": 18.4,
+      "t": "H_2C",
+      "anchor": "end"
+     },
+     {
+      "x": 48.3,
       "y": 18.4,
       "t": "O"
      }
@@ -7990,19 +8007,25 @@ export const GLOSSARY_DATA: GlossaryData = {
     "ol"
    ],
    "figure": {
-    "w": 46.2,
+    "w": 62.6,
     "h": 26.8,
     "bonds": [
      {
-      "x1": 8.0,
+      "x1": 31.3,
       "y1": 13.4,
-      "x2": 23.0,
+      "x2": 39.3,
       "y2": 13.4
      }
     ],
     "labels": [
      {
-      "x": 32.0,
+      "x": 29.4,
+      "y": 18.4,
+      "t": "H_3C",
+      "anchor": "end"
+     },
+     {
+      "x": 48.3,
       "y": 18.4,
       "t": "OH"
      }
@@ -8267,19 +8290,25 @@ export const GLOSSARY_DATA: GlossaryData = {
     "amine"
    ],
    "figure": {
-    "w": 49.2,
+    "w": 65.5,
     "h": 26.8,
     "bonds": [
      {
-      "x1": 8.0,
+      "x1": 31.3,
       "y1": 13.4,
-      "x2": 23.0,
+      "x2": 39.3,
       "y2": 13.4
      }
     ],
     "labels": [
      {
-      "x": 32.0,
+      "x": 29.4,
+      "y": 18.4,
+      "t": "H_3C",
+      "anchor": "end"
+     },
+     {
+      "x": 48.3,
       "y": 18.4,
       "t": "NH_2"
      }
@@ -10168,19 +10197,25 @@ export const GLOSSARY_DATA: GlossaryData = {
   "ammonium": {
    "smiles": "C[NH3+]",
    "figure": {
-    "w": 52.1,
+    "w": 68.5,
     "h": 26.8,
     "bonds": [
      {
-      "x1": 8.0,
+      "x1": 31.3,
       "y1": 13.4,
-      "x2": 23.0,
+      "x2": 39.3,
       "y2": 13.4
      }
     ],
     "labels": [
      {
-      "x": 32.0,
+      "x": 29.4,
+      "y": 18.4,
+      "t": "H_3C",
+      "anchor": "end"
+     },
+     {
+      "x": 48.3,
       "y": 18.4,
       "t": "NH_3^+"
      }
@@ -10419,7 +10454,7 @@ export const GLOSSARY_DATA: GlossaryData = {
    "smiles": "CC(C)NC(C)C",
    "figure": {
     "w": 99.1,
-    "h": 57.4,
+    "h": 70.0,
     "bonds": [
      {
       "x1": 8.0,

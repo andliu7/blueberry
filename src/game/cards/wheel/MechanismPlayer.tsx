@@ -72,7 +72,7 @@ const KIND_WORDS: Readonly<Record<string, string>> = {
   hydride_shift: "Hydride shift",
   alkyl_shift: "Group shift",
   pi_bond_attack: "Pi bond attacks",
-  tautomerisation: "Tautomer shift",
+  tautomerization: "Tautomer shift",
 };
 
 export function kindWords(kind: string): string {
@@ -252,6 +252,8 @@ export interface MechanismTimelineProps {
    * viewport, less the video bar's room, and the molecule grows to fill it (fillCamera).
    */
   readonly fill?: boolean;
+  /** With `fill`: extra room to leave at the foot of the screen, for keys the host holds there. */
+  readonly footPx?: number;
   /**
    * How many steps the whole mechanism has, when the player holds only some of them (the sandbox plays steps 1 to k
    * once step k is drawn). "Step 2 of 2" read as finished on a three-step mechanism (24 Dec critic). Default: the
@@ -322,7 +324,7 @@ export function fillHeightFor(viewportH: number, canvasTop: number, barRoom: num
 /** Room kept under the drawing for the video bar, so the bar never sits on the molecule. */
 const VIDEO_BAR_ROOM_PX = 150;
 
-export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, ofSteps, place, asPlaced = false, maxCanvasPx, onPlay }: MechanismTimelineProps) {
+export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, footPx = 0, ofSteps, place, asPlaced = false, maxCanvasPx, onPlay }: MechanismTimelineProps) {
   const steps = mech.steps;
   const total = Math.max(ofSteps ?? 0, steps.length);
   const startForms = mech.startForms !== undefined && mech.startForms.length > 1 ? mech.startForms : null;
@@ -392,12 +394,12 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
       if (el === null) return;
       // The top within the scrolled dialog, so the measure does not change as the dialog scrolls.
       const top = el.getBoundingClientRect().top + (el.closest(".rxw-mp")?.scrollTop ?? 0);
-      setFillH(fillHeightFor(window.innerHeight, top, barRoom));
+      setFillH(fillHeightFor(window.innerHeight - footPx, top, barRoom));
     };
     read();
     window.addEventListener("resize", read);
     return () => window.removeEventListener("resize", read);
-  }, [fill, barRoom, canvasRef]);
+  }, [fill, footPx, barRoom, canvasRef]);
   const cam = useMemo(() => playerCamera(scenes, size.w, fill ? fillH : undefined, maxCanvasPx), [scenes, size.w, fill, fillH, maxCanvasPx]);
   const boxes = cam.boxes;
 
@@ -464,6 +466,9 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
       : lerpBox(boxes[frame.index - 1]!, boxes[frame.index]!, cameraK);
   // The start forms card shows in the lead and through step 1, and comes back whenever step 1 is replayed.
   const showStart = startForms !== null && frame.index === 0 && (lead || frame.progress < 1);
+  // In the video look the drawing fills the screen, so a card under it is out of sight. While the lead runs, the
+  // forms take the drawing's own place instead, and step 1 follows on the same spot.
+  const formsOnStage = video && lead && startForms !== null;
   const atEnd = frame.progress >= 1;
   const showForms = atEnd && hasResonance(step);
   const atTotalEnd = state.t >= tl.total;
@@ -573,6 +578,12 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
             maxFontPx={cam.maxFontPx}
             label={lead ? `Before step 1: ${mech.startCaption ?? ""}` : `Step ${frame.index + 1}: ${step.caption}`}
           />
+          {formsOnStage ? (
+            // Picking a form is not a tap on the video, so it must not start the reaction.
+            <div className="rxw-mp-leadforms" onClick={(e) => e.stopPropagation()}>
+              <ResonancePanel forms={startForms} title="Two drawings, one molecule" drawnAbove={false} />
+            </div>
+          ) : null}
         </div>
         {video ? null : caption}
         {mech.note !== undefined ? <p className="rxw-mp-note">{mech.note}</p> : null}
@@ -593,7 +604,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
 
       {video ? null : <div className="rxw-mp-controls">{controls()}</div>}
 
-      {showStart ? <ResonancePanel key="start" forms={startForms} title="Before step 1: resonance forms" /> : null}
+      {showStart && !formsOnStage ? <ResonancePanel key="start" forms={startForms} title="Before step 1: resonance forms" /> : null}
       {showForms && step.resonance !== undefined ? <ResonancePanel key={step.id} forms={step.resonance} /> : null}
       {!showForms && !showStart && hasResonance(step) ? (
         <p className="rxw-mp-later">
@@ -661,7 +672,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
         </div>
         )}
         <div className="rxw-mp-keys">
-          <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Previous step" onClick={() => setState((s) => prevStep(tl, s))}>
+          <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Skip back in the player" onClick={() => setState((s) => prevStep(tl, s))}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
               <path d="M6 5 V19 M19 5 L9 12 L19 19 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
             </svg>
@@ -683,7 +694,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
             )}
             <span>{state.playing ? "Pause" : atTotalEnd ? "Replay" : "Play"}</span>
           </button>
-          <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Next step" onClick={() => setState((s) => nextStep(tl, s))}>
+          <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Skip forward in the player" onClick={() => setState((s) => nextStep(tl, s))}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
               <path d="M18 5 V19 M5 5 L15 12 L5 19 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
             </svg>
@@ -737,7 +748,16 @@ function SpeedPill({ speed, onSpeed, className }: { readonly speed: Speed; reado
 }
 
 /** Forms of each species, side by side with resonance arrows, each with its chip and its why. */
-export function ResonancePanel({ forms, title = "Resonance forms" }: { readonly forms: readonly ResonanceForm[]; readonly title?: string }) {
+export function ResonancePanel({
+  forms,
+  title = "Resonance forms",
+  drawnAbove = true,
+}: {
+  readonly forms: readonly ResonanceForm[];
+  readonly title?: string;
+  /** False when the panel stands in for the drawing, so nothing is above it to point at. */
+  readonly drawnAbove?: boolean;
+}) {
   const groups = useMemo(() => {
     const m = new Map<string, ResonanceForm[]>();
     for (const f of forms) {
@@ -751,7 +771,7 @@ export function ResonancePanel({ forms, title = "Resonance forms" }: { readonly 
     <section className="rxw-mp-res" aria-label="Resonance forms">
       <h3 className="rxw-mp-res__title">{title}</h3>
       {groups.map((g) => (
-        <ResonanceGroup key={g[0]!.species.id} forms={g} />
+        <ResonanceGroup key={g[0]!.species.id} forms={g} drawnAbove={drawnAbove} />
       ))}
     </section>
   );
@@ -789,7 +809,7 @@ function FormDrawing({
   );
 }
 
-function ResonanceGroup({ forms }: { readonly forms: readonly ResonanceForm[] }) {
+function ResonanceGroup({ forms, drawnAbove }: { readonly forms: readonly ResonanceForm[]; readonly drawnAbove: boolean }) {
   // The arrows on the first (drawn) form are the ones that lead to the selected form.
   const [selected, setSelected] = useState(1);
   const target = forms[Math.min(selected, forms.length - 1)]!;
@@ -828,6 +848,7 @@ function ResonanceGroup({ forms }: { readonly forms: readonly ResonanceForm[] })
             type="button"
             className="rxw-mp-res__card"
             data-contributes={f.contributes}
+            aria-label={`Resonance form ${i + 1}. ${CONTRIBUTES[f.contributes]}. ${f.why}${i === 0 && drawnAbove ? " Drawn above. Arrows lead to the form you pick." : ""}`}
             aria-pressed={i === 0 ? undefined : i === selected}
             disabled={i === 0}
             onClick={() => setSelected(i)}
@@ -844,7 +865,7 @@ function ResonanceGroup({ forms }: { readonly forms: readonly ResonanceForm[] })
               {CONTRIBUTES[f.contributes]}
             </span>
             <span className="rxw-mp-res__why">{f.why}</span>
-            {i === 0 ? <span className="rxw-mp-res__hint">Drawn above. Arrows lead to the form you pick.</span> : null}
+            {i === 0 && drawnAbove ? <span className="rxw-mp-res__hint">Drawn above. Arrows lead to the form you pick.</span> : null}
           </button>
         </div>
       ))}

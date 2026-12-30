@@ -425,11 +425,15 @@ export interface PartsMark {
   readonly hintsUsed: number;
   /** The student chose to skip the Starter, so it is not paid for. */
   readonly starterSkipped?: boolean;
+  /** The student asked to warm up first, so the Starter comes before Learn (parts/PartsLesson.tsx). */
+  readonly warm?: boolean;
   readonly firsts?: FirstAnswers;
+  /** The key of the Learn card on screen. A place to open on, never a claim about anything answered. */
+  readonly learnCard?: string;
 }
 
-export function saveParts(storage: SaveStorage | null, node: string, mark: { readonly part: SavedPart; readonly starterDone: boolean; readonly flawlessLost: boolean; readonly hintsUsed: number; readonly starterSkipped?: boolean; readonly firsts?: FirstAnswers }, now: Date = new Date()): void {
-  write(storage, node, { v: 1, kind: "parts", node, savedAt: now.toISOString(), part: mark.part, starterDone: mark.starterDone, flawlessLost: mark.flawlessLost, hintsUsed: mark.hintsUsed, ...(mark.starterSkipped === true ? { starterSkipped: true } : {}), ...(mark.firsts !== undefined && Object.keys(mark.firsts).length > 0 ? { firsts: mark.firsts } : {}) });
+export function saveParts(storage: SaveStorage | null, node: string, mark: { readonly part: SavedPart; readonly starterDone: boolean; readonly flawlessLost: boolean; readonly hintsUsed: number; readonly starterSkipped?: boolean; readonly warm?: boolean; readonly firsts?: FirstAnswers; readonly learnCard?: string }, now: Date = new Date()): void {
+  write(storage, node, { v: 1, kind: "parts", node, savedAt: now.toISOString(), part: mark.part, starterDone: mark.starterDone, flawlessLost: mark.flawlessLost, hintsUsed: mark.hintsUsed, ...(mark.starterSkipped === true ? { starterSkipped: true } : {}), ...(mark.warm === true ? { warm: true } : {}), ...(mark.warm === true ? { warm: true } : {}), ...(mark.firsts !== undefined && Object.keys(mark.firsts).length > 0 ? { firsts: mark.firsts } : {}), ...(mark.learnCard !== undefined ? { learnCard: mark.learnCard } : {}) });
 }
 
 /**
@@ -441,9 +445,9 @@ export function saveParts(storage: SaveStorage | null, node: string, mark: { rea
 export function loadParts(storage: SaveStorage | null, node: string): PartsMark | null {
   const saved = read(storage, node);
   if (saved === null || typeof saved !== "object") return null;
-  const raw = saved as { kind?: unknown; part?: unknown; starterDone?: unknown; flawlessLost?: unknown; hintsUsed?: unknown; starterSkipped?: unknown; firsts?: unknown };
+  const raw = saved as { kind?: unknown; part?: unknown; starterDone?: unknown; flawlessLost?: unknown; hintsUsed?: unknown; starterSkipped?: unknown; warm?: unknown; firsts?: unknown; learnCard?: unknown };
   if (raw.kind === "lesson" || raw.kind === "practice") return { part: undefined, starterDone: true, flawlessLost: false, hintsUsed: 0 };
   if (raw.kind !== "parts") return null;
   const hints = typeof raw.hintsUsed === "number" && Number.isFinite(raw.hintsUsed) && raw.hintsUsed > 0 ? Math.floor(raw.hintsUsed) : 0;
-  return { part: raw.part, starterDone: raw.starterDone === true, flawlessLost: raw.flawlessLost !== false || hints > 0, hintsUsed: hints, ...(raw.starterSkipped === true ? { starterSkipped: true } : {}), ...(raw.firsts !== undefined ? { firsts: readFirsts(raw.firsts) } : {}) };
+  return { part: raw.part, starterDone: raw.starterDone === true, flawlessLost: raw.flawlessLost !== false || hints > 0, hintsUsed: hints, ...(raw.starterSkipped === true ? { starterSkipped: true } : {}), ...(raw.warm === true ? { warm: true } : {}), ...(raw.warm === true ? { warm: true } : {}), ...(raw.firsts !== undefined ? { firsts: readFirsts(raw.firsts) } : {}), ...(typeof raw.learnCard === "string" ? { learnCard: raw.learnCard } : {}) };
 }

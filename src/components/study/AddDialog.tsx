@@ -21,6 +21,7 @@ export function AddDialog({
   onAdd,
   onOwn,
   onClose,
+  onCloseAutoFocus,
 }: {
   plan: StudyPlan;
   date: string;
@@ -30,6 +31,7 @@ export function AddDialog({
   onAdd: (work: StudyWork[]) => void;
   onOwn: () => void;
   onClose: () => void;
+  onCloseAutoFocus: (event: Event) => void;
 }) {
   const id = useId();
   const [unit, setUnit] = useState(plan.unitIds[0] ?? units[0]?.id ?? "");
@@ -45,7 +47,7 @@ export function AddDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="schedule w-[min(30rem,calc(100vw-1.5rem))]! rounded-3xl!">
+      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="schedule w-[min(30rem,calc(100vw-1.5rem))]! rounded-3xl!">
         <DialogHeader>
           <DialogTitle className="title-face text-xl! font-extrabold! text-[var(--bb-deep)]!">Add to {dayName(date, "long")}</DialogTitle>
           <DialogDescription>Tick as many as you like.</DialogDescription>

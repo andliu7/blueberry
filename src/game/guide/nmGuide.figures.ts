@@ -3230,8 +3230,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 76.6,
               "y1": 49.4,
               "x2": 55.8,
-              "y2": 37.4,
-              "hi": true
+              "y2": 37.4
             },
             {
               "x1": 55.8,
@@ -3244,8 +3243,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 55.8,
               "y1": 37.4,
               "x2": 35.0,
-              "y2": 49.4,
-              "hi": true
+              "y2": 49.4
             },
             {
               "x1": 35.0,
@@ -3299,8 +3297,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 76.6,
               "y1": 49.4,
               "x2": 55.8,
-              "y2": 37.4,
-              "hi": true
+              "y2": 37.4
             },
             {
               "x1": 55.8,
@@ -3313,8 +3310,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 55.8,
               "y1": 37.4,
               "x2": 35.0,
-              "y2": 49.4,
-              "hi": true
+              "y2": 49.4
             },
             {
               "x1": 35.0,
@@ -5671,12 +5667,12 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "O",
         "figure": {
           "w": 34.4,
-          "h": 62.9,
+          "h": 26.8,
           "bonds": [],
           "labels": [
             {
               "x": 17.2,
-              "y": 36.4,
+              "y": 18.4,
               "t": "OH_2"
             }
           ]
@@ -5895,12 +5891,12 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "O",
         "figure": {
           "w": 34.4,
-          "h": 105.4,
+          "h": 26.8,
           "bonds": [],
           "labels": [
             {
               "x": 17.2,
-              "y": 57.7,
+              "y": 18.4,
               "t": "OH_2"
             }
           ]
@@ -6058,19 +6054,25 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "kind": "mol",
         "smiles": "CN",
         "figure": {
-          "w": 49.2,
+          "w": 65.5,
           "h": 26.8,
           "bonds": [
             {
-              "x1": 8.0,
+              "x1": 31.3,
               "y1": 13.4,
-              "x2": 23.0,
+              "x2": 39.3,
               "y2": 13.4
             }
           ],
           "labels": [
             {
-              "x": 32.0,
+              "x": 29.4,
+              "y": 18.4,
+              "t": "H_3C",
+              "anchor": "end"
+            },
+            {
+              "x": 48.3,
               "y": 18.4,
               "t": "NH_2"
             }
@@ -6104,19 +6106,25 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "kind": "mol",
         "smiles": "C[NH3+]",
         "figure": {
-          "w": 52.1,
+          "w": 68.5,
           "h": 26.8,
           "bonds": [
             {
-              "x1": 8.0,
+              "x1": 31.3,
               "y1": 13.4,
-              "x2": 23.0,
+              "x2": 39.3,
               "y2": 13.4
             }
           ],
           "labels": [
             {
-              "x": 32.0,
+              "x": 29.4,
+              "y": 18.4,
+              "t": "H_3C",
+              "anchor": "end"
+            },
+            {
+              "x": 48.3,
               "y": 18.4,
               "t": "NH_3^+",
               "hi": true
@@ -6315,12 +6323,12 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "O",
         "figure": {
           "w": 34.4,
-          "h": 69.4,
+          "h": 26.8,
           "bonds": [],
           "labels": [
             {
               "x": 17.2,
-              "y": 39.7,
+              "y": 18.4,
               "t": "OH_2"
             }
           ]
@@ -6409,8 +6417,7 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 8.0,
               "y1": 16.7,
               "x2": 32.0,
-              "y2": 16.7,
-              "hi": true
+              "y2": 16.7
             }
           ]
         },
@@ -6427,61 +6434,61 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "[O-]c1ccccc1",
         "figure": {
           "w": 83.0,
-          "h": 70.9,
+          "h": 69.4,
           "bonds": [
             {
               "x1": 20.4,
-              "y1": 52.3,
+              "y1": 51.5,
               "x2": 33.4,
-              "y2": 44.8
+              "y2": 44.0
             },
             {
               "x1": 33.4,
-              "y1": 44.8,
+              "y1": 44.0,
               "x2": 33.4,
-              "y2": 20.8,
+              "y2": 20.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 33.4,
-              "y1": 20.8,
+              "y1": 20.0,
               "x2": 54.2,
-              "y2": 8.8
+              "y2": 8.0
             },
             {
               "x1": 54.2,
-              "y1": 8.8,
+              "y1": 8.0,
               "x2": 75.0,
-              "y2": 20.8,
+              "y2": 20.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 75.0,
-              "y1": 20.8,
+              "y1": 20.0,
               "x2": 74.9,
-              "y2": 44.8
+              "y2": 44.0
             },
             {
               "x1": 74.9,
-              "y1": 44.8,
+              "y1": 44.0,
               "x2": 54.1,
-              "y2": 56.8,
+              "y2": 56.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 54.1,
-              "y1": 56.8,
+              "y1": 56.0,
               "x2": 33.4,
-              "y2": 44.8
+              "y2": 44.0
             }
           ],
           "labels": [
             {
               "x": 12.6,
-              "y": 61.8,
+              "y": 61.0,
               "t": "O^−"
             }
           ]
@@ -6756,37 +6763,37 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CC(=O)O",
         "figure": {
           "w": 63.8,
-          "h": 86.8,
+          "h": 62.9,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 61.2,
+              "y1": 49.3,
               "x2": 28.8,
-              "y2": 49.3
+              "y2": 37.4
             },
             {
               "x1": 28.8,
-              "y1": 49.3,
+              "y1": 37.4,
               "x2": 28.9,
-              "y2": 34.3,
+              "y2": 22.4,
               "order": 2
             },
             {
               "x1": 28.8,
-              "y1": 49.3,
+              "y1": 37.4,
               "x2": 41.8,
-              "y2": 56.8
+              "y2": 44.9
             }
           ],
           "labels": [
             {
               "x": 28.9,
-              "y": 30.3,
+              "y": 18.4,
               "t": "O"
             },
             {
               "x": 49.6,
-              "y": 66.4,
+              "y": 54.5,
               "t": "OH"
             }
           ]
@@ -6975,27 +6982,27 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "C=CCC",
         "figure": {
           "w": 78.4,
-          "h": 36.7,
+          "h": 28.0,
           "bonds": [
             {
               "x1": 70.4,
-              "y1": 12.4,
+              "y1": 8.0,
               "x2": 49.6,
-              "y2": 24.4,
+              "y2": 20.0,
               "order": 2,
               "hi": true
             },
             {
               "x1": 49.6,
-              "y1": 24.4,
+              "y1": 20.0,
               "x2": 28.8,
-              "y2": 12.4
+              "y2": 8.0
             },
             {
               "x1": 28.8,
-              "y1": 12.4,
+              "y1": 8.0,
               "x2": 8.0,
-              "y2": 24.4
+              "y2": 20.0
             }
           ]
         },
@@ -7006,27 +7013,26 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCCC",
         "figure": {
           "w": 78.4,
-          "h": 36.7,
+          "h": 28.0,
           "bonds": [
             {
               "x1": 70.4,
-              "y1": 12.4,
+              "y1": 8.0,
               "x2": 49.6,
-              "y2": 24.4,
+              "y2": 20.0,
               "hi": true
             },
             {
               "x1": 49.6,
-              "y1": 24.4,
+              "y1": 20.0,
               "x2": 28.8,
-              "y2": 12.4,
-              "hi": true
+              "y2": 8.0
             },
             {
               "x1": 28.8,
-              "y1": 12.4,
+              "y1": 8.0,
               "x2": 8.0,
-              "y2": 24.4,
+              "y2": 20.0,
               "hi": true
             }
           ]
@@ -7153,61 +7159,61 @@ export const NM_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "Oc1ccccc1",
         "figure": {
           "w": 84.6,
-          "h": 98.7,
+          "h": 69.4,
           "bonds": [
             {
               "x1": 22.0,
-              "y1": 66.1,
+              "y1": 51.5,
               "x2": 35.0,
-              "y2": 58.6
+              "y2": 44.0
             },
             {
               "x1": 35.0,
-              "y1": 58.6,
+              "y1": 44.0,
               "x2": 35.1,
-              "y2": 34.6,
+              "y2": 20.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 35.1,
-              "y1": 34.6,
+              "y1": 20.0,
               "x2": 55.8,
-              "y2": 22.6
+              "y2": 8.0
             },
             {
               "x1": 55.8,
-              "y1": 22.6,
+              "y1": 8.0,
               "x2": 76.6,
-              "y2": 34.6,
+              "y2": 20.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 76.6,
-              "y1": 34.6,
+              "y1": 20.0,
               "x2": 76.6,
-              "y2": 58.6
+              "y2": 44.0
             },
             {
               "x1": 76.6,
-              "y1": 58.6,
+              "y1": 44.0,
               "x2": 55.8,
-              "y2": 70.6,
+              "y2": 56.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 55.8,
-              "y1": 70.6,
+              "y1": 56.0,
               "x2": 35.0,
-              "y2": 58.6
+              "y2": 44.0
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 75.6,
+              "y": 61.0,
               "t": "OH"
             }
           ]

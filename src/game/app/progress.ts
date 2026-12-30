@@ -62,6 +62,7 @@ import {
   isEconomyEvent,
   localDate,
   MASTERY_DEFAULT_DIFFICULTY,
+  isStudyEvent,
   receiptFor,
   type ChargeEntry,
   type DailyGoalTier,
@@ -125,6 +126,8 @@ export interface SettingsFields {
   readonly reminderHour?: number | null;
   /** Game sounds on or off; see src/game/sound/sound.ts. */
   readonly sound?: boolean;
+  /** Whether a held freeze may cover today, this one day only (packages/economy, journal.ts). */
+  readonly freezeToday?: boolean;
 }
 
 export interface ProgressSource {
@@ -179,6 +182,10 @@ export interface ProgressSource {
    * `chestsEarned` is empty when that chest was already earned or opened.
    */
   earnSectionChest(chestId: string): Receipt;
+  /** The gift for finishing a lesson, once per lesson. Null when it was already earned, or the lesson was never cleared. */
+  earnLessonGift(nodeId: string): Receipt | null;
+  /** The gift for doing all of today's planned work, once a local day. Null when it was already earned, or nothing was studied today. */
+  earnPlanDayGift(): Receipt | null;
   /**
    * The daily gift: call on every app open. Saves one chest per local day (the
    * device's zone) and journals nothing when today's gift is already earned,
@@ -848,6 +855,19 @@ export function createLocalProgress(): ProgressSource {
     },
     earnSectionChest(chestId) {
       return appendOne((at, tz) => ({ kind: "chest_earned", at, tz, source: "section_final", ref: chestId }));
+    },
+    earnLessonGift(nodeId) {
+      // The economy counts either event once. Looking first keeps repeats out of the journal.
+      const has = (kind: "node_cleared" | "chest_earned") =>
+        stored.journal.some((event) => event.kind === kind && (event.kind === "node_cleared" ? event.nodeId === nodeId : event.kind === "chest_earned" && event.source === "lesson" && event.ref === nodeId));
+      if (!has("node_cleared") || has("chest_earned")) return null;
+      return appendOne((at, tz) => ({ kind: "chest_earned", at, tz, source: "lesson", ref: nodeId }));
+    },
+    earnPlanDayGift() {
+      const today = localDate(Date.now(), deviceZone());
+      const todays = stored.journal.filter((event) => localDate(Date.parse(event.at), event.tz) === today);
+      if (!todays.some(isStudyEvent) || todays.some((event) => event.kind === "chest_earned" && event.source === "plan_day")) return null;
+      return appendOne((at, tz) => ({ kind: "chest_earned", at, tz, source: "plan_day" }));
     },
     claimDailyGift() {
       // The device's own day, which is the day the derivation will read off

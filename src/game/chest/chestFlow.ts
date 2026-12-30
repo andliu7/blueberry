@@ -2,8 +2,8 @@
  * CHESTS ARE EARNED AND SAVED (owner, 2026-10-20). This file is the plumbing
  * between the economy and the two chest screens; it has no React in it.
  *
- *   1. Something earns a chest: a daily quest, a section final, the daily
- *      gift, the onboarding gift. The economy saves it and says so on the
+ *   1. Something earns a chest: a lesson, a daily quest, a section final, a
+ *      day of planned work, opening the app. The economy saves it and says so on the
  *      receipt (`receipt.chestsEarned`).
  *   2. `watchEarnedChests` sees that receipt and OFFERS the chest: the
  *      "Open now / Save for later" sheet (ChestSheet.tsx).
@@ -23,8 +23,8 @@
  * `playChest(...)` without passing callbacks down through the tree.
  */
 
-import type { ChestSource, SavedChest } from "@blueberry/economy";
-import { plural } from "@/lib/helpers";
+import { CARD_GIFT_SOURCES, deriveNotes, isCalendarDate, lessonGiftChestId, localDate, questsFor, type CardGift, type ChestSource, type SavedChest } from "@blueberry/economy";
+import { deviceZone, plural } from "@/lib/helpers";
 import type { ProgressSource } from "../app/progress";
 import { checkpointUnitFor, isSectionFinal, pathwayNode } from "../demo/pathwayMap";
 import { reviewCheckpointFor } from "../tabs/pathway/reviewCheckpoints";
@@ -40,9 +40,39 @@ import { chestIdFor } from "../tabs/pathway/pathwaySections";
 export const CHEST_COPY: Readonly<Record<ChestSource, { readonly title: string; readonly why: string }>> = {
   daily_quest: { title: "Quest gift", why: "You finished a daily quest." },
   section_final: { title: "Section gift", why: "You cleared a section final." },
-  daily_gift: { title: "Daily gift", why: "A present for showing up today." },
+  daily_gift: { title: "Daily gift", why: "You opened Blueberry today." },
   onboarding_gift: { title: "Welcome gift", why: "A present to start you off." },
+  plan_extras: { title: "Extras gift", why: "You did both extras on today's plan." },
+  lesson: { title: "Lesson gift", why: "You finished a lesson." },
+  plan_day: { title: "Schedule gift", why: "You did everything planned for today." },
 };
+
+/** The gifts for opening the app. The welcome sheet shows these, never the offer sheet (welcome/WelcomeHost.tsx). */
+export function isAppOpenGift(source: ChestSource): boolean {
+  return source === "daily_gift" || source === "onboarding_gift";
+}
+
+/**
+ * What earned this present, by name: the lesson, the section's checkpoint or
+ * the quest. The names are read back out of the chest id (packages/economy).
+ */
+export function giftReason(chest: Pick<SavedChest, "id" | "source">): string {
+  if (chest.source === "lesson") {
+    const title = pathwayNode(chest.id.slice(lessonGiftChestId("").length))?.title;
+    if (title !== undefined) return `You finished "${title}".`;
+  }
+  if (chest.source === "daily_quest") {
+    const [, date = "", questId] = chest.id.split(":");
+    const quest = isCalendarDate(date) ? questsFor(date).find((one) => one.id === questId) : undefined;
+    if (quest !== undefined) return `You finished a daily quest: ${quest.title}.`;
+  }
+  if (chest.source === "section_final") {
+    const id = chest.id.slice(0, -chestIdFor("").length);
+    const title = pathwayNode(id)?.title ?? checkpointUnitFor(id)?.title;
+    if (title !== undefined) return `You passed "${title}".`;
+  }
+  return CHEST_COPY[chest.source].why;
+}
 
 /** "1 coin", "5 coins". */
 export function diamondsLabel(n: number): string {
@@ -130,9 +160,17 @@ export interface ChestFlowState {
   readonly offer: readonly string[];
   /** The opening on screen, or null. */
   readonly play: PlayRequest | null;
+  /** Presents just opened that also held flashcards, each with its reason. Shown when the opening closes. */
+  readonly cards: readonly OpenedCards[];
 }
 
-let state: ChestFlowState = { offer: [], play: null };
+/** One card gift and the reason printed with it. */
+export interface OpenedCards {
+  readonly gift: CardGift;
+  readonly why: string;
+}
+
+let state: ChestFlowState = { offer: [], play: null, cards: [] };
 const listeners = new Set<() => void>();
 
 function set(next: ChestFlowState): void {
@@ -156,9 +194,14 @@ export function offerChests(ids: readonly string[]): void {
   if (fresh.length > 0) set({ ...state, offer: [...state.offer, ...fresh] });
 }
 
-/** Close the sheet. The chests stay saved; that is what "Save for later" means. */
-export function dismissOffer(): void {
-  if (state.offer.length > 0) set({ ...state, offer: [] });
+/** Close the sheet: every offer, or only the ones it showed. The chests stay saved; that is what "Save for later" means. */
+export function dismissOffer(ids: readonly string[] = state.offer): void {
+  if (state.offer.some((id) => ids.includes(id))) set({ ...state, offer: state.offer.filter((id) => !ids.includes(id)) });
+}
+
+/** The first card gift on screen was read. */
+export function finishCards(): void {
+  if (state.cards.length > 0) set({ ...state, cards: state.cards.slice(1) });
 }
 
 /** Open a present. A second request while one is playing is ignored. */
@@ -173,21 +216,36 @@ export function finishPlay(): void {
 
 /** Test hook: back to nothing offered and nothing playing. */
 export function resetChestFlow(): void {
-  set({ offer: [], play: null });
+  set({ offer: [], play: null, cards: [] });
 }
 
 /* ----------------------------------------------------- economy wiring -- */
 
 /** Open these saved chests, one event each, and add up the coins they paid. */
 export function openSaved(source: ProgressSource, ids: readonly string[]): OpenResult {
+  const saved = source.getSnapshot().economy.chests.saved.filter((chest) => ids.includes(chest.id));
   let diamonds = 0;
   for (const id of ids) diamonds += source.openChest(id);
+  noteCards(source, saved);
   return { diamonds };
+}
+
+/** Queue the flashcards these presents held, and put them in the student's deck (cardGifts.ts). */
+function noteCards(source: ProgressSource, opened: readonly SavedChest[]): void {
+  if (!opened.some((chest) => CARD_GIFT_SOURCES.includes(chest.source))) return;
+  const { cardGifts } = deriveNotes(source.storedJournal(), new Date().toISOString());
+  const cards = opened.flatMap((chest) => cardGifts.filter((gift) => gift.chestId === chest.id).map((gift) => ({ gift, why: giftReason(chest) })));
+  if (cards.length === 0) return;
+  set({ ...state, cards: [...state.cards, ...cards] });
+  if (typeof window !== "undefined") void import("./cardGifts").then(({ adoptCardGifts }) => adoptCardGifts(source.storedJournal()));
 }
 
 /** "Open all": every saved chest in one go; the economy merges the lines. */
 export function openAll(source: ProgressSource): OpenResult {
-  return { diamonds: source.openAllChests() };
+  const saved = source.getSnapshot().economy.chests.saved;
+  const diamonds = source.openAllChests();
+  noteCards(source, saved);
+  return { diamonds };
 }
 
 /**
@@ -207,13 +265,17 @@ export function watchEarnedChests(source: ProgressSource): () => void {
 }
 
 /**
- * On every app open: the onboarding gift (saved once, ever) and today's daily
- * gift (once per local day). Both return null when there is nothing new, so
- * calling this on every open is the whole rule. Returns how many were saved.
+ * On every app open: the onboarding gift (saved once, ever) or today's daily
+ * gift (once per local day). One present for opening the app, never two: on
+ * the welcome gift's own day there is no daily gift. Both return null when
+ * there is nothing new, so calling this on every open is the whole rule.
+ * Returns how many were saved.
  */
 export function claimAppOpenGifts(source: ProgressSource): number {
   const onboarding = source.claimOnboardingGift();
-  const daily = source.claimDailyGift();
+  const today = localDate(Date.now(), deviceZone());
+  const welcomedToday = source.storedJournal().some((event) => event.kind === "chest_earned" && event.source === "onboarding_gift" && localDate(Date.parse(event.at), event.tz) === today);
+  const daily = welcomedToday ? null : source.claimDailyGift();
   return (onboarding === null ? 0 : 1) + (daily === null ? 0 : 1);
 }
 
@@ -232,8 +294,9 @@ export function sectionChestFor(nodeId: string): string | null {
   return final ? chestIdFor(nodeId) : null;
 }
 
-/** Call after a clear is banked: saves the section's chest when the node ends a section. */
+/** Call after a clear is banked: the section's chest when the node ends a section, the lesson's own gift when it does not. Never both. */
 export function earnChestForClear(source: ProgressSource, nodeId: string): void {
   const chestId = sectionChestFor(nodeId);
   if (chestId !== null) source.earnSectionChest(chestId);
+  else source.earnLessonGift(nodeId);
 }

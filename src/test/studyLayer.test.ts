@@ -24,7 +24,7 @@ describe("the plan on the calendar", () => {
   let host: HTMLElement;
   beforeEach(async () => {
     studyPlanStore.replace(
-      createPlan({ work, dates: { start: today, examDate: plusDays(today, 4), daysOff: NO_DAYS_OFF }, examTitle: "Midterm", unitIds: [], dailyLimit: 60, minutesFrom: "rule", now: new Date() }),
+      createPlan({ work, dates: { start: today, examDate: plusDays(today, 4), daysOff: NO_DAYS_OFF }, examTitle: "Midterm", unitIds: [], dailyLimit: 60, now: new Date() }),
     );
     host = document.createElement("div");
     document.body.appendChild(host);
@@ -67,6 +67,7 @@ describe("the plan on the calendar", () => {
       Object.assign(event, { dataTransfer: { getData: () => "practice:x0", types: [] } });
       await act(async () => void cell.dispatchEvent(event));
     };
+    await act(async () => [...host.querySelectorAll("button")].find((b) => b.textContent === "Month")!.click());
     const target = plusDays(today, 2);
     // The grid holds six weeks, so two days on is always drawn.
     await drop(target);
@@ -74,6 +75,16 @@ describe("the plan on the calendar", () => {
     await drop(plusDays(today, 5));
     expect(studyPlanStore.getSnapshot()!.items.find((i) => i.id === "practice:x0")!.date).toBe(target);
     expect(host.textContent).toContain("is after your exam");
+  });
+
+  it("opens on today and the next six days, and a day's column takes a dropped item", async () => {
+    const named = (iso: string) => new Date(`${iso}T12:00`).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    const columns = [...host.querySelectorAll<HTMLElement>("section.study-cell")];
+    expect(columns.map((c) => c.getAttribute("aria-label"))).toEqual(Array.from({ length: 7 }, (_, i) => named(plusDays(today, i))));
+    const event = new Event("drop", { bubbles: true, cancelable: true });
+    Object.assign(event, { dataTransfer: { getData: () => "practice:x0", types: [] } });
+    await act(async () => void columns[3]!.dispatchEvent(event));
+    expect(studyPlanStore.getSnapshot()!.items.find((i) => i.id === "practice:x0")!.date).toBe(plusDays(today, 3));
   });
 
   it("hides the layer and shows it again without touching the plan", async () => {

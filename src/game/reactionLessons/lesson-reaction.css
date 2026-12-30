@@ -1,0 +1,18 @@
+/* The lesson's reaction, over the whole lesson (LessonReaction.tsx). The element inks match the sandbox's drawings. */
+.lesson-reaction {
+  --rxw-mp-o: #c2412f;
+  --rxw-mp-n: var(--bb-primary-bright);
+  --rxw-mp-br: #9a4a24;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: auto;
+}
+.dark .lesson-reaction {
+  --rxw-mp-o: #f07a68;
+  --rxw-mp-br: #d98b5f;
+}
+.lesson-reaction--door {
+  z-index: 40;
+  background: var(--bb-background);
+}

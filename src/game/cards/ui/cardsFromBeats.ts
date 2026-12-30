@@ -73,6 +73,7 @@ const CRITERION_LABELS: Readonly<Record<SortCriterion, string>> = Object.freeze(
   carbanion_stability: "carbanion stability",
   sn2_rate: "SN2 rate",
   ring_activation: "ring activation",
+  cip_priority: "CIP priority",
 });
 
 function sortBack(beat: SortBeat): string {

@@ -185,8 +185,8 @@ describe("the beats say something useful", () => {
   it("opens a lesson on its own name, and says what the new try changes", () => {
     const s = startWords(starterFirst, "starter", "Rank carbocation stability");
     expect(s.line).toBe("Rank carbocation stability");
-    expect(s.sub).toMatch(/^Part 1 of 4: Starter\. /);
-    expect(startWords(starterFirst, "starter", null).line).toBe("Part 1 of 4: Starter");
+    expect(s.sub).toMatch(/^Part 1 of 4: Warm-up\. /);
+    expect(startWords(starterFirst, "starter", null).line).toBe("Part 1 of 4: Warm-up");
     const r = retryWords(starterFirst, 2);
     expect(r.line).toBe("Try 2");
     expect(r.sub).toMatch(/idea you missed/);
@@ -355,7 +355,7 @@ describe("the in-between beats' wiring", () => {
     // A 400 ms Bloom over the page read as a glitch (owner, 25 Dec 2026).
     expect(src).not.toContain('"lessonStart"');
     expect(src).toMatch(/beatForScreen\(was, screen\)/);
-    expect(src).toMatch(/retryWords\(props\.parts, tries \+ 1\) : partWords\(props\.parts, stage\)/);
+    expect(src).toMatch(/retryWords\(props\.parts, tries \+ 1\) : partWords\(props\.parts, stage, starter\)/);
     expect(src).toMatch(/<BloomTransition key=\{beat\.key\} id=\{beat\.id\} line=\{beat\.words\.line\} sub=\{beat\.words\.sub\}[^>]*onDone=\{\(\) => setBeat\(null\)\}/);
     expect(src).not.toMatch(/fallback=\{<p role="status">Loading the practice set\.<\/p>\}/);
     expect(src.match(/fallback=\{<BloomWait label="Loading the practice set\." tip=\{parts\.takeaway\.text\}/g)?.length).toBe(2);

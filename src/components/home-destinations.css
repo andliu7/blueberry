@@ -20,7 +20,7 @@
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
-  .home-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--site-border); border-color: var(--accent-foreground); }
+  .home-card:hover { box-shadow: 0 6px 0 var(--site-border); border-color: var(--accent-foreground); }
 }
 .home-card:active { transform: translateY(4px); box-shadow: 0 0 0 var(--site-border); transition-duration: var(--bb-dur-press); transition-timing-function: ease-out; }
 .home-card:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }

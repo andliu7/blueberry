@@ -331,7 +331,7 @@ def rxn_worked() -> None:
         g.fail(f"u6-rx-worked: the data card says 9 H s, 1 H s; RDKit gives {pp}")
     if lost != frozenset({"alcohol O-H"}) or gained != frozenset({"C=O"}):
         g.fail(f"u6-rx-worked: IR change is {lost} lost, {gained} gained")
-    g.mcq(node, "u6-rx-worked", "Worked example. PCC oxidises 2,2-dimethylpropan-1-ol to the data shown. Pick the product.",
+    g.mcq(node, "u6-rx-worked", "Worked example. PCC oxidizes 2,2-dimethylpropan-1-ol to the data shown. Pick the product.",
           [("ald", "2,2-Dimethylpropanal", f"Two H lost, O-H band gone, C=O band in, and ¹H {g.pattern_text(pp)}: the CH₂OH became CHO."),
            ("acid", "2,2-Dimethylpropanoic acid", f"PCC stops at the aldehyde. The acid would also be {g.pretty(acid)}, not {g.pretty(prod)}, and keep an O-H band."),
            ("same", "No change", f"The start shows an O-H band and ¹H {g.pattern_text(ps)}. The product spectrum has neither.")],

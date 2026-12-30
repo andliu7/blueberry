@@ -2630,7 +2630,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Oxidising cyclohexanol gives cyclohexanone. Choose the IR change that shows it.",
+          "prompt": "Oxidizing cyclohexanol gives cyclohexanone. Choose the IR change that shows it.",
           "correctOptionId": "fwd",
           "options": [
             {
@@ -2651,7 +2651,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "IR follows a reaction by the groups it makes and breaks, so oxidising an alcohol to a ketone trades the O-H band for a C=O band.",
+      "explanation": "IR follows a reaction by the groups it makes and breaks, so oxidizing an alcohol to a ketone trades the O-H band for a C=O band.",
       "provenance": "scripts/u6_pools.py: starting material and product groups by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2691,7 +2691,7 @@ export const U6_POOLS: UnitPools = {
         }
       },
       "explanation": "Read the 3000 line. An sp³ C-H sits below it. Alkene and aromatic C-H sit above, because more s character makes a shorter, stiffer bond; a terminal alkyne C-H, with more s character still, is sharp at 3300.",
-      "provenance": "scripts/u6_pools.py: each option's C-H by RDKit hybridisation match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "provenance": "scripts/u6_pools.py: each option's C-H by RDKit hybridization match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
     {
@@ -6630,7 +6630,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Worked example. PCC oxidises 2,2-dimethylpropan-1-ol to the data shown. Pick the product.",
+          "prompt": "Worked example. PCC oxidizes 2,2-dimethylpropan-1-ol to the data shown. Pick the product.",
           "brief": "First step: compare the two formulas and say what was added or lost.",
           "correctOptionId": "ald",
           "options": [
@@ -6750,7 +6750,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "An alcohol is oxidised and its band at 3400 to 3650 cm⁻¹ goes. Choose why.",
+          "prompt": "An alcohol is oxidized and its band at 3400 to 3650 cm⁻¹ goes. Choose why.",
           "correctOptionId": "oh",
           "options": [
             {
@@ -8240,7 +8240,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Oxidising propan-1-ol gave a very broad band, 2500 to 3300. Choose the reagent.",
+          "prompt": "Oxidizing propan-1-ol gave a very broad band, 2500 to 3300. Choose the reagent.",
           "correctOptionId": "jones",
           "options": [
             {

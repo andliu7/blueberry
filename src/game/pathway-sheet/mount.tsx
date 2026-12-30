@@ -2,7 +2,7 @@
  * The mount function the integrator wires. One call, one controller.
  *
  * TWO WAYS IN, ON PURPOSE. Inside the React tree the components themselves
- * (NodeSheet, Guidebook, exported from index.ts) are the preferred wiring:
+ * (NodeSheet, exported from index.ts) are the preferred wiring:
  * the pathway already holds "which node is open" as state for the Charge
  * sheet, and a second React root inside a React app is a seam nobody needs.
  * This controller exists for the brief's other case: a host that wants the
@@ -16,37 +16,26 @@
  *   plain JS store that changes outside React; it is what makes open() from
  *   imperative code re-render the sheet safely, even before first paint.
  *
- * VIEW FLOW. open(node) shows the sheet. The hamburger swaps to the built-in
- * guidebook overlay (the native modal dialog must close first: a modal makes
- * everything outside it inert, overlay included); Back returns to the sheet.
- * A caller that routes the guidebook itself passes onGuidebook and the swap
- * is theirs instead.
+ * VIEW FLOW. open(node) shows the sheet; close() or its own dismissal hides it.
  */
 
 import { useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { NodeSheet } from "./NodeSheet";
-import { Guidebook } from "./Guidebook";
-import { guidebookFor } from "./guidebookContent";
 import type { SheetNode } from "./nodeSheetModel";
 
 export interface NodeSheetHandlers {
-  /** Practice START. Route this into the Charge sheet; the spend is not ours. */
+  /** Review, or a checkpoint's Start. The spend is not ours. */
   readonly onStart: (node: SheetNode) => void;
   /** The second graded run. Only reachable once the model says the node is cleared. */
   readonly onChallenge: (node: SheetNode) => void;
-  /**
-   * The hamburger. Omitted, the controller shows its own guidebook overlay
-   * built from guidebookFor(node); provided, the routing is the caller's.
-   */
-  readonly onGuidebook?: (node: SheetNode) => void;
   readonly reducedMotion?: boolean;
 }
 
 export interface NodeSheetController {
   /** Show the sheet for this node. Idempotent for the same node. */
   open(node: SheetNode): void;
-  /** Close whatever is showing, sheet or guidebook. */
+  /** Close the sheet. */
   close(): void;
   /** Unmount the surface entirely. The controller is dead afterwards. */
   dispose(): void;
@@ -54,8 +43,7 @@ export interface NodeSheetController {
 
 type View =
   | { readonly kind: "closed" }
-  | { readonly kind: "sheet"; readonly node: SheetNode }
-  | { readonly kind: "guidebook"; readonly node: SheetNode };
+  | { readonly kind: "sheet"; readonly node: SheetNode };
 
 const CLOSED: View = { kind: "closed" };
 
@@ -85,30 +73,15 @@ function SheetHost({
 }) {
   const view = useSyncExternalStore(store.subscribe, store.get, store.get);
   const reducedMotion = handlers.reducedMotion ?? false;
-  const openGuidebook = handlers.onGuidebook ?? ((node: SheetNode) => store.set({ kind: "guidebook", node }));
 
   return (
-    <>
-      <NodeSheet
-        node={view.kind === "sheet" ? view.node : null}
-        onClose={() => {
-          // Only the sheet's own dismissal closes the surface: the swap to
-          // the guidebook also closes the dialog, and must not clear the view
-          // it just set. Reading the store, not the render's view, keeps this
-          // check current even when the dialog's close event lands late.
-          if (store.get().kind === "sheet") store.set(CLOSED);
-        }}
-        onStart={handlers.onStart}
-        onChallenge={handlers.onChallenge}
-        onGuidebook={openGuidebook}
-        reducedMotion={reducedMotion}
-      />
-      {view.kind === "guidebook" ? (
-        <div className="gb-overlay">
-          <Guidebook content={guidebookFor(view.node)} onBack={() => store.set({ kind: "sheet", node: view.node })} reducedMotion={reducedMotion} />
-        </div>
-      ) : null}
-    </>
+    <NodeSheet
+      node={view.kind === "sheet" ? view.node : null}
+      onClose={() => store.set(CLOSED)}
+      onStart={handlers.onStart}
+      onChallenge={handlers.onChallenge}
+      reducedMotion={reducedMotion}
+    />
   );
 }
 

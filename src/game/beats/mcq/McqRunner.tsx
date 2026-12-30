@@ -132,6 +132,8 @@ export interface McqRunnerProps {
    * checkpoints and Challenges stay hint-free without saying anything.
    */
   readonly hints?: boolean;
+  /** A Challenge: the run is over at its first miss, once its reason has been read. */
+  readonly endOnMiss?: boolean;
 }
 
 export function McqRunner({
@@ -151,6 +153,7 @@ export function McqRunner({
   onCommit,
   missedBefore = NONE_MISSED,
   hints = false,
+  endOnMiss = false,
 }: McqRunnerProps) {
   const source = beats ?? mcqBeatsForNode(node);
   const runKey = `${node}:${level}:${source.length}`;
@@ -236,6 +239,11 @@ export function McqRunner({
   // The Continue press, once the answer is in.
   const goOn = () => {
     if (session.reveal === null) return;
+    const last = session.results.at(-1);
+    if (endOnMiss && last !== undefined && !clearsBeat(last) && onDone !== undefined) {
+      onDone(session.results, sessionProgress(session));
+      return;
+    }
     const next = advance(session);
     setSession(next);
     startedAt.current = Date.now();

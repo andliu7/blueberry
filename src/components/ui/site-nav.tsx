@@ -132,7 +132,7 @@ export function SiteNav({ route, pill, account }: { route: string; pill: ReactNo
           <a
             href="#/"
             aria-label="Blueberry, home page"
-            className="flip-host flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-[#182b64] bg-white py-1 pr-3 pl-1.5 shadow-[0_3px_0_#182b64] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_4px_0_#182b64] active:translate-y-[3px] active:shadow-none dark:border-[#7596ff] dark:bg-card dark:shadow-[0_3px_0_#7596ff]"
+            className="flip-host flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-[#182b64] bg-white py-1 pr-3 pl-1.5 shadow-[0_3px_0_#182b64] transition-[transform,box-shadow] duration-200 hover-steady hover:-translate-y-px hover:shadow-[0_4px_0_#182b64] active:translate-y-[3px] active:shadow-none dark:border-[#7596ff] dark:bg-card dark:shadow-[0_3px_0_#7596ff]"
           >
             <BlueberryMark eyes className="size-8" />
             <span className="site-wordmark page-title text-xl leading-none text-[var(--bb-deep)]">

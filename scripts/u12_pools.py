@@ -1039,7 +1039,7 @@ def node_cope() -> None:
 
     me33 = s("me33")
     prod33 = cope(me33)
-    opts = [("p", prod33[0], "6-methylhepta-1,5-diene", "The two methyls end on a C=C. A more substituted alkene favours this side."),
+    opts = [("p", prod33[0], "6-methylhepta-1,5-diene", "The two methyls end on a C=C. A more substituted alkene favors this side."),
             ("q", "C=CC(C)(C)C=CC", "3,3-dimethylhexa-1,4-diene", "The pi bonds move, but the 1,4 pattern here cannot come from a [3,3]."),
             ("r", "CC(C)=CC=CC", "2-methylhexa-2,4-diene", "A Cope keeps the 1,5 spacing. These C=C are conjugated.")]
     pick(node, "u12-cope-dimethyl", "3,3-Dimethylhexa-1,5-diene is heated. Pick the product.", opts, prod33, "p",
@@ -1052,7 +1052,7 @@ def node_cope() -> None:
     enol = [e for e in enol if canon(e) != canon(dienol)]
     opts = [("ald", prod_oxy[0], nm("hexenal"), "The [3,3] shift makes an enol, and the enol turns into its aldehyde."),
             ("enol", enol[0], "hexa-1,5-dien-1-ol", "This enol is made first. It does not last: it becomes the C=O."),
-            ("ketone", "C=CCC(=O)CC", "hex-5-en-3-one", "The OH carbon is not oxidised. It becomes an alkene carbon in the shift.")]
+            ("ketone", "C=CCC(=O)CC", "hex-5-en-3-one", "The OH carbon is not oxidized. It becomes an alkene carbon in the shift.")]
     pick(node, "u12-cope-oxy", "Hexa-1,5-dien-3-ol does a Cope (oxy-Cope). Pick what you isolate.", opts, prod_oxy, "ald",
          "In an oxy-Cope the OH carbon ends on a C=C, so the product is an enol, which turns into the aldehyde.",
          prov("rule S33, then enol to carbonyl", S308, S33_CONV),

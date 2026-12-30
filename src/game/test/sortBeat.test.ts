@@ -417,6 +417,15 @@ describe("judging a sort", () => {
     expect(judgement.headline).toContain("upside down");
   });
 
+  it("keeps an element symbol capital when a track end is named in a sentence", () => {
+    const oxygen = { ...acyl, trackEnds: { first: "Most bonds to O", last: "Fewest bonds to O" } };
+    for (const order of [acyl.beat.order, [...acyl.beat.order].reverse()]) {
+      const judgement = judgeSort(oxygen, boardFrom(order), CONTEXT);
+      if (judgement.status !== "judged") throw new Error("expected a judgement");
+      expect(judgement.headline).toContain("most bonds to O ");
+    }
+  });
+
   it("names the basicity ladder as what was built rather than as one pair out of place", () => {
     // The point of the distractor meaning table. The checker sees one adjacent
     // swap; the instructor knows it is the other ranking, answered soundly.

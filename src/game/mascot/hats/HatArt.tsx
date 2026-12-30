@@ -10,12 +10,14 @@
  * only: a gradient would need an id per copy.
  */
 import type { ReactNode } from "react";
-import type { BloomHat } from "../bloomHats";
+import type { BadgeHat, BloomHat } from "../bloomHats";
+import { BADGE_HAT_ART, LOOSE_BACK } from "./badgeHatArt";
 
 const GOLD = "#ffc21a";
 const GOLD_DARK = "#b97708";
 
 const ART: Readonly<Record<BloomHat, ReactNode>> = {
+  ...BADGE_HAT_ART,
   tophat: (
     <g stroke="#a79bf0" strokeWidth="1.2" strokeLinejoin="round">
       <ellipse cx="0" cy="-0.6" rx="14.5" ry="3.8" fill="#2f2870" />
@@ -69,6 +71,12 @@ const ART: Readonly<Record<BloomHat, ReactNode>> = {
   ),
 };
 
-export default function HatArt({ hat }: { readonly hat: BloomHat }) {
-  return <g transform="translate(31 16.5) rotate(-7)">{ART[hat]}</g>;
+/** `loose`: shown on its own, not on Bloom. */
+export default function HatArt({ hat, loose = false }: { readonly hat: BloomHat; readonly loose?: boolean }) {
+  return (
+    <g transform="translate(31 16.5) rotate(-7)">
+      {loose ? LOOSE_BACK[hat as BadgeHat] : null}
+      {ART[hat]}
+    </g>
+  );
 }

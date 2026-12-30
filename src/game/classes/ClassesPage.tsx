@@ -10,6 +10,7 @@ import { classroomsClient, devScene, type ClassPageData, type Member, type Why }
 import { ClassRows } from "./FeedClassrooms";
 import { useMyClasses, useViewer, type Viewer } from "./hooks";
 import { JoinSheetLoader } from "./JoinSheetLoader";
+import { MostMissed } from "./MostMissed";
 import { inviteLink, NOT_OPEN, rosterRows, secondName, shownName, taughtBy, WHY_NOTE } from "./model";
 import { Sheet } from "./Sheet";
 import "./classes.css";
@@ -184,6 +185,7 @@ function OneClass({ id, me }: { readonly id: string; readonly me: string }) {
             <p className="cls-line">{[page.term, page.iOwn ? "You teach this class" : taughtBy(page.teacher)].filter(Boolean).join(" · ")}</p>
           </header>
           {page.iTeach && page.code !== null ? <CodeCard page={page} code={page.code} change={change} /> : null}
+          {page.iTeach ? <MostMissed classId={page.id} /> : null}
           <Members page={page} me={me} />
           {page.iOwn ? null : (
             <Press variant="ghost" className="cls-leave" onClick={() => setLeaving(true)}>Leave class</Press>

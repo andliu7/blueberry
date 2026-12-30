@@ -26,7 +26,8 @@
  */
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { canFail, clearsBeat, rightFirstTry, type BeatResult, type MasteryLevel, type McqBeat } from "../types";
+import { clearsBeat, rightFirstTry, type BeatResult, type McqBeat } from "../types";
+import { gradedBeat, gradedRung } from "../gradedRung";
 import { checkpointUnitFor, economyKindFor, isSectionFinal, pathwayNode } from "../../demo/pathwayMap";
 import { hrefForLesson } from "../../app/routes";
 import type { ChargeGateNode } from "../../charge/chargeGateModel";
@@ -36,6 +37,7 @@ import { ChipPress } from "../ChipPress";
 import { LessonBar } from "../LessonBar";
 import { Press } from "../../app/ui/Press";
 import { ExitMark } from "../chromeIcons";
+import { ChargeMark } from "../../app/ui/HudIcons";
 import type { PoolEntry } from "../../content/u1/types";
 import { sortFiguresFor } from "../sortFigures";
 import { challengePool, isExamRun, practicePool } from "./pools";
@@ -50,6 +52,7 @@ import {
   challengePassed,
   cleared,
   currentProblem,
+  endPerfectReview,
   endSaid,
   missedIdea,
   nextTier,
@@ -75,7 +78,9 @@ import { missedIdeas, runVerdict } from "../../practice-ladder/explain";
 import { poolHomeOf } from "./pools";
 import { missedFromPoolEntry, recordNewMisses } from "../../mistakes/saveLessonMistakes";
 import "../../practice-ladder/ladder.css";
+import { PieceWait } from "@/game/app/ui/Skeleton";
 
+const ChallengeEnd = lazy(() => import("../ChallengeEnd"));
 const McqRunner = lazy(() => import("../mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
 const SortBeatView = lazy(() => import("../sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
 const MatchBoardFromSpec = lazy(() => import("../match/MatchBoard").then((m) => ({ default: m.Board })));
@@ -102,11 +107,6 @@ function againGateNode(node: string): ChargeGateNode {
  */
 function rotated(beat: McqBeat): McqBeat {
   return beat.options.length < 2 ? beat : { ...beat, options: [...beat.options.slice(1), beat.options[0]!] };
-}
-
-/** The first failable rung the item allows, so a miss can count; its first rung otherwise. */
-function levelOf(levels: readonly MasteryLevel[]): MasteryLevel {
-  return levels.find((level) => canFail(level)) ?? levels[0] ?? 1;
 }
 
 /** What the progress store held just before and just after a lesson's clear, for the Wrap receipt. */
@@ -158,6 +158,16 @@ export interface PracticeRunnerProps {
   readonly reducedMotion?: boolean;
   /** Play the node's Challenge set with no second chance (run.ts). A pass banks challenge_passed, never a clear. */
   readonly challenge?: boolean;
+  /** The Challenge met its first miss, or was won: the entry paid for it is used up. */
+  readonly onChallengeOver?: () => void;
+  /** What the first answer costs, said over the first question until it is given. 0 says nothing. */
+  readonly price?: number;
+  /** The first answer was judged: this is the moment the run is paid for. Never on a Challenge or a lesson's part. */
+  readonly onFirstAnswer?: () => void;
+  /** The run ended, cleared or not: what was paid for it is used up. */
+  readonly onRunOver?: () => void;
+  /** Starts the next Challenge run, already paid for (ChallengeEnd.tsx). */
+  readonly onChallengeAgain?: () => void;
   /** Play a lesson's Practice part: ends when cleared (run.ts lesson rule). */
   readonly lesson?: PracticeLesson;
   /** Play "Practice more": free practice that writes no event. */
@@ -182,7 +192,7 @@ export function PracticeRunner(props: PracticeRunnerProps) {
   );
 }
 
-function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge = false, lesson, free, onAgain }: PracticeRunnerProps & { readonly onAgain: () => void }) {
+function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge = false, lesson, free, onChallengeAgain, onChallengeOver, price = 0, onFirstAnswer, onRunOver, onAgain }: PracticeRunnerProps & { readonly onAgain: () => void }) {
   const parts = lesson !== undefined || free !== undefined;
   const pool = useMemo(
     () => lesson?.pool ?? free?.pool ?? (challenge ? challengePool(node) : practicePool(node)),
@@ -246,6 +256,19 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     // Only a new judgement saves; the problem on screen is read as it stands at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [judged]);
+  // The moment of the miss, not its Continue: a reload with the answer on screen must not be a free second go.
+  useEffect(() => {
+    if (challenge && (judged === false || state.finished)) onChallengeOver?.();
+    // Only a new judgement or the end of the run is news here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [challenge, judged, state.finished]);
+  // A judged answer is the start of the run: leaving before it costs nothing, and paying twice cannot happen (the ticket is taken once).
+  useEffect(() => {
+    if (challenge || parts) return;
+    if (judged !== null) onFirstAnswer?.();
+    if (state.finished) onRunOver?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [challenge, parts, judged, state.finished]);
   // "Say why" first (Unit 1 review suggestion 3): the problem key whose reason step is done.
   const [whyDone, setWhyDone] = useState<string | null>(null);
   // The charge sheet "Practice again" opens, or null while it is closed.
@@ -281,19 +304,21 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     }
     commit(result, counts);
   };
-  const commit = (result: BeatResult | null, counts = true) => {
+  /** `slipped`: the pick was right and its reason was not, so it is no longer a perfect run. */
+  const commit = (result: BeatResult | null, counts = true, slipped = false) => {
     setWhyShown(null);
     firstResult.current = null;
     setJudged(null);
     setWhyOwed(null);
     // A right answer after the hint moves the lesson on, as it does everywhere else (owner, 25 Oct and 25 Dec).
     const right = result !== null && clearsBeat(result);
-    if (!right) lesson?.onMiss({ asked: state.answered + 1, right: state.counted?.length ?? 0 });
+    if (!right || slipped) lesson?.onMiss({ asked: state.answered + 1, right: state.counted?.length ?? 0 });
     else if (!rightFirstTry(result)) lesson?.onHint();
     const answeredId = currentProblem(state);
-    if (answeredId !== null) lesson?.onAnswer?.(answeredId, !right ? "wrong" : rightFirstTry(result) ? "right" : "hint");
+    if (answeredId !== null) lesson?.onAnswer?.(answeredId, !right || slipped ? "wrong" : rightFirstTry(result) ? "right" : "hint");
     if (!laddered) {
-      setState((live) => answerProblem(live, right, counts));
+      const perfect = right && !slipped && rightFirstTry(result);
+      setState((live) => answerProblem(perfect ? live : endPerfectReview(live), right, counts));
       return;
     }
     const nextLadder = ladderAnswer(ladder, right, top);
@@ -340,7 +365,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     if (!cleared(state)) return;
     let live = true;
     const spine = pathwayNode(node)?.kind === "spine";
-    void Promise.all([import("../../app/progress"), import("../../upsell/noteLessonClear"), import("../../chest/chestFlow")]).then(([{ progress }, { noteLessonClear }, { earnChestForClear }]) => {
+    void Promise.all([import("../../app/progress"), import("../../upsell/noteLessonClear"), import("../../chest/chestFlow")]).then(([{ progress }, { noteLessonClear }, { earnChestForClear, sectionChestFor }]) => {
       const before = progress.getSnapshot();
       const diamonds = progress.clearNode(node, "concept", {
         // A lesson's flawless bonus spans its Starter and every try, so the mark its bookmark carries is read too.
@@ -351,8 +376,9 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
         ...(lesson !== undefined ? { cleared: Math.min(lesson.fixedSteps, lesson.starterRight + (state.counted?.length ?? 0)) } : {}),
       });
       const after = progress.getSnapshot();
-      // A section's last lesson saves its chest, as the seven-slot lesson's ending does.
-      if (lesson !== undefined) earnChestForClear(progress, node);
+      // A section's last lesson saves its chest, as the seven-slot lesson's ending does. A practice stop earns
+      // its own gift; a checkpoint's present is opened on the map.
+      if (lesson !== undefined || sectionChestFor(node) === null) earnChestForClear(progress, node);
       // The Pro sheet may ask, on the way back to the path (upsell/upsellRule.ts).
       noteLessonClear(after);
       if (live) setBanked(diamonds);
@@ -368,17 +394,13 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
   const id = currentProblem(state);
   const entry: PoolEntry | undefined = id === null ? undefined : byId.get(id);
   const draft = pool.some((item) => item.placeholder);
-  // A lesson question must be able to count a miss: never the cannot-fail rung. The MCQ session
-  // drops a question that does not list the rung it is played at, so a first-meeting question
-  // (levels [0]) is handed over listing rung 1. Its words, options and answer are untouched.
-  const rung = (levels: readonly MasteryLevel[]): MasteryLevel => (parts && !canFail(levelOf(levels)) ? 1 : levelOf(levels));
-  const graded = (beat: McqBeat): McqBeat => (beat.levels.includes(rung(beat.levels)) ? beat : { ...beat, levels: [rung(beat.levels)] });
   const status: StatusProps = {
     state,
     shownRun,
     draft,
     poolSize: pool.length,
     onStop: () => setState(stopRun),
+    price: judged === null && state.answered === 0 ? price : 0,
     ...(laddered && pool.length > 0 ? { ladder: { rung: Math.min(ladder.rung, top), top, gotIt: ladder.gotIt } } : {}),
     ...(lesson !== undefined
       ? { bar: lesson.bar(state.counted?.length ?? 0), note: id !== null && lesson.rule.uncounted.includes(id) ? "From an earlier lesson" : null }
@@ -436,6 +458,18 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
   // A lesson's ending belongs to its caller (Wrap or "Not cleared yet"), reached through onEnd above.
   if (entry === undefined && parts) return <div className="beat-runner" role="status" aria-label="Finishing" />;
 
+  if (entry === undefined && state.challenge) {
+    return (
+      <div className="beat-runner">
+        <div className="beat-runner__stage beat-runner__stage--gutter">
+          <Suspense fallback={null}>
+            <ChallengeEnd node={node} passed={challengePassed(state)} right={state.correct} banked={banked} reducedMotion={reducedMotion} onExit={onExit} onAgain={onChallengeAgain ?? onAgain} />
+          </Suspense>
+        </div>
+      </div>
+    );
+  }
+
   if (entry === undefined) {
     return (
       // The ending drops the live count: "0 in a row" over "Lesson cleared" contradicts itself.
@@ -444,7 +478,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
           <div className="flex min-h-0 w-full flex-1 flex-col justify-center">
           <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-bb-border bg-bb-card p-6 text-center">
             <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">
-              {state.challenge ? (challengePassed(state) ? "Challenge passed" : "Not this time") : cleared(state) ? (checkpointUnitFor(node) !== null ? "Checkpoint cleared" : "Lesson cleared") : "Not cleared yet"}
+              {cleared(state) ? (checkpointUnitFor(node) !== null ? "Checkpoint cleared" : "Lesson cleared") : "Not cleared yet"}
             </h2>
             <p className="text-scale-base text-bb-foreground">{endSaid(state)}</p>
             {laddered ? (
@@ -538,7 +572,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     return (
       <div className="beat-runner">
         <div className="beat-runner__stage">
-          <Suspense fallback={<p role="status">Loading the next problem.</p>}>
+          <Suspense fallback={<PieceWait>Loading the next problem.</PieceWait>}>
             <McqRunner
               key={`owed:${key}`}
               node={node}
@@ -547,7 +581,10 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
               onExit={onExit}
               reducedMotion={reducedMotion}
               progressSlot={<RunStatus {...status} />}
-              onDone={(results) => answer(whyOwed.result, results[0] !== undefined && rightFirstTry(results[0]))}
+              onDone={(results) => {
+                const reasoned = results[0] !== undefined && rightFirstTry(results[0]);
+                commit(whyOwed.result, reasoned, !reasoned);
+              }}
             />
           </Suspense>
         </div>
@@ -558,7 +595,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     return (
       <div className="beat-runner">
         <div className="beat-runner__stage">
-          <Suspense fallback={<p role="status">Loading the next problem.</p>}>
+          <Suspense fallback={<PieceWait>Loading the next problem.</PieceWait>}>
             <McqRunner
               key={`why:${key}`}
               node={node}
@@ -578,13 +615,13 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
     <div className="beat-runner">
       {item.kind === "mcq" ? null : header}
       <div className={`beat-runner__stage${item.kind === "mcq" ? "" : " beat-runner__stage--gutter"}`}>
-        <Suspense fallback={<p role="status">Loading the next problem.</p>}>
+        <Suspense fallback={<PieceWait>Loading the next problem.</PieceWait>}>
           {item.kind === "mcq" ? (
             <McqRunner
               key={key}
               node={node}
-              level={rung(item.beat.levels)}
-              beats={[graded(state.missed.includes(entry.id) ? rotated(item.beat) : fade ? withFirstStep(node, item.beat) : item.beat)]}
+              level={gradedRung(item.beat.levels)}
+              beats={[gradedBeat(state.missed.includes(entry.id) ? rotated(item.beat) : fade ? withFirstStep(node, item.beat) : item.beat)]}
               onExit={onExit}
               reducedMotion={reducedMotion}
               hints={parts}
@@ -608,7 +645,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
             <SortBeatView
               key={key}
               content={item.content}
-              level={levelOf(item.content.beat.levels)}
+              level={gradedRung(item.content.beat.levels)}
               figures={sortFiguresFor(entry.id)}
               onResult={keepFirst}
               onContinue={() => answer(firstResult.current)}
@@ -623,16 +660,16 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
             />
           ) : null}
           {item.kind === "draw" ? (
-            <DrawBeatView key={key} beat={fade ? withFirstStep(node, item.beat) : item.beat} level={levelOf(item.beat.levels)} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
+            <DrawBeatView key={key} beat={fade ? withFirstStep(node, item.beat) : item.beat} level={gradedRung(item.beat.levels)} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
           ) : null}
           {item.kind === "keqTyped" ? (
-            <KeqTypedQuestion key={key} question={item.question} level={levelOf([2])} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
+            <KeqTypedQuestion key={key} question={item.question} level={gradedRung([2])} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
           ) : null}
           {item.kind === "nmrProduct" ? (
-            <NmrProductQuestion key={key} question={item.question} level={levelOf([1])} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
+            <NmrProductQuestion key={key} question={item.question} level={gradedRung([1])} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
           ) : null}
           {item.kind === "route" ? (
-            <RouteQuestion key={key} spec={item.spec} explanation={entry.explanation} level={levelOf(item.spec.levels)} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
+            <RouteQuestion key={key} spec={item.spec} explanation={entry.explanation} level={gradedRung(item.spec.levels)} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
           ) : null}
         </Suspense>
       </div>
@@ -745,7 +782,19 @@ function LadderPips({ rung, top, gotIt }: { readonly rung: number; readonly top:
   );
 }
 
+/** What the first answer will cost, before it is given. */
+function PriceNote({ price }: { readonly price: number }) {
+  if (price <= 0) return null;
+  return (
+    <p className="run-price">
+      Your first answer uses <ChargeMark className="run-price__bolt" />
+      {price} energy
+    </p>
+  );
+}
+
 interface StatusProps {
+  readonly price: number;
   /** The ladder's rung, on a laddered run only. */
   readonly ladder?: { readonly rung: number; readonly top: number; readonly gotIt: boolean };
   /** A lesson with parts draws its own bar here, in place of the tier count and "Stop here". */
@@ -766,7 +815,7 @@ interface StatusProps {
  * MCQ runner's own top bar (where it rides as `progressSlot`) and the header
  * the other surfaces get say the same thing.
  */
-function RunStatus({ state, shownRun, draft, poolSize, onStop, bar, note, ladder }: StatusProps) {
+function RunStatus({ state, shownRun, draft, poolSize, onStop, bar, note, ladder, price }: StatusProps) {
   // A lesson with parts: its own bar, no tier and no Stop. The lesson ends when it is cleared.
   if (bar !== undefined) {
     return (
@@ -790,6 +839,7 @@ function RunStatus({ state, shownRun, draft, poolSize, onStop, bar, note, ladder
         {ladder !== undefined ? <LadderPips {...ladder} /> : null}
         {cleared(state) && !state.finished && !state.challenge && state.exam !== true ? <ChipPress block={false} variant="quiet" onClick={onStop}>Stop here</ChipPress> : null}
       </div>
+      <PriceNote price={price} />
       {draft && showDraftMarks() ? <p className="text-scale-xs text-bb-muted-foreground">{HUMAN_GATE_MARK}</p> : null}
       {shut.length > 0 && state.best >= CLEAR_AT && !state.challenge && state.exam !== true ? (
         <p className="text-scale-xs text-bb-muted-foreground">

@@ -201,3 +201,41 @@
   transform-origin: center;
   transform-box: fill-box;
 }
+
+/* The keyboard's stops (KeyboardStops.tsx): nothing is drawn until one has keyboard focus. */
+.push-stop {
+  outline: none;
+  pointer-events: none;
+}
+.push-stop__under,
+.push-stop__ring {
+  fill: none;
+  opacity: 0;
+}
+.push-stop__under { stroke: var(--workbench, var(--bb-card)); stroke-width: 6.5; stroke-linejoin: round; }
+/* Text colour and square corners: arrows and hints are blue, and the hint is a ring. */
+.push-stop__ring { stroke: var(--bb-foreground); stroke-width: 3.5; stroke-linejoin: round; }
+.push-stop:focus-visible .push-stop__under,
+.push-stop:focus-visible .push-stop__ring {
+  opacity: 1;
+}
+/* The keys in words, at the foot of the canvas, only while the keyboard is on it. */
+.push-keytip {
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  /* Clear of Bloom, who stands in the other corner. */
+  max-width: calc(100% - 6rem);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--bb-card);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--bb-foreground);
+  pointer-events: none;
+}
+[data-pilot-canvas]:has(.push-stop:focus-visible) ~ .push-keytip {
+  display: block;
+}

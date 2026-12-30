@@ -24,7 +24,7 @@ function Tick() {
 export function PartChoice({ offer, skips, onChange }: { readonly offer: SkipOffer; readonly skips: PartSkips; readonly onChange: (skips: PartSkips) => void }) {
   const parts = [
     { id: "learn", label: "Learn", about: "the idea" },
-    { id: "starter", label: "Starter", about: "a warm-up" },
+    { id: "starter", label: "Warm-up", about: "a quick start" },
   ] as const;
   return (
     <div className="part-choice">

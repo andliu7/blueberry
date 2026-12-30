@@ -11,7 +11,7 @@
 .acct {
   --acct-ink: var(--bb-deep);
   --acct-quiet: var(--site-quiet);
-  --acct-line: color-mix(in oklab, var(--bb-border) 35%, transparent);
+  --acct-line: var(--btn-line, color-mix(in oklab, var(--bb-border) 35%, transparent));
   --acct-field: color-mix(in oklab, var(--bb-wash) 55%, var(--bb-sheet));
   --acct-red: #d92d2d;
   --acct-red-lip: #a11c1c;
@@ -20,6 +20,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  font-family: var(--font-display);
   font-size: 0.95rem;
 }
 
@@ -163,20 +164,21 @@
 /* --------------------------------------------------------------- buttons */
 
 .acct-btn {
-  --lip: color-mix(in oklab, var(--bb-blue-ink) 70%, black);
+  /* The game's 3D button (game/app/ui/press.css), with the site's blue where the game is not loaded. */
+  --lip: var(--bb-primary-lip, #1a2e75);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.9rem;
   padding: 0 1.2rem;
-  border-radius: 0.9rem;
+  border-radius: 0.875rem;
   border: 0;
-  background: var(--bb-blue-ink);
+  background: var(--bb-primary, var(--primary));
   color: #fff;
-  font: inherit;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font: 800 0.9375rem/1.1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 4px 0 var(--lip);
   transform: translateY(0);

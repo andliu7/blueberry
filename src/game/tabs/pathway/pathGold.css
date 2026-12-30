@@ -1,0 +1,78 @@
+/*
+ * A GOLD LESSON (gold.ts), and the ring on today's lessons.
+ *
+ * Gold is a state of the done node, so it keeps the done node's check mark
+ * and only its colours change. Nothing still to do is
+ * gold or amber on the path, so gold always means already won.
+ *
+ * Measured: the check #4a2f00 on the face #ffc93c is 8.2:1 by day, and
+ * #2b1a02 on #f0b429 is 9.2:1 at night.
+ */
+.path-node.path-node--gold {
+  --node-face: #ffc93c;
+  --node-face-press: #f2b71f;
+  --node-edge: #b97a00;
+  --node-line: #8a5a0c;
+  --node-ink: #4a2f00;
+  --node-glow: rgb(255 201 60 / 0.45);
+}
+.dark .path-node.path-node--gold {
+  --node-face: #f0b429;
+  --node-face-press: #d99d18;
+  --node-edge: #8a5a0c;
+  --node-line: #ffd873;
+  --node-ink: #2b1a02;
+  --node-glow: rgb(240 180 41 / 0.3);
+}
+
+/* The band of light: one pale stripe, clipped to the round face. It waits off
+   to the left and is never seen unless it is moving, so with motion turned
+   off the node is simply gold. */
+.path-gold__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.path-gold__band {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 42%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.95) 35%, rgb(255 255 255 / 0.95) 65%, transparent);
+  transform: translateX(-160%) rotate(24deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .path-gold__band--go {
+    animation: path-gold-sweep 900ms cubic-bezier(0.45, 0, 0.3, 1) 200ms 1 both;
+  }
+  @keyframes path-gold-sweep {
+    0% {
+      opacity: 1;
+      transform: translateX(-160%) rotate(24deg);
+    }
+    99% {
+      opacity: 1;
+      transform: translateX(340%) rotate(24deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(340%) rotate(24deg);
+    }
+  }
+}
+
+/* On today's plan: one dark ring round the node, with a clean gap that also
+   covers the current lesson's blue glow, so the ring reads on that node too.
+   A lesson left half done draws its progress ring in the same place instead. */
+.path-today {
+  position: absolute;
+  inset: -11px;
+  border: 4px solid var(--bb-foreground);
+  box-shadow: inset 0 0 0 5px var(--bb-card);
+  border-radius: 999px;
+  pointer-events: none;
+}

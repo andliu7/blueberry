@@ -100,3 +100,53 @@
   .cls-switch input, .cls-switch input::before { transition: none; }
 }
 html[data-motion="reduced"] .cls-switch input, html[data-motion="reduced"] .cls-switch input::before { transition: none; }
+
+/* ------------------------------------------------------------ most missed - */
+.cls-missed { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 12px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.cls-missed:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 3px; border-radius: 10px; }
+.cls-missed-count { margin-top: 4px; font-family: var(--font-display); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--bb-primary-ink); }
+.cls-missed .cls-row-line b { font-family: var(--font-display); font-weight: 700; color: var(--bb-foreground); }
+.cls-missed-title { overflow-wrap: anywhere; }
+
+/* The opened report: its name and Close stay at the top, its button at the bottom, and only the middle scrolls. */
+.cls-report .charge-panel { gap: 0; padding: 0; overflow: hidden; align-items: stretch; }
+.cls-report .charge-grabber { margin: 10px auto 0; }
+.cls-report-top { display: flex; flex: none; align-items: flex-start; gap: 12px; padding: 14px 12px 12px 18px; }
+.cls-report-name { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; padding-top: 6px; text-align: left; }
+.cls-x { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: var(--bb-muted); color: var(--bb-foreground); cursor: pointer; }
+.cls-report-body { display: flex; min-height: 0; flex-direction: column; gap: 16px; padding: 4px 18px 18px; overflow-y: auto; }
+/* On a phone the counts come straight after the picture, and the note after them. */
+.cls-report-side { display: contents; }
+.cls-report-body .cls-missed-picture { flex: none; }
+.cls-report-body .cls-told { order: 1; }
+.cls-report-foot { flex: none; padding: 12px 18px 18px; border-top: 1px solid var(--btn-line); }
+@media (min-width: 768px) {
+  .cls-report .charge-panel { width: min(54rem, calc(100% - 2rem)); }
+  .cls-report-top { padding: 20px 20px 12px 28px; }
+  .cls-report-side { display: flex; min-width: 0; flex-direction: column; gap: 14px; }
+  /* A set height, so choosing another mistake does not move the sheet. */
+  .cls-report-body { min-height: min(24.5rem, 50dvh); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; padding: 6px 28px 22px; }
+  .cls-report-foot { display: flex; justify-content: flex-end; padding: 14px 28px 22px; }
+  .cls-report-foot .btn3d { width: auto; }
+}
+.cls-missed-picture { width: 100%; margin: 0; }
+.cls-missed-picture .cls-line { margin-top: 8px; text-align: left; }
+.cls-missed-picture[data-kind="arrow"] { height: 330px; }
+.cls-missed-bench { height: 280px; border: 1px solid var(--btn-line); border-radius: 18px; background: var(--workbench, var(--bb-card)); overflow: hidden; }
+
+.cls-bars { display: flex; width: 100%; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.cls-bars li { display: flex; flex-direction: column; gap: 4px; }
+.cls-bar-note { font-family: var(--font-display); font-size: 0.9375rem; font-weight: 800; color: var(--bb-muted-foreground); }
+.cls-bar-label { font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; color: var(--bb-foreground); }
+.cls-bar-line { display: flex; align-items: center; gap: 12px; }
+.cls-bar { flex: 1; height: 14px; border-radius: 999px; background: var(--bb-muted); overflow: hidden; }
+.cls-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--bb-muted-foreground); transform-origin: left; }
+/* A wrong answer that can be pressed: the picture and the note follow it. */
+.cls-bar-pick { display: flex; width: 100%; flex-direction: column; gap: 4px; min-height: 44px; margin: 0; padding: 10px 12px; border: 2px solid var(--btn-line); border-radius: 14px; background: none; text-align: left; cursor: pointer; }
+.cls-bar-pick[aria-pressed="true"] { border-color: var(--bb-primary-ink); background: var(--bb-secondary); }
+.cls-bar-pick:focus-visible, .cls-report-body:focus-visible, .cls-x:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+[data-bar="wrong"] .cls-bar > span { background: var(--not-requested); }
+[data-bar="right"] .cls-bar > span { background: var(--good); }
+.cls-bar-line b { min-width: 1.5rem; font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; color: var(--bb-foreground); }
+.cls-told { display: flex; width: 100%; flex-direction: column; gap: 4px; text-align: left; }
+.cls-told h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--bb-foreground); }

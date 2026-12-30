@@ -16,6 +16,7 @@
 import { FocusProvider } from "./tabs/focus/FocusProvider";
 import { StrictGate } from "./tabs/focus/StrictGate";
 import { lazy, Suspense, useEffect } from "react";
+import { startLessonTimer } from "@/lib/studyPlan/measured";
 import { Shell } from "./app/Shell";
 import { useHashRoute, navigate } from "./app/useHashRoute";
 import { CHALLENGE_PARAM, hashParam, hrefForTab, hrefForOnboarding, JOIN_PARAM, type Route } from "./app/routes";
@@ -25,7 +26,12 @@ import { BootReady, Loader } from "./app/Loader";
 import { reviewCheckpointFor } from "./tabs/pathway/reviewCheckpoints";
 import { progress } from "./app/progress";
 import { adviceForNode } from "./beats/difficulty";
+import { lessonFinished, openChallengeEntry } from "./charge/challengeEntry";
+import { browserStorage } from "./resume/lessonSave";
+import { pathwayNode } from "./demo/pathwayMap";
 import { claimAppOpenGifts, watchEarnedChests } from "./chest/chestFlow";
+import { watchExtras } from "@/lib/studyPlan/extras";
+import { watchPlanDay } from "@/lib/studyPlan/planDay";
 import { isLocalHost } from "@/lib/appGate";
 import { useAuth } from "@/lib/AuthContext";
 import { isStaffRole } from "./admin/staff";
@@ -138,6 +144,23 @@ const params = new URLSearchParams(window.location.search);
 /** The measurement scripts need the canvas with no onboarding in front of it. */
 const MEASURING = params.get("auto") === "1" || params.get("stats") === "1" || params.get("targets") === "1";
 
+/** Counts the active time on a lesson, from when it opens until it is finished or left (lib/studyPlan/measured.ts). */
+function LessonTimer({ node }: { readonly node: string }) {
+  useEffect(() => {
+    const stop = startLessonTimer(node);
+    const finishes = () => progress.storedJournal().filter((event) => event.kind === "node_cleared" && event.nodeId === node).length;
+    const before = finishes();
+    const unsubscribe = progress.subscribe(() => {
+      if (finishes() > before) stop();
+    });
+    return () => {
+      unsubscribe();
+      stop();
+    };
+  }, [node]);
+  return null;
+}
+
 function AppRoutes() {
   const route = useHashRoute();
   const snapshot = useProgress();
@@ -168,6 +191,9 @@ function AppRoutes() {
   // onboarding gift and today's daily gift land. The measurement scripts get
   // no gifts, so a sheet never sits over the surface they measure.
   useEffect(() => watchEarnedChests(progress), []);
+  // After the chest watcher, so the present for both plan extras is offered too.
+  useEffect(() => watchExtras(progress), []);
+  useEffect(() => watchPlanDay(progress), []);
   useEffect(() => {
     // No gift sheet over the staff viewer either.
     if (!needsOnboarding && !joiningClass && !MEASURING && route.kind !== "gallery" && route.kind !== "admin") claimAppOpenGifts(progress);
@@ -379,12 +405,15 @@ function Body({
         {/* Keyed on node AND mode: a key change makes React throw the old
             runner away and mount a fresh one, so a Practice run can never
             carry its progress into a Challenge on the same node. */}
+        {challenge ? null : <LessonTimer key={route.node} node={route.node} />}
         <AssessmentScope active={challenge}>
         <LessonLeave
           node={route.node}
           saves={!challenge}
+          asks={challenge ? () => openChallengeEntry(progress.storedJournal(), route.node, browserStorage()) !== null : undefined}
           reducedMotion={reducedMotion}
-          onLeave={() => navigate(hrefForTab("pathway"))}
+          // Back to the unit the lesson is in, which is not always the unit the student is up to.
+          onLeave={() => navigate(pathwayNode(route.node) === null ? hrefForTab("pathway") : `${hrefForTab("pathway")}?unit=${route.node.split("-")[0]}`)}
         >
           {(exit) => (
             <BeatRunner
@@ -393,7 +422,7 @@ function Body({
               challenge={challenge}
               // The unit's pace from the real journal (beats/pace.ts). A Challenge plays the authored lesson.
               pace={challenge ? 0 : adviceForNode(progress.storedJournal(), route.node).pace}
-              clearedBefore={progress.storedJournal().some((event) => event.kind === "node_cleared" && event.nodeId === route.node)}
+              clearedBefore={lessonFinished(progress.storedJournal(), route.node)}
               reducedMotion={reducedMotion}
               onExit={exit}
             />
@@ -431,7 +460,7 @@ function Body({
     // between Focus and Sandbox keeps the shell mounted and can slide.
     return (
       <Shell route={route}>
-        <Suspense fallback={<TabSkeleton label="the sandbox" />}>
+        <Suspense fallback={<TabSkeleton label="the sandbox" variant="sandbox" />}>
           <BootReady />
           {/* Strict focus mode can switch the Sandbox off (Focus > Block apps); on by default. */}
           <StrictGate surface="sandbox">

@@ -115,4 +115,13 @@ describe("the jumps", () => {
     expect(perchOn(panel, 300, { top: 0 })).toEqual({ x: 300, y: 300 - BLOOM_PX * 0.9 + 1 });
     expect(perchOn(box(0, 10, 480, 300), 300, { top: 0 }).y).toBe(0);
   });
+  it("moves along the edge until he hides no lesson and no name", () => {
+    const panel = box(0, 400, 390, 300);
+    const node = box(150, 330, 90, 70);
+    const { x } = perchOn(panel, 160, { top: 0 }, [node]);
+    expect(x + BLOOM_PX <= node.left || x >= node.right).toBe(true);
+    expect(x).toBeGreaterThanOrEqual(2);
+    // Nowhere clear: he still stands on the edge.
+    expect(perchOn(panel, 160, { top: 0 }, [box(0, 300, 390, 100)]).x).toBe(160);
+  });
 });

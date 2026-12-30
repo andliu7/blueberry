@@ -80,11 +80,11 @@ export function ReadAlong({ explainer }: { readonly explainer: Explainer }) {
       <h4 className="font-semibold">
         {explainer.worked === true ? (
           <>
-            Worked example, step by step <span className="font-normal text-bb-muted-foreground">(about {explainer.minutes} min)</span>
+            Worked example, step by step
           </>
         ) : (
           <>
-            Show me it drawn <span className="font-normal text-bb-muted-foreground">(narrated drawing, about {explainer.minutes} min, not a filmed video)</span>
+            Show me it drawn <span className="font-normal text-bb-muted-foreground">(narrated drawing, not a filmed video)</span>
           </>
         )}
       </h4>

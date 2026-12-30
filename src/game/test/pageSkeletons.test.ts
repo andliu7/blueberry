@@ -28,11 +28,11 @@ describe("page skeletons", () => {
   });
 
   // Owner, 29 Dec 2026: the page draws itself. With reduced motion it is simply there.
-  it("opens boxes by clipping, never by stretching, and holds still under reduced motion", () => {
+  it("opens boxes with clipping and moves without laying the page out again, and holds still under reduced motion", () => {
     const css = readFileSync(fileURLToPath(new URL("../app/ui/skeleton.css", import.meta.url)), "utf8");
-    const draw = css.slice(css.indexOf("@keyframes sk-draw"), css.indexOf("@keyframes sk-cloud"));
+    const draw = css.slice(css.indexOf("@keyframes sk-drop"), css.indexOf("@keyframes sk-edge"));
     expect(draw).toContain("clip-path");
-    expect(draw).not.toMatch(/scale|height:/);
+    expect(draw).not.toMatch(/height:|width:|top:|margin/);
     const still = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
     expect(still).toMatch(/\[data-draw\][^}]*animation: none/);
   });
@@ -54,7 +54,8 @@ describe("page skeletons", () => {
     expect(at("#/app/lesson/u1-allylic")).toBe("lesson");
     expect(at("#/app/admin")).toBe("admin");
     // Being rebuilt elsewhere: the plain shape until their layouts settle.
-    expect(at("#/app/cards")).toBe("page");
+    expect(at("#/app/cards")).toBe("cards");
+    expect(at("#/app/sandbox")).toBe("sandbox");
     expect(at("#/app/focus")).toBe("page");
   });
 });

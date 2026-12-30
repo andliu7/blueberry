@@ -52,6 +52,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The endo product forms: the C=O groups end up under the new C=C, away from the CH₂ bridge.",
+            draw: "endo",
             mark: "under the new C=C",
             source: "u12-da-endo",
             quote: "The endo adduct forms: the C=O groups sit under the diene as the bonds form, so they end up under the new C=C, away from the CH₂ bridge.",
@@ -102,19 +103,19 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Trying a Diels-Alder with a diene that a ring holds s-trans.",
-        fix: "Its ends cannot reach one alkene. The diene has to be able to sit s-cis.",
+        fix: "Expect no reaction. Those ends point away from each other for good.",
         source: "u12-da-scis",
         quote: "The ring holds its two C=C pointing away from each other, s-trans. The ends cannot reach one alkene.",
       },
       {
         mistake: "Drawing trans esters from fumarate as cis on the ring.",
-        fix: "The ring keeps the alkene's pattern. Trans stays trans.",
+        fix: "Copy the alkene. Trans in gives trans out, as a racemic pair.",
         source: "u12-da-trans",
         quote: "Suprafacial addition keeps the alkene's pattern. E groups become trans on the ring, as a racemic pair.",
       },
       {
         mistake: "Heating two simple alkenes and expecting a cyclobutane.",
-        fix: "Two pi pairs is even. Use light.",
+        fix: "Heat does nothing useful here. Shine light on them.",
         source: "u12-22-count",
         quote: "Two pi pairs is even. Light makes the suprafacial path allowed.",
       },
@@ -156,6 +157,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "When a ring opens, count the pairs in the open diene. The same rule covers opening and closing.",
+            draw: "opening",
             mark: "count the pairs in the open diene",
             source: "u12-el-motion4",
             quote: "Count the pairs in the open diene: two. Even with heat is conrotatory, opening or closing.",
@@ -187,16 +189,18 @@ const STAGES: readonly GuideStage[] = [
             text: "The side with the more substituted alkene is favored.",
             mark: "more substituted alkene",
             source: "u12-cope-dimethyl",
-            quote: "A more substituted alkene favours this side.",
+            quote: "A more substituted alkene favors this side.",
           },
           {
             text: "In an oxy-Cope the product is an enol, which turns into its aldehyde.",
+            draw: "oxy",
             mark: "an enol",
             source: "u12-cope-oxy",
             quote: "In an oxy-Cope the OH carbon ends on a C=C, so the product is an enol, which turns into the aldehyde.",
           },
           {
             text: "When C3-C4 is part of a small ring, the Cope opens that ring and closes a bigger one.",
+            draw: "small",
             source: "u12-cope-ring",
             quote: "When the C3-C4 bond is in a small ring, the Cope opens that ring and the new C1-C6 bond closes a bigger one.",
           },
@@ -220,6 +224,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The [3,3] step makes a dienone first. One H then moves from the ring carbon to the O.",
+            draw: "dienone",
             mark: "a dienone first",
             source: "u12-cl-dienone",
             quote: "The pericyclic step makes a cyclohexadienone. Moving one H from ring carbon to O then gives the phenol.",
@@ -231,6 +236,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The allyl group bonds through its far end, so a methyl on that end lands on the carbon beside the ring.",
+            draw: "far",
             source: "u12-cl-crotyl",
             quote: "The allyl piece attaches through its far end, C6. A group on that end ends up on the carbon bonded to the ring.",
           },
@@ -260,6 +266,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "The three methylcyclopentadienes trade places by H shifts, and they mix at room temperature.",
+            draw: "three",
             source: "u12-15h-second",
             quote: "The three isomers mix at room temperature.",
           },
@@ -282,13 +289,13 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Stopping an oxy-Cope at the enol.",
-        fix: "The enol turns into its aldehyde. Draw the aldehyde.",
+        fix: "Move the O-H proton to carbon and draw the aldehyde.",
         source: "u12-cope-oxy",
         quote: "The [3,3] shift makes an enol, and the enol turns into its aldehyde.",
       },
       {
         mistake: "Moving a methyl that is already on the ring during an aryl Claisen.",
-        fix: "Only the allyl group moves, to the carbon beside the O.",
+        fix: "Leave the methyl where it is. Find the carbon beside the O and put the allyl there.",
         source: "u12-cl-tolyl",
         quote: "The methyl does not move. The allyl goes to the carbon beside the O, and the ring becomes a phenol again.",
       },

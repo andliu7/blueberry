@@ -120,7 +120,7 @@ def pka_of(smi: str) -> float:
     return PKA[site_of(smi)]
 
 
-def favoured(acid: str, base: str) -> str:
+def favored(acid: str, base: str) -> str:
     """'products' when the acid FORMED is the weaker one (higher pKa), 'reactants' when it is the acid CONSUMED, 'even'."""
     consumed = pka_of(acid)
     formed = pka_of(conj_acid(base))
@@ -526,8 +526,8 @@ def node_induction() -> None:
          ("ene", "The C-H of ethene", "An sp2 carbon is one third s. That helps, but it is not the most s character on offer."),
          ("yne", "The C-H of ethyne", "An sp carbon is half s. Since s orbitals sit closer to the nucleus, the anion's pair is held tightly. This C-H is the most acidic.")],
         most, "yne",
-        "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridisation is a third way, and sp beats sp2 beats sp3.",
-        pv("hybridisation of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character", OS_2),
+        "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridization is a third way, and sp beats sp2 beats sp3.",
+        pv("hybridization of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character", OS_2),
         P("C#C", "ethyne", "CC", "ethane"), level=1,
         brief="Recall from Unit 0. Compare the s character of each carbon.")
 
@@ -577,7 +577,7 @@ def scenario(node, id, acid, base, acid_cap, base_cap, prompt, explanation, leve
     read into them (owner, 15 Nov 2026: the numbers belong in the question, and the explanation
     shows them and the arithmetic)."""
     bs = base[2] if isinstance(base, tuple) else base
-    got = favoured(acid, bs)
+    got = favored(acid, bs)
     opts = {
         "products": ("products", "Products", "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."),
         "reactants": ("reactants", "Reactants", "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."),
@@ -614,7 +614,7 @@ def keq_size(node, id, acid, base, acid_cap, base_cap, level, rot, prompt, expla
     vals = {"right": e, "flip": -e, "one": naive}
     if len(set(vals.values())) != 3:
         fail(f"{id}: keq options collide {vals}")
-    side = "above one, in favour of the products" if e > 0 else "below one, in favour of the reactants"
+    side = "above one, in favor of the products" if e > 0 else "below one, in favor of the reactants"
     why = {
         "right": f"Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is {abs(e)} units, putting Keq {side}.",
         "flip": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one. Below one, it is the stronger one.",
@@ -712,7 +712,7 @@ def keq_items(node: str) -> None:
          ("nh2", "Amide ion", f"Ammonia, its acid, is pKa {g(nh3)}, a much weaker acid than the alkyne at {g(yne)}. {keq_line(nh3, yne)}, the biggest Keq of the three."),
          ("oh", "Hydroxide", f"Water, pKa {g(wat)}, is far more acidic than the alkyne at {g(yne)}. {keq_line(wat, yne)}, far below one.")],
         best, "nh2",
-        "The larger the gap in favour of the acid formed, the larger Keq, because each unit of gap is a factor of ten. "
+        "The larger the gap in favor of the acid formed, the larger Keq, because each unit of gap is a factor of ten. "
         "Only the amide ion has a conjugate acid weaker than the alkyne C-H. "
         f"Keq is ten to the power of the pKa of the acid formed minus the alkyne's {g(yne)}. "
         f"Ethoxide: {keq_line(eth, yne)}. Hydroxide: {keq_line(wat, yne)}. Amide ion: {keq_line(nh3, yne)}, the largest.",
@@ -728,7 +728,7 @@ def node_keq() -> None:
     ket, h2co3, yne, nh3 = PKA["ketone_alpha_ch"], PKA["carbonic_acid"], PKA["terminal_alkyne_ch"], PKA["amine_nh"]
     # meet 1: acetic acid + hydroxide
     scenario(node, "u2t-keq-meet-oh", "CC(=O)O", ("atom", "OH⁻", "[OH-]"), "acetic acid", "hydroxide",
-             f"Acetic acid meets hydroxide (pKa: acetic acid {g(ac)}, water {g(wat)}). Pick the favoured side.",
+             f"Acetic acid meets hydroxide (pKa: acetic acid {g(ac)}, water {g(wat)}). Pick the favored side.",
              "A proton moves to the side that holds it more tightly, which is the weaker acid. "
              "Water is a far weaker acid than a carboxylic acid, so the products win. "
              f"The acid on the left is acetic acid, pKa {g(ac)}. The acid on the right is water, pKa {g(wat)}. "
@@ -752,20 +752,20 @@ def node_keq() -> None:
         brief=f"pKa: acetic acid {g(ac)}, ethanol {g(et)}.")
     # L1
     scenario(node, "u2t-keq-ethoxide-phenol", "c1ccccc1O", "CC[O-]", "phenol", "ethoxide",
-             f"Ethoxide meets phenol (pKa: phenol {g(ph)}, ethanol {g(et)}). Pick the favoured side.",
+             f"Ethoxide meets phenol (pKa: phenol {g(ph)}, ethanol {g(et)}). Pick the favored side.",
              "Phenol is the stronger acid and ethanol the weaker, so the proton moves to ethoxide and the products win. The acid formed is the weaker one. "
              f"The acid on the left is phenol, pKa {g(ph)}. The acid on the right is ethanol, pKa {g(et)}. "
              f"Ethanol has the higher pKa, so it is the weaker acid. {keq_line(et, ph)}.", 1,
              brief="Find the acid used up and the acid formed, then ask which of them is weaker.")
     scenario(node, "u2t-keq-phenoxide-ethanol", "CCO", "[O-]c1ccccc1", "ethanol", "phenoxide",
-             f"Phenoxide meets ethanol (pKa: ethanol {g(et)}, phenol {g(ph)}). Pick the favoured side.",
+             f"Phenoxide meets ethanol (pKa: ethanol {g(et)}, phenol {g(ph)}). Pick the favored side.",
              "Now the proton would have to move from the weaker acid to the weaker base. "
              "It does not, because ethanol holds its proton better than phenol does, so the reactants win. "
              f"The acid on the left is ethanol, pKa {g(et)}. The acid on the right is phenol, pKa {g(ph)}. "
              f"Ethanol has the higher pKa, so it is the weaker acid. {keq_line(ph, et)}.", 1,
              brief="The same two compounds as before, with the roles swapped. Check the acid formed.")
     scenario(node, "u2t-keq-hydroxide-ketone", "CC(C)=O", ("atom", "OH⁻", "[OH-]"), "acetone", "hydroxide",
-             f"Hydroxide meets acetone (pKa: acetone α-H {g(ket)}, water {g(wat)}). Pick the favoured side.",
+             f"Hydroxide meets acetone (pKa: acetone α-H {g(ket)}, water {g(wat)}). Pick the favored side.",
              "Water is a stronger acid than a ketone C-H, so the reactants win. A little enolate still forms, and later units use that small amount. "
              f"The acid on the left is the acetone C-H next to the C=O, pKa {g(ket)}. The acid on the right is water, pKa {g(wat)}. "
              f"The C-H has the higher pKa, so it is the weaker acid. {keq_line(wat, ket)}: small, but not zero.", 1,
@@ -793,7 +793,7 @@ def node_keq() -> None:
         tiles={"oh": oc.small("hydroxide"), "oet": oc.small("ethoxide"), "nh2": oc.small("amide")})
     # L2: bicarbonate extraction
     scenario(node, "u2t-keq-bicarbonate", "c1ccccc1O", "[O-]C(O)=O", "phenol", "bicarbonate",
-             f"Phenol meets bicarbonate (pKa: phenol {g(ph)}, carbonic acid {g(h2co3)}). Pick the favoured side.",
+             f"Phenol meets bicarbonate (pKa: phenol {g(ph)}, carbonic acid {g(h2co3)}). Pick the favored side.",
              "Carbonic acid is the stronger acid, so bicarbonate cannot take the proton off phenol in any useful amount. "
              "This is why a phenol stays in the organic layer in a bicarbonate wash. "
              f"The acid on the left is phenol, pKa {g(ph)}. The acid on the right is carbonic acid, pKa {g(h2co3)}. "
@@ -882,22 +882,22 @@ def node_resonance() -> None:
     # L2: bond lengths COT
     mcq(node, "u2t-res-lengths-cot",
         "One ring has six equal C-C bonds. Choose it.",
-        [("cot", "Cyclooctatetraene", "It is a tub with alternating short and long bonds. Its p orbitals do not overlap round the whole ring. Without delocalisation, nothing evens the bonds out."),
+        [("cot", "Cyclooctatetraene", "It is a tub with alternating short and long bonds. Its p orbitals do not overlap round the whole ring. Without delocalization, nothing evens the bonds out."),
          ("benz", "Benzene", "Its p orbitals overlap all the way round a flat ring. The pi electrons spread out, leaving every bond the same length."),
          ("both", "Both of them", "Only one is flat with a continuous loop of p orbitals. The other folds into a tub.")],
         "benz", "benz",
-        "Equal bond lengths are the sign of true delocalisation. Benzene has it because its p orbitals overlap all the way round a flat ring, and the tub-shaped cyclooctatetraene does not.",
+        "Equal bond lengths are the sign of true delocalization. Benzene has it because its p orbitals overlap all the way round a flat ring, and the tub-shaped cyclooctatetraene does not.",
         pv(f"MMFF geometry: benzene ring C-C spread {spread_b:.3f}, cyclooctatetraene spread {spread_c:.3f} angstroms", OS_15),
         P("c1ccccc1", "benzene", "C1=CC=CC=CC=C1", "cyclooctatetraene"), level=u.L2,
         brief="One of these is flat with a continuous loop of p orbitals. The other is not.")
     # L2: thermochem (authored)
     mcq(node, "u2t-res-hydrogenation",
-        "Benzene releases less heat on hydrogenation than a localised triene. Pick what it shows.",
-        [("stable", "Benzene is more stable than a localised triene", "Resonance lowers benzene's energy before the reaction starts. Starting lower, it has less to release when hydrogen saturates the ring."),
-         ("unstable", "Benzene is less stable than a localised triene", "If it were, it would give off more heat. It gives off less, so it started lower in energy."),
-         ("same", "Benzene is about as stable as a localised triene", "Then the heats would match. They do not. The gap between them is the extra stability from delocalisation.")],
+        "Benzene releases less heat on hydrogenation than a localized triene. Pick what it shows.",
+        [("stable", "Benzene is more stable than a localized triene", "Resonance lowers benzene's energy before the reaction starts. Starting lower, it has less to release when hydrogen saturates the ring."),
+         ("unstable", "Benzene is less stable than a localized triene", "If it were, it would give off more heat. It gives off less, so it started lower in energy."),
+         ("same", "Benzene is about as stable as a localized triene", "Then the heats would match. They do not. The gap between them is the extra stability from delocalization.")],
         "stable", "stable",
-        "Less heat out means benzene started lower in energy. The gap is the resonance stabilisation of benzene, about 36 kcal per mole.",
+        "Less heat out means benzene started lower in energy. The gap is the resonance stabilization of benzene, about 36 kcal per mole.",
         pv("textbook fact, not derivable from RDKit", OS_15, "the hydrogenation heats are a textbook value; confirm the owner wants thermochemistry in Unit 2"),
         S("c1ccccc1", "benzene"), level=u.L2)
     # match: carbons sharing charge
@@ -1462,7 +1462,7 @@ def worked_and_mixups() -> None:
     ba, mam = "OC(=O)c1ccccc1", "C[NH3+]"
     used, formed = pka_of(ba), pka_of(mam)
     mcq(node, "u2-keq-worked",
-        f"Benzoic acid (pKa {g(used)}) meets methylamine (methylammonium pKa {g(formed)}). Pick the favoured side.",
+        f"Benzoic acid (pKa {g(used)}) meets methylamine (methylammonium pKa {g(formed)}). Pick the favored side.",
         [("r", "The reactants", "The acid on the left is the stronger one. A proton moves away from a stronger acid."),
          ("p", "The products", f"Methylammonium, pKa {g(formed)}, is the weaker acid, so the equilibrium rests on its side."),
          ("e", "Neither side", f"The two pKa values are {g(formed - used)} units apart. One side clearly wins.")],
@@ -1475,9 +1475,9 @@ def worked_and_mixups() -> None:
     mcq(node, "u2-keq-slip-stronger",
         f"A student says acetic acid and hydroxide sit on the stronger acid's side. Find the slip.",
         [("weaker", "It rests on the weaker acid", f"The proton ends on the base that holds it best. Water, pKa {g(wat)}, is the weaker acid, so the products win."),
-         ("even", "Neither side is favoured", f"The pKa values, {g(ac)} and {g(wat)}, are far apart. One side wins clearly."),
+         ("even", "Neither side is favored", f"The pKa values, {g(ac)} and {g(wat)}, are far apart. One side wins clearly."),
          ("none", "There is no slip", "The stronger acid gives its proton away. Its side is the one that empties.")],
-        "weaker" if favoured("CC(=O)O", "[OH-]") == "products" else None, "weaker",
+        "weaker" if favored("CC(=O)O", "[OH-]") == "products" else None, "weaker",
         f"A common mix-up. An equilibrium rests on the weaker acid. Acetic acid is {g(ac)} and water {g(wat)}, so water is the weaker acid and {keq_line(wat, ac)}.",
         pv("course pKa table: the acid formed has the higher pKa, so the products win", OS_2),
         P("CC(=O)O", "acetic acid", ("atom", "OH⁻"), "hydroxide"), level=1,
@@ -1487,10 +1487,10 @@ def worked_and_mixups() -> None:
     mcq(node, "u2-keq-slip-zero",
         f"A student says Keq near {tenpow(e)} means no enolate forms at all. Find the slip.",
         [("big", "That Keq is large", "A negative power of ten is a small number, below one."),
-         ("some", "A small Keq still leaves some product", "Below one means the reactants are favoured, not that nothing forms. A small, steady amount of enolate is always there."),
+         ("some", "A small Keq still leaves some product", "Below one means the reactants are favored, not that nothing forms. A small, steady amount of enolate is always there."),
          ("none", "There is no slip", "Keq is a ratio. It reaches zero only if no product forms, and it never does here.")],
         "some" if e < 0 else None, "some",
-        f"A common mix-up. Acetone's C-H is {g(ket)} and water {g(wat)}, so {keq_line(wat, ket)}. That favours the reactants, yet some enolate is always present, and enolate chemistry runs on it.",
+        f"A common mix-up. Acetone's C-H is {g(ket)} and water {g(wat)}, so {keq_line(wat, ket)}. That favors the reactants, yet some enolate is always present, and enolate chemistry runs on it.",
         pv("course pKa table: the gap is read off the ketone alpha C-H and water", OS_2),
         P("CC(C)=O", "acetone", ("atom", "OH⁻"), "hydroxide"), level=1,
         brief=f"pKa: acetone α-H {g(ket)}, water {g(wat)}.")
@@ -1697,7 +1697,7 @@ def quiz_a() -> None:
     # 2. Which side wins (L2): ethanol and the amide ion, course pKa values shown.
     et, nh3 = PKA["alcohol"], PKA["amine_nh"]
     scenario(node, "u2-qa-keq-side", "CCO", ("atom", "NH₂⁻", "[NH2-]"), "ethanol", "amide ion",
-             f"Ethanol meets the amide ion, NH₂⁻ (pKa: ethanol {g(et)}, ammonia {g(nh3)}). Pick the favoured side.",
+             f"Ethanol meets the amide ion, NH₂⁻ (pKa: ethanol {g(et)}, ammonia {g(nh3)}). Pick the favored side.",
              f"The acid on the left is ethanol, pKa {g(et)}. The acid on the right is ammonia, pKa {g(nh3)}. "
              f"Ammonia has the higher pKa, so it is the weaker acid and the products win. {keq_line(nh3, et)}, so the step runs one way.",
              u.L2, brief="Find the acid you start with and the acid you would make. The weaker one holds the proton.")
@@ -1932,7 +1932,7 @@ def dec04_additions() -> None:
         [("prod", "The products win", f"That needs the acid formed to be weaker. Benzoic acid is {g(bz)}, the same as acetic acid."),
          ("even", "Neither side wins", f"Keq is 10 to the power ({g(bz)} − {g(ac)}), which is 10⁰ = 1. Equal pKa values mean the proton is shared evenly."),
          ("react", "The reactants win", "That needs the acid you start with to be the weaker one. Here neither is weaker.")],
-        "even" if favoured("CC(=O)O", bzo) == "even" else None, "even",
+        "even" if favored("CC(=O)O", bzo) == "even" else None, "even",
         "The equilibrium rests on the weaker acid. When both acids have the same pKa, neither is weaker, so Keq is 1 and both sides are present in about equal amounts.",
         pv(f"course pKa table: carboxylic acid {ac} for both acids, gap 0", OS_2),
         P("CC(=O)O", "acetic acid", bzo, "benzoate"), level=1,

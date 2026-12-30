@@ -108,6 +108,8 @@
   transition: transform var(--bb-dur-release) var(--bb-ease-spring),
               box-shadow var(--bb-dur-release) var(--bb-ease-spring);
 }
+/* The clouds look blanks --site-edge for its flat cards, and that took the button's ledge too. */
+:root[data-look="white"]:not(.dark) .sch-btn { --site-edge: #142361; }
 .sch-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--site-edge); }
 .sch-btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--site-edge);
                   transition-duration: var(--bb-dur-press); transition-timing-function: ease-out; }

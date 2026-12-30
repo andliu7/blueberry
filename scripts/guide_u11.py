@@ -18,7 +18,7 @@ import sys
 
 from rdkit import Chem
 
-from guide_kit import PLUS, arrow, charge_edit, focus, header, named, only, react, run
+from guide_kit import draw, forms, mol, PLUS, arrow, charge_edit, focus, header, named, only, react, run
 from guide_u1 import contributors
 
 PHENOL = "Oc1ccccc1"
@@ -45,6 +45,23 @@ def build() -> dict:
         "panels": [named(phenoxide, "phenoxide"), PLUS, named("CBr", "bromomethane"), arrow("SN2"),
                    focus(named(anisole, "anisole"))],
     }
+    return add_draws(ex)
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    phenoxide, seen = charge_edit(PHENOL, "O", 0, -1), {"ortho": 0}
+
+    def each(m: Chem.Mol, atom: Chem.Atom) -> str:
+        name = where(m, atom.GetIdx())
+        if "ortho" not in name:
+            return name.replace("Charge on", "On")
+        seen["ortho"] += 1
+        return "On ortho C" if seen["ortho"] == 1 else "On the other ortho C"
+
+    draw(ex, "u11-acidity", "forms", *forms(phenoxide, each))
+    draw(ex, "u11-acidity", "alcohol", named(PHENOL, "phenol", "pKa about 10"), {"kind": "break"}, named("OC1CCCCC1", "cyclohexanol", "pKa about 16"))
+    draw(ex, "u11-acidity", "nitro", focus(mol("O=C1C=CC(=[N+]([O-])[O-])C=C1", "4-Nitrophenoxide, − on the nitro O", hi=("[N+]([O-])[O-]",))))
     return ex
 
 

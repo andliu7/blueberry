@@ -6,12 +6,16 @@
  * amount or a chance: both are read from @blueberry/economy (CHEST_REWARD,
  * STREAK_MILESTONES), the same tables the balance is worked out from.
  *
- * NOTHING IS ROLLED. Every kind of present has one possible reward, so its
- * chance is 100% and the table says "always". The rows still carry a chance
- * and are grouped by present, so the popup needs no change if a present ever
- * gets a second outcome: give PRESENT_OUTCOMES more than one entry.
+ * THE COINS ARE NEVER ROLLED. Every kind of present pays one amount, so its
+ * chance is 100%. The rows still carry a chance and are grouped by present, so
+ * the popup needs no change if a present ever gets a second amount: give
+ * PRESENT_OUTCOMES more than one entry.
+ *
+ * THE FLASHCARDS ARE. cardChanceRows() is the economy's own CARD_GIFT_TIERS,
+ * the table the roll itself uses, so the popup cannot print other odds.
  */
 import {
+  CARD_GIFT_TIERS,
   CHEST_REWARD,
   DIAMONDS_STREAK_MILESTONE,
   STREAK_MILESTONES,
@@ -19,10 +23,10 @@ import {
   type ChestSource,
 } from "@blueberry/economy";
 
-export type TierId = "common" | "rare" | "super" | "epic" | "legendary";
+export type TierId = "common" | "rare" | "super" | "epic" | "legendary" | "mythic";
 
 /** Lowest to highest. The four names the shop also uses keep the shop's colours (tierTag.css). */
-export const TIERS: readonly TierId[] = ["common", "rare", "super", "epic", "legendary"];
+export const TIERS: readonly TierId[] = ["common", "rare", "super", "epic", "legendary", "mythic"];
 
 export const TIER_NAME: Readonly<Record<TierId, string>> = {
   common: "Common",
@@ -30,6 +34,7 @@ export const TIER_NAME: Readonly<Record<TierId, string>> = {
   super: "Super rare",
   epic: "Epic",
   legendary: "Legendary",
+  mythic: "Mythic",
 };
 
 /**
@@ -68,7 +73,26 @@ export const PRESENT_OUTCOMES: Readonly<Record<ChestSource, readonly ChestReward
   section_final: [CHEST_REWARD.section_final],
   daily_quest: [CHEST_REWARD.daily_quest],
   daily_gift: [CHEST_REWARD.daily_gift],
+  plan_extras: [CHEST_REWARD.plan_extras],
+  lesson: [CHEST_REWARD.lesson],
+  plan_day: [CHEST_REWARD.plan_day],
 };
+
+export interface CardChanceRow {
+  /** Null is the row for no flashcards. */
+  readonly tier: TierId | null;
+  readonly cards: number;
+  readonly chance: number;
+}
+
+/** The chance of flashcards in a daily or lesson gift, commonest first, then coins only. Adds up to 1. */
+export function cardChanceRows(): readonly CardChanceRow[] {
+  const held = CARD_GIFT_TIERS.reduce((sum, row) => sum + row.perThousand, 0);
+  return [
+    ...CARD_GIFT_TIERS.map((row) => ({ tier: row.tier, cards: row.cards, chance: row.perThousand / 1000 })),
+    { tier: null, cards: 0, chance: (1000 - held) / 1000 },
+  ];
+}
 
 export interface ChanceRow {
   readonly source: ChestSource;

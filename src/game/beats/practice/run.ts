@@ -112,11 +112,21 @@ export interface LessonRule {
   readonly uncounted: readonly string[];
   /** A hard drawing lesson: one of these must be answered right before it clears. Null otherwise. */
   readonly making: readonly string[] | null;
+  /**
+   * A review that can turn the lesson gold (tabs/pathway/gold.ts). It asks its whole queue while nothing is wrong, so
+   * gold takes more than the two or three answers that clear a lesson. The first slip puts the normal ending back.
+   */
+  readonly full?: boolean;
 }
 
 /** A lesson's Practice over a queue plan.ts already mixed. A repeated id is dropped. */
 export function startLessonRun(ids: readonly string[], lesson: LessonRule): PracticeRunState {
   return { ...startPracticeRun(ids), lesson, counted: [], made: false };
+}
+
+/** A miss, a hint or a wrong reason: this review cannot be perfect now, so it ends where any lesson does. */
+export function endPerfectReview(state: PracticeRunState): PracticeRunState {
+  return state.lesson?.full === true ? { ...state, lesson: { ...state.lesson, full: false } } : state;
 }
 
 /** Missed questions still waiting to come back. Each must be answered right before a lesson clears. */
@@ -181,7 +191,8 @@ function answerLesson(state: PracticeRunState, rule: LessonRule, id: string, cor
     counted: adds ? [...counted, id] : counted,
     made: state.made === true || (correct && rule.making !== null && rule.making.includes(id)),
   };
-  return { ...next, finished: lessonCleared(next) || answered >= rule.cap || queue.length === 0 };
+  const more = rule.full === true && next.missed.length === 0;
+  return { ...next, finished: (lessonCleared(next) && !more) || answered >= rule.cap || queue.length === 0 };
 }
 
 /** A session over a pool, in authored order. A repeated id is dropped: a pool never pads. */

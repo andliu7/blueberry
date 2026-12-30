@@ -7,9 +7,11 @@
  *   #/app/pathway?unit=u1&guide=u1      the Unit 1 guide, its default stage
  *   #/app/pathway?unit=u1&guide=u1.b    the same guide with stage b open
  *
- * Written with history.replaceState, so opening a fold never adds a history
- * entry and never fires hashchange (the guide closes itself on a hashchange,
- * because that is how a lesson start leaves the page). The pathway reopens
+ * Opening the guide adds ONE history entry, so the browser's Back closes it and
+ * lands on the path (29 Dec: it used to leave the path altogether). Opening a
+ * fold rewrites that entry, so folds never pile up. Neither fires hashchange;
+ * Back does, and the guide closes itself on a hashchange, which is also how a
+ * lesson start leaves the page. The pathway reopens
  * the guide when it mounts on a hash that names it (PathwayTab, OrgoMapTrack).
  *
  * How far the student had scrolled is a per-tab convenience, so it sits in
@@ -35,6 +37,17 @@ export function guideParam(spot: GuideSpot): string {
   return spot.stage === null ? spot.unit : `${spot.unit}.${spot.stage}`;
 }
 
+/** The mark on the history entry the guide added itself, so closing knows it may step back off it. */
+const OURS = "bbGuide";
+const ours = () => (window.history.state as Record<string, unknown> | null)?.[OURS] === true;
+
+/** Closing by hand: step back off the guide's own entry, or, when a link opened the guide, take it out of the address. */
+export function leaveGuideHash(): void {
+  if (typeof window === "undefined") return;
+  if (guideInHash() !== null && ours()) window.history.back();
+  else writeGuideToHash(null);
+}
+
 export function writeGuideToHash(spot: GuideSpot | null): void {
   if (typeof window === "undefined") return;
   const hash = window.location.hash;
@@ -46,7 +59,10 @@ export function writeGuideToHash(spot: GuideSpot | null): void {
   const query = params.toString();
   const next = query === "" ? path : `${path}?${query}`;
   if (next === hash) return;
-  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${next}`);
+  const url = `${window.location.pathname}${window.location.search}${next}`;
+  // The first write, from a path with no guide in its address, is the student opening it.
+  if (spot !== null && guideInHash() === null) window.history.pushState({ ...(window.history.state as object | null), [OURS]: true }, "", url);
+  else window.history.replaceState(window.history.state, "", url);
 }
 
 const SCROLL_KEY = "bb.guide.scroll";

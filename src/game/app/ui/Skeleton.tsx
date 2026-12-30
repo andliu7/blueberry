@@ -10,15 +10,16 @@
  * the entry chunk; the real pages' CSS arrives WITH their lazy chunk, so it
  * cannot be borrowed here. When a page's layout changes, change its variant.
  *
- * THE PAGE DRAWS ITSELF (owner, 29 Dec 2026, from Wonder's launch video): a
- * dashed line runs across the top of each box, the box opens down from it, and
- * a sky-blue glow drifts through until the real page arrives. It runs top to
- * bottom. Under reduced motion everything is simply there. Every block is aria-hidden; the one thing a screen
+ * THE PAGE SLIDES IN (owner, 29 Dec 2026, from Wonder's launch video): each box
+ * slides down into its place, bottom edge first, fast and then slow, and a blue
+ * light runs clockwise around it until the real page arrives the same way
+ * (reveal.ts). It runs top to bottom. Under reduced motion everything is simply there. Every block is aria-hidden; the one thing a screen
  * reader hears is "Loading <label>" from the status region.
  */
 
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { Route } from "../routes";
+import { revealPage } from "./reveal";
 import "./skeleton.css";
 
 /** Which page a skeleton stands in for. NOTES: reports/skeletons-dec01/NOTES.md. */
@@ -35,7 +36,9 @@ export type SkeletonVariant =
   | "spectra"
   | "periodic"
   | "admin"
-  | "wheel";
+  | "wheel"
+  | "cards"
+  | "sandbox";
 
 /* ------------------------------------------------------------------ parts */
 
@@ -72,22 +75,20 @@ function PathRail({ row = false }: { readonly row?: boolean }) {
   );
 }
 
+/** Measured at 390 and 1280, 29 Dec: the unit card, the section's name and its flashcards key, then the stops. */
 function PathSkeleton() {
   return (
-    <div className="sk-path">
-      <PathRail />
-      {/* PathwayTab's own wrapper: mx-auto max-w-2xl p-4 pb-16 md:p-6 md:pb-6, gap 4. */}
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4 pb-16 md:p-6 md:pb-6">
+    <div className="sk-path sk-path--road">
+      <div className="mx-auto w-full max-w-2xl p-4 pb-16 md:p-6 md:pb-6">
         <div className="sk-path__bar">
           <Bone className="sk-path__card" />
-          <div className="sk-path__prog">
-            <Bone className="sk-path__track" />
-            <Line fs={13} lh={20} w="2.25rem" />
-          </div>
+          <Bone className="sk-path__track" />
         </div>
         <div className="sk-path__section">
-          <Bone className="sk-path__divider" />
-          <Bone className="sk-path__cards-link" />
+          <div className="sk-path__divider">
+            <Line fs={20} lh={26} w="11rem" />
+            <Bone className="sk-path__cards" />
+          </div>
           {PATH_WIND.map((wind, index) => (
             <div key={index} className="sk-path__row">
               <Bone className="sk-path__node" style={{ "--wind": wind } as CSSProperties} />
@@ -243,51 +244,115 @@ function QuizSkeleton() {
 
 /* ------------------------------------------------------------------ the Feed */
 
-/** The first stream card (the streak nudge): a 156px banner, a "when" line, the line itself, an outline key. */
-function FeedPost() {
+/** The day's three quests: a heading, then a row each. Beside the column from 1024, under it before that. */
+function FeedQuests() {
   return (
-    <div className="sk-feed__card sk-panel">
-      <Bone className="sk-feed__banner" />
-      <Line fs={14} lh={21} w="3.5rem" />
-      {/* The line wraps to two on a phone. */}
-      <div className="flex flex-col">
-        <Line fs={19} lh={25} w="70%" />
-        <div className="sm:hidden">
-          <Line fs={19} lh={25} w="25%" />
-        </div>
+    <div className="flex flex-col">
+      <Line fs={22} lh={25} w="7.8rem" className="mb-4" />
+      <div className="flex flex-col gap-3">
+        {[0, 1, 2].map((index) => (
+          <Bone key={index} className="h-[86px] w-full rounded-[18px]" />
+        ))}
       </div>
-      <Bone className="h-12 w-44 rounded-2xl" />
     </div>
   );
 }
 
-/** feed/FeedTab.tsx in social.css's grid: the column, and from 1024 a 20rem rail. Measured at 1280, 2 Dec. */
+/** feed/FeedTab.tsx in social.css's grid. Measured at 390 and 1280, 29 Dec. */
 function FeedSkeleton() {
   return (
     <div className="sk-feed">
       <div className="sk-feed__main">
         {/* The phone-only "Feed" title (md:sr-only on the real page). */}
-        <div className="md:hidden">
+        <div className="-mb-1 md:hidden">
           <Line fs={28} lh={42} w="5rem" />
         </div>
-        {/* Welcome back: a head row with Bloom, the next-lesson line, the full-width key. */}
+        {/* The first card: Bloom, a heading, two lines, the full-width key. */}
         <div className="sk-feed__welcome sk-panel">
-          <div className="flex h-16 items-center justify-between">
-            <Line fs={24} lh={30} w="11rem" />
-            <Bone className="h-10 w-10 rounded-full" />
-          </div>
-          <Line fs={16} lh={24} w="45%" />
-          <Bone className="h-12 w-full rounded-2xl" />
+          <Bone className="h-14 w-14 rounded-full" />
+          <Line fs={24} lh={30} w="13rem" className="mt-6" />
+          <Line fs={16} lh={24} w="70%" />
+          <Line fs={16} lh={24} w="6rem" />
+          <Bone className="mt-auto h-[52px] w-full rounded-2xl" />
         </div>
-        <div className="flex flex-col">
-          <FeedPost />
-          <FeedPost />
+        <Bone className="h-[61px] w-full rounded-[22px]" />
+        <div className="h-[111px] px-1 md:h-[88px]">
+          <Line fs={14} lh={21} w="4.5rem" />
+          <Line fs={16} lh={23} w="85%" />
+          <div className="md:hidden">
+            <Line fs={16} lh={23} w="20%" />
+          </div>
+          <Line fs={15} lh={44} w="7rem" />
+        </div>
+        <div className="lg:hidden">
+          <FeedQuests />
         </div>
       </div>
       <div className="sk-feed__rail">
-        <Line fs={22} lh={25} w="4.5rem" />
-        <Bone className="h-[66px] w-full rounded-2xl" />
-        <Bone className="h-[66px] w-full rounded-2xl" />
+        <FeedQuests />
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Cards and the Sandbox */
+
+/** tabs/cards/CardsTab.tsx: today's review with its week, then the shelves. Measured at 390 and 1280, 29 Dec. */
+function CardsSkeleton() {
+  return (
+    <div className="sk-shelf">
+      <div className="sk-shelf__hero sk-panel">
+        <div className="flex h-[88px] justify-between gap-4 md:h-[72px]">
+          <div className="flex flex-1 flex-col">
+            <Line fs={14} lh={20} w="7rem" />
+            <Line fs={16} lh={23} w="95%" />
+            <Line fs={16} lh={23} w="60%" />
+          </div>
+          <Bone className="h-16 w-16 rounded-full" />
+        </div>
+        <div className="mt-3.5 flex h-[91px] items-end gap-2">
+          {[0, 1, 2, 3, 4, 5, 6].map((index) => (
+            <Bone key={index} className="h-10 min-w-0 flex-1 rounded-lg" />
+          ))}
+        </div>
+      </div>
+      <div className="mt-6 flex h-[47px] items-center justify-between">
+        <Line fs={20} lh={25} w="6.2rem" />
+        <Bone className="h-[47px] w-[8.6rem] rounded-2xl" />
+      </div>
+      <Bone className="mt-2.5 h-[86px] w-full rounded-[18px]" />
+      <Bone className="mt-2.5 h-[86px] w-full rounded-[18px]" />
+      <Line fs={20} lh={25} w="9rem" className="mt-6" />
+      <Line fs={15} lh={20} w="17rem" className="mt-2.5" />
+      <Bone className="mt-2.5 h-[95px] w-full rounded-[18px] md:h-[78px]" />
+      <Line fs={20} lh={25} w="14rem" className="mt-6" />
+    </div>
+  );
+}
+
+/** sandbox/SandboxPage.tsx: the modes, the name bar, the two views of the molecule, the tools. Measured 29 Dec. */
+function SandboxSkeleton() {
+  return (
+    <div className="sk-sbx">
+      <div className="sk-sbx__head">
+        <div className="flex items-center gap-2.5">
+          <Bone className="h-10 w-10 rounded-xl" />
+          <Line fs={24} lh={36} w="6.5rem" />
+        </div>
+        <Bone className="sk-sbx__modes" />
+      </div>
+      <div className="sk-sbx__bar sk-panel">
+        <Bone className="h-11 w-full rounded-xl" />
+        <div className="mt-3 flex gap-1.5 overflow-hidden">
+          {[107, 107, 190, 76, 131, 135].map((px, index) => (
+            <Bone key={index} className="h-[37px] rounded-full" style={{ width: px }} />
+          ))}
+        </div>
+      </div>
+      <Bone className="sk-sbx__switch" />
+      <div className="sk-sbx__stage">
+        <Bone className="sk-sbx__flat" />
+        <Bone className="sk-sbx__solid" />
       </div>
     </div>
   );
@@ -353,32 +418,27 @@ function MeSkeleton() {
 function GlossarySkeleton() {
   return (
     <div className="min-h-dvh bg-bb-background">
+      {/* The bar that stays put: back, search, sort. */}
       <div className="border-b-2 border-bb-border">
-        <div className="mx-auto flex max-w-[44rem] items-center gap-2 px-4 py-1.5">
-          <Bone className="-ml-2 h-11 w-11 rounded-full" />
-          <Line fs={20} lh={28} w="6rem" />
-          <Line fs={15} lh={44} w="6.5rem" className="ml-auto" />
+        <div className="mx-auto flex h-[60px] max-w-[44rem] items-center gap-2 px-2">
+          <Bone className="h-11 w-11 rounded-full" />
+          <Bone className="h-12 min-w-0 flex-1 rounded-[0.875rem]" />
+          <Bone className="h-12 w-[50px] rounded-[0.875rem] sm:w-[87px]" />
         </div>
       </div>
       <div className="mx-auto max-w-[44rem] px-4 pt-4 pb-16">
-        <div className="grid gap-3">
-          <div className="grid gap-1">
-            <Line fs={14} lh={20} w="9rem" />
-            <Bone className="h-12 w-full rounded-[0.875rem]" />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {[3.3, 8.6, 7, 5.1, 8.3].map((rem, index) => (
-              <Bone key={index} className="h-11 rounded-full" style={{ width: `${rem}rem` }} />
-            ))}
-          </div>
-          <div className="grid gap-1">
-            <Line fs={14} lh={20} w="8rem" />
-            <Bone className="h-12 w-full rounded-[0.875rem]" />
-          </div>
+        <div className="flex h-11 items-center justify-between">
+          <Line fs={28} lh={42} w="7.2rem" />
+          <Line fs={15} lh={44} w="6rem" />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {[53, 137, 112, 82, 133].map((px, index) => (
+            <Bone key={index} className="h-11 rounded-full" style={{ width: px }} />
+          ))}
         </div>
         <Line fs={14} lh={21} w="5rem" className="mt-4" />
         {/* The first section's heading, then its entry cards: a small drawing centred in the art column, a title, two lines. */}
-        <Line fs={22} lh={33} w="8.5rem" className="mt-[26px] mb-1" />
+        <Line fs={22} lh={33} w="8.5rem" className="mt-6 mb-2.5" />
         {[0, 1, 2, 3].map((index) => (
           <div key={index} className="sk-gl__card sk-panel">
             <div className="sk-gl__art">
@@ -602,6 +662,8 @@ const VARIANTS: Record<SkeletonVariant, () => ReactNode> = {
   lesson: LessonSkeleton,
   quiz: QuizSkeleton,
   feed: FeedSkeleton,
+  cards: CardsSkeleton,
+  sandbox: SandboxSkeleton,
   me: MeSkeleton,
   glossary: GlossarySkeleton,
   spectra: SpectraSkeleton,
@@ -620,6 +682,7 @@ export function skeletonVariantFor(route: Route): SkeletonVariant {
   if (route.kind === "glossary") return "glossary";
   if (route.kind === "admin") return "admin";
   if (route.kind === "shop") return "shop";
+  if (route.kind === "sandbox") return "sandbox";
   if (route.kind !== "tab") return "page";
   switch (route.tab) {
     case "pathway":
@@ -633,7 +696,8 @@ export function skeletonVariantFor(route: Route): SkeletonVariant {
     case "periodic":
       return "periodic";
     case "cards":
-      // A reaction type's wheel (#/app/cards/wheel/<group>[/<id>]); the picker and the shelf are still the plain page.
+      // A reaction type's wheel is #/app/cards/wheel/<group>[/<id>]; the picker is still the plain page.
+      if (route.rest.length === 0) return "cards";
       return route.rest[0] === "wheel" && route.rest[1] !== undefined ? "wheel" : "page";
     default:
       return "page";
@@ -658,6 +722,13 @@ function useDrawOrder() {
       block.style.setProperty("--sk-at", `${Math.round(turn)}ms`);
       block.dataset.draw = height >= 40 && width >= 120 ? "box" : Math.abs(width - height) < 12 ? "dot" : "bar";
     });
+    const place = root.current.parentElement;
+    // Runs as these boxes leave. The real page is in by the end of this task, before the browser paints it. When
+    // another loading screen took over, there is no page to show yet.
+    return () =>
+      queueMicrotask(() => {
+        if (place !== null && place.querySelector("[data-skeleton]") === null) revealPage(place);
+      });
   }, []);
   return root;
 }
@@ -669,6 +740,24 @@ export function TabSkeleton({ label, variant = "page" }: { readonly label: strin
     <div ref={root} className="sk" role="status" aria-live="polite" aria-busy="true" data-skeleton={variant}>
       <span className="sr-only">Loading {label}</span>
       <Body />
+    </div>
+  );
+}
+
+/**
+ * One piece of a page on its way: a guide, the next question, a drawing. The words are for reading, so light slides
+ * through them, and the boxes under them move like a page's do.
+ */
+export function PieceWait({ children }: { readonly children: string }) {
+  const root = useDrawOrder();
+  return (
+    <div ref={root} className="sk sk-piece" data-skeleton="piece">
+      <p role="status" className="bb-loading">
+        {children}
+      </p>
+      <Line fs={16} lh={24} w="88%" />
+      <Line fs={16} lh={24} w="64%" />
+      <Bone className="sk-piece__box" />
     </div>
   );
 }

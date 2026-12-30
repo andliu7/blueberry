@@ -1,0 +1,38 @@
+/* The one check mark (answer-check.tsx). Motion is transform and opacity only.
+ * One 800 ms clock: the disc arrives, the tick is drawn left to right, it holds, it fades. */
+.answer-check {
+  --check-size: clamp(9rem, 44vmin, 13rem);
+  position: fixed; inset: 0; z-index: 90; width: auto; height: auto; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: none; overflow: hidden;
+  display: grid; place-items: center; pointer-events: none;
+}
+/* Inside a picture instead of over the screen: the home page's board. */
+.answer-check--box { --check-size: min(62%, 12rem); position: absolute; }
+.answer-check__disc {
+  position: relative; display: block; width: var(--check-size); aspect-ratio: 1; border-radius: 50%;
+  background: var(--progress, #8ddc4a); color: var(--progress-ink, #163a26);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--progress, #8ddc4a) 72%, #163a26);
+  animation: answer-check-disc 800ms linear both;
+}
+/* The tick is uncovered, not stretched: the window slides right while the drawing inside it
+ * slides left by the same amount, so the drawing stands still. */
+.answer-check__window, .answer-check__window > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.answer-check__window { overflow: hidden; animation: answer-check-window 230ms linear 120ms both; }
+.answer-check__window > svg { animation: answer-check-hold 230ms linear 120ms both; }
+@keyframes answer-check-disc {
+  0% { opacity: 0; transform: scale(.55); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  17% { opacity: 1; transform: scale(1.06); }
+  25%, 76% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes answer-check-window { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes answer-check-hold { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes answer-check-still { 0%, 100% { opacity: 0; } 12%, 76% { opacity: 1; } }
+
+/* Less motion: the finished mark fades in and out where it stands. */
+html[data-motion="reduced"] .answer-check__disc { animation-name: answer-check-still; }
+html[data-motion="reduced"] :is(.answer-check__window, .answer-check__window > svg) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .answer-check__disc { animation-name: answer-check-still; }
+  .answer-check__window, .answer-check__window > svg { animation: none; }
+}

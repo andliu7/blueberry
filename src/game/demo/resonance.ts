@@ -7,7 +7,7 @@
  * contributing structures of ONE species: no sigma bond forms or breaks, no
  * atom moves, only pi bonds, lone pairs and formal charge relocate. The
  * route is chem-core's own "resonance", added for exactly this mode, so the
- * data never mislabels delocalisation as a reaction.
+ * data never mislabels delocalization as a reaction.
  *
  * Allyl cation is Unit 1's opening spine node in the pathway map ("draw and
  * rank allyl cation resonance forms"); acetate is the anion every pKa
@@ -263,7 +263,7 @@ export const RESONANCE_HUNT: readonly ResonanceEntry[] = [
     id: "res-allyl-1",
     title: "Allyl cation",
     brief: "Move only electrons. Find the other contributing structure.",
-    foundLine: "The π bond slid over and the charge moved with it: same atoms, same skeleton, electrons delocalised.",
+    foundLine: "The π bond slid over and the charge moved with it: same atoms, same skeleton, electrons delocalized.",
     prompt: "Find the allyl cation's other resonance structure.",
     hint: "Grab the π bond by a handle and send it toward the empty carbon.",
     step: ALLYL_A_TO_B,

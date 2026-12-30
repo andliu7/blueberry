@@ -10,7 +10,7 @@ carries the plan's spaced items, and asks nothing a lesson before it has not
 taught. Side quests are never asked.
 
   u5-quiz-a  Making OH leave              7 items (u5-qa-*)
-  u5-quiz-b  Oxidise, alkylate, mask      7 items (u5-qb-*, plus u5-ox-ladder)
+  u5-quiz-b  Oxidize, alkylate, mask      7 items (u5-qb-*, plus u5-ox-ladder)
   u5-quiz-c  Ethers and the epoxide       7 items (u5-qc-*)
   u5-quiz-d  Opening epoxides, diols      8 items (u5-qd-*, plus u5-exam-match-ox)
 
@@ -359,7 +359,7 @@ def quiz_a() -> list:
 
 
 # ---------------------------------------------------------------------------
-# u5-quiz-b: Oxidise, alkylate, mask (u5-oxidation, u5-williamson, u5-protecting)
+# u5-quiz-b: Oxidize, alkylate, mask (u5-oxidation, u5-williamson, u5-protecting)
 # ---------------------------------------------------------------------------
 
 def quiz_b() -> list:
@@ -370,7 +370,7 @@ def quiz_b() -> list:
              [("ald", pcc[0], "3-phenylpropanal", "3-Phenylpropanal",
                "PCC moves the C-OH carbon up one rung. In dry CH₂Cl₂ no hydrate forms, so it stops at the aldehyde."),
               ("acid", jones[0], "3-phenylpropanoic acid", "3-Phenylpropanoic acid",
-               "That is the Jones flask. Water turns the aldehyde into a hydrate, which Jones oxidises again."),
+               "That is the Jones flask. Water turns the aldehyde into a hydrate, which Jones oxidizes again."),
               ("ketone", "CCC(=O)c1ccccc1", "1-phenylpropan-1-one", "1-Phenylpropan-1-one",
                "Oxidation changes only the carbon that holds the OH. The carbon on the ring is never touched.")],
              pcc, "ald",
@@ -450,7 +450,7 @@ def quiz_b() -> list:
         final = oxidize(alc, False) or [canon(alc)]
         pick(QB, "u5-qb-space-shift", "3-Methylhexan-2-ol: HBr, then water, then PCC. Pick what is left.",
              [("tert", alc, "3-methylhexan-3-ol", "3-Methylhexan-3-ol, unchanged",
-               "HBr's cation shifts to C3, so water puts the OH on a 3° carbon. With no H on that carbon, PCC cannot oxidise it."),
+               "HBr's cation shifts to C3, so water puts the OH on a 3° carbon. With no H on that carbon, PCC cannot oxidize it."),
               ("ketone", "CCCC(C)C(C)=O", "3-methylhexan-2-one", "3-Methylhexan-2-one",
                "That needs the OH back on C2. The cation moved to C3 at the HBr step, and it never moves back."),
               ("br", br, "3-bromo-3-methylhexane", "3-Bromo-3-methylhexane",
@@ -586,11 +586,11 @@ def quiz_c() -> list:
              [("ketone", "CCC(C)=O", "butan-2-one", "Butan-2-one",
                "Iodide cuts at the CH₃, leaving butan-2-ol. PCC then turns that 2° alcohol into the ketone."),
               ("alc", "CCC(C)O", "butan-2-ol", "Butan-2-ol",
-               "That is the product after the HI step. PCC still oxidises the 2° alcohol."),
+               "That is the product after the HI step. PCC still oxidizes the 2° alcohol."),
               ("iodo", "CCC(C)I", "2-iodobutane", "2-Iodobutane",
-               "With one equivalent, iodide attacks the open CH₃, not the 2° carbon. And PCC finds nothing to oxidise in an iodide.")],
+               "With one equivalent, iodide attacks the open CH₃, not the 2° carbon. And PCC finds nothing to oxidize in an iodide.")],
              final, "ketone",
-             "Run it one step at a time. Neither carbon on the O is 3°, so iodide attacks the less crowded one, the CH₃, giving CH₃I and butan-2-ol. PCC then oxidises that 2° alcohol to butan-2-one.",
+             "Run it one step at a time. Neither carbon on the O is 3°, so iodide attacks the less crowded one, the CH₃, giving CH₃I and butan-2-ol. PCC then oxidizes that 2° alcohol to butan-2-one.",
              prov("Rule X with one equivalent (SN2 at the methyl), then rule O; spaced from the second section", CLV),
              lead(s, "2-methoxybutane", "2-methoxybutane, two steps"), level=2, concepts=OXL)
 
@@ -641,7 +641,7 @@ def quiz_d() -> list:
         z = opsin_smiles("(Z)-oct-4-ene")
         syn = add_across(z, "syn")
         got = describe_set(syn)
-        mcq(QD, "u5-qd-meso", "(Z)-Oct-4-ene meets OsO₄, then NMO. Pick what forms.",
+        mcq(QD, "u5-qd-meso", "(Z)-Oct-4-ene meets OsO₄ with NMO. Pick what forms.",
             [("meso", g.SET_TEXT["meso"],
               "Both OH add to one face of the cis alkene. The two halves match, so the diol has a mirror plane and is one compound."),
              ("enantiomers", g.SET_TEXT["enantiomers"],

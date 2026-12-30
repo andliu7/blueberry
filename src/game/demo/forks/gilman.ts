@@ -17,7 +17,7 @@
  *    real nucleophile is the Cu-CH3 bond of the cuprate; the arrow that
  *    matters is the one from carbon to carbon, and the carbanion draws it.
  *
- * Step 1 forks: the same methyl can add 1,4 (favoured, cuprate) or 1,2 (what a
+ * Step 1 forks: the same methyl can add 1,4 (favored, cuprate) or 1,2 (what a
  * Grignard would do). Step 2 protonates the enolate on carbon at workup.
  */
 
@@ -154,7 +154,7 @@ const gilmanWater = createSpecies({
   bonds: [createBond({ id: "b-gho1", a: "gho", b: "gh1" }), createBond({ id: "b-gho2", a: "gho", b: "gh2" })],
 });
 
-/* ---------------- step 1, favoured: 1,4 addition ---------------- */
+/* ---------------- step 1, favored: 1,4 addition ---------------- */
 
 const GILMAN_CONJUGATE: MechanismStep = createStep({
   id: "gilman-conjugate",
@@ -174,7 +174,7 @@ const GILMAN_CONJUGATE: MechanismStep = createStep({
   ],
 });
 
-/* ---------------- step 1, not favoured: 1,2 addition ---------------- */
+/* ---------------- step 1, not favored: 1,2 addition ---------------- */
 
 const GILMAN_DIRECT: MechanismStep = createStep({
   id: "gilman-direct",
@@ -270,7 +270,7 @@ const GILMAN_FORK: StepFork = {
       step: GILMAN_CONJUGATE,
       fromHints: CONJUGATE_FROM_HINTS,
       toHints: CONJUGATE_TO_HINTS,
-      favoured: true,
+      favored: true,
       why: "A cuprate is a soft nucleophile and the beta carbon is the enone's soft end; the methyl lands there and the electrons fold back to make the enolate.",
     },
     {
@@ -280,7 +280,7 @@ const GILMAN_FORK: StepFork = {
       step: GILMAN_DIRECT,
       fromHints: DIRECT_FROM_HINTS,
       toHints: DIRECT_TO_HINTS,
-      favoured: false,
+      favored: false,
       cause: "conjugate_addition_favoured_for_soft_nucleophile",
       why: "This is the organolithium's move, and the Grignard's: straight onto the carbonyl carbon. The reagent in this flask is neither.",
     },

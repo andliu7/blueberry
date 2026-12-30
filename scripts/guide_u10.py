@@ -32,7 +32,7 @@ import sys
 
 from rdkit import Chem
 
-from guide_kit import PLUS, arrow, focus, header, mol, named, only, react, run
+from guide_kit import PAIR, deprotonate, draw, PLUS, arrow, focus, header, mol, named, only, react, run, show_pairs
 
 
 def keep_fragment(smiles: str, smarts: str) -> str:
@@ -81,14 +81,14 @@ def build() -> dict:
     ex["u10-basicity"] = {
         "caption": "Cyclohexanamine keeps its N lone pair on N, aniline spreads it into the ring and acetamide shares it with the C=O, which is the order from strongest base to weakest.",
         "panels": [
-            focus(named("NC1CCCCC1", "Cyclohexanamine", "strongest base")), {"kind": "break"},
-            named("Nc1ccccc1", "Aniline", "pair spread into the ring"), {"kind": "break"},
-            named("CC(N)=O", "Acetamide", "weakest base"),
+            focus(show_pairs(named("NC1CCCCC1", "Cyclohexanamine", "strongest base"), "[#7]")), {"kind": "break"},
+            show_pairs(named("Nc1ccccc1", "Aniline", "pair spread into the ring"), "[#7]"), {"kind": "break"},
+            show_pairs(named("CC(N)=O", "Acetamide", "weakest base"), "[#7]"),
         ],
     }
     ex["u10-direct-alk"] = {
         "caption": "Every amine made is still a nucleophile, so excess bromoethane keeps going until N has four ethyls and no lone pair.",
-        "panels": [named("N", "Ammonia"), arrow("excess CH₃CH₂Br"), focus(named(alkylate_to_quaternary("N", "CC"), "Tetraethylammonium", hi=("[N+]",)))],
+        "panels": [show_pairs(named("N", "Ammonia"), "[#7]"), arrow("excess CH₃CH₂Br"), focus(named(alkylate_to_quaternary("N", "CC"), "Tetraethylammonium", hi=("[N+]",)))],
     }
     imide = "O=C1NC(=O)c2ccccc21"
     benzylated = only(react("[NH:1](-[CX3:2]=[OX1:3])-[CX3:4]=[OX1:5]>>[N:1](-[C:2]=[O:3])(-[C:4]=[O:5])-C-c1ccccc1", imide))
@@ -120,9 +120,10 @@ def build() -> dict:
     ex["u10-cope"] = {
         "caption": "H₂O₂ gives the N-oxide. Heated, its O⁻ takes a β-H and the C-N bond breaks, which gives the alkene and a hydroxylamine.",
         "panels": [
-            named(tertiary, "N,N-Dimethylcyclohexanamine"), arrow("H₂O₂"), focus(mol(oxide, "The N-oxide", hi=("[N+]-[O-]",))),
+            show_pairs(named(tertiary, "N,N-Dimethylcyclohexanamine"), "[#7]"), arrow("H₂O₂"), focus(show_pairs(mol(oxide, "The N-oxide", hi=("[N+]-[O-]",)), "[O-]")),
             {"kind": "break"},
-            mol(oxide, "The N-oxide"), arrow("heat"), focus(named(only(react("[C;!H0:2]-[C:1]-[N+](-C)(-C)-[O-]>>[C:2]=[C:1]", oxide)), "Cyclohexene", hi=("C=C",))),
+            show_pairs(mol(oxide, "The N-oxide"), "[O-]"), arrow("heat"), focus(named(only(react("[C;!H0:2]-[C:1]-[N+](-C)(-C)-[O-]>>[C:2]=[C:1]", oxide)), "Cyclohexene", hi=("C=C",))), PLUS,
+            show_pairs(named(only(react("[C;R]-[N+:1](-[CH3:2])(-[CH3:3])-[O-:4]>>[N+0:1](-[C:2])(-[C:3])-[OH1+0:4]", oxide)), "N,N-Dimethylhydroxylamine"), "[#7]"),
         ],
     }
     ex["u10-amide-red"] = {
@@ -137,9 +138,9 @@ def build() -> dict:
     ex["u10-curtius"] = {
         "caption": "Azide replaces Cl at the acyl carbon. Heated, the acyl azide loses N₂ and the ring ends on N, in an isocyanate.",
         "panels": [
-            named("O=C(Cl)c1ccccc1", "Benzoyl chloride"), arrow("NaN₃"), focus(named(acyl_azide, "Benzoyl azide", hi=("N=[N+]=[N-]",))),
+            named("O=C(Cl)c1ccccc1", "Benzoyl chloride"), arrow("NaN₃"), focus(show_pairs(named(acyl_azide, "Benzoyl azide", hi=("N=[N+]=[N-]",)), "[#7;!+]")),
             {"kind": "break"},
-            named(acyl_azide, "Benzoyl azide"), arrow("heat", "−N₂"), focus(named(only(react("[#6:3]-[CX3:1](=[OX1:2])-N=[N+]=[N-]>>[#6:3]-N=[C:1]=[O:2]", acyl_azide)), "Isocyanatobenzene", hi=("N=C=O",))),
+            show_pairs(named(acyl_azide, "Benzoyl azide"), "[#7;!+]"), arrow("heat", "−N₂"), focus(show_pairs(named(only(react("[#6:3]-[CX3:1](=[OX1:2])-N=[N+]=[N-]>>[#6:3]-N=[C:1]=[O:2]", acyl_azide)), "Isocyanatobenzene", hi=("N=C=O",)), "[#7]")),
         ],
     }
     nitrile = only(react("[CH2:1]-Br>>[C:1]-C#N", bromobutane))
@@ -151,9 +152,9 @@ def build() -> dict:
     ex["u10-azide"] = {
         "caption": "Azide displaces bromide by SN2, then reduction keeps the N on carbon and lets the other two go as N₂, with no carbon added.",
         "panels": [
-            named(bromobutane, "1-Bromobutane"), arrow("NaN₃", "SN2"), focus(named(azide, "1-Azidobutane", hi=("N=[N+]=[N-]",))),
+            named(bromobutane, "1-Bromobutane"), arrow("NaN₃", "SN2"), focus(show_pairs(named(azide, "1-Azidobutane", hi=("N=[N+]=[N-]",)), "[#7;!+]")),
             {"kind": "break"},
-            named(azide, "1-Azidobutane"), arrow("1. LiAlH₄", "2. H₂O"), focus(named(only(react("[C:1]-[N:2]=[N+]=[N-]>>[C:1]-[N:2]", azide)), "Butan-1-amine", hi=("[CH2]-[NH2]",))),
+            show_pairs(named(azide, "1-Azidobutane"), "[#7;!+]"), arrow("1. LiAlH₄", "2. H₂O"), focus(named(only(react("[C:1]-[N:2]=[N+]=[N-]>>[C:1]-[N:2]", azide)), "Butan-1-amine", hi=("[CH2]-[NH2]",))),
         ],
     }
 
@@ -172,7 +173,7 @@ def build() -> dict:
     ex["u10-diazo-sub"] = {
         "caption": "N₂ leaves and a new group takes that ring carbon: CN with copper, I with KI, and H with H₃PO₂, which deletes the N altogether.",
         "panels": [
-            named(tolyl, "4-Methylbenzenediazonium"), arrow("CuCN"), focus(named(swap("-C#N"), "4-Methylbenzonitrile", label="Ar-CN", hi=("C#N",))),
+            named(tolyl, "4-Methylbenzenediazonium"), arrow("CuCN"), focus(named(swap("-C#N"), "4-Methylbenzonitrile", label="Ar-CN", hi=("[#6;R:1]-[C:2]#[N:3]",))),
             {"kind": "break"},
             named(tolyl, "4-Methylbenzenediazonium"), arrow("KI"), focus(named(swap("-I"), "1-Iodo-4-methylbenzene", label="Ar-I", hi=("[#6]-I",))),
             {"kind": "break"},
@@ -209,7 +210,7 @@ def build() -> dict:
     ex["u10-diazo-route"] = {
         "caption": "CH₃ alone cannot put Br meta to itself. A borrowed NH₂, calmed as NHAc, steers one Br next to N, then leaves as N₂.",
         "panels": [
-            named("Cc1ccc(N)cc1", "4-Methylaniline"), arrow("1. Ac₂O, 2. Br₂", "3. H₃O⁺, heat"), focus(named(freed_br, "2-Bromo-4-methylaniline", hi=("[#6]-Br",))),
+            named("Cc1ccc(N)cc1", "4-Methylaniline"), arrow("1. Ac₂O, 2. Br₂", "3. H₃O⁺, heat, 4. base"), focus(named(freed_br, "2-Bromo-4-methylaniline", hi=("[#6]-Br",))),
             {"kind": "break"},
             named(freed_br, "2-Bromo-4-methylaniline"), arrow("NaNO₂, HCl", "0 to 5 °C"), named(salt_br, "2-Bromo-4-methylbenzenediazonium", label="Ar-N₂⁺"),
             arrow("H₃PO₂"), focus(named(deleted, "1-Bromo-3-methylbenzene", hi=("[#6]-Br",))),
@@ -235,7 +236,59 @@ def build() -> dict:
         "caption": "One target, five starts. One carbon more than the start is the nitrile route, the same count is Gabriel, reductive amination or LiAlH₄, and one fewer is the Hofmann.",
         "panels": panels,
     }
+    return add_draws(ex)
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    brk = {"kind": "break"}
+    cyclohexanone, aniline, phenol = "O=C1CCCCC1", "Nc1ccccc1", "Oc1ccccc1"
+    draw(ex, "u10-red-amination", "iminium", mol(only(react("[CX3:1]=[OX1]>>[C:1]=[NH+]-C", cyclohexanone)), "The iminium", hi=("C=[N+]",)), arrow("NaBH₃CN"), focus(show_pairs(named("CNC1CCCCC1", "N-Methylcyclohexanamine", hi=("[CH1]-N",)), "[#7]")))
+    draw(ex, "u10-hofmann-e", "leaves", show_pairs(named("CN(C)C", "N,N-Dimethylmethanamine", label="Trimethylamine"), "[#7]"))
+    draw(ex, "u10-amide-red", "ring", named("O=C1CCCN1", "Pyrrolidin-2-one", hi=("C=O",)), arrow("1. LiAlH₄", "2. H₂O"), focus(show_pairs(named(only(react("[CX3:1](=[OX1])-[N:3]>>[C:1]-[N:3]", "O=C1CCCN1")), "Pyrrolidine", hi=("[CH2]-N",)), "[#7]")))
+    draw(ex, "u10-nitrile-red", "nitrile", named("CCCCC#N", "Pentanenitrile", hi=("C#N",)), arrow("1. LiAlH₄", "2. H₂O"), focus(named(only(react("[C:1]#[N:2]>>[C:1]-[N:2]", "CCCCC#N")), "Pentan-1-amine", hi=("[CH2]-[NH2]",))))
+    draw(ex, "u10-gabriel", "anion", focus(show_pairs(mol(deprotonate("O=C1NC(=O)c2ccccc21", "[NH:1]"), "Phthalimide ion", hi=("[N-]",)), "[N-]")))
+    draw(ex, "u10-curtius", "water", show_pairs(named("O=C=Nc1ccccc1", "Isocyanatobenzene", hi=("N=C=O",)), "[#7]"), arrow("H₂O", "−CO₂"), focus(show_pairs(named(only(react("[N:1]=[C]=O>>[N:1]", "O=C=Nc1ccccc1")), "Aniline", hi=("[NH2]",)), "[#7]")))
+    draw(ex, "u10-nitro-red", "acid", named("O=C(O)c1ccc([N+](=O)[O-])cc1", "4-Nitrobenzoic acid"), arrow("1. Sn, HCl", "2. mild base"), focus(named(only(react("[c:1]-[N+](=O)[O-]>>[c:1]-N", "O=C(O)c1ccc([N+](=O)[O-])cc1")), "4-Aminobenzoic acid", hi=("[NH2]",))))
+    draw(ex, "u10-acyl-protect", "three", named(aniline, "Aniline"), arrow("excess Br₂"), focus(named(only(react("[NH2:1]-[c:2]1:[cH:3]:[c:4]:[cH:5]:[c:6]:[cH:7]:1>>[N:1]-[c:2]1:[c:3](-Br):[c:4]:[c:5](-Br):[c:6]:[c:7](-Br):1", aniline)), "2,4,6-Tribromoaniline", hi=("[#6]-Br",))))
+    tolyl = "Cc1ccc([N+]#N)cc1"
+    swap = lambda new: only(react(f"[c:1]-[N+]#N>>[c:1]{new}", tolyl))  # noqa: E731
+    draw(ex, "u10-diazo-sub", "more", named(tolyl, "4-Methylbenzenediazonium"), arrow("CuBr"), focus(named(swap("-Br"), "1-Bromo-4-methylbenzene", label="Ar-Br", hi=("[#6]-Br",))), brk,
+         named(tolyl, "4-Methylbenzenediazonium"), arrow("HBF₄", "heat"), focus(named(swap("-F"), "1-Fluoro-4-methylbenzene", label="Ar-F", hi=("[#6]-F",))))
+    draw(ex, "u10-diazo-sub", "phenol", named(tolyl, "4-Methylbenzenediazonium"), arrow("H₂O", "warm"), focus(named(swap("-O"), "4-Methylphenol", hi=("[OH]",))))
+    draw(ex, "u10-azo", "ortho", named("N#[N+]c1ccccc1", "Benzenediazonium"), PLUS, named("Cc1ccc(O)cc1", "4-Methylphenol"), arrow("mild base"),
+         focus(named(only(react("[c:1]-[N+]#N.[OH:2]-[c:3]:[cH:4]>>[c:1]-N=N-[c:4]:[c:3]-[OH:2]", "N#[N+]c1ccccc1", "Cc1ccc(O)cc1")), "4-Methyl-2-(phenyldiazenyl)phenol", hi=("N=N",))))
+    draw(ex, "u10-diazonium", "phenol", named("N#[N+]c1ccccc1", "Benzenediazonium"), arrow("warm, H₂O", "−N₂"), focus(named(phenol, "Phenol", hi=("[OH]",))))
+    eth = [("CCN", "Ethanamine", "Primary"), ("CCNCC", "N-Ethylethanamine", "Secondary"), ("CCN(CC)CC", "N,N-Diethylethanamine", "Tertiary")]
+    draw(ex, "u10-direct-alk", "steps", *[p for smi, name, label in eth for p in (show_pairs(named(smi, name, label=label), "[#7]"), arrow("CH₃CH₂Br"))], focus(named("CC[N+](CC)(CC)CC", "Tetraethylammonium", label="Quaternary")))
+    benzamide = "NC(=O)c1ccccc1"
+    iso = only(react("[NH2:1]-[CX3:2](=[OX1:3])-[c:4]>>[c:4]-[N:1]=[C:2]=[O:3]", benzamide))
+    draw(ex, "u10-hofmann-r", "isocyanate", named(benzamide, "Benzamide"), arrow("Br₂, NaOH"), named(iso, "Isocyanatobenzene", label="The ring is now on N", hi=("[#6;R]-N",)), {"kind": "break"},
+         named(iso, "Isocyanatobenzene", label="The ring is now on N"), arrow("H₂O", "−CO₂"), focus(show_pairs(named(only(react("[N:1]=C=O>>[N:1]", iso)), "Aniline", hi=("[NH2]",)), "[#7]")))
+    capped = "CC(=O)Nc1ccc(Br)cc1"
+    draw(ex, "u10-acyl-protect", "off", named(capped, "N-(4-Bromophenyl)acetamide"), arrow("1. H₃O⁺, heat", "2. base"), focus(show_pairs(named(only(react("[N:1]-C(=O)-[CH3]>>[N:1]", capped)), "4-Bromoaniline", hi=("[NH2]",)), "[#7]")))
+    start = "Cc1ccc(N)cc1"
+    calmed = only(react("[NH2:1]>>[N:1]-C(C)=O", start))
+    steered = only(react("[NH1:1]-[c:2]:[cH:3]>>[N:1]-[c:2]:[c:3]-Br", calmed))
+    draw(ex, "u10-diazo-route", "steer", show_pairs(named(start, "4-Methylaniline", hi=("[NH2]",)), "[#7]"), arrow("Ac₂O"), named(calmed, "N-(4-Methylphenyl)acetamide", label="N calmed as NHAc", hi=("[NH]-C(=O)[CH3]",)), arrow("Br₂"),
+         focus(named(steered, "N-(2-Bromo-4-methylphenyl)acetamide", label="Br placed next to N", hi=("[#6]-Br",))))
+    for example in ex.values():
+        for row in [example["panels"], *example.get("draws", {}).values()]:
+            row[:] = [amine_pairs(panel) for panel in row]
     return ex
+
+
+# A neutral N with single bonds only, not an amide: the pair this whole unit is about.
+FREE_AMINE = "[NX3;+0;!$(N-C=O);!$(N-S=O)]"
+
+
+def amine_pairs(panel: dict) -> dict:
+    """The panel with its free amine pair drawn, unless it has pairs already."""
+    if panel["kind"] != "mol" or any(label["t"] == PAIR for label in panel["figure"].get("labels", [])):
+        return panel
+    if not Chem.MolFromSmiles(panel["smiles"]).HasSubstructMatch(Chem.MolFromSmarts(FREE_AMINE)):
+        return panel
+    return show_pairs(panel, FREE_AMINE)
 
 
 HEAD = header("Unit 10", "scripts/guide_u10.py", "test/guideU10.test.ts", "U10_GUIDE_EXAMPLES")

@@ -1,7 +1,11 @@
 /**
  * The one Bloom that answers a graded lesson step: the berry from
- * useBerryReactions inside its BloomStage (combo sparkles, confetti, the
- * Reduced puff), at the verdict's size. BLOOM-STATES-SPEC.md, section 4.
+ * useBerryReactions at the verdict's size. BLOOM-STATES-SPEC.md, section 4.
+ *
+ * STILL ON A RIGHT ANSWER (owner, 29 Dec 2026): he smiles and stays put, because
+ * the large check mark is the one thing that moves. The hop, the sparkles, the
+ * combo burst and the puff are gone from every graded step. A miss keeps its
+ * short head-down shake.
  *
  * WHY THE HOOK IS NOT IN HERE. A verdict area mounts fresh on every answer
  * (the answer tray does), and a hook inside it would forget the run each time:
@@ -12,12 +16,12 @@
  */
 
 import { Berry } from "../mascot/Berry";
-import { BloomStage } from "../mascot/BloomStage";
 import { costumeForNode, type BerryCostume } from "../mascot/berryCostume";
 import type { BerryState } from "../mascot/berryState";
 import { stateForNode } from "../mascot/berryTopicState";
 import type { BerryReactions } from "../mascot/useBerryReactions";
 import { isSectionFinal, pathwayNode } from "../demo/pathwayMap";
+import { stillWhenRight } from "./stillWhenRight";
 
 /** What a lesson makes Bloom on every surface it grades on: the topic's state and the lesson's costume. */
 export interface BloomLook {
@@ -50,9 +54,5 @@ export interface BloomVerdictBerryProps {
 
 export function BloomVerdictBerry({ bloom, reducedMotion, state = "neutral", costume, sizePx = 56 }: BloomVerdictBerryProps) {
   const charred = bloom.berry.state === "charred";
-  return (
-    <BloomStage {...bloom.stage} reducedMotion={reducedMotion}>
-      <Berry {...bloom.berry} state={charred ? "charred" : state} costume={costume} sizePx={sizePx} reducedMotion={reducedMotion} />
-    </BloomStage>
-  );
+  return <Berry {...stillWhenRight(bloom.berry, reducedMotion)} state={charred ? "charred" : state} costume={costume} sizePx={sizePx} />;
 }

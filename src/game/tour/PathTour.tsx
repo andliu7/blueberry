@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { PresentArt } from "../shop/PresentArt";
 import { NodeSample } from "../tabs/pathway/PathwayTab";
 import { TourOffer, TourStops, type DrawnStop } from "./Tour";
+import { travel } from "./travel";
 import { PATH_OFFER_BODY, PATH_OFFER_TITLE, PATH_STOPS, type PathStopId } from "./pathTourModel";
 
 /** Anything that is already asking for the student's attention: a popup, the unit list, or a lesson being unlocked. */
@@ -65,12 +66,12 @@ const STAND_IN: Partial<Record<PathStopId, ReactNode>> = {
 const SHORT_PX = 640;
 const NOTHING = ":not(*)";
 
-/** Puts a node just under the path's sticky unit card, so the coach card has the rest of the screen below it. */
-function bringUp(selector: string): void {
+/** How far to scroll to put a node just under the path's sticky unit card, so the coach card has the rest of the screen below it. */
+function distanceTo(selector: string): number {
   const node = document.querySelector(selector);
-  if (node === null || node.closest(".path-unitbar") !== null) return;
+  if (node === null || node.closest(".path-unitbar") !== null) return 0;
   const under = document.querySelector(".path-unitbar")?.getBoundingClientRect().bottom ?? 0;
-  window.scrollBy({ top: node.getBoundingClientRect().top - under - 28, behavior: "instant" });
+  return node.getBoundingClientRect().top - under - 28;
 }
 
 export function PathTour({
@@ -97,12 +98,20 @@ export function PathTour({
   }, [ready]);
 
   const target = PATH_STOPS[stop]?.target;
+  /** The stop the page has finished scrolling to. Until it is this one, nothing is lit and the path shows as it goes by. */
+  const [arrived, setArrived] = useState(-1);
   useEffect(() => {
     if (!ready || target === undefined) return;
+    let halt = () => {};
     // On the next task: the path puts its own page in place as it opens, and that must not undo this.
-    const timer = window.setTimeout(() => bringUp(target), 0);
-    return () => window.clearTimeout(timer);
-  }, [ready, target]);
+    const timer = window.setTimeout(() => {
+      halt = travel(distanceTo(target), reducedMotion, () => setArrived(stop));
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      halt();
+    };
+  }, [ready, target, stop, reducedMotion]);
 
   const stops = useMemo<readonly DrawnStop[]>(
     () =>
@@ -121,5 +130,5 @@ export function PathTour({
   );
 
   if (!ready) return null;
-  return <TourStops stops={stops} stop={stop} reducedMotion={reducedMotion} onStep={onStep} onSkip={onSkip} onFinish={onFinish} />;
+  return <TourStops stops={stops} stop={stop} moving={arrived !== stop} reducedMotion={reducedMotion} onStep={onStep} onSkip={onSkip} onFinish={onFinish} />;
 }

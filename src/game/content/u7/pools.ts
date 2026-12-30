@@ -270,7 +270,7 @@ export const U7_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "State the hybridisation of the old carbonyl carbon after addition.",
+          "prompt": "State the hybridization of the old carbonyl carbon after addition.",
           "correctOptionId": "sp3",
           "options": [
             {
@@ -292,7 +292,7 @@ export const U7_POOLS: UnitPools = {
         }
       },
       "explanation": "After addition the carbon has four sigma bonds (to O, to the nucleophile and to its two old groups) and no pi bond, which makes it tetrahedral sp³ instead of flat sp².",
-      "provenance": "scripts/u7_pools.py: RDKit hybridisation of the carbinol carbon in the product. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u7_pools.py: RDKit hybridization of the carbinol carbon in the product. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -762,7 +762,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ket",
               "text": "Butan-2-one",
-              "why": "Workup only protonates the alkoxide. Nothing in the flask could oxidise it to a ketone."
+              "why": "Workup only protonates the alkoxide. Nothing in the flask could oxidize it to a ketone."
             },
             {
               "id": "p",
@@ -1209,7 +1209,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One enantiomer of butan-2-ol",
-              "why": "Nothing favours one face, because neither NaBH₄ nor butanone is chiral."
+              "why": "Nothing favors one face, because neither NaBH₄ nor butanone is chiral."
             }
           ]
         }
@@ -1224,8 +1224,8 @@ export const U7_POOLS: UnitPools = {
       "problemId": "u7-pool-u7-hdr-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank butanoic acid, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidised first.",
-      "criterionText": "most oxidised",
+      "problemPrompt": "Rank butanoic acid, butanal, butan-1-ol and butane by the oxidation level of C1, most oxidized first.",
+      "criterionText": "most oxidized",
       "items": [
         {
           "id": "acid",
@@ -1267,7 +1267,7 @@ export const U7_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The ladder read from the bottom.",
-            "why": "More bonds to O means more oxidised.",
+            "why": "More bonds to O means more oxidized.",
             "lookAt": "Put the acid first."
           }
         },
@@ -1291,7 +1291,7 @@ export const U7_POOLS: UnitPools = {
         "conceptIds": [
           "oxidation_state_ladder"
         ],
-        "prompt": "Rank by oxidation level of C1, most oxidised first.",
+        "prompt": "Rank by oxidation level of C1, most oxidized first.",
         "brief": "Count bonds to O minus bonds to H on C1. Hydride walks a carbon down this ladder.",
         "criterion": "oxidation_level",
         "direction": "descending",
@@ -1303,8 +1303,8 @@ export const U7_POOLS: UnitPools = {
         }
       },
       "trackEnds": {
-        "first": "Most oxidised",
-        "last": "Least oxidised"
+        "first": "Most oxidized",
+        "last": "Least oxidized"
       },
       "meanings": [
         {
@@ -1685,7 +1685,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "faces",
               "text": "Hydride reaches both faces equally",
-              "why": "The C=O is flat and nothing chiral is in the flask, so neither face is favoured. Half the molecules are hit from each face."
+              "why": "The C=O is flat and nothing chiral is in the flask, so neither face is favored. Half the molecules are hit from each face."
             }
           ]
         }
@@ -1950,7 +1950,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "hemi",
               "text": "Hemiketal",
-              "why": "The alcohol can add to propanone's C=O, but that hemiketal is a reversible dead end. The aluminium passes a hydride instead, turning the alcohol carbon into C=O."
+              "why": "The alcohol can add to propanone's C=O, but that hemiketal is a reversible dead end. The aluminum passes a hydride instead, turning the alcohol carbon into C=O."
             },
             {
               "id": "diacid",
@@ -1989,7 +1989,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ol",
               "text": "(E)-3-Phenylprop-2-en-1-ol",
-              "why": "The C=C survives because the hydride goes only to the C=O carbon, through the aluminium complex."
+              "why": "The C=C survives because the hydride goes only to the C=O carbon, through the aluminum complex."
             },
             {
               "id": "sat",
@@ -1999,12 +1999,12 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "3-Phenylpropan-1-ol",
-              "why": "MPV delivers hydride only to the C=O carbon, through the aluminium complex. The conjugated C=C stays, so this fully reduced alcohol cannot form."
+              "why": "MPV delivers hydride only to the C=O carbon, through the aluminum complex. The conjugated C=C stays, so this fully reduced alcohol cannot form."
             }
           ]
         }
       },
-      "explanation": "The aluminium complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact.",
+      "explanation": "The aluminum complex delivers the hydride to the carbonyl carbon and nowhere else, which is why the C=O becomes CH₂OH while the conjugated C=C comes through intact.",
       "provenance": "scripts/u7_pools.py: Rule R on the C=O only. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: MPV leaves C=C alone.",
       "placeholder": true
     },
@@ -2152,7 +2152,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "Two phenylmethanol",
-              "why": "Something must be oxidised for one aldehyde to be reduced. Hydride comes from the other aldehyde."
+              "why": "Something must be oxidized for one aldehyde to be reduced. Hydride comes from the other aldehyde."
             },
             {
               "id": "acid",
@@ -2180,7 +2180,7 @@ export const U7_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2,2-Dimethylpropanal goes into concentrated NaOH. Find the oxidised product.",
+          "prompt": "2,2-Dimethylpropanal goes into concentrated NaOH. Find the oxidized product.",
           "correctOptionId": "ate",
           "options": [
             {
@@ -2191,7 +2191,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "2,2-Dimethylpropan-1-ol",
-              "why": "The alcohol is the reduced half. The question asks for the oxidised one."
+              "why": "The alcohol is the reduced half. The question asks for the oxidized one."
             },
             {
               "id": "aldol",
@@ -2230,7 +2230,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ate",
               "text": "Benzoate",
-              "why": "Benzoate is what forms when benzaldehyde reacts with itself, but with methanal present it is methanal that gets oxidised."
+              "why": "Benzoate is what forms when benzaldehyde reacts with itself, but with methanal present it is methanal that gets oxidized."
             },
             {
               "id": "same",
@@ -2241,7 +2241,7 @@ export const U7_POOLS: UnitPools = {
         }
       },
       "explanation": "In a crossed Cannizzaro, methanal ends up as formate. It is the more reactive aldehyde, so hydroxide adds to it first. Methanal then hands its hydride to benzaldehyde, which becomes phenylmethanol.",
-      "provenance": "scripts/u7_pools.py: reactivity counted from carbons on each C=O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the more reactive aldehyde is the one oxidised.",
+      "provenance": "scripts/u7_pools.py: reactivity counted from carbons on each C=O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the more reactive aldehyde is the one oxidized.",
       "placeholder": true
     },
     {
@@ -2273,7 +2273,7 @@ export const U7_POOLS: UnitPools = {
             },
             {
               "id": "split",
-              "text": "One oxidised, one reduced",
+              "text": "One oxidized, one reduced",
               "why": "The alcohol carbon drops one oxidation level while the carboxylate carbon rises one."
             }
           ]
@@ -2526,7 +2526,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Subtract the two pKa values: 50 − 16 = 34. Equilibrium favours the side with the weaker base, the alkoxide, by a factor of about 10 to the 34, so the methyl never comes off again. That is Unit 2's rule, used on a new reaction.",
+      "explanation": "Subtract the two pKa values: 50 − 16 = 34. Equilibrium favors the side with the weaker base, the alkoxide, by a factor of about 10 to the 34, so the methyl never comes off again. That is Unit 2's rule, used on a new reaction.",
       "provenance": "scripts/u7_pools.py: pKa values read from packages/curriculum/src/pka.ts (alkane_ch 50, alcohol 16), compared as Unit 2 does. OpenStax Organic Chemistry ch. 19, section 19.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2879,7 +2879,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "acetone",
               "text": "Propanone",
-              "why": "Two alkyl groups stabilise the C=O. They also crowd the hydrate, so very little of it forms."
+              "why": "Two alkyl groups stabilize the C=O. They also crowd the hydrate, so very little of it forms."
             },
             {
               "id": "chloral",
@@ -2895,7 +2895,7 @@ export const U7_POOLS: UnitPools = {
         }
       },
       "explanation": "The CCl₃ group pulls electron density off the carbonyl carbon, which makes the C=O less stable than its hydrate. Ethanal's methyl and propanone's two alkyl groups push the other way, toward the carbonyl.",
-      "provenance": "scripts/u7_pools.py: halogens on the alpha carbon and alkyl groups on C=O counted. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: electron-withdrawing groups favour the hydrate.",
+      "provenance": "scripts/u7_pools.py: halogens on the alpha carbon and alkyl groups on C=O counted. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: electron-withdrawing groups favor the hydrate.",
       "placeholder": true
     },
     {
@@ -3002,18 +3002,18 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "hfa",
               "text": "Hexafluoropropanone",
-              "why": "Six fluorines strip electron density from the carbonyl carbon. The C=O is so destabilised that the hydrate dominates."
+              "why": "Six fluorines strip electron density from the carbonyl carbon. The C=O is so destabilized that the hydrate dominates."
             },
             {
               "id": "acetone",
               "text": "Propanone",
-              "why": "Two methyls feed electron density to the carbonyl carbon, which stabilises the C=O. The hydrate stays a tiny fraction."
+              "why": "Two methyls feed electron density to the carbonyl carbon, which stabilizes the C=O. The hydrate stays a tiny fraction."
             }
           ]
         }
       },
       "explanation": "Six fluorines pull so much electron density off the carbonyl carbon that the hydrate takes over, while the electron-donating alkyl groups of propanone and pentan-3-one hold on to the C=O.",
-      "provenance": "scripts/u7_pools.py: halogens on the alpha carbons counted. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: electron-withdrawing groups favour the hydrate.",
+      "provenance": "scripts/u7_pools.py: halogens on the alpha carbons counted. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: electron-withdrawing groups favor the hydrate.",
       "placeholder": true
     },
   ],
@@ -3048,7 +3048,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ester",
               "text": "Methyl propanoate",
-              "why": "An ester still has a C=O, but addition uses the C=O up. Nothing here oxidises the carbon either."
+              "why": "An ester still has a C=O, but addition uses the C=O up. Nothing here oxidizes the carbon either."
             }
           ]
         }
@@ -3754,12 +3754,12 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One enantiomer",
-              "why": "Nothing chiral is present to favour one face over the other."
+              "why": "Nothing chiral is present to favor one face over the other."
             }
           ]
         }
       },
-      "explanation": "Propanal's flat carbonyl carbon becomes a stereocentre when CN adds. Cyanide reaches both faces equally and nothing chiral is present to favour one, which makes the product racemic.",
+      "explanation": "Propanal's flat carbonyl carbon becomes a stereocentre when CN adds. Cyanide reaches both faces equally and nothing chiral is present to favor one, which makes the product racemic.",
       "provenance": "scripts/u7_pools.py: Rule A, then RDKit counts stereocentres. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4194,8 +4194,8 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Electron-withdrawing groups favour the hydrate and alkyl groups favour the C=O. So the order is trifluoroethanal, then propanal, then pentan-2-one, and propanal sits in the middle.",
-      "provenance": "scripts/u7_pools.py: halogens on the alpha carbon, then alkyl groups on C=O, counted for each. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: electron-withdrawing groups favour the hydrate.",
+      "explanation": "Electron-withdrawing groups favor the hydrate and alkyl groups favor the C=O. So the order is trifluoroethanal, then propanal, then pentan-2-one, and propanal sits in the middle.",
+      "provenance": "scripts/u7_pools.py: halogens on the alpha carbon, then alkyl groups on C=O, counted for each. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: electron-withdrawing groups favor the hydrate.",
       "placeholder": true
     },
     {
@@ -4707,7 +4707,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "amide",
               "text": "N-Propylacetamide",
-              "why": "An amide would need a carbon to be oxidised. Hydrolysis only swaps =N for =O."
+              "why": "An amide would need a carbon to be oxidized. Hydrolysis only swaps =N for =O."
             },
             {
               "id": "acetone",
@@ -4948,7 +4948,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "alpha",
               "text": "A carbon next to the C=N⁺ carbon",
-              "why": "The N⁺ carries no H, so the base takes an alpha C-H. Those electrons form the C=C, neutralising the N."
+              "why": "The N⁺ carries no H, so the base takes an alpha C-H. Those electrons form the C=C, neutralizing the N."
             },
             {
               "id": "n",
@@ -5582,7 +5582,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ester",
               "text": "Ethyl acetate",
-              "why": "The OR group stabilises an ester's C=O, so it does not form the hydrazone under test conditions."
+              "why": "The OR group stabilizes an ester's C=O, so it does not form the hydrazone under test conditions."
             },
             {
               "id": "ket",
@@ -5592,7 +5592,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "2,4-DNP condenses with aldehydes and ketones. The OR group stabilises an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all.",
+      "explanation": "2,4-DNP condenses with aldehydes and ketones. The OR group stabilizes an ester's C=O, so ethyl acetate gives no hydrazone. Butan-2-ol has no C=O at all.",
       "provenance": "scripts/u7_pools.py: SMARTS for an aldehyde or ketone C=O on each compound. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: esters and acids do not give a DNP test.",
       "placeholder": true
     },
@@ -5612,7 +5612,7 @@ export const U7_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidises butanal. Identify the product.",
+          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidizes butanal. Identify the product.",
           "correctOptionId": "acid",
           "options": [
             {
@@ -5633,7 +5633,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Aldehydes oxidise easily to carboxylic acids because the carbonyl carbon still carries a C-H, which becomes C-OH, one more bond to oxygen.",
+      "explanation": "Aldehydes oxidize easily to carboxylic acids because the carbonyl carbon still carries a C-H, which becomes C-OH, one more bond to oxygen.",
       "provenance": "scripts/u7_pools.py: Rule O: O inserted into the aldehyde C-H. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -5651,13 +5651,13 @@ export const U7_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Tollens reagent oxidises one of these and leaves the others alone. Spot which.",
+          "prompt": "Tollens reagent oxidizes one of these and leaves the others alone. Spot which.",
           "correctOptionId": "ald",
           "options": [
             {
               "id": "alc",
               "text": "Phenylmethanol",
-              "why": "Only aldehydes react, because Tollens is too mild to oxidise an alcohol."
+              "why": "Only aldehydes react, because Tollens is too mild to oxidize an alcohol."
             },
             {
               "id": "ald",
@@ -5667,13 +5667,13 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ket",
               "text": "Acetophenone",
-              "why": "A ketone has no H on its carbonyl carbon, so mild Tollens cannot oxidise it."
+              "why": "A ketone has no H on its carbonyl carbon, so mild Tollens cannot oxidize it."
             }
           ]
         }
       },
       "explanation": "Tollens reagent is mild. It can turn an aldehyde's C-H into C-OH, but it cannot touch a ketone, which has no H on its carbonyl carbon, or an alcohol, which needs a stronger oxidant.",
-      "provenance": "scripts/u7_pools.py: SMARTS finds an aldehyde C-H; rule O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Tollens oxidises aldehydes only.",
+      "provenance": "scripts/u7_pools.py: SMARTS finds an aldehyde C-H; rule O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Tollens oxidizes aldehydes only.",
       "placeholder": true
     },
     {
@@ -5711,7 +5711,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Tollens needs an aldehyde C-H to turn into C-OH. Acetophenone's carbonyl carbon holds two carbon groups and no H, so there is nothing there to oxidise.",
+      "explanation": "Tollens needs an aldehyde C-H to turn into C-OH. Acetophenone's carbonyl carbon holds two carbon groups and no H, so there is nothing there to oxidize.",
       "provenance": "scripts/u7_pools.py: Rule O: no C-H on the carbonyl carbon. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -5729,7 +5729,7 @@ export const U7_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Jones reagent oxidises cyclohexanecarbaldehyde. Pick out the product.",
+          "prompt": "Jones reagent oxidizes cyclohexanecarbaldehyde. Pick out the product.",
           "correctOptionId": "acid",
           "options": [
             {
@@ -5740,7 +5740,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "Cyclohexylmethanol",
-              "why": "A reduction with NaBH₄ would give this alcohol. Jones reagent oxidises."
+              "why": "A reduction with NaBH₄ would give this alcohol. Jones reagent oxidizes."
             },
             {
               "id": "acid",
@@ -5750,7 +5750,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Jones reagent oxidises only the aldehyde C-H, turning it into C-OH. The ring and every carbon stay where they were, so the CHO becomes COOH and nothing else changes.",
+      "explanation": "Jones reagent oxidizes only the aldehyde C-H, turning it into C-OH. The ring and every carbon stay where they were, so the CHO becomes COOH and nothing else changes.",
       "provenance": "scripts/u7_pools.py: Rule O. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -5774,12 +5774,12 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ate",
               "text": "Benzoate",
-              "why": "Tollens oxidises the aldehyde. In basic ammonia solution, the acid exists as its carboxylate."
+              "why": "Tollens oxidizes the aldehyde. In basic ammonia solution, the acid exists as its carboxylate."
             },
             {
               "id": "alc",
               "text": "Phenylmethanol",
-              "why": "Silver gets reduced here, which means the organic partner must be oxidised."
+              "why": "Silver gets reduced here, which means the organic partner must be oxidized."
             },
             {
               "id": "acid",
@@ -5799,8 +5799,8 @@ export const U7_POOLS: UnitPools = {
       "problemId": "u7-pool-u7-ox-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank four one-carbon compounds (carbon dioxide, methanoic acid, methanal, methanol) by oxidation level, most oxidised first.",
-      "criterionText": "most oxidised",
+      "problemPrompt": "Rank four one-carbon compounds (carbon dioxide, methanoic acid, methanal, methanol) by oxidation level, most oxidized first.",
+      "criterionText": "most oxidized",
       "items": [
         {
           "id": "co2",
@@ -5827,7 +5827,7 @@ export const U7_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "CO₂, acid, aldehyde, alcohol, because the bonds to O fall from four to one down that list.",
-        "why": "Each step up swaps a C-H for another bond to O, so the carbon gets more oxidised.",
+        "why": "Each step up swaps a C-H for another bond to O, so the carbon gets more oxidized.",
         "lookAt": "Count bonds to oxygen on the one carbon. It has four bonds in all, so every bond to O is one fewer bond to H."
       },
       "distractors": [
@@ -5842,7 +5842,7 @@ export const U7_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The ladder read from the bottom.",
-            "why": "More bonds to O means more oxidised.",
+            "why": "More bonds to O means more oxidized.",
             "lookAt": "Put carbon dioxide first."
           }
         },
@@ -5866,20 +5866,20 @@ export const U7_POOLS: UnitPools = {
         "conceptIds": [
           "oxidation_state_ladder"
         ],
-        "prompt": "Rank one-carbon compounds by oxidation level, most oxidised first.",
+        "prompt": "Rank one-carbon compounds by oxidation level, most oxidized first.",
         "brief": "Count bonds to O minus bonds to H on the carbon.",
         "criterion": "oxidation_level",
         "direction": "descending",
         "notes": {
-          "co2": "Four bonds to O, as oxidised as carbon gets.",
+          "co2": "Four bonds to O, as oxidized as carbon gets.",
           "acid": "Three bonds to O, one H.",
           "ald": "Two bonds to O with two H.",
           "alc": "Only one bond to O, three H, which puts it at the bottom here."
         }
       },
       "trackEnds": {
-        "first": "Most oxidised",
-        "last": "Least oxidised"
+        "first": "Most oxidized",
+        "last": "Least oxidized"
       },
       "meanings": [
         {
@@ -6752,7 +6752,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "3-Methylcyclohexanol",
-              "why": "3-Methylcyclohexanol has two extra H. Tautomerisation only moves one H from O to C."
+              "why": "3-Methylcyclohexanol has two extra H. Tautomerization only moves one H from O to C."
             },
             {
               "id": "keto",
@@ -6767,7 +6767,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Tautomerisation moves one H, from the enol's O to the alpha carbon. That gives the ketone, which is far more stable than a simple enol. It is also why 1,4-addition products are drawn as ketones.",
+      "explanation": "Tautomerization moves one H, from the enol's O to the alpha carbon. That gives the ketone, which is far more stable than a simple enol. It is also why 1,4-addition products are drawn as ketones.",
       "provenance": "scripts/u7_pools.py: RDKit tautomer canonicalisation of the enol. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -6955,7 +6955,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "pcc1",
               "text": "1. PCC 2. CH₃CH₂CH₂MgBr 3. H₃O⁺",
-              "why": "PCC oxidises an alcohol, and propanal has no OH yet. The route then ends at hexan-3-ol, not the ketone."
+              "why": "PCC oxidizes an alcohol, and propanal has no OH yet. The route then ends at hexan-3-ol, not the ketone."
             },
             {
               "id": "pcc2",
@@ -6965,7 +6965,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Each step needs what the step before made. The Grignard needs the aldehyde's C=O, workup turns the alkoxide into hexan-3-ol, and only then is there an alcohol for PCC to oxidise to hexan-3-one.",
+      "explanation": "Each step needs what the step before made. The Grignard needs the aldehyde's C=O, workup turns the alkoxide into hexan-3-ol, and only then is there an alcohol for PCC to oxidize to hexan-3-one.",
       "provenance": "scripts/u7_pools.py: each order run through rule A, protonation and Unit 5's alcohol oxidation; only one order ends at the target. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -6989,7 +6989,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "last",
               "text": "PCC has to come after workup in any route",
-              "why": "There is no such rule. PCC comes last here only because the alcohol it oxidises is made by the steps before it."
+              "why": "There is no such rule. PCC comes last here only because the alcohol it oxidizes is made by the steps before it."
             },
             {
               "id": "needs",
@@ -8130,7 +8130,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -9929,7 +9929,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -10240,7 +10240,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -10347,7 +10347,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Add the missing propyl with CH₃CH₂CH₂MgBr, protonate the alkoxide with H₃O⁺ to give heptan-4-ol, then oxidise that CH-OH to the ketone with PCC. PCC works only once the O-H exists, so it comes last.",
+      "explanation": "Add the missing propyl with CH₃CH₂CH₂MgBr, protonate the alkoxide with H₃O⁺ to give heptan-4-ol, then oxidize that CH-OH to the ketone with PCC. PCC works only once the O-H exists, so it comes last.",
       "provenance": "scripts/u7_pools.py: every step run through rule A (alkoxide kept), protonation and Unit 5's PCC step. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
       "placeholder": true
     },
@@ -13276,7 +13276,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -13902,7 +13902,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -14201,7 +14201,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -14305,7 +14305,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -15275,7 +15275,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -15382,7 +15382,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -15585,7 +15585,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -17117,7 +17117,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -17214,7 +17214,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -17322,7 +17322,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -18369,7 +18369,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -18758,7 +18758,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [],
@@ -20650,7 +20650,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -20961,7 +20961,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -21170,7 +21170,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "PCC stops a primary alcohol at the aldehyde, butanal. CH₃CH₂CH₂MgBr adds the missing three carbons and leaves an alkoxide, H₃O⁺ protonates it to heptan-4-ol, and PCC oxidises that secondary alcohol to the ketone.",
+      "explanation": "PCC stops a primary alcohol at the aldehyde, butanal. CH₃CH₂CH₂MgBr adds the missing three carbons and leaves an alkoxide, H₃O⁺ protonates it to heptan-4-ol, and PCC oxidizes that secondary alcohol to the ketone.",
       "provenance": "scripts/u7_pools.py: every step run through Unit 5's PCC step, rule A (alkoxide kept), protonation and PCC again. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
       "placeholder": true
     },
@@ -22908,7 +22908,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -23015,7 +23015,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -23318,7 +23318,7 @@ export const U7_POOLS: UnitPools = {
               },
               "pcc": {
                 "to": [],
-                "note": "PCC oxidises an alcohol, and this molecule has none."
+                "note": "PCC oxidizes an alcohol, and this molecule has none."
               },
               "nabh4": {
                 "to": [
@@ -23431,7 +23431,7 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Work back: the C=N came from hexan-3-one and CH₃NH₂. Hexan-3-one is hexan-3-ol oxidised by PCC, and hexan-3-ol is butanal plus an ethyl Grignard. Forward: CH₃CH₂MgBr, H₃O⁺, PCC, then CH₃NH₂ with acid.",
+      "explanation": "Work back: the C=N came from hexan-3-one and CH₃NH₂. Hexan-3-one is hexan-3-ol oxidized by PCC, and hexan-3-ol is butanal plus an ethyl Grignard. Forward: CH₃CH₂MgBr, H₃O⁺, PCC, then CH₃NH₂ with acid.",
       "provenance": "scripts/u7_pools.py: every step run through rule A (alkoxide kept), protonation, Unit 5's PCC step and rule C with a primary amine. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
       "placeholder": true
     },
@@ -23467,13 +23467,13 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "z",
               "text": "Ethyl (Z)-3-phenylpropenoate",
-              "why": "Same connectivity, but this is the Z isomer, phenyl on the same side of the C=C as the ester. A stabilised phosphonate gives mostly E, where they sit on opposite sides."
+              "why": "Same connectivity, but this is the Z isomer, phenyl on the same side of the C=C as the ester. A stabilized phosphonate gives mostly E, where they sit on opposite sides."
             }
           ]
         }
       },
-      "explanation": "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilising the carbanion, the E alkene is the main product.",
-      "provenance": "scripts/u7_pools.py: Rule C; E isomer chosen by RDKit CIP label. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a stabilised HWE gives the E alkene.",
+      "explanation": "The phosphonate carbanion adds to the C=O, then the phosphate leaves and takes the oxygen with it, which forms the C=C. With an ester stabilizing the carbanion, the E alkene is the main product.",
+      "provenance": "scripts/u7_pools.py: Rule C; E isomer chosen by RDKit CIP label. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a stabilized HWE gives the E alkene.",
       "placeholder": true
     },
     {
@@ -23574,7 +23574,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "z",
               "text": "Ethyl (Z)-pent-2-enoate",
-              "why": "The Z isomer is minor with a stabilised phosphonate."
+              "why": "The Z isomer is minor with a stabilized phosphonate."
             },
             {
               "id": "short",
@@ -23589,8 +23589,8 @@ export const U7_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Only the carbanion carbon and its ester stay once the phosphorus part leaves, which means propanal's three carbons plus those two make a five-carbon enoate, and a stabilised phosphonate makes it the E isomer.",
-      "provenance": "scripts/u7_pools.py: Rule C; E isomer chosen by RDKit CIP label. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a stabilised HWE gives the E alkene.",
+      "explanation": "Only the carbanion carbon and its ester stay once the phosphorus part leaves, which means propanal's three carbons plus those two make a five-carbon enoate, and a stabilized phosphonate makes it the E isomer.",
+      "provenance": "scripts/u7_pools.py: Rule C; E isomer chosen by RDKit CIP label. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a stabilized HWE gives the E alkene.",
       "placeholder": true
     },
     {
@@ -23703,7 +23703,7 @@ export const U7_POOLS: UnitPools = {
             {
               "id": "ep",
               "text": "Cyclohexene oxide",
-              "why": "mCPBA epoxidises alkenes, but cyclohexanone has no C=C. With a ketone it inserts O instead."
+              "why": "mCPBA epoxidizes alkenes, but cyclohexanone has no C=C. With a ketone it inserts O instead."
             }
           ]
         }
@@ -24318,12 +24318,12 @@ export const U7_POOLS: UnitPools = {
               "inchi": "InChI=1S/C5H10O2/c1-2-3-4-5(6)7/h2-4H2,1H3,(H,6,7)",
               "smiles": "CCCCC(=O)O",
               "name": "pentanoic acid",
-              "says": "PCC never meets pentanal here. The Grignard adds first, and PCC oxidises the alcohol it leaves."
+              "says": "PCC never meets pentanal here. The Grignard adds first, and PCC oxidizes the alcohol it leaves."
             }
           ]
         }
       },
-      "explanation": "Each step needs what the one before made. The Grignard needs the aldehyde's C=O, workup makes 1-phenylpentan-1-ol, and PCC oxidises that secondary alcohol to the ketone.",
+      "explanation": "Each step needs what the one before made. The Grignard needs the aldehyde's C=O, workup makes 1-phenylpentan-1-ol, and PCC oxidizes that secondary alcohol to the ketone.",
       "provenance": "scripts/u7_pools.py: each step run through rule A, protonation and Unit 5's alcohol oxidation. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },

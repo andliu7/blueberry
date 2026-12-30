@@ -192,7 +192,7 @@ describe("one course is open", () => {
  * node on the map did it, which is every mechanism in the product.
  *
  * The fix is to carry the parameter inside the hash. This reads the source
- * rather than calling hrefForPlayable, which is module-private to PathwayTab
+ * rather than calling the tab, which is a component
  * and would need that whole component imported into a DOM-less suite to reach.
  * Coarse in the safe direction: it looks for the exact shape of the defect, a
  * template literal whose query sits ahead of its hash.
@@ -203,20 +203,12 @@ describe("the pathway's trainer deep link", () => {
     "utf8",
   );
 
-  it("puts the query inside the hash, not before it", () => {
-    // The construction moved once already and the old assertion pinned its
-    // exact spelling. What this guards is the SHAPE: the query joins a hash
-    // built by hrefForTab, whose result starts "#/", so the parameter still
-    // travels inside the hash. Asserting the helper call rather than the
-    // literal also guards the 2026-09-09 regression, where a hand-built
-    // "#/trainer" missed the "#/app" mount prefix and the charge gate's
-    // Start landed a paying student on the site's 404.
-    expect(pathway).toMatch(/`\$\{hrefForTab\("trainer"\)\}\?\$\{param\}=/);
-  });
-
-  it("builds the lesson href through routes.ts, so it carries the mount prefix", () => {
-    expect(pathway).toMatch(/return hrefForLesson\(link\.id\)/);
+  // CHANGED 28 Dec 2026 (owner): every stop on the map opens its LESSON, on the Concept page. The ones that end on a
+  // drawing used to jump past that page to the trainer, so the map builds no trainer link at all now.
+  it("builds every lesson href through routes.ts, so it carries the mount prefix", () => {
+    expect(pathway).toMatch(/practiceHref = node\.playable === undefined \? null : hrefForLesson\(node\.id\)/);
     expect(pathway).not.toMatch(/`#\/lesson\//);
+    expect(pathway).not.toMatch(/hrefForTab\("trainer"\)/);
   });
 
   it("no longer builds a link whose query precedes the hash", () => {

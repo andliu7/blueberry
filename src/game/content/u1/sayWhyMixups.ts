@@ -67,7 +67,7 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
     fix: "A ring C=C next to the radical carbon shares the odd electron the same way a chain C=C does, since what counts is a pi bond right next to the radical carbon.",
   },
   "rad-alkyl-hurts": {
-    text: "Alkyl groups destabilise a radical, as they destabilise a carbanion.",
+    text: "Alkyl groups destabilize a radical, as they destabilize a carbanion.",
     fix: "A radical carbon is one electron short of an octet, which is why electron donation from alkyl groups helps it.",
   },
   // Stage B: HX and X2 on dienes. An H+ mix-up stands only against an HX item, a halogen one only against X2.
@@ -175,14 +175,14 @@ export const SAY_WHY_STEPS: Readonly<Record<string, SayWhyStep>> = {
   "u1-hx-label-thermo": { mixups: ["kvt-thermo-is-fast", "add-x-on-subst"] }, // 4-chloro-4-methylpent-2-ene, both
   "u1-qb-mp2-warm": { reason: "The products can re-form, so they settle on the one with the more substituted alkene.", mixups: ["add-x-on-subst", "kvt-thermo-is-fast"] }, // 4-bromo-4-methylpent-2-ene, both
   "u1-hx-dmb-warm": { reason: "Warm products can re-form, and the more substituted alkene is the more stable one.", mixups: ["add-x-on-subst", "add-inner-proton"] }, // 3-bromo-2,3-dimethylbut-1-ene; 4-bromo-2,3-dimethylbut-1-ene
-  "u1-hx-mp4-warm": { reason: "Reversible conditions favour the more stable product, and alkene substitution decides which that is.", mixups: ["add-x-on-subst", "hx-less-subst-cation"] }, // 4-bromo-4-methylpent-2-ene; 3-bromo-4-methylpent-1-ene or 1-bromo-4-methylpent-2-ene
+  "u1-hx-mp4-warm": { reason: "Reversible conditions favor the more stable product, and alkene substitution decides which that is.", mixups: ["add-x-on-subst", "hx-less-subst-cation"] }, // 4-bromo-4-methylpent-2-ene; 3-bromo-4-methylpent-1-ene or 1-bromo-4-methylpent-2-ene
   "u1-hx-dmb-cold": { reason: COLD, mixups: ["add-inner-proton", "kvt-stable-is-fast"] }, // 4-bromo-2,3-dimethylbut-1-ene; 1-bromo-2,3-dimethylbut-2-ene
   // X2 on dienes.
   "u1-x2-warm-br": { reason: WARM_REFORM, mixups: ["x2-equiv-both", "x2-halonium-closed"] }, // 1,2,3,4-tetrabromobutane; 3,4-dibromobut-1-ene
   "u1-x2-dmb-warm": { reason: WARM_REFORM, mixups: ["x2-equiv-both", "x2-halonium-closed"] }, // the tetrachloride; 3,4-dichloro-2,3-dimethylbut-1-ene
   "u1-x2-isoprene-warm": { reason: "Products re-form, so the dihalide with the better alkene builds up.", mixups: ["x2-halonium-closed", "add-x-on-subst"] }, // either 1,2 dibromide; 3,4-dibromo-3-methylbut-1-ene
   "u1-qb-isoprene-cl2": { reason: "Because products re-form, the dichloride with the better alkene ends up major.", mixups: ["x2-halonium-closed", "add-x-on-subst"] }, // either 1,2 dichloride; 3,4-dichloro-3-methylbut-1-ene
-  "u1-x2-draw-warm": { reason: "Warm favours the more stable dibromide, and alkene substitution decides which one that is.", mixups: ["x2-halonium-closed", "x2-equiv-both"] }, // 3,4-dibromobut-1-ene; 1,2,3,4-tetrabromobutane
+  "u1-x2-draw-warm": { reason: "Warm favors the more stable dibromide, and alkene substitution decides which one that is.", mixups: ["x2-halonium-closed", "x2-equiv-both"] }, // 3,4-dibromobut-1-ene; 1,2,3,4-tetrabromobutane
   "u1-x2-dmb-cold": { reason: COLD, mixups: ["x2-equiv-both", "kvt-stable-is-fast"] }, // 1,2,3,4-tetrabromo-2,3-dimethylbutane; 1,4-dibromo-2,3-dimethylbut-2-ene
   // NBS.
   "u1-cd-nbsp-cyclopentene": { reason: "Put Br on the allylic carbon, then check the shifted product.", mixups: ["nbs-adds-across", "nbs-vinylic"] }, // trans-1,2-dibromide; 1-bromocyclopentene

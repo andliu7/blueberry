@@ -22,6 +22,7 @@ import { QuestionPicture } from "./LearnPart";
 import { PartsBar, PartsFrame, Takeaway } from "./PartsFrame";
 import type { LessonParts } from "./types";
 
+const GoldNote = lazy(() => import("../ChallengeEnd").then((m) => ({ default: m.GoldNote })));
 const PaceRow = lazy(() => import("../BeatRunner").then((m) => ({ default: m.PaceRow })));
 
 /**
@@ -71,6 +72,8 @@ export interface WrapScreenProps {
 
 export function WrapScreen({ node, parts, next, pace, pay, how, reducedMotion, onExit, onNext, onBack, onMore, children }: WrapScreenProps) {
   const mapNode = pathwayNode(node);
+  // Only gold earned in the last moment or two, not gold from an earlier day.
+  const [openedAt] = useState(() => Date.now() - 60_000);
   // The picture only has room on a tall screen (parts.css, 980px). Elsewhere it is not drawn at all, so the first frame has less to do.
   const [tall] = useState(() => typeof window !== "undefined" && window.innerHeight >= 980);
   const report = wrapReport({ ...how, coinsOpen: pay?.coinsOpen ?? 0 });
@@ -110,6 +113,10 @@ export function WrapScreen({ node, parts, next, pace, pay, how, reducedMotion, o
           seconds={pay?.seconds ?? null}
           costume={costumeForNode(mapNode === null ? null : { ...mapNode, final: isSectionFinal(mapNode) })}
         />
+        {/* A lesson with no Challenge turns gold on a perfect review, and hears it here. */}
+        <Suspense fallback={null}>
+          <GoldNote node={node} since={openedAt} />
+        </Suspense>
         <div className="parts-wrap__rest bloom-lc-line" style={reducedMotion ? undefined : { animationDelay: `${LESSON_COMPLETE.restAtMs + LESSON_COMPLETE.restStaggerMs}ms` }}>
           {pay !== null ? <DailyGoalNote xpToday={pay.xpToday} goalXp={pay.goalXp} /> : null}
           <Takeaway text={parts.takeaway.text} small />

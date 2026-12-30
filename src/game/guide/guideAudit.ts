@@ -7,6 +7,7 @@
 import type { PathwayNode, PathwayUnit } from "../demo/pathwayMap";
 import { splitSections } from "../tabs/pathway/pathwaySections";
 import { roadOf } from "../tabs/pathway/unitShape";
+import { words } from "./readingTime";
 import type { GuideStage, LessonDoor, UnitGuide } from "./types";
 
 /**
@@ -42,7 +43,6 @@ export function stillToWrite(unit: PathwayUnit): readonly PathwayNode[] {
 export const INTRO_WORDS = 45;
 export const KEY_IDEA_WORDS = 30;
 
-const words = (text: string) => text.split(/\s+/).filter((word) => word !== "").length;
 /** Sentence ends: a full stop, ! or ? before a space or the end. */
 const sentences = (text: string) => text.match(/[.!?](?=\s|$)/g)?.length ?? 0;
 

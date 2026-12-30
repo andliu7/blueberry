@@ -28,6 +28,12 @@ void import('@/lib/bloomTap').then((tap) => tap.installBloomTap())
 // A dynamic import, so its 2 KB load beside the first screen instead of in it.
 void import('@/lib/analytics').then((analytics) => analytics.installAnalytics())
 
+// Keeps the site's hashed files on the device, so a second visit opens without asking for them again (public/sw.js).
+// After the page has loaded, so it never competes with the first open. The phone app already has its files.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !('Capacitor' in window)) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => {}))
+}
+
 // The liquid-glass logo reveal (lib/glassSplash) is no longer mounted here: since
 // 9 Nov the counting loader in index.html covers every cold load, and a second
 // full-screen moment straight after it was one loader too many. The module is

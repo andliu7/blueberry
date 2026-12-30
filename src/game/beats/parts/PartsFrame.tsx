@@ -22,15 +22,18 @@ export function PartsBar({
   parts,
   current,
   fraction,
+  starter = true,
   reducedMotion,
 }: {
   readonly parts: LessonParts;
   readonly current: LessonPartName;
   /** 0 to 1 across the whole lesson (plan.ts lessonFraction). */
   readonly fraction: number;
+  /** False on a visit that left the Starter out: a part nobody is playing is not listed. */
+  readonly starter?: boolean;
   readonly reducedMotion: boolean;
 }) {
-  const order = partOrder(parts);
+  const order = partOrder(parts).filter((part) => starter || part !== "starter" || current === "starter");
   const at = order.indexOf(current);
   return (
     <div className="parts-bar">

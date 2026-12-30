@@ -1,0 +1,493 @@
+/*
+ * The motion of the admin home (AdminMotion.tsx, owner 29 Dec 2026). Every move is under
+ * 700 ms, plays once and ends on the page's normal look, so nothing here holds a final state.
+ * adminHome.css already stops every animation and transition inside .ah for reduced motion.
+ */
+
+.ah {
+  /* The funnel's steps run from low to high. Checked with the dataviz palette script on both cards. */
+  --ahm-low: color-mix(in oklab, var(--bb-primary) 42%, var(--bb-card));
+  --ahm-high: var(--bb-primary);
+  --ahm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ah.dark {
+  --ahm-low: color-mix(in oklab, var(--bb-primary) 78%, var(--bb-card));
+  --ahm-high: var(--bb-primary-ink);
+}
+
+/* ---------------------------------------------------------------- opening */
+
+/* The greeting: words darken in turn while the whole line shrinks into the header. */
+.ah .ah-hello__title {
+  transform-origin: left bottom;
+  animation: ahm-settle 560ms var(--ahm-ease) backwards;
+}
+.ah .ahm-word {
+  display: inline-block;
+  animation: ahm-word 300ms var(--ahm-ease) backwards;
+  animation-delay: calc(var(--ahm-i, 0) * 90ms);
+}
+@keyframes ahm-settle {
+  from {
+    transform: scale(1.04);
+  }
+}
+@media (min-width: 640px) {
+  .ah .ah-hello__title {
+    animation-name: ahm-settle-wide;
+  }
+}
+@keyframes ahm-settle-wide {
+  from {
+    transform: scale(1.18);
+  }
+}
+@keyframes ahm-word {
+  from {
+    opacity: 0.35;
+    transform: translateY(0.12em);
+  }
+}
+
+/* The cards come up in order beneath it. They start readable, not blank. The strip and the
+   empty desk are left out because their own children rise, and two fades would multiply. */
+.ah .ah-hello ~ :not(.ah-strip, .ahd) {
+  animation: ahm-rise 380ms var(--ahm-ease) backwards;
+}
+.ah .ah-hello ~ :nth-child(3) {
+  animation-delay: 50ms;
+}
+.ah .ah-hello ~ :nth-child(4) {
+  animation-delay: 100ms;
+}
+.ah .ah-hello ~ :nth-child(5) {
+  animation-delay: 150ms;
+}
+.ah .ah-hello ~ :nth-child(n + 6) {
+  animation-delay: 200ms;
+}
+.ah .ahd > *,
+.ah .ah-strip > .ah-stat {
+  animation: ahm-rise 380ms var(--ahm-ease) backwards;
+}
+.ah .ahd > :nth-child(2),
+.ah .ah-strip > .ah-stat:nth-child(2) {
+  animation-delay: 70ms;
+}
+.ah .ah-strip > .ah-stat:nth-child(3) {
+  animation-delay: 140ms;
+}
+/* Recent activity: each line follows the one above it. */
+.ah .ah-feed__item {
+  animation: ahm-rise 320ms var(--ahm-ease) backwards;
+  animation-delay: calc(var(--ah-i, 0) * 35ms);
+}
+@keyframes ahm-rise {
+  from {
+    opacity: 0.4;
+    transform: translateY(14px);
+  }
+}
+
+/* The figures note's little chart icon: its three bars rise in turn, once. */
+.ah .ahd-note__icon path:not(:last-child) {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: ahm-pulse 460ms ease-out 160ms backwards;
+}
+.ah .ahd-note__icon path:nth-child(2) {
+  animation-delay: 230ms;
+}
+.ah .ahd-note__icon path:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes ahm-pulse {
+  from {
+    transform: scaleY(0.12);
+  }
+  /* Never above its real height, so a bar cannot cover the count over it. */
+  50% {
+    transform: none;
+  }
+  74% {
+    transform: scaleY(0.9);
+  }
+}
+
+/* A stat tile's little graph: 14 bars rise in turn to the line's own points, then give way to it. */
+.ah .ah-spark__bars rect {
+  fill: var(--ah-spark-ink, var(--bb-primary));
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: ahm-spark 460ms ease-out backwards;
+  animation-delay: calc(var(--ahm-i, 0) * 16ms);
+}
+@keyframes ahm-spark {
+  from {
+    opacity: 0.7;
+    transform: scaleY(0.1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scaleY(1.06);
+  }
+  70% {
+    opacity: 0.6;
+    transform: none;
+  }
+}
+
+/* The sign-ups line is drawn left to right; its card and grid stay still. */
+.ah .ah-chart svg.ahm-lines {
+  position: absolute;
+  inset: 0;
+  animation: ahm-wipe 640ms var(--ahm-ease) backwards;
+  transition: opacity 220ms ease;
+}
+.ah .ah-chart svg.ahm-lines.is-off {
+  opacity: 0;
+}
+@keyframes ahm-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* A funnel bar begins as a dot at the left edge, then stretches to its length. */
+.ah .ah-fn__bar {
+  animation: ahm-stretch 480ms var(--ahm-ease) backwards;
+  animation-delay: calc(var(--ah-step, 0) * 35ms);
+}
+@keyframes ahm-stretch {
+  from,
+  22% {
+    clip-path: inset(0 calc(100% - 14px) 0 0 round 7px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 7px);
+  }
+}
+
+/* ---------------------------------------------------------------- the view key */
+
+.ah .ahm-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  margin: -6px 0;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bb-primary-ink);
+  font: inherit;
+  font-size: var(--text-scale-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ah .ahm-key:hover {
+  background: var(--bb-muted);
+}
+.ah .ahm-key:focus-visible,
+.ah .ahm-tile__key:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 1px;
+}
+.ahm-key__icons {
+  display: grid;
+}
+.ahm-key__icons svg {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.5);
+  transition: opacity 180ms ease, transform 320ms var(--ahm-ease);
+}
+.ahm-key__icons svg.is-on {
+  opacity: 1;
+  transform: none;
+}
+.ahm-aside {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+/* ---------------------------------------------------------------- sign-ups as bars */
+
+.ahm-bars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ahm-bars span {
+  position: absolute;
+  translate: -50% 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--bb-primary);
+  transition: opacity 120ms ease;
+}
+.ahm-bars span.is-quiet {
+  opacity: 0.45;
+}
+.ah .ah-legend__key.is-bar {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  background: var(--bb-primary);
+}
+
+/* ---------------------------------------------------------------- the funnel's two views */
+
+/* Both views sit in one grid cell, so the card keeps its height whichever is shown. */
+.ahm-stage {
+  position: relative;
+  display: grid;
+}
+.ahm-stage > div {
+  grid-area: 1 / 1;
+  /* Above the moving marks, so no number is ever covered. */
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  visibility: hidden;
+}
+.ahm-stage > div.is-shown {
+  visibility: visible;
+}
+.ahm-stage__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ahm-stage.is-moving > .ahm-stage__cover {
+  visibility: visible;
+}
+/* The empty tracks clear while the marks pass, then fade back. */
+.ah .ahm-stage .ah-fn__track {
+  transition: background-color 200ms ease;
+}
+.ah .ahm-stage.is-moving .ah-fn__track {
+  background: transparent;
+}
+/* While the cover draws the marks, the real ones wait and the words are already there. */
+.ahm-stage.is-moving .ah-fn__bar,
+.ahm-stage.is-moving .ahm-ring__plot svg {
+  opacity: 0;
+}
+.ahm-ring {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+.ahm-ring > div:last-child {
+  width: 100%;
+}
+.ahm-ring__plot {
+  position: relative;
+  width: 180px;
+}
+.ahm-ring__plot svg {
+  display: block;
+  width: 100%;
+}
+.ahm-ring__plot circle,
+.ahm-ring__list li {
+  transition: opacity 140ms ease;
+}
+.ahm-ring__plot circle.is-quiet {
+  opacity: 0.35;
+}
+.ahm-ring__list li.is-quiet {
+  opacity: 0.6;
+}
+.ahm-ring__mid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.ahm-ring__mid strong {
+  font-size: var(--text-scale-xl);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.ahm-ring__mid span,
+.ahm-ring__head,
+.ahm-ring__note {
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 500;
+}
+.ahm-ring__list {
+  display: grid;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.ahm-ring__list li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 32px;
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+.ahm-ring__list i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.ahm-ring__list strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ahm-ring__list small {
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* A short funnel (visits or Pro not read) puts the list beside the ring, so the bars view gains no gap. */
+@media (min-width: 1180px) {
+  .ahm-ring.is-short {
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+/* ---------------------------------------------------------------- a stat tile opens */
+
+.ah .ah-strip > .ah-stat {
+  position: relative;
+  order: calc(var(--ahm-at, 0) * 2);
+}
+.ah .ah-strip > .ah-stat.is-openable {
+  padding-right: 2.25rem !important;
+}
+.ah .ah-strip > .ah-stat.is-openable > .ah-spark {
+  width: 72px;
+}
+/* The key lies over the whole tile with its plus in the corner; the info mark stays above it. */
+.ah .ah-strip > .ah-stat > .ahm-tile__key {
+  position: absolute;
+  inset: 0;
+  grid-area: auto;
+  display: grid;
+  place-content: start end;
+  padding: 0.875rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  cursor: pointer;
+}
+.ah .ah-strip > .ah-stat > .ahm-tile__key:hover,
+.ah .ah-strip > .ah-stat > .ahm-tile__key[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--bb-foreground) 16%, transparent);
+  color: var(--bb-foreground);
+}
+.ahm-tile__key svg {
+  transition: transform 320ms var(--ahm-ease);
+}
+/* The plus turns into a cross on its own centre. */
+.ahm-tile__key[aria-expanded="true"] svg {
+  transform: rotate(135deg);
+}
+.ah .ah-strip > .ah-stat .ah-info {
+  z-index: 1;
+}
+.ah .ah-strip > .ahm-open {
+  /* On a phone the tiles stack, so the panel sits right under the one that was pressed. */
+  order: calc(var(--ahm-at, 0) * 2 + 1);
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border-radius: 1.125rem;
+  background: var(--bb-card);
+}
+@media (min-width: 640px) {
+  .ah .ah-strip > .ahm-open {
+    order: 99;
+  }
+}
+.ahm-open__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: fit-content;
+  transform-origin: left center;
+}
+.ahm-open__value {
+  font-size: var(--text-scale-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.ahm-open__name {
+  font-weight: 600;
+}
+.ahm-days {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  height: 140px;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--bb-border);
+  list-style: none;
+}
+.ahm-days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.ahm-days__n {
+  flex: none;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 600;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.ahm-days__bar {
+  flex: none;
+  width: min(28px, 82%);
+  border-radius: 4px 4px 0 0;
+  background: var(--bb-primary);
+  transform-origin: bottom;
+  animation: ahm-pulse 420ms ease-out backwards;
+  animation-delay: calc(80ms + var(--ahm-i, 0) * 14ms);
+}
+.ahm-days__axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.375rem 0 0;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 500;
+}
+
+/* The last tile's note opens leftwards; rightwards it hung past the edge and let the page scroll sideways. */
+@media (min-width: 640px) {
+  .ah .ah-strip > .ah-stat:nth-child(3) .ah-info__tip {
+    right: -6px;
+    left: auto;
+  }
+}

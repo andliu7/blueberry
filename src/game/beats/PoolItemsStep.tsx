@@ -23,6 +23,7 @@ import type { StereoPoolEntry } from "../sandbox/stereoWalkSpec";
 import type { PoolResume } from "../resume/lessonSave";
 import { sortFiguresFor } from "./sortFigures";
 import type { BloomLook } from "./BloomVerdictBerry";
+import { PieceWait } from "@/game/app/ui/Skeleton";
 
 const SortBeatView = lazy(() => import("./sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
 const MatchBoardFromSpec = lazy(() => import("./match/MatchBoard").then((m) => ({ default: m.Board })));
@@ -52,9 +53,13 @@ export interface PoolItemsStepProps {
   readonly onCommit?: (done: readonly string[], cleared: number, missedDrawIds: readonly string[]) => void;
   /** The lesson's topic state and costume for each ladder's and board's verdict berry. */
   readonly bloomLook?: BloomLook;
+  /** An item was judged wrong, said at once and not at its Continue. */
+  readonly onMiss?: () => void;
+  /** A Challenge: the step is over at its first miss. */
+  readonly endOnMiss?: boolean;
 }
 
-export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomLook }: PoolItemsStepProps) {
+export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomLook, onMiss, endOnMiss = false }: PoolItemsStepProps) {
   const [index, setIndex] = useState(resume?.index ?? 0);
   const first = useRef<BeatResult | null>(null);
   const cleared = useRef(resume?.cleared ?? 0);
@@ -63,6 +68,7 @@ export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomL
   const keep = (result: BeatResult) => {
     if (first.current !== null) return;
     first.current = result;
+    if (!clearsBeat(result)) onMiss?.();
     // Saved the moment it is judged, as if its Continue were pressed, so a
     // reload lands on the next item. The last item is not: its Continue ends
     // the step, and the lesson saves that move itself.
@@ -74,8 +80,10 @@ export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomL
   const next = () => {
     if (first.current !== null && clearsBeat(first.current)) cleared.current += 1;
     else if (first.current !== null && entries[index]?.item.kind === "draw") missedDraws.current.push(entries[index]!.id);
+    const missed = first.current !== null && !clearsBeat(first.current);
     first.current = null;
-    if (index + 1 >= entries.length) onDone(cleared.current, entries.length, missedDraws.current);
+    if (endOnMiss && missed) onDone(cleared.current, index + 1, missedDraws.current);
+    else if (index + 1 >= entries.length) onDone(cleared.current, entries.length, missedDraws.current);
     else setIndex(index + 1);
   };
 
@@ -83,7 +91,7 @@ export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomL
   if (entry === undefined) return null;
   const item = entry.item;
   return (
-    <Suspense fallback={<p role="status">Loading the next problem.</p>}>
+    <Suspense fallback={<PieceWait>Loading the next problem.</PieceWait>}>
       {item.kind === "sort" ? (
         <SortBeatView
           key={entry.id}

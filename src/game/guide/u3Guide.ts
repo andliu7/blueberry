@@ -29,6 +29,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "The sigma complex spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. It never lands on a meta carbon.",
+            draw: "forms",
             mark: "ortho to the sp³ carbon and the one para to it",
             source: "u3-aren-meet-where",
             quote: "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp³ carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
@@ -39,10 +40,10 @@ const STAGES: readonly GuideStage[] = [
             quote: "One sp³ carbon breaks the ring's loop of p orbitals, so the sigma complex is not aromatic.",
           },
           {
-            text: "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Losing H⁺ beats adding bromide because it gets the aromatic stabilisation back.",
-            mark: "it gets the aromatic stabilisation back",
+            text: "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Losing H⁺ beats adding bromide because it gets the aromatic stabilization back.",
+            mark: "it gets the aromatic stabilization back",
             source: "u3-aren-rearom",
-            quote: "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilisation back.",
+            quote: "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilization back.",
           },
           {
             text: "Substitution keeps the aromatic ring and addition would destroy it, which is why EAS is substitution.",
@@ -60,13 +61,15 @@ const STAGES: readonly GuideStage[] = [
         node: "u3-directing",
         ideas: [
           {
-            text: "A lone pair on the first atom makes a group an o/p director and an activator, because oxygen's lone pair stabilises the sigma complex.",
+            text: "A lone pair on the first atom makes a group an o/p director and an activator, because oxygen's lone pair stabilizes the sigma complex.",
+            draw: "oxygen",
             mark: "o/p director and an activator",
             source: "u3-dir-phenol",
-            quote: "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex.",
+            quote: "OH is an o/p director and a strong activator because oxygen's lone pair stabilizes the sigma complex.",
           },
           {
             text: "Alkyl groups are o/p directors and weak activators, because ortho or para attack puts the + on the carbon carrying the alkyl group, a more substituted cation.",
+            draw: "alkyl",
             mark: "o/p directors and weak activators",
             source: "u3-dir-ethyl",
             quote: "Alkyl groups are o/p directors and weak activators. Ortho or para attack puts the + on the carbon carrying the alkyl group, which makes a more substituted cation.",
@@ -78,7 +81,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "Halogens deactivate the ring but direct o/p, because induction sets the rate and the lone pair sets the position.",
           },
           {
-            text: "A multiple bond to N on the first atom withdraws electrons. Ortho or para attack would put the + next to it, so meta wins.",
+            text: "A group like C≡N, whose first atom has a multiple bond to N, withdraws electrons. Ortho or para attack would put the + next to it, so meta wins.",
+            draw: "nitrile",
             mark: "meta wins",
             source: "u3-dir-cn",
             quote: "C triple bond N on the first atom withdraws electrons. Ortho or para attack would put the + next to it, so meta wins.",
@@ -100,6 +104,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Pyrrole's N shares its lone pair, so its form with the + on N keeps every atom an octet.",
+            draw: "nitrogen",
             mark: "every atom an octet",
             source: "u3-het-n-form",
             quote: "every atom in that form has an octet",
@@ -154,12 +159,6 @@ const STAGES: readonly GuideStage[] = [
             mark: "agree",
             source: "u3-dir-agree",
             quote: "Here the two groups agree.",
-          },
-          {
-            text: "Two groups do not always give a mixture. When both point at one carbon, one product forms.",
-            mark: "do not always give a mixture",
-            source: "u3-two-one-site",
-            quote: "Two groups do not always give a mixture.",
           },
         ],
         example: {
@@ -235,13 +234,14 @@ const STAGES: readonly GuideStage[] = [
             quote: "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
           },
           {
-            text: "Nitration puts NO₂ on the ring, and benzene gives nitrobenzene. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks.",
-            mark: "benzene gives nitrobenzene",
+            text: "HNO₃ and H₂SO₄ together make NO₂⁺, so benzene ends up as nitrobenzene.",
+            mark: "make NO₂⁺",
             source: "u3-nit-meet",
             quote: "Nitration puts NO₂ on the ring, and benzene gives nitrobenzene. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks.",
           },
           {
             text: "A nitro group deactivates, so the reaction stops at one under mild conditions.",
+            draw: "second",
             source: "u3-nit-stop",
             quote: "A nitro group is a deactivator, so the mononitro product is less reactive than benzene and the reaction stops at one.",
           },
@@ -259,6 +259,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Sulfonation puts SO₃H on the ring through a new C-S bond, since SO₃ is the electrophile and the ring bonds to its sulfur.",
+            draw: "electrophile",
             mark: "a new C-S bond",
             source: "u3-sul-meet",
             quote: "Sulfonation puts SO₃H on the ring through a new C-S bond. SO₃ is the electrophile, so the ring bonds to its sulfur and all three oxygens stay on S.",
@@ -289,6 +290,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "When the next carbon has no H, a methyl shifts instead, so the cation still becomes tertiary.",
+            draw: "methyl",
             mark: "a methyl shifts instead",
             source: "u3-alk-neopentyl",
             quote: "The neighbouring carbon has no H, so a methyl shifts instead. That makes the cation tertiary",
@@ -301,6 +303,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "The acylium ion is the electrophile, which AlCl₃ makes by pulling off the Cl. Its form with C≡O⁺ is why it never rearranges.",
+            draw: "forms",
             mark: "never rearranges",
             source: "u3-acyl-ion",
             quote: "is the electrophile, which AlCl₃ makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
@@ -327,6 +330,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Gattermann-Koch puts CHO on the ring. It is acylation with the smallest acyl group, H-C=O.",
+            draw: "electrophile",
             mark: "CHO",
             source: "u3-gk-meet",
             quote: "Gattermann-Koch formylation puts CHO on the ring. It is the acylation you know, with the smallest acyl group, H-C=O.",
@@ -356,7 +360,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Expecting one alkylation and then a stop.",
-        fix: "Each alkyl group activates the ring, so the product reacts again. That is polyalkylation.",
+        fix: "Expect more than one. The product is a faster ring than the benzene you started with.",
         source: "u3-alk-poly",
         quote: "Because each alkyl group activates the ring, the product outcompetes benzene. This is polyalkylation",
       },
@@ -452,15 +456,16 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "Every side chain with a benzylic H is cut back to COOH, so ethylbenzene ends up as benzoic acid. A side chain with no benzylic H survives.",
+            draw: "ethyl",
             mark: "cut back to COOH",
             source: "u3-box-ethyl",
             quote: "Every side chain with a benzylic H is cut back to COOH, while a side chain with no benzylic H survives. Ethylbenzene's CH₂ is benzylic, so the chain shrinks to one carbon and you get benzoic acid.",
           },
           {
-            text: "Oxidising CH₃ to COOH flips o/p to meta, because COOH has a C=O on its first carbon.",
+            text: "Oxidizing CH₃ to COOH flips o/p to meta, because COOH has a C=O on its first carbon.",
             mark: "flips o/p to meta",
             source: "u3-box-flip",
-            quote: "Oxidising CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated.",
+            quote: "Oxidizing CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated.",
           },
         ],
         example: {
@@ -472,10 +477,11 @@ const STAGES: readonly GuideStage[] = [
         node: "u3-benzylic-br",
         ideas: [
           {
-            text: "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, because the ring stabilises the radical there.",
+            text: "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, because the ring stabilizes the radical there.",
+            draw: "radical",
             mark: "the benzylic carbon",
             source: "u3-bbr-meet",
-            quote: "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilises.",
+            quote: "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilizes.",
           },
           {
             text: "When the carbon bonded to the ring has no H, the radical has nothing to take, so with no benzylic H there is no benzylic bromination.",
@@ -484,7 +490,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "The carbon bonded to the ring carries three CH₃ groups and no H, so the radical has nothing to take. With no benzylic H there is no benzylic bromination.",
           },
         ],
-        example: { source: "u3-bbr-ethyl", quote: "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical." },
+        example: { source: "u3-bbr-ethyl", quote: "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilizes its radical." },
       },
     ],
     mistakes: [
@@ -496,12 +502,12 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Keeping NO₂'s meta pattern after it is reduced to NH₂.",
-        fix: "The N now carries a lone pair, so the ring is an o/p activator.",
+        fix: "Look at the N again. NH₂ has a lone pair, so it now sends groups ortho and para.",
         source: "u3-nred-flip",
         quote: "Reducing NO₂ to NH₂ flips the ring from a meta deactivator to an o/p activator.",
       },
       {
-        mistake: "Oxidising a tert-butyl group with KMnO₄.",
+        mistake: "Oxidizing a tert-butyl group with KMnO₄.",
         fix: "A tert-butyl group has no benzylic H, so it survives KMnO₄.",
         source: "u3-box-tbu-alone",
         quote: "A tert-butyl group survives KMnO₄ because it has no benzylic H.",
@@ -579,6 +585,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "CH₃ sends NO₂ para, so nitrate first and let KMnO₄ make the COOH after.",
+            draw: "nitro",
             mark: "nitrate first",
             source: "u3-seq-pnba",
             quote: "CH₃ sends NO₂ para, so nitrate first, then let KMnO₄ turn the CH₃ into COOH.",
@@ -594,6 +601,7 @@ const STAGES: readonly GuideStage[] = [
         ideas: [
           {
             text: "A straight chain needs acylate, then reduce, because the acyl group cannot rearrange on the way in.",
+            draw: "steps",
             mark: "acylate, then reduce",
             source: "u3-syn-butyl",
             quote: "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in",
@@ -617,7 +625,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Brominating toluene and expecting the ortho product alone.",
-        fix: "CH₃ directs to both ortho and para, so both form. Block para to get ortho cleanly.",
+        fix: "Both form together. Block para first if you want ortho cleanly.",
         source: "u3-blk-without",
         quote: "Toluene alone gives ortho and para together, because CH₃ directs to both. Blocking para is how you get the ortho product cleanly.",
       },
@@ -628,8 +636,8 @@ const STAGES: readonly GuideStage[] = [
         quote: "Nitration has no reverse step; reducing NO₂ only turns it into NH₂, which stays on the ring.",
       },
       {
-        mistake: "Oxidising CH₃ to COOH before nitrating when the target is para.",
-        fix: "COOH directs meta. Nitrate first while CH₃ points para, then oxidise.",
+        mistake: "Oxidizing CH₃ to COOH before nitrating when the target is para.",
+        fix: "COOH directs meta. Nitrate first while CH₃ points para, then oxidize.",
         source: "u3-seq-pnba",
         quote: "CH₃ sends the nitro group para (and ortho), then KMnO₄ turns CH₃ into COOH.",
       },

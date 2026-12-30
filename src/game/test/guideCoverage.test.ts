@@ -18,6 +18,7 @@ import { STORY_CHAPTERS, STORY_UNIT } from "../content/u0/story";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
 import { loadUnitGuide } from "../guide";
 import { deckKeysFor, guideLessonsOwed, guideProblems, missingFromGuide, roadOrder, stillToWrite } from "../guide/guideAudit";
+import { readingMinutes, WORDS_A_MINUTE } from "../guide/readingTime";
 import type { UnitGuide } from "../guide/types";
 import { GuideExam, GuideHero, UnitGuidePage } from "../guide/UnitGuide";
 import { resolveSectionDeck } from "../cards/sections/sectionDecks";
@@ -93,7 +94,7 @@ describe("every guidebook is complete (documentation/GUIDEBOOK-STYLE.md)", () =>
     for (const stage of guide.stages) {
       // One stage at a time: a guide holding only this stage opens its sheet on it.
       const html = renderToStaticMarkup(createElement(GuideExam, { guide: { ...guide, stages: [stage] }, doors, isOpen: true, onToggle: () => {}, onStart: () => {} }));
-      expect(html).toContain("Where to practise");
+      expect(html).toContain("Where to practice");
       for (const lesson of stage.lessons) {
         expect(html, lesson.node).toContain(escaped(doors.get(lesson.node)!.title));
         expect(html, lesson.node).toContain(`<strong class="ug-hi">${escaped(lesson.ideas[0]!.mark!)}</strong>`);
@@ -117,6 +118,30 @@ describe("every guidebook is complete (documentation/GUIDEBOOK-STYLE.md)", () =>
     const html = page((await loadUnitGuide("u15"))!, u15);
     expect(html).toContain("This unit is still being written.");
     expect(html).not.toContain("Review before an exam");
+  });
+});
+
+describe("a guide's reading time", () => {
+  it.each(UNITS.map((unit) => [unit.id, unit] as const))("%s shows its own, worked out from its words", async (_id, unit) => {
+    const guide = (await loadUnitGuide(unit.id))!;
+    const hero = renderToStaticMarkup(createElement(GuideHero, { guide, unitName: unit.title, reducedMotion: true }));
+    const minutes = readingMinutes(guide);
+    if (guide.stages.length === 0) {
+      expect(minutes).toBeNull();
+      expect(hero).not.toContain("min read");
+    } else expect(hero).toContain(`${minutes} min read`);
+  });
+
+  it("rounds to whole minutes and never says 0", () => {
+    const guide = (count: number): UnitGuide => ({
+      unitId: "x",
+      intro: "",
+      stages: [{ id: "x.a", label: "", title: "", optional: false, checkpoint: null, lessons: [{ node: "x-1", ideas: [{ text: "word ".repeat(count), source: "", quote: "" }], example: { source: "", quote: "" } }], mistakes: [] }],
+      examples: {},
+      placeholder: true,
+    });
+    expect(readingMinutes(guide(5))).toBe(1);
+    expect(readingMinutes(guide(WORDS_A_MINUTE * 3))).toBe(3);
   });
 });
 

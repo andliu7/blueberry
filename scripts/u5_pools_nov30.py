@@ -194,13 +194,13 @@ def worked_items() -> list:
         jones, pcc = oxidize(s, True), oxidize(s, False)
         pick(node, "u5-ox-worked", "Worked example. 3-Methylbutan-1-ol meets Jones reagent, in water. Pick the product.",
              [("acid", jones[0], "3-methylbutanoic acid", "3-Methylbutanoic acid",
-               "The C-OH carbon has two H, so it can climb two rungs. In water the aldehyde becomes a hydrate with a new C-OH, and Jones oxidises that too."),
+               "The C-OH carbon has two H, so it can climb two rungs. In water the aldehyde becomes a hydrate with a new C-OH, and Jones oxidizes that too."),
               ("ald", pcc[0], "3-methylbutanal", "3-Methylbutanal",
                "That is where PCC in dry CH₂Cl₂ stops. Jones runs in water, which lets the aldehyde go one rung further."),
               ("none", s, "3-methylbutan-1-ol", "No reaction",
-               "The C-OH carbon carries two H. A carbon with any H on it can be oxidised.")],
+               "The C-OH carbon carries two H. A carbon with any H on it can be oxidized.")],
              jones, "acid",
-             "Worked example. Step 1: count the H on the C-OH carbon. It has two, so it can go up twice. Step 2: PCC would stop at 3-methylbutanal. Step 3: Jones runs in water, where the aldehyde adds water to a hydrate, whose carbon still has an H. Step 4: that is oxidised again, giving 3-methylbutanoic acid.",
+             "Worked example. Step 1: count the H on the C-OH carbon. It has two, so it can go up twice. Step 2: PCC would stop at 3-methylbutanal. Step 3: Jones runs in water, where the aldehyde adds water to a hydrate, whose carbon still has an H. Step 4: that is oxidized again, giving 3-methylbutanoic acid.",
              prov("Rule O: a strong aqueous oxidant takes a primary alcohol on to the acid", OXI,
                   "Jones is a strong aqueous oxidant and PCC a mild one (course equivalence table, COURSE-OUTLINE-ORGO2 section 6); the aldehyde forms a hydrate in water"),
              lead(s, "3-methylbutan-1-ol", "3-methylbutan-1-ol + Jones"), level=0, concepts=OXL,
@@ -305,7 +305,7 @@ def worked_items() -> list:
         syn, anti = add_across(s, "syn"), add_across(s, "anti")
         if describe_set(syn) != "meso":
             fail("u5-sd-worked: the syn diol does not read meso")
-        pick(node, "u5-sd-worked", "Worked example. Cyclopentene meets OsO₄, then NMO. Place both OH groups.",
+        pick(node, "u5-sd-worked", "Worked example. Cyclopentene meets OsO₄ with NMO. Place both OH groups.",
              [("cis", syn[0], cip_name(syn[0], "cyclopentane-1,2-diol"), "cis-Cyclopentane-1,2-diol",
                "The osmium bridges one face of the C=C and hands both O over from that side. Both OH end on one face, and the product is meso."),
               ("trans", anti[0], cip_name(anti[0], "cyclopentane-1,2-diol"), "trans-Cyclopentane-1,2-diol",
@@ -366,7 +366,7 @@ def worked_items() -> list:
               ("none", s, "pentan-3-ol", "No reaction",
                "No reaction is the answer for a 3° alcohol. This carbon still carries one H."),
               ("ene", "CC=CCC", "pent-2-ene", "Pent-2-ene",
-               "Dess-Martin oxidises. Nothing here removes water to make an alkene.")],
+               "Dess-Martin oxidizes. Nothing here removes water to make an alkene.")],
              got, "ket",
              "Worked example. Step 1: count the H on the C-OH carbon. Pentan-3-ol has one. Step 2: Dess-Martin moves that carbon up one rung. Step 3: one H means one rung is all there is, so the product is pentan-3-one, the same ketone PCC would give.",
              prov("Rule O: a mild oxidant moves a C-OH carbon with an H up one level", OXI,
@@ -426,7 +426,7 @@ def worked_items() -> list:
               ("ketone", "O=C1CCCC1", "cyclopentanone", "Cyclopentanone",
                "HIO₄ cuts the C-C bond between the OH carbons. A ring that keeps all its bonds has not been cut."),
               ("diol", "OCCCCCO", "pentane-1,5-diol", "Pentane-1,5-diol",
-               "The two carbons that held OH become C=O. Periodate oxidises, it does not add H.")],
+               "The two carbons that held OH become C=O. Periodate oxidizes, it does not add H.")],
              got, "chain",
              "Worked example. Step 1: find the C-C bond whose two carbons both carry OH. Step 2: HIO₄ cuts it. Step 3: each of those carbons becomes C=O, and each had one H, so each is a CHO. Step 4: cutting a ring once opens it, so the product is one molecule, pentanedial.",
              prov("Rule D: the C-C bond between two C-OH carbons cut, each becomes C=O", CUT),
@@ -445,10 +445,10 @@ def worked_items() -> list:
               ("thiol", "CCCS", "propane-1-thiol", "Propane-1-thiol",
                "H₂O₂ adds O to sulfur. It does not cut the S-CH₃ bond.")],
              [one], "sox",
-             "Worked example. Step 1: decide whether S is the nucleophile here or the atom being oxidised. H₂O₂ is an oxidant, so S is oxidised. Step 2: one equivalent adds one O, giving the sulfoxide. Step 3: a second equivalent would add another, giving the sulfone.",
+             "Worked example. Step 1: decide whether S is the nucleophile here or the atom being oxidized. H₂O₂ is an oxidant, so S is oxidized. Step 2: one equivalent adds one O, giving the sulfoxide. Step 3: a second equivalent would add another, giving the sulfone.",
              prov("S=O bonds counted per oxidation step", THI),
              lead(s, "1-(methylsulfanyl)propane", "methyl propyl sulfide + H₂O₂"), level=0, concepts=OXL,
-             brief="First step: decide whether S is the nucleophile here or the atom being oxidised.")
+             brief="First step: decide whether S is the nucleophile here or the atom being oxidized.")
 
     return [rx, ts, dh, ox, wl, pg, ep, ea, eb, sd, ad, ap, sw, am, cl, dc, th]
 
@@ -602,15 +602,15 @@ def why_items() -> list:
         has_h = mol(hydrate).GetAtomWithIdx(c).GetTotalNumHs() > 0
         mcq(node, "u5-ox-why-hydrate", "Jones takes butan-1-ol to the acid. PCC stops at the aldehyde. Pick why.",
             [("hydrate", "In water the aldehyde becomes a hydrate",
-              "Jones runs in water. The aldehyde adds water to give a hydrate, a carbon with two OH and one H, which is an alcohol Jones can oxidise again."),
+              "Jones runs in water. The aldehyde adds water to give a hydrate, a carbon with two OH and one H, which is an alcohol Jones can oxidize again."),
              ("more", "Jones is stronger, so it makes more product",
               "Strength sets how far it goes, not how much forms. PCC gives a full yield of aldehyde."),
              ("eats", "PCC destroys the acid as it forms",
               "PCC makes no acid to destroy. With no water there is no hydrate, so it stops at the aldehyde.")],
             "hydrate" if has_h else None, "hydrate",
-            "Oxidation needs an H on a C-OH carbon. The aldehyde's carbon has an H but no OH. In water it adds H₂O to become a hydrate, which has an OH and an H on that carbon, so Jones oxidises it once more, to the acid. PCC runs dry, so it stops.",
+            "Oxidation needs an H on a C-OH carbon. The aldehyde's carbon has an H but no OH. In water it adds H₂O to become a hydrate, which has an OH and an H on that carbon, so Jones oxidizes it once more, to the acid. PCC runs dry, so it stops.",
             prov("the hydrate's carbon read for an H by RDKit; Rule O on it", OXI,
-                 "an aldehyde in water forms its hydrate, and the strong aqueous oxidant oxidises that"),
+                 "an aldehyde in water forms its hydrate, and the strong aqueous oxidant oxidizes that"),
             lead(S["butanol"], "butan-1-ol", "butan-1-ol, Jones against PCC"), level=2, concepts=OXL)
         after(node, "u5-ox-why-hydrate", "u5-ox-jones")
 
@@ -835,7 +835,7 @@ def why_items() -> list:
               "C3 carries an H, so it becomes CHO. C2 carries two methyls instead, so it becomes a ketone."),
              ("size", "The bigger half always becomes the ketone",
               "Size is not the rule. Count H on each C-OH carbon."),
-             ("o", "Only one OH is oxidised",
+             ("o", "Only one OH is oxidized",
               "Both C-OH carbons become C=O. What differs is what else they carry.")],
             "h" if hs == [0, 1] else None, "h",
             "Each C-OH carbon becomes C=O when the bond between them is cut. One that also carries an H ends as an aldehyde. One with two carbon groups instead ends as a ketone.",
@@ -852,8 +852,8 @@ def why_items() -> list:
               "After the methyl moves, the cation sits next to the second OH. Its lone pair forms a C=O, and losing H⁺ leaves the ketone."),
              ("water", "Water adds back to the cation",
               "Water adding back would give an alcohol, not a ketone. The neighbouring O is already there."),
-             ("ox", "Sulfuric acid oxidises it",
-              "Nothing is oxidised. The O that becomes C=O was in the diol from the start.")],
+             ("ox", "Sulfuric acid oxidizes it",
+              "Nothing is oxidized. The O that becomes C=O was in the diol from the start.")],
             "lone" if ketone else None, "lone",
             "The methyl shift leaves the + charge on the carbon that still holds an OH. That oxygen's lone pair is right there, so it forms a C=O and the O-H loses its proton. The cation is caught before it can lose a C-H proton to make an alkene.",
             prov("Rule R: the product read for a C=O by SMARTS", ROH,
@@ -957,13 +957,13 @@ def stereo_picks() -> list:
         syn, anti = add_across(e, "syn"), add_across(e, "anti")
         if describe_set(syn) != "enantiomers" or describe_set(anti) != "meso":
             fail("u5-sd-draw: the syn and anti sets read the wrong way")
-        pick(node, "u5-sd-draw", "(E)-Hex-3-ene meets OsO₄, then NMO. Pick the drawn diol (one of a pair).",
+        pick(node, "u5-sd-draw", "(E)-Hex-3-ene meets OsO₄ with NMO. Pick the drawn diol (one of a pair).",
              [("chiral", syn[0], cip_name(syn[0], "hexane-3,4-diol", ("3", "4")), "A chiral diol",
                "Syn addition to a trans alkene gives a diol with no mirror plane. The two faces give the two enantiomers equally."),
               ("meso", anti[0], cip_name(anti[0], "hexane-3,4-diol", ("3", "4")), "The meso diol",
                "Meso from the trans alkene needs anti addition, the epoxide route. OsO₄ adds syn."),
               ("one", "CCC(=O)C(O)CC", "4-hydroxyhexan-3-one", "A hydroxy ketone",
-               "NMO only recycles the osmium. Nothing oxidises the diol further.")],
+               "NMO only recycles the osmium. Nothing oxidizes the diol further.")],
              syn, "chiral",
              "OsO₄ adds both O from one face. On the trans alkene that leaves the diol with no mirror plane, so it is chiral, and attack on the two faces gives it with its mirror image.",
              prov("syn OH placement in 3D; sets read back by mirror comparison", ALK),
@@ -1186,7 +1186,7 @@ def synthesis_items() -> list:
               ("acid", "CCC(OC)C=O", "2-methoxybutanal", "2-Methoxybutanal",
                "That needs methoxide on the inner carbon, the acid pattern. Under base it goes to the open CH₂."),
               ("stop", "COCC(O)CC", "1-methoxybutan-2-ol", "1-Methoxybutan-2-ol",
-               "This is the product after step 2. Step 3, PCC, still oxidises the 2° alcohol.")],
+               "This is the product after step 2. Step 3, PCC, still oxidizes the 2° alcohol.")],
              got, "right",
              "Run it forwards one step at a time. mCPBA makes 2-ethyloxirane. Methoxide opens it at the less crowded CH₂, so after workup the OH sits on C2. PCC then turns that 2° alcohol into the ketone, 1-methoxybutan-2-one.",
              prov("the route run step by step through rules E and O (run_route)", EPO),

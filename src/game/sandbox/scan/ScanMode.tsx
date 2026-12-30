@@ -128,7 +128,7 @@ function BoardSheet({ start, title, photo, onUse, onClose, chem }: { readonly st
           {photo !== null && <PhotoPane src={photo} className="scan-photo--board" />}
           <div className="scan-sheet__draw">
             <div className="draw-beat__canvas sbx-sheet__board">
-              <Suspense fallback={<p className="draw-beat__wait" role="status">Loading the drawing board</p>}>
+              <Suspense fallback={<p className="bb-loading draw-beat__wait" role="status">Loading the drawing board</p>}>
                 <ScanSurface
                   start={start}
                   onReady={(r) => {

@@ -350,7 +350,7 @@ function ItemStage({ item, replayKey, onReplay }: { readonly item: ReviewItem; r
   // MCQ owns its own scroller and action bar; the others take the gutter, as in PracticeRunner.
   return (
     <div className={`beat-runner__stage${pool.kind === "mcq" ? "" : " beat-runner__stage--gutter"}`}>
-      <Suspense fallback={<p role="status">Loading the item.</p>}>{view}</Suspense>
+      <Suspense fallback={<p role="status" className="bb-loading">Loading the item.</p>}>{view}</Suspense>
     </div>
   );
 }

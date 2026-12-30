@@ -1506,9 +1506,9 @@ describe("round 6: the reel's eyes, eyes that explore in the open, a real arm, n
     // Every eye shape and the blink's dash are built from the chosen size on the same two centres.
     expect(mark).toMatch(/const \{ L, R, Y, w, h, k \} = eyeGeometry\(size\)/);
     for (const name of ["bb-eye-dash", "bb-eye-shut", "bb-eye-squeeze", "bb-eye-grumpy", "bb-eye-spiral", "bb-eye-cross"]) expect(mark).toMatch(new RegExp(`className="${name}"`));
-    // The boot loader keeps its classic face; every other game berry draws the reel's.
+    // Every game berry draws the reel's face, the boot loader's too (owner, 29 Dec 2026).
     const berry = readFileSync(new URL("../mascot/Berry.tsx", import.meta.url), "utf8");
-    expect(berry).toMatch(/face=\{onBoot \? "classic" : "reel"\}/);
+    expect(berry).toMatch(/face="reel"/);
     expect(mark).toMatch(/const reel = vivid && face === "reel";/);
   });
 
@@ -2731,7 +2731,7 @@ describe("round 9: one spiral, a poke that holds, a miss that reads as a miss, a
     expect(run.some((s) => s.eyes === "arch")).toBe(true);
     // The lesson's start sheet asks for it when the guess is locked.
     const preview = readFileSync(new URL("../beats/LessonPreview.tsx", import.meta.url), "utf8");
-    expect(preview).toMatch(/vivid=\{phase === "answered" \? "nod" : undefined\}/);
+    expect(preview).toMatch(/vivid=\{payoff\?\.right === false \? "nod" : undefined\}/);
   });
 });
 

@@ -294,6 +294,15 @@
   }
 }
 
+/* The page is on its way to the next stop: almost clear, so the student sees the path go by. */
+.tour-root .tour-scrim {
+  transition: opacity 200ms ease-out;
+}
+.tour-root[data-moving] .tour-scrim {
+  animation: none;
+  opacity: 0.25;
+}
+
 /* Reduced motion, from the OS or the site's own switch: nothing glides or pops. */
 .tour-root[data-reduced-motion] .tour-spot,
 .tour-root[data-reduced-motion] .tour-card,

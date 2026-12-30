@@ -91,7 +91,7 @@ function forkOf(s: SandboxStep["fork"]): StepFork | undefined {
     step: wheelStepToMechanismStep(r.step),
     fromHints: hintsFor(r.step.from),
     toHints: hintsFor(r.step.to),
-    favoured: r.favoured,
+    favored: r.favored,
     ...(r.cause !== undefined ? { cause: r.cause } : {}),
     why: r.why,
     symmetry: r.step.symmetry,
@@ -142,7 +142,8 @@ export function promptGivesItAway(prompt: string): boolean {
 
 /** The player's mechanism: the same steps, read as wheel steps. */
 export function playbackFor(m: SandboxMechanism): WheelMechanism {
-  return { id: m.id, label: m.name, steps: m.steps };
+  const forms = m.startForms === undefined ? {} : { startForms: m.startForms, startCaption: m.startCaption };
+  return { id: m.id, label: m.name, steps: m.steps, ...forms };
 }
 
 /** The atoms a step's arrows touch, in the order the arrows name them: the atoms the count-first beat numbers. */

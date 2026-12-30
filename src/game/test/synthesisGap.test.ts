@@ -380,7 +380,7 @@ describe("createSynthesisGapProblem refuses malformed authoring", () => {
     ],
     bank: [
       { id: "right", text: "NaOH", answer: [["NaOH"]] },
-      { id: "wrong", text: "PCC", answer: [["PCC"]], why: "PCC oxidises; it does not eliminate." },
+      { id: "wrong", text: "PCC", answer: [["PCC"]], why: "PCC oxidizes; it does not eliminate." },
     ],
     correctOptionId: "right",
     typed: { mode: "set" as const, steps: [["NaOH"]], placeholder: "Type it" },

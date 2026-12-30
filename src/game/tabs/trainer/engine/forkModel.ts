@@ -5,7 +5,7 @@
  * arrows. The arrows are graded by gradeDrawing exactly as on any other step,
  * against the route's own authored step. Only a drawing that grades correct
  * earns the second grade, which asks whether that route is the one the
- * stated conditions favour. A wrong branch with right arrows is therefore
+ * stated conditions favor. A wrong branch with right arrows is therefore
  * never "invalid": it is a correct mechanism for the wrong flask, and it
  * carries a named cause from the same registry a wrong arrow does, advisory,
  * with the winning route named beside it.
@@ -22,8 +22,8 @@ import type { DrawVerdict } from "../grade";
 import { favouredRoute, type ForkRoute, type StepFork, type TrainerQuestion } from "./question";
 
 export type BranchVerdict =
-  | { readonly kind: "favoured"; readonly route: ForkRoute }
-  | { readonly kind: "not_favoured"; readonly route: ForkRoute; readonly favoured: ForkRoute; readonly cause: CauseId };
+  | { readonly kind: "favored"; readonly route: ForkRoute }
+  | { readonly kind: "not_favoured"; readonly route: ForkRoute; readonly favored: ForkRoute; readonly cause: CauseId };
 
 /**
  * The branch grade for a drawing on a chosen route, or null when the drawing
@@ -32,18 +32,18 @@ export type BranchVerdict =
  */
 export function gradeBranch(fork: StepFork, chosen: ForkRoute, drawing: DrawVerdict): BranchVerdict | null {
   if (drawing.kind !== "correct") return null;
-  if (chosen.favoured) return { kind: "favoured", route: chosen };
+  if (chosen.favored) return { kind: "favored", route: chosen };
   return {
     kind: "not_favoured",
     route: chosen,
-    favoured: favouredRoute(fork),
+    favored: favouredRoute(fork),
     cause: chosen.cause ?? "route_requires_conditions_not_present",
   };
 }
 
 /**
  * The order the chooser draws routes in: by label, never by authoring order.
- * Authors write the favoured route first because the step plays it, and a
+ * Authors write the favored route first because the step plays it, and a
  * student who noticed that the top puck always wins would be graded on
  * nothing. Sorting on the label is deterministic and says nothing.
  */

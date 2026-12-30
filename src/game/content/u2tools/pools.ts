@@ -603,8 +603,8 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridisation is a third way, and sp beats sp² beats sp³.",
-      "provenance": "scripts/u2_tools_pools.py: hybridisation of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "explanation": "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridization is a third way, and sp beats sp² beats sp³.",
+      "provenance": "scripts/u2_tools_pools.py: hybridization of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -764,7 +764,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzoic acid (pKa 5) meets methylamine (methylammonium pKa 10). Pick the favoured side.",
+          "prompt": "Benzoic acid (pKa 5) meets methylamine (methylammonium pKa 10). Pick the favored side.",
           "brief": "First step: find the acid on each side of the arrow, the one you start with and the one you would make.",
           "correctOptionId": "p",
           "options": [
@@ -804,7 +804,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Acetic acid meets hydroxide (pKa: acetic acid 5, water 15.7). Pick the favoured side.",
+          "prompt": "Acetic acid meets hydroxide (pKa: acetic acid 5, water 15.7). Pick the favored side.",
           "brief": "Read the two acids in the equilibrium, the one you start with and the one that forms.",
           "correctOptionId": "products",
           "options": [
@@ -884,7 +884,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Ethoxide meets phenol (pKa: phenol 10, ethanol 16). Pick the favoured side.",
+          "prompt": "Ethoxide meets phenol (pKa: phenol 10, ethanol 16). Pick the favored side.",
           "brief": "Find the acid used up and the acid formed, then ask which of them is weaker.",
           "correctOptionId": "products",
           "options": [
@@ -924,7 +924,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Phenoxide meets ethanol (pKa: ethanol 16, phenol 10). Pick the favoured side.",
+          "prompt": "Phenoxide meets ethanol (pKa: ethanol 16, phenol 10). Pick the favored side.",
           "brief": "The same two compounds as before, with the roles swapped. Check the acid formed.",
           "correctOptionId": "reactants",
           "options": [
@@ -964,7 +964,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Hydroxide meets acetone (pKa: acetone α-H 20, water 15.7). Pick the favoured side.",
+          "prompt": "Hydroxide meets acetone (pKa: acetone α-H 20, water 15.7). Pick the favored side.",
           "brief": "Compare water with the acid hydrogen next to the C=O.",
           "correctOptionId": "reactants",
           "options": [
@@ -1015,7 +1015,7 @@ export const U2T_POOLS: UnitPools = {
             },
             {
               "id": "even",
-              "text": "Neither side is favoured",
+              "text": "Neither side is favored",
               "why": "The pKa values, 5 and 15.7, are far apart. One side wins clearly."
             },
             {
@@ -1084,7 +1084,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Phenol meets bicarbonate (pKa: phenol 10, carbonic acid 6.4). Pick the favoured side.",
+          "prompt": "Phenol meets bicarbonate (pKa: phenol 10, carbonic acid 6.4). Pick the favored side.",
           "brief": "Compare the acid consumed with the acid formed, as before.",
           "correctOptionId": "reactants",
           "options": [
@@ -1211,7 +1211,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "Keq near 10¹¹",
-              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 11 units, putting Keq above one, in favour of the products."
+              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 11 units, putting Keq above one, in favor of the products."
             },
             {
               "id": "b",
@@ -1256,7 +1256,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "some",
               "text": "A small Keq still leaves some product",
-              "why": "Below one means the reactants are favoured, not that nothing forms. A small, steady amount of enolate is always there."
+              "why": "Below one means the reactants are favored, not that nothing forms. A small, steady amount of enolate is always there."
             },
             {
               "id": "none",
@@ -1266,7 +1266,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A common mix-up. Acetone's C-H is 20 and water 15.7, so Keq ≈ 10^(15.7 − 20) = 10^-4.3. That favours the reactants, yet some enolate is always present, and enolate chemistry runs on it.",
+      "explanation": "A common mix-up. Acetone's C-H is 20 and water 15.7, so Keq ≈ 10^(15.7 − 20) = 10^-4.3. That favors the reactants, yet some enolate is always present, and enolate chemistry runs on it.",
       "provenance": "scripts/u2_tools_pools.py: course pKa table: the gap is read off the ketone alpha C-H and water. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1301,7 +1301,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "Keq near 10⁶",
-              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units, putting Keq above one, in favour of the products."
+              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units, putting Keq above one, in favor of the products."
             }
           ]
         }
@@ -1336,7 +1336,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "Keq near 10⁻⁶",
-              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units, putting Keq below one, in favour of the reactants."
+              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units, putting Keq below one, in favor of the reactants."
             },
             {
               "id": "c",
@@ -1506,7 +1506,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The larger the gap in favour of the acid formed, the larger Keq, because each unit of gap is a factor of ten. Only the amide ion has a conjugate acid weaker than the alkyne C-H. Keq is ten to the power of the pKa of the acid formed minus the alkyne's 25. Ethoxide: Keq ≈ 10^(16 − 25) = 10^-9. Hydroxide: Keq ≈ 10^(15.7 − 25) = 10^-9.3. Amide ion: Keq ≈ 10^(35 − 25) = 10^10, the largest.",
+      "explanation": "The larger the gap in favor of the acid formed, the larger Keq, because each unit of gap is a factor of ten. Only the amide ion has a conjugate acid weaker than the alkyne C-H. Keq is ten to the power of the pKa of the acid formed minus the alkyne's 25. Ethoxide: Keq ≈ 10^(16 − 25) = 10^-9. Hydroxide: Keq ≈ 10^(15.7 − 25) = 10^-9.3. Amide ion: Keq ≈ 10^(35 − 25) = 10^10, the largest.",
       "provenance": "scripts/u2_tools_pools.py: gaps from the course pKa table: {'oh': -9.3, 'oet': -9.0, 'nh2': 10.0}. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1958,7 +1958,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "cot",
               "text": "Cyclooctatetraene",
-              "why": "It is a tub with alternating short and long bonds. Its p orbitals do not overlap round the whole ring. Without delocalisation, nothing evens the bonds out."
+              "why": "It is a tub with alternating short and long bonds. Its p orbitals do not overlap round the whole ring. Without delocalization, nothing evens the bonds out."
             },
             {
               "id": "benz",
@@ -1973,7 +1973,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Equal bond lengths are the sign of true delocalisation. Benzene has it because its p orbitals overlap all the way round a flat ring, and the tub-shaped cyclooctatetraene does not.",
+      "explanation": "Equal bond lengths are the sign of true delocalization. Benzene has it because its p orbitals overlap all the way round a flat ring, and the tub-shaped cyclooctatetraene does not.",
       "provenance": "scripts/u2_tools_pools.py: MMFF geometry: benzene ring C-C spread 0.000, cyclooctatetraene spread 0.104 angstroms. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1991,28 +1991,28 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Benzene releases less heat on hydrogenation than a localised triene. Pick what it shows.",
+          "prompt": "Benzene releases less heat on hydrogenation than a localized triene. Pick what it shows.",
           "correctOptionId": "stable",
           "options": [
             {
               "id": "stable",
-              "text": "Benzene is more stable than a localised triene",
+              "text": "Benzene is more stable than a localized triene",
               "why": "Resonance lowers benzene's energy before the reaction starts. Starting lower, it has less to release when hydrogen saturates the ring."
             },
             {
               "id": "unstable",
-              "text": "Benzene is less stable than a localised triene",
+              "text": "Benzene is less stable than a localized triene",
               "why": "If it were, it would give off more heat. It gives off less, so it started lower in energy."
             },
             {
               "id": "same",
-              "text": "Benzene is about as stable as a localised triene",
-              "why": "Then the heats would match. They do not. The gap between them is the extra stability from delocalisation."
+              "text": "Benzene is about as stable as a localized triene",
+              "why": "Then the heats would match. They do not. The gap between them is the extra stability from delocalization."
             }
           ]
         }
       },
-      "explanation": "Less heat out means benzene started lower in energy. The gap is the resonance stabilisation of benzene, about 36 kcal per mole.",
+      "explanation": "Less heat out means benzene started lower in energy. The gap is the resonance stabilization of benzene, about 36 kcal per mole.",
       "provenance": "scripts/u2_tools_pools.py: textbook fact, not derivable from RDKit. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only. NEEDS OWNER CHECK: the hydrogenation heats are a textbook value; confirm the owner wants thermochemistry in Unit 2.",
       "placeholder": true
     },
@@ -4816,7 +4816,7 @@ export const U2T_QUIZ_A: readonly PoolEntry[] = [
           "levels": [
             2
           ],
-          "prompt": "Ethanol meets the amide ion, NH₂⁻ (pKa: ethanol 16, ammonia 35). Pick the favoured side.",
+          "prompt": "Ethanol meets the amide ion, NH₂⁻ (pKa: ethanol 16, ammonia 35). Pick the favored side.",
           "brief": "Find the acid you start with and the acid you would make. The weaker one holds the proton.",
           "correctOptionId": "products",
           "options": [

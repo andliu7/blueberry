@@ -94,6 +94,7 @@ export function CarbonPickCard({ figure, name, pick, tapped, phase, onTap, drawK
             aria-label={label}
             className="atom-stage__markers"
             data-still={reducedMotion ? "true" : undefined}
+            data-held={locked ? "true" : undefined}
             style={{ "--atom-unit": `calc(100cqw / ${box.w})` } as CSSProperties}
             onKeyDown={onKeyDown}
             {...tapGuard}

@@ -57,7 +57,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u13-fischer",
     "kind": "slip",
     "front": "Spot the slip: Reading D or L at C2, next to the carbonyl.",
-    "back": "Read it at the stereocenter farthest from the carbonyl, C5 in glucose.",
+    "back": "Go to the other end. In glucose the one to read is C5.",
     "why": "D or L is read at the stereocenter farthest from the carbonyl carbon. Here that is C5."
   },
   {
@@ -112,7 +112,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u13-hemiacetal",
     "kind": "slip",
     "front": "Spot the slip: Counting the ring from C2 in an aldose, or from C1 in a ketose.",
-    "back": "Count from the carbonyl carbon to the OH carbon, then add the O.",
+    "back": "Start at the C=O carbon, C1 in an aldose and C2 in a ketose.",
     "why": "Five carbons plus one O makes six."
   },
   {
@@ -136,7 +136,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u13-anomers",
     "kind": "slip",
     "front": "Spot the slip: Calling the two anomers enantiomers.",
-    "back": "Only C1 differs, so they are diastereomers.",
+    "back": "Mirror images would differ at every center. These differ at one.",
     "why": "Only C1 differs. Stereoisomers that are not mirror images are diastereomers."
   },
   {
@@ -160,13 +160,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u13-glycoside",
     "kind": "reaction",
     "front": "beta-D-glucopyranose, with CH₃OH, H⁺: what forms?",
-    "back": "methyl beta-D-glucopyranoside",
-    "why": "With an alcohol and acid, the anomeric OH is swapped for OR. The acetal is locked as one anomer.",
+    "back": "Alpha glycoside, major + Beta glycoside, minor",
+    "why": "Methanol and acid swap the anomeric OH for OCH₃. Both anomers form: alpha is the major product and beta the minor one.",
     "fig": 0,
     "reactants": [
       "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
     ],
     "products": [
+      "CO[C@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O",
       "CO[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O"
     ]
   },
@@ -230,16 +231,16 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u13-protect",
     "kind": "slip",
     "front": "Spot the slip: Leaving the anomeric OH free when methylating with CH₃I and Ag₂O.",
-    "back": "C1's OH is capped too.",
+    "back": "Cap that one as well. Glucose ends with five OCH₃.",
     "why": "Every OH becomes OCH₃, the C1 OH too."
   },
   {
     "id": "sec:u13-reduction:rx0",
     "lesson": "u13-reduction",
     "kind": "reaction",
-    "front": "aldehydo-D-glucose, with 1. NaBH₄, 2. H₂O: what forms?",
-    "back": "D-glucitol",
-    "why": "NaBH₄ reduces the open chain's CHO to CH₂OH. Every stereocentre stays as it was.",
+    "front": "D-Glucose, with 1. NaBH₄, 2. H₂O: what forms?",
+    "back": "D-Glucitol",
+    "why": "NaBH₄ reduces the open chain's CHO to CH₂OH. Every stereocenter stays as it was.",
     "fig": 0,
     "reactants": [
       "O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO"
@@ -276,8 +277,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u13-kiliani:rx0",
     "lesson": "u13-kiliani",
     "kind": "reaction",
-    "front": "aldehydo-D-arabinose, with 1. HCN, 2. H₂, Pd; 3. H₃O⁺: what forms?",
-    "back": "aldehydo-D-glucose + aldehydo-D-mannose",
+    "front": "D-Arabinose, with 1. HCN, 2. H₂, Pd; 3. H₃O⁺: what forms?",
+    "back": "D-Glucose + D-Mannose",
     "why": "D-arabinose gains one carbon at the CHO end. The new C2 forms both ways, giving D-glucose and D-mannose.",
     "fig": 0,
     "reactants": [
@@ -316,8 +317,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u13-wohl:rx0",
     "lesson": "u13-wohl",
     "kind": "reaction",
-    "front": "aldehydo-D-galactose, with 1. NH₂OH; 2. Ac₂O, 3. base: what forms?",
-    "back": "aldehydo-D-lyxose",
+    "front": "D-Galactose, with 1. NH₂OH; 2. Ac₂O, 3. base: what forms?",
+    "back": "D-Lyxose",
     "why": "The Wohl degradation removes C1. D-galactose gives D-lyxose, and C3 to C5 carry over unchanged.",
     "fig": 0,
     "reactants": [
@@ -347,8 +348,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u13-oxidation:rx0",
     "lesson": "u13-oxidation",
     "kind": "reaction",
-    "front": "aldehydo-D-glucose, with Br₂, H₂O: what forms?",
-    "back": "D-gluconic acid",
+    "front": "D-Glucose, with Br₂, H₂O: what forms?",
+    "back": "D-Gluconic acid",
     "why": "An **aldaric acid** has CO₂H at both ends.",
     "fig": 0,
     "reactants": [
@@ -370,8 +371,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u13-oxidation:rx1",
     "lesson": "u13-oxidation",
     "kind": "reaction",
-    "front": "aldehydo-D-glucose, with warm HNO₃: what forms?",
-    "back": "D-glucaric acid",
+    "front": "D-Glucose, with warm HNO₃: what forms?",
+    "back": "D-Glucaric acid",
     "why": "An **aldaric acid** has CO₂H at both ends.",
     "fig": 1,
     "reactants": [
@@ -464,7 +465,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u13-periodic:rx0",
     "lesson": "u13-periodic",
     "kind": "reaction",
-    "front": "aldehydo-D-glucose, with 5 HIO₄: what forms?",
+    "front": "D-Glucose, with 5 HIO₄: what forms?",
     "back": "Formic acid, five + Formaldehyde, one",
     "why": "Every carbon of glucose's chain carries an OH or the C=O, so all five C-C bonds are cut: five formic acid and one formaldehyde.",
     "fig": 0,

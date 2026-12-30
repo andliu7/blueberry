@@ -176,6 +176,15 @@
   color: var(--bb-muted-foreground);
 }
 
+/* How long the guide takes to read. Its own number, never part of a lesson's time. */
+.ug-minutes {
+  margin: 0.375rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--bb-muted-foreground);
+}
+
 /* A link out from the header (UnitGuide.also), e.g. Unit 7's reaction wheel. */
 .ug-also {
   display: inline-flex;
@@ -457,8 +466,8 @@
 }
 .ug-dot--done {
   border-color: transparent;
-  background: var(--good-soft);
-  color: var(--good-ink);
+  background: var(--good-bright);
+  color: var(--good-bright-ink);
 }
 .ug-dot--current {
   border-color: var(--bb-primary);
@@ -590,6 +599,9 @@
 }
 .ug-result {
   flex-wrap: nowrap;
+}
+.ug-result--series {
+  flex-wrap: wrap;
 }
 .ug-fork {
   display: flex;

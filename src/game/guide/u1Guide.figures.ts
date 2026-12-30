@@ -94,6 +94,87 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "none": [
+        {
+          "kind": "mol",
+          "smiles": "C=[CH+]",
+          "figure": {
+            "w": 61.0,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 14.0,
+                "x2": 32.0,
+                "y2": 14.0,
+                "order": 2
+              }
+            ],
+            "halos": [
+              {
+                "x": 32.0,
+                "y": 14.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 47.0,
+                "y": 14.0,
+                "t": "+"
+              }
+            ]
+          },
+          "name": "On the C=C carbon itself"
+        },
+        {
+          "kind": "break"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C=CC[CH2+]",
+          "figure": {
+            "w": 97.4,
+            "h": 41.5,
+            "bonds": [
+              {
+                "x1": 89.4,
+                "y1": 8.0,
+                "x2": 68.6,
+                "y2": 20.0,
+                "order": 2
+              },
+              {
+                "x1": 68.6,
+                "y1": 20.0,
+                "x2": 47.8,
+                "y2": 8.0
+              },
+              {
+                "x1": 47.8,
+                "y1": 8.0,
+                "x2": 27.0,
+                "y2": 20.0
+              }
+            ],
+            "halos": [
+              {
+                "x": 27.0,
+                "y": 20.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 14.0,
+                "y": 27.5,
+                "t": "+"
+              }
+            ]
+          },
+          "name": "One carbon too far"
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-rank-cation": {
@@ -314,6 +395,108 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "s": [
+        {
+          "kind": "mol",
+          "smiles": "[C-]#C",
+          "figure": {
+            "w": 61.0,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 29.0,
+                "y1": 14.0,
+                "x2": 53.0,
+                "y2": 14.0,
+                "order": 3
+              }
+            ],
+            "halos": [
+              {
+                "x": 29.0,
+                "y": 14.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 14.0,
+                "y": 14.0,
+                "t": "−"
+              }
+            ]
+          },
+          "name": "sp: 50% s, steadiest"
+        },
+        {
+          "kind": "break"
+        },
+        {
+          "kind": "mol",
+          "smiles": "[CH-]=C",
+          "figure": {
+            "w": 61.0,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 29.0,
+                "y1": 14.0,
+                "x2": 53.0,
+                "y2": 14.0,
+                "order": 2
+              }
+            ],
+            "halos": [
+              {
+                "x": 29.0,
+                "y": 14.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 14.0,
+                "y": 14.0,
+                "t": "−"
+              }
+            ]
+          },
+          "name": "sp²: 33% s"
+        },
+        {
+          "kind": "break"
+        },
+        {
+          "kind": "mol",
+          "smiles": "[CH2-]C",
+          "figure": {
+            "w": 61.0,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 29.0,
+                "y1": 14.0,
+                "x2": 53.0,
+                "y2": 14.0
+              }
+            ],
+            "halos": [
+              {
+                "x": 29.0,
+                "y": 14.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 14.0,
+                "y": 14.0,
+                "t": "−"
+              }
+            ]
+          },
+          "name": "sp³: 25% s"
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-rank-radical": {
@@ -539,7 +722,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-kvt": {
-    "caption": "Cold locks in the faster 1,2 product. Warm and reversible gives the more substituted alkene, 1,4.",
+    "caption": "Cold keeps the faster 1,2 product. Warm and reversible gives the more substituted alkene, 1,4.",
     "panels": [
       {
         "kind": "mol",
@@ -818,6 +1001,113 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "cation": [
+        {
+          "kind": "mol",
+          "smiles": "[CH2+]C=C(C)C",
+          "figure": {
+            "w": 63.5,
+            "h": 97.0,
+            "bonds": [
+              {
+                "x1": 49.5,
+                "y1": 68.0,
+                "x2": 49.6,
+                "y2": 44.0
+              },
+              {
+                "x1": 49.6,
+                "y1": 44.0,
+                "x2": 28.8,
+                "y2": 32.0,
+                "order": 2
+              },
+              {
+                "x1": 28.8,
+                "y1": 32.0,
+                "x2": 28.9,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 32.0,
+                "x2": 8.0,
+                "y2": 44.0
+              }
+            ],
+            "halos": [
+              {
+                "x": 49.5,
+                "y": 68.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 49.5,
+                "y": 83.0,
+                "t": "+"
+              }
+            ]
+          },
+          "name": "+ on the CH₂ end",
+          "focus": true
+        },
+        {
+          "kind": "resonance"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C=C[C+](C)C",
+          "figure": {
+            "w": 57.6,
+            "h": 97.0,
+            "bonds": [
+              {
+                "x1": 49.5,
+                "y1": 78.5,
+                "x2": 49.6,
+                "y2": 54.5,
+                "order": 2
+              },
+              {
+                "x1": 49.6,
+                "y1": 54.5,
+                "x2": 28.8,
+                "y2": 42.5
+              },
+              {
+                "x1": 28.8,
+                "y1": 42.5,
+                "x2": 28.9,
+                "y2": 18.5
+              },
+              {
+                "x1": 28.8,
+                "y1": 42.5,
+                "x2": 8.0,
+                "y2": 54.5
+              }
+            ],
+            "halos": [
+              {
+                "x": 28.8,
+                "y": 42.5
+              }
+            ],
+            "signs": [
+              {
+                "x": 15.8,
+                "y": 35.0,
+                "t": "+"
+              }
+            ]
+          },
+          "name": "+ on a 3° carbon",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-x2": {
@@ -918,6 +1208,220 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "both": [
+        {
+          "kind": "mol",
+          "smiles": "C=CC=C",
+          "figure": {
+            "w": 78.4,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 70.4,
+                "y1": 8.0,
+                "x2": 49.6,
+                "y2": 20.0,
+                "order": 2
+              },
+              {
+                "x1": 49.6,
+                "y1": 20.0,
+                "x2": 28.8,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 8.0,
+                "x2": 8.0,
+                "y2": 20.0,
+                "order": 2
+              }
+            ]
+          },
+          "name": "Butadiene"
+        },
+        {
+          "kind": "arrow",
+          "over": "2 Br₂"
+        },
+        {
+          "kind": "mol",
+          "smiles": "BrCC(Br)C(Br)CBr",
+          "figure": {
+            "w": 132.4,
+            "h": 86.8,
+            "bonds": [
+              {
+                "x1": 110.4,
+                "y1": 41.9,
+                "x2": 97.4,
+                "y2": 49.4
+              },
+              {
+                "x1": 97.4,
+                "y1": 49.4,
+                "x2": 76.6,
+                "y2": 37.4
+              },
+              {
+                "x1": 76.6,
+                "y1": 37.4,
+                "x2": 76.6,
+                "y2": 22.4
+              },
+              {
+                "x1": 76.6,
+                "y1": 37.4,
+                "x2": 55.8,
+                "y2": 49.4
+              },
+              {
+                "x1": 55.8,
+                "y1": 49.4,
+                "x2": 55.8,
+                "y2": 64.4
+              },
+              {
+                "x1": 55.8,
+                "y1": 49.4,
+                "x2": 35.0,
+                "y2": 37.4
+              },
+              {
+                "x1": 35.0,
+                "y1": 37.4,
+                "x2": 22.0,
+                "y2": 44.9
+              }
+            ],
+            "labels": [
+              {
+                "x": 118.2,
+                "y": 42.5,
+                "t": "Br",
+                "hi": true
+              },
+              {
+                "x": 76.6,
+                "y": 18.4,
+                "t": "Br",
+                "hi": true
+              },
+              {
+                "x": 55.8,
+                "y": 78.4,
+                "t": "Br",
+                "hi": true
+              },
+              {
+                "x": 14.2,
+                "y": 54.4,
+                "t": "Br",
+                "hi": true
+              }
+            ]
+          },
+          "name": "1,2,3,4-Tetrabromobutane",
+          "focus": true
+        }
+      ],
+      "cold": [
+        {
+          "kind": "mol",
+          "smiles": "C=CC=C",
+          "figure": {
+            "w": 78.4,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 70.4,
+                "y1": 8.0,
+                "x2": 49.6,
+                "y2": 20.0,
+                "order": 2
+              },
+              {
+                "x1": 49.6,
+                "y1": 20.0,
+                "x2": 28.8,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 8.0,
+                "x2": 8.0,
+                "y2": 20.0,
+                "order": 2
+              }
+            ]
+          },
+          "name": "Butadiene"
+        },
+        {
+          "kind": "arrow",
+          "over": "Br₂",
+          "under": "cold"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C=CC(Br)CBr",
+          "figure": {
+            "w": 105.4,
+            "h": 57.4,
+            "bonds": [
+              {
+                "x1": 97.4,
+                "y1": 37.4,
+                "x2": 76.6,
+                "y2": 49.4,
+                "order": 2
+              },
+              {
+                "x1": 76.6,
+                "y1": 49.4,
+                "x2": 55.8,
+                "y2": 37.4
+              },
+              {
+                "x1": 55.8,
+                "y1": 37.4,
+                "x2": 55.8,
+                "y2": 22.4
+              },
+              {
+                "x1": 55.8,
+                "y1": 37.4,
+                "x2": 35.0,
+                "y2": 49.4
+              },
+              {
+                "x1": 35.0,
+                "y1": 49.4,
+                "x2": 22.0,
+                "y2": 41.9
+              }
+            ],
+            "labels": [
+              {
+                "x": 55.8,
+                "y": 18.4,
+                "t": "Br",
+                "hi": true
+              },
+              {
+                "x": 14.2,
+                "y": 42.4,
+                "t": "Br",
+                "hi": true
+              }
+            ]
+          },
+          "name": "1,2 dibromide",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-nbs": {
@@ -1043,6 +1547,139 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "radical": [
+        {
+          "kind": "mol",
+          "smiles": "[CH]1C=CCCC1",
+          "figure": {
+            "w": 72.3,
+            "h": 80.0,
+            "bonds": [
+              {
+                "x1": 22.7,
+                "y1": 52.0,
+                "x2": 22.7,
+                "y2": 28.0
+              },
+              {
+                "x1": 22.7,
+                "y1": 28.0,
+                "x2": 43.5,
+                "y2": 16.0,
+                "order": 2,
+                "inner": 1
+              },
+              {
+                "x1": 43.5,
+                "y1": 16.0,
+                "x2": 64.3,
+                "y2": 28.0
+              },
+              {
+                "x1": 64.3,
+                "y1": 28.0,
+                "x2": 64.2,
+                "y2": 52.0
+              },
+              {
+                "x1": 64.2,
+                "y1": 52.0,
+                "x2": 43.4,
+                "y2": 64.0
+              },
+              {
+                "x1": 43.4,
+                "y1": 64.0,
+                "x2": 22.7,
+                "y2": 52.0
+              }
+            ],
+            "halos": [
+              {
+                "x": 22.7,
+                "y": 52.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 14.0,
+                "y": 57.0,
+                "t": "•"
+              }
+            ]
+          },
+          "name": "The dot on one end",
+          "focus": true
+        },
+        {
+          "kind": "resonance"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C1=C[CH]CCC1",
+          "figure": {
+            "w": 57.6,
+            "h": 80.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 60.0,
+                "x2": 8.0,
+                "y2": 36.0,
+                "order": 2,
+                "inner": 1
+              },
+              {
+                "x1": 8.0,
+                "y1": 36.0,
+                "x2": 28.8,
+                "y2": 24.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 24.0,
+                "x2": 49.6,
+                "y2": 36.0
+              },
+              {
+                "x1": 49.6,
+                "y1": 36.0,
+                "x2": 49.6,
+                "y2": 60.0
+              },
+              {
+                "x1": 49.6,
+                "y1": 60.0,
+                "x2": 28.8,
+                "y2": 72.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 72.0,
+                "x2": 8.0,
+                "y2": 60.0
+              }
+            ],
+            "halos": [
+              {
+                "x": 28.8,
+                "y": 24.0
+              }
+            ],
+            "signs": [
+              {
+                "x": 28.8,
+                "y": 14.0,
+                "t": "•"
+              }
+            ]
+          },
+          "name": "The dot on the other end",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-nbs-practice": {
@@ -1365,6 +2002,120 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "alkyne": [
+        {
+          "kind": "mol",
+          "smiles": "C=CC=C",
+          "figure": {
+            "w": 78.4,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 70.4,
+                "y1": 8.0,
+                "x2": 49.6,
+                "y2": 20.0,
+                "order": 2
+              },
+              {
+                "x1": 49.6,
+                "y1": 20.0,
+                "x2": 28.8,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 8.0,
+                "x2": 8.0,
+                "y2": 20.0,
+                "order": 2
+              }
+            ]
+          },
+          "name": "Diene"
+        },
+        {
+          "kind": "plus"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C#C",
+          "figure": {
+            "w": 40.0,
+            "h": 28.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 14.0,
+                "x2": 32.0,
+                "y2": 14.0,
+                "order": 3
+              }
+            ]
+          },
+          "name": "Ethyne"
+        },
+        {
+          "kind": "arrow",
+          "over": "heat"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C1=CCC=CC1",
+          "figure": {
+            "w": 57.6,
+            "h": 64.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 44.0,
+                "x2": 8.0,
+                "y2": 20.0,
+                "order": 2,
+                "inner": 1,
+                "hi": true
+              },
+              {
+                "x1": 8.0,
+                "y1": 20.0,
+                "x2": 28.8,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 8.0,
+                "x2": 49.6,
+                "y2": 20.0
+              },
+              {
+                "x1": 49.6,
+                "y1": 20.0,
+                "x2": 49.6,
+                "y2": 44.0,
+                "order": 2,
+                "inner": 1,
+                "hi": true
+              },
+              {
+                "x1": 49.6,
+                "y1": 44.0,
+                "x2": 28.8,
+                "y2": 56.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 56.0,
+                "x2": 8.0,
+                "y2": 44.0
+              }
+            ]
+          },
+          "name": "Cyclohexa-1,4-diene",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-dienes": {
@@ -1431,7 +2182,8 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "order": 2
             }
           ]
-        }
+        },
+        "name": "Ethene"
       },
       {
         "kind": "arrow",
@@ -1501,6 +2253,118 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "locked": [
+        {
+          "kind": "mol",
+          "smiles": "C1=CCC=C1",
+          "figure": {
+            "w": 54.6,
+            "h": 54.0,
+            "bonds": [
+              {
+                "x1": 41.7,
+                "y1": 43.4,
+                "x2": 17.9,
+                "y2": 46.0,
+                "order": 2,
+                "inner": 1,
+                "hi": true
+              },
+              {
+                "x1": 17.9,
+                "y1": 46.0,
+                "x2": 8.0,
+                "y2": 24.2
+              },
+              {
+                "x1": 8.0,
+                "y1": 24.2,
+                "x2": 25.8,
+                "y2": 8.0
+              },
+              {
+                "x1": 25.8,
+                "y1": 8.0,
+                "x2": 46.6,
+                "y2": 19.9,
+                "order": 2,
+                "inner": 1,
+                "hi": true
+              },
+              {
+                "x1": 46.6,
+                "y1": 19.9,
+                "x2": 41.7,
+                "y2": 43.4
+              }
+            ]
+          },
+          "name": "Locked s-cis: reacts fastest"
+        },
+        {
+          "kind": "break"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C=C1C=CCCC1",
+          "figure": {
+            "w": 78.4,
+            "h": 64.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 8.0,
+                "x2": 28.8,
+                "y2": 20.0,
+                "order": 2,
+                "hi": true
+              },
+              {
+                "x1": 28.8,
+                "y1": 20.0,
+                "x2": 28.8,
+                "y2": 44.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 44.0,
+                "x2": 49.6,
+                "y2": 56.0,
+                "order": 2,
+                "inner": -1,
+                "hi": true
+              },
+              {
+                "x1": 49.6,
+                "y1": 56.0,
+                "x2": 70.4,
+                "y2": 44.0
+              },
+              {
+                "x1": 70.4,
+                "y1": 44.0,
+                "x2": 70.4,
+                "y2": 20.0
+              },
+              {
+                "x1": 70.4,
+                "y1": 20.0,
+                "x2": 49.6,
+                "y2": 8.0
+              },
+              {
+                "x1": 49.6,
+                "y1": 8.0,
+                "x2": 28.8,
+                "y2": 20.0
+              }
+            ]
+          },
+          "name": "Locked s-trans: no reaction"
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-dienophiles": {
@@ -1652,6 +2516,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
             }
           ]
         },
+        "name": "Cyclohex-3-ene-1-carbonitrile",
         "focus": true
       }
     ],
@@ -1881,8 +2746,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "y1": 34.2,
               "x2": 60.7,
               "y2": 34.2,
-              "order": 2,
-              "hi": true
+              "order": 2
             },
             {
               "x1": 60.7,
@@ -1974,8 +2838,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 69.5,
               "y1": 49.4,
               "x2": 90.3,
-              "y2": 37.4,
-              "hi": true
+              "y2": 37.4
             }
           ],
           "labels": [
@@ -1999,6 +2862,246 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "endo": [
+        {
+          "kind": "mol",
+          "smiles": "O=C1OC(=O)[C@H]2[C@@H]1[C@H]1C=C[C@@H]2C1",
+          "figure": {
+            "w": 97.6,
+            "h": 118.0,
+            "bonds": [
+              {
+                "x1": 17.9,
+                "y1": 57.1,
+                "x2": 23.4,
+                "y2": 59.4,
+                "order": 2
+              },
+              {
+                "x1": 23.4,
+                "y1": 59.4,
+                "x2": 32.3,
+                "y2": 76.9
+              },
+              {
+                "x1": 45.3,
+                "y1": 84.7,
+                "x2": 50.9,
+                "y2": 84.6
+              },
+              {
+                "x1": 50.9,
+                "y1": 84.6,
+                "x2": 59.9,
+                "y2": 97.3,
+                "order": 2
+              },
+              {
+                "x1": 50.9,
+                "y1": 84.6,
+                "x2": 46.8,
+                "y2": 56.7
+              },
+              {
+                "x1": 46.8,
+                "y1": 56.7,
+                "x2": 28.0,
+                "y2": 39.4
+              },
+              {
+                "x1": 28.0,
+                "y1": 39.4,
+                "x2": 46.3,
+                "y2": 12.7
+              },
+              {
+                "x1": 46.3,
+                "y1": 12.7,
+                "x2": 73.1,
+                "y2": 21.1
+              },
+              {
+                "x1": 73.1,
+                "y1": 21.1,
+                "x2": 89.6,
+                "y2": 36.2,
+                "order": 2,
+                "inner": 1
+              },
+              {
+                "x1": 89.6,
+                "y1": 36.2,
+                "x2": 73.8,
+                "y2": 37.9
+              },
+              {
+                "x1": 73.8,
+                "y1": 37.9,
+                "x2": 60.1,
+                "y2": 8.0
+              },
+              {
+                "x1": 28.0,
+                "y1": 39.4,
+                "x2": 23.4,
+                "y2": 59.4
+              },
+              {
+                "x1": 60.1,
+                "y1": 8.0,
+                "x2": 46.3,
+                "y2": 12.7
+              },
+              {
+                "x1": 73.8,
+                "y1": 37.9,
+                "x2": 46.8,
+                "y2": 56.7
+              }
+            ],
+            "labels": [
+              {
+                "x": 9.6,
+                "y": 58.7,
+                "t": "O"
+              },
+              {
+                "x": 36.3,
+                "y": 90.0,
+                "t": "O"
+              },
+              {
+                "x": 65.1,
+                "y": 109.6,
+                "t": "O"
+              }
+            ]
+          },
+          "name": "Endo: under the new C=C, the one that forms",
+          "focus": true
+        },
+        {
+          "kind": "break"
+        },
+        {
+          "kind": "mol",
+          "smiles": "O=C1OC(=O)[C@H]2[C@@H]1[C@@H]1C=C[C@H]2C1",
+          "figure": {
+            "w": 127.1,
+            "h": 88.4,
+            "bonds": [
+              {
+                "x1": 66.8,
+                "y1": 68.1,
+                "x2": 63.0,
+                "y2": 63.4,
+                "order": 2
+              },
+              {
+                "x1": 63.0,
+                "y1": 63.4,
+                "x2": 44.1,
+                "y2": 55.9
+              },
+              {
+                "x1": 33.1,
+                "y1": 44.0,
+                "x2": 31.8,
+                "y2": 39.5
+              },
+              {
+                "x1": 31.8,
+                "y1": 39.5,
+                "x2": 17.4,
+                "y2": 31.3,
+                "order": 2
+              },
+              {
+                "x1": 31.8,
+                "y1": 39.5,
+                "x2": 58.2,
+                "y2": 42.6
+              },
+              {
+                "x1": 58.2,
+                "y1": 42.6,
+                "x2": 79.6,
+                "y2": 59.0
+              },
+              {
+                "x1": 79.6,
+                "y1": 59.0,
+                "x2": 105.1,
+                "y2": 37.5
+              },
+              {
+                "x1": 105.1,
+                "y1": 37.5,
+                "x2": 119.1,
+                "y2": 34.9
+              },
+              {
+                "x1": 119.1,
+                "y1": 34.9,
+                "x2": 100.3,
+                "y2": 20.5,
+                "order": 2,
+                "inner": -1
+              },
+              {
+                "x1": 100.3,
+                "y1": 20.5,
+                "x2": 73.8,
+                "y2": 13.5
+              },
+              {
+                "x1": 73.8,
+                "y1": 13.5,
+                "x2": 89.5,
+                "y2": 8.0
+              },
+              {
+                "x1": 79.6,
+                "y1": 59.0,
+                "x2": 63.0,
+                "y2": 63.4
+              },
+              {
+                "x1": 89.5,
+                "y1": 8.0,
+                "x2": 105.1,
+                "y2": 37.5
+              },
+              {
+                "x1": 73.8,
+                "y1": 13.5,
+                "x2": 58.2,
+                "y2": 42.6
+              }
+            ],
+            "labels": [
+              {
+                "x": 72.6,
+                "y": 80.1,
+                "t": "O"
+              },
+              {
+                "x": 35.7,
+                "y": 57.7,
+                "t": "O"
+              },
+              {
+                "x": 9.6,
+                "y": 31.8,
+                "t": "O"
+              }
+            ]
+          },
+          "name": "Exo: beside the CH₂"
+        }
+      ]
+    },
     "placeholder": true
   },
   "u1-da-3d": {
@@ -2023,8 +3126,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "y1": 34.2,
               "x2": 84.7,
               "y2": 34.2,
-              "order": 2,
-              "hi": true
+              "order": 2
             },
             {
               "x1": 84.7,
@@ -2117,8 +3219,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 69.5,
               "y1": 49.4,
               "x2": 90.3,
-              "y2": 37.4,
-              "hi": true
+              "y2": 37.4
             }
           ],
           "labels": [
@@ -2152,36 +3253,46 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "C=COC",
         "figure": {
           "w": 78.4,
-          "h": 33.4,
+          "h": 41.0,
           "bonds": [
             {
               "x1": 70.4,
-              "y1": 13.4,
+              "y1": 21.0,
               "x2": 49.6,
-              "y2": 25.4,
+              "y2": 33.0,
               "order": 2,
               "hi": true
             },
             {
               "x1": 49.6,
-              "y1": 25.4,
+              "y1": 33.0,
               "x2": 36.6,
-              "y2": 17.9,
+              "y2": 25.5,
               "hi": true
             },
             {
               "x1": 21.0,
-              "y1": 17.9,
+              "y1": 25.5,
               "x2": 8.0,
-              "y2": 25.4
+              "y2": 33.0
             }
           ],
           "labels": [
             {
               "x": 28.8,
-              "y": 18.4,
+              "y": 26.0,
               "t": "O",
               "hi": true
+            },
+            {
+              "x": 28.8,
+              "y": 13.0,
+              "t": "··"
+            },
+            {
+              "x": 40.1,
+              "y": 19.5,
+              "t": "··"
             }
           ]
         },
@@ -2189,6 +3300,109 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "pair": [
+        {
+          "kind": "mol",
+          "smiles": "C=CC=CC(=O)OC",
+          "figure": {
+            "w": 139.9,
+            "h": 41.0,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 17.1,
+                "x2": 28.8,
+                "y2": 29.1,
+                "order": 2
+              },
+              {
+                "x1": 28.8,
+                "y1": 29.1,
+                "x2": 49.6,
+                "y2": 17.2
+              },
+              {
+                "x1": 49.6,
+                "y1": 17.2,
+                "x2": 70.4,
+                "y2": 29.2,
+                "order": 2
+              },
+              {
+                "x1": 70.4,
+                "y1": 29.2,
+                "x2": 85.1,
+                "y2": 20.7
+              }
+            ],
+            "labels": [
+              {
+                "x": 86.1,
+                "y": 22.2,
+                "t": "CO_2CH_3",
+                "anchor": "start",
+                "hi": true
+              }
+            ]
+          },
+          "name": "Diene: C=O pulls"
+        },
+        {
+          "kind": "plus"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C=COC",
+          "figure": {
+            "w": 78.4,
+            "h": 41.0,
+            "bonds": [
+              {
+                "x1": 70.4,
+                "y1": 21.0,
+                "x2": 49.6,
+                "y2": 33.0,
+                "order": 2,
+                "hi": true
+              },
+              {
+                "x1": 49.6,
+                "y1": 33.0,
+                "x2": 36.6,
+                "y2": 25.5,
+                "hi": true
+              },
+              {
+                "x1": 21.0,
+                "y1": 25.5,
+                "x2": 8.0,
+                "y2": 33.0
+              }
+            ],
+            "labels": [
+              {
+                "x": 28.8,
+                "y": 26.0,
+                "t": "O",
+                "hi": true
+              },
+              {
+                "x": 28.8,
+                "y": 13.0,
+                "t": "··"
+              },
+              {
+                "x": 40.1,
+                "y": 19.5,
+                "t": "··"
+              }
+            ]
+          },
+          "name": "Alkene: O gives"
+        }
+      ]
+    },
     "placeholder": true
   }
 };

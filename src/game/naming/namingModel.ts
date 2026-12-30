@@ -8,6 +8,7 @@ import type { PkaSiteId } from "@blueberry/curriculum";
 import { formatPka, pkaValueFor, type PkaSettingsSnapshot } from "../settings/pka";
 import type { Card, Deck } from "../cards/types";
 import { NM_GUIDE } from "../guide/nmGuide";
+import { minutesFor } from "../guide/readingTime";
 import type { GuidePanel } from "../guide/types";
 import { ACID_BASE, ACID_BASE_RULE, ACID_BASE_RULE_ASK, ARIO, ARIO_INTRO, ARIO_INTRO_ASK, PREFIX_ONLY, PRIORITY, RULES } from "./namingContent";
 
@@ -26,6 +27,17 @@ export function panelsFor(key: string): readonly GuidePanel[] {
 export function focusMol(key: string): Mol | null {
   const found = panelsFor(key).find((panel): panel is Mol => panel.kind === "mol" && panel.focus === true);
   return found ?? null;
+}
+
+/** Minutes to read the page's words, by the same rule as every unit's guide. */
+export function namingMinutes(): number {
+  return minutesFor([
+    ...[...PRIORITY, ...PREFIX_ONLY].flatMap((row) => [row.label, row.ending, row.prefix, row.note]),
+    ...RULES.flatMap((rule) => [rule.title, rule.text]),
+    ACID_BASE_RULE,
+    ARIO_INTRO,
+    ...[...ACID_BASE, ...ARIO].flatMap((topic) => [topic.title, topic.text]),
+  ]);
 }
 
 /**

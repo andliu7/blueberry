@@ -82,7 +82,8 @@ function viewBox(root: HTMLElement): Box {
 function blockedBoxes(root: HTMLElement, view: Box): Box[] {
   const found: Box[] = [];
   const add = (el: Element) => {
-    if (root.contains(el) || el.closest(".path-row__mascot") !== null) return;
+    // The pressed lesson's own name is not on screen while its popup says it.
+    if (root.contains(el) || el.closest(".path-row__mascot, [data-in-popup]") !== null) return;
     const box = boxOf(el);
     if (box !== null && box.bottom > view.top - 60 && box.top < view.bottom + 60) found.push(box);
   };
@@ -97,7 +98,15 @@ function blockedBoxes(root: HTMLElement, view: Box): Box[] {
 
 const modalOpen = () => document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], #path-unitmenu') !== null;
 
-export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen: boolean; readonly reducedMotion: boolean }) {
+/** The name drawn beside a stop, or under a side quest. */
+function nameOf(id: string): HTMLElement | null {
+  const side = document.querySelector<HTMLElement>(`[data-side-id="${CSS.escape(id)}"] > .path-name`);
+  return side ?? document.querySelector(`[data-road-id="${CSS.escape(id)}"]`)?.closest(".path-row")?.querySelector<HTMLElement>(".path-row__name") ?? null;
+}
+
+/** `popup` is the id of the stop whose popup is open, or null. */
+export function PathFollower({ popup, reducedMotion }: { readonly popup: string | null; readonly reducedMotion: boolean }) {
+  const popupOpen = popup !== null;
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLSpanElement>(null);
   // Refs, not state: the scroll listener and the timers read these, and none of them changes what React draws.
@@ -317,6 +326,14 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
 
   useEffect(() => quiet, [quiet]);
 
+  /* The popup's title is the lesson's name, so the one beside the chip steps out and Bloom has room to stand. */
+  useLayoutEffect(() => {
+    const name = popup === null ? null : nameOf(popup);
+    if (name === null) return undefined;
+    name.dataset["inPopup"] = "";
+    return () => void delete name.dataset["inPopup"];
+  }, [popup]);
+
   /*
    * THE POPUP OPENS AND CLOSES. A layout effect, so on the very frame the Bloom
    * beside the lesson is hidden this one is already standing in his place. The
@@ -360,7 +377,9 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
       root.showPopover();
       if (panel === null) return;
       const start = from ?? { x: (panel.left + panel.right) / 2, y: -BLOOM_PX };
-      const perch = perchOn(panel, start.x, { top: 0 });
+      // The lessons, names and buttons behind the sheet: he stands where he hides none of them.
+      const behind = blockedBoxes(root, { left: panel.left, right: panel.right, top: 0, bottom: panel.top });
+      const perch = perchOn(panel, start.x, { top: 0 }, behind);
       const frames = from === null ? bounceIn(start, perch) : hopTo(start, perch);
       move(perch, frames, from === null);
       timersRef.current.push(window.setTimeout(() => play("hello"), stillRef.current ? 0 : frames.at(-1)!.ms));
@@ -372,7 +391,7 @@ export function PathFollower({ popupOpen, reducedMotion }: { readonly popupOpen:
           return;
         }
         const next = panelBox();
-        if (next !== null) move(perchOn(next, atRef.current.x, { top: 0 }), null, false);
+        if (next !== null) move(perchOn(next, atRef.current.x, { top: 0 }, behind), null, false);
       });
       watcher.observe(document.querySelector(".ns-sheet .ns-panel")!);
     });

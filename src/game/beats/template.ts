@@ -551,7 +551,9 @@ export interface LessonRun {
   readonly hintedBeats?: number;
 }
 
-export function startRun(plan: LessonPlan, mode: RunMode = "practice"): LessonRun {
+/** A Challenge leaves the first-meeting questions out: they cannot be missed, so they would be asked and never counted. */
+export function startRun(lesson: LessonPlan, mode: RunMode = "practice"): LessonRun {
+  const plan = mode === "challenge" ? { ...lesson, steps: lesson.steps.filter((step) => step.beat.kind !== "meet") } : lesson;
   return {
     plan,
     mode,
@@ -742,7 +744,7 @@ export function missedMcqIdsFrom(results: readonly BeatResult[]): readonly strin
  */
 export function recycleBeatsFor(plan: LessonPlan, missedIds: readonly string[]) {
   // A side quest a checkpoint's step lends from (`lend`) is a source too.
-  const sources = [...new Set(plan.steps.flatMap((step) => (step.beat.kind === "mcq" ? [step.beat.node, ...(step.beat.lend ?? [])] : [])))];
+  const sources = [...new Set(plan.steps.flatMap((step) => (step.beat.kind === "mcq" ? [step.beat.node, ...(step.beat.lend ?? [])] : step.beat.kind === "meet" ? [step.beat.node] : [])))];
   return sources.flatMap((source) => lessonMcqBeats(source)).filter((beat) => missedIds.includes(beat.id));
 }
 
@@ -1001,6 +1003,8 @@ export function problemRecipeSegments(kinds: readonly string[], index: number): 
  */
 export function recipeProgress(segments: readonly RecipeSegment[], withinCurrent = 0): number {
   if (segments.length === 0) return 0;
+  // The reward is the end of the lesson, so arriving there is a full bar, not one segment short.
+  if (segments.some((segment) => segment.slot === "reward" && segment.state === "current")) return 1;
   const done = segments.filter((segment) => segment.state === "done").length;
   const hasCurrent = segments.some((segment) => segment.state === "current");
   const partial = hasCurrent ? Math.min(1, Math.max(0, withinCurrent)) : 0;

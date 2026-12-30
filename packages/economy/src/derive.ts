@@ -40,6 +40,9 @@ import {
   CHARGE_FLAWLESS_KINDS,
   CHARGE_REVIEW_CLEARED,
   CHEST_REWARD,
+  DIAMONDS_PLAN_EXTRA,
+  PLAN_EXTRAS_PER_DAY,
+  planExtrasChestId,
   DERIVED_CHEST_PREFIXES,
   ONBOARDING_GIFT_CHEST_ID,
   QUEST_MINUTES_PER_ACTIVITY,
@@ -52,10 +55,17 @@ import {
   stageFor,
   CHARGE_COMBO_MAX,
   CHARGE_COMBO_MIN,
+  CHARGE_COST,
   CHARGE_FLAWLESS_BONUS,
   CHARGE_QUIZ_REFUND,
   CHARGE_REGEN_MINUTES,
   CHARGE_REGEN_PER_INTERVAL,
+  CARD_GIFT_SOURCES,
+  CARD_GIFT_TIERS,
+  FIRST_CARD_GIFT_CARDS,
+  lessonGiftChestId,
+  planDayChestId,
+  type CardGiftTier,
   DAILY_GOAL_XP,
   DEFAULT_DAILY_GOAL,
   CARD_RUN_MIN_GRADED,
@@ -339,8 +349,39 @@ interface SettingsAt {
   readonly examDate: string | null;
 }
 
+/** A missed day the streak survived, and what covered it. */
+export interface StreakSavedDay {
+  readonly date: string;
+  readonly by: StreakSave;
+}
+
+/** Flashcards an opened gift held. Which cards they are is the app's: `pick` (0 to 1) chooses among the lessons done. */
+export interface CardGift {
+  readonly chestId: string;
+  readonly tier: CardGiftTier;
+  readonly cards: number;
+  /** The student's first card gift, which is always the first flashcard set. */
+  readonly first: boolean;
+  readonly pick: number;
+  readonly openedAt: string;
+}
+
+/**
+ * What happened, beside what the student has. Kept off EconomySnapshot because
+ * only the welcome sheet and an opened gift read it.
+ */
+export interface EconomyNotes {
+  /** Every day a rest day or a freeze covered, oldest first. */
+  readonly savedDays: readonly StreakSavedDay[];
+  /** The last time starting something left less energy than a lesson costs, or null. */
+  readonly energyRanOutAt: string | null;
+  /** Oldest first. */
+  readonly cardGifts: readonly CardGift[];
+}
+
 interface RunResult {
   readonly snapshot: EconomySnapshot;
+  readonly notes: EconomyNotes;
   readonly awards: readonly EventAwards[];
   /** The rest day or freeze that bridged the gap before the most recent counted day. */
   readonly bridgedBy: StreakSave | null;
@@ -383,7 +424,44 @@ const CHEST_LABEL: Readonly<Record<ChestSource, string>> = {
   daily_quest: "Quest gift",
   daily_gift: "Daily gift",
   onboarding_gift: "Welcome gift",
+  plan_extras: "Extras gift",
+  lesson: "Lesson gift",
+  plan_day: "Schedule gift",
 };
+
+/** Whether this event is study: a clear, a quiz or test passed, a Challenge won, or a card run long enough to count. */
+export function isStudyEvent(event: EconomyEvent): boolean {
+  switch (event.kind) {
+    case "node_cleared":
+    case "quiz_passed":
+    case "challenge_passed":
+    case "tested_out":
+      return true;
+    case "cards_reviewed":
+      return event.graded >= CARD_RUN_MIN_GRADED;
+    default:
+      return false;
+  }
+}
+
+/** A steady number from 0 up to 1 for some text (FNV-1a, then mixed so close texts land far apart). */
+function chanceFrom(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+  return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
+}
+
+/** The tier a roll (0 up to 1) lands on, or null for coins only. */
+export function cardTierFor(roll: number): (typeof CARD_GIFT_TIERS)[number] | null {
+  let left = roll * 1000;
+  for (const row of CARD_GIFT_TIERS) {
+    if (left < row.perThousand) return row;
+    left -= row.perThousand;
+  }
+  return null;
+}
 
 /**
  * What one event adds to its day's quest tallies, or null when it adds
@@ -471,6 +549,15 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   const questDays = new Map<string, QuestDay>();
   // Paid card runs per local day, for CARD_RUNS_PAID_PER_DAY.
   const cardRunsPaid = new Map<string, number>();
+  /** Study plan extras already counted, by local day. */
+  const planExtras = new Map<string, Set<string>>();
+  /** What each gift that may hold flashcards is rolled from: the id of the event that earned it. */
+  const cardSeeds = new Map<string, string>();
+  const cardGifts: CardGift[] = [];
+  const studiedDays = new Set<string>();
+  /** The student's last word, per local day, on whether a freeze may cover it. */
+  const freezeChoice = new Map<string, boolean>();
+  let energyRanOutAt: string | null = null;
   const nodes = new Map<string, NodeMastery>();
   const xpByDay = new Map<string, number>();
   const dayHasEvent = new Set<string>();
@@ -515,6 +602,7 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     const { event, ms, order } = entry;
     const day = localDate(ms, event.tz);
     dayHasEvent.add(day);
+    if (isStudyEvent(event)) studiedDays.add(day);
     const line = awards[order] as EventAwards;
     const settings = settingsAt(settingsTimeline, ms);
     const examNow = inExamWindow(day, settings.examDate);
@@ -527,6 +615,7 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
         // A Challenge run or a section final is priced by its entry, not its kind.
         const cost = examNow ? 0 : chargeEntryCost(event.nodeKind, event.entry);
         charge = Math.max(0, charge - cost);
+        if (cost > 0 && charge < CHARGE_COST.concept) energyRanOutAt = new Date(ms).toISOString();
         unlock(event.nodeId, ms);
         break;
       }
@@ -661,6 +750,8 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
         let chestId: string;
         if (event.source === "daily_gift") chestId = dailyGiftChestId(day);
         else if (event.source === "onboarding_gift") chestId = ONBOARDING_GIFT_CHEST_ID;
+        else if (event.source === "lesson") chestId = firstClears[event.ref ?? ""] === undefined ? "" : lessonGiftChestId(event.ref ?? "");
+        else if (event.source === "plan_day") chestId = studiedDays.has(day) ? planDayChestId(day) : "";
         else chestId = event.ref ?? "";
         if (chestId === "" || (event.source === "section_final" && isDerivedChestId(chestId))) break;
         if (chestsEarned.has(chestId) || chestsOpened.has(chestId)) break;
@@ -672,6 +763,23 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
         };
         chestsEarned.set(chestId, chest);
         if (event.source === "daily_gift") giftDays.add(day);
+        if (CARD_GIFT_SOURCES.includes(event.source)) cardSeeds.set(chestId, `${chestId}|${event.id ?? event.at}`);
+        line.chests.push(chest);
+        break;
+      }
+
+      case "plan_extra": {
+        // Each extra once a local day, two at most. The second earns the chest,
+        // under an id decided here, so the same day synced twice pays once.
+        const extras = planExtras.get(day) ?? new Set<string>();
+        if (extras.has(event.extra) || extras.size >= PLAN_EXTRAS_PER_DAY) break;
+        extras.add(event.extra);
+        planExtras.set(day, extras);
+        line.diamonds.push({ label: "Plan extra", amount: DIAMONDS_PLAN_EXTRA });
+        const chestId = planExtrasChestId(day);
+        if (extras.size < PLAN_EXTRAS_PER_DAY || chestsEarned.has(chestId)) break;
+        const chest: SavedChest = { id: chestId, source: "plan_extras", earnedAt: new Date(ms).toISOString(), reward: CHEST_REWARD.plan_extras };
+        chestsEarned.set(chestId, chest);
         line.chests.push(chest);
         break;
       }
@@ -686,6 +794,20 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
           const label = CHEST_LABEL[earnedChest.source];
           // Coins only: a chest never pays XP (rules.ts, CHEST_REWARD).
           if (earnedChest.reward.diamonds > 0) line.diamonds.push({ label, amount: earnedChest.reward.diamonds });
+          // Flashcards inside (rules.ts, CARD_GIFT_TIERS). The first lesson gift
+          // always holds the first set, and nothing is rolled before that.
+          const seed = cardSeeds.get(event.chestId);
+          if (seed !== undefined) {
+            const first = cardGifts.length === 0;
+            const row = first
+              ? earnedChest.source === "lesson"
+                ? ({ tier: "common", cards: FIRST_CARD_GIFT_CARDS } as const)
+                : null
+              : cardTierFor(chanceFrom(seed));
+            if (row !== null) {
+              cardGifts.push({ chestId: event.chestId, tier: row.tier, cards: row.cards, first, pick: chanceFrom(`${seed}|pick`), openedAt: new Date(ms).toISOString() });
+            }
+          }
         } else if (!isDerivedChestId(event.chestId)) {
           // A pathway chest opened without a chest_earned: every journal
           // written before 2026-10-20. The old rule, unchanged.
@@ -718,6 +840,8 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
         if (event.sink === "charge_topup") {
           applyRegen(ms);
           charge = CHARGE_CAP;
+          // The student filled it themselves, so a full meter is not news.
+          energyRanOutAt = null;
         } else if (event.sink === "streak_freeze") {
           freezePurchases.push(day);
         } else if (event.sink === "streak_repair") {
@@ -733,6 +857,9 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
       }
 
       case "settings":
+        if (event.freezeToday !== undefined) freezeChoice.set(day, event.freezeToday);
+        break;
+
       case "lesson_rated":
         break;
     }
@@ -869,6 +996,7 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   let milestoneToday: number | null = null;
   let pendingSave: StreakSave | null = null;
   let bridgedBy: StreakSave | null = null;
+  const savedDays: StreakSavedDay[] = [];
 
   // One day of the streak walk. Kept as the same rules the full walk ran;
   // `return` ends the day where the full walk said `continue`.
@@ -902,11 +1030,13 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     const restDaysLeft = restDayUsed.has(week) ? 0 : REST_DAYS_PER_WEEK;
     if (current > 0 && restDaysLeft > 0) {
       restDayUsed.set(week, date);
+      savedDays.push({ date, by: "rest_day" });
       pendingSave = "rest_day";
       return;
     }
-    if (current > 0 && freezes > 0) {
+    if (current > 0 && freezes > 0 && freezeChoice.get(date) !== false) {
       freezes -= 1;
+      savedDays.push({ date, by: "freeze" });
       pendingSave = "freeze";
       return;
     }
@@ -1152,7 +1282,7 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     firstClears,
   };
 
-  return { snapshot, awards, bridgedBy };
+  return { snapshot, notes: { savedDays, energyRanOutAt, cardGifts }, awards, bridgedBy };
 }
 
 /* ------------------------------------------------------------- the API --- */
@@ -1162,6 +1292,32 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
  */
 export function deriveEconomy(journal: readonly EconomyEvent[], now: string, options?: DeriveOptions): EconomySnapshot {
   return run(journal, now, options).snapshot;
+}
+
+/** What happened on the way to that snapshot: covered days, the last time energy ran out, flashcards from gifts. */
+export function deriveNotes(journal: readonly EconomyEvent[], now: string): EconomyNotes {
+  return run(journal, now).notes;
+}
+
+export interface Midnight {
+  /** The next local midnight, in ms. 23 or 25 hours from the last one when the clocks change. */
+  readonly at: number;
+  /** What happens to the streak then if today still does not count. */
+  readonly then: StreakSave | "ends";
+}
+
+/**
+ * What midnight does to a running streak, or null when nothing is at stake: no
+ * streak, or today already counts. Found by asking the streak rules for the
+ * state just after midnight, so it can never disagree with what then happens.
+ */
+export function midnightFor(journal: readonly EconomyEvent[], now: string): Midnight | null {
+  const { streak, tz } = deriveEconomy(journal, now);
+  if (streak.current === 0 || streak.todayCounted) return null;
+  const today = localDate(Date.parse(now), tz);
+  const midnight = endOfLocalDayMs(today, tz) + 1;
+  const saved = deriveNotes(journal, new Date(midnight).toISOString()).savedDays.find((day) => day.date === today);
+  return { at: midnight, then: saved?.by ?? "ends" };
 }
 
 /**

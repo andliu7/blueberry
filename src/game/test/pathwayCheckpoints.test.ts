@@ -394,11 +394,9 @@ describe("the look: trophies for concept checks, a drawn present for the reward"
     return new RegExp(`${token}:\\s*(#[0-9a-f]{6})`).exec(body)![1]!;
   };
 
-  it("keeps the trophy mark at least 4.5:1 on its face, light and dark", () => {
-    const light = ".path-row--quiz .path-row__slab .path-node:not(";
-    const dark = ".dark .path-row--quiz .path-row__slab .path-node:not(";
-    expect(ratio(tokenIn(light, "--node-engrave"), tokenIn(light, "--node-face"))).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(tokenIn(dark, "--node-engrave"), tokenIn(dark, "--node-face"))).toBeGreaterThanOrEqual(4.5);
+  // CHANGED 29 Dec 2026: amber went. Gold on the path means already won, so a stop still to do wears the open blue.
+  it("never paints a stop still to do in gold or amber", () => {
+    expect(css).not.toMatch(/\.path-row--(quiz|check)[^{]*:not\(\.path-node--done\)[^{]*:not\(\.path-node--locked\)\s*\{/);
   });
 
   /* Round 3: both judges read locked steps as "dim shadows" on the night
@@ -440,14 +438,16 @@ describe("the header reveal", () => {
     expect(raw.indexOf("animation: path-letter-rise", rise + 1)).toBe(-1);
   });
 
-  it("plays on every section title too, held until it scrolls into view, never held under reduced motion", () => {
+  it("flips every section title up when its box appears, and never leaves the box empty", () => {
     const tab = read("../tabs/pathway/PathwayTab.tsx");
     const divider = tab.slice(tab.indexOf("function SectionDivider("), tab.indexOf("function OrgoMapTrack("));
-    expect(divider).toContain("revealWords(title)");
     expect(divider).toContain("new IntersectionObserver");
-    expect(divider).toContain('<span className="sr-only">{title}</span>');
-    const hold = raw.indexOf(".path-reveal.path-reveal--hold:not(.path-reveal--still) .path-reveal__ch");
+    const hold = raw.indexOf('.path-flip[data-flip="wait"]');
     expect(hold).toBeGreaterThan(-1);
+    // Waiting, it is tilted back and still there to read: nothing hides it.
+    const waiting = raw.slice(hold, raw.indexOf("}", hold));
+    expect(waiting).toContain("rotateX(58deg)");
+    expect(waiting).not.toMatch(/opacity|visibility|display|translate/);
     expect(raw.slice(raw.lastIndexOf("@media", hold), hold)).toContain("@media (prefers-reduced-motion: no-preference)");
   });
 

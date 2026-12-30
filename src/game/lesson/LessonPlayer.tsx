@@ -70,7 +70,6 @@ import { playCorrect, playGem } from "../sound/gameSound";
 import { ProblemView } from "./ProblemView";
 import { FeedbackBody, feedbackHeadline } from "./Feedback";
 import { ReactionStrip } from "./ReactionStrip";
-import { ComboInterstitial } from "./ComboInterstitial";
 import { RewardMoment } from "./RewardMoment";
 import { StreakScreen } from "./StreakScreen";
 import { LessonVideo } from "./LessonVideo";
@@ -194,8 +193,6 @@ export function LessonPlayer({ topic, problems, reducedMotion, onExit, onFinishe
   const [settled, setSettled] = useState(false);
   const [charred, setCharred] = useState(false);
   const [flashKey, setFlashKey] = useState(0);
-  const [combo, setCombo] = useState<number | null>(null);
-  const [showCombo, setShowCombo] = useState(false);
   const correctRunRef = useRef(0);
   const missRunRef = useRef(0);
   const settleTimer = useRef<number | null>(null);
@@ -248,7 +245,6 @@ export function LessonPlayer({ topic, problems, reducedMotion, onExit, onFinishe
 
     const next = reactionFor(outcome, { correctRun: correctRunRef.current, missRun: missRunRef.current });
     if (next.state === "charred") setCharred(true);
-    setCombo(next.combo);
     fire(next);
   };
 
@@ -282,17 +278,6 @@ export function LessonPlayer({ topic, problems, reducedMotion, onExit, onFinishe
       stageBefore,
       daysAway,
     });
-  };
-
-  const advance = () => {
-    // A milestone answer shows its interstitial before the next problem.
-    if (combo !== null && !showCombo) {
-      setShowCombo(true);
-      return;
-    }
-    setShowCombo(false);
-    setCombo(null);
-    goToNext();
   };
 
   const skip = () => {
@@ -561,7 +546,7 @@ export function LessonPlayer({ topic, problems, reducedMotion, onExit, onFinishe
             caption={reaction.state === "charred" ? CHARRED_LINE : null}
             berry={berry}
             continueLabel={nextLabel}
-            onContinue={advance}
+            onContinue={goToNext}
           >
             <FeedbackBody result={result} />
             {result.kind !== "correct" ? (
@@ -574,19 +559,6 @@ export function LessonPlayer({ topic, problems, reducedMotion, onExit, onFinishe
           </ReactionStrip>
         ) : null}
       </div>
-
-      {showCombo && combo !== null && reaction !== null ? (
-        <ComboInterstitial
-          count={combo}
-          topicLabel={definition.label}
-          reaction={reaction}
-          reactionKey={reactionKey + 5000}
-          costume={costume}
-          reducedMotion={reducedMotion}
-          progress={{ index: index + 1, total }}
-          onContinue={advance}
-        />
-      ) : null}
     </div>
   );
 }

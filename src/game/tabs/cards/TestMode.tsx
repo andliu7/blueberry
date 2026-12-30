@@ -17,8 +17,10 @@
 
 import { useMemo, useState } from "react";
 import { seededShuffle, plural } from "@/lib/helpers";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { REACTIONS } from "../../../data/reactions";
 import { Berry } from "../../mascot/Berry";
+import { noteCardWorked } from "../../cards/cardLog";
 import type { Card } from "../../cards/types";
 import { playCorrect } from "../../sound/gameSound";
 import { QuestionSide, type OnInfo } from "./CardSides";
@@ -140,6 +142,7 @@ function TestRun({ cards, reducedMotion, onInfo, onStarMissed, answerWith = "def
   const pick = (option: Option) => {
     if (answered) return;
     setPicked(option.key);
+    noteCardWorked("test", question.card.id);
     if (option.correct) {
       setRight((value) => value + 1);
       // The chime lands with the green option. Silent when sound is off.
@@ -184,6 +187,7 @@ function TestRun({ cards, reducedMotion, onInfo, onStarMissed, answerWith = "def
       </div>
       {answered ? (
         <div className={`ct-tray ${wasRight ? "ct-tray--right" : "ct-tray--wrong"}`} role={wasRight ? "status" : "alert"}>
+          {wasRight && <AnswerCheck />}
           <div className="ct-tray__text">
             <span className="ct-tray__title">{wasRight ? "Right." : "Not quite."}</span>
             {!wasRight && pickedOption?.why != null && <span className="ct-tray__why">{pickedOption.why}</span>}

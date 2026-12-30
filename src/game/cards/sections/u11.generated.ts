@@ -57,7 +57,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u11-acidity",
     "kind": "slip",
     "front": "Spot the slip: Giving a nitro group the same effect wherever it sits on the ring.",
-    "back": "From para it takes the charge by resonance, the strongest help of the four phenols in the question.",
+    "back": "From para it takes the charge by resonance, so the phenol is a stronger acid than the meta one.",
     "why": "From the para position the nitro group takes the negative charge right off the oxygen and onto its own oxygens by resonance."
   },
   {

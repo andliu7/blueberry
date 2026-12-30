@@ -130,7 +130,7 @@ describe("no wrong option that needs a reagent the card lacks (rule 7)", () => {
     for (const reaction of PREDICTED) {
       for (const d of PREDICT_DISTRACTORS[reaction.id] ?? []) {
         if (d.kind === "reduced") expect(reaction.redox && reaction.reaction_type.includes("reduction"), reaction.id).toBe(true);
-        if (d.kind === "unsaturated" || d.kind === "oxidised") {
+        if (d.kind === "unsaturated" || d.kind === "oxidized") {
           expect(reaction.redox && reaction.reaction_type.includes("oxidation"), reaction.id).toBe(true);
         }
       }

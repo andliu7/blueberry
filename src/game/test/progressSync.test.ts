@@ -14,6 +14,7 @@ import type { EconomyEvent } from "@blueberry/economy";
 import { createLocalProgress } from "../app/progress";
 import { OWNER_KEY, startProgressSync, type ProgressSync } from "../app/progressSync";
 import { getSyncStatus } from "../app/syncStatus";
+import { readLadder, saveLadder } from "../tabs/me/badgeStore";
 
 interface Row {
   readonly user: string;
@@ -279,5 +280,19 @@ describe("progress sync", () => {
     const ids = db.forUser("ada").map((row) => row.id);
     expect(ids).toHaveLength(tabA.storedJournal().length);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("badges earned signed out", () => {
+  it("go to the first account that signs in, even if it never opens Me, and not to the second", async () => {
+    saveLadder({ best: { counts: { xp: 2505 }, steps: { activation: 2 } }, seen: null });
+    start("student-a");
+    await settle();
+    expect(readLadder().best.steps).toEqual({ activation: 2 });
+    for (const engine of engines.splice(0)) engine.stop();
+    start("student-b");
+    await settle();
+    expect(localStorage.getItem(OWNER_KEY)).toBe("student-b");
+    expect(readLadder().best).toEqual({ counts: {}, steps: {} });
   });
 });

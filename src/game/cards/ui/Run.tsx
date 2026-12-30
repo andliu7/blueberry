@@ -31,6 +31,7 @@ import { runLinksFor } from "../../glossary/cardLinks";
 import { playCorrect } from "../../sound/gameSound";
 import { GlossaryPeekHost, InfoChip } from "../../tabs/cards/MoleculeInfo";
 import type { SavedMistake } from "../../tabs/trainer/mistakes";
+import { noteCardWorked } from "../cardLog";
 import { reviewInterval, startCard } from "../scheduler";
 import type { Card, CardId, DeckSnapshot, DeckSource, Rating, ReviewState } from "../types";
 import { RATING_LABELS, RATINGS } from "../types";
@@ -69,6 +70,7 @@ import {
 import { useDeckSnapshot } from "./useDeck";
 import "./cards.css";
 import { plural } from "@/lib/helpers";
+import { AnswerCheck } from "@/components/ui/answer-check";
 
 export interface RunProps {
   readonly cards: readonly Card[];
@@ -154,6 +156,8 @@ export function Run({ cards, source, journal, onExit, credit, reducedMotion = fa
   const press = (rating: Rating): void => {
     const outcome = rateCurrent(state, rating);
     if (outcome === null) return;
+    // On each grade, not at the end, so leaving early still counts the cards done.
+    noteCardWorked("review", outcome.cardId);
     source.rate(outcome.cardId, outcome.rating);
     // Paid from the event handler that finishes the run, not from an effect:
     // a handler runs once per press, so the run cannot be credited twice.
@@ -365,6 +369,7 @@ export function Run({ cards, source, journal, onExit, credit, reducedMotion = fa
       <div className="run__dock">
         {state.revealed ? (
           <>
+            {choices !== null && call?.correct === true && <AnswerCheck key={calls.length} />}
             {choices !== null && <YourCall choices={choices} call={call} verdict={verdictLine(call, stats.streak)} />}
             <GradeDock reviewState={reviewState} suggested={suggested} onPress={press} now={at} />
             {/* The swipe hint only on a plain card: after a pick the dock's

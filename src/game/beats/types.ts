@@ -297,7 +297,8 @@ export type SortCriterion =
   | "radical_stability"
   | "carbanion_stability"
   | "sn2_rate"
-  | "ring_activation";
+  | "ring_activation"
+  | "cip_priority";
 
 export interface SortItem {
   readonly id: string;

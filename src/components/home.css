@@ -99,6 +99,8 @@ html[data-motion="reduced"] .home-demo { transition: none; }
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .home-btn__face {
+  /* The button catches the mouse, never its turning faces, or its edge moves while you aim at it. */
+  pointer-events: none;
   grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; padding: 0 28px;
   border-radius: inherit; background: var(--primary); color: var(--primary-foreground);
   backface-visibility: hidden;
@@ -157,6 +159,14 @@ html[data-motion="reduced"] .home-link::before { transition: none; }
 }
 .home-bloom:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
 .home-bloom__bob { display: block; width: 100%; height: 100%; }
+/* Two sides of one coin: Bloom, and the bush. Each turns on its own, edge on at the halfway point,
+   so his 3D drawing is never seen from behind. Reduced motion: he stays Bloom. */
+.home-bloom__bob { display: grid; perspective: 700px; }
+.home-bloom__side { grid-area: 1 / 1; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; transition: transform .28s ease-in .28s, visibility 0s .28s; }
+.home-bloom__side--bush { visibility: hidden; pointer-events: none; transform: rotateY(-90deg) scale(.9); overflow: visible; transition: transform .28s ease-in, visibility 0s .28s; }
+.home-bloom:not([data-bush]) .home-bloom__side:first-child { transition: transform .5s var(--bb-ease-elastic) .28s, visibility 0s .28s; }
+html:not([data-motion="reduced"]) .home-bloom[data-bush] .home-bloom__side:first-child { visibility: hidden; transform: rotateY(90deg) scale(.9); transition: transform .28s ease-in, visibility 0s .28s; }
+html:not([data-motion="reduced"]) .home-bloom[data-bush] .home-bloom__side--bush { visibility: visible; transform: none; transition: transform .5s var(--bb-ease-elastic) .28s, visibility 0s .28s; }
 html:not([data-motion="reduced"]) .home-bloom__bob { animation: home-bob 4.6s ease-in-out infinite alternate; }
 /* No rotate: the 3D Bloom stands upright (owner, 2026-10-17) and turns his own head. */
 @keyframes home-bob { from { translate: 0 0; } to { translate: 0 -8px; } }

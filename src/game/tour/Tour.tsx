@@ -130,6 +130,7 @@ export function TourOffer({
 export function TourStops({
   stops = TOUR_STOPS,
   stop,
+  moving = false,
   reducedMotion,
   onStep,
   onSkip,
@@ -137,6 +138,8 @@ export function TourStops({
 }: {
   readonly stops?: readonly DrawnStop[];
   readonly stop: number;
+  /** The page is still scrolling to this stop: the card waits at the bottom, and the page shows with nothing lit. */
+  readonly moving?: boolean;
   readonly reducedMotion: boolean;
   readonly onStep: (to: number) => void;
   readonly onSkip: () => void;
@@ -150,7 +153,7 @@ export function TourStops({
   const last = stop === stops.length - 1;
   const [targets, setTargets] = useState<readonly Box[]>([]);
   // The card is placed against the first lit control.
-  const target = targets[0] ?? null;
+  const target = moving ? null : (targets[0] ?? null);
   const [place, setPlace] = useState<CardPlace | null>(null);
   const card = useRef<HTMLElement>(null);
   const next = useRef<HTMLButtonElement>(null);
@@ -211,7 +214,7 @@ export function TourStops({
   }, [back, forward, onSkip]);
 
   return (
-    <div className="tour-root" data-tour="run" data-tour-stop={current.id} data-reduced-motion={reducedMotion ? "" : undefined}>
+    <div className="tour-root" data-tour="run" data-tour-stop={current.id} data-moving={moving ? "" : undefined} data-reduced-motion={reducedMotion ? "" : undefined}>
       <div className="tour-catch" aria-hidden />
       {target === null ? (
         <div className="tour-scrim" aria-hidden />

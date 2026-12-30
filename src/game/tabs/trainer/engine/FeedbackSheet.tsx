@@ -18,6 +18,11 @@
  * jsdom has no `animate`, so the call is guarded and tests see the sheet at
  * rest, which is also what reduced motion gets.
  *
+ * A WIN DOES NOT RISE (owner, 29 Dec 2026). The large check mark in the middle
+ * of the screen is the one thing that moves, so the green sheet is simply
+ * there. `check` is false when a win comes back into view (after Replay), so
+ * the mark plays once per answer. A miss rises with the lessons' red glow.
+ *
  * ONE STEP AT A TIME. The sheet opens on its headline. Each tap on the layer
  * button reveals the next layer, whose name the button carries, so the whole
  * explanation never arrives at once. The newest layer is scrolled into view;
@@ -25,6 +30,8 @@
  */
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
+import "../../../beats/beat-chrome.css";
 import type { SheetContent, SheetTone } from "./sheetCopy";
 
 export const RISE_MS = 200;
@@ -61,14 +68,17 @@ export interface FeedbackSheetProps {
    * full-width verdict button the bar makes it.
    */
   readonly secondary?: ReactNode;
+  /** Play the check mark on a win. Off when the same win is shown again. */
+  readonly check?: boolean;
   /** Called when the student opens a layer of the explanation. */
   readonly onLayerOpened?: () => void;
 }
 
-export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttributes, companion, secondary, onLayerOpened }: FeedbackSheetProps) {
+export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttributes, companion, secondary, check = true, onLayerOpened }: FeedbackSheetProps) {
   const sheetRef = useRef<HTMLElement>(null);
   const layersRef = useRef<HTMLDivElement>(null);
   const [opened, setOpened] = useState(0);
+  const still = reducedMotion || content.tone === "good";
 
   // The rise, once per mount. TrainerScreen keys the sheet on the verdict, so
   // a new verdict is a new mount and rises again. The animation starts one
@@ -79,7 +89,7 @@ export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttribu
   // animation then replaces.
   useLayoutEffect(() => {
     const sheet = sheetRef.current;
-    if (sheet === null || reducedMotion || typeof sheet.animate !== "function") return;
+    if (sheet === null || still || typeof sheet.animate !== "function") return;
     sheet.style.transform = "translateY(100%)";
     let rise: Animation | undefined;
     const frame = requestAnimationFrame(() => {
@@ -91,7 +101,7 @@ export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttribu
       rise?.cancel();
       sheet.style.transform = "";
     };
-  }, [reducedMotion]);
+  }, [still]);
 
   // Bring the layer just opened into view inside the capped text area, its
   // label clear of the top edge, and keep a fade at that edge whenever text
@@ -118,12 +128,13 @@ export function FeedbackSheet({ content, bottomInset, reducedMotion, dataAttribu
       // sheet (~280 px on a miss) is 31 px, so a 28 px skirt still let a
       // 2 px line of page show; 40 covers sheets to ~360 px (the bar paints
       // its band past the screen bottom for the same reason).
-      className="absolute -bottom-[60px] -left-4 -right-4 z-[5] flex flex-col gap-2 border-t-2 border-bb-border px-4 pt-4"
+      className={`absolute -bottom-[60px] -left-4 -right-4 z-[5] flex flex-col gap-2 border-t-2 border-bb-border px-4 pt-4${content.tone === "wrong" ? " answer-sheet--wrong" : ""}`}
       style={{ paddingBottom: bottomInset + 32 + 40, background: `linear-gradient(${tone.tint}, ${tone.tint}), var(--bb-background)` }}
       aria-live="polite"
       data-answer-sheet={content.tone}
       {...dataAttributes}
     >
+      {content.tone === "good" && check ? <AnswerCheck /> : null}
       <p className="text-scale-lg font-bold leading-snug" style={{ color: tone.ink }} data-sheet-headline>
         {content.headline}
       </p>

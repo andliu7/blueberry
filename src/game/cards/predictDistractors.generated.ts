@@ -116,7 +116,7 @@ export const PREDICT_DISTRACTORS: Readonly<Record<string, readonly PredictDistra
     {
       "smiles": "OCc1ccccc1",
       "formula": "C7H8O",
-      "caption": "What Lithium aluminium hydride reduction gives",
+      "caption": "What Lithium aluminum hydride reduction gives",
       "kind": "sibling:reduction",
       "source": "lialh4-reduction",
       "similarity": 0.269,
@@ -343,7 +343,7 @@ export const PREDICT_DISTRACTORS: Readonly<Record<string, readonly PredictDistra
       "smiles": "CCCC(=O)O",
       "formula": "C4H8O2",
       "caption": "One oxidation too far",
-      "kind": "oxidised",
+      "kind": "oxidized",
       "source": "derived",
       "similarity": 0.263,
       "charge": 0,

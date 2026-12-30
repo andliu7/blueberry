@@ -172,7 +172,7 @@ describe("reaction wheel inside the Cards tab (piece D)", () => {
     expect(skeletonVariantFor(parseHash(hrefForWheel("aldehydes-ketones")))).toBe("wheel");
     expect(skeletonVariantFor(parseHash(hrefForWheel("aldehydes-ketones", "grignard")))).toBe("wheel");
     expect(skeletonVariantFor(parseHash(hrefForWheel()))).toBe("page");
-    expect(skeletonVariantFor(parseHash(hrefForTab("cards")))).toBe("page");
+    expect(skeletonVariantFor(parseHash(hrefForTab("cards")))).toBe("cards");
     const html = renderToStaticMarkup(createElement(TabSkeleton, { label: "the reactions", variant: "wheel" }));
     expect(html).toContain('role="status"');
     expect(html).toContain("sk-wheel__disc");

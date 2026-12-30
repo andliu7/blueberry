@@ -23,6 +23,10 @@ export type Side = "top" | "bottom";
 
 /** Bloom's box, the same 72 px as on the current lesson. */
 export const BLOOM_PX = 72;
+/** And this much air is kept on each side of him, so he never touches a name. */
+const AIR_PX = 2;
+/** A hat stands this far above his box. */
+const HAT_PX = 20;
 /** His feet are this far down his box; the rest is empty air under him. */
 export const FEET = 0.9;
 
@@ -129,10 +133,29 @@ export function beatReady(lastAt: number | null, now: number): boolean {
 }
 
 /** Where he stands on the popup: feet on its top edge, as near as possible to where he jumped from. */
-export function perchOn(panel: Box, fromX: number, view: { readonly top: number }): Point {
+export function perchOn(panel: Box, fromX: number, view: { readonly top: number }, blocked: readonly Box[] = []): Point {
   const inset = 28;
-  const x = Math.min(Math.max(fromX, panel.left + inset), panel.right - inset - BLOOM_PX);
-  return { x, y: Math.max(view.top, panel.top - BLOOM_PX * FEET + 1) };
+  const least = panel.left + inset;
+  const most = panel.right - inset - BLOOM_PX;
+  const start = Math.min(Math.max(fromX, least), most);
+  /** Out to the panel's corners, only when he would hide something nearer in. */
+  const [edgeLeast, edgeMost] = [panel.left + 2, panel.right - 2 - BLOOM_PX];
+  const y = Math.max(view.top, panel.top - BLOOM_PX * FEET + 1);
+  /** How much of a lesson, a name or a button he would hide, standing (hat on) at this x. */
+  const hides = (x: number): number => {
+    const body: Box = { left: x - AIR_PX, right: x + BLOOM_PX + AIR_PX, top: y - HAT_PX, bottom: panel.top };
+    return blocked.reduce((sum, b) => sum + Math.max(0, Math.min(body.right, b.right) - Math.max(body.left, b.left)) * Math.max(0, Math.min(body.bottom, b.bottom) - Math.max(body.top, b.top)), 0);
+  };
+  // The nearest place along the edge that hides nothing, or the one that hides least.
+  let best = { x: start, hidden: hides(start) };
+  for (let step = 4; best.hidden > 0 && step <= edgeMost - edgeLeast; step += 4) {
+    for (const x of [start - step, start + step]) {
+      if (x < edgeLeast || x > edgeMost) continue;
+      const hidden = hides(x);
+      if (hidden < best.hidden) best = { x, hidden };
+    }
+  }
+  return { x: best.x, y };
 }
 
 /* ------------------------------------------------------------ the jumps -- */

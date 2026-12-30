@@ -217,12 +217,15 @@ describe("the links", () => {
 
 describe("the lesson sheet's keys", () => {
   const sheet = (id: string, state: SheetNode["state"] = "current"): SheetNode => ({ id, kind: "spine", state, title: "T", blurb: "", practiceHref: "#/x" });
-  it("offers watching exactly where there is a reaction, locked or not", () => {
-    for (const n of NODES) expect(nodeSheetModel(sheet(n.id)).watch !== null, n.id).toBe(lessonFor(n.id) !== null);
-    const locked = nodeSheetModel(sheet("u9-michael", "locked"));
-    expect(locked.practice.enabled).toBe(false);
-    expect(locked.watch).toEqual({ steps: "3 steps", push: "michael-diethyl-malonate-mvk" });
-    expect(nodeSheetModel(sheet("u7-imine")).watch).toEqual({ steps: "6 steps", push: null });
+  it("offers watching on a finished lesson that has a reaction, and nowhere else (owner, 28 Dec 2026)", () => {
+    for (const n of NODES) {
+      expect(nodeSheetModel(sheet(n.id, "done")).watch !== null, n.id).toBe(lessonFor(n.id) !== null);
+      expect(nodeSheetModel(sheet(n.id)).watch, n.id).toBeNull();
+      expect(nodeSheetModel(sheet(n.id, "locked")).watch, n.id).toBeNull();
+    }
+    // No step count: only what the student can do with it.
+    expect(nodeSheetModel(sheet("u9-michael", "done")).watch).toEqual({ push: "michael-diethyl-malonate-mvk" });
+    expect(nodeSheetModel(sheet("u7-imine", "done")).watch).toEqual({ push: null });
   });
 });
 

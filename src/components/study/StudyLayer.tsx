@@ -4,7 +4,7 @@
  * (ui/event-manager.tsx) places them; the plan itself lives in StudyPlanner.
  */
 import { useState } from "react";
-import { BookOpen, Check, FlaskConical, Flag, GraduationCap, Layers, PencilLine, Plus } from "lucide-react";
+import { BookOpen, Check, ChevronDown, FlaskConical, Flag, GraduationCap, Layers, PencilLine, Plus } from "lucide-react";
 import { isoOf, minutesText, type StudyItem, type StudyKind } from "@/lib/studyPlan/plan";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +38,7 @@ export const DRAG_TYPE = "application/x-blueberry-study";
 /** Chips a month cell shows before "+N more". */
 const CELL_SHOWS = 3;
 
-function Tick({ item, layer }: { item: StudyItem; layer: StudyLayer }) {
+export function Tick({ item, onToggle }: { item: StudyItem; onToggle: (id: string) => void }) {
   const done = item.doneAt !== null;
   const locked = item.doneBy === "game";
   return (
@@ -50,7 +50,7 @@ function Tick({ item, layer }: { item: StudyItem; layer: StudyLayer }) {
       aria-label={locked ? `${item.title}, finished in Blueberry` : `Complete ${item.title}`}
       title={locked ? "Finished in Blueberry" : undefined}
       className="study-tick"
-      onClick={() => layer.onToggle(item.id)}
+      onClick={() => onToggle(item.id)}
     >
       <span>
         <Check aria-hidden className="size-full" strokeWidth={4} />
@@ -58,6 +58,9 @@ function Tick({ item, layer }: { item: StudyItem; layer: StudyLayer }) {
     </button>
   );
 }
+
+/** A slash is a fair place to start a new line, which a browser does not know. */
+const breakable = (title: string) => title.replace(/\//g, "/\u200b");
 
 function StudyChip({ item, layer }: { item: StudyItem; layer: StudyLayer }) {
   const [dragging, setDragging] = useState(false);
@@ -78,7 +81,7 @@ function StudyChip({ item, layer }: { item: StudyItem; layer: StudyLayer }) {
       onDragEnd={() => setDragging(false)}
       className="study-chip"
     >
-      <Tick item={item} layer={layer} />
+      <Tick item={item} onToggle={layer.onToggle} />
       <button
         type="button"
         className="study-open"
@@ -86,7 +89,7 @@ function StudyChip({ item, layer }: { item: StudyItem; layer: StudyLayer }) {
         aria-label={`${label}: ${item.title}, about ${minutesText(item.minutes)}${done ? ", done" : ""}`}
         title={item.title}
       >
-        <span className="study-title">{item.title}</span>
+        <span className="study-title">{breakable(item.title)}</span>
         <span className="study-minutes">{item.minutes} min</span>
       </button>
     </div>
@@ -161,9 +164,19 @@ export function ExamFlag({ title }: { title: string }) {
   );
 }
 
-/** The week view's column: every chip, none folded away. */
-export function StudyColumn({ items, layer }: { items: readonly StudyItem[]; layer: StudyLayer }) {
-  return items.map((item) => <StudyChip key={item.id} item={item} layer={layer} />);
+/** The week view's column: the day's time, every chip with its whole title, and a plus. */
+export function StudyColumn({ iso, items, layer }: { iso: string; items: readonly StudyItem[]; layer: StudyLayer }) {
+  const total = sumOf(items);
+  return (
+    <div className="study-column">
+      {layer.exam?.date === iso && <ExamFlag title={layer.exam.title} />}
+      {total > 0 && <p className="text-center text-xs text-[var(--site-quiet)]">{minutesText(total)}</p>}
+      {items.map((item) => (
+        <StudyChip key={item.id} item={item} layer={layer} />
+      ))}
+      {layer.canAdd(iso) && <AddButton iso={iso} layer={layer} />}
+    </div>
+  );
 }
 
 /** The day's list: full-size rows with a 44px tick. */
@@ -174,7 +187,7 @@ export function StudyRows({ items, layer }: { items: readonly StudyItem[]; layer
         const { label, Icon } = KIND[item.kind];
         return (
           <li key={item.id} data-study={toneOf(item)} data-done={item.doneAt !== null || undefined} className="study-row">
-            <Tick item={item} layer={layer} />
+            <Tick item={item} onToggle={layer.onToggle} />
             <button type="button" className="study-open" onClick={() => layer.onOpen(item.id)}>
               <span className="study-title">{item.title}</span>
               <span className="study-minutes">
@@ -187,6 +200,22 @@ export function StudyRows({ items, layer }: { items: readonly StudyItem[]; layer
         );
       })}
     </ul>
+  );
+}
+
+/** The picked day's study items. Today's are already listed in the Today card above the calendar, so here they stay folded until the student wants to move or edit one. */
+export function DayStudy({ iso, items, layer }: { iso: string; items: readonly StudyItem[]; layer: StudyLayer }) {
+  if (iso !== layer.today || items.length === 0) return <StudyRows items={items} layer={layer} />;
+  return (
+    <details className="study-more">
+      <summary>
+        <ChevronDown aria-hidden className="size-4" />
+        Move or edit today's work
+      </summary>
+      <div className="mt-2">
+        <StudyRows items={items} layer={layer} />
+      </div>
+    </details>
   );
 }
 

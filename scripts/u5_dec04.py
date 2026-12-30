@@ -44,7 +44,7 @@ def _bind(module: types.ModuleType) -> None:
 
 
 SHARPLESS = ("T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP "
-             "epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); "
+             "epoxidize allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); "
              "T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively)")
 SH_REAGENTS = "Ti(OiPr)₄, TBHP, (+)-DET"
 ALLYLIC = Chem.MolFromSmarts("[OX2H][CX4][CX3]=[CX3]")
@@ -110,7 +110,7 @@ GERANIOL = "CC(C)=CCC/C(C)=C/CO"
 
 
 def allylic_epoxide_flat(smi: str) -> str:
-    """The allylic C=C (found by SMARTS) epoxidised by a graph edit, stereo left out. Also drawn by guide_u5.py."""
+    """The allylic C=C (found by SMARTS) epoxidized by a graph edit, stereo left out. Also drawn by guide_u5.py."""
     m = g.mol(smi)
     hit = m.GetSubstructMatch(ALLYLIC)
     rw = Chem.RWMol(m)
@@ -184,11 +184,11 @@ def sharpless() -> None:
              "The OH binds the titanium, so the O goes to the C=C right next to it. The far C=C is left alone."),
             ("far", far, "5-(3,3-dimethyloxiran-2-yl)-3-methylpent-2-en-1-ol", "Epoxide at the far end",
              "mCPBA can reach that C=C, but Sharpless works through the OH, and this C=C is four carbons from it."),
-            ("both", both, "[3-[2-(3,3-dimethyloxiran-2-yl)ethyl]-3-methyloxiran-2-yl]methanol", "Both C=C epoxidised",
+            ("both", both, "[3-[2-(3,3-dimethyloxiran-2-yl)ethyl]-3-methyloxiran-2-yl]methanol", "Both C=C epoxidized",
              "Only one C=C has an OH beside it, so only one is reached.")],
            [near], "near",
            "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH, because the OH holds the titanium beside it. The other C=C in geraniol stays.",
-           g.prov(f"the allylic C=C found by SMARTS and epoxidised by a graph edit (stereo left out of the drawing); cited: {SHARPLESS}", g.EPX),
+           g.prov(f"the allylic C=C found by SMARTS and epoxidized by a graph edit (stereo left out of the drawing); cited: {SHARPLESS}", g.EPX),
            g.lead(ger, "(2E)-3,7-dimethylocta-2,6-dien-1-ol", f"geraniol + {SH_REAGENTS}"), flat_key=True, concepts=g.SYN)
 
     # 4. Why only the allylic C=C.
@@ -203,7 +203,7 @@ def sharpless() -> None:
 
     # 5. Against mCPBA.
     mc = g.add_across(hexenol, "epoxide")
-    g.mcq(node, "u5-sh-vs-mcpba", "mCPBA and a Sharpless run both epoxidise (E)-hex-2-en-1-ol. Pick what Sharpless changes.",
+    g.mcq(node, "u5-sh-vs-mcpba", "mCPBA and a Sharpless run both epoxidize (E)-hex-2-en-1-ol. Pick what Sharpless changes.",
           [("one", "Mostly one mirror image forms", "mCPBA reaches both faces equally, giving both mirror images 50:50. The chiral tartrate makes one face win."),
            ("cis", "The epoxide comes out cis", "Both reagents add the O in one step, so the trans C=C gives a trans epoxide either way."),
            ("diol", "A diol forms in place of the epoxide", "Sharpless stops at the epoxide, as mCPBA does. A diol needs water and acid or base later.")],
@@ -286,12 +286,12 @@ def drawings() -> None:
     if len(acid) != 1 or len(ald) != 1:
         g.fail("u5-ox-draw: expected one Jones product and one PCC product")
         acid, ald = [s], [s]
-    q.draw("u5-oxidation", "u5-ox-draw", "Jones reagent (CrO₃, H₂SO₄, water) oxidises 3-methylbutan-1-ol. Draw the product.",
+    q.draw("u5-oxidation", "u5-ox-draw", "Jones reagent (CrO₃, H₂SO₄, water) oxidizes 3-methylbutan-1-ol. Draw the product.",
            g.lead(s, "3-methylbutan-1-ol", "3-methylbutan-1-ol + Jones reagent"),
            acid[0], "3-methylbutanoic acid",
-           "A 1° alcohol goes to the aldehyde first. In water the aldehyde forms a hydrate, which is oxidised again to the acid.",
-           "Count how many times the C-OH carbon can be oxidised in water.",
-           "Step 1: Jones takes the 1° alcohol to the aldehyde. Step 2: water adds to the C=O, giving a hydrate with an H still on that carbon. Step 3: Jones oxidises the hydrate, so the product is 3-methylbutanoic acid.",
+           "A 1° alcohol goes to the aldehyde first. In water the aldehyde forms a hydrate, which is oxidized again to the acid.",
+           "Count how many times the C-OH carbon can be oxidized in water.",
+           "Step 1: Jones takes the 1° alcohol to the aldehyde. Step 2: water adds to the C=O, giving a hydrate with an H still on that carbon. Step 3: Jones oxidizes the hydrate, so the product is 3-methylbutanoic acid.",
            g.prov("Rule O: a strong oxidant in water goes on to the acid (UNIT-5-PLAN u5-ox-draw)", g.OXI),
            [("ald", ald[0], "3-methylbutanal",
              "The aldehyde is where PCC or a Swern stops. Jones runs in water, so it carries on to the acid.")],

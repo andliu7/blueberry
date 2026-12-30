@@ -1151,7 +1151,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "Acid turns the OH into water, which can leave. The cation left behind then loses an H from the next carbon over, and that makes the C=C. Heat tips the balance toward this alkene rather than the ether.",
-      "provenance": "scripts/u5_pools.py: Rule C then E1: every beta H loss enumerated, one product. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: heat favours the alkene over the ether.",
+      "provenance": "scripts/u5_pools.py: Rule C then E1: every beta H loss enumerated, one product. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: heat favors the alkene over the ether.",
       "placeholder": true
     },
     {
@@ -1379,7 +1379,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "tert",
               "text": "2-Methylpropan-2-ol",
-              "why": "Its cation is tertiary, the most stabilised by neighbouring carbons. The slow step, losing water, is easiest here."
+              "why": "Its cation is tertiary, the most stabilized by neighbouring carbons. The slow step, losing water, is easiest here."
             }
           ]
         }
@@ -1646,7 +1646,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "3-Methylbutanoic acid",
-              "why": "The C-OH carbon has two H, so it can climb two rungs. In water the aldehyde becomes a hydrate with a new C-OH, and Jones oxidises that too."
+              "why": "The C-OH carbon has two H, so it can climb two rungs. In water the aldehyde becomes a hydrate with a new C-OH, and Jones oxidizes that too."
             },
             {
               "id": "ald",
@@ -1656,12 +1656,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No reaction",
-              "why": "The C-OH carbon carries two H. A carbon with any H on it can be oxidised."
+              "why": "The C-OH carbon carries two H. A carbon with any H on it can be oxidized."
             }
           ]
         }
       },
-      "explanation": "Worked example. Step 1: count the H on the C-OH carbon. It has two, so it can go up twice. Step 2: PCC would stop at 3-methylbutanal. Step 3: Jones runs in water, where the aldehyde adds water to a hydrate, whose carbon still has an H. Step 4: that is oxidised again, giving 3-methylbutanoic acid.",
+      "explanation": "Worked example. Step 1: count the H on the C-OH carbon. It has two, so it can go up twice. Step 2: PCC would stop at 3-methylbutanal. Step 3: Jones runs in water, where the aldehyde adds water to a hydrate, whose carbon still has an H. Step 4: that is oxidized again, giving 3-methylbutanoic acid.",
       "provenance": "scripts/u5_pools.py: Rule O: a strong aqueous oxidant takes a primary alcohol on to the acid. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Jones is a strong aqueous oxidant and PCC a mild one (course equivalence table, COURSE-OUTLINE-ORGO2 section 6); the aldehyde forms a hydrate in water.",
       "placeholder": true
     },
@@ -1679,7 +1679,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "PCC in CH₂Cl₂ oxidises propan-1-ol, a primary alcohol.",
+          "prompt": "PCC in CH₂Cl₂ oxidizes propan-1-ol, a primary alcohol.",
           "correctOptionId": "ald",
           "options": [
             {
@@ -1700,7 +1700,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again.",
+      "explanation": "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidize again.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1718,7 +1718,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidises butan-1-ol. The water matters here.",
+          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidizes butan-1-ol. The water matters here.",
           "correctOptionId": "acid",
           "options": [
             {
@@ -1729,7 +1729,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Butanoic acid",
-              "why": "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidises again. That makes two levels, alcohol to acid."
+              "why": "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidizes again. That makes two levels, alcohol to acid."
             },
             {
               "id": "ald",
@@ -1739,7 +1739,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The aldehyde does form first. In water it adds H₂O to make a hydrate with a fresh C-OH, and Jones oxidises that too, which takes it two steps up the ladder to the carboxylic acid.",
+      "explanation": "The aldehyde does form first. In water it adds H₂O to make a hydrate with a fresh C-OH, and Jones oxidizes that too, which takes it two steps up the ladder to the carboxylic acid.",
       "provenance": "scripts/u5_pools.py: Rule O: a strong oxidant goes on to the acid. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1773,13 +1773,13 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "hydrate",
               "text": "In water the aldehyde becomes a hydrate",
-              "why": "Jones runs in water. The aldehyde adds water to give a hydrate, a carbon with two OH and one H, which is an alcohol Jones can oxidise again."
+              "why": "Jones runs in water. The aldehyde adds water to give a hydrate, a carbon with two OH and one H, which is an alcohol Jones can oxidize again."
             }
           ]
         }
       },
-      "explanation": "Oxidation needs an H on a C-OH carbon. The aldehyde's carbon has an H but no OH. In water it adds H₂O to become a hydrate, which has an OH and an H on that carbon, so Jones oxidises it once more, to the acid. PCC runs dry, so it stops.",
-      "provenance": "scripts/u5_pools.py: the hydrate's carbon read for an H by RDKit; Rule O on it. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an aldehyde in water forms its hydrate, and the strong aqueous oxidant oxidises that.",
+      "explanation": "Oxidation needs an H on a C-OH carbon. The aldehyde's carbon has an H but no OH. In water it adds H₂O to become a hydrate, which has an OH and an H on that carbon, so Jones oxidizes it once more, to the acid. PCC runs dry, so it stops.",
+      "provenance": "scripts/u5_pools.py: the hydrate's carbon read for an H by RDKit; Rule O on it. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an aldehyde in water forms its hydrate, and the strong aqueous oxidant oxidizes that.",
       "placeholder": true
     },
     {
@@ -1796,7 +1796,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "PCC oxidises butan-2-ol, where the OH sits on an inner carbon.",
+          "prompt": "PCC oxidizes butan-2-ol, where the OH sits on an inner carbon.",
           "correctOptionId": "ket",
           "options": [
             {
@@ -1857,7 +1857,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "Every oxidant in this lesson works by taking an H off the C-OH carbon. This one holds three methyls and the OH, so it has no H to give, and the alcohol comes through unchanged.",
-      "provenance": "scripts/u5_pools.py: Rule O: the C-OH carbon has no H, nothing is oxidised. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: Rule O: the C-OH carbon has no H, nothing is oxidized. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1991,7 +1991,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             3
           ],
-          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidises 3-methylbutan-1-ol. Draw the product.",
+          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidizes 3-methylbutan-1-ol. Draw the product.",
           "visual": {
             "kind": "structure",
             "figure": {
@@ -2101,8 +2101,8 @@ export const U5_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "A 1° alcohol goes to the aldehyde first. In water the aldehyde forms a hydrate, which is oxidised again to the acid.",
-          "lookAt": "Count how many times the C-OH carbon can be oxidised in water.",
+          "why": "A 1° alcohol goes to the aldehyde first. In water the aldehyde forms a hydrate, which is oxidized again to the acid.",
+          "lookAt": "Count how many times the C-OH carbon can be oxidized in water.",
           "misses": [
             {
               "id": "ald",
@@ -2114,7 +2114,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Step 1: Jones takes the 1° alcohol to the aldehyde. Step 2: water adds to the C=O, giving a hydrate with an H still on that carbon. Step 3: Jones oxidises the hydrate, so the product is 3-methylbutanoic acid.",
+      "explanation": "Step 1: Jones takes the 1° alcohol to the aldehyde. Step 2: water adds to the C=O, giving a hydrate with an H still on that carbon. Step 3: Jones oxidizes the hydrate, so the product is 3-methylbutanoic acid.",
       "provenance": "scripts/u5_pools.py: Rule O: a strong oxidant in water goes on to the acid (UNIT-5-PLAN u5-ox-draw). OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2376,7 +2376,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "But-3-en-1-ol",
-              "why": "The C-Br carbon is primary, which favours SN2. A five-membered ring also closes fast."
+              "why": "The C-Br carbon is primary, which favors SN2. A five-membered ring also closes fast."
             },
             {
               "id": "ald",
@@ -2820,12 +2820,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No reaction",
-              "why": "A trace of acid is all it takes, because the oxygen-stabilised cation forms easily."
+              "why": "A trace of acid is all it takes, because the oxygen-stabilized cation forms easily."
             }
           ]
         }
       },
-      "explanation": "A THP ether is an acetal. The alcohol bonds to the carbon beside the ring O, the one carbon where that oxygen can stabilise the cation with its lone pair.",
+      "explanation": "A THP ether is an acetal. The alcohol bonds to the carbon beside the ring O, the one carbon where that oxygen can stabilize the cation with its lone pair.",
       "provenance": "scripts/u5_pools.py: Rule P: alcohol O onto the C=C carbon bonded to ring O, H onto the other. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the cation forms on the carbon next to the ring oxygen.",
       "placeholder": true
     },
@@ -2924,7 +2924,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "mCPBA epoxidises (Z)-but-2-ene, whose two methyls start out cis.",
+          "prompt": "mCPBA epoxidizes (Z)-but-2-ene, whose two methyls start out cis.",
           "correctOptionId": "cis",
           "options": [
             {
@@ -3008,7 +3008,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "Butan-2-one",
-              "why": "That is a rearranged, oxidised product. A peracid only adds O across the C=C."
+              "why": "That is a rearranged, oxidized product. A peracid only adds O across the C=C."
             },
             {
               "id": "trans",
@@ -3041,7 +3041,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "mCPBA epoxidises 1-methylcyclohexene (product shown as one enantiomer).",
+          "prompt": "mCPBA epoxidizes 1-methylcyclohexene (product shown as one enantiomer).",
           "correctOptionId": "ep",
           "options": [
             {
@@ -3086,7 +3086,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "Cyclohexanone",
-              "why": "Nothing here oxidises the C-OH carbon. The base only removes the O-H proton."
+              "why": "Nothing here oxidizes the C-OH carbon. The base only removes the O-H proton."
             },
             {
               "id": "ep",
@@ -3124,17 +3124,17 @@ export const U5_POOLS: UnitPools = {
           "options": [
             {
               "id": "ring",
-              "text": "The ring C=C epoxidised",
+              "text": "The ring C=C epoxidized",
               "why": "The ring alkene carries three carbons, the side chain alkene two. More alkyl groups make a C=C richer in electrons, which the peracid reacts with first."
             },
             {
               "id": "side",
-              "text": "The side chain C=C epoxidised",
+              "text": "The side chain C=C epoxidized",
               "why": "That alkene has only two carbon groups, so it reacts more slowly. With one equivalent it mostly survives."
             },
             {
               "id": "both",
-              "text": "Both C=C epoxidised",
+              "text": "Both C=C epoxidized",
               "why": "One equivalent of mCPBA delivers one oxygen per molecule."
             }
           ]
@@ -3372,7 +3372,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "regio",
               "text": "OCH₃ on the CH, trans to OH",
-              "why": "Attack at the less crowded carbon is what base does. Acid favours the carbon that holds + charge better."
+              "why": "Attack at the less crowded carbon is what base does. Acid favors the carbon that holds + charge better."
             }
           ]
         }
@@ -3946,7 +3946,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Worked example. Cyclopentene meets OsO₄, then NMO. Place both OH groups.",
+          "prompt": "Worked example. Cyclopentene meets OsO₄ with NMO. Place both OH groups.",
           "brief": "First step: both oxygens come from one face. Mark that face.",
           "correctOptionId": "cis",
           "options": [
@@ -3986,7 +3986,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "OsO₄, then NMO, on cyclohexene. Watch which faces the oxygens end up on.",
+          "prompt": "OsO₄ with NMO, on cyclohexene. Watch which faces the oxygens end up on.",
           "correctOptionId": "cis",
           "options": [
             {
@@ -4025,7 +4025,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "OsO₄, then NMO, dihydroxylates (Z)-but-2-ene.",
+          "prompt": "OsO₄ with NMO dihydroxylates (Z)-but-2-ene.",
           "correctOptionId": "meso",
           "options": [
             {
@@ -4103,7 +4103,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "With OsO₄, then NMO, (E)-but-2-ene gives the product shown plus its mirror image.",
+          "prompt": "With OsO₄ and NMO, (E)-but-2-ene gives the product shown plus its mirror image.",
           "correctOptionId": "chiral",
           "options": [
             {
@@ -4119,7 +4119,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "3-Hydroxybutan-2-one",
-              "why": "NMO only regenerates OsO₄. Nothing in the flask oxidises the diol further."
+              "why": "NMO only regenerates OsO₄. Nothing in the flask oxidizes the diol further."
             }
           ]
         }
@@ -4187,7 +4187,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "single",
               "text": "A single enantiomer",
-              "why": "Nothing chiral is present to favour one face, so both faces react equally."
+              "why": "Nothing chiral is present to favor one face, so both faces react equally."
             },
             {
               "id": "meso",
@@ -4226,7 +4226,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "single",
               "text": "A single enantiomer",
-              "why": "Nothing chiral is present to favour one face, so both faces react equally."
+              "why": "Nothing chiral is present to favor one face, so both faces react equally."
             },
             {
               "id": "pair",
@@ -4259,13 +4259,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(E)-Hex-3-ene meets OsO₄, then NMO. Pick the drawn diol (one of a pair).",
+          "prompt": "(E)-Hex-3-ene meets OsO₄ with NMO. Pick the drawn diol (one of a pair).",
           "correctOptionId": "chiral",
           "options": [
             {
               "id": "one",
               "text": "A hydroxy ketone",
-              "why": "NMO only recycles the osmium. Nothing oxidises the diol further."
+              "why": "NMO only recycles the osmium. Nothing oxidizes the diol further."
             },
             {
               "id": "chiral",
@@ -4857,7 +4857,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ald",
               "text": "Pentanal",
-              "why": "Nothing here oxidises the alcohol. Its O goes to phosphorus."
+              "why": "Nothing here oxidizes the alcohol. Its O goes to phosphorus."
             },
             {
               "id": "cl",
@@ -4940,7 +4940,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "Cyclohexanone",
-              "why": "The O moves to phosphorus while the carbon gains Br. Nothing gets oxidised."
+              "why": "The O moves to phosphorus while the carbon gains Br. Nothing gets oxidized."
             },
             {
               "id": "br",
@@ -4987,7 +4987,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "Pent-2-ene",
-              "why": "Dess-Martin oxidises. Nothing here removes water to make an alkene."
+              "why": "Dess-Martin oxidizes. Nothing here removes water to make an alkene."
             }
           ]
         }
@@ -5026,12 +5026,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "cl",
               "text": "1-Chlorobutane",
-              "why": "Oxalyl chloride only activates DMSO. The alcohol carbon gets oxidised, with nothing substituting on it."
+              "why": "Oxalyl chloride only activates DMSO. The alcohol carbon gets oxidized, with nothing substituting on it."
             }
           ]
         }
       },
-      "explanation": "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidise. It stops at butanal, as it would with Dess-Martin or TEMPO.",
+      "explanation": "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidize. It stops at butanal, as it would with Dess-Martin or TEMPO.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Swern belongs with the mild oxidants.",
       "placeholder": true
     },
@@ -5088,7 +5088,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Dess-Martin periodinane, a mild reagent, oxidises cyclohexanol.",
+          "prompt": "Dess-Martin periodinane, a mild reagent, oxidizes cyclohexanol.",
           "correctOptionId": "ket",
           "options": [
             {
@@ -5149,7 +5149,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "The C-OH carbon here holds three carbons and the OH, which leaves no place for an H. Without that H the Swern has nothing to remove, so the alcohol comes back as it went in.",
-      "provenance": "scripts/u5_pools.py: Rule O: no H on the C-OH carbon, nothing is oxidised. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: Rule O: no H on the C-OH carbon, nothing is oxidized. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -5221,12 +5221,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "split",
               "text": "Pentanal, then pentanoic acid",
-              "why": "The dry Swern stops at the aldehyde. Jones has water, which turns the aldehyde into a hydrate that oxidises on to the acid."
+              "why": "The dry Swern stops at the aldehyde. Jones has water, which turns the aldehyde into a hydrate that oxidizes on to the acid."
             }
           ]
         }
       },
-      "explanation": "Water is the difference. Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidised again to pentanoic acid, while the dry Swern leaves pentanal alone.",
+      "explanation": "Water is the difference. Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidized again to pentanoic acid, while the dry Swern leaves pentanal alone.",
       "provenance": "scripts/u5_pools.py: Rule O run twice, mild and strong. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -5244,7 +5244,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "TEMPO and NaOCl oxidise 2-phenylethan-1-ol, which also carries a benzene ring.",
+          "prompt": "TEMPO and NaOCl oxidize 2-phenylethan-1-ol, which also carries a benzene ring.",
           "correctOptionId": "ald",
           "options": [
             {
@@ -5888,7 +5888,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "eti",
               "text": "Iodoethane",
-              "why": "SN2 favours the least hindered carbon, and CH₃ is less hindered than CH₂."
+              "why": "SN2 favors the least hindered carbon, and CH₃ is less hindered than CH₂."
             },
             {
               "id": "none",
@@ -6209,7 +6209,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "diol",
               "text": "Pentane-1,5-diol",
-              "why": "The two carbons that held OH become C=O. Periodate oxidises, it does not add H."
+              "why": "The two carbons that held OH become C=O. Periodate oxidizes, it does not add H."
             },
             {
               "id": "chain",
@@ -6243,7 +6243,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "dione",
               "text": "Butane-2,3-dione",
-              "why": "That oxidises each C-OH but keeps the C-C bond, the one bond periodate breaks."
+              "why": "That oxidizes each C-OH but keeps the C-C bond, the one bond periodate breaks."
             },
             {
               "id": "acid",
@@ -6326,7 +6326,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "hk",
               "text": "3-Hydroxy-3-methylbutan-2-one",
-              "why": "Oxidising one OH without the cut is not what periodate does, because periodate cleaves the C-C bond."
+              "why": "Oxidizing one OH without the cut is not what periodate does, because periodate cleaves the C-C bond."
             },
             {
               "id": "acetone",
@@ -6369,7 +6369,7 @@ export const U5_POOLS: UnitPools = {
             },
             {
               "id": "o",
-              "text": "Only one OH is oxidised",
+              "text": "Only one OH is oxidized",
               "why": "Both C-OH carbons become C=O. What differs is what else they carry."
             }
           ]
@@ -6573,7 +6573,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "2,3-Dimethylbut-3-en-2-ol",
-              "why": "Losing H⁺ next to the cation competes, but the shift gives an O-stabilised cation that ends as C=O."
+              "why": "Losing H⁺ next to the cation competes, but the shift gives an O-stabilized cation that ends as C=O."
             }
           ]
         }
@@ -6606,8 +6606,8 @@ export const U5_POOLS: UnitPools = {
             },
             {
               "id": "ox",
-              "text": "Sulfuric acid oxidises it",
-              "why": "Nothing is oxidised. The O that becomes C=O was in the diol from the start."
+              "text": "Sulfuric acid oxidizes it",
+              "why": "Nothing is oxidized. The O that becomes C=O was in the diol from the start."
             },
             {
               "id": "lone",
@@ -6646,7 +6646,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "oh",
               "text": "The OH group",
-              "why": "The OH stays put to become the C=O. Its lone pair is what stabilises the new cation."
+              "why": "The OH stays put to become the C=O. Its lone pair is what stabilizes the new cation."
             },
             {
               "id": "me",
@@ -6690,7 +6690,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "2-Methylprop-2-en-1-ol",
-              "why": "With an OH next door, the shift to an O-stabilised cation beats simple loss of H⁺."
+              "why": "With an OH next door, the shift to an O-stabilized cation beats simple loss of H⁺."
             }
           ]
         }
@@ -6768,7 +6768,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "Dehydrated without a shift",
-              "why": "The shift gives an O-stabilised cation, which wins over losing a ring H."
+              "why": "The shift gives an O-stabilized cation, which wins over losing a ring H."
             }
           ]
         }
@@ -6833,7 +6833,7 @@ export const U5_POOLS: UnitPools = {
             0
           ],
           "prompt": "Worked example. Methyl propyl sulfide meets one equivalent of H₂O₂.",
-          "brief": "First step: decide whether S is the nucleophile here or the atom being oxidised.",
+          "brief": "First step: decide whether S is the nucleophile here or the atom being oxidized.",
           "correctOptionId": "sox",
           "options": [
             {
@@ -6854,7 +6854,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Worked example. Step 1: decide whether S is the nucleophile here or the atom being oxidised. H₂O₂ is an oxidant, so S is oxidised. Step 2: one equivalent adds one O, giving the sulfoxide. Step 3: a second equivalent would add another, giving the sulfone.",
+      "explanation": "Worked example. Step 1: decide whether S is the nucleophile here or the atom being oxidized. H₂O₂ is an oxidant, so S is oxidized. Step 2: one equivalent adds one O, giving the sulfoxide. Step 3: a second equivalent would add another, giving the sulfone.",
       "provenance": "scripts/u5_pools.py: S=O bonds counted per oxidation step. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -6878,7 +6878,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "sulfoxide",
               "text": "Dimethyl sulfoxide",
-              "why": "S=O with two carbons on sulfur makes this an oxidised sulfide. It has no S-H at all."
+              "why": "S=O with two carbons on sulfur makes this an oxidized sulfide. It has no S-H at all."
             },
             {
               "id": "thiol",
@@ -6994,7 +6994,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "One equivalent of H₂O₂ oxidises diethyl sulfide.",
+          "prompt": "One equivalent of H₂O₂ oxidizes diethyl sulfide.",
           "correctOptionId": "sox",
           "options": [
             {
@@ -7039,7 +7039,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "sone",
               "text": "Diethyl sulfone",
-              "why": "Two S=O bonds on a sulfur between two carbons make it the most oxidised of the four."
+              "why": "Two S=O bonds on a sulfur between two carbons make it the most oxidized of the four."
             },
             {
               "id": "sox",
@@ -7083,7 +7083,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "br",
               "text": "Bromoethane",
-              "why": "Br₂ oxidises the S-H here. It does not cut the C-S bond."
+              "why": "Br₂ oxidizes the S-H here. It does not cut the C-S bond."
             },
             {
               "id": "dis",
@@ -7098,7 +7098,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Thiols oxidise to disulfides because a mild oxidant takes the H off each S, leaving the two sulfurs to bond. That S-S link is what holds proteins in shape.",
+      "explanation": "Thiols oxidize to disulfides because a mild oxidant takes the H off each S, leaving the two sulfurs to bond. That S-S link is what holds proteins in shape.",
       "provenance": "scripts/u5_pools.py: graph edit: two S-H off, one S-S on. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: mild oxidants such as Br2 or I2 couple thiols to disulfides.",
       "placeholder": true
     },
@@ -7398,7 +7398,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "stop",
               "text": "1-Methoxybutan-2-ol",
-              "why": "This is the product after step 2. Step 3, PCC, still oxidises the 2° alcohol."
+              "why": "This is the product after step 2. Step 3, PCC, still oxidizes the 2° alcohol."
             },
             {
               "id": "right",
@@ -7884,7 +7884,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "3-Phenylpropanoic acid",
-              "why": "That is the Jones flask. Water turns the aldehyde into a hydrate, which Jones oxidises again."
+              "why": "That is the Jones flask. Water turns the aldehyde into a hydrate, which Jones oxidizes again."
             }
           ]
         }
@@ -7977,8 +7977,8 @@ export const U5_POOLS: UnitPools = {
       "problemId": "u5-pool-u5-ox-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank ethanoic acid, ethanal, ethanol, ethane by the oxidation level of C1, most oxidised first.",
-      "criterionText": "most oxidised",
+      "problemPrompt": "Rank ethanoic acid, ethanal, ethanol, ethane by the oxidation level of C1, most oxidized first.",
+      "criterionText": "most oxidized",
       "items": [
         {
           "id": "acid",
@@ -8005,7 +8005,7 @@ export const U5_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Acid, then aldehyde, then alcohol, then alkane, since each one down has one fewer bond to O on C1.",
-        "why": "Each step up swaps a C-H for one more bond to O, so C1 is more oxidised at every rung.",
+        "why": "Each step up swaps a C-H for one more bond to O, so C1 is more oxidized at every rung.",
         "lookAt": "Count bonds to oxygen on C1. That count sets the rung."
       },
       "distractors": [
@@ -8020,7 +8020,7 @@ export const U5_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The ladder read from the bottom.",
-            "why": "More bonds to O means more oxidised.",
+            "why": "More bonds to O means more oxidized.",
             "lookAt": "Put the acid first."
           }
         },
@@ -8044,7 +8044,7 @@ export const U5_POOLS: UnitPools = {
         "conceptIds": [
           "oxidation_state_ladder"
         ],
-        "prompt": "Rank by oxidation level of C1, most oxidised first.",
+        "prompt": "Rank by oxidation level of C1, most oxidized first.",
         "brief": "Count bonds to O minus bonds to H on the carbon that changes.",
         "criterion": "oxidation_level",
         "direction": "descending",
@@ -8056,8 +8056,8 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "trackEnds": {
-        "first": "Most oxidised",
-        "last": "Least oxidised"
+        "first": "Most oxidized",
+        "last": "Least oxidized"
       },
       "meanings": [
         {
@@ -8141,7 +8141,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "tert",
               "text": "3-Methylhexan-3-ol, unchanged",
-              "why": "HBr's cation shifts to C3, so water puts the OH on a 3° carbon. With no H on that carbon, PCC cannot oxidise it."
+              "why": "HBr's cation shifts to C3, so water puts the OH on a 3° carbon. With no H on that carbon, PCC cannot oxidize it."
             }
           ]
         }
@@ -8412,17 +8412,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "Butan-2-ol",
-              "why": "That is the product after the HI step. PCC still oxidises the 2° alcohol."
+              "why": "That is the product after the HI step. PCC still oxidizes the 2° alcohol."
             },
             {
               "id": "iodo",
               "text": "2-Iodobutane",
-              "why": "With one equivalent, iodide attacks the open CH₃, not the 2° carbon. And PCC finds nothing to oxidise in an iodide."
+              "why": "With one equivalent, iodide attacks the open CH₃, not the 2° carbon. And PCC finds nothing to oxidize in an iodide."
             }
           ]
         }
       },
-      "explanation": "Run it one step at a time. Neither carbon on the O is 3°, so iodide attacks the less crowded one, the CH₃, giving CH₃I and butan-2-ol. PCC then oxidises that 2° alcohol to butan-2-one.",
+      "explanation": "Run it one step at a time. Neither carbon on the O is 3°, so iodide attacks the less crowded one, the CH₃, giving CH₃I and butan-2-ol. PCC then oxidizes that 2° alcohol to butan-2-one.",
       "provenance": "scripts/u5_pools.py: Rule X with one equivalent (SN2 at the methyl), then rule O; spaced from the second section. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -8520,7 +8520,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(Z)-Oct-4-ene meets OsO₄, then NMO. Pick what forms.",
+          "prompt": "(Z)-Oct-4-ene meets OsO₄ with NMO. Pick what forms.",
           "correctOptionId": "meso",
           "options": [
             {
@@ -8824,7 +8824,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "Sharpless epoxidation works on allylic alcohols: an OH on the carbon right next to a C=C. The OH binds the titanium, which then hands an O to that nearby C=C.",
-      "provenance": "scripts/u5_pools.py: allylic C=C found by SMARTS on each; the need for the allylic OH is cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: allylic C=C found by SMARTS on each; the need for the allylic OH is cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidize allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -8885,7 +8885,7 @@ export const U5_POOLS: UnitPools = {
           "options": [
             {
               "id": "both",
-              "text": "Both C=C epoxidised",
+              "text": "Both C=C epoxidized",
               "why": "Only one C=C has an OH beside it, so only one is reached."
             },
             {
@@ -8902,7 +8902,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH, because the OH holds the titanium beside it. The other C=C in geraniol stays.",
-      "provenance": "scripts/u5_pools.py: the allylic C=C found by SMARTS and epoxidised by a graph edit (stereo left out of the drawing); cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: the allylic C=C found by SMARTS and epoxidized by a graph edit (stereo left out of the drawing); cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidize allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -8941,7 +8941,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "The allylic OH bonds to the titanium, and the titanium holds the peroxide. Only the C=C right next to the OH can take the O.",
-      "provenance": "scripts/u5_pools.py: a reason, cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: a reason, cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidize allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -8958,7 +8958,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "mCPBA and a Sharpless run both epoxidise (E)-hex-2-en-1-ol. Pick what Sharpless changes.",
+          "prompt": "mCPBA and a Sharpless run both epoxidize (E)-hex-2-en-1-ol. Pick what Sharpless changes.",
           "correctOptionId": "one",
           "options": [
             {
@@ -8980,7 +8980,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "Both give the same trans epoxy alcohol. mCPBA adds to either face, so it gives a 50:50 pair of mirror images. The chiral tartrate makes one face react much faster, so one mirror image dominates.",
-      "provenance": "scripts/u5_pools.py: mCPBA set from both faces in 3D: enantiomers, the same pair as the allylic epoxidation; the one-enantiomer outcome is cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: mCPBA set from both faces in 3D: enantiomers, the same pair as the allylic epoxidation; the one-enantiomer outcome is cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidize allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -9019,7 +9019,7 @@ export const U5_POOLS: UnitPools = {
         }
       },
       "explanation": "The tartrate's hand sets which face of the C=C takes the O. The mirror-image tartrate picks the other face, so the product is the mirror image of the one drawn: both wedges swap.",
-      "provenance": "scripts/u5_pools.py: both faces in 3D, configurations read back; the mirror image computed by RDKit; names by OPSIN round trip; which tartrate gives which face is not claimed; cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "provenance": "scripts/u5_pools.py: both faces in 3D, configurations read back; the mirror image computed by RDKit; names by OPSIN round trip; which tartrate gives which face is not claimed; cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidize allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
@@ -9135,8 +9135,8 @@ export const U5_UNWIRED: UnitPools = {
       "problemId": "u5-pool-u5-s-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank diethyl sulfone, diethyl sulfoxide, diethyl sulfide by sulfur oxidation level, most oxidised first.",
-      "criterionText": "most oxidised",
+      "problemPrompt": "Rank diethyl sulfone, diethyl sulfoxide, diethyl sulfide by sulfur oxidation level, most oxidized first.",
+      "criterionText": "most oxidized",
       "items": [
         {
           "id": "sone",
@@ -9158,7 +9158,7 @@ export const U5_UNWIRED: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Sulfone, then sulfoxide, then sulfide, since each has one S=O fewer than the one before.",
-        "why": "Each oxidation adds one S=O, so more S=O bonds mean a more oxidised sulfur.",
+        "why": "Each oxidation adds one S=O, so more S=O bonds mean a more oxidized sulfur.",
         "lookAt": "Count S=O bonds on each sulfur. Each one marks a step of oxidation."
       },
       "distractors": [
@@ -9172,7 +9172,7 @@ export const U5_UNWIRED: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The ladder read from the bottom.",
-            "why": "More S=O bonds means more oxidised.",
+            "why": "More S=O bonds means more oxidized.",
             "lookAt": "Put the sulfone first."
           }
         },
@@ -9195,19 +9195,19 @@ export const U5_UNWIRED: UnitPools = {
         "conceptIds": [
           "oxidation_state_ladder"
         ],
-        "prompt": "Rank by how oxidised the sulfur is, most first.",
+        "prompt": "Rank by how oxidized the sulfur is, most first.",
         "brief": "Count S=O bonds.",
         "criterion": "oxidation_level",
         "direction": "descending",
         "notes": {
-          "sone": "Two S=O make this the most oxidised sulfur here.",
+          "sone": "Two S=O make this the most oxidized sulfur here.",
           "sox": "One S=O, one step below the sulfone.",
           "sulfide": "No S=O, so this is where oxidation starts."
         }
       },
       "trackEnds": {
-        "first": "Most oxidised",
-        "last": "Least oxidised"
+        "first": "Most oxidized",
+        "last": "Least oxidized"
       },
       "meanings": [
         {

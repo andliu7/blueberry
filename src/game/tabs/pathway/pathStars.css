@@ -53,32 +53,7 @@
   animation-play-state: paused;
 }
 
-.path-stars-fx {
-  position: absolute;
-  inset: 0;
-}
-/* A shooting star: a bright head with a fading tail, turned to --a, streaking along its length. */
-.path-stars-shoot {
-  position: absolute;
-  width: var(--len);
-  height: 2px;
-  border-radius: 2px;
-  transform-origin: 100% 50%;
-  background: linear-gradient(90deg, transparent, currentColor);
-  box-shadow: 0 0 6px currentColor;
-  rotate: var(--a);
-  animation: path-stars-shoot 1.2s cubic-bezier(0.3, 0.6, 0.4, 1) forwards;
-}
-@keyframes path-stars-shoot {
-  0% { opacity: 0; transform: translateX(-40px) scaleX(0.2); }
-  15% { opacity: 1; }
-  70% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(260px) scaleX(1); }
-}
-/* Reduced motion: the stars stand still and no effect plays. */
+/* Reduced motion: the stars stand still. */
 html[data-motion="reduced"] .path-stars-layer {
   animation: none;
-}
-html[data-motion="reduced"] .path-stars-fx {
-  display: none;
 }

@@ -1482,7 +1482,7 @@ export const U12_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "Product A",
-              "why": "The two methyls end on a C=C. A more substituted alkene favours this side."
+              "why": "The two methyls end on a C=C. A more substituted alkene favors this side."
             },
             {
               "id": "q",
@@ -1527,7 +1527,7 @@ export const U12_POOLS: UnitPools = {
             {
               "id": "ketone",
               "text": "Product B",
-              "why": "The OH carbon is not oxidised. It becomes an alkene carbon in the shift."
+              "why": "The OH carbon is not oxidized. It becomes an alkene carbon in the shift."
             },
             {
               "id": "ald",

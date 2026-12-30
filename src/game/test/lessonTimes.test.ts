@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { lessonQuestionTotal, planLesson } from "../beats/template";
 import { clearAtFor, partsFor } from "../beats/parts/plan";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
-import { aboutMinutes, cardsMinutes, lessonMinutes, paceScale, TYPICAL_LESSON_MINUTES } from "@/lib/studyPlan/lessonTimes";
+import { aboutMinutes, cardsMinutes, lessonMinutes, paceScale } from "@/lib/studyPlan/lessonTimes";
 
 const FILE = fileURLToPath(new URL("../../lib/studyPlan/lessonQuestions.generated.ts", import.meta.url));
 /** A lesson with parts ends when enough are right, so a usual try is the clear plus a couple of misses. */
@@ -19,8 +19,9 @@ function counted(): Record<string, number> {
   const out: Record<string, number> = {};
   for (const unit of PATHWAY_UNITS) {
     for (const node of unit.nodes) {
-      if (node.playable?.kind !== "beat") continue;
-      const id = node.playable.id;
+      // Every stop opens a lesson page under its own id, the ones that end on the arrow trainer too.
+      if (node.playable === undefined) continue;
+      const id = node.id;
       const parts = partsFor(id);
       if (parts !== null) {
         out[node.id] = parts.starter.steps.length + clearAtFor(parts) + USUAL_MISSES;
@@ -59,8 +60,8 @@ describe("time estimates", () => {
 
   it("scales by the student's own pace, never past half or double", () => {
     expect(paceScale(null)).toBe(1);
-    expect(paceScale(TYPICAL_LESSON_MINUTES)).toBe(1);
-    expect(paceScale(TYPICAL_LESSON_MINUTES * 10)).toBe(2);
+    expect(paceScale(1.4)).toBe(1.4);
+    expect(paceScale(10)).toBe(2);
     expect(paceScale(0.1)).toBe(0.5);
   });
 });

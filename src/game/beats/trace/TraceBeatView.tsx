@@ -37,6 +37,7 @@
  */
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import type { Card, Reco } from "../../cards/types";
 import { canFail, traceGuideStyle, type BeatResult, type MasteryLevel, type TraceBeat } from "../types";
 import type { StrokeOutcome } from "./geometry";
@@ -241,6 +242,7 @@ export function TraceBeatView({ beat, level, onResult, onOfferCard, onContinue }
         </p>
       )}
 
+      {cleared && <AnswerCheck />}
       {outcome !== null && (
         <p
           role="status"

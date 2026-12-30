@@ -4,7 +4,7 @@
  * both answer through `answer` below, so Bloom is one character that never
  * gives two different answers to the same question.
  *
- * There is no language model behind this. Bloom answers two kinds of question
+ * There is no language model behind this. Bloom answers three kinds of question
  * from data that already exists and has been checked:
  *
  *   1. About a reaction or reagent: the curriculum's own reaction table. A
@@ -12,7 +12,9 @@
  *      as substrate class and product class, and both must match. Anything
  *      else is looked up word by word, and a name only matches where a word
  *      STARTS, so "hydride" never finds "anhydride".
- *   2. About the student: streak, XP today, cards due, the next lesson. Read
+ *   2. About a word ("what does trace mean?"): the glossary's plain words
+ *      (glossary/words.ts).
+ *   3. About the student: streak, XP today, cards due, the next lesson. Read
  *      from the local journal and decks.
  *
  * Chemistry is tried before the study keywords, so "what lesson covers
@@ -31,6 +33,7 @@ import {
   type Reaction,
 } from "@blueberry/curriculum";
 import { plural } from "@/lib/helpers";
+import { wordIn } from "../../glossary/words";
 
 export interface AskState {
   readonly streak: number;
@@ -86,6 +89,11 @@ function words(question: string): string[] {
     .replace(/[^a-z0-9+\-\s]/g, " ")
     .split(/\s+/)
     .filter((word) => word !== "");
+}
+
+/** The words of a question worth looking up, filler dropped ("what does LDA do" gives "lda"). The guide's look-up box uses it too. */
+export function searchTerms(question: string): readonly string[] {
+  return words(question).filter((word) => !FILLER.has(word));
 }
 
 /** Lower case, every run of non letters and digits turned into one space, padded so " key" is a word start. */
@@ -220,6 +228,10 @@ export function answer(question: string, state: AskState, topicLabel: (reaction:
   // A reaction's exact name (what a follow-up button sends) is that reaction, read no other way.
   const named = REACTIONS.find((reaction) => reaction.name.toLowerCase() === question.trim().toLowerCase());
   if (named !== undefined) return { kind: "reaction", text: "Here it is.", reaction: named, others: [] };
+
+  // "What does trace mean?", or the word on its own.
+  const word = wordIn(question);
+  if (word !== null && (has("mean", "means", "meaning", "define", "definition") || word.whole)) return { kind: "text", text: word.word.text };
 
   const direction = lookUpDirection(question);
   if (direction !== null && "from" in direction) {

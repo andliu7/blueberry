@@ -36,7 +36,7 @@
  * when the loader says it is gone ("blueberry:boot-gone", index.html).
  */
 
-import { Suspense, lazy, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, lazy, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { hrefForLesson } from "../app/routes";
 import type { ChargeGateNode } from "../charge/chargeGateModel";
@@ -51,6 +51,7 @@ import type { LessonIntroPic } from "../content/intro/lessonIntro.generated";
 import "../beats/beat-chrome.css";
 import "../beats/preview.css";
 import { LeaveNow } from "./leaveNow";
+import { takeResume } from "./resumeNow";
 import "./resume.css";
 
 // Loaded only when START OVER is pressed: the sheet pulls in the economy and the app store.
@@ -87,6 +88,12 @@ export function ResumePrompt({ node, title, detail, saved, pic, steps, bar, redu
   const continueRef = useRef<HTMLButtonElement>(null);
   const restartRef = useRef<HTMLButtonElement>(null);
   const booted = useBootGone();
+  // Tapped on the path: carry on at once, before this screen is painted (resumeNow.ts).
+  useLayoutEffect(() => {
+    if (takeResume(node)) onContinue();
+    // Once, when the screen opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // This screen already says the work is saved, so its X leaves at once (leaveNow.ts), never via the leave sheet.
   const leaveNow = useContext(LeaveNow) ?? onExit;
   // CONTINUE is the likely answer, so the keyboard lands on it, once the app can take focus.

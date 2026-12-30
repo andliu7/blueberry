@@ -142,7 +142,7 @@ export function ProfileCard({
         "dark:shadow-[12px_12px_24px_rgba(0,0,0,0.45),-12px_-12px_24px_rgba(255,255,255,0.04)]",
         "dark:hover:shadow-[20px_20px_40px_rgba(0,0,0,0.6),-20px_-20px_40px_rgba(255,255,255,0.07)]",
         // The lift is the tilt's job when tilting; doing both reads as a wobble.
-        !tilt && "hover:-translate-y-2",
+        !tilt && "hover-steady hover:-translate-y-2",
         className,
       )}
     >
@@ -225,7 +225,7 @@ export function ProfileCard({
               "transition-all duration-300 group-hover/card:scale-105",
               // Its own hover, on top of the card's, so pointing at one lifts it
               // out of the row rather than moving the pair together.
-              "hover:!scale-110 hover:-translate-y-0.5",
+              "hover:!scale-110 hover-steady hover:-translate-y-0.5",
               "shadow-[2px_2px_4px_rgba(39,66,165,0.10),-2px_-2px_4px_rgba(255,255,255,0.9)]",
               "dark:bg-[#192036] dark:text-[#b0beeb]",
               "dark:shadow-[2px_2px_4px_rgba(0,0,0,0.4),-2px_-2px_4px_rgba(255,255,255,0.05)]",

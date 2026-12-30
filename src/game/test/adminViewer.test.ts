@@ -133,7 +133,7 @@ describe("slide card", () => {
       { id: "b", text: "The primary cation", correct: false },
     ],
     answer: ["The allylic cation"],
-    explanation: "Delocalisation lowers the energy of the allylic cation.",
+    explanation: "Delocalization lowers the energy of the allylic cation.",
   };
   const render = (view: "admin" | "student", plan: "free" | "pro", access: "open" | "pro-only") =>
     renderToStaticMarkup(createElement(SlideCard, { slide, view, plan, access }));
@@ -141,7 +141,7 @@ describe("slide card", () => {
   it("marks the answer and explains it in the admin view", () => {
     const html = render("admin", "pro", "open");
     expect(html).toContain("Correct: </span>The allylic cation");
-    expect(html).toContain("Delocalisation lowers the energy");
+    expect(html).toContain("Delocalization lowers the energy");
     expect(html).toContain("Resonance spreads the charge.");
   });
 
@@ -150,7 +150,7 @@ describe("slide card", () => {
     expect(html).toContain("The allylic cation");
     expect(html).not.toContain("Correct:");
     expect(html).not.toContain("av-choice--correct");
-    expect(html).not.toContain("Delocalisation");
+    expect(html).not.toContain("Delocalization");
     expect(html).not.toContain("Resonance spreads");
     expect(html).not.toContain("demo-1");
   });

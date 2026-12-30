@@ -241,7 +241,7 @@ const ACIDITY_LADDER = sortContent({
     },
     "ketone-alpha": {
       pkaSiteId: "ketone_alpha_ch",
-      why: "One carbonyl to lean on, so about ten orders of magnitude below the malonic ester.",
+      why: "One carbonyl to lean on, so about ten orders of magnitude below the C-H between two carbonyls.",
     },
   },
   distractorMeanings: [
@@ -295,10 +295,10 @@ const OXIDATION_LADDER = sortContent({
     topic: "oxidation_and_reduction_ladder",
     difficulty: 1150,
     prompt:
-      "Put these four carbons in order of oxidation level, most oxidised first: an alkane C-H, a " +
+      "Put these four carbons in order of oxidation level, most oxidized first: an alkane C-H, a " +
       "primary alcohol, an aldehyde, and a carboxylic acid.",
     answer: createOrderingAnswer({
-      criterion: "most oxidised",
+      criterion: "most oxidized",
       items: [
         { id: "carboxylic-acid", text: "A carboxylic acid" },
         { id: "aldehyde", text: "An aldehyde" },
@@ -321,7 +321,7 @@ const OXIDATION_LADDER = sortContent({
     },
     distractors: [
       {
-        id: "ranked-least-oxidised-first",
+        id: "ranked-least-oxidized-first",
         cause: "ordering_is_reversed",
         state: {
           kind: "ordering",
@@ -332,7 +332,7 @@ const OXIDATION_LADDER = sortContent({
             "This is the right ladder read from the other end, with the alkane first and the acid last.",
           why:
             "Every comparison in it holds, so the chemistry is already sound. The prompt asks for " +
-            "most oxidised at the top, and most oxidised is the carbon with the most bonds to " +
+            "most oxidized at the top, and most oxidized is the carbon with the most bonds to " +
             "oxygen. That is the acid carbon with three.",
           lookAt:
             "Put the carbon holding three bonds to oxygen in the first position, and the rest " +
@@ -354,7 +354,7 @@ const OXIDATION_LADDER = sortContent({
             "The aldehyde carbon carries a double bond to one oxygen, so two bonds to oxygen in " +
             "total. The acid carbon carries that same double bond plus a single bond to the O-H " +
             "oxygen, so three. Three beats two, and that one extra bond is the whole difference " +
-            "between an aldehyde and the acid it oxidises to.",
+            "between an aldehyde and the acid it oxidizes to.",
           lookAt:
             "Count bonds to oxygen on those two carbons alone, a double bond counting as two. The " +
             "aldehyde gives 2 and the acid gives 3.",
@@ -388,10 +388,10 @@ const OXIDATION_LADDER = sortContent({
   levels: [2, 3],
   criterion: "oxidation_level",
   direction: "descending",
-  prompt: "Rank these four carbons, most oxidised at the top.",
+  prompt: "Rank these four carbons, most oxidized at the top.",
   brief: "Count each carbon's bonds to oxygen, a double bond counting as two.",
   diamonds: 12,
-  trackEnds: { first: "Most oxidised", last: "Least oxidised" },
+  trackEnds: { first: "Most oxidized", last: "Least oxidized" },
   notes: {
     "carboxylic-acid": { why: "Three bonds to oxygen: the carbonyl double bond plus the O-H oxygen." },
     aldehyde: { why: "Two bonds to oxygen, both of them the carbonyl double bond." },
@@ -399,7 +399,7 @@ const OXIDATION_LADDER = sortContent({
     alkane: { why: "No bonds to oxygen at all, so it is the floor of the ladder." },
   },
   distractorMeanings: [
-    { id: "ranked-least-oxidised-first", cause: "order_fully_reversed", built: "the same ladder, least oxidised first" },
+    { id: "ranked-least-oxidized-first", cause: "order_fully_reversed", built: "the same ladder, least oxidized first" },
     { id: "aldehyde-above-the-acid", cause: "order_adjacent_pair_swapped" },
     { id: "alkane-above-the-alcohol", cause: "order_adjacent_pair_swapped" },
   ],
@@ -429,7 +429,7 @@ const NUCLEOPHILICITY_LADDER = sortContent({
       why:
         "Basicity is about holding a proton at equilibrium and nucleophilicity is about reaching a " +
         "carbon quickly, and in a protic solvent the two ladders come apart. Sulfur is large and " +
-        "polarisable, its electrons are held loosely, and the solvent shell around it is weak, so " +
+        "polarizable, its electrons are held loosely, and the solvent shell around it is weak, so " +
         "hydrosulfide attacks fastest even though it is the weaker base of the top two. Fluoride is " +
         "small and hard, and hydrogen bonds cage it so tightly that it barely reacts. Water is " +
         "neutral, so it comes last on both counts.",
@@ -453,7 +453,7 @@ const NUCLEOPHILICITY_LADDER = sortContent({
             "Ranking by basicity is a sound piece of work and it answers the other question. The " +
             "conjugate acids give the basicity order directly: water at about 15.7 against hydrogen " +
             "sulfide at about 7, so hydroxide is the stronger base. Nucleophilicity in a protic " +
-            "solvent is a rate, and sulfur wins it: bigger, more polarisable, and far less tightly " +
+            "solvent is a rate, and sulfur wins it: bigger, more polarizable, and far less tightly " +
             "solvated. The bottom two rungs are the same either way, which is why only this one " +
             "pair moves.",
           lookAt:
@@ -518,7 +518,7 @@ const NUCLEOPHILICITY_LADDER = sortContent({
   trackEnds: { first: "Attacks fastest", last: "Attacks slowest" },
   notes: {
     hydrosulfide: {
-      why: "Big and polarisable, weakly solvated, so its electrons reach the carbon first.",
+      why: "Big and polarizable, weakly solvated, so its electrons reach the carbon first.",
     },
     hydroxide: {
       why: "The stronger base of the top two, and the slower nucleophile here. Small and well solvated.",

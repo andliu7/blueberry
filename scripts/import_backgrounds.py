@@ -56,7 +56,7 @@ BLUR_WIDTH = 20
 # --------------------------------------------------------------------------
 
 # Words that mean the photograph is trees, water or mist. `forest` is a separate
-# kind only so the picker can favour it: those sit closest to what a blueberry
+# kind only so the picker can favor it: those sit closest to what a blueberry
 # actually grows in, and the site looks more like itself behind them.
 FOREST_WORDS = (
     "forest", "forrest", "trees", "tree", "rainforest", "waterfall", "river",

@@ -4,11 +4,13 @@
  * pins the data and the first frame; this file pins what the taps do, so it
  * needs a DOM:
  *
+ * 0. THE CONCEPT PAGE OPENS FIRST (owner, 28 Dec 2026). The guess is an
+ *    optional warm-up behind WARM UP FIRST, and CONTINUE starts the lesson.
  * 1. Pick, then CHECK: the guess LOCKS IN without the answer (no tray, no
  *    right or wrong on the options), so the lesson can still ask it as a real
  *    first attempt. A later tap changes nothing. START hands the pick on.
- * 2. SKIP passes the guess: the options are gone and START hands on null.
- * 3. After the guess comes the INTRO (owner, 4 Dec 2026, replacing the map):
+ * 2. SKIP passes the guess and starts the lesson with null.
+ * 3. The INTRO (owner, 4 Dec 2026, replacing the map):
  *    today's list, how it works, and the keep-in-mind chips, each opening its
  *    one-line refresher.
  * 4. The recap shows the locked-in prediction UNMARKED and asks "Still
@@ -111,6 +113,8 @@ describe("pick a guess, then Check (owner, 25 Dec 2026)", () => {
     const right = guess.options.find((option) => option.id === guess.correctOptionId)!;
     const onStart = vi.fn();
     open("u1-x2", onStart);
+    expect(host.querySelector(".primer-guess")).toBeNull();
+    click(button("Warm up first"));
     click(button(wrong.text));
     expect(host.querySelector("[data-answer-tray]")).toBeNull();
     click(button("Check"));
@@ -128,30 +132,21 @@ describe("pick a guess, then Check (owner, 25 Dec 2026)", () => {
     expect(button(right.text).getAttribute("aria-pressed")).toBe("false");
     expect(button(wrong.text).getAttribute("aria-disabled")).toBe("true");
 
-    // CONTINUE goes on to the intro, the guess is gone, and START hands on the pick.
+    // CONTINUE starts the lesson and hands on the pick: the intro came first.
     click(button("Continue"));
-    expect(host.textContent).toContain("Today you'll learn");
-    expect(host.querySelector(".primer-guess")).toBeNull();
-    click(button("Start lesson"));
     expect(onStart).toHaveBeenCalledWith(wrong.id);
   });
 
-  it("SKIP passes the guess, leaves no options on screen, and START hands on null", () => {
-    const guess = guessFor("u1-x2")!;
+  it("the warm-up is optional: CONTINUE on the first page, or SKIP on the guess, hands on null", () => {
     const onStart = vi.fn();
     open("u1-x2", onStart);
-    click(button("Skip"));
     expect(host.textContent).toContain("Today you'll learn");
-    expect(host.querySelector(".primer-guess")).toBeNull();
-    for (const option of guess.options) {
-      expect(
-        [...host.querySelectorAll("button")].some(
-          (b) => b.getAttribute("aria-label") === option.text || b.textContent === option.text,
-        ),
-      ).toBe(false);
-    }
-    click(button("Start lesson"));
-    expect(onStart).toHaveBeenCalledWith(null);
+    click(button("Continue"));
+    expect(onStart).toHaveBeenLastCalledWith(null);
+    click(button("Warm up first"));
+    click(button("Skip"));
+    expect(onStart).toHaveBeenCalledTimes(2);
+    expect(onStart).toHaveBeenLastCalledWith(null);
   });
 });
 
@@ -159,7 +154,6 @@ describe("the intro replaces the map (owner, 4 Dec 2026)", () => {
   it("lists today's items, says how it works, and draws no map", () => {
     const intro = introFor("u1-kvt")!;
     open("u1-kvt");
-    click(button("Skip"));
     const items = [...host.querySelectorAll(".lesson-intro__learn li")].map((li) => li.textContent);
     expect(items).toEqual([...intro.learn]);
     expect(host.querySelector(".lesson-intro__how")?.textContent).toBe(intro.how);
@@ -171,7 +165,9 @@ describe("the intro replaces the map (owner, 4 Dec 2026)", () => {
     const intro = introFor("u1-kvt")!;
     expect(intro.keep.length).toBeGreaterThanOrEqual(2);
     open("u1-kvt");
-    click(button("Skip"));
+    // The background waits behind one key, so the page opens on the drawing and the list.
+    expect(host.querySelector(".lesson-intro__keep")).toBeNull();
+    click(button("How it works"));
     const refresher = () => host.querySelector("#lesson-intro-refresher")?.textContent;
     const [first, second] = intro.keep;
     click(button(first.label));
@@ -189,7 +185,8 @@ describe("the intro replaces the map (owner, 4 Dec 2026)", () => {
     open("u1-ied", onStart);
     expect(host.querySelector(".primer-guess")).toBeNull();
     expect(host.textContent).toContain("Today you'll learn");
-    click(button("Start lesson"));
+    expect([...host.querySelectorAll("button")].some((b) => b.textContent === "Warm up first")).toBe(false);
+    click(button("Continue"));
     expect(onStart).toHaveBeenCalledWith(null);
   });
 });

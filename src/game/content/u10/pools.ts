@@ -178,7 +178,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Down the order alkyl amine, aryl amine, amide, the N lone pair is spread out more and more. A spread-out pair is less free to bond to H⁺, so each one is a weaker base than the one before.",
-      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     {
@@ -202,12 +202,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "mechxa",
               "text": "N-methylcyclohexanamine",
-              "why": "Another alkyl amine, with a localised lone pair like cyclohexanamine's."
+              "why": "Another alkyl amine, with a localized lone pair like cyclohexanamine's."
             },
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "Because the ring delocalises its lone pair, it is the one least ready to take a proton."
+              "why": "Because the ring delocalizes its lone pair, it is the one least ready to take a proton."
             },
             {
               "id": "chxa",
@@ -218,7 +218,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Aniline is the weak base of the three. Its ring spreads the N lone pair out, which alkyl groups do not do.",
-      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     {
@@ -257,8 +257,8 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Look for the N whose lone pair is not delocalised. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
-      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "explanation": "Look for the N whose lone pair is not delocalized. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
+      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     {
@@ -338,7 +338,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Amides are not basic at N because the C=O shares the N lone pair.",
-      "provenance": "scripts/u10_pools.py: Rule L, the amide class. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L, the amide class. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     match({
@@ -361,8 +361,8 @@ export const U10_POOLS: UnitPools = {
           {
             "id": "c",
             "left": "Cyclohexanamine",
-            "right": "Localised lone pair",
-            "why": "N carries only alkyl groups, which keeps its lone pair localised on N."
+            "right": "Localized lone pair",
+            "why": "N carries only alkyl groups, which keeps its lone pair localized on N."
           },
           {
             "id": "a",
@@ -384,8 +384,8 @@ export const U10_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "A localised pair makes a strong base because it is free to take a proton. A pair spread into a ring or a C=O, or used in the sextet, makes a weak one.",
-      "provenance": "scripts/u10_pools.py: Rule L run on each card (RDKit aromaticity for pyrrole). OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order)."
+      "explanation": "A localized pair makes a strong base because it is free to take a proton. A pair spread into a ring or a C=O, or used in the sextet, makes a weak one.",
+      "provenance": "scripts/u10_pools.py: Rule L run on each card (RDKit aromaticity for pyrrole). OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order)."
     }),
     ladder({
       "id": "u10-bas-ladder",
@@ -479,7 +479,7 @@ export const U10_POOLS: UnitPools = {
         }
       ],
       "explanation": "An alkyl amine keeps its lone pair on N, an aryl amine shares it with the ring, and an amide shares it with the C=O. The more spread out the pair, the weaker the base, so the order runs alkyl, aryl, amide.",
-      "provenance": "scripts/u10_pools.py: Rule L, basic_rank per card. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order)."
+      "provenance": "scripts/u10_pools.py: Rule L, basic_rank per card. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order)."
     }),
     {
       "id": "u10-bas-aryl-amide",
@@ -518,7 +518,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Both a ring and a C=O pull on the N lone pair, but the C=O pulls harder. So the amide ends up as the weaker base, below the aryl amine.",
-      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
   ],
@@ -1671,7 +1671,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "nitro",
               "text": "Nitrobenzene",
-              "why": "NaNO₂ turns NH₂ into N≡N⁺. It does not oxidise the N to NO₂."
+              "why": "NaNO₂ turns NH₂ into N≡N⁺. It does not oxidize the N to NO₂."
             }
           ]
         }
@@ -1710,7 +1710,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "nitro",
               "text": "1-methyl-4-nitrobenzene",
-              "why": "The N becomes N≡N⁺ and is not oxidised to NO₂."
+              "why": "The N becomes N≡N⁺ and is not oxidized to NO₂."
             }
           ]
         }
@@ -2361,7 +2361,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "N-(4-bromophenyl)acetamide",
-              "why": "NHAc still directs ortho and para, but more gently. The bulky group favours para, so one Br goes on there."
+              "why": "NHAc still directs ortho and para, but more gently. The bulky group favors para, so one Br goes on there."
             },
             {
               "id": "tri",
@@ -4062,7 +4062,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "The O on N is the base that will take the β-H later. Step one of a Cope elimination makes the N-oxide for that reason.",
-      "provenance": "scripts/u10_pools.py: Rule E, N-oxide. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
+      "provenance": "scripts/u10_pools.py: Rule E, N-oxide. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidizes a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
       "placeholder": true
     },
     {
@@ -4218,7 +4218,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "With no N-H, a tertiary amine's lone pair takes the O cleanly. A Cope starts from a tertiary amine.",
-      "provenance": "scripts/u10_pools.py: N-oxide SMARTS, tertiary N only. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
+      "provenance": "scripts/u10_pools.py: N-oxide SMARTS, tertiary N only. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidizes a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
       "placeholder": true
     },
     {
@@ -4257,7 +4257,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Only one β-carbon carries an H the O⁻ can take. That means only one alkene can form.",
-      "provenance": "scripts/u10_pools.py: Rule E, Cope. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
+      "provenance": "scripts/u10_pools.py: Rule E, Cope. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidizes a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
       "placeholder": true
     },
   ],
@@ -7022,15 +7022,15 @@ export const U10_POOLS: UnitPools = {
             "s5": {
               "br": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "cl": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "no2": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "sn": {
                 "to": [
@@ -7093,15 +7093,15 @@ export const U10_POOLS: UnitPools = {
             "s6": {
               "br": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "cl": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "no2": {
                 "to": [],
-                "note": "One seat these groups favour sits between them, so routes here do not use this step."
+                "note": "One seat these groups favor sits between them, so routes here do not use this step."
               },
               "sn": {
                 "to": [
@@ -10280,7 +10280,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Find the N whose lone pair is not spread out. An alkyl N keeps its pair on N, so it bonds to H⁺ before an aryl N does.",
-      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     {
@@ -10359,7 +10359,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "An acid-base reaction favours the weaker acid. Keq is 10 to the power (pKa of the salt − pKa of the acid). Acetic acid: 10 − 5 = 5, Keq about 10⁵, so the amine is fully protonated. Ethanol: 10 − 16 = -6, Keq about 10⁻⁶, so almost nothing happens.",
+      "explanation": "An acid-base reaction favors the weaker acid. Keq is 10 to the power (pKa of the salt − pKa of the acid). Acetic acid: 10 − 5 = 5, Keq about 10⁵, so the amine is fully protonated. Ethanol: 10 − 16 = -6, Keq about 10⁻⁶, so almost nothing happens.",
       "provenance": "scripts/u10_pools.py: pKa read from packages/curriculum/src/pka.ts, the side with the weaker acid taken. OpenStax Organic Chemistry ch. 24, section 24.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -10423,7 +10423,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "H⁺ on the chain-end NH₂",
-              "why": "H⁺ goes on the NH₂ at the chain end. Its lone pair is localised, so it is the basic N."
+              "why": "H⁺ goes on the NH₂ at the chain end. Its lone pair is localized, so it is the basic N."
             },
             {
               "id": "amide",
@@ -10439,7 +10439,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Protonate the N whose lone pair is free. The amide N shares its pair with C=O, so the chain-end NH₂ becomes NH₃⁺.",
-      "provenance": "scripts/u10_pools.py: Rule L picks the one non-amide N; H⁺ added there. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L picks the one non-amide N; H⁺ added there. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     {
@@ -10478,7 +10478,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Piperidine's lone pair is localised, like any alkyl amine's. Pyridine's sits outside the pi system, still free. Pyrrole's is part of the aromatic sextet, so it is barely basic.",
+      "explanation": "Piperidine's lone pair is localized, like any alkyl amine's. Pyridine's sits outside the pi system, still free. Pyrrole's is part of the aromatic sextet, so it is barely basic.",
       "provenance": "scripts/u10_pools.py: Rule L, the pyrrole class from RDKit aromaticity. OpenStax Organic Chemistry ch. 24, section 24.9 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: pyrrole's N lone pair is two of the six pi electrons of its aromatic ring, so pyrrole is barely basic; pyridine's lone pair sits outside the pi system (the Unit 2 heterocycle rule).",
       "placeholder": true
     },
@@ -11437,7 +11437,7 @@ export const U10_POOLS: UnitPools = {
         }
       },
       "explanation": "Section A's order: alkyl amine, aryl amine, amide. The amide N that protects the ring in this section is the weakest base of all.",
-      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalized (the course outline's order).",
       "placeholder": true
     },
     {

@@ -11,11 +11,13 @@
  * focus back to the button.
  */
 import { useEffect, useRef } from "react";
+import { FIRST_CARD_GIFT_CARDS } from "@blueberry/economy";
+import { plural } from "@/lib/helpers";
 import { closeOnBackdrop } from "../app/ui/dismiss";
 import { Press } from "../app/ui/Press";
 import { CHEST_COPY, diamondsLabel } from "./chestFlow";
 import { TierTag } from "./TierTag";
-import { chanceRows, percentLabel, streakRows } from "./presentTiers";
+import { cardChanceRows, chanceRows, percentLabel, streakRows } from "./presentTiers";
 import "../charge/charge.css";
 import "./presentChances.css";
 
@@ -64,7 +66,7 @@ export function ChancesSheet({ reducedMotion, onClose }: { readonly reducedMotio
         <h2 id="chances-title" className="charge-headline">
           Chances
         </h2>
-        <p className="charge-line">Each kind of present always pays the same coins.</p>
+        <p className="charge-line">Every present is earned or free. Each kind always pays the same coins.</p>
         <table className="chances-table">
           <thead>
             <tr>
@@ -106,6 +108,30 @@ export function ChancesSheet({ reducedMotion, onClose }: { readonly reducedMotio
                   <TierTag tier={row.tier} />
                 </td>
                 <td>{diamondsLabel(row.coins)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h3 className="chances-sub">Flashcards inside</h3>
+        <p className="charge-line">
+          Your first lesson gift always holds the first flashcard set, {FIRST_CARD_GIFT_CARDS} cards. After that, every daily gift and lesson gift has these
+          chances, on top of its coins. The cards come from lessons you have finished.
+        </p>
+        <table className="chances-table" data-card-chances>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Holds</th>
+              <th scope="col">Chance</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cardChanceRows().map((row) => (
+              <tr key={row.tier ?? "none"}>
+                <th scope="row">{row.tier === null ? "No cards" : <TierTag tier={row.tier} />}</th>
+                <td>{row.tier === null ? "Coins only" : plural(row.cards, "card", "cards")}</td>
+                <td>{percentLabel(row.chance)}</td>
               </tr>
             ))}
           </tbody>

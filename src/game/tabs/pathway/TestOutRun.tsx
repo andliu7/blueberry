@@ -14,7 +14,8 @@
  */
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 
-import { canFail, clearsBeat, type BeatResult, type MasteryLevel } from "../../beats/types";
+import { clearsBeat, type BeatResult } from "../../beats/types";
+import { gradedBeat, gradedRung } from "../../beats/gradedRung";
 import { ChipPress } from "../../beats/ChipPress";
 import { LessonBar } from "../../beats/LessonBar";
 import { ExitMark } from "../../beats/chromeIcons";
@@ -29,15 +30,11 @@ import { unitOpenedAfter } from "./pathwayState";
 import { unitSections, type TestOut } from "./testOuts";
 import { syllabusTestOutFor } from "../../syllabus/syllabusTests";
 import { testOutPool } from "./testOutPool";
+import { PieceWait } from "@/game/app/ui/Skeleton";
 
 const McqRunner = lazy(() => import("../../beats/mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
 const SortBeatView = lazy(() => import("../../beats/sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
 const MatchBoardFromSpec = lazy(() => import("../../beats/match/MatchBoard").then((m) => ({ default: m.Board })));
-
-/** The first rung that can be missed, so a wrong answer counts; its first rung otherwise. */
-function levelOf(levels: readonly MasteryLevel[]): MasteryLevel {
-  return levels.find((level) => canFail(level)) ?? levels[0] ?? 1;
-}
 
 /** What a pass opens, said from the map. */
 function opensSaid(test: TestOut): string | null {
@@ -145,13 +142,13 @@ export function TestOutRun({ id, onExit, reducedMotion = false }: { readonly id:
         </div>
       )}
       <div className={`beat-runner__stage${item.kind === "mcq" ? "" : " beat-runner__stage--gutter"}`}>
-        <Suspense fallback={<p role="status">Loading the next problem.</p>}>
+        <Suspense fallback={<PieceWait>Loading the next problem.</PieceWait>}>
           {item.kind === "mcq" ? (
             <McqRunner
               key={key}
               node={source}
-              level={levelOf(item.beat.levels)}
-              beats={[item.beat]}
+              level={gradedRung(item.beat.levels)}
+              beats={[gradedBeat(item.beat)]}
               onExit={onExit}
               reducedMotion={reducedMotion}
               progressSlot={count}
@@ -162,7 +159,7 @@ export function TestOutRun({ id, onExit, reducedMotion = false }: { readonly id:
             <SortBeatView
               key={key}
               content={item.content}
-              level={levelOf(item.content.beat.levels)}
+              level={gradedRung(item.content.beat.levels)}
               figures={sortFiguresFor(entry.id)}
               onResult={keepFirst}
               onContinue={() => answer(firstResult.current)}

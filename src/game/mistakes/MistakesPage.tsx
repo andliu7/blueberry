@@ -12,10 +12,12 @@
  */
 
 import { useState, useSyncExternalStore } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { Press } from "../app/ui/Press";
 import { hrefForTab } from "../app/routes";
 import { GuessOptions } from "../beats/primerParts";
 import { PoolItemsStep } from "../beats/PoolItemsStep";
+import { noteFix } from "../tabs/me/badgeStore";
 import { WHY_OPTIONS, mistakeBank, whyLabel, type WhyId } from "./mistakeBank";
 import { canMoveOn, lessonTitle, mistakeTitle, practiceQueue, requeueOnMiss, type Playable } from "./practiceModel";
 import "../beats/beat-chrome.css";
@@ -140,6 +142,7 @@ function Run({
     const { key } = current.mistake;
     if (answered && !missed) {
       mistakeBank.markFixed(key);
+      noteFix();
       setFixed((n) => n + 1);
     }
     if (missed) {
@@ -190,6 +193,7 @@ function Run({
             </div>
             {checked ? (
               <section className="mistakes__explain" role="status">
+                {missed ? null : <AnswerCheck />}
                 <strong>{missed ? "Not yet" : "That is it"}</strong>
                 <p>{(missed ? pickedOption?.why : correctOption?.why) ?? ""}</p>
                 {missed && correctOption !== undefined ? (

@@ -2037,7 +2037,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "sp3",
               "text": "In an sp³ orbital",
-              "why": "If the N were sp³ the ring would have no p orbital there and would not be aromatic. It rehybridises to sp² so the pair can join."
+              "why": "If the N were sp³ the ring would have no p orbital there and would not be aromatic. It rehybridizes to sp² so the pair can join."
             },
             {
               "id": "p",
@@ -3638,7 +3638,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Judge a leaving group's ring by the ion it leaves. Losing Br⁻ here leaves tropylium, an aromatic cation, so the bromide ionises far more easily than an ordinary alkyl bromide.",
+      "explanation": "Judge a leaving group's ring by the ion it leaves. Losing Br⁻ here leaves tropylium, an aromatic cation, so the bromide ionizes far more easily than an ordinary alkyl bromide.",
       "provenance": "scripts/u2_pools.py: Br removed with RDKit gives tropylium; Huckel counter: tropylium aromatic. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3656,7 +3656,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Each can lose a bromide ion to leave a ring cation. Pick the one that ionises most easily.",
+          "prompt": "Each can lose a bromide ion to leave a ring cation. Pick the one that ionizes most easily.",
           "brief": "Take Br off each ring and classify the cation that is left.",
           "correctOptionId": "c7",
           "options": [
@@ -5084,7 +5084,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Each bromide can lose Br⁻ to leave a ring cation. Pick the one that ionises most easily.",
+          "prompt": "Each bromide can lose Br⁻ to leave a ring cation. Pick the one that ionizes most easily.",
           "brief": "Take Br off each ring and classify the cation that is left.",
           "correctOptionId": "c3ene",
           "options": [
@@ -5101,7 +5101,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c3ene",
               "text": "3-Bromocyclopropene",
-              "why": "Its cation has 2 pi electrons on three p orbitals, 4n + 2 with n = 0. An aromatic cation is the steadiest, so this bromide ionises fastest."
+              "why": "Its cation has 2 pi electrons on three p orbitals, 4n + 2 with n = 0. An aromatic cation is the steadiest, so this bromide ionizes fastest."
             }
           ]
         }
@@ -5205,7 +5205,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Phenol (pKa 10) meets pyridine (pyridinium pKa 5.2). Pick the favoured side.",
+          "prompt": "Phenol (pKa 10) meets pyridine (pyridinium pKa 5.2). Pick the favored side.",
           "brief": "Find the acid on each side of the arrow. The equilibrium rests on the weaker one.",
           "correctOptionId": "react",
           "options": [

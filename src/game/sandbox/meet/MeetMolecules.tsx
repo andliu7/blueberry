@@ -4,6 +4,7 @@
  * meetModel.ts; this file only draws them.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { pressClassName } from "../../app/ui/Press";
 import { SkeletalStep } from "../../cards/wheel/SkeletalStep";
 import { padBox, type SkeletalScene } from "../../cards/wheel/skeletalScene";
@@ -102,6 +103,7 @@ export function MeetMolecules({ meet, scenes, onDone, onSkip }: { readonly meet:
               </button>
             ))}
           </div>
+          {checked !== null && right ? <AnswerCheck /> : null}
           <p className="meet__say" role="status" data-verdict={checked === null ? undefined : right ? "right" : "wrong"}>
             {checked === null
               ? ""

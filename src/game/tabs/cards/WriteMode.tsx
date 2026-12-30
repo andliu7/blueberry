@@ -9,8 +9,10 @@
  */
 
 import { useState } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { seededShuffle } from "@/lib/helpers";
 import { Berry } from "../../mascot/Berry";
+import { noteCardWorked } from "../../cards/cardLog";
 import type { Card } from "../../cards/types";
 import { AnswerSide, QuestionSide, type OnInfo } from "./CardSides";
 import { answerFor, isReversed, type AnswerWith } from "./learnModel";
@@ -68,10 +70,15 @@ export function WriteMode({
   const reversed = isReversed(card, answerWith);
   const answerOf = answerFor(answerWith);
 
+  const show = (outcome: "right" | "wrong") => {
+    noteCardWorked("write", card.id);
+    setResult(outcome);
+  };
+
   const check = () => {
     if (typed.trim().length === 0) return;
     const ok = answersMatch(typed, card, answerOf);
-    setResult(ok ? "right" : "wrong");
+    show(ok ? "right" : "wrong");
     if (ok) setRight((value) => value + 1);
   };
 
@@ -127,7 +134,7 @@ export function WriteMode({
             box: a sticky tray there rode up over the input on a phone. */}
         {result === null ? (
           <div className="ct-write__actions">
-            <button type="button" className="ct-btn ct-btn--ghost" onClick={() => setResult("wrong")}>
+            <button type="button" className="ct-btn ct-btn--ghost" onClick={() => show("wrong")}>
               I don't know
             </button>
             <button type="submit" className="ct-btn" disabled={typed.trim().length === 0}>
@@ -136,6 +143,7 @@ export function WriteMode({
           </div>
         ) : (
           <div className={`ct-tray ${result === "right" ? "ct-tray--right" : "ct-tray--wrong"}`} role={result === "right" ? "status" : "alert"}>
+              {result === "right" && <AnswerCheck />}
               <div className="ct-tray__text">
                 <span className="ct-tray__title">{result === "right" ? "Right." : "Not quite. The answer:"}</span>
                 {result === "wrong" && (

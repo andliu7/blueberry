@@ -1618,7 +1618,7 @@ def ir_bands(smi: str) -> frozenset[str]:
     return frozenset(b for b, sma in IR_GROUPS.items() if m.HasSubstructMatch(Chem.MolFromSmarts(sma)))
 
 
-# C-H by the carbon's hybridisation, kept apart from IR_GROUPS so the group sets
+# C-H by the carbon's hybridization, kept apart from IR_GROUPS so the group sets
 # the items above compare stay exactly the heteroatom bands they were written for.
 CH_GROUPS = {
     "sp3 C-H": "[CX4;!H0]",
@@ -1745,12 +1745,12 @@ def ir_items() -> None:
               "back": (frozenset({"C=O"}), frozenset({"alcohol O-H"})),
               "cn": (frozenset(), frozenset({"C≡N"}))}
     hits = [k for k, v in change.items() if v == (lost, gained)]
-    mcq(node, "u6-ir-oxidation", "Oxidising cyclohexanol gives cyclohexanone. Choose the IR change that shows it.",
+    mcq(node, "u6-ir-oxidation", "Oxidizing cyclohexanol gives cyclohexanone. Choose the IR change that shows it.",
         [("fwd", "O-H band gone, a band at 1715 appears", "The O-H at 3400 to 3650 cm⁻¹ leaves with the alcohol. In its place a C=O band appears at 1715."),
          ("back", "1715 band gone, an O-H band appears", "That is the reverse, what you would see when a ketone gets reduced to an alcohol."),
          ("cn", "A band near 2250 appears", "2250 cm⁻¹ is a C≡N, and oxidation adds no nitrogen.")],
         hits[0] if len(hits) == 1 else None, "fwd",
-        "IR follows a reaction by the groups it makes and breaks, so oxidising an alcohol to a ketone trades the O-H band for a C=O band.",
+        "IR follows a reaction by the groups it makes and breaks, so oxidizing an alcohol to a ketone trades the O-H band for a C=O band.",
         ir_prov("starting material and product groups by RDKit substructure match, read against the cited bands"),
         pair(named(sm, "cyclohexanol"), named(pr, "cyclohexanone")),
         level=2, concepts=IR_C, convention=IR_SOURCE)
@@ -1763,7 +1763,7 @@ def ir_items() -> None:
          ("yne", "Hex-1-yne", "Its terminal ≡C-H gives a sharp band at 3300 cm⁻¹, well above 3000.")],
         key_ch(opts, {"sp3 C-H"}), "ane",
         "Read the 3000 line. An sp³ C-H sits below it. Alkene and aromatic C-H sit above, because more s character makes a shorter, stiffer bond; a terminal alkyne C-H, with more s character still, is sharp at 3300.",
-        ir_prov("each option's C-H by RDKit hybridisation match, read against the cited bands"),
+        ir_prov("each option's C-H by RDKit hybridization match, read against the cited bands"),
         cue_visual("below 3000", "the C-H bands"),
         tiles=tiles3(opts, {"ane": "hexane", "ene": "hex-1-ene", "yne": "hex-1-yne"}),
         concepts=IR_C, convention=IR_SOURCE)
@@ -3035,7 +3035,7 @@ def node_rxn() -> None:
     if pr is None:
         return
     lost = ir_bands(sm) - ir_bands(pr)
-    mcq(node, "u6-rx-why-oh", "An alcohol is oxidised and its band at 3400 to 3650 cm⁻¹ goes. Choose why.",
+    mcq(node, "u6-rx-why-oh", "An alcohol is oxidized and its band at 3400 to 3650 cm⁻¹ goes. Choose why.",
         [("oh", "Only an O-H bond absorbs there", "Of the groups here, only the O-H stretches at 3400 to 3650. Once the O-H is gone, so is its band."),
          ("co", "The new C=O covers it up", "A C=O absorbs at 1670 to 1780, far from 3400. It cannot cover the O-H range."),
          ("ch", "Oxidation removes every C-H", "The C-H bands stay, below 3000. Oxidation removes one H from the O and one from the C-O carbon.")],
@@ -3377,7 +3377,7 @@ def quiz_c() -> None:
         return
     cho = [a.GetIdx() for a in mol(weak).GetAtoms() if is_carbonyl_c(a)][0]
     derived = "jones" if "acid O-H" in ir_bands(strong) and "acid O-H" not in ir_bands(weak) else None
-    mcq(node, "u6-qc-space-u5-ox", "Oxidising propan-1-ol gave a very broad band, 2500 to 3300. Choose the reagent.",
+    mcq(node, "u6-qc-space-u5-ox", "Oxidizing propan-1-ol gave a very broad band, 2500 to 3300. Choose the reagent.",
         [("jones", "Jones (CrO₃, H₂SO₄, water)", "Jones takes a 1° alcohol all the way to the acid, and the acid's O-H gives the very broad band."),
          ("pcc", "PCC", f"PCC stops at propanal. It has no O-H, and its CHO H shows at {rng(weak, cho)} instead."),
          ("none", "Neither, it did not react", "The very broad band is new. The alcohol's O-H sat higher, at 3400 to 3650.")],

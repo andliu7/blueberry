@@ -14,6 +14,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { pressClassName } from "../../app/ui/Press";
 import { MechanismTimeline, type TeachMarks } from "../../cards/wheel/MechanismPlayer";
+import { keepTabInside } from "../../tabs/trainer/engine/keepTabInside";
 import { SkeletalStep, type StepMarks, type WatchMark } from "../../cards/wheel/SkeletalStep";
 import { padBox, staticScene, type Box, type SkeletalScene } from "../../cards/wheel/skeletalScene";
 import { mechanismColorVars } from "../../render/mechanismColors";
@@ -233,7 +234,7 @@ export default function WhyPosition({ id, place, reducedMotion, onClose }: WhyPo
     dialogRef.current?.scrollTo?.({ top: 0 });
   };
   return (
-    <div ref={dialogRef} tabIndex={-1} className="rxw-mp why" role="dialog" aria-modal="true" aria-labelledby="why-title" style={ACCENT}>
+    <div ref={dialogRef} tabIndex={-1} className="rxw-mp why" role="dialog" aria-modal="true" aria-labelledby="why-title" style={ACCENT} onKeyDown={keepTabInside}>
       <div className="rxw-mp__inner">
         <header className="rxw-mp-head">
           <div className="rxw-mp-head__text">

@@ -32,6 +32,7 @@ import type { McqBeat } from "../types";
 import { PartsFrame, Takeaway } from "./PartsFrame";
 import { missedFromPoolEntry, recordNewMisses } from "../../mistakes/saveLessonMistakes";
 import type { LessonParts } from "./types";
+import { PieceWait } from "@/game/app/ui/Skeleton";
 
 const McqRunner = lazy(() => import("../mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
 
@@ -49,11 +50,13 @@ export interface StarterPartProps {
   readonly onLost: (why: "miss" | "hint") => void;
   readonly onDone: () => void;
   readonly onExit: () => void;
+  /** Played as the optional warm-up: nothing in it counts, and it says so. */
+  readonly free?: boolean;
 }
 
 type Phase = "ask" | "wrong" | "right" | "why" | "takeaway";
 
-export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onLost, onDone, onExit }: StarterPartProps) {
+export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onLost, onDone, onExit, free = false }: StarterPartProps) {
   const steps = parts.starter.steps;
   const [at, setAt] = useState(0);
   const [phase, setPhase] = useState<Phase>("ask");
@@ -142,7 +145,7 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
     return (
       <div className="beat-runner" data-parts={node} data-part="starter">
         <div className="beat-runner__stage">
-          <Suspense fallback={<p role="status">Loading the next step.</p>}>
+          <Suspense fallback={<PieceWait>Loading the next step.</PieceWait>}>
             <McqRunner
               key={`starter-why:${entry.id}`}
               node={node}
@@ -162,7 +165,7 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
   if (phase === "takeaway") {
     return (
       <PartsFrame node={node} part="starter" bar={bar(steps.length)} reducedMotion={reducedMotion} onExit={onExit} foot={<ChipPress className="w-full" onClick={onDone}>Continue</ChipPress>}>
-        <p className="parts-step">Starter done</p>
+        <p className="parts-step">Warm-up done</p>
         <Takeaway text={parts.takeaway.text} />
       </PartsFrame>
     );
@@ -221,7 +224,7 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
                     variant="quiet"
                     block={false}
                     className="mcq-hint__key"
-                    aria-label={hintSpent ? "Hint used" : "Hint. Using one loses the flawless bonus"}
+                    aria-label={hintSpent ? "Hint used" : free ? "Hint" : "Hint. Using one loses the flawless bonus"}
                     aria-disabled={hintSpent || undefined}
                     data-used={hintSpent ? "true" : undefined}
                     onClick={showHint}
@@ -238,7 +241,8 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
           : {})}
       >
         <p className="parts-step">
-          Starter, step {at + 1} of {steps.length}
+          Warm-up, step {at + 1} of {steps.length}
+          {free ? ". This one doesn't count." : ""}
         </p>
         <h2 className="primer-guess__q">{halogenSubscripts(beat.prompt)}</h2>
         {beat.brief !== undefined && advice === null ? <p className="parts-brief">{beat.brief}</p> : null}

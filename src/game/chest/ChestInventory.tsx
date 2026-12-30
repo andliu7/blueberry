@@ -8,7 +8,10 @@ import type { SavedChest } from "@blueberry/economy";
 import { progress } from "../app/progress";
 import { Press } from "../app/ui/Press";
 import { PresentArt } from "../shop/PresentArt";
-import { CHEST_COPY, openAll, openSaved, playChest } from "./chestFlow";
+import { CHEST_COPY, giftReason, openAll, openSaved, playChest } from "./chestFlow";
+
+/** Presents listed with their reason before "and N more". */
+const REASONS_SHOWN = 4;
 
 export function ChestInventory({ saved, className = "" }: { readonly saved: readonly SavedChest[]; readonly className?: string }) {
   const count = saved.length;
@@ -17,7 +20,7 @@ export function ChestInventory({ saved, className = "" }: { readonly saved: read
   const openOne = () => {
     if (oldest === undefined) return;
     playChest({
-      detail: `From your ${CHEST_COPY[oldest.source].title.toLowerCase()}`,
+      detail: giftReason(oldest),
       open: () => openSaved(progress, [oldest.id]),
     });
   };
@@ -37,12 +40,22 @@ export function ChestInventory({ saved, className = "" }: { readonly saved: read
         </span>
         <p className="chest-inv__line">
           {count === 0
-            ? "No presents saved. Finish a daily quest to earn one."
+            ? "No presents saved. Finish a lesson to earn one."
             : count === 1
               ? `Your ${CHEST_COPY[oldest!.source].title.toLowerCase()} is waiting.`
               : `${count} presents saved.`}
         </p>
       </div>
+      {count > 0 ? (
+        <ul className="chest-offer__why chest-inv__why">
+          {saved.slice(0, REASONS_SHOWN).map((chest) => (
+            <li key={chest.id}>
+              <strong>{CHEST_COPY[chest.source].title}</strong> {giftReason(chest)}
+            </li>
+          ))}
+          {count > REASONS_SHOWN ? <li>And {count - REASONS_SHOWN} more.</li> : null}
+        </ul>
+      ) : null}
       {count > 0 ? (
         <div className="chest-inv__actions">
           <Press block onClick={openOne} data-chests="open-one">

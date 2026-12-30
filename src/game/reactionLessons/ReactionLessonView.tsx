@@ -18,6 +18,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { ANSWER_CHECK_MS, AnswerCheck } from "@/components/ui/answer-check";
 import { Press } from "../app/ui/Press";
 import { MoleculeSvg } from "../render/svg/MoleculeSvg";
 import { layoutState } from "../render/layout/layout";
@@ -28,8 +29,11 @@ import { arrowsForMove, drawArrowsOf, gradeArrow, litAtoms, nextTapState, TAP_OP
 import { VisualFigure } from "./StereoFigures";
 import { bowPath, type Pt } from "./stereoGeometry";
 
-/** Eases the drawn frame toward the move's frame; jumps there under reduced motion. */
-function useFrame(target: number, reducedMotion: boolean): number {
+/**
+ * Eases the drawn frame toward the move's frame; jumps there under reduced motion. `delayMs` holds
+ * the atoms still while the check for a right arrow is on screen.
+ */
+function useFrame(target: number, reducedMotion: boolean, delayMs: number): number {
   const [value, setValue] = useState(target);
   const current = useRef(target);
   useEffect(() => {
@@ -39,16 +43,18 @@ function useFrame(target: number, reducedMotion: boolean): number {
       return;
     }
     const from = current.current;
-    const start = performance.now();
+    const start = performance.now() + delayMs;
     let raf = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 700);
+      const t = Math.min(1, Math.max(0, (now - start) / 700));
       current.current = from + (target - from) * t;
       setValue(current.current);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
+    // delayMs matters only at the moment the target changes, so it must not restart the move.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, reducedMotion]);
   return value;
 }
@@ -97,13 +103,15 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
   const [centers, setCenters] = useState<Centers>({});
   const [resonanceSaid, setResonanceSaid] = useState<boolean | null>(null);
   const [shown, setShown] = useState(1);
+  // Counts this move's right answers; each one plays the check. Zero again on the next move.
+  const [wins, setWins] = useState(0);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const step = lesson?.steps[index];
   const moveArrows: readonly DrawArrow[] = step === undefined ? [] : arrowsForMove(step.move, arrows);
   const pending = moveArrows.find((a) => !drawn.includes(a.id));
   const drawing = pending !== undefined;
-  const frame = useFrame(drawing ? 0 : (step?.frame ?? 0), reducedMotion);
+  const frame = useFrame(drawing ? 0 : (step?.frame ?? 0), reducedMotion, wins > 0 ? ANSWER_CHECK_MS : 0);
   const hasFigure = step?.visual !== undefined;
 
   /* Measure atom centres in stage coordinates, so overlay arrows follow the atoms as they move. */
@@ -132,6 +140,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
     if (verdict === "right") {
       setDrawn((d) => [...d, arrow.id]);
       setMisses(0);
+      setWins((n) => n + 1);
       setToldWhy(
         step?.move === "attack" && step.tap !== undefined
           ? step.tap.right
@@ -217,6 +226,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
     if (tap === undefined || !tapMode || tapState.phase === "done") return;
     const next = nextTapState(tapState, tap, atomId);
     setTapState(next);
+    if (next.phase === "done" && next.how === "right") setWins((n) => n + 1);
     setToldWhy(next.phase === "done" ? tap.right : tap.wrong);
   };
 
@@ -248,6 +258,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
     setPointer(null);
     setResonanceSaid(null);
     setShown(1);
+    setWins(0);
   };
 
   /* Overlay: every arrow drawn so far, plus the one being dragged. */
@@ -260,6 +271,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
 
   return (
     <section className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-3 px-4 pb-3" aria-label={`${lesson.title}, step by step`}>
+      {wins > 0 ? <AnswerCheck key={wins} /> : null}
       <ol className="m-0 flex list-none gap-1.5 p-0" aria-label={`Move ${index + 1} of ${lesson.steps.length}`}>
         {lesson.steps.map((one, i) => (
           <li key={one.move} className={`h-1.5 flex-1 rounded-full ${i <= index ? "bg-bb-primary" : "bg-bb-border"}`} aria-current={i === index ? "step" : undefined} />
@@ -339,6 +351,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
               </div>
             ) : (
               <p className="m-0 text-scale-sm font-semibold text-bb-muted-foreground">
+                {resonanceSaid === step.resonance.exists ? <AnswerCheck /> : null}
                 {resonanceSaid === step.resonance.exists
                   ? step.resonance.exists
                     ? "Right, a second form exists."
@@ -355,7 +368,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
           <>
             <p className="m-0 text-scale-base leading-relaxed">
               {beats.slice(0, shown).map((sentence, i) => (
-                <span key={i} className={i === shown - 1 && !reducedMotion ? "walk-beat-in inline-block" : undefined}>
+                <span key={i} className={i > 0 && i === shown - 1 && !reducedMotion ? "walk-beat-in inline-block" : undefined}>
                   {sentence}{" "}
                 </span>
               ))}

@@ -153,7 +153,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-12v14",
     "kind": "slip",
     "front": "Spot the slip: Putting H⁺ on a middle carbon.",
-    "back": "Protonate an end carbon, because only that leaves a cation next to the other C=C.",
+    "back": "Try both. Only an end leaves the + beside the other C=C.",
     "why": "Protonate an END carbon of the diene"
   },
   {
@@ -467,7 +467,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-dienes:rx0",
     "lesson": "u1-dienes",
     "kind": "reaction",
-    "front": "2,3-Dimethylbutadiene + the drawn structure, with heat: what forms?",
+    "front": "2,3-Dimethylbutadiene + Ethene, with heat: what forms?",
     "back": "1,2-Dimethylcyclohexene",
     "why": "The diene's ends make the new bonds, and its middle single bond becomes the ring's C=C.",
     "fig": 0,
@@ -492,8 +492,24 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-dienes",
     "kind": "slip",
     "front": "Spot the slip: Trying a diene that is locked s-trans.",
-    "back": "A diene that cannot reach s-cis does no Diels-Alder, whatever its donor groups, because its ends never face the dienophile together.",
+    "back": "Leave it unreacted. A better donor group cannot fix the shape.",
     "why": "does not do a Diels-Alder"
+  },
+  {
+    "id": "sec:u1-dienophiles:rx0",
+    "lesson": "u1-dienophiles",
+    "kind": "reaction",
+    "front": "Butadiene + Acrylonitrile, with heat: what forms?",
+    "back": "Cyclohex-3-ene-1-carbonitrile",
+    "why": "The CN withdraws, activates the dienophile, and ends up on the new ring.",
+    "fig": 0,
+    "reactants": [
+      "C=CC=C",
+      "C=CC#N"
+    ],
+    "products": [
+      "N#CC1CC=CCC1"
+    ]
   },
   {
     "id": "sec:u1-dienophiles:idea:u1-cd-phile-fastest",
@@ -587,7 +603,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-da-stereo:idea:u1-cd-st-bridged",
     "lesson": "u1-da-stereo",
     "kind": "idea",
-    "front": "A cyclic diene gives a bridged bicycle, because ____",
+    "front": "A cyclic diene gives a bridged ring system, because ____",
     "back": "its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one.",
     "why": "A cyclic diene gives a bridged bicycle, because its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one."
   },
@@ -596,7 +612,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-da-stereo",
     "kind": "slip",
     "front": "Spot the slip: Losing the dienophile's cis or trans.",
-    "back": "Both new bonds form at once, on one face, so no bond gets a chance to rotate. Cis stays cis and trans stays trans.",
+    "back": "Nothing has time to rotate. Copy the alkene's pattern onto the ring.",
     "why": "cis stays cis and trans stays trans"
   },
   {
@@ -604,7 +620,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-da-stereo",
     "kind": "slip",
     "front": "Spot the slip: Calling exo the major adduct when the reaction is cold.",
-    "back": "Under kinetic control endo forms faster, so it is major even though exo is more stable.",
+    "back": "Cold means the faster product, and that is endo.",
     "why": "That extra orbital overlap lowers the barrier. So endo forms faster, though exo is more stable."
   },
   {

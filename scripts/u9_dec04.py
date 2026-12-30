@@ -245,7 +245,7 @@ def neutral_o(s: str) -> str:
     return g.flat(g.one(rw))
 
 
-def oxidise(s: str, to_acid: bool) -> list[str]:
+def oxidize(s: str, to_acid: bool) -> list[str]:
     """Each C-OH carbon that carries an H becomes C=O; with chromic acid a CH2OH goes on to CO2H."""
     out = set()
     for o, c in g.hits(s, CH_OH9):
@@ -379,10 +379,10 @@ def u9_step(s: str, rid: str) -> tuple[list[str], str | None]:
         if enol or alkox:
             return [], WORKUP_FIRST
         if not oh:
-            return [], "This oxidises an alcohol, and this molecule has no O-H."
-        got = oxidise(s, to_acid=rid == "jones")
+            return [], "This oxidizes an alcohol, and this molecule has no O-H."
+        got = oxidize(s, to_acid=rid == "jones")
         if not got:
-            return [], "The C-OH carbon has no H, so a tertiary alcohol is not oxidised."
+            return [], "The C-OH carbon has no H, so a tertiary alcohol is not oxidized."
         return got, None
     if rid == "h3o":
         if enol:
@@ -418,7 +418,7 @@ def routes() -> None:
              "Make 2-acetylcyclohexan-1-one from cyclohexanol in three steps. Pick each step.",
              "The start has no C=O yet. Count what must change before any carbon can go on.",
              ("OC1CCCCC1", "cyclohexanol"), ("CC(=O)C1CCCCC1=O", "2-acetylcyclohexan-1-one"), 3, ["pcc", "lda", "accl"],
-             "Step 1: PCC oxidises the secondary alcohol to cyclohexanone. Chromic acid (Na₂Cr₂O₇, H₂SO₄) does the same here, so it counts too. "
+             "Step 1: PCC oxidizes the secondary alcohol to cyclohexanone. Chromic acid (Na₂Cr₂O₇, H₂SO₄) does the same here, so it counts too. "
              "Step 2: LDA turns the ketone into its enolate. "
              "Step 3: the enolate's α-carbon attacks CH₃COCl, and Cl leaves, giving the 1,3-diketone. "
              "LDA on the alcohol would only take the O-H proton.",

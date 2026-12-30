@@ -14,11 +14,13 @@
  *
  *   helpedAt  drawn with help
  *   soloAt    drawn clean with no help: its collection card fills in
+ *   aloneAt   drawn to the end with no help, wrong arrows allowed. Not a round: the Bond Villain badge counts it
  *   goldAt    drawn clean again a week or more after soloAt: the card turns gold
  *
  * A round once won is never taken back.
  */
 
+import { dayKey, type DayKey } from "../reactions/daily";
 import { browserStorage, type SettingsStorage } from "../settings/settingsStorage";
 
 export const MECH_PROGRESS_KEY = "blueberry.sandbox.mech.v1";
@@ -35,7 +37,12 @@ export interface MechRecord {
   readonly at: number;
   readonly helpedAt?: number;
   readonly soloAt?: number;
+  readonly aloneAt?: number;
   readonly goldAt?: number;
+  /** The last time a whole drawing was finished, clean or not. The study plan's gold redraw reads it. */
+  readonly drawnAt?: number;
+  /** Every local day a whole drawing was finished on. The Steady State badge counts them. */
+  readonly days?: readonly DayKey[];
 }
 
 /** What to draw next: with help, on your own, or again after the week's gap. "kept" is all three done. */
@@ -110,6 +117,9 @@ export function withDrawing(p: MechProgress, id: string, drawing: FinishedDrawin
     status: "done",
     at: was?.status === "done" ? was.at : at,
     helpedAt: was?.helpedAt ?? at,
+    drawnAt: at,
+    days: [...new Set([...(was?.days ?? []), dayKey(new Date(at))])],
+    ...(!drawing.helped && was?.aloneAt === undefined ? { aloneAt: at } : {}),
     ...(clean && was?.soloAt === undefined ? { soloAt: at } : {}),
     ...(clean && opens !== null && at >= opens ? { goldAt: at } : {}),
   };

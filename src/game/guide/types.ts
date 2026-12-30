@@ -26,6 +26,8 @@ export interface GuideFigure {
   readonly labels?: readonly GuideLabel[];
   /** A coloured disc behind each charged or radical carbon. */
   readonly halos?: readonly { readonly x: number; readonly y: number }[];
+  /** A dashed line between two atoms: a hydrogen bond, or a metal held by a lone pair. */
+  readonly links?: readonly { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number }[];
   /** A charge or radical sign, centred at (x, y), drawn as a shape: circled + or minus, or a dot. */
   readonly signs?: readonly { readonly x: number; readonly y: number; readonly t: string }[];
 }
@@ -41,6 +43,8 @@ export interface GuideBond {
   /** Narrow end at (x1, y1), the stereocentre. */
   readonly stereo?: "wedge" | "hash";
   readonly hi?: true;
+  /** A thick line: the front edge of a Haworth ring, as in figures.ts. */
+  readonly bold?: true;
 }
 
 export interface GuideLabel {
@@ -52,6 +56,8 @@ export interface GuideLabel {
   readonly size?: number;
   readonly anchor?: FigureAnchor;
   readonly hi?: true;
+  /** A small carbon number beside its carbon, not part of the molecule. */
+  readonly tone?: "number";
 }
 
 /** One thing drawn in a mini example, left to right. */
@@ -85,6 +91,8 @@ export interface GuideExample {
   /** One line under the drawing, saying what it shows. */
   readonly caption: string;
   readonly panels: readonly GuidePanel[];
+  /** Smaller drawings for the ideas behind "More on this", by the key an idea's `draw` names. */
+  readonly draws?: Readonly<Record<string, readonly GuidePanel[]>>;
   readonly placeholder: true;
 }
 
@@ -104,6 +112,14 @@ export interface GuideIdea extends Sourced {
   readonly text: string;
   /** The words in `text` drawn in colour, the part to remember. Must occur in `text`. */
   readonly mark?: string;
+  /** The key of the drawing shown under this idea (GuideExample.draws). On the key idea, it opens "More on this". */
+  readonly draw?: string;
+  /**
+   * A line between the idea and its drawing, when the drawing moves on to a new molecule, so the jump is explained.
+   * Its quotes may come from anywhere in the unit. Keep it on one line in uNGuide.ts: scripts/section_decks.py reads
+   * an idea's own fields line by line.
+   */
+  readonly bridge?: { readonly text: string; readonly quotes: readonly Sourced[] };
 }
 
 export interface GuideMistake extends Sourced {

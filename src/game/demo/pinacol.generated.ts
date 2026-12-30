@@ -226,9 +226,9 @@ const STEP_1: MechanismStep = createStep({
   ],
 });
 const STEP_2: MechanismStep = createStep({
-  id: "pn-ionise",
-  from: createState({ id: "pn-ionise-before", members: [{ species: spOxonium, role: "intermediate" }] }),
-  to: createState({ id: "pn-ionise-after", members: [{ species: spCation, role: "intermediate" }, { species: spWaterLeft, role: "leaving_group" }] }),
+  id: "pn-ionize",
+  from: createState({ id: "pn-ionize-before", members: [{ species: spOxonium, role: "intermediate" }] }),
+  to: createState({ id: "pn-ionize-after", members: [{ species: spCation, role: "intermediate" }, { species: spWaterLeft, role: "leaving_group" }] }),
   identity: { elementaryStep: "leaving_group_departure", route: "carbocation_rearrangement", reactionCenters: ["c2"] },
   arrows: [
     createArrow({ id: "a-pn-ionise-1", source: fromBond("b-c2-o2"), sink: toAtom("o2") }),

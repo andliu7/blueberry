@@ -148,7 +148,7 @@ TRANSFORMS: list[tuple[str, str, list[str]]] = [
         ["[C;!a:1]=[O,N,C;!a:2]>>[C:1]-[*:2]", "[C;!a:1]#[N,C;!a:2]>>[C:1]=[*:2]"],
     ),
     (
-        "oxidised",
+        "oxidized",
         "One oxidation too far",
         # An aldehyde taken on to the acid: the PCC-against-chromic-acid
         # question. Offered only where the card carries an oxidant (rule 7).
@@ -189,7 +189,7 @@ CAPTIONS = {
 # reacting), then plausible misplacements, then the rest.
 PRIORITY = [
     "allylic", "intermediate", "1,2-adduct", "hetero", "over", "alpha-adduct", "two-two", "other-end", "half", "sibling", "addition", "ring-site", "on-oxygen",
-    "shifted", "reversed", "regio", "twice", "tautomer", "reduced", "oxidised", "branch", "unsaturated",
+    "shifted", "reversed", "regio", "twice", "tautomer", "reduced", "oxidized", "branch", "unsaturated",
 ]
 
 
@@ -895,7 +895,7 @@ def own_products(rxn: dict, registry: list[dict]) -> set[str]:
       - the product of any registry reaction from the same start with the same
         reagents (the same experiment written twice);
       - for a RADICAL substitution, the other end of the allyl system: the
-        radical the mechanism makes is delocalised over both ends and nothing on
+        radical the mechanism makes is delocalized over both ends and nothing on
         the card picks one. The diene + HBr card is different on purpose: its
         data records the cation AND names the condition that picks the end
         (temperature), which is the question it asks.
@@ -939,7 +939,7 @@ def needs_absent_reagent(kind: str, rxn: dict) -> bool:
     """
     if kind == "reduced":
         return not (rxn["redox"] and "reduction" in rxn["reaction_type"])
-    if kind in ("unsaturated", "oxidised"):
+    if kind in ("unsaturated", "oxidized"):
         return not (rxn["redox"] and "oxidation" in rxn["reaction_type"])
     return False
 

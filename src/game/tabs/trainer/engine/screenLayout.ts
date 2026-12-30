@@ -258,6 +258,45 @@ function swungRim(centre: Point2, toward: Point2, r: number, swing: number, n: P
  *                  lands on its target's rim on the bend side
  *   plain          everything else: the facing rim, the scene centroid's bow
  */
+/** Where an element letter is written, as skeletal structures do: every atom but carbon, and a carbon that is charged, carries a lone pair, or stands alone. */
+export function labelled(element: string, charge: number, lonePairs: number, degree: number): boolean {
+  if (element !== "C") return true;
+  return charge !== 0 || lonePairs > 0 || degree === 0;
+}
+
+const METALS: ReadonlySet<string> = new Set(["Mg", "Li", "Cu", "Zn", "Al", "Na", "K"]);
+
+/**
+ * A methyl whose only bond goes to a metal, on that side of the step. It is written out ("H₃C–Mg"), as a textbook does:
+ * the reagent is named for that group, and as a bare line it vanished under the arrow leaving it (29 Dec critic).
+ */
+export function methylOnMetal(scene: StepScene, id: AtomId, side: SceneSide): boolean {
+  const atom = scene.atoms.find((a) => a.id === id);
+  if (atom === undefined || atom.element !== "C" || (side === "from" ? atom.fromImplicitH : atom.toImplicitH) !== 3) return false;
+  const bonds = scene.bonds.filter((b) => (b.a === id || b.b === id) && b.phase !== (side === "from" ? "forming" : "breaking"));
+  const other = bonds.length === 1 ? (bonds[0]!.a === id ? bonds[0]!.b : bonds[0]!.a) : null;
+  return other !== null && METALS.has(scene.atoms.find((a) => a.id === other)?.element ?? "");
+}
+
+/** How far a written letter reaches over its bond, canvas units: one letter, or two ("Mg", "Br"). */
+const LETTER_REACH = [14, 21] as const;
+
+/**
+ * The middle of the part of a bond a student can see. A letter covers the end of its bond, so the middle between the
+ * two atoms sits against the letter: on C-Mg the arrow looked like it left magnesium (29 Dec critic).
+ */
+function visibleMiddle(scene: StepScene, a: AtomId, b: AtomId): Point2 {
+  const reach = (id: AtomId): number => {
+    const atom = scene.atoms.find((x) => x.id === id);
+    if (atom === undefined) return 0;
+    const degree = scene.bonds.filter((x) => x.phase !== "forming" && (x.a === id || x.b === id)).length;
+    return labelled(atom.element, atom.fromCharge, atom.fromLonePairs, degree) || methylOnMetal(scene, id, "from") ? LETTER_REACH[atom.element.length > 1 ? 1 : 0] : 0;
+  };
+  const p = atomCentre(scene, a);
+  const q = atomCentre(scene, b);
+  return along(mix(p, q, 0.5), unit(sub(q, p)), (reach(a) - reach(b)) / 2);
+}
+
 export function committedArrowGeometry(
   step: MechanismStep,
   scene: StepScene,
@@ -265,6 +304,8 @@ export function committedArrowGeometry(
   arrow: ElectronFlowArrow,
   away: Point2,
   grabbedSlot?: number,
+  /** The drawing writes letters over bond ends, so an arrow out of a bond starts at the middle of the line that shows. */
+  skeletal = false,
 ): CommittedArrowGeometry {
   const sink = arrow.sink;
   const source = arrow.source;
@@ -290,7 +331,7 @@ export function committedArrowGeometry(
     const [a, b] = sink.atomIds;
     const bondId = bondIdFor(step, a, b);
     const existing = bondId === null ? null : bondMidpoint(step, scene, bondId);
-    if (existing !== null) bondLanding = existing;
+    if (existing !== null) bondLanding = skeletal ? visibleMiddle(scene, a, b) : existing;
     else targetAtom = sourceAtoms.includes(a) && !sourceAtoms.includes(b) ? b : sourceAtoms.includes(b) && !sourceAtoms.includes(a) ? a : b;
   }
   const rough = targetAtom !== null ? centreOf(targetAtom) : (bondLanding ?? away);
@@ -298,7 +339,8 @@ export function committedArrowGeometry(
   // The tail: the grabbed pair, else the pair facing the target.
   let from: Point2;
   if (source.kind === "bond") {
-    from = bondMidpoint(step, scene, source.bondId) ?? away;
+    const [a, b] = sourceAtoms;
+    from = skeletal && a !== undefined && b !== undefined ? visibleMiddle(scene, a, b) : (bondMidpoint(step, scene, source.bondId) ?? away);
   } else {
     const slots = annotations.get(source.atomId)?.lonePairs ?? [];
     const grabbed = grabbedSlot !== undefined ? slots[grabbedSlot] : undefined;
@@ -316,10 +358,10 @@ export function committedArrowGeometry(
     from = best ?? centreOf(source.atomId);
   }
 
-  // Into an existing bond: land on its middle, head held off the rod.
+  // Into an existing bond: land on its middle, head held off the rod. A drawn line is thin, so there the head comes closer.
   if (targetAtom === null) {
     const mid = bondLanding ?? away;
-    return { from, to: mid, sinkRadiusPx: 10, landing: mid, away, bow: 34, control: null, targetAtom };
+    return { from, to: mid, sinkRadiusPx: skeletal ? 4 : 10, landing: mid, away, bow: 34, control: null, targetAtom };
   }
 
   const centre = centreOf(targetAtom);

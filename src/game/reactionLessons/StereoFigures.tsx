@@ -12,6 +12,8 @@
  */
 import { useState } from "react";
 
+import { AnswerCheck } from "@/components/ui/answer-check";
+
 import type { BondEnd, BondRow, Visual } from "./model";
 import { BOND_PX, conformerName, isAnti, lgDistance, nuDistance, pyramidSubs, smooth } from "./stereoGeometry";
 
@@ -261,6 +263,7 @@ export function BondsFigure({ visual }: { visual: BondsVisual }) {
   };
   return (
     <figure className="m-0 flex flex-col gap-2" aria-label="Compare the bonds">
+      {done === "right" ? <AnswerCheck /> : null}
       <p className="m-0 text-scale-base font-semibold text-bb-primary">{visual.prompt}</p>
       <div className="flex flex-col gap-2">
         {visual.rows.map((row, i) => {

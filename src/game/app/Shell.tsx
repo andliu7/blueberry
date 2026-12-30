@@ -85,6 +85,7 @@ import { CourseChip } from "./ui/CourseChip";
 import { Orgo1Path, useO1Open } from "../orgo1/gate";
 import { Hud } from "./ui/Hud";
 import { ChestHost } from "../chest/ChestHost";
+import { WelcomeHost } from "../welcome/WelcomeHost";
 import { UpsellHost } from "../upsell/UpsellHost";
 import { HearHost } from "../onboarding/HearHost";
 import { NotOpenYet } from "./ui/NotOpenYet";
@@ -624,6 +625,8 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
       </div>
       {/* The chest offer and the C1 opening, over everything (chest/ChestHost.tsx). */}
       <ChestHost route={route} />
+      {/* What is true today and the gift for opening the app, once the page is idle (welcome/WelcomeHost.tsx). */}
+      <WelcomeHost calm={route.kind === "tab" && route.rest.length === 0 && (route.tab === "pathway" || route.tab === "me")} reducedMotion={reducedMotion} />
       {/* The Pro sheet, after the chest, never over it (upsell/UpsellHost.tsx). */}
       <UpsellHost />
       {/* "How did you hear about us?", once, on the path after the first cleared lesson (onboarding/HearHost.tsx). */}

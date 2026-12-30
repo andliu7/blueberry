@@ -63,8 +63,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u3-arenium",
     "kind": "idea",
     "front": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Losing H⁺ beats adding bromide because ____.",
-    "back": "it gets the aromatic stabilisation back",
-    "why": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilisation back."
+    "back": "it gets the aromatic stabilization back",
+    "why": "A base takes the H⁺ off the sp³ carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H⁺ wins because it gets the aromatic stabilization back."
   },
   {
     "id": "sec:u3-arenium:idea:u3-aren-which",
@@ -96,7 +96,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Anisole, with Br₂, FeBr₃: what forms?",
     "back": "1-Bromo-2-methoxybenzene + 1-Bromo-4-methoxybenzene",
-    "why": "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex.",
+    "why": "OH is an o/p director and a strong activator because oxygen's lone pair stabilizes the sigma complex.",
     "fig": 0,
     "reactants": [
       "COc1ccccc1"
@@ -110,9 +110,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-directing:idea:u3-dir-phenol",
     "lesson": "u3-directing",
     "kind": "idea",
-    "front": "A lone pair on the first atom makes a group an ____, because oxygen's lone pair stabilises the sigma complex.",
+    "front": "A lone pair on the first atom makes a group an ____, because oxygen's lone pair stabilizes the sigma complex.",
     "back": "o/p director and an activator",
-    "why": "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex."
+    "why": "OH is an o/p director and a strong activator because oxygen's lone pair stabilizes the sigma complex."
   },
   {
     "id": "sec:u3-directing:rx1",
@@ -120,7 +120,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-Methoxy-4-methylbenzene, with Br₂, FeBr₃: what forms?",
     "back": "2-Bromo-1-methoxy-4-methylbenzene",
-    "why": "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex.",
+    "why": "OH is an o/p director and a strong activator because oxygen's lone pair stabilizes the sigma complex.",
     "fig": 1,
     "reactants": [
       "COc1ccc(C)cc1"
@@ -149,7 +149,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-directing:idea:u3-dir-cn",
     "lesson": "u3-directing",
     "kind": "idea",
-    "front": "A multiple bond to N on the first atom withdraws electrons. Ortho or para attack would put the + next to it, so ____.",
+    "front": "A group like C≡N, whose first atom has a multiple bond to N, withdraws electrons. Ortho or para attack would put the + next to it, so ____.",
     "back": "meta wins",
     "why": "C triple bond N on the first atom withdraws electrons. Ortho or para attack would put the + next to it, so meta wins."
   },
@@ -295,14 +295,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Here the two groups agree."
   },
   {
-    "id": "sec:u3-two-groups:idea:u3-two-one-site",
-    "lesson": "u3-two-groups",
-    "kind": "idea",
-    "front": "Two groups ____. When both point at one carbon, one product forms.",
-    "back": "do not always give a mixture",
-    "why": "Two groups do not always give a mixture."
-  },
-  {
     "id": "sec:u3-two-groups:slip:u3-dir-compete",
     "lesson": "u3-two-groups",
     "kind": "slip",
@@ -377,15 +369,16 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-nitration:rx0",
     "lesson": "u3-nitration",
     "kind": "reaction",
-    "front": "Methyl benzoate, with HNO₃, H₂SO₄: what forms?",
-    "back": "Methyl 3-nitrobenzoate",
+    "front": "Benzene + Nitronium ion, with −H⁺: what forms?",
+    "back": "Nitrobenzene",
     "why": "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
     "fig": 0,
     "reactants": [
-      "COC(=O)c1ccccc1"
+      "c1ccccc1",
+      "O=[N+]=O"
     ],
     "products": [
-      "COC(=O)c1cccc([N+](=O)[O-])c1"
+      "O=[N+]([O-])c1ccccc1"
     ]
   },
   {
@@ -400,23 +393,23 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-nitration:rx1",
     "lesson": "u3-nitration",
     "kind": "reaction",
-    "front": "Nitrobenzene, with HNO₃, H₂SO₄: what forms?",
-    "back": "1,3-Dinitrobenzene",
+    "front": "Methyl benzoate, with HNO₃, H₂SO₄: what forms?",
+    "back": "Methyl 3-nitrobenzoate",
     "why": "The nitronium ion, NO₂⁺, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
     "fig": 1,
     "reactants": [
-      "O=[N+]([O-])c1ccccc1"
+      "COC(=O)c1ccccc1"
     ],
     "products": [
-      "O=[N+]([O-])c1cccc([N+](=O)[O-])c1"
+      "COC(=O)c1cccc([N+](=O)[O-])c1"
     ]
   },
   {
     "id": "sec:u3-nitration:idea:u3-nit-meet",
     "lesson": "u3-nitration",
     "kind": "idea",
-    "front": "Nitration puts NO₂ on the ring, and ____. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks.",
-    "back": "benzene gives nitrobenzene",
+    "front": "HNO₃ and H₂SO₄ together ____, so benzene ends up as nitrobenzene.",
+    "back": "make NO₂⁺",
     "why": "Nitration puts NO₂ on the ring, and benzene gives nitrobenzene. The acid mixture makes NO₂⁺, which is the electrophile the ring attacks."
   },
   {
@@ -493,16 +486,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-fc-alkyl:rx0",
     "lesson": "u3-fc-alkyl",
     "kind": "reaction",
-    "front": "Benzene + 1-Chloropropane, with AlCl₃: what forms?",
-    "back": "Isopropylbenzene",
+    "front": "1-Chloropropane, with AlCl₃, H shifts: what forms?",
+    "back": "Shifted cation",
     "why": "The cation from 1-chloropropane ends up secondary after a hydride shift, and the ring bonds to that carbon. It shifts because a secondary cation is more stable than a primary one, and the shift comes before the cation bonds.",
     "fig": 0,
     "reactants": [
-      "c1ccccc1",
       "CCCCl"
     ],
     "products": [
-      "CC(C)c1ccccc1"
+      "C[CH+]C"
     ]
   },
   {
@@ -517,16 +509,16 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-fc-alkyl:rx1",
     "lesson": "u3-fc-alkyl",
     "kind": "reaction",
-    "front": "Benzene + 1-Chloro-2,2-dimethylpropane, with AlCl₃: what forms?",
-    "back": "(2-Methylbutan-2-yl)benzene",
+    "front": "Benzene + Shifted cation, with −H⁺: what forms?",
+    "back": "Isopropylbenzene",
     "why": "The cation from 1-chloropropane ends up secondary after a hydride shift, and the ring bonds to that carbon. It shifts because a secondary cation is more stable than a primary one, and the shift comes before the cation bonds.",
     "fig": 1,
     "reactants": [
       "c1ccccc1",
-      "CC(C)(C)CCl"
+      "C[CH+]C"
     ],
     "products": [
-      "CCC(C)(C)c1ccccc1"
+      "CC(C)c1ccccc1"
     ]
   },
   {
@@ -550,23 +542,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u3-fc-alkyl",
     "kind": "slip",
     "front": "Spot the slip: Expecting one alkylation and then a stop.",
-    "back": "Each alkyl group activates the ring, so the product reacts again. That is polyalkylation.",
+    "back": "Expect more than one. The product is a faster ring than the benzene you started with.",
     "why": "Because each alkyl group activates the ring, the product outcompetes benzene. This is polyalkylation"
   },
   {
     "id": "sec:u3-fc-acyl:rx0",
     "lesson": "u3-fc-acyl",
     "kind": "reaction",
-    "front": "Benzene + Propanoyl chloride, with AlCl₃: what forms?",
-    "back": "1-Phenylpropan-1-one",
-    "why": "The acylium ion cannot rearrange, so the three-carbon chain arrives straight, attached through its C=O carbon.",
+    "front": "Propanoyl chloride, with AlCl₃, −Cl⁻: what forms?",
+    "back": "Acylium ion",
+    "why": "is the electrophile, which AlCl₃ makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
     "fig": 0,
     "reactants": [
-      "c1ccccc1",
       "CCC(=O)Cl"
     ],
     "products": [
-      "CCC(=O)c1ccccc1"
+      "CCC#[O+]"
     ]
   },
   {
@@ -576,6 +567,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "The acylium ion is the electrophile, which AlCl₃ makes by pulling off the Cl. Its form with C≡O⁺ is why it ____.",
     "back": "never rearranges",
     "why": "is the electrophile, which AlCl₃ makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges."
+  },
+  {
+    "id": "sec:u3-fc-acyl:rx1",
+    "lesson": "u3-fc-acyl",
+    "kind": "reaction",
+    "front": "Benzene + Acylium ion, with −H⁺: what forms?",
+    "back": "1-Phenylpropan-1-one",
+    "why": "is the electrophile, which AlCl₃ makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
+    "fig": 1,
+    "reactants": [
+      "c1ccccc1",
+      "CCC#[O+]"
+    ],
+    "products": [
+      "CCC(=O)c1ccccc1"
+    ]
   },
   {
     "id": "sec:u3-fc-acyl:idea:u3-acyl-once",
@@ -606,7 +613,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u3-gk",
     "kind": "reaction",
     "front": "Toluene, with CO, HCl, AlCl₃, CuCl: what forms?",
-    "back": "2-Methylbenzaldehyde + 4-Methylbenzaldehyde",
+    "back": "Ortho product + Para product",
     "why": "The ring's group still decides the position. CH₃ is an o/p director, so the CHO lands ortho or para to it.",
     "fig": 0,
     "reactants": [
@@ -700,7 +707,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u3-nitro-red",
     "kind": "slip",
     "front": "Spot the slip: Keeping NO₂'s meta pattern after it is reduced to NH₂.",
-    "back": "The N now carries a lone pair, so the ring is an o/p activator.",
+    "back": "Look at the N again. NH₂ has a lone pair, so it now sends groups ortho and para.",
     "why": "Reducing NO₂ to NH₂ flips the ring from a meta deactivator to an o/p activator."
   },
   {
@@ -792,7 +799,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-birch:rx1",
     "lesson": "u3-birch",
     "kind": "reaction",
-    "front": "Benzoic acid, with Na, NH₃(l), EtOH: what forms?",
+    "front": "Benzoic acid, with 1. Na, NH₃(l), EtOH, 2. H₃O⁺: what forms?",
     "back": "Cyclohexa-2,5-diene-1-carboxylic acid",
     "why": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp³ carbon on each side between them.",
     "fig": 1,
@@ -846,15 +853,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-benzylic-ox:idea:u3-box-flip",
     "lesson": "u3-benzylic-ox",
     "kind": "idea",
-    "front": "Oxidising CH₃ to COOH ____, because COOH has a C=O on its first carbon.",
+    "front": "Oxidizing CH₃ to COOH ____, because COOH has a C=O on its first carbon.",
     "back": "flips o/p to meta",
-    "why": "Oxidising CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated."
+    "why": "Oxidizing CH₃ to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH₃ donated."
   },
   {
     "id": "sec:u3-benzylic-ox:slip:u3-box-tbu-alone",
     "lesson": "u3-benzylic-ox",
     "kind": "slip",
-    "front": "Spot the slip: Oxidising a tert-butyl group with KMnO₄.",
+    "front": "Spot the slip: Oxidizing a tert-butyl group with KMnO₄.",
     "back": "A tert-butyl group has no benzylic H, so it survives KMnO₄.",
     "why": "A tert-butyl group survives KMnO₄ because it has no benzylic H."
   },
@@ -864,7 +871,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Ethylbenzene, with NBS, light: what forms?",
     "back": "(1-Bromoethyl)benzene",
-    "why": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical.",
+    "why": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilizes its radical.",
     "fig": 0,
     "reactants": [
       "CCc1ccccc1"
@@ -877,9 +884,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-benzylic-br:idea:u3-bbr-meet",
     "lesson": "u3-benzylic-br",
     "kind": "idea",
-    "front": "NBS and light brominate ____, the sp³ carbon bonded to the ring, because the ring stabilises the radical there.",
+    "front": "NBS and light brominate ____, the sp³ carbon bonded to the ring, because the ring stabilizes the radical there.",
     "back": "the benzylic carbon",
-    "why": "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilises."
+    "why": "NBS and light brominate the benzylic carbon, the sp³ carbon bonded to the ring, whose radical the ring stabilizes."
   },
   {
     "id": "sec:u3-benzylic-br:idea:u3-bbr-tbu",
@@ -1017,7 +1024,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u3-blocking",
     "kind": "slip",
     "front": "Spot the slip: Brominating toluene and expecting the ortho product alone.",
-    "back": "CH₃ directs to both ortho and para, so both form. Block para to get ortho cleanly.",
+    "back": "Both form together. Block para first if you want ortho cleanly.",
     "why": "Toluene alone gives ortho and para together, because CH₃ directs to both. Blocking para is how you get the ortho product cleanly."
   },
   {
@@ -1032,7 +1039,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-seq-flip:rx0",
     "lesson": "u3-seq-flip",
     "kind": "reaction",
-    "front": "Toluene, with 1. KMnO₄, heat, 2. Br₂, FeBr₃: what forms?",
+    "front": "Toluene, with 1. KMnO₄; H₃O⁺, 2. Br₂, FeBr₃: what forms?",
     "back": "3-Bromobenzoic acid",
     "why": "Oxidation and reduction change the first atom on the ring, and with it the class.",
     "fig": 0,
@@ -1055,7 +1062,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-seq-flip:rx1",
     "lesson": "u3-seq-flip",
     "kind": "reaction",
-    "front": "Toluene, with 1. Br₂, FeBr₃, 2. KMnO₄, heat: what forms?",
+    "front": "Toluene, with 1. Br₂, FeBr₃, 2. KMnO₄; H₃O⁺: what forms?",
     "back": "4-Bromobenzoic acid",
     "why": "Oxidation and reduction change the first atom on the ring, and with it the class.",
     "fig": 1,
@@ -1086,8 +1093,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u3-seq-flip:slip:u3-seq-pnba",
     "lesson": "u3-seq-flip",
     "kind": "slip",
-    "front": "Spot the slip: Oxidising CH₃ to COOH before nitrating when the target is para.",
-    "back": "COOH directs meta. Nitrate first while CH₃ points para, then oxidise.",
+    "front": "Spot the slip: Oxidizing CH₃ to COOH before nitrating when the target is para.",
+    "back": "COOH directs meta. Nitrate first while CH₃ points para, then oxidize.",
     "why": "CH₃ sends the nitro group para (and ortho), then KMnO₄ turns CH₃ into COOH."
   },
   {

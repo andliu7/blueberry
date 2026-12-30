@@ -147,7 +147,6 @@ describe("the checkpoint sheet states its stakes, never 'Practice'", () => {
     const model = nodeSheetModel({ ...check, id: "u1-nbs", kind: "branch", state: "open" });
     expect(model.kindLabel).toBe("Optional side quest");
     expect(model.label).toContain("Optional");
-    expect(model.challenge.note).not.toMatch(/lesson/i);
     // Visibly, on the card, not only in the accessible name.
     expect(model.practiceDetail).toMatch(/^Optional side quest\./);
   });

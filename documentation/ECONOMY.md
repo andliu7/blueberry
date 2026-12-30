@@ -153,7 +153,7 @@ Not earners: watching videos, and anything a client could fabricate without an a
 | Canvas skins | 150 | Cosmetic only. Contrast floors still enforced |
 | Cloud-clear, open one branch early | 75 | Sells earliness, not access. A branch is reachable free later |
 | Scratchpad pen colours | 50 | Small, cheap, personal |
-| **Streak freeze** | **75** | Hold up to 2. Consumed automatically before the streak breaks |
+| **Streak freeze** | **75** | Hold up to 2. Consumed automatically before the streak breaks, unless the student turned it off for that one day (`settings.freezeToday`) |
 | **Streak repair** | **150** | 48h window after a break. Capped at once a month |
 | **Charge top-up** | **60** | Full refill to 20 (the cap since owner 2026-10-20) |
 
@@ -225,7 +225,10 @@ amounts are the builder's proposal except where the owner set them; `CHEST_REWAR
 | Section final | Clearing a section final or unit checkpoint (`chest_earned`, `source: "section_final"`, `ref` = the pathway chest id) | 15 diamonds | `DIAMONDS_CHEST`, the pathway chest's price since before 2026-10-20, so an old journal derives the same balance |
 | Daily quest | Completing a daily quest (derived, never journalled) | 5 diamonds | The C1 chest: five diamonds fly to the counter |
 | Daily gift | The first open of the app in a local day (`chest_earned`, `source: "daily_gift"`) | 5 diamonds | One per local day, read in the zone the student was in |
+| Study plan extras | Finishing both extras added to today's plan (derived from two `plan_extra` events) | 5 diamonds | PROPOSED 2026-12-29. One per local day. Each extra also pays 3 (`DIAMONDS_PLAN_EXTRA`), two a day at most (`PLAN_EXTRAS_PER_DAY`). For finishing, never for being right |
 | Onboarding gift | The first visit (`chest_earned`, `source: "onboarding_gift"`) | 50 diamonds | Once, ever. The owner set "fixed"; the amount is proposed. Paid 20 XP as well until 2026-11-15 |
+| Lesson gift | Clearing a lesson that does not end a section (`chest_earned`, `source: "lesson"`, `ref` = the lesson) | 3 diamonds | PROPOSED 2026-12-29. Once per lesson, ever, and only with a clear of it in the journal |
+| Schedule gift | Everything on today's study plan is done (`chest_earned`, `source: "plan_day"`) | 10 diamonds | PROPOSED 2026-12-29. Once per local day, and only on a day with study in the journal |
 
 **Tiers (owner 2026-12-25).** A tier is a name for what is already paid; it changes no amount and
 no chance. Presents go by coins: Common under 15, Rare from 15, Super rare from 50. Streak
@@ -233,10 +236,18 @@ milestones go by days, since they all pay 75: Common 7, Rare 14, Super rare 30, 
 Legendary 180 and 365. The bands are the builder's proposal. `presentTiers.ts` holds them, and the
 Chances popup is built from it and the reward table above.
 
+Every present says what earned it (owner 2026-12-29), and opening the app gives one, never two: no
+daily gift on the day of the onboarding gift. See `documentation/designs/gifts-with-reasons.md`.
+
+Flashcards inside (PROPOSED 2026-12-29, `CARD_GIFT_TIERS` in rules.ts, the only copy of the odds): a
+daily or lesson gift may hold cards as well as its coins. Common 5% (3 cards), Rare 2% (5), Legendary
+0.8% (8), Mythic 0.2% (12), coins only 92%. The first lesson gift opened always holds the first
+flashcard set, 5 cards, and nothing is rolled before it. Later cards come from finished lessons.
+
 Rules the derivation enforces, so no client can mint a chest:
 
 - The chest id is the derivation's, never the client's: `daily-gift:<local date>`,
-  `onboarding-gift`, `quest:<local date>:<quest id>`, or the pathway chest id. A duplicate earns
+  `onboarding-gift`, `quest:<local date>:<quest id>`, `plan-extras:<local date>`, or the pathway chest id. A duplicate earns
   nothing. A section final cannot claim one of the minted prefixes.
 - Opening (`chest_opened`) pays the chest's fixed reward once. A minted id opened before it was
   earned pays nothing and stays openable.

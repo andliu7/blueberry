@@ -415,54 +415,6 @@ body:has(.ns-sheet[open]) .path-start {
   overflow: hidden;
 }
 
-/* The hamburger: 44 px square around a 26 px mark with the reference's thick
-   rules, pulled to the panel's edge by its own overhang so the GLYPH lines up
-   with the cards' right edge while the TARGET keeps its 44 px. */
-.ns-menu {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-right: -0.5rem;
-  border-radius: 0.75rem;
-  border: 2px solid transparent;
-  background: transparent;
-  color: var(--bb-foreground);
-  cursor: pointer;
-}
-.ns-menu:hover {
-  border-color: var(--bb-border);
-}
-.ns-menu svg {
-  width: 1.625rem;
-  height: 1.625rem;
-}
-.ns-menu__label {
-  display: none;
-}
-/* From tablet width the guidebook key names itself and wears the outline
-   and lip of the other quiet keys, rather than floating as a bare glyph. */
-@media (min-width: 48rem) {
-  .ns-menu {
-    width: auto;
-    gap: 0.375rem;
-    margin-right: 0;
-    padding: 0 0.75rem;
-    border-color: var(--bb-border);
-    box-shadow: 0 3px 0 var(--bb-border);
-  }
-  .ns-menu__label {
-    display: inline;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--text-scale-sm);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-}
-
 /* --------------------------------------------------------------- the cards */
 
 /*
@@ -506,19 +458,63 @@ body:has(.ns-sheet[open]) .path-start {
   color: var(--bb-muted-foreground);
 }
 
-/*
-   THE RESTING CHALLENGE CARD IS FULL WIDTH (A2 round 3). It used to be half
-   width, measured off an older reference, and left a dead hole beside it on
-   every screen size. Full width, it lines up with the Practice card above.
-*/
-.ns-card--rest {
-  width: 100%;
+/* The keys, in one column: Review, then the gold Challenge. */
+.ns-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
 }
 
-/* The reaction: its two keys side by side, sharing the row, one key alone taking all of it. */
-.ns-reaction__steps {
-  color: var(--bb-muted-foreground);
+/* The Challenge key: the shared ledge key in gold, with one still diagonal
+   sheen. The sheen never moves here; the light that moves belongs to the node
+   on the path, once, when the Challenge is beaten. */
+.btn3d.ns-challenge {
+  --b3-face: var(--btn-warn);
+  --b3-lip: var(--btn-warn-lip);
+  --b3-ink: var(--btn-warn-ink);
+  position: relative;
+  overflow: hidden;
 }
+.ns-challenge__sheen {
+  position: absolute;
+  top: -80%;
+  bottom: -80%;
+  left: 12%;
+  width: 13%;
+  background: color-mix(in srgb, var(--bb-primary-foreground) 34%, transparent);
+  transform: rotate(24deg);
+}
+.ns-challenge__word {
+  position: relative;
+}
+/* The price, on the key: a bolt and a number in a light pill. */
+.ns-key__xp {
+  position: relative;
+  margin-left: 0.375rem;
+  white-space: nowrap;
+}
+.ns-key__price {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-left: 0.625rem;
+  padding: 0.0625rem 0.5rem 0.0625rem 0.3125rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.72);
+  color: var(--chip-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-scale-sm);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ns-key__bolt {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* The finished lesson's reaction: two quiet keys sharing the row. */
 .ns-reaction__keys {
   display: flex;
   gap: 0.625rem;
@@ -545,179 +541,10 @@ body:has(.ns-sheet[open]) .path-start {
 
 /* ------------------------------------------------------------- the 3D chip */
 
-/*
-   THE CHIP, per docs/reference/design-goals/BUTTON-MECHANICS.md, which
-   DESIGN-GOALS' "The buttons" says to read before building any pressable.
-   That note is explicit that depth comes from STACKED LAYERS and that "a
-   same-hue darker disc offset on Y is a shadow, and shadows are a
-   sticker-language violation", so the `box-shadow: 0 lip 0` this file used to
-   draw was the named wrong answer. It also had the press translating the
-   WHOLE control while collapsing that shadow, which changes the chip's
-   painted footprint on every press; the note's whole point is that "the
-   chip's total height does not change".
-
-   The required pattern already exists in this repo at
-   apps/web/src/tabs/pathway/pathway.css (.path-node over .path-node__face),
-   and this is that pattern, reused rather than reinvented:
-
-     the WELL   an element whose background IS the darker edge and whose
-                bottom padding is the lip's thickness. It never moves
-     the FACE   a child in flow, filling the well above the lip, carrying the
-                label and the outline. It is the only thing that moves
-     the PRESS  transform: translateY(lip) on the face. Compositor only, so
-                it cannot miss the 100 ms acknowledgement, and the well's box
-                is untouched so nothing reflows
-
-   The trigger is :active, which fires on POINTER DOWN. That is the one hard
-   rule BUTTON-MECHANICS.md exists to protect.
-*/
-.ns-chip {
-  --ns-lip: 4px;
-  display: block;
-  padding: 0 0 var(--ns-lip);
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.ns-chip__face {
-  transform: translateY(0);
-  transition: transform 80ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-.ns-chip:active .ns-chip__face {
-  transform: translateY(var(--ns-lip));
-}
-.ns-chip:focus-visible {
-  outline: 3px solid var(--bb-ring);
-  outline-offset: 4px;
-}
-
-/*
-   The Challenge card as a chip. Enabled it is pressable, so it gets the edge
-   layer and a chevron; at rest, disabled, it is the plain .ns-card the
-   picture draws. That is how the two states read apart without giving the
-   resting card a muted surface the reference does not have.
-*/
-button.ns-card--go {
-  --ns-card-lip: color-mix(in srgb, var(--bb-foreground) 24%, var(--ns-card-fill));
-  width: 50%;
-  min-width: 10rem;
-  align-self: flex-start;
-  border-radius: 1.125rem;
-  background: var(--ns-card-lip);
-  box-shadow: 0 0.125rem 0.5rem var(--ns-card-shade);
-}
-/* The well carries the drop shadow, so the face must not draw a second one
-   under itself; .ns-card's shadow is for a card that IS the outer surface. */
-button.ns-card--go .ns-chip__face {
-  min-height: 6.25rem;
-  box-shadow: none;
-}
-.ns-go {
-  flex: none;
-  display: inline-flex;
-  color: var(--bb-muted-foreground);
-}
-.ns-go svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/*
-   START (A2 round 2, 2026-10-16) is no longer drawn here. It wears the game's
-   one shared 3D key, .btn3d--primary in app/ui/press.css: the brand violet
-   face over a solid darker lip, full width, the same object as CHECK in a
-   lesson. Round 1's soft periwinkle pill was the second "primary" look on the
-   same screen. This class is only the hook that places it in the card.
-*/
+/* The first key: the shared 3D key; this class only places it. */
 .ns-start {
   align-self: stretch;
   margin-top: 0.25rem;
-}
-
-/*
-   Difficulty pips, TWO TONE, and the two tones are SOLID and HOLLOW.
-
-   Re-sampled: the filled pair are #978b7b and #9a8e80, a warm brown grey with
-   no rim, and the empty pair are #f9f6e7 INSIDE a pale hairline ring, an
-   interior two points LIGHTER than the #f7f3e8 card. That lighter interior is
-   the entire reason they read hollow.
-
-   The build inverted both halves of that. Its empty interior was --bb-secondary
-   #e0d7c3, DARKER than the card, inside a 2 px ring at a heavy grey, so all
-   four pips read as filled discs and the 2-of-4 difficulty stopped reading at
-   a glance, which is the one job this row has.
-
-   So: the filled pip is a solid disc and the empty pip is a lavender well
-   behind a 2 px ring of the same colour. A2 round 5 moved both from a warm
-   brown grey that belonged to no token family to brand violet (--bb-primary),
-   which clears the 3.0 graphics floor of WCAG 1.4.11 on the card in both
-   themes.
-*/
-/*
-   THE DIFFICULTY GROUP: the word and the dots, read as one thing.
-
-   Owner, 2026-09-23: "the dots are meaningless." They were unlabelled, not
-   unmeasured, so the fix is a legend and not a new scale. The group is what
-   the card's row now balances against the "Practice" heading, so the dots
-   keep their place on the right and the word sits just inside them.
-
-   THE WORD IS --bb-muted-foreground, the token .ns-note already draws body
-   copy with on this exact surface, so the label reads as text and the pips
-   carry the colour.
-*/
-.ns-difficulty {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.ns-difficulty__band {
-  font-family: var(--font-display);
-  font-weight: 700;
-  white-space: nowrap;
-  /* A2 round 3: full ink. The muted ink measured 3.36:1 on the white card
-     at this small size, under the 4.5 text floor. */
-  color: var(--bb-foreground);
-}
-.ns-pips {
-  display: inline-flex;
-  gap: 0.625rem;
-}
-.ns-pip {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 9999px;
-  /* A2 round 5: brand violet, solid against hollow. The warm brown-grey the
-     pips used to be belonged to no token family; now a filled pip is a solid
-     violet disc and an empty one is the same violet ring around a lavender
-     well, so the count reads by shape as well as by colour. */
-  border: 2px solid var(--bb-primary);
-  background: var(--bb-secondary);
-}
-.ns-pip.is-filled {
-  border-color: var(--bb-primary);
-  background: var(--bb-primary);
-}
-
-/* The Challenge bolt rides the heading row, left of the word (A2 round 5).
-   It used to sit alone on a row of its own under the heading. */
-.ns-titled {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-.ns-title-mark {
-  display: inline-flex;
-  flex: none;
-}
-.ns-title-mark svg {
-  width: 1.75rem;
-  height: 1.75rem;
 }
 
 /* ------------------------------------------------------ the peeking mascot */
@@ -828,6 +655,118 @@ button.ns-card--go .ns-chip__face {
  * The control that opens this is .path-unitbar in pathway.css, which carries
  * the argument for replacing the fifteen-numeral rail with a picker.
  */
+/*
+   THE POPOVER (29 Dec 2026, after Duolingo's): the sheet hangs off the pressed
+   node with a tail, in the unit card's own blue, and nothing dims behind it.
+   NodeSheet.tsx hangOff sets where it stands. A locked stop's is plain, because
+   it offers nothing to press.
+*/
+.ns-sheet[data-pop][open] {
+  position: absolute;
+  inset: auto;
+  top: var(--ns-top, 0);
+  left: var(--ns-left, 0);
+  width: min(100vw - 1.5rem, 23rem);
+  transform: none;
+  --pop-face: var(--bb-primary);
+  --pop-lip: var(--bb-primary-lip);
+  --pop-ink: var(--bb-primary-foreground);
+}
+.ns-sheet[data-pop][data-node-state="locked"] {
+  --pop-face: var(--bb-card);
+  --pop-lip: var(--bb-border);
+  --pop-ink: var(--bb-foreground);
+}
+.ns-sheet[data-pop]::backdrop {
+  background: transparent;
+}
+.ns-sheet[data-pop] .ns-grabber,
+.ns-sheet[data-pop] .ns-peek {
+  display: none;
+}
+.ns-sheet.ns-sheet[data-pop] .ns-panel {
+  gap: 0.5rem;
+  max-height: var(--ns-room, none);
+  padding: 1rem;
+  border-radius: 1.125rem;
+  background: var(--pop-face);
+  color: var(--pop-ink);
+  box-shadow: 0 4px 0 var(--pop-lip);
+}
+.ns-sheet[data-pop][data-node-state="locked"] .ns-panel {
+  border: 2px solid var(--pop-lip);
+}
+.ns-sheet[data-pop] .ns-head {
+  min-height: 0;
+}
+.ns-sheet[data-pop] .ns-head__title,
+.ns-sheet[data-pop] .ns-note,
+.ns-sheet[data-pop] .bb-h3 {
+  color: var(--pop-ink);
+}
+/* The tail: a small square on its corner, under the panel's own edge. */
+.ns-sheet[data-pop]::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--ns-tail, 50%) - 0.5rem);
+  top: -0.4375rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.1875rem;
+  background: var(--pop-face);
+  transform: rotate(45deg);
+}
+.ns-sheet[data-pop="above"]::before {
+  top: auto;
+  bottom: -0.6875rem;
+  background: var(--pop-lip);
+}
+.ns-sheet[data-pop="below"][data-node-state="locked"]::before {
+  background: var(--pop-lip);
+}
+.ns-sheet[data-pop][open] .ns-panel {
+  animation: ns-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ns-pop-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ns-sheet[data-pop][open] .ns-panel {
+    animation: none;
+  }
+}
+html[data-motion="reduced"] .ns-sheet[data-pop][open] .ns-panel {
+  animation: none;
+}
+/* On the blue: the main key is white, the quiet ones and the focus rings turn white. */
+.ns-sheet[data-pop]:not([data-node-state="locked"]) .btn3d--ghost {
+  --b3-ink: var(--pop-ink);
+  --btn-ghost-hover: rgb(255 255 255 / 0.14);
+}
+.ns-sheet[data-pop] .btn3d:focus-visible {
+  outline-color: var(--pop-ink);
+}
+.ns-sheet[data-pop] .btn3d.ns-start {
+  --b3-face: var(--bb-primary-foreground);
+  --b3-lip: color-mix(in srgb, var(--bb-primary-foreground) 74%, var(--bb-primary));
+  --b3-rim: transparent;
+  --b3-ink: var(--bb-primary);
+}
+.ns-sheet[data-pop] .ns-saved {
+  color: var(--pop-ink);
+}
+/* With nothing to press, focus goes to the dialog itself. The ring follows the panel's own rounded edge. */
+.ns-sheet:focus-visible {
+  outline: none;
+}
+.ns-sheet:focus-visible .ns-panel {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
 /*
  * THE LIST, in place (owner, 2026-10-17: "not the whole screen"). It sits
  * under the unit bar where the road was; the app header and the desktop rail
@@ -1364,9 +1303,5 @@ html[data-motion="reduced"] .path-unitmenu > li {
 @media (prefers-reduced-motion: reduce) {
   .ns-sheet[open] .ns-panel {
     animation: none;
-  }
-  .ns-chip__face,
-  button.ns-card--go .ns-chip__face {
-    transition: none;
   }
 }

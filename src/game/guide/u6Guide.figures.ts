@@ -88,32 +88,32 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CC(C)=O",
         "figure": {
           "w": 57.6,
-          "h": 64.1,
+          "h": 57.5,
           "bonds": [
             {
               "x1": 49.6,
-              "y1": 52.8,
+              "y1": 49.5,
               "x2": 28.8,
-              "y2": 40.7
+              "y2": 37.4
             },
             {
               "x1": 28.8,
-              "y1": 40.7,
+              "y1": 37.4,
               "x2": 8.0,
-              "y2": 52.6
+              "y2": 49.3
             },
             {
               "x1": 28.8,
-              "y1": 40.7,
+              "y1": 37.4,
               "x2": 28.9,
-              "y2": 25.7,
+              "y2": 22.4,
               "order": 2
             }
           ],
           "labels": [
             {
               "x": 28.9,
-              "y": 21.7,
+              "y": 18.4,
               "t": "O"
             }
           ]
@@ -268,31 +268,31 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCC(C)=O",
         "figure": {
           "w": 59.2,
-          "h": 93.4,
+          "h": 76.0,
           "bonds": [
             {
               "x1": 51.1,
-              "y1": 16.7,
+              "y1": 8.0,
               "x2": 51.2,
-              "y2": 40.7
+              "y2": 32.0
             },
             {
               "x1": 51.2,
-              "y1": 40.7,
+              "y1": 32.0,
               "x2": 30.4,
-              "y2": 52.7
+              "y2": 44.0
             },
             {
               "x1": 30.4,
-              "y1": 52.7,
+              "y1": 44.0,
               "x2": 30.5,
-              "y2": 76.7
+              "y2": 68.0
             },
             {
               "x1": 30.4,
-              "y1": 52.7,
+              "y1": 44.0,
               "x2": 17.4,
-              "y2": 45.3,
+              "y2": 36.6,
               "order": 2,
               "hi": true
             }
@@ -300,7 +300,7 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           "labels": [
             {
               "x": 9.6,
-              "y": 45.8,
+              "y": 37.1,
               "t": "O",
               "hi": true
             }
@@ -317,37 +317,37 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCOC(C)=O",
         "figure": {
           "w": 99.1,
-          "h": 93.4,
+          "h": 62.8,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 64.8,
+              "y1": 49.5,
               "x2": 28.8,
-              "y2": 52.8
+              "y2": 37.5
             },
             {
               "x1": 28.8,
-              "y1": 52.8,
+              "y1": 37.5,
               "x2": 41.8,
-              "y2": 60.3
+              "y2": 45.0
             },
             {
               "x1": 57.4,
-              "y1": 60.2,
+              "y1": 44.9,
               "x2": 70.3,
-              "y2": 52.7
+              "y2": 37.4
             },
             {
               "x1": 70.3,
-              "y1": 52.7,
+              "y1": 37.4,
               "x2": 91.1,
-              "y2": 64.7
+              "y2": 49.4
             },
             {
               "x1": 70.3,
-              "y1": 52.7,
+              "y1": 37.4,
               "x2": 70.3,
-              "y2": 37.7,
+              "y2": 22.4,
               "order": 2,
               "hi": true
             }
@@ -355,12 +355,12 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           "labels": [
             {
               "x": 49.6,
-              "y": 69.8,
+              "y": 54.5,
               "t": "O"
             },
             {
               "x": 70.3,
-              "y": 33.7,
+              "y": 18.4,
               "t": "O",
               "hi": true
             }
@@ -370,6 +370,117 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "pair": [
+        {
+          "kind": "mol",
+          "smiles": "CC(=O)O.CC(=O)O",
+          "figure": {
+            "w": 126.7,
+            "h": 89.5,
+            "bonds": [
+              {
+                "x1": 118.7,
+                "y1": 44.8,
+                "x2": 94.7,
+                "y2": 44.8
+              },
+              {
+                "x1": 94.7,
+                "y1": 44.8,
+                "x2": 89.0,
+                "y2": 58.6,
+                "order": 2
+              },
+              {
+                "x1": 94.7,
+                "y1": 44.8,
+                "x2": 89.0,
+                "y2": 30.9
+              },
+              {
+                "x1": 77.2,
+                "y1": 19.1,
+                "x2": 71.7,
+                "y2": 16.8
+              },
+              {
+                "x1": 8.0,
+                "y1": 44.8,
+                "x2": 32.0,
+                "y2": 44.8
+              },
+              {
+                "x1": 32.0,
+                "y1": 44.8,
+                "x2": 37.7,
+                "y2": 30.9,
+                "order": 2
+              },
+              {
+                "x1": 32.0,
+                "y1": 44.8,
+                "x2": 37.7,
+                "y2": 58.6
+              },
+              {
+                "x1": 49.5,
+                "y1": 70.4,
+                "x2": 55.0,
+                "y2": 72.7
+              }
+            ],
+            "labels": [
+              {
+                "x": 85.5,
+                "y": 72.0,
+                "t": "O"
+              },
+              {
+                "x": 85.5,
+                "y": 27.6,
+                "t": "O"
+              },
+              {
+                "x": 63.4,
+                "y": 18.4,
+                "t": "H"
+              },
+              {
+                "x": 41.2,
+                "y": 27.6,
+                "t": "O"
+              },
+              {
+                "x": 41.2,
+                "y": 72.0,
+                "t": "O"
+              },
+              {
+                "x": 63.4,
+                "y": 81.2,
+                "t": "H"
+              }
+            ],
+            "links": [
+              {
+                "x1": 53.2,
+                "y1": 17.6,
+                "x2": 51.3,
+                "y2": 18.4
+              },
+              {
+                "x1": 73.5,
+                "y1": 71.9,
+                "x2": 75.4,
+                "y2": 71.1
+              }
+            ]
+          },
+          "name": "Two acetic acids, held by two H bonds"
+        }
+      ]
+    },
     "placeholder": true
   },
   "u6-hnmr": {
@@ -427,44 +538,44 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCC(=O)CC",
         "figure": {
           "w": 99.1,
-          "h": 76.0,
+          "h": 57.4,
           "bonds": [
             {
               "x1": 91.1,
-              "y1": 46.7,
+              "y1": 37.4,
               "x2": 70.3,
-              "y2": 58.7
+              "y2": 49.4
             },
             {
               "x1": 70.3,
-              "y1": 58.7,
+              "y1": 49.4,
               "x2": 49.6,
-              "y2": 46.7
+              "y2": 37.4
             },
             {
               "x1": 49.6,
-              "y1": 46.7,
+              "y1": 37.4,
               "x2": 49.6,
-              "y2": 31.7,
+              "y2": 22.4,
               "order": 2
             },
             {
               "x1": 49.6,
-              "y1": 46.7,
+              "y1": 37.4,
               "x2": 28.8,
-              "y2": 58.7
+              "y2": 49.4
             },
             {
               "x1": 28.8,
-              "y1": 58.7,
+              "y1": 49.4,
               "x2": 8.0,
-              "y2": 46.7
+              "y2": 37.4
             }
           ],
           "labels": [
             {
               "x": 49.6,
-              "y": 27.7,
+              "y": 18.4,
               "t": "O"
             }
           ]
@@ -480,44 +591,44 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "COC(C)(C)C",
         "figure": {
           "w": 78.4,
-          "h": 76.0,
+          "h": 54.2,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 39.7,
+              "y1": 28.8,
               "x2": 21.0,
-              "y2": 47.2,
+              "y2": 36.3,
               "hi": true
             },
             {
               "x1": 36.6,
-              "y1": 47.2,
+              "y1": 36.3,
               "x2": 49.6,
-              "y2": 39.7
+              "y2": 28.8
             },
             {
               "x1": 49.6,
-              "y1": 39.7,
+              "y1": 28.8,
               "x2": 37.5,
-              "y2": 18.9
+              "y2": 8.0
             },
             {
               "x1": 49.6,
-              "y1": 39.7,
+              "y1": 28.8,
               "x2": 61.5,
-              "y2": 18.9
+              "y2": 8.0
             },
             {
               "x1": 49.6,
-              "y1": 39.7,
+              "y1": 28.8,
               "x2": 70.4,
-              "y2": 51.7
+              "y2": 40.8
             }
           ],
           "labels": [
             {
               "x": 28.8,
-              "y": 56.8,
+              "y": 45.9,
               "t": "O",
               "hi": true
             }
@@ -530,32 +641,32 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u6-split": {
-    "caption": "Count the H on the carbons next door, never the set's own, then add one. A C=O carbon with no H leaves its neighbour a singlet.",
+    "caption": "Count the H on the carbons next door, never the set's own, then add one. A C=O carbon with no H leaves its neighbor a singlet.",
     "panels": [
       {
         "kind": "mol",
         "smiles": "CCCl",
         "figure": {
           "w": 63.8,
-          "h": 62.8,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 55.8,
-              "y1": 34.7,
+              "y1": 20.0,
               "x2": 35.0,
-              "y2": 22.7
+              "y2": 8.0
             },
             {
               "x1": 35.0,
-              "y1": 22.7,
+              "y1": 8.0,
               "x2": 22.0,
-              "y2": 30.2
+              "y2": 15.5
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 39.7,
+              "y": 25.0,
               "t": "Cl"
             }
           ]
@@ -571,32 +682,32 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CC(C)Cl",
         "figure": {
           "w": 57.6,
-          "h": 62.8,
+          "h": 57.5,
           "bonds": [
             {
               "x1": 49.6,
-              "y1": 52.1,
+              "y1": 49.5,
               "x2": 28.8,
-              "y2": 40.0
+              "y2": 37.4
             },
             {
               "x1": 28.8,
-              "y1": 40.0,
+              "y1": 37.4,
               "x2": 8.0,
-              "y2": 51.9
+              "y2": 49.3
             },
             {
               "x1": 28.8,
-              "y1": 40.0,
+              "y1": 37.4,
               "x2": 28.9,
-              "y2": 25.0,
+              "y2": 22.4,
               "hi": true
             }
           ],
           "labels": [
             {
               "x": 28.9,
-              "y": 21.0,
+              "y": 18.4,
               "t": "Cl",
               "hi": true
             }
@@ -667,6 +778,47 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "focus": true
       }
     ],
+    "draws": {
+      "sextet": [
+        {
+          "kind": "mol",
+          "smiles": "CCCCl",
+          "figure": {
+            "w": 84.6,
+            "h": 33.4,
+            "bonds": [
+              {
+                "x1": 76.6,
+                "y1": 8.0,
+                "x2": 55.8,
+                "y2": 20.0,
+                "hi": true
+              },
+              {
+                "x1": 55.8,
+                "y1": 20.0,
+                "x2": 35.0,
+                "y2": 8.0
+              },
+              {
+                "x1": 35.0,
+                "y1": 8.0,
+                "x2": 22.0,
+                "y2": 15.5
+              }
+            ],
+            "labels": [
+              {
+                "x": 14.2,
+                "y": 25.0,
+                "t": "Cl"
+              }
+            ]
+          },
+          "name": "1-Chloropropane: the middle CH₂ has six lines"
+        }
+      ]
+    },
     "placeholder": true
   },
   "u6-shift": {
@@ -677,32 +829,32 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCCCl",
         "figure": {
           "w": 84.6,
-          "h": 76.0,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 76.6,
-              "y1": 29.3,
+              "y1": 8.0,
               "x2": 55.8,
-              "y2": 41.3
+              "y2": 20.0
             },
             {
               "x1": 55.8,
-              "y1": 41.3,
+              "y1": 20.0,
               "x2": 35.0,
-              "y2": 29.3
+              "y2": 8.0
             },
             {
               "x1": 35.0,
-              "y1": 29.3,
+              "y1": 8.0,
               "x2": 22.0,
-              "y2": 36.8,
+              "y2": 15.5,
               "hi": true
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 46.3,
+              "y": 25.0,
               "t": "Cl",
               "hi": true
             }
@@ -773,31 +925,31 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCCC=O",
         "figure": {
           "w": 100.8,
-          "h": 76.0,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 34.8,
+              "y1": 13.5,
               "x2": 28.8,
-              "y2": 46.7
+              "y2": 25.4
             },
             {
               "x1": 28.8,
-              "y1": 46.7,
+              "y1": 25.4,
               "x2": 49.6,
-              "y2": 34.7
+              "y2": 13.4
             },
             {
               "x1": 49.6,
-              "y1": 34.7,
+              "y1": 13.4,
               "x2": 70.4,
-              "y2": 46.7
+              "y2": 25.4
             },
             {
               "x1": 70.4,
-              "y1": 46.7,
+              "y1": 25.4,
               "x2": 83.3,
-              "y2": 39.2,
+              "y2": 17.9,
               "order": 2,
               "hi": true
             }
@@ -805,7 +957,7 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           "labels": [
             {
               "x": 91.1,
-              "y": 39.7,
+              "y": 18.4,
               "t": "O",
               "hi": true
             }
@@ -825,19 +977,19 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCC",
         "figure": {
           "w": 57.6,
-          "h": 76.0,
+          "h": 28.1,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 43.8,
+              "y1": 19.9,
               "x2": 28.8,
-              "y2": 31.9
+              "y2": 8.0
             },
             {
               "x1": 28.8,
-              "y1": 31.9,
+              "y1": 8.0,
               "x2": 49.6,
-              "y2": 44.0
+              "y2": 20.1
             }
           ]
         },
@@ -852,26 +1004,26 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCBr",
         "figure": {
           "w": 63.8,
-          "h": 76.0,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 55.8,
-              "y1": 41.3,
+              "y1": 20.0,
               "x2": 35.0,
-              "y2": 29.3
+              "y2": 8.0
             },
             {
               "x1": 35.0,
-              "y1": 29.3,
+              "y1": 8.0,
               "x2": 22.0,
-              "y2": 36.8,
+              "y2": 15.5,
               "hi": true
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 46.3,
+              "y": 25.0,
               "t": "Br",
               "hi": true
             }
@@ -937,25 +1089,25 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCCl",
         "figure": {
           "w": 63.8,
-          "h": 57.5,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 55.8,
-              "y1": 32.1,
+              "y1": 20.0,
               "x2": 35.0,
-              "y2": 20.1
+              "y2": 8.0
             },
             {
               "x1": 35.0,
-              "y1": 20.1,
+              "y1": 8.0,
               "x2": 22.0,
-              "y2": 27.6
+              "y2": 15.5
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 37.1,
+              "y": 25.0,
               "t": "Cl"
             }
           ]
@@ -1011,37 +1163,37 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CC(C)(C)Cl",
         "figure": {
           "w": 57.6,
-          "h": 57.5,
+          "h": 54.2,
           "bonds": [
             {
               "x1": 16.9,
-              "y1": 14.9,
+              "y1": 13.3,
               "x2": 28.8,
-              "y2": 35.8
+              "y2": 34.2
             },
             {
               "x1": 28.8,
-              "y1": 35.8,
+              "y1": 34.2,
               "x2": 49.6,
-              "y2": 47.8
+              "y2": 46.2
             },
             {
               "x1": 28.8,
-              "y1": 35.8,
+              "y1": 34.2,
               "x2": 8.0,
-              "y2": 47.7
+              "y2": 46.1
             },
             {
               "x1": 28.8,
-              "y1": 35.8,
+              "y1": 34.2,
               "x2": 36.4,
-              "y2": 22.8
+              "y2": 21.2
             }
           ],
           "labels": [
             {
               "x": 40.9,
-              "y": 20.0,
+              "y": 18.4,
               "t": "Cl"
             }
           ]
@@ -1060,31 +1212,31 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCCO",
         "figure": {
           "w": 84.6,
-          "h": 57.5,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 76.6,
-              "y1": 20.1,
+              "y1": 8.0,
               "x2": 55.8,
-              "y2": 32.1
+              "y2": 20.0
             },
             {
               "x1": 55.8,
-              "y1": 32.1,
+              "y1": 20.0,
               "x2": 35.0,
-              "y2": 20.1
+              "y2": 8.0
             },
             {
               "x1": 35.0,
-              "y1": 20.1,
+              "y1": 8.0,
               "x2": 22.0,
-              "y2": 27.6
+              "y2": 15.5
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 37.1,
+              "y": 25.0,
               "t": "OH"
             }
           ]
@@ -1140,31 +1292,31 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCOC",
         "figure": {
           "w": 78.4,
-          "h": 57.5,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 70.4,
-              "y1": 32.1,
+              "y1": 20.0,
               "x2": 49.6,
-              "y2": 20.1
+              "y2": 8.0
             },
             {
               "x1": 49.6,
-              "y1": 20.1,
+              "y1": 8.0,
               "x2": 36.6,
-              "y2": 27.6
+              "y2": 15.5
             },
             {
               "x1": 21.0,
-              "y1": 27.6,
+              "y1": 15.5,
               "x2": 8.0,
-              "y2": 20.1
+              "y2": 8.0
             }
           ],
           "labels": [
             {
               "x": 28.8,
-              "y": 37.2,
+              "y": 25.1,
               "t": "O"
             }
           ]
@@ -1183,37 +1335,37 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CC(C)(C)O",
         "figure": {
           "w": 57.6,
-          "h": 100.0,
+          "h": 54.2,
           "bonds": [
             {
               "x1": 16.9,
-              "y1": 36.2,
+              "y1": 13.3,
               "x2": 28.8,
-              "y2": 57.1
+              "y2": 34.2
             },
             {
               "x1": 28.8,
-              "y1": 57.1,
+              "y1": 34.2,
               "x2": 49.6,
-              "y2": 69.1
+              "y2": 46.2
             },
             {
               "x1": 28.8,
-              "y1": 57.1,
+              "y1": 34.2,
               "x2": 8.0,
-              "y2": 69.0
+              "y2": 46.1
             },
             {
               "x1": 28.8,
-              "y1": 57.1,
+              "y1": 34.2,
               "x2": 36.4,
-              "y2": 44.1
+              "y2": 21.2
             }
           ],
           "labels": [
             {
               "x": 40.9,
-              "y": 41.3,
+              "y": 18.4,
               "t": "OH"
             }
           ]
@@ -1441,61 +1593,61 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "Cc1ccccc1C",
         "figure": {
           "w": 78.4,
-          "h": 88.0,
+          "h": 64.0,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 68.0,
+              "y1": 56.0,
               "x2": 28.8,
-              "y2": 56.0
+              "y2": 44.0
             },
             {
               "x1": 28.8,
-              "y1": 56.0,
+              "y1": 44.0,
               "x2": 49.6,
-              "y2": 68.0,
+              "y2": 56.0,
               "order": 2,
               "inner": -1
             },
             {
               "x1": 49.6,
-              "y1": 68.0,
+              "y1": 56.0,
               "x2": 70.4,
-              "y2": 56.0
+              "y2": 44.0
             },
             {
               "x1": 70.4,
-              "y1": 56.0,
+              "y1": 44.0,
               "x2": 70.4,
-              "y2": 32.0,
+              "y2": 20.0,
               "order": 2,
               "inner": -1
             },
             {
               "x1": 70.4,
-              "y1": 32.0,
+              "y1": 20.0,
               "x2": 49.6,
-              "y2": 20.0
+              "y2": 8.0
             },
             {
               "x1": 49.6,
+              "y1": 8.0,
+              "x2": 28.8,
+              "y2": 20.0,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 28.8,
+              "y1": 20.0,
+              "x2": 8.0,
+              "y2": 8.0
+            },
+            {
+              "x1": 28.8,
               "y1": 20.0,
               "x2": 28.8,
-              "y2": 32.0,
-              "order": 2,
-              "inner": -1
-            },
-            {
-              "x1": 28.8,
-              "y1": 32.0,
-              "x2": 8.0,
-              "y2": 20.0
-            },
-            {
-              "x1": 28.8,
-              "y1": 32.0,
-              "x2": 28.8,
-              "y2": 56.0
+              "y2": 44.0
             }
           ]
         },
@@ -1579,59 +1731,59 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "Cc1ccc(C)cc1",
         "figure": {
           "w": 99.2,
-          "h": 88.0,
+          "h": 64.0,
           "bonds": [
             {
               "x1": 8.0,
-              "y1": 68.0,
-              "x2": 28.8,
-              "y2": 56.0
-            },
-            {
-              "x1": 28.8,
               "y1": 56.0,
               "x2": 28.8,
-              "y2": 32.0
+              "y2": 44.0
             },
             {
               "x1": 28.8,
-              "y1": 32.0,
+              "y1": 44.0,
+              "x2": 28.8,
+              "y2": 20.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 20.0,
               "x2": 49.6,
-              "y2": 20.0,
+              "y2": 8.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 49.6,
-              "y1": 20.0,
+              "y1": 8.0,
               "x2": 70.4,
-              "y2": 32.0
-            },
-            {
-              "x1": 70.4,
-              "y1": 32.0,
-              "x2": 91.2,
               "y2": 20.0
             },
             {
               "x1": 70.4,
-              "y1": 32.0,
+              "y1": 20.0,
+              "x2": 91.2,
+              "y2": 8.0
+            },
+            {
+              "x1": 70.4,
+              "y1": 20.0,
               "x2": 70.4,
-              "y2": 56.0,
+              "y2": 44.0,
               "order": 2,
               "inner": 1
             },
             {
               "x1": 70.4,
-              "y1": 56.0,
+              "y1": 44.0,
               "x2": 49.6,
-              "y2": 68.0
+              "y2": 56.0
             },
             {
               "x1": 49.6,
-              "y1": 68.0,
+              "y1": 56.0,
               "x2": 28.8,
-              "y2": 56.0,
+              "y2": 44.0,
               "order": 2,
               "inner": 1
             }
@@ -1648,74 +1800,74 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CC(C)(C)c1ccccc1",
         "figure": {
           "w": 99.1,
-          "h": 88.0,
+          "h": 85.0,
           "bonds": [
             {
               "x1": 40.9,
-              "y1": 78.4,
+              "y1": 76.9,
               "x2": 28.8,
-              "y2": 57.6
+              "y2": 56.1
             },
             {
               "x1": 28.8,
-              "y1": 57.6,
+              "y1": 56.1,
               "x2": 16.9,
-              "y2": 78.5
+              "y2": 77.0
             },
             {
               "x1": 28.8,
-              "y1": 57.6,
+              "y1": 56.1,
               "x2": 8.0,
-              "y2": 45.7
+              "y2": 44.2
             },
             {
               "x1": 28.8,
-              "y1": 57.6,
+              "y1": 56.1,
               "x2": 49.6,
-              "y2": 45.6,
+              "y2": 44.1,
               "hi": true
             },
             {
               "x1": 49.6,
-              "y1": 45.6,
+              "y1": 44.1,
               "x2": 70.4,
-              "y2": 57.5,
+              "y2": 56.0,
               "order": 2,
               "inner": -1
             },
             {
               "x1": 70.4,
-              "y1": 57.5,
+              "y1": 56.0,
               "x2": 91.1,
-              "y2": 45.4
+              "y2": 43.9
             },
             {
               "x1": 91.1,
-              "y1": 45.4,
+              "y1": 43.9,
               "x2": 91.1,
-              "y2": 21.4,
+              "y2": 19.9,
               "order": 2,
               "inner": -1
             },
             {
               "x1": 91.1,
-              "y1": 21.4,
+              "y1": 19.9,
               "x2": 70.2,
-              "y2": 9.5
+              "y2": 8.0
             },
             {
               "x1": 70.2,
-              "y1": 9.5,
+              "y1": 8.0,
               "x2": 49.5,
-              "y2": 21.6,
+              "y2": 20.1,
               "order": 2,
               "inner": -1
             },
             {
               "x1": 49.5,
-              "y1": 21.6,
+              "y1": 20.1,
               "x2": 49.6,
-              "y2": 45.6
+              "y2": 44.1
             }
           ]
         },
@@ -1726,26 +1878,32 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u6-ms": {
-    "caption": "One Br gives two molecular ion peaks two units apart, nearly the same height. One Cl gives an M+2 about a third of M. One N makes M odd.",
+    "caption": "One Br gives two molecular ion peaks two units apart, nearly the same height. One Cl gives an M+2 about a third of M. One N makes M odd. Hexan-2-one loses its butyl by alpha cleavage and leaves CH₃C≡O⁺.",
     "panels": [
       {
         "kind": "mol",
         "smiles": "CBr",
         "figure": {
-          "w": 46.2,
-          "h": 33.4,
+          "w": 62.6,
+          "h": 26.8,
           "bonds": [
             {
-              "x1": 8.0,
-              "y1": 16.7,
-              "x2": 23.0,
-              "y2": 16.7
+              "x1": 31.3,
+              "y1": 13.4,
+              "x2": 39.3,
+              "y2": 13.4
             }
           ],
           "labels": [
             {
-              "x": 32.0,
-              "y": 21.7,
+              "x": 29.4,
+              "y": 18.4,
+              "t": "H_3C",
+              "anchor": "end"
+            },
+            {
+              "x": 48.3,
+              "y": 18.4,
               "t": "Br",
               "hi": true
             }
@@ -1829,8 +1987,215 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         },
         "name": "Propan-1-amine: M⁺ at m/z 59",
         "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCCC(C)=O",
+        "figure": {
+          "w": 119.9,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 37.6,
+              "x2": 28.8,
+              "y2": 49.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 49.5,
+              "x2": 49.6,
+              "y2": 37.5
+            },
+            {
+              "x1": 49.6,
+              "y1": 37.5,
+              "x2": 70.4,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 49.4,
+              "x2": 91.1,
+              "y2": 37.4
+            },
+            {
+              "x1": 91.1,
+              "y1": 37.4,
+              "x2": 111.9,
+              "y2": 49.4
+            },
+            {
+              "x1": 91.1,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 22.4,
+              "order": 2
+            }
+          ],
+          "labels": [
+            {
+              "x": 91.1,
+              "y": 18.4,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Hexan-2-one"
+      },
+      {
+        "kind": "arrow",
+        "over": "α cleavage",
+        "under": "−C₄H₉•"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC#[O+]",
+        "figure": {
+          "w": 62.2,
+          "h": 46.3,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 38.3,
+              "x2": 28.8,
+              "y2": 26.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 26.4,
+              "x2": 41.8,
+              "y2": 19.0,
+              "order": 3,
+              "hi": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 49.7,
+              "y": 19.5,
+              "t": "O^+",
+              "hi": true
+            },
+            {
+              "x": 61.0,
+              "y": 13.0,
+              "t": "··"
+            }
+          ]
+        },
+        "name": "Acylium ion: m/z 43",
+        "focus": true
       }
     ],
+    "draws": {
+      "mclafferty": [
+        {
+          "kind": "mol",
+          "smiles": "CCCCC(C)=O",
+          "figure": {
+            "w": 119.9,
+            "h": 57.5,
+            "bonds": [
+              {
+                "x1": 8.0,
+                "y1": 37.6,
+                "x2": 28.8,
+                "y2": 49.5
+              },
+              {
+                "x1": 28.8,
+                "y1": 49.5,
+                "x2": 49.6,
+                "y2": 37.5
+              },
+              {
+                "x1": 49.6,
+                "y1": 37.5,
+                "x2": 70.4,
+                "y2": 49.4
+              },
+              {
+                "x1": 70.4,
+                "y1": 49.4,
+                "x2": 91.1,
+                "y2": 37.4
+              },
+              {
+                "x1": 91.1,
+                "y1": 37.4,
+                "x2": 111.9,
+                "y2": 49.4
+              },
+              {
+                "x1": 91.1,
+                "y1": 37.4,
+                "x2": 91.1,
+                "y2": 22.4,
+                "order": 2
+              }
+            ],
+            "labels": [
+              {
+                "x": 91.1,
+                "y": 18.4,
+                "t": "O"
+              }
+            ]
+          },
+          "name": "Hexan-2-one"
+        },
+        {
+          "kind": "arrow",
+          "over": "McLafferty",
+          "under": "−propene"
+        },
+        {
+          "kind": "mol",
+          "smiles": "C=C(C)O",
+          "figure": {
+            "w": 63.8,
+            "h": 57.4,
+            "bonds": [
+              {
+                "x1": 28.9,
+                "y1": 8.0,
+                "x2": 28.8,
+                "y2": 32.0,
+                "order": 2,
+                "hi": true
+              },
+              {
+                "x1": 28.8,
+                "y1": 32.0,
+                "x2": 8.0,
+                "y2": 44.0
+              },
+              {
+                "x1": 28.8,
+                "y1": 32.0,
+                "x2": 41.8,
+                "y2": 39.5,
+                "hi": true
+              }
+            ],
+            "labels": [
+              {
+                "x": 49.6,
+                "y": 49.1,
+                "t": "OH",
+                "hi": true
+              }
+            ]
+          },
+          "name": "Prop-1-en-2-ol: the enol piece, m/z 58",
+          "focus": true
+        }
+      ]
+    },
     "placeholder": true
   },
   "u6-2d": {
@@ -1841,31 +2206,31 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
         "smiles": "CCCCl",
         "figure": {
           "w": 84.6,
-          "h": 76.0,
+          "h": 33.4,
           "bonds": [
             {
               "x1": 76.6,
-              "y1": 29.3,
+              "y1": 8.0,
               "x2": 55.8,
-              "y2": 41.3
+              "y2": 20.0
             },
             {
               "x1": 55.8,
-              "y1": 41.3,
+              "y1": 20.0,
               "x2": 35.0,
-              "y2": 29.3
+              "y2": 8.0
             },
             {
               "x1": 35.0,
-              "y1": 29.3,
+              "y1": 8.0,
               "x2": 22.0,
-              "y2": 36.8
+              "y2": 15.5
             }
           ],
           "labels": [
             {
               "x": 14.2,
-              "y": 46.3,
+              "y": 25.0,
               "t": "Cl"
             }
           ]
@@ -1990,8 +2355,7 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 28.8,
               "y1": 20.0,
               "x2": 49.6,
-              "y2": 8.0,
-              "hi": true
+              "y2": 8.0
             },
             {
               "x1": 49.6,
@@ -2034,8 +2398,7 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 91.1,
               "y1": 20.0,
               "x2": 70.4,
-              "y2": 8.0,
-              "hi": true
+              "y2": 8.0
             },
             {
               "x1": 70.4,
@@ -2049,8 +2412,7 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
               "x1": 49.6,
               "y1": 20.0,
               "x2": 28.8,
-              "y2": 8.0,
-              "hi": true
+              "y2": 8.0
             },
             {
               "x1": 28.8,

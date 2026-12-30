@@ -36,7 +36,7 @@ M. Malonic and acetoacetic: alkylate (H), hydrolyse every ester (acyl C-OR cut,
    C=O (the CO2H carbon and its oxygens leave as CO2).
 K. Conjugate addition: on C=C-C=O (or C=C-C#N) the nucleophile bonds to the
    beta carbon and the C=C goes single. 1,2-addition bonds to the C=O carbon.
-   Which reagents add 1,4 (cuprates, stabilised enolates, enamines) and which
+   Which reagents add 1,4 (cuprates, stabilized enolates, enamines) and which
    add 1,2 (Grignards) is a convention.
 N. Enamine and iminium: a secondary amine N replaces the C=O oxygen; the
    enamine carbon bonds to the electrophile, and hydrolysis swaps the C=N(+)
@@ -1025,6 +1025,8 @@ SITE_SMARTS = [
     ("phenol", "[OX2H1]c"),
     ("alcohol", "[OX2H1][CX4]"),
     ("water", "[OX2H2]"),
+    # Two esters: MALONATE_PKA in pka.ts, near 13, not the ladder's class value of 10.
+    ("malonate_ch", "[CX4;!H0]([CX3](=[OX1])[OX2][#6])[CX3](=[OX1])[OX2][#6]"),
     ("beta_dicarbonyl_alpha_ch", "[CX4;!H0]([CX3]=[OX1])[CX3]=[OX1]"),
     ("ketone_alpha_ch", ALPHA_KETO),
     ("ester_alpha_ch", ALPHA_ESTER),
@@ -1230,7 +1232,7 @@ def intra_aldols(smi: str) -> dict[int, set[str]]:
 RING_CONV = "five- and six-membered rings form; three-, four- and seven-membered rings do not compete"
 
 
-def favoured(sizes: dict[int, set[str]]) -> tuple[int | None, str | None]:
+def favored(sizes: dict[int, set[str]]) -> tuple[int | None, str | None]:
     """The one 5- or 6-membered ring (convention), and its one product."""
     ok = [s for s in sizes if s in (5, 6)]
     if len(ok) != 1:
@@ -1363,7 +1365,7 @@ def michael(donor: str, acceptor: str) -> str:
     return conj_add(acceptor, with_dummy(donor, central(donor)))
 
 
-CONJ_CONV = "cuprates and stabilised enolates add 1,4; Grignard and organolithium reagents add 1,2"
+CONJ_CONV = "cuprates and stabilized enolates add 1,4; Grignard and organolithium reagents add 1,2"
 
 
 # -- Rule N: enamines, iminium ions, Mannich, Reformatsky
@@ -1487,7 +1489,7 @@ def first(got: list[str]) -> str:
 
 def node_tautomer() -> None:
     node = "u9-tautomer"
-    pick(node, "u9-tau-meet", "A trace of acid lets propan-2-one tautomerise. Spot its enol.",
+    pick(node, "u9-tau-meet", "A trace of acid lets propan-2-one tautomerize. Spot its enol.",
          [o("enol", "C=C(C)O", "prop-1-en-2-ol", "An α-H moves to the oxygen as the C=O becomes C=C. The atoms stay the same; only one H and one π bond move."),
           o("alc", "CC(C)O", "propan-2-ol", "Propan-2-ol has two more H, so it is a reduction product. A tautomer keeps the formula."),
           o("allyl", "C=CCO", "prop-2-en-1-ol", "The OH has moved to a different carbon. In an enol the OH sits on the carbon that held the C=O.")],
@@ -1517,9 +1519,9 @@ def node_tautomer() -> None:
 
     pick(node, "u9-tau-keto", "Cyclohex-1-en-1-ol settles to its keto form. Pick that keto form.",
          [o("k", S["chx"], "cyclohexanone", "The H on the OH returns to the α-carbon as the C=C becomes C=O."),
-          o("ol", "OC1CCCCC1", "cyclohexanol", "Cyclohexanol has two more H, but tautomerisation only moves one."),
+          o("ol", "OC1CCCCC1", "cyclohexanol", "Cyclohexanol has two more H, but tautomerization only moves one."),
           o("enone", "O=C1C=CCCC1", "cyclohex-2-en-1-one", "Two H are missing here, but a tautomer keeps the formula.")],
-         [keto_form("OC1=CCCCC1")], "k", "The keto form is the favoured tautomer. Left to itself, a simple enol settles back to it.",
+         [keto_form("OC1=CCCCC1")], "k", "The keto form is the favored tautomer. Left to itself, a simple enol settles back to it.",
          prov("keto form from RDKit's tautomer canonicaliser", CH_ALPHA), lead("OC1=CCCCC1", "cyclohex-1-en-1-ol", "the enol"),
          concepts=ENOL)
 
@@ -1542,7 +1544,7 @@ def node_tautomer() -> None:
          ("sp2", "The same number of sp² atoms", "The enol's CH₂ carbon is sp², but in the ketone that carbon is sp³.")],
         {k: True if k == "formula" else None for k in same}, True if same["formula"] and not same["co"] and not same["sp2"] else None, "formula",
         "Tautomers share one formula because all that moves between them is an H and a double bond.",
-        prov("formula and hybridisation compared by RDKit", CH_ALPHA),
+        prov("formula and hybridization compared by RDKit", CH_ALPHA),
         pair(named(S["acetone"], "propan-2-one"), named("C=C(C)O", "prop-1-en-2-ol")), concepts=ENOL)
 
 
@@ -1558,7 +1560,7 @@ def node_pka() -> None:
     best = most_acidic(S["acac"])
     ask(node, "u9-pka-meet", "Point to the most acidic H in pentane-2,4-dione.",
         [("mid", "An H on the CH₂ between the two C=O", "Both C=O groups share its carbanion. The course table puts this C-H near pKa 10."),
-         ("end", "An H on an end CH₃", "An end CH₃ gives a carbanion stabilised by one C=O only, near pKa 20."),
+         ("end", "An H on an end CH₃", "An end CH₃ gives a carbanion stabilized by one C=O only, near pKa 20."),
          ("none", "None, since C-H bonds are not acidic", "A C-H next to a C=O is acidic, because the C=O holds the negative charge.")],
         {"mid": sites[mid], "end": sites[end], "none": None}, best, "mid",
         "Both C=O groups share the charge of its carbanion. That means the C-H between two carbonyls is the most acidic one in the unit.",
@@ -1588,7 +1590,7 @@ def node_pka() -> None:
          ("H2O", "Water alone", f"The acid formed would be hydronium, pKa {pk('hydronium')}, far stronger than the C-H at {pk(site)}. {keq_line('hydronium', site)}, so water barely removes it.")],
         {"NaOEt": "NaOEt" if "NaOEt" in full else None, "NaHCO3": "NaHCO3" if "NaHCO3" in full else None, "H2O": None},
         full[0] if len(full) == 1 else "x", "NaOEt",
-        "A doubly activated C-H needs only an alkoxide. At about pKa 10 it is a stronger acid than ethanol, so ethoxide takes the proton and keeps it. "
+        "A doubly activated C-H needs only an alkoxide. At about pKa 13, malonate is a stronger acid than ethanol, so ethoxide takes nearly every proton. "
         f"The C-H is pKa {pk(site)} and ethanol is {pk('alcohol')}. Ethanol has the higher pKa, so it is the weaker acid: {keq_line('alcohol', site)}.",
         prov("Rule P on the course pKa table", CH_ALPHA), lead(MALONATE, "diethyl propanedioate", "diethyl malonate"), concepts=PKA,
         brief=f"pKa: malonate CH₂ {pk(site)}, ethanol {pk('alcohol')}, carbonic acid {pk('carbonic_acid')}, hydronium {pk('hydronium')}.")
@@ -1627,7 +1629,7 @@ def node_pka() -> None:
            "Rank acetic acid, pentane-2,4-dione, ethanol, propan-2-one and ethyl acetate by acidity, most acidic first.",
            ("Acetic acid is the most acidic and ethyl acetate the least. In between come the dione, then ethanol, then propan-2-one.",
             "Each step down has a conjugate base that holds its charge less well, so its H is harder to remove.",
-            "Look for the O-H or C-H whose anion is best stabilised, since that H is the most acidic one."),
+            "Look for the O-H or C-H whose anion is best stabilized, since that H is the most acidic one."),
            [("reversed", ["ester", "ketone", "etoh", "dione", "acid"], "ordering_is_reversed",
              ("This order reads the ladder from the bottom.", "Lower pKa is more acidic.", "Put the carboxylic acid first.")),
             ("etoh-dione", ["acid", "etoh", "dione", "ketone", "ester"], "ordering_one_adjacent_pair_swapped",
@@ -1660,13 +1662,13 @@ def node_enolate_res() -> None:
         concepts=ENOL + RES)
 
     hyb = hybrid("C=C(C)[O-]", 0)
-    ask(node, "u9-res-hyb", "Decide the hybridisation of an α-carbon once it is part of an enolate.",
+    ask(node, "u9-res-hyb", "Decide the hybridization of an α-carbon once it is part of an enolate.",
         [("sp2", "sp²", "It is part of the C=C-O π system, so it is trigonal planar and its p orbital overlaps the C=O."),
          ("sp3", "sp³", "That was the α-carbon before the proton left. Once it joins the π system it flattens."),
          ("sp", "sp", "That would need two π bonds on one carbon.")],
         {"sp2": "SP2", "sp3": "SP3", "sp": "SP"}, hyb, "sp2",
         "Deprotonation leaves the enolate carbon planar. A stereocentre at that carbon is lost as a result.",
-        prov("hybridisation from RDKit", CH_ALPHA), lead("C=C(C)[O-]", "prop-1-en-2-olate", "the enolate"), concepts=ENOL)
+        prov("hybridization from RDKit", CH_ALPHA), lead("C=C(C)[O-]", "prop-1-en-2-olate", "the enolate"), concepts=ENOL)
 
     e = "C=C(C)[O-]"
     c_alk = alkylate(S["acetone"], alpha_sites(S["acetone"])[0][0], S["mei"])
@@ -1742,7 +1744,7 @@ def node_kvt() -> None:
          ("acid", "Its α-H was more acidic to begin with", "Both α-H sit near pKa 20. Stability of the product, not speed of removal, decides here."),
          ("fast", "It forms faster", "The one that forms faster is the kinetic enolate, on the other side. Here speed and stability point to different carbons.")],
         {"subst": "subst", "acid": None, "fast": None}, more, "subst",
-        "Thermodynamic means most stable, which for an enolate is the most substituted C=C. Alkyl groups stabilise it the same way they stabilise an alkene.",
+        "Thermodynamic means most stable, which for an enolate is the most substituted C=C. Alkyl groups stabilize it the same way they stabilize an alkene.",
         prov("alkene substitution counted on each enolate", CH_ALPHA, KINETIC_CONV),
         lead(t, "2-methylcyclohex-1-en-1-olate", "the thermodynamic enolate"), concepts=KVT, convention=KINETIC_CONV)
 
@@ -1834,7 +1836,7 @@ def node_halo_acid() -> None:
 
     k = enols(S["acetone"])[0]
     ask(node, "u9-ha-enol", "Decide which species attacks Br₂ under acid.",
-        [("enol", "The neutral enol", "Acid speeds up tautomerisation to the enol, whose C=C is the nucleophile. The ketone itself does not attack Br₂."),
+        [("enol", "The neutral enol", "Acid speeds up tautomerization to the enol, whose C=C is the nucleophile. The ketone itself does not attack Br₂."),
          ("enolate", "The enolate anion", "An enolate needs base to form, so under acid almost none of it exists."),
          ("ketone", "The ketone's C=O", "The C=O is an electrophile. It needs to become the enol to act as a nucleophile.")],
         {"enol": Chem.GetFormalCharge(mol(k)), "enolate": -1, "ketone": None}, 0, "enol",
@@ -2073,7 +2075,7 @@ def node_aldol_cond() -> None:
     by = byproduct([a], [condensed(a)], {"H2O": "O", "H2": "[HH]", "MeOH": "CO", "OH-": "[OH-]"})
     ask(node, "u9-cond-water", "An aldol product condenses. Pick what it loses along the way.",
         [("H2O", "Water", "An α-H and the β-OH leave together as water. Losing water is what makes it a condensation."),
-         ("H2", "Hydrogen gas", "Nothing gets oxidised here. Removing H₂ would need a catalyst or an oxidant."),
+         ("H2", "Hydrogen gas", "Nothing gets oxidized here. Removing H₂ would need a catalyst or an oxidant."),
          ("MeOH", "Methanol", "No carbon leaves, so all of them stay in the enone."),
          ("OH-", "Hydroxide alone", "Hydroxide does leave the enolate, but the base took an α-H first, so the net loss is H₂O and the base comes back.")],
         {"H2O": "H2O", "H2": "H2", "MeOH": "MeOH", "OH-": "OH-"}, by, "H2O",
@@ -2188,7 +2190,7 @@ def node_crossed() -> None:
 def node_intra() -> None:
     node = "u9-intra"
     rings = intra_aldols(S["hex25"])
-    size, a = favoured(rings)
+    size, a = favored(rings)
     p = condensed(a)
     small = first(sorted(rings.get(3, set())))
     pick(node, "u9-in-meet", "Base and heat turn hexane-2,5-dione into a ring. Choose which ring.",
@@ -2200,7 +2202,7 @@ def node_intra() -> None:
          level=0, concepts=ALDOL, convention=RING_CONV)
 
     rings6 = intra_aldols(S["hep26"])
-    size6, a6 = favoured(rings6)
+    size6, a6 = favored(rings6)
     p6 = condensed(a6)
     four = first(sorted(rings6.get(4, set())))
     pick(node, "u9-in-hep", "Heating heptane-2,6-dione with base closes a ring. Choose the ring that wins.",
@@ -2226,7 +2228,7 @@ def node_intra() -> None:
         "The inner α-carbon loses because the ring it would close has four atoms, which is too strained.", prov("every intramolecular aldol enumerated", CH_COND, RING_CONV),
         lead(S["hep26"], "heptane-2,6-dione", "the inner α-carbon"), concepts=ALDOL, convention=RING_CONV)
 
-    s8, a8 = favoured(intra_aldols(S["oct27"]))
+    s8, a8 = favored(intra_aldols(S["oct27"]))
     p8 = condensed(a8)
     pick(node, "u9-in-oct", "Predict what octane-2,7-dione forms when heated with base.",
          [o("five", p8, "1-(2-methylcyclopent-1-en-1-yl)ethan-1-one", "The inner CH₂ at C3 attacks C7 to close a five-membered ring, because the terminal CH₃ would have to make seven."),
@@ -2236,7 +2238,7 @@ def node_intra() -> None:
          lead(S["oct27"], "octane-2,7-dione", "base, heat"), level=2, concepts=ALDOL, convention=RING_CONV)
 
     cands = {"hex": S["hex25"], "hep": S["hep26"], "oct": S["oct27"]}
-    six = [s for s in cands.values() if favoured(intra_aldols(s))[0] == 6]
+    six = [s for s in cands.values() if favored(intra_aldols(s))[0] == 6]
     pick(node, "u9-in-which", "Spot the dione that closes a six-membered ring.",
          [o("hep", S["hep26"], "heptane-2,6-dione", "Its terminal CH₃ is five bonds from the far C=O, which closes six."),
           o("hex", S["hex25"], "hexane-2,5-dione", "Hexane-2,5-dione closes a five-membered ring."),
@@ -2297,7 +2299,7 @@ def node_claisen() -> None:
     ask(node, "u9-cl-drive", "The early steps of a Claisen are uphill. Decide what pulls it forward.",
         [("deprot", "Ethoxide deprotonates the β-keto ester", f"The CH₂ between two C=O, pKa {pk(most_acidic(prod))}, is far more acidic than ethanol, pKa {pk('alcohol')}. {keq_line('alcohol', most_acidic(prod))}, so that last step is downhill and pulls the rest along."),
          ("lg", "Ethoxide is an excellent leaving group", "Ethoxide is a fair leaving group, but its loss alone is not downhill enough."),
-         ("ket", "A ketone is more stable than an ester", "The ketone is less stabilised than the ester, which is why the earlier steps are uphill.")],
+         ("ket", "A ketone is more stable than an ester", "The ketone is less stabilized than the ester, which is why the earlier steps are uphill.")],
         {"deprot": "deprot", "lg": None, "ket": None}, drive, "deprot",
         "You need a full equivalent of base because the last step uses it up, deprotonating the β-keto ester. "
         f"That C-H, between the two C=O, is pKa {pk(most_acidic(prod))} and ethanol is {pk('alcohol')}, "
@@ -2324,7 +2326,7 @@ def node_claisen() -> None:
 def node_dieckmann() -> None:
     node = "u9-dieckmann"
     d6 = dieckmanns(S["adipate"])
-    size, p = favoured(d6)
+    size, p = favored(d6)
     pick(node, "u9-dk-meet", "With NaOEt, then H₃O⁺, diethyl hexanedioate closes a ring. Pick that ring.",
          [o("p", p, "ethyl 2-oxocyclopentane-1-carboxylate", "One end's α-carbon attacks the other end's ester C=O. Because both ends are in one molecule, this Claisen closes a five-membered ring."),
           o("six", "CCOC(=O)C1CCCCC1=O", "ethyl 2-oxocyclohexane-1-carboxylate", "A six-membered ring comes from the seven-carbon diester, but this one has six carbons in its chain."),
@@ -2333,7 +2335,7 @@ def node_dieckmann() -> None:
          prov("Rule C inside one molecule; ring size by RDKit", CH_COND, RING_CONV), lead(S["adipate"], "diethyl hexanedioate", "NaOEt"),
          level=0, concepts=ALDOL, convention=RING_CONV)
 
-    s7, p7 = favoured(dieckmanns(S["pimelate"]))
+    s7, p7 = favored(dieckmanns(S["pimelate"]))
     pick(node, "u9-dk-pim", "Run diethyl heptanedioate through NaOEt, then H₃O⁺, and work out which ring forms.",
          [o("p", p7, "ethyl 2-oxocyclohexane-1-carboxylate", "One more carbon in the chain closes a six-membered ring."),
           o("five", "CCOC(=O)C1CCCC1=O", "ethyl 2-oxocyclopentane-1-carboxylate", "A five-membered ring comes from the hexanedioate, which is one carbon shorter."),
@@ -2367,7 +2369,7 @@ def node_dieckmann() -> None:
         tiles={"EtOH": oc.small("ethanol"), "H2O": oc.small("water"), "CO2": oc.small("co2")})
 
     cands = {"pim": S["pimelate"], "adi": S["adipate"], "glu": S["glutarate"]}
-    six = [s for s in cands.values() if favoured(dieckmanns(s))[0] == 6]
+    six = [s for s in cands.values() if favored(dieckmanns(s))[0] == 6]
     pick(node, "u9-dk-which", "A Dieckmann has to give a six-membered ring. Choose the diester.",
          [o("pim", S["pimelate"], "diethyl heptanedioate", "With seven carbons in the chain, the α-carbon and the far C=O are five bonds apart."),
           o("adi", S["adipate"], "diethyl hexanedioate", "Six carbons in the chain close a five-membered ring."),
@@ -2618,7 +2620,7 @@ def node_alkylation() -> None:
     ask(node, "u9-alk-salt", "The lithium enolate of propan-2-one reacts with CH₃I. Name the inorganic product.",
         [("LiI", "LiI", "Iodide leaves in the SN2, then pairs with the lithium that was on the enolate."),
          ("HI", "HI", "No proton comes off in this step, since LDA took it earlier."),
-         ("I2", "I₂", "Iodide leaves as the anion, since nothing gets oxidised here."),
+         ("I2", "I₂", "Iodide leaves as the anion, since nothing gets oxidized here."),
          ("CH3Li", "CH₃Li", "The methyl ends on carbon, in the ketone.")],
         {"LiI": "LiI", "HI": "HI", "I2": "I2", "CH3Li": "CH3Li"}, by, "LiI",
         "The halide leaves the SN2 as an anion. Its partner in the byproduct is the counterion that came with the enolate.", prov("atom and charge balance", CH_ALPHA),
@@ -2677,11 +2679,11 @@ def node_malonic() -> None:
 
     site = most_acidic(MALONATE)
     ask(node, "u9-mal-base", "Say why NaOEt is strong enough for diethyl malonate.",
-        [("ten", "Its central C-H is near pKa 10", f"Ethanol, pKa {pk('alcohol')}, is the weaker acid, so ethoxide takes the proton fully: {keq_line('alcohol', site)}."),
+        [("two", "Its central C-H is near pKa 13", f"Ethanol, pKa {pk('alcohol')}, is the weaker acid, so nearly every malonate becomes its enolate: {keq_line('alcohol', site)}."),
          ("twenty", "Its C-H is near pKa 20", f"A pKa near {pk('ketone_alpha_ch')} is a simple ketone α-H, and ethanol at {pk('alcohol')} would sit below it. Two C=O make this one far more acidic."),
          ("strong", "NaOEt is as strong as LDA", f"It is much weaker, since ethanol is pKa {pk('alcohol')} and diisopropylamine {pk('amine_nh')}.")],
-        {"ten": "beta_dicarbonyl_alpha_ch", "twenty": "ketone_alpha_ch", "strong": None}, site if deprotonates_fully("NaOEt", site) else None, "ten",
-        "With two carbonyls beside it, the C-H drops to about pKa 10, below ethanol. That means a mild base is enough. "
+        {"two": "malonate_ch", "twenty": "ketone_alpha_ch", "strong": None}, site if deprotonates_fully("NaOEt", site) else None, "two",
+        "With two ester carbonyls beside it, the C-H drops to about pKa 13, below ethanol. That means a mild base is enough. "
         f"Ethanol, the acid ethoxide forms, is {pk('alcohol')} and the C-H is {pk(site)}. "
         f"Ethanol has the higher pKa, so it is the weaker acid: {keq_line('alcohol', site)}.", prov("Rule P on the course pKa table", CH_ALPHA),
         lead(MALONATE, "diethyl propanedioate", "diethyl malonate"), concepts=ALK + PKA,
@@ -2768,8 +2770,8 @@ def node_acetoacetic() -> None:
     best = most_acidic(ACAC_ESTER)
     ask(node, "u9-aa-proton", "Point to the H that NaOEt removes from ethyl acetoacetate.",
         [("mid", "An H on the CH₂ between the two C=O", f"The ketone and the ester C=O both share its anion, which puts this H at pKa {pk(best)}."),
-         ("me", "An H on the acetyl CH₃", f"Only one C=O stabilises that anion, which puts this H at pKa {pk('ketone_alpha_ch')}."),
-         ("et", "An H on the ethyl group", f"That H is not next to a C=O at all, so nothing stabilises its anion. It is an alkane C-H, pKa {pk('alkane_ch')}.")],
+         ("me", "An H on the acetyl CH₃", f"Only one C=O stabilizes that anion, which puts this H at pKa {pk('ketone_alpha_ch')}."),
+         ("et", "An H on the ethyl group", f"That H is not next to a C=O at all, so nothing stabilizes its anion. It is an alkane C-H, pKa {pk('alkane_ch')}.")],
         {"mid": sites[mid], "me": "ketone_alpha_ch", "et": "alkane_ch"}, best, "mid",
         "Both C=O groups share the anion of the carbon between them, which is why that carbon loses its H and reacts. "
         f"That C-H is pKa {pk(best)}, against {pk('ketone_alpha_ch')} for the acetyl CH₃ and {pk('alkane_ch')} for the ethyl group. "
@@ -2787,9 +2789,9 @@ def node_michael() -> None:
     p = michael(MALONATE, S["mvk"])
     pick(node, "u9-mi-meet", "Identify the Michael product of diethyl malonate and but-3-en-2-one with NaOEt.",
          [o("p", p, "diethyl 2-(3-oxobutyl)propanedioate", "The malonate carbon adds to the β-carbon, the CH₂ end of the C=C. The ketone survives."),
-          o("12", "CCOC(=O)C(C(=O)OCC)C(C)(O)C=C", "diethyl 2-(2-hydroxybut-3-en-2-yl)propanedioate", "This is 1,2-addition at the C=O, but stabilised enolates add 1,4.", text="The 1,2-adduct"),
+          o("12", "CCOC(=O)C(C(=O)OCC)C(C)(O)C=C", "diethyl 2-(2-hydroxybut-3-en-2-yl)propanedioate", "This is 1,2-addition at the C=O, but stabilized enolates add 1,4.", text="The 1,2-adduct"),
           o("alk", "C=CC(C)=O", "but-3-en-2-one", "The reagents do combine, so the product contains both.")],
-         [p], "p", "Conjugation with the C=O leaves the β-carbon electron-poor. In a Michael addition, a soft, stabilised nucleophile adds there.", prov("Rule K", CH_COND, CONJ_CONV),
+         [p], "p", "Conjugation with the C=O leaves the β-carbon electron-poor. In a Michael addition, a soft, stabilized nucleophile adds there.", prov("Rule K", CH_COND, CONJ_CONV),
          pair(named(MALONATE, "diethyl propanedioate"), named(S["mvk"], "but-3-en-2-one")), level=0, concepts=CONJ, convention=CONJ_CONV)
 
     beta = hits(S["mvk"], ACCEPTOR)[0][0]
@@ -2823,15 +2825,15 @@ def node_michael() -> None:
     cands = {"mal": MALONATE, "ac": S["acetone"], "etoh": S["etoh"]}
     best = min(cands, key=lambda k: pka_of(cands[k]) if most_acidic(cands[k]).endswith("_ch") else 99)
     pick(node, "u9-mi-donor", "NaOEt is the base. Pick the best Michael donor.",
-         [o("mal", MALONATE, "diethyl propanedioate", f"Its C-H is pKa {pk('beta_dicarbonyl_alpha_ch')}, below ethanol's {pk('alcohol')}, so ethoxide makes the stabilised enolate fully. That enolate adds 1,4."),
+         [o("mal", MALONATE, "diethyl propanedioate", f"Its C-H is pKa {pk('malonate_ch')}, below ethanol's {pk('alcohol')}, so ethoxide makes the stabilized enolate fully. That enolate adds 1,4."),
           o("ac", S["acetone"], "propan-2-one", f"Its C-H, pKa {pk('ketone_alpha_ch')}, sits above ethanol's {pk('alcohol')}, so ethoxide deprotonates it only partly: {keq_line('alcohol', 'ketone_alpha_ch')}."),
           o("etoh", S["etoh"], "ethanol", "Its acidic H is on O, so it gives ethoxide, an O nucleophile.")],
          [cands[best]], "mal",
-         "A mild base deprotonates a 1,3-dicarbonyl fully, and its stabilised enolate adds 1,4. That is why Michael donors are usually 1,3-dicarbonyls. "
-         f"Ethoxide forms ethanol, pKa {pk('alcohol')}. The malonate C-H is pKa {pk('beta_dicarbonyl_alpha_ch')}, so {keq_line('alcohol', 'beta_dicarbonyl_alpha_ch')} and it is deprotonated fully. "
+         "A mild base deprotonates a 1,3-dicarbonyl fully, and its stabilized enolate adds 1,4. That is why Michael donors are usually 1,3-dicarbonyls. "
+         f"Ethoxide forms ethanol, pKa {pk('alcohol')}. The malonate C-H is pKa {pk('malonate_ch')}, so {keq_line('alcohol', 'malonate_ch')} and it is deprotonated fully. "
          f"The ketone C-H is pKa {pk('ketone_alpha_ch')}, so {keq_line('alcohol', 'ketone_alpha_ch')} and only a trace forms.", prov("most acidic C-H from pka.ts", CH_COND, CONJ_CONV),
          lead(S["mvk"], "but-3-en-2-one", "the acceptor"), concepts=CONJ + PKA, convention=CONJ_CONV,
-         brief=f"pKa: C-H between two C=O {pk('beta_dicarbonyl_alpha_ch')}, ketone α-H {pk('ketone_alpha_ch')}, ethanol {pk('alcohol')}.")
+         brief=f"pKa: malonate C-H {pk('malonate_ch')}, ketone α-H {pk('ketone_alpha_ch')}, ethanol {pk('alcohol')}.")
 
     p = michael(S["acac"], S["mea"])
     pick(node, "u9-mi-dione", "Pentane-2,4-dione and methyl prop-2-enoate react with base. Show where the two join.",
@@ -2910,11 +2912,11 @@ def node_cuprate() -> None:
     derived = {k: f"{site(p)} gains {groups[k]}" if p else None for k, p in products.items()}
     rows = [("cu", "(CH₃)₂CuLi on an enone", "β-carbon gains a CH₃", "A cuprate is a soft nucleophile, which adds 1,4.", "14"),
             ("mg", "CH₃MgBr on an enone", "C=O carbon gains a CH₃", "A Grignard is hard, so it adds 1,2.", "12"),
-            ("mal", "Malonate enolate on an enone", "β-carbon gains CH(CO₂Et)₂", "A stabilised enolate adds 1,4, which is a Michael addition.", "14m")]
+            ("mal", "Malonate enolate on an enone", "β-carbon gains CH(CO₂Et)₂", "A stabilized enolate adds 1,4, which is a Michael addition.", "14m")]
     match(node, "u9-cu-match", "Match each nucleophile to where it adds on an enone.",
           "Here the reagent decides, since soft ones add 1,4 and hard ones 1,2.",
           [(pid, left, right, why, derived[k]) for pid, left, right, why, k in rows],
-          "Cuprates and stabilised enolates add 1,4 because they are soft. Grignards are hard, so they add 1,2.",
+          "Cuprates and stabilized enolates add 1,4 because they are soft. Grignards are hard, so they add 1,2.",
           prov("Rule K and Rule A run on cyclohexenone", CH_CONJ, CONJ_CONV), CONJ)
 
 
@@ -2931,7 +2933,7 @@ def robinson(donor: str) -> tuple[str | None, str | None, int | None]:
     m = unique([conj_add(S["mvk"], with_dummy(donor, a)) for a in sites], f"Michael of {donor}")
     if m is None:
         return None, None, None
-    size, a = favoured(intra_aldols(m))
+    size, a = favored(intra_aldols(m))
     return m, condensed(a) if a else None, size
 
 
@@ -2988,7 +2990,7 @@ def node_robinson() -> None:
     ask(node, "u9-rob-water", "Pick what the ring-closing step of the Robinson annulation loses.",
         [("H2O", "Water", "The aldol makes a β-hydroxy ketone. E1cb then removes the OH with an α-H."),
          ("MeOH", "Methanol", "No methoxy group is present. The methyl stays as ring CH₂ after the aldol."),
-         ("H2", "H₂", "No H₂ comes off, because nothing in this step gets oxidised.")],
+         ("H2", "H₂", "No H₂ comes off, because nothing in this step gets oxidized.")],
         {"H2O": "H2O", "MeOH": "MeOH", "H2": "H2"}, by, "H2O", "The ring-closing aldol leaves a β-OH with an α-H beside it. Those two leave together as water, which is the condensation half of the annulation.",
         prov("atom balance", CH_COND), lead(m, "2-(3-oxobutyl)cyclohexan-1-one", "base, heat"), concepts=ALDOL,
         tiles={"H2O": oc.small("water"), "MeOH": oc.small("methanol"), "H2": oc.small("h2")})
@@ -3091,7 +3093,7 @@ def node_stork() -> None:
     by = byproduct([S["chx"], S["pyrr"]], [en], {"H2O": "O", "H2": "[HH]", "NH3": "N"})
     ask(node, "u9-st-water", "Enamine formation gives one byproduct. Pick it.",
         [("H2O", "Water", "The C=O oxygen leaves with the N-H and an α-H, which adds up to one water."),
-         ("H2", "H₂", "No H₂ comes off, because enamine formation oxidises nothing."),
+         ("H2", "H₂", "No H₂ comes off, because enamine formation oxidizes nothing."),
          ("NH3", "Ammonia", "The pyrrolidine N stays in the enamine.")],
         {"H2O": "H2O", "H2": "H2", "NH3": "NH3"}, by, "H2O", "Enamine formation is a condensation, so the C=O oxygen leaves as water.", prov("atom balance", CH_COND),
         lead(en, "1-(cyclohex-1-en-1-yl)pyrrolidine", "the enamine"), concepts=NADD,
@@ -3114,7 +3116,7 @@ def node_stork() -> None:
          [o("p", first(k), "2-(3-oxobutyl)cyclohexan-1-one", "Enamines are soft nucleophiles, so they add 1,4 to the enone. Hydrolysis then returns the ring ketone."),
           o("12", "C=CC(C)(O)C1CCCCC1=O", "2-(2-hydroxybut-3-en-2-yl)cyclohexan-1-one", "This is the 1,2-adduct, but an enamine adds 1,4."),
           o("ring", "O=C1CCC2CCCCC2=C1", "4,4a,5,6,7,8-hexahydronaphthalen-2(3H)-one", "Ring closure needs base and heat afterwards, so this sequence stops at the diketone.", text="The fused bicyclic enone")],
-         k, "p", "A Stork enamine is a soft carbon nucleophile, like a stabilised enolate, so it does Michael additions too.", prov("Rule N with Rule K, then hydrolysis", CH_COND, STORK_CONV),
+         k, "p", "A Stork enamine is a soft carbon nucleophile, like a stabilized enolate, so it does Michael additions too.", prov("Rule N with Rule K, then hydrolysis", CH_COND, STORK_CONV),
          lead(en, "1-(cyclohex-1-en-1-yl)pyrrolidine", "but-3-en-2-one, then H₃O⁺"), concepts=NADD + CONJ, convention=STORK_CONV)
 
     nh = {"pyrr": h_on(S["pyrr"], match_one(S["pyrr"], "[NX3]")[0]), "mea": 2, "tea": 0}
@@ -3203,7 +3205,7 @@ def node_mannich() -> None:
     by = byproduct(["C=O", S["me2nh"], "[H+]"], [ion], {"H2O": "O", "H2": "[HH]", "MeOH": "CO"})
     ask(node, "u9-ma-water", "Methanal and dimethylamine form the iminium under acid. Pick what leaves.",
         [("H2O", "Water", "The methanal oxygen leaves as water once protonated."),
-         ("H2", "H₂", "Giving off H₂ would be an oxidation, but nothing here gets oxidised."),
+         ("H2", "H₂", "Giving off H₂ would be an oxidation, but nothing here gets oxidized."),
          ("MeOH", "Methanol", "The methanal carbon stays as the iminium CH₂.")],
         {"H2O": "H2O", "H2": "H2", "MeOH": "MeOH"}, by, "H2O", "Iminium formation is a condensation, so the methanal oxygen leaves as water.", prov("atom and charge balance", CH_COND),
         pair(named("C=O", "methanal"), named(S["me2nh"], "N-methylmethanamine")), concepts=NADD,
@@ -3243,7 +3245,7 @@ def node_knoevenagel() -> None:
          [o("p", p, "diethyl 2-benzylidenepropanedioate", "The doubly activated CH₂ adds to the aldehyde, then water leaves to form a C=C."),
           o("ald", "CCOC(=O)C(C(=O)OCC)C(O)c1ccccc1", "diethyl 2-[hydroxy(phenyl)methyl]propanedioate", "That is the addition product, which loses water on heating."),
           o("mi", "CCOC(=O)C(Cc1ccccc1)C(=O)OCC", "diethyl 2-benzylpropanedioate", "Diethyl 2-benzylpropanedioate has two extra H, but nothing here is a reducing agent.")],
-         [p], "p", "A Knoevenagel is an aldol condensation with a stabilised donor, which is why a weak amine base is enough.", prov("Rule A then E1cb", CH_COND),
+         [p], "p", "A Knoevenagel is an aldol condensation with a stabilized donor, which is why a weak amine base is enough.", prov("Rule A then E1cb", CH_COND),
          pair(named(MALONATE, "diethyl propanedioate"), named(S["phcho"], "benzaldehyde")), level=0, concepts=ALDOL)
 
     p2 = knoev(S["acac"], S["phcho"])
@@ -3259,17 +3261,17 @@ def node_knoevenagel() -> None:
          brief=f"pKa: C-H between two C=O {pk('beta_dicarbonyl_alpha_ch')}, C-H next to one C=O {pk('ketone_alpha_ch')}, protonated amine {pk('ammonium')}.")
 
     cands = {"mal": MALONATE, "ac": S["acetone"], "et": S["etoac"]}
-    best = [s for s in cands.values() if most_acidic(s) == "beta_dicarbonyl_alpha_ch"]
+    best = [s for s in cands.values() if most_acidic(s) == "malonate_ch"]
     pick(node, "u9-kn-donor", "A Knoevenagel uses a weak amine base. Pick the donor that base can enolise.",
-         [o("mal", MALONATE, "diethyl propanedioate", f"Its C-H, pKa {pk('beta_dicarbonyl_alpha_ch')}, matches the protonated amine at {pk('ammonium')}, so it is acidic enough for a weak base."),
+         [o("mal", MALONATE, "diethyl propanedioate", f"Its C-H, pKa {pk('malonate_ch')}, is only a little above the protonated amine at {pk('ammonium')}, so a weak base makes a little enolate at a time, and it is used up as it forms."),
           o("ac", S["acetone"], "propan-2-one", f"Its α-H is pKa {pk('ketone_alpha_ch')}. {keq_line('ammonium', 'ketone_alpha_ch')}, too weak an acid for a weak amine base to touch."),
           o("et", S["etoac"], "ethyl acetate", f"Its α-H is pKa {pk('ester_alpha_ch')}, even less acidic than a ketone's.")],
          best, "mal",
-         "Knoevenagel donors sit between two withdrawing groups, because a weak amine base needs a C-H near pKa 10. "
-         f"A weak amine base forms a protonated amine, pKa {pk('ammonium')}. Malonate: {keq_line('ammonium', 'beta_dicarbonyl_alpha_ch')}, enough enolate to react. "
+         "Knoevenagel donors sit between two withdrawing groups, because a weak amine base needs a C-H that is far more acidic than a plain ketone's. "
+         f"A weak amine base forms a protonated amine, pKa {pk('ammonium')}. Malonate: {keq_line('ammonium', 'malonate_ch')}, a little enolate at a time, and it is used up as it forms. "
          f"Ketone: {keq_line('ammonium', 'ketone_alpha_ch')}. Ester: {keq_line('ammonium', 'ester_alpha_ch')}.", prov("most acidic site from pka.ts", CH_COND),
          lead(S["phcho"], "benzaldehyde", "the acceptor"), concepts=ALDOL + PKA,
-         brief=f"pKa: C-H between two C=O {pk('beta_dicarbonyl_alpha_ch')}, ketone α-H {pk('ketone_alpha_ch')}, ester α-H {pk('ester_alpha_ch')}, protonated amine {pk('ammonium')}.")
+         brief=f"pKa: malonate C-H {pk('malonate_ch')}, ketone α-H {pk('ketone_alpha_ch')}, ester α-H {pk('ester_alpha_ch')}, protonated amine {pk('ammonium')}.")
 
     by = byproduct([MALONATE, S["phcho"]], [p], {"H2O": "O", "EtOH": "CCO", "CO2": "O=C=O"})
     ask(node, "u9-kn-water", "Diethyl malonate and benzaldehyde do a Knoevenagel. Pick the byproduct.",
@@ -3291,14 +3293,14 @@ def node_knoevenagel() -> None:
     p4 = knoev(MALONATE, S["propanal"])
     pick(node, "u9-kn-propanal", "Diethyl malonate and propanal condense with piperidine. Work out the product.",
          [o("p", p4, "diethyl 2-propylidenepropanedioate", "The malonate carbon and the aldehyde carbon end up joined by a C=C."),
-          o("self", "CCC=C(C)C=O", "2-methylpent-2-enal", f"2-Methylpent-2-enal is propanal with itself. The malonate, pKa {pk('beta_dicarbonyl_alpha_ch')}, is far more acidic than propanal's α-H at {pk('ketone_alpha_ch')}, so it is the donor."),
+          o("self", "CCC=C(C)C=O", "2-methylpent-2-enal", f"2-Methylpent-2-enal is propanal with itself. The malonate, pKa {pk('malonate_ch')}, is far more acidic than propanal's α-H at {pk('ketone_alpha_ch')}, so it is the donor."),
           o("ald", "CCOC(=O)C(C(=O)OCC)C(O)CC", "diethyl 2-(1-hydroxypropyl)propanedioate", "The OH from the addition step is still there, but the condensation goes on to lose water.")],
          [p4], "p",
          "Aliphatic aldehydes work as acceptors too. The malonate is so much more acidic that propanal never gets to be the donor. "
          f"Piperidine forms a protonated amine, pKa {pk('ammonium')}. "
-         f"The malonate C-H is pKa {pk('beta_dicarbonyl_alpha_ch')}, so {keq_line('ammonium', 'beta_dicarbonyl_alpha_ch')}. Propanal's α-H is pKa {pk('ketone_alpha_ch')}, so {keq_line('ammonium', 'ketone_alpha_ch')}.", prov("Rule A then E1cb", CH_COND),
+         f"The malonate C-H is pKa {pk('malonate_ch')}, so {keq_line('ammonium', 'malonate_ch')}. Propanal's α-H is pKa {pk('ketone_alpha_ch')}, so {keq_line('ammonium', 'ketone_alpha_ch')}.", prov("Rule A then E1cb", CH_COND),
          pair(named(MALONATE, "diethyl propanedioate"), named(S["propanal"], "propanal")), concepts=ALDOL,
-         brief=f"pKa: malonate CH₂ {pk('beta_dicarbonyl_alpha_ch')}, aldehyde α-H {pk('ketone_alpha_ch')}, protonated amine {pk('ammonium')}.")
+         brief=f"pKa: malonate CH₂ {pk('malonate_ch')}, aldehyde α-H {pk('ketone_alpha_ch')}, protonated amine {pk('ammonium')}.")
 
 
 # ---------------------------------------------------------------------------
@@ -4013,7 +4015,7 @@ def quiz_d() -> None:
 
     # u9-qd-draw (L3 FB): a Dieckmann product.
     s = "CCOC(=O)CCC(C)CCC(=O)OCC"
-    size, p = favoured(dieckmanns(s))
+    size, p = favored(dieckmanns(s))
     draw(q, "u9-qd-draw", "Diethyl 4-methylheptanedioate takes NaOEt, then H₃O⁺. Draw the product.",
          "Draw the cyclic β-keto ester. Wedges are not graded.",
          lead(s, "diethyl 4-methylheptanedioate", "NaOEt, then H₃O⁺"),
@@ -4077,7 +4079,7 @@ def quiz_e() -> None:
     pick(q, "u9-qe-robinson", "2-Methylcyclopentane-1,3-dione, but-3-en-2-one, base, heat. Pick the product.",
          [o("p", p, "7a-methyl-2,3,7,7a-tetrahydro-1H-indene-1,5(6H)-dione", "Michael at the carbon between the C=O, then the new chain's CH₃ closes a six-membered ring onto a ring C=O, and water leaves.", text="The fused bicyclic enone"),
           o("m", m, "2-methyl-2-(3-oxobutyl)cyclopentane-1,3-dione", "That is the Michael product only. Base and heat carry on to the ring.", text="The triketone from the Michael step"),
-          o("12", "C=CC(C)(O)C1(C)C(=O)CCC1=O", "2-(2-hydroxybut-3-en-2-yl)-2-methylcyclopentane-1,3-dione", "That adds 1,2 to the enone's C=O. A stabilised enolate adds 1,4.", text="A 1,2-adduct")],
+          o("12", "C=CC(C)(O)C1(C)C(=O)CCC1=O", "2-(2-hydroxybut-3-en-2-yl)-2-methylcyclopentane-1,3-dione", "That adds 1,2 to the enone's C=O. A stabilized enolate adds 1,4.", text="A 1,2-adduct")],
          [p] if p else None, "p",
          "Robinson is Michael, then an intramolecular aldol condensation. The 1,5-relationship the Michael step makes is why the new ring has six atoms.",
          prov("Rule K at the most acidic C-H, the fused intramolecular aldol, then E1cb", CH_COND, ROB_CONV),
@@ -4263,7 +4265,7 @@ def l2_enolate_res() -> None:
     node = "u9-enolate-res"
     anion = "CCOC(=O)[CH-]C(=O)OCC"
     ask(node, "u9-res-mal", "Diethyl malonate's enolate spreads its charge over several atoms. Point to them.",
-        [("cOO", "The central C and both C=O oxygens", "The carbanion delocalises into each C=O, so the charge sits on carbon and on both carbonyl oxygens."),
+        [("cOO", "The central C and both C=O oxygens", "The carbanion delocalizes into each C=O, so the charge sits on carbon and on both carbonyl oxygens."),
          ("cO", "The central C and one oxygen", "Both C=O groups take part, which is why this C-H is far more acidic than a simple ester's."),
          ("all", "The central C and all four oxygens", "The OCH₂CH₃ oxygens have no π bond to the carbanion. They donate electrons and do not take the charge.")],
         {"cOO": ["C", "O", "O"], "cO": ["C", "O"], "all": ["C", "O", "O", "O", "O"]}, neg_atoms(anion), "cOO",
@@ -4409,7 +4411,7 @@ def l2_crossed() -> None:
 def l2_intra() -> None:
     node = "u9-intra"
     s = "CC(=O)CC1CCCCC1=O"
-    size, a = favoured(intra_aldols(s))
+    size, a = favored(intra_aldols(s))
     p = condensed(a) if a else None
     pick(node, "u9-in-fused", "Identify what 2-(2-oxopropyl)cyclohexan-1-one gives on heating with base.",
          [o("p", p, "1,4,5,6,7,7a-hexahydro-2H-inden-2-one", "The side chain's CH₃ attacks the ring C=O, closing a five-membered ring. Water then leaves to give the conjugated enone."),
@@ -4531,7 +4533,7 @@ def l2_michael() -> None:
     p = michael(ACAC_ESTER, S["chxenone"])
     pick(node, "u9-mi-chxenone", "With NaOEt, ethyl acetoacetate adds to cyclohex-2-en-1-one. Pick the ring carbon.",
          [o("p", p, "ethyl 3-oxo-2-(3-oxocyclohexyl)butanoate", "The central carbon of the β-keto ester adds to C3 of the enone, the β-carbon. The ring keeps its C=O."),
-          o("12", "CCOC(=O)C(C(C)=O)C1(O)C=CCCC1", "ethyl 2-(1-hydroxycyclohex-2-en-1-yl)-3-oxobutanoate", "That is 1,2-addition to the ring C=O, whereas a stabilised enolate adds 1,4.", text="The ring alcohol from 1,2-addition"),
+          o("12", "CCOC(=O)C(C(C)=O)C1(O)C=CCCC1", "ethyl 2-(1-hydroxycyclohex-2-en-1-yl)-3-oxobutanoate", "That is 1,2-addition to the ring C=O, whereas a stabilized enolate adds 1,4.", text="The ring alcohol from 1,2-addition"),
           o("alpha", "CCOC(=O)C(C(C)=O)C1CCCCC1=O", "ethyl 3-oxo-2-(2-oxocyclohexyl)butanoate", "C2 is the α-carbon, but the β-carbon is the electrophilic end.")],
          [p], "p", "In a cyclic enone, C3 is the β-carbon of the C=C-C=O. A Michael donor adds there.", prov("Rule K", CH_COND, CONJ_CONV),
          pair(named(ACAC_ESTER, "ethyl 3-oxobutanoate"), named(S["chxenone"], "cyclohex-2-en-1-one")), level=2, concepts=CONJ, convention=CONJ_CONV)
@@ -4677,7 +4679,7 @@ HEADER = '''/**
  * Claisen, Dieckmann, alkylation, malonic and acetoacetic routes, conjugate
  * addition, enamines, Mannich and Reformatsky; pKa from the course table in
  * packages/curriculum/src/pka.ts; RDKit resonance forms, ring sizes,
- * hybridisation and atom balance; every name read back by OPSIN), and the
+ * hybridization and atom balance; every name read back by OPSIN), and the
  * script refuses to write this file when an authored key disagrees with what
  * it derived. Where an answer rests on an authored convention RDKit cannot
  * check (kinetic against thermodynamic enolates, acid against base

@@ -277,7 +277,7 @@ describe("graded finals stay hint-free", () => {
     expect(src("../beats/mcq/McqRunner.tsx")).toContain("hints = false");
     // BeatRunner passes it only through the rule above.
     for (const match of src("../beats/BeatRunner.tsx").matchAll(/hints=\{([^}]*)\}/g)) {
-      expect(match[1]).toMatch(/^hintsAllowed\(/);
+      expect(match[1]).toMatch(/^(review && )?hintsAllowed\(/);
     }
   });
 });

@@ -49,7 +49,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-induction",
     "kind": "slip",
     "front": "Spot the slip: Thinking a far-off Cl helps as much as a near one.",
-    "back": "Count the bonds. The pull fades with every one it crosses.",
+    "back": "Count the bonds between them. Each one takes away some of the pull.",
     "why": "Induction fades with each bond it passes through."
   },
   {
@@ -73,7 +73,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-keq-pka",
     "kind": "slip",
     "front": "Spot the slip: Reading the pKa gap the wrong way round.",
-    "back": "A higher pKa is the weaker acid. The equilibrium rests there because the weaker acid holds its proton more tightly.",
+    "back": "Find the acid with the higher pKa. Point the longer arrow at it.",
     "why": "A higher pKa means a weaker acid"
   },
   {
@@ -120,9 +120,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-resonance:idea:u2t-res-lengths-cot",
     "lesson": "u2-resonance",
     "kind": "idea",
-    "front": "Equal bond lengths are the sign of true delocalisation. Benzene's p orbitals overlap all the way round, so ____. Tub-shaped cyclooctatetraene keeps alternating short and long ones.",
+    "front": "Equal bond lengths are the sign of true delocalization. Benzene's p orbitals overlap all the way round, so ____. Tub-shaped cyclooctatetraene keeps alternating short and long ones.",
     "back": "its bonds even out",
-    "why": "Equal bond lengths are the sign of true delocalisation."
+    "why": "Equal bond lengths are the sign of true delocalization."
   },
   {
     "id": "sec:u2-resonance:slip:u2t-res-meet-lengths",
@@ -199,7 +199,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-charged:idea:u2-chg-acid-pick",
     "lesson": "u2-charged",
     "kind": "idea",
-    "front": "Judge acidity by the conjugate base. The more stable the base, ____. Of the three, only cyclopentadiene gives an aromatic anion, so it is the most acidic.",
+    "front": "Judge acidity by the conjugate base. The more stable the base, ____. Cyclopentadiene gives an aromatic anion, which makes it unusually acidic for a hydrocarbon.",
     "back": "the stronger the acid",
     "why": "Judge an acid by its conjugate base. The more stable the base, the stronger the acid."
   },
@@ -208,7 +208,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-charged",
     "kind": "slip",
     "front": "Spot the slip: Treating a cation's empty p orbital as a gap in the loop.",
-    "back": "It counts 0 electrons, but it is still a p orbital, so the loop stays unbroken.",
+    "back": "Empty is not missing. Count it as 0 and keep going round.",
     "why": "An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken."
   },
   {
@@ -236,6 +236,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "An annulene alternates C=C all the way round, so its pi count is its ring size. [18]Annulene has 18, which gives n = 4."
   },
   {
+    "id": "sec:u2-annulene:idea:u2-ann-pick-anti",
+    "lesson": "u2-annulene",
+    "kind": "idea",
+    "front": "Antiaromatic takes two things at once, a 4n count and a flat ring. Cyclobutadiene has both. Cyclooctatetraene has the count but bends, so ____",
+    "back": "it escapes.",
+    "why": "Antiaromatic needs a 4n count and a flat ring."
+  },
+  {
     "id": "sec:u2-annulene:slip:u2-ann-cpd-gate",
     "lesson": "u2-annulene",
     "kind": "slip",
@@ -248,7 +256,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-annulene",
     "kind": "slip",
     "front": "Spot the slip: Calling cyclooctatetraene antiaromatic.",
-    "back": "Flat, it would be antiaromatic. It folds into a tub instead and ends up nonaromatic.",
+    "back": "The 4n rule needs a flat ring, and this one folds into a tub.",
     "why": "It escapes by folding into a tub, which makes it nonaromatic."
   },
   {
@@ -304,7 +312,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-hetero",
     "kind": "slip",
     "front": "Spot the slip: Counting both of furan's oxygen pairs.",
-    "back": "Only one of them joins the ring. With that pair in, furan has 6 π electrons.",
+    "back": "Count one, which gives 6. The other lies in the plane of the ring.",
     "why": "Only one of oxygen's pairs joins the ring, so furan has 6 pi electrons."
   },
   {
@@ -424,7 +432,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Calling a halogen a meta director because it deactivates.",
-    "back": "A halogen's pull slows the ring, but its lone pair still sends the electrophile ortho and para.",
+    "back": "Judge speed and position apart. A halogen is slow, and still ortho/para.",
     "why": "Halogens are the exception."
   },
   {
@@ -448,7 +456,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Using o, m or p on a ring with three groups.",
-    "back": "Three groups is one too many for o, m or p. Number the ring instead.",
+    "back": "Drop the letters and number the ring.",
     "why": "An o, m or p name compares exactly two groups."
   },
   {

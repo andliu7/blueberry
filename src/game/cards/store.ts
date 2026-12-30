@@ -47,7 +47,7 @@ import type {
 import { EMPTY_DECKS, externalKey } from "./types";
 import { reviewCard, startCard } from "./scheduler";
 
-const STORAGE_KEY = "blueberry.cards.v1";
+export const DECKS_KEY = "blueberry.cards.v1";
 
 /**
  * Roughly a semester of heavy saving. See the cap note in the header.
@@ -89,7 +89,7 @@ const EMPTY_STORED: StoredDecks = Object.freeze({
 
 function load(): StoredDecks {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(DECKS_KEY);
     if (raw === null) return EMPTY_STORED;
     const parsed = JSON.parse(raw) as Partial<StoredDecks>;
     return {
@@ -105,7 +105,7 @@ function load(): StoredDecks {
 
 function save(stored: StoredDecks): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+    localStorage.setItem(DECKS_KEY, JSON.stringify(stored));
   } catch {
     /* storage full or blocked: the session still works, it just does not persist */
   }

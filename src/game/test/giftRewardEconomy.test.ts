@@ -32,6 +32,9 @@ describe("what a present pays is what a chest paid", () => {
       daily_quest: { diamonds: 5 },
       daily_gift: { diamonds: 5 },
       onboarding_gift: { diamonds: 50 },
+      plan_extras: { diamonds: 5 },
+      lesson: { diamonds: 3 },
+      plan_day: { diamonds: 10 },
     });
   });
 

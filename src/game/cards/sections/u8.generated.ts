@@ -141,7 +141,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-tetrahedral",
     "kind": "slip",
     "front": "Spot the slip: Letting the nucleophile leave again from the tetrahedral intermediate.",
-    "back": "The group that leaves is the one that takes the molecule down the ladder, so the nucleophile stays.",
+    "back": "Compare the two groups. The better leaving group goes, and here that is chloride.",
     "why": "The group that leaves is the one that takes the molecule down the ladder."
   },
   {
@@ -149,7 +149,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-tetrahedral",
     "kind": "slip",
     "front": "Spot the slip: Treating acyl substitution as an addition.",
-    "back": "The C=O comes back, so the net change is a swap of the group on it.",
+    "back": "Draw the C=O back in at the end. One group has been swapped for another.",
     "why": "The net change is a substitution, because the C=O survives and the group on it changes."
   },
   {
@@ -244,7 +244,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-to-acylcl",
     "kind": "slip",
     "front": "Spot the slip: Expecting an acid to climb to an acyl chloride on its own.",
-    "back": "Uphill needs an activating reagent such as SOCl₂, because OH has to become a better leaving group first.",
+    "back": "Add SOCl₂. OH is too poor a leaving group to go by itself.",
     "why": "Uphill moves on the ladder need activation, because OH has to become a better leaving group first."
   },
   {
@@ -283,7 +283,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-hvz",
     "kind": "slip",
     "front": "Spot the slip: Brominating a carbon past the alpha carbon in HVZ.",
-    "back": "HVZ brominates the alpha carbon only, since the enol of the acyl bromide reacts there.",
+    "back": "Stop at the carbon next to the C=O. That is the one the enol reacts at.",
     "why": "HVZ brominates the alpha carbon only, because it works through the enol of the acyl bromide and that enol reacts at the alpha carbon."
   },
   {
@@ -352,7 +352,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-acylcl-all",
     "kind": "slip",
     "front": "Spot the slip: Using one NH₃ per acyl chloride.",
-    "back": "HCl forms, so a second equivalent, acting as a base, mops it up.",
+    "back": "Use two. One bonds to the carbon and the other takes the HCl.",
     "why": "Amines are bases, so a second equivalent (or pyridine) mops up the HCl."
   },
   {
@@ -622,7 +622,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-hydrolysis",
     "kind": "slip",
     "front": "Spot the slip: Expecting saponification to run back to the ester.",
-    "back": "It ends on the carboxylate, the bottom rung, which has no leaving group to lose.",
+    "back": "Stop at the carboxylate. It is the bottom rung, with nothing to push it back up.",
     "why": "Saponification ends at a carboxylate, the bottom rung."
   },
   {
@@ -670,7 +670,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-transester",
     "kind": "slip",
     "front": "Spot the slip: Swapping the acyl part in a transesterification.",
-    "back": "Keep the acyl part and trade the alkoxy part, since the new alcohol only replaces the group on the single-bonded O.",
+    "back": "Circle the C=O side and keep it. Only the OR group changes.",
     "why": "Keep the acyl part and trade the alkoxy part, because the new alcohol only replaces the group on the single-bonded O."
   },
   {
@@ -678,21 +678,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-amide-hyd",
     "kind": "reaction",
     "front": "Acetamide, with H₃O⁺, heat, a long time: what forms?",
-    "back": "Acetic acid",
-    "why": "Amides are low on the ladder, so hydrolysis needs a long time in hot acid. Water replaces NH₂ and the acid forms.",
+    "back": "Acetic acid + Ammonium",
+    "why": "Amides are low on the ladder, so hydrolysis needs a long time in hot acid. Water replaces NH₂ and the acid forms. The N ends as NH₄⁺, because the flask is acidic.",
     "fig": 0,
     "reactants": [
       "CC(N)=O"
     ],
     "products": [
-      "CC(=O)O"
+      "CC(=O)O",
+      "[NH4+]"
     ]
   },
   {
     "id": "sec:u8-amide-hyd:idea:u8-amh-why",
     "lesson": "u8-amide-hyd",
     "kind": "idea",
-    "front": "Amides need ____ to hydrolyse because nitrogen is a worse leaving group than an ester's oxygen and donates more into the C=O.",
+    "front": "Amides need ____ to hydrolyze because nitrogen is a worse leaving group than an ester's oxygen and donates more into the C=O.",
     "back": "long heating",
     "why": "That puts amides a rung lower, which is why they need long heating to hydrolyse."
   },
@@ -763,14 +764,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-decarb",
     "kind": "reaction",
     "front": "3-Oxobutanoic acid, with warm, −CO₂: what forms?",
-    "back": "Propan-2-one",
-    "why": "The CO₂H sits beta to the ketone C=O, so on gentle warming it leaves as CO₂ through a six-membered path. The enol settles as the ketone.",
+    "back": "The enol",
+    "why": "Beta-keto acids lose CO₂ on gentle heating, because the ketone C=O sits beta to the CO₂H and a six-membered cyclic path is open.",
     "fig": 0,
     "reactants": [
       "CC(=O)CC(=O)O"
     ],
     "products": [
-      "CC(C)=O"
+      "C=C(C)O"
     ]
   },
   {
@@ -782,12 +783,19 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Beta-keto acids lose CO₂ on gentle heating, because the ketone C=O sits beta to the CO₂H and a six-membered cyclic path is open."
   },
   {
-    "id": "sec:u8-decarb:idea:u8-dec-ring",
+    "id": "sec:u8-decarb:rx1",
     "lesson": "u8-decarb",
-    "kind": "idea",
-    "front": "Beta-keto acids lose CO₂ easily because ____",
-    "back": "their atoms, from the acid H round to the ketone O, can close a six-membered ring.",
-    "why": "A beta-keto acid can close that six-membered ring, and the open path is what lets it lose CO₂ so easily."
+    "kind": "reaction",
+    "front": "The enol, with H⁺ moves to C: what forms?",
+    "back": "Propan-2-one",
+    "why": "Beta-keto acids lose CO₂ on gentle heating, because the ketone C=O sits beta to the CO₂H and a six-membered cyclic path is open.",
+    "fig": 1,
+    "reactants": [
+      "C=C(C)O"
+    ],
+    "products": [
+      "CC(C)=O"
+    ]
   },
   {
     "id": "sec:u8-decarb:idea:u8-dec-enol",
@@ -802,7 +810,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-decarb",
     "kind": "slip",
     "front": "Spot the slip: Heating an acid whose alpha carbon is not bonded to another C=O carbon (an alpha-keto acid, say) and expecting CO₂ to leave.",
-    "back": "The second C=O must sit beta to the CO₂H, as in a beta-keto acid or a malonic acid, since only then can the six-membered cyclic path form.",
+    "back": "Count from the CO₂H. The second C=O has to be two carbons along, or the acid just sits there.",
     "why": "Only a CO₂H whose alpha carbon bonds to another C=O carbon (a beta-keto acid or a malonic acid) loses CO₂ easily, since that second C=O is what makes the six-membered cyclic path possible."
   },
   {
@@ -810,7 +818,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-decarb",
     "kind": "slip",
     "front": "Spot the slip: Drawing the enol as the decarboxylation product.",
-    "back": "The enol tautomerises, so isolate the keto form.",
+    "back": "Draw the C=O form. The enol is gone before you could collect it.",
     "why": "Its O-H proton moves to carbon and a C=O forms on C2"
   },
   {
@@ -857,7 +865,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-kolbe-e",
     "kind": "slip",
     "front": "Spot the slip: Expecting one product from a mixed Kolbe.",
-    "back": "Expect a mixture, because the radicals pair at random.",
+    "back": "Draw all three pairings: A-A, A-B and B-B.",
     "why": "A mixed Kolbe gives a statistical mixture, because the two kinds of radical pair up at random."
   },
   {
@@ -884,14 +892,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "In a Hunsdiecker reaction RCO₂Ag and Br₂ give R-Br."
   },
   {
-    "id": "sec:u8-hunsdiecker:idea:u8-hun-count",
-    "lesson": "u8-hunsdiecker",
-    "kind": "idea",
-    "front": "One carbon shorter, every time, because ____",
-    "back": "the carboxyl carbon leaves as CO₂.",
-    "why": "The product is one carbon shorter every time, because the carboxyl carbon leaves as CO₂."
-  },
-  {
     "id": "sec:u8-hunsdiecker:idea:u8-hun-vs",
     "lesson": "u8-hunsdiecker",
     "kind": "idea",
@@ -904,7 +904,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-hunsdiecker",
     "kind": "slip",
     "front": "Spot the slip: Keeping the carboxyl carbon in a Hunsdiecker product.",
-    "back": "It leaves as CO₂, which makes the product one carbon shorter.",
+    "back": "Count again. Butanoate has four carbons, and its bromide has three.",
     "why": "The product is one carbon shorter every time, because the carboxyl carbon leaves as CO₂."
   },
   {
@@ -970,14 +970,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "NaBH₄ is for aldehydes and ketones only, because an ester sits too low on the ladder for a mild hydride."
   },
   {
-    "id": "sec:u8-nabh4:idea:u8-nab-meet",
-    "lesson": "u8-nabh4",
-    "kind": "idea",
-    "front": "In a keto ester, NaBH₄ reduces only the ketone, because ____",
-    "back": "the ester sits too low on the ladder for a mild hydride.",
-    "why": "An ester sits too low on the ladder for it, so only the ketone becomes an alcohol."
-  },
-  {
     "id": "sec:u8-dibal:rx0",
     "lesson": "u8-dibal",
     "kind": "reaction",
@@ -1013,7 +1005,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-dibal",
     "kind": "slip",
     "front": "Spot the slip: Using LiAlH₄ to stop at an aldehyde.",
-    "back": "One cold DIBAL-H stops there. LiAlH₄ goes two steps because it reduces the aldehyde as soon as it forms.",
+    "back": "Use one equivalent of cold DIBAL-H. LiAlH₄ carries on to the alcohol.",
     "why": "DIBAL-H stops one step down, while LiAlH₄ goes two, because LiAlH₄ reduces the aldehyde as soon as it forms."
   },
   {
@@ -1068,22 +1060,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u8-organomet",
     "kind": "slip",
     "front": "Spot the slip: Adding a Grignard to a free carboxylic acid.",
-    "back": "The O-H destroys it first, since a Grignard is a strong base.",
+    "back": "It takes the acid's proton and is used up. No C=O gets attacked.",
     "why": "A Grignard reagent never survives an O-H."
   },
   {
     "id": "sec:u8-weinreb:rx0",
     "lesson": "u8-weinreb",
     "kind": "reaction",
-    "front": "N-Methoxy-N-methylbenzamide, with 1. CH₃MgBr, 2. H₃O⁺: what forms?",
-    "back": "1-Phenylethan-1-one",
-    "why": "One methyl adds to the Weinreb amide and a chelate holds the intermediate until workup, so the ketone never meets a second Grignard.",
+    "front": "Weinreb amide, with CH₃MgBr: what forms?",
+    "back": "The chelate",
+    "why": "Only the Weinreb amide protects the ketone from a second addition.",
     "fig": 0,
     "reactants": [
       "CON(C)C(=O)c1ccccc1"
     ],
     "products": [
-      "CC(=O)c1ccccc1"
+      "CON(C)C(C)([O][Mg][Br])c1ccccc1"
     ]
   },
   {
@@ -1095,12 +1087,19 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Only the Weinreb amide protects the ketone from a second addition."
   },
   {
-    "id": "sec:u8-weinreb:idea:u8-wei-ketone",
+    "id": "sec:u8-weinreb:rx1",
     "lesson": "u8-weinreb",
-    "kind": "idea",
-    "front": "Weinreb amide plus Grignard gives a ketone, because ____",
-    "back": "a chelate holds the intermediate after one addition and only workup releases the C=O.",
-    "why": "Weinreb amide plus Grignard gives a ketone, because a chelate holds the intermediate after one addition and only workup releases the C=O."
+    "kind": "reaction",
+    "front": "The chelate, with H₃O⁺, workup: what forms?",
+    "back": "1-Phenylethan-1-one",
+    "why": "Only the Weinreb amide protects the ketone from a second addition.",
+    "fig": 1,
+    "reactants": [
+      "CON(C)C(C)([O][Mg][Br])c1ccccc1"
+    ],
+    "products": [
+      "CC(=O)c1ccccc1"
+    ]
   },
   {
     "id": "sec:u8-gilman:rx0",
@@ -1139,14 +1138,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "products": [
       "CCCC(C)(C)O"
     ]
-  },
-  {
-    "id": "sec:u8-gilman:idea:u8-gil-vs",
-    "lesson": "u8-gilman",
-    "kind": "idea",
-    "front": "A Grignard adds again to the ketone it makes, which is why chemists use ____.",
-    "back": "a cuprate to stop at the ketone",
-    "why": "That gives the tertiary alcohol, which is why chemists use a cuprate to stop at the ketone."
   },
   {
     "id": "sec:u8-synthesis:rx0",

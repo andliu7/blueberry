@@ -25,7 +25,9 @@ from __future__ import annotations
 import sys
 
 import u3_pools as u3
-from guide_kit import PLUS, arrow, canon, focus, header, mol, named, only, run
+from rdkit import Chem
+
+from guide_kit import RES, draw, forms, mol_panel, react, PLUS, arrow, canon, focus, header, mol, named, only, run, show_pairs
 
 BREAK = {"kind": "break"}
 
@@ -48,6 +50,10 @@ def at(smiles: str, products: list[str], rel: str) -> str:
         if len(new) == 1 and u3.relation(start, r, new[0]) == rel:
             hits.append(p)
     return canon(only(hits))
+
+
+def at_para(smiles: str, e: str) -> str:
+    return at(smiles, eas(smiles, e), "para")
 
 
 def eas(smiles: str, e: str) -> list[str]:
@@ -87,18 +93,17 @@ def build() -> dict:
     ethyl = s("ethylbenzene")
     assert u3.benzylic_h_count(ethyl) == 2
     ex["u3-benzylic-br"] = {
-        "caption": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical.",
+        "caption": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilizes its radical.",
         "panels": [named(ethyl, "Ethylbenzene"), arrow("NBS", "light"), focus(named(canon(u3.benzylic_bromination(ethyl)), "(1-Bromoethyl)benzene", hi=("Br",)))],
     }
 
     ester = s("mebenzoate")
     ex["u3-nitration"] = {
-        "caption": "The ester carbonyl is a withdrawer, so nitration goes meta. A second nitro group also goes meta to the first.",
+        "caption": "HNO₃ and H₂SO₄ make NO₂⁺, and the ring attacks its N. The ester carbonyl is a withdrawer, so there the nitro group goes meta.",
         "panels": [
-            named(ester, "Methyl benzoate"), arrow("HNO₃", "H₂SO₄"), focus(named(only(eas(ester, "NO2")), "Methyl 3-nitrobenzoate", hi=("[N+](=O)[O-]",))),
+            named(benzene, "Benzene"), PLUS, mol("O=[N+]=O", "Nitronium ion", hi=("[N+]",)), arrow("−H⁺"), focus(named(only(eas(benzene, "NO2")), "Nitrobenzene", hi=("[N+](=O)[O-]",))),
             BREAK,
-            named(s("nitrobenzene"), "Nitrobenzene"), arrow("HNO₃", "H₂SO₄"),
-            focus(named(only(eas(s("nitrobenzene"), "NO2")), "1,3-Dinitrobenzene", hi=("[N+](=O)[O-]",))),
+            named(ester, "Methyl benzoate"), arrow("HNO₃", "H₂SO₄"), focus(named(only(eas(ester, "NO2")), "Methyl 3-nitrobenzoate", hi=("[N+](=O)[O-]",))),
         ],
     }
 
@@ -116,8 +121,10 @@ def build() -> dict:
     ex["u3-fc-acyl"] = {
         "caption": "The acylium ion cannot rearrange, so the three-carbon chain arrives straight, attached through its C=O carbon.",
         "panels": [
-            named(benzene, "Benzene"), PLUS, named("CCC(=O)Cl", "Propanoyl chloride"), arrow("AlCl₃"),
-            focus(named(only(eas(benzene, "EtCO")), "1-Phenylpropan-1-one", hi=("C=O",))),
+            named("CCC(=O)Cl", "Propanoyl chloride"), arrow("AlCl₃", "−Cl⁻"), mol("CCC#[O+]", "Acylium ion", hi=("C#[O+]",)),
+            BREAK,
+            named(benzene, "Benzene"), PLUS, mol("CCC#[O+]", "Acylium ion"), arrow("−H⁺"),
+            focus(named(only(eas(benzene, "EtCO")), "1-Phenylpropan-1-one", hi=("[#6;R:1]-[C:2]=[O:3]",))),
         ],
     }
 
@@ -126,13 +133,12 @@ def build() -> dict:
     frag2, shift2, degree2 = u3.fc_cation_carbon("CC(C)(C)CCl")
     assert (shift2, degree2) == ("methyl", "tertiary"), (shift2, degree2)
     ex["u3-fc-alkyl"] = {
-        "caption": "The primary cation takes a hydride from the next carbon and becomes secondary. With no H next door, a methyl shifts instead.",
+        "caption": "As Cl leaves, a hydride moves over from the next carbon, so the + ends on the middle carbon. The ring bonds there.",
         "panels": [
-            named(benzene, "Benzene"), PLUS, named("CCCCl", "1-Chloropropane"), arrow("AlCl₃"),
-            focus(named(canon(u3.fc_alkylation(benzene, "CCCCl")), "Isopropylbenzene", hi=("[CH1](C)C",))),
+            named("CCCCl", "1-Chloropropane"), arrow("AlCl₃", "H shifts"), mol("C[CH+]C", "Shifted cation"),
             BREAK,
-            named(benzene, "Benzene"), PLUS, named("CC(C)(C)CCl", "1-Chloro-2,2-dimethylpropane"), arrow("AlCl₃"),
-            focus(named(canon(u3.fc_alkylation(benzene, "CC(C)(C)CCl")), "(2-Methylbutan-2-yl)benzene", hi=("[CX4H0]-[#6;R]",))),
+            named(benzene, "Benzene"), PLUS, mol("C[CH+]C", "Shifted cation"), arrow("−H⁺"),
+            focus(named(canon(u3.fc_alkylation(benzene, "CCCCl")), "Isopropylbenzene", hi=("[CH1](C)C",))),
         ],
     }
 
@@ -143,11 +149,11 @@ def build() -> dict:
     ex["u3-directing"] = {
         "caption": "When two groups disagree, the stronger activator decides. OMe beats CH₃ because a lone pair helps the sigma complex more than an alkyl group does, so Br goes ortho to the OMe.",
         "panels": [
-            named(anisole, "Anisole"), arrow("Br₂", "FeBr₃"),
+            show_pairs(named(anisole, "Anisole"), "[OX2]"), arrow("Br₂", "FeBr₃"),
             focus(named(at(anisole, anis_br, "ortho"), "1-Bromo-2-methoxybenzene", hi=("Br",))), PLUS,
             focus(named(at(anisole, anis_br, "para"), "1-Bromo-4-methoxybenzene", hi=("Br",))),
             BREAK,
-            named(methylanisole, "1-Methoxy-4-methylbenzene"), arrow("Br₂", "FeBr₃"),
+            show_pairs(named(methylanisole, "1-Methoxy-4-methylbenzene"), "[OX2]"), arrow("Br₂", "FeBr₃"),
             focus(named(only(eas(methylanisole, "Br")), "2-Bromo-1-methoxy-4-methylbenzene", hi=("Br",))),
         ],
     }
@@ -167,7 +173,7 @@ def build() -> dict:
         "panels": [
             named(anisole, "Anisole"), arrow("Na, NH₃(l)", "EtOH"), focus(named(canon(u3.birch(anisole)), "1-Methoxycyclohexa-1,4-diene", hi=("C=C",))),
             BREAK,
-            named(benzoic, "Benzoic acid"), arrow("Na, NH₃(l)", "EtOH"),
+            named(benzoic, "Benzoic acid"), arrow("1. Na, NH₃(l), EtOH", "2. H₃O⁺"),
             focus(named(canon(u3.birch(benzoic)), "Cyclohexa-2,5-diene-1-carboxylic acid", hi=("C=C",))),
         ],
     }
@@ -202,10 +208,10 @@ def build() -> dict:
     ex["u3-c-to-ch2"] = {
         "caption": "Clemmensen reduction takes the C=O all the way to CH₂. Wolff-Kishner also ends at CH₂.",
         "panels": [
-            named(aceto, "Acetophenone"), arrow("Zn(Hg), HCl"), focus(named(canon(u3.aldehyde_or_ketone_to_ch2(aceto)), "Ethylbenzene", hi=("[CH2]",))),
+            named(aceto, "Acetophenone"), arrow("Zn(Hg), HCl"), focus(named(canon(u3.aldehyde_or_ketone_to_ch2(aceto)), "Ethylbenzene", hi=("[#6;R:1]-[CH2:2]-[CX4:3]",))),
             BREAK,
             named(propio, "1-Phenylpropan-1-one"), arrow("H₂NNH₂, KOH", "heat"),
-            focus(named(canon(u3.aldehyde_or_ketone_to_ch2(propio)), "Propylbenzene", hi=("[CH2]-[#6;R]",))),
+            focus(named(canon(u3.aldehyde_or_ketone_to_ch2(propio)), "Propylbenzene", hi=("[#6;R:1]-[CH2:2]-[CX4:3]",))),
         ],
     }
 
@@ -254,9 +260,9 @@ def build() -> dict:
     ex["u3-hetero-eas"] = {
         "caption": "Attack at C2 gives a cation with three forms, while C3 gives two. Pyridine reacts at C3, the one attack that keeps the + off its N.",
         "panels": [
-            named(pyrrole, "Pyrrole"), arrow("Br⁺", "at C2"), mol(c2["forms"][0]["smiles"], "Cation, three forms", hi=("[CH+]",)),
+            show_pairs(named(pyrrole, "Pyrrole"), "[#7]"), arrow("Br⁺", "at C2"), mol(c2["forms"][0]["smiles"], "Cation, three forms", hi=("[CH+]",)),
             BREAK,
-            named(pyridine, "Pyridine"), arrow("Br⁺", "at C3"), mol(p3["forms"][0]["smiles"], "Cation, + never on N", hi=("[CH+]",)),
+            show_pairs(named(pyridine, "Pyridine"), "[#7]"), arrow("Br⁺", "at C3"), mol(p3["forms"][0]["smiles"], "Cation, + never on N", hi=("[CH+]",)),
         ],
     }
 
@@ -265,22 +271,22 @@ def build() -> dict:
         "caption": "The ring's group still decides the position. CH₃ is an o/p director, so the CHO lands ortho or para to it.",
         "panels": [
             named(toluene, "Toluene"), arrow("CO, HCl", "AlCl₃, CuCl"),
-            focus(named(at(toluene, tol_cho, "ortho"), "2-Methylbenzaldehyde", hi=("[CH]=O",))), PLUS,
-            focus(named(at(toluene, tol_cho, "para"), "4-Methylbenzaldehyde", hi=("[CH]=O",))),
+            focus(named(at(toluene, tol_cho, "ortho"), "2-Methylbenzaldehyde", label="Ortho product", hi=("[CH]=O",))), PLUS,
+            focus(named(at(toluene, tol_cho, "para"), "4-Methylbenzaldehyde", label="Para product", hi=("[CH]=O",))),
         ],
     }
 
     acid = canon(u3.benzylic_oxidation(toluene))
     meta_acid = only(eas(acid, "Br"))
     para_acid = canon(u3.benzylic_oxidation(at(toluene, eas(toluene, "Br"), "para")))
-    assert u3.route_gives(toluene, ["oxidise", "brominate"], meta_acid)
-    assert u3.route_gives(toluene, ["brominate", "oxidise"], para_acid)
+    assert u3.route_gives(toluene, ["oxidize", "brominate"], meta_acid)
+    assert u3.route_gives(toluene, ["brominate", "oxidize"], para_acid)
     ex["u3-seq-flip"] = {
         "caption": "The oxidation comes first, so the bromine meets COOH, a meta director, and goes meta. Brominating first would have given the para acid instead.",
         "panels": [
-            named(toluene, "Toluene"), arrow("1. KMnO₄, heat", "2. Br₂, FeBr₃"), focus(named(meta_acid, "3-Bromobenzoic acid", hi=("Br",))),
+            named(toluene, "Toluene"), arrow("1. KMnO₄; H₃O⁺", "2. Br₂, FeBr₃"), focus(named(meta_acid, "3-Bromobenzoic acid", hi=("Br",))),
             BREAK,
-            named(toluene, "Toluene"), arrow("1. Br₂, FeBr₃", "2. KMnO₄, heat"), focus(named(para_acid, "4-Bromobenzoic acid", hi=("Br",))),
+            named(toluene, "Toluene"), arrow("1. Br₂, FeBr₃", "2. KMnO₄; H₃O⁺"), focus(named(para_acid, "4-Bromobenzoic acid", hi=("Br",))),
         ],
     }
 
@@ -289,10 +295,49 @@ def build() -> dict:
     ex["u3-synthesis"] = {
         "caption": "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in, and the C=O is then taken down to CH₂.",
         "panels": [
-            named(benzene, "Benzene"), arrow("1. CH₃CH₂CH₂COCl, AlCl₃", "2. Zn(Hg), HCl"), focus(named(butyl, "Butylbenzene", hi=("CCCC",))),
+            named(benzene, "Benzene"), arrow("1. CH₃CH₂CH₂COCl, AlCl₃", "2. Zn(Hg), HCl"), focus(named(butyl, "Butylbenzene", hi=("[CH3:1][CH2:2][CH2:3][CH2:4]",))),
         ],
     }
     assert not u3.FAILURES, u3.FAILURES
+    return add_draws(ex)
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    benzene, toluene, anisole, pyrrole = s("benzene"), s("toluene"), s("anisole"), canon("c1cc[nH]c1")
+    sigma = u3.sigma_forms(benzene, u3.ring_sites(benzene)[0], "Br")
+
+    def where(m: Chem.Mol, atom: Chem.Atom) -> str:
+        sp3 = next(a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "C" and a.GetHybridization() == Chem.HybridizationType.SP3)
+        return {1: "+ ortho", 3: "+ para"}[len(Chem.GetShortestPath(m, sp3, atom.GetIdx())) - 1]
+
+    draw(ex, "u3-arenium", "forms", *forms(sigma["base"], where))
+    para = u3.sigma_forms(anisole, next(i for i in u3.ring_sites(anisole) if u3.relation(u3.mol(anisole), u3.substituents(anisole)[0][0], i) == "para"), "Br")
+    draw(ex, "u3-directing", "oxygen", focus(mol(only([canon(f["smiles"]) for f in para["extra_forms"]]), "The extra form, + on O", hi=("C=[O+]",))))
+    on_alkyl = u3.sigma_forms(toluene, next(i for i in u3.ring_sites(toluene) if u3.relation(u3.mol(toluene), u3.substituents(toluene)[0][0], i) == "para"), "Br")
+    tertiary = [f for f in on_alkyl["form_smiles"].values() if Chem.MolFromSmiles(f).HasSubstructMatch(Chem.MolFromSmarts("[C+]-[CH3]"))]
+    draw(ex, "u3-directing", "alkyl", focus(mol(only(tertiary), "+ on the carbon with CH₃")))
+    draw(ex, "u3-directing", "nitrile", focus(named("N#Cc1ccccc1", "Benzonitrile", hi=("C#N",))))
+    c2 = u3.ring_n_sigma_forms(pyrrole, u3.ring_c_at(pyrrole, 2))
+    on_n = [f["smiles"] for f in c2["forms"] if "+" in f["smiles"] and Chem.MolFromSmiles(f["smiles"]).HasSubstructMatch(Chem.MolFromSmarts("[#7+]"))]
+    draw(ex, "u3-hetero-eas", "nitrogen", focus(mol(only(on_n), "+ on N, every atom an octet", hi=("C=[N+]",))))
+    nitrobenzene = s("nitrobenzene")
+    draw(ex, "u3-nitration", "second", named(nitrobenzene, "Nitrobenzene"), arrow("HNO₃, H₂SO₄", "hot, conc."), focus(named(only(eas(nitrobenzene, "NO2")), "1,3-Dinitrobenzene", hi=("[N+](=O)[O-]",))))
+    draw(ex, "u3-sulfo", "electrophile", named("O=S(=O)=O", "Sulfur trioxide", "the ring bonds to S"))
+    draw(ex, "u3-fc-alkyl", "methyl", named("CC(C)(C)CCl", "1-Chloro-2,2-dimethylpropane"), arrow("AlCl₃", "CH₃ shifts"), mol("CC[C+](C)C", "Tertiary cation"), BREAK,
+         named(benzene, "Benzene"), PLUS, mol("CC[C+](C)C", "Tertiary cation"), arrow("−H⁺"), focus(named(canon(u3.fc_alkylation(benzene, "CC(C)(C)CCl")), "(2-Methylbutan-2-yl)benzene", hi=("[CX4H0]-[#6;R]",))))
+    first, at = mol_panel("CC[C+]=O", "+ on C")
+    draw(ex, "u3-fc-acyl", "forms", first, RES, focus(mol_panel("CCC#[O+]", "+ on O, every octet full", at)[0]))
+    draw(ex, "u3-gk", "electrophile", mol("[CH]#[O+]", "Formyl cation"))
+    ethyl = s("ethylbenzene")
+    draw(ex, "u3-benzylic-ox", "ethyl", named(ethyl, "Ethylbenzene"), arrow("1. KMnO₄, heat", "2. H₃O⁺"), focus(named(canon(u3.benzylic_oxidation(ethyl)), "Benzoic acid", hi=("C(=O)[OH]",))))
+    draw(ex, "u3-benzylic-br", "radical", focus(mol(only(react("[CH2:1]-[CH3:2]>>[CH1;v3:1]-[CH3:2]", ethyl)), "The benzylic radical")))
+    nitrotoluene = at_para(toluene, "NO2")
+    draw(ex, "u3-seq-flip", "nitro", named(toluene, "Toluene"), arrow("HNO₃", "H₂SO₄"), named(nitrotoluene, "1-Methyl-4-nitrobenzene", hi=("[N+](=O)[O-]",)), BREAK,
+         named(nitrotoluene, "1-Methyl-4-nitrobenzene"), arrow("1. KMnO₄, heat", "2. H₃O⁺"), focus(named(canon(u3.benzylic_oxidation(nitrotoluene)), "4-Nitrobenzoic acid", hi=("C(=O)[OH]",))))
+    ketone = "CCCC(=O)c1ccccc1"
+    draw(ex, "u3-synthesis", "steps", named(benzene, "Benzene"), arrow("CH₃CH₂CH₂COCl", "AlCl₃"), named(ketone, "1-Phenylbutan-1-one", hi=("C=O",)), arrow("Zn(Hg), HCl", "heat"),
+         focus(named(only(react("[c:1]-[C:2]=O>>[c:1]-[C:2]", ketone)), "Butylbenzene", hi=("[#6;R:1]-[CH2:2]",))))
     return ex
 
 

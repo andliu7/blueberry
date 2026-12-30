@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   DashboardNav,
-  DashboardTabs,
   viewFromRoute,
   viewHref,
   type DashboardView,
@@ -11,7 +10,10 @@ import { SITE_CONTAINER } from "@/components/ui/site-nav";
 import { PageHeader } from "@/components/ui/page-header";
 import { PaneHeader } from "@/components/ui/settings-pane";
 import { useDecks } from "@/lib/useDecks";
-import { cn } from "@/lib/utils";
+import "@/game/theme.css";
+import "@/game/tabs/me/me.css";
+import "@/game/app/ui/press.css";
+import "./me-site.css";
 
 /**
  * The dashboard, as pages.
@@ -25,6 +27,9 @@ import { cn } from "@/lib/utils";
  * side, each with its own boxes inside. On a phone the nav is a row of tabs under the
  * "Me" title that scrolls sideways; it was a Menu button opening a drawer, which hid
  * where you could go behind a tap.
+ *
+ * Owner, 29 Dec 2026: "keep the profile page and everything consistent with the app."
+ * The card, the tabs and the rows are the game's Me tab and Settings, from the same files.
  */
 export function DashboardPage({ route }: { route: string }) {
   const view = viewFromRoute(route);
@@ -57,34 +62,27 @@ export function DashboardPage({ route }: { route: string }) {
     // Bottom room on a phone (19 Nov): the "Start somewhere" rows were reported under the
     // fixed bar. The footer is in flow on a phone now with the bar's spacer after it, so
     // the end of the page always clears the bar; this is room for the safe area on top.
-    <main className="relative pb-[calc(2rem+env(safe-area-inset-bottom))] text-[var(--bb-deep)] md:pb-16">
-      <div className={cn(SITE_CONTAINER, "relative")}>
-        <PageHeader title="Me" className="pb-3 md:pb-8" />
-
-        <DashboardTabs activeView={view} className="mb-4 md:hidden" />
-
-        {/* One surface. `md:flex` puts the nav beside the pane; the aside stretches
-            to the pane's height and its inside sticks under the header, so Sign in
-            stays at the foot of the window while a long pane scrolls. */}
-        <div className="rounded-3xl border-2 border-[var(--site-hairline)] bg-[var(--bb-sheet)] md:flex md:min-h-[34rem]">
-          <aside className="hidden w-60 shrink-0 border-r border-[var(--site-hairline)] md:block">
-            <div className="sticky top-[77px] h-[min(34rem,100%)]">
+    <main className="me-site relative pb-[calc(2rem+env(safe-area-inset-bottom))] md:pb-16">
+      <div className={SITE_CONTAINER}>
+        <PageHeader title="Me" className="pb-3 md:pb-6" />
+        <div className="me me--panes">
+          <div className="me-panes-host">
+            <div className="me-panel">
               <DashboardNav activeView={view} />
-            </div>
-          </aside>
-
-          <div className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
-            <div className="max-w-2xl">
-              <PaneHeader title={heading.title} lead={heading.lead} />
-              <Panel
-                view={view}
-                decks={decks}
-                query={query}
-                onQuery={setQuery}
-                searchRef={searchRef}
-                go={go}
-                onClose={leave}
-              />
+              <div className="me-pane">
+                <div className={view === "subscriptions" ? undefined : "me-site__narrow"}>
+                  <PaneHeader title={heading.title} lead={heading.lead} />
+                  <Panel
+                    view={view}
+                    decks={decks}
+                    query={query}
+                    onQuery={setQuery}
+                    searchRef={searchRef}
+                    go={go}
+                    onClose={leave}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

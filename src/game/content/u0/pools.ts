@@ -942,7 +942,7 @@ export const U0_POOLS: UnitPools = {
           2
         ],
         "presentation": "columns",
-        "prompt": "Match each carbon to its hybridisation.",
+        "prompt": "Match each carbon to its hybridization.",
         "brief": "Count the groups around carbon. There will be four, three or two.",
         "pairs": [
           {
@@ -997,8 +997,8 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Only single bonds means sp³. One double bond means sp², and a triple bond means sp, because each pi bond needs one p orbital left unhybridised.",
-      "provenance": "scripts/u0_pools.py: hybridisation from RDKit Atom.GetHybridization. OpenStax Organic Chemistry 1.8 to 1.10 (CC BY-NC-SA), read as a check only."
+      "explanation": "Only single bonds means sp³. One double bond means sp², and a triple bond means sp, because each pi bond needs one p orbital left unhybridized.",
+      "provenance": "scripts/u0_pools.py: hybridization from RDKit Atom.GetHybridization. OpenStax Organic Chemistry 1.8 to 1.10 (CC BY-NC-SA), read as a check only."
     }),
   ],
   "u0-resonance": [
@@ -1559,7 +1559,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Mix acetic acid with hydroxide. Pick the side the equilibrium favours.",
+          "prompt": "Mix acetic acid with hydroxide. Pick the side the equilibrium favors.",
           "brief": "pKa: acetic acid 4.76, water 15.74.",
           "correctOptionId": "right",
           "options": [

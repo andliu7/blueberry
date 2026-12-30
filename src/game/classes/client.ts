@@ -2,7 +2,8 @@
  * Every classroom call the app makes, in one place.
  *
  * The database side is supabase/migrations/20261225150000_classrooms_join.sql.
- * It is written and NOT applied, so today every live call comes back as
+ * (and 20261229120000_class_most_missed.sql for the Most missed report).
+ * They are written and NOT applied, so today every live call comes back as
  * "not_ready" and the screens say classrooms are not open yet. Nothing here has
  * to change when it goes live.
  *
@@ -76,6 +77,23 @@ export interface ClassPageData {
   readonly members: readonly Member[];
 }
 
+/** One question or one step's arrow the class gets wrong. The server sends counts only: no names, and nothing under 5 students. */
+export interface MissedItem {
+  readonly kind: "question" | "arrow";
+  /** A multiple-choice question's id, or "<reaction id>#<step, from 0>". missedWords.ts turns it into words. */
+  readonly itemId: string;
+  /** Students who have tried it, each counted on their first try. */
+  readonly tried: number;
+  readonly missed: number;
+  /** The wrong choices made most, most common first, at most three. Only choices two or more students made, so it can be empty. */
+  readonly wrong: readonly MissedChoice[];
+}
+export interface MissedChoice {
+  /** An option id, or an arrow's key. */
+  readonly choice: string;
+  readonly count: number;
+}
+
 export interface ClassroomsClient {
   myClasses(): Promise<Result<MyClasses>>;
   preview(code: string): Promise<Result<JoinPreview>>;
@@ -86,6 +104,8 @@ export interface ClassroomsClient {
   newCode(id: string): Promise<Result<string>>;
   setJoining(id: string, on: boolean): Promise<Result<null>>;
   leave(id: string): Promise<Result<null>>;
+  /** What the class gets wrong most, worst first. Teachers only. */
+  mostMissed(id: string): Promise<Result<readonly MissedItem[]>>;
 }
 
 /* -------------------------------------------------------- reading rows --- */
@@ -139,6 +159,29 @@ export function readClassPage(header: Row, roster: readonly Row[]): ClassPageDat
       avatarUrl: name(row.avatar_url),
     })),
   };
+}
+
+/** Fewer students than this and an item is never shown, so a count can never point at a person. The migration has the same number. */
+export const MISSED_MIN_STUDENTS = 5;
+
+const count = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0);
+
+/** The server applies the five-student rule. This applies it again, so a mistake there still shows a teacher nothing. */
+export function readMissed(sent: readonly Row[]): readonly MissedItem[] {
+  return sent.flatMap((row) => {
+    const tried = count(row.tried);
+    const missed = Math.min(tried, count(row.missed));
+    let left = missed;
+    const wrong = rows(row.wrong).slice(0, 3).flatMap((w) => {
+      const choice = name(w.choice);
+      const n = Math.min(left, count(w.count));
+      if (choice === null || n < 2) return [];
+      left -= n;
+      return [{ choice, count: n }];
+    });
+    if ((row.item_kind !== "question" && row.item_kind !== "arrow") || tried < MISSED_MIN_STUDENTS || missed < 2) return [];
+    return [{ kind: row.item_kind, itemId: text(row.item_id), tried, missed, wrong }];
+  });
 }
 
 /* -------------------------------------------------------------- errors --- */
@@ -217,6 +260,7 @@ export const liveClient: ClassroomsClient = {
     if (!done.ok) return done;
     return done.value === "owner" ? { ok: false, why: "not_allowed" } : { ok: true, value: null };
   },
+  mostMissed: (id) => ask((db) => db.rpc("class_most_missed", { p_class: id }), (data) => readMissed(rows(data))),
 };
 
 /* ------------------------------------------------------ the dev switch --- */

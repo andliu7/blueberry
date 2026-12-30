@@ -11,7 +11,8 @@
  *  - The stars are drawn in `currentColor`, so pathStars.css picks the colour
  *    per theme: soft violet on the light ground, near white at night.
  *  - No supernovas: the four-point flash and its red or blue glow came out on
- *    2026-11-15 (owner: "remove supernovas in the background of the path").
+ *    2026-11-15 (owner: "remove supernovas in the background of the path"),
+ *    and the shooting stars on 2026-12-29 ("no comets on the pathway page").
  *
  * How it stays cheap (from the original):
  *  - Each layer is ONE 1px element whose box-shadow draws every star, so the
@@ -23,11 +24,9 @@
  *  - The pointer lean uses motion's useSpring, and the scroll follow writes
  *    the transform straight to the DOM in one requestAnimationFrame, so React
  *    never re-renders per frame.
- *  - Shooting stars are elements that play a CSS animation and then
- *    remove themselves.
  *  - Stars are generated in an effect after the first render.
  *  - With the tab hidden or under reduced motion (html[data-motion="reduced"])
- *    nothing runs: no drift, no follow, no shooting stars.
+ *    nothing runs: no drift, no follow.
  *
  * Decoration only: aria-hidden, pointer-events none.
  */
@@ -61,12 +60,10 @@ function shadows(count: number): string {
 }
 
 const reduced = () => document.documentElement.getAttribute("data-motion") === "reduced";
-const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 export function PathStars() {
   const rootRef = useRef<HTMLDivElement>(null);
   const followRef = useRef<HTMLDivElement>(null);
-  const fxRef = useRef<HTMLDivElement>(null);
   const [layers, setLayers] = useState<string[]>([]);
   // useMotionValue + useSpring: the pointer sets a target and the spring writes
   // the transform itself, without a React render per frame.
@@ -82,19 +79,8 @@ export function PathStars() {
   useEffect(() => {
     const root = rootRef.current;
     const follow = followRef.current;
-    const fx = fxRef.current;
-    if (!root || !follow || !fx) return;
+    if (!root || !follow) return;
     let raf = 0;
-    const timers = new Set<number>();
-    const later = (fn: () => void, ms: number) => {
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-    };
-    const live = () => !reduced() && !document.hidden;
-
     // The slow follow: the sky moves up FOLLOW px for every px scrolled,
     // wrapped at one tile so it can follow a path of any length.
     const place = () => {
@@ -105,30 +91,6 @@ export function PathStars() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(place);
     };
-
-    const spawn = (cls: string, style: Record<string, string>, ms: number) => {
-      const el = document.createElement("span");
-      el.className = cls;
-      for (const [k, v] of Object.entries(style)) el.style.setProperty(k, v);
-      fx.appendChild(el);
-      window.setTimeout(() => el.remove(), ms);
-      return el;
-    };
-    // A shooting star every 4 to 10 seconds, somewhere in the upper two thirds,
-    // heading down-left or down-right at a shallow random angle.
-    const shoot = () =>
-      later(() => {
-        if (live()) {
-          const right = Math.random() < 0.5;
-          spawn(
-            "path-stars-shoot",
-            { left: `${rand(10, 90)}%`, top: `${rand(4, 60)}%`, "--a": `${(right ? 1 : -1) * rand(18, 34)}deg`, "--len": `${rand(90, 170)}px` },
-            1300,
-          );
-        }
-        shoot();
-      }, rand(4000, 10000));
-    shoot();
 
     // Lean away from the pointer, read from the window because the path's
     // content sits above the sky and would swallow the sky's own events.
@@ -147,7 +109,6 @@ export function PathStars() {
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelAnimationFrame(raf);
-      timers.forEach((id) => window.clearTimeout(id));
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVisible);
@@ -165,7 +126,6 @@ export function PathStars() {
           ))}
         </div>
       </motion.div>
-      <div ref={fxRef} className="path-stars-fx" />
     </div>
   );
 }

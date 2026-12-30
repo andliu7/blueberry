@@ -16,6 +16,7 @@ import { formulaRuns } from "../onboarding/figures";
 import { inked, STRUCTURE_FONT, type Inked } from "../onboarding/houseStyle";
 import { withStereoRule } from "../onboarding/stereoRule";
 import type { GuideFigure, GuideLabel } from "./types";
+import "../onboarding/structureFigure.css";
 
 /** Matches HALO in scripts/guide_u1.py: the capsule's half width. */
 const HALO = 9;
@@ -32,6 +33,10 @@ function Bonds({ ink, hi }: { readonly ink: Inked; readonly hi: (bond: number) =
       ))}
       {ink.hashes.map(([x1, y1, x2, y2], index) => (
         <line key={`h${index}`} className={cls(ink.bondOf.hashes[index])} stroke="currentColor" strokeLinecap="butt" x1={x1} y1={y1} x2={x2} y2={y2} />
+      ))}
+      {/* The front edge of a Haworth ring (Unit 13): one thick line. */}
+      {ink.bold.map(([x1, y1, x2, y2], index) => (
+        <line key={`f${index}`} stroke="currentColor" strokeWidth={ink.boldStroke} x1={x1} y1={y1} x2={x2} y2={y2} />
       ))}
       {ink.wedges.map((wedge, index) => (
         <polygon
@@ -93,13 +98,13 @@ function Label({ label }: { readonly label: GuideLabel }) {
   let shift = 0;
   return (
     <text
-      className={label.hi === true ? "ug-hi-ink" : undefined}
+      className={label.hi === true ? "ug-hi-ink" : label.tone === "number" ? "figure-number" : undefined}
       x={label.x}
       y={label.y}
       textAnchor={label.anchor ?? "middle"}
       fontSize={size}
       fontFamily={STRUCTURE_FONT}
-      fontWeight={label.hi === true ? 700 : 400}
+      fontWeight={label.hi === true || label.tone === "number" ? 700 : 400}
       fill="currentColor"
     >
       {formulaRuns(label.t).map((run, index) => {
@@ -150,7 +155,19 @@ export function GuideMol({ figure: authored }: { readonly figure: GuideFigure })
           <line key={`h${index}`} className="ug-halo" x1={halo.x} y1={halo.y} x2={sign.x} y2={sign.y} strokeWidth={HALO * 2} strokeLinecap="round" />
         );
       })}
-      {ink === null ? null : <Bonds ink={ink} hi={(bond) => figure.bonds[bond]?.hi === true} />}
+      {(figure.links ?? []).map((link, index) => (
+        <line key={`d${index}`} x1={link.x1} y1={link.y1} x2={link.x2} y2={link.y2} stroke="currentColor" strokeWidth={1.6} strokeDasharray="3 3" />
+      ))}
+      {ink === null ? (
+        // houseStyle reads a circle as a chart and leaves it alone (an Orgo I Newman view), so its lines are drawn as written.
+        <g strokeWidth={1.6} strokeLinecap="round">
+          {figure.bonds.map((bond, index) => (
+            <line key={`b${index}`} className={bond.hi === true ? "ug-hi-ink" : undefined} stroke="currentColor" x1={bond.x1} y1={bond.y1} x2={bond.x2} y2={bond.y2} />
+          ))}
+        </g>
+      ) : (
+        <Bonds ink={ink} hi={(bond) => figure.bonds[bond]?.hi === true} />
+      )}
       {(ink?.labels ?? figure.labels ?? []).map((label, index) => (
         <Label key={`l${index}`} label={label} />
       ))}

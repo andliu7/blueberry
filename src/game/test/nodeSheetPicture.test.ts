@@ -92,7 +92,7 @@ describe("the sheet reads as the same design as the picture", () => {
     expect(Number(inset![1]) * 16).toBeGreaterThanOrEqual(64);
   });
 
-  it("the head is ONE row: mark, title, hamburger, and nothing under the title", () => {
+  it("the head is ONE row: mark and title, and nothing under the title", () => {
     // Verified on the image by a dark-pixel scan: the strip from y 725 to 756
     // is empty of ink. The kind label and the cleared chip moved to the
     // dialog's accessible name, which costs no ink.
@@ -103,30 +103,20 @@ describe("the sheet reads as the same design as the picture", () => {
     expect(SHEET).toMatch(/aria-label=\{model === null \? "Lesson" :/);
   });
 
-  it("the Practice card holds exactly two rows, with no body copy between them", () => {
-    // Image: "Practice" plus four pips, then START. 758..897, so 100 css px.
-    // The blurb paragraph made the built card 165 css px, 65 percent taller.
-    // The heading is model.practiceTitle since round 3 (a checkpoint states
-    // its stakes there); on a lesson it still reads "Practice".
-    const practice = SHEET.slice(SHEET.indexOf('aria-label={`${model.practiceTitle}.'), SHEET.indexOf("model.challenge.enabled"));
-    expect(SHEET.indexOf('aria-label={`${model.practiceTitle}.')).toBeGreaterThan(-1);
-    expect(practice).not.toContain("node.blurb");
-    expect(practice).toContain("<Pips");
-    expect(practice).toContain("ns-start");
+  // CHANGED 28 Dec 2026 (owner): the sheet is a title, one line and its keys. No pips, no step count, no minutes, no
+  // guide key and no Challenge card before the lesson is finished.
+  it("holds the title, one line and the keys, and nothing it dropped", () => {
+    expect(SHEET.match(/<p className="ns-note">/g)).toHaveLength(1);
+    expect(SHEET).toContain("ns-start");
+    for (const gone of ["node.blurb", "Pips", "ns-menu", "Guide", "aboutMinutes", "watch.steps", "ns-card"]) expect(SHEET, gone).not.toContain(gone);
+    for (const gone of [".ns-pip", ".ns-menu", ".ns-chip", ".ns-card--rest"]) expect(CSS, gone).not.toContain(gone);
   });
 
-  // A2 round 5, design change: the lone bolt on its own row read as a stray
-  // icon (critic, round 4). It is now the heading's icon, beside the word.
-  it("the Challenge bolt sits beside its heading, not alone on a row", () => {
-    expect(SHEET).not.toContain('className="ns-marks"');
-    for (const mark of SHEET.matchAll(/<span className="ns-title-mark"/g)) {
-      const after = SHEET.slice(mark.index, mark.index + 400);
-      expect(after).toContain("<ChallengeGlyph />");
-      expect(after).toMatch(/Challenge<\/(span|h3)>/);
-    }
-    expect([...SHEET.matchAll(/<span className="ns-title-mark"/g)].length).toBe(2);
-    expect(SHEET).not.toContain("ns-card__end");
-    expect(CSS).not.toContain(".ns-card__end");
+  it("draws the Challenge as a gold key, only where the model offers one", () => {
+    expect(SHEET).toMatch(/!model\.offersChallenge \? null : \(\s*<button/);
+    const key = block(CSS, ".btn3d.ns-challenge");
+    expect(key).toContain("--b3-face: var(--btn-warn)");
+    expect(key).toContain("--b3-ink: var(--btn-warn-ink)");
   });
 
   it("the berry is centred on the sheet and cropped by the sheet's own edge", () => {
@@ -145,24 +135,6 @@ describe("the sheet reads as the same design as the picture", () => {
     expect(SHEET.indexOf('className="ns-peek"')).toBeGreaterThan(panelClose);
   });
 
-  // A2 round 5, design change: the pips moved from a warm brown grey in no
-  // token family to brand violet, solid when filled and a ring when empty.
-  it("the difficulty pips are brand violet, solid against hollow, not the body ink", () => {
-    const filled = block(CSS, ".ns-pip.is-filled");
-    expect(filled).toContain("background: var(--bb-primary)");
-    expect(filled).not.toContain("var(--bb-foreground)");
-    const empty = block(CSS, ".ns-pip");
-    expect(empty).toContain("border: 2px solid var(--bb-primary)");
-    expect(empty).not.toContain("background: var(--bb-primary)");
-  });
-
-  // A2 round 3, design change: the resting Challenge card is FULL width. At
-  // half width it left a dead hole beside it at 390 and 1440 (critic, r2).
-  it("the resting Challenge card is as wide as the Practice card", () => {
-    const rest = block(CSS, ".ns-card--rest");
-    expect(rest).toMatch(/width:\s*100%/);
-    expect(CSS).not.toContain(".ns-card--half");
-  });
 });
 
 describe("the guidebook reads as the same design as the picture", () => {
@@ -310,10 +282,10 @@ describe("the guidebook reads as the same design as the picture", () => {
 });
 
 describe("one motif, one mark", () => {
-  it("the sheet head and the guidebook badge draw the SAME component", () => {
+  // CHANGED 29 Dec 2026: the node's popover hangs off the node itself, so its head is the title alone.
+  it("the guidebook badge draws the shared component", () => {
     expect(GLYPH).toContain("export function MoleculeGlyph");
     for (const [name, source] of [
-      ["NodeSheet.tsx", SHEET],
       ["Guidebook.tsx", BOOK],
     ] as const) {
       expect(source, `${name} imports the shared glyph`).toContain('from "./MoleculeGlyph"');

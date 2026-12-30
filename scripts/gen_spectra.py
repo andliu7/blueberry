@@ -412,7 +412,7 @@ def ir_bands(mol):
         if patt is not None and mh.HasSubstructMatch(patt):
             for lo, hi, label, strength, broad in items:
                 bands.append({"lo": lo, "hi": hi, "label": label, "strength": strength, "broad": broad})
-    # C-H stretches from hybridisation
+    # C-H stretches from hybridization
     has_sp3 = mol.HasSubstructMatch(Chem.MolFromSmarts("[CX4;!H0]"))
     has_sp2 = mol.HasSubstructMatch(Chem.MolFromSmarts("[c,$([CX3]=[CX3]);!H0]"))
     if has_sp3:

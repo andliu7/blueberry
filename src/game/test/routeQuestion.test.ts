@@ -69,7 +69,7 @@ describe("route questions", () => {
     desulfNoSo3h: "Dilute acid and heat take off an SO₃H group, and this ring has none.",
     znNoCarbonyl: "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none.",
     znNitro: "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt.",
-    crowded: "One seat these groups favour sits between them, so routes here do not use this step.",
+    crowded: "One seat these groups favor sits between them, so routes here do not use this step.",
     mix: "That gives two rings at once, and this target has to come out pure. Routes here use only steps that give one product.",
   } as const;
   type Tag = keyof typeof NOTE;

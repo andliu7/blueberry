@@ -39,11 +39,12 @@
  * they branch from, ending on its own checkpoint.
  * The button styling lives in pathway.css beside this file.
  *
- * WHERE A PRESS GOES. Node, then price, in that order: a chip opens the NODE
- * SHEET (src/pathway-sheet, Practice with its pips, Challenge with its
- * stopwatch and double dagger, a hamburger to the guidebook), and the sheet'''s
- * START opens the Charge sheet. docs/ECONOMY.md wants the price named at the
- * door; the door is the sheet.
+ * WHERE A PRESS GOES (owner, 28 Dec 2026: one tap into a lesson). An open
+ * lesson that is not finished opens at once: no sheet, no START. The entry is
+ * still journalled and charged on the way in, and the charge sheet appears
+ * only when there is not enough energy to begin. A finished lesson opens a
+ * small sheet (Review, Challenge, its reaction), a locked one says what opens
+ * it, and the unit checkpoint states its stakes first (pathway-sheet/).
  */
 
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -56,7 +57,7 @@ import {
   type CourseId,
   type TopicId,
 } from "@blueberry/curriculum";
-import type { EconomyEvent } from "@blueberry/economy";
+import { XP_NODE_FIRST_CLEAR, XP_REPLAY, type EconomyEvent } from "@blueberry/economy";
 import { Card } from "../../app/ui/Card";
 import { Press, pressClassName } from "../../app/ui/Press";
 import { TabIcon } from "../../app/ui/TabIcon";
@@ -65,7 +66,9 @@ import { navigate } from "../../app/useHashRoute";
 import { useProgress, useReducedMotion } from "../../app/hooks";
 import { lessonNodeId, progress, type ProgressSnapshot } from "../../app/progress";
 import { ChargeGate } from "../../charge/ChargeGate";
-import type { ChargeGateNode } from "../../charge/chargeGateModel";
+import { xpRewardOf, type ChargeGateNode } from "../../charge/chargeGateModel";
+import { enterLesson, entryPrice } from "../../charge/enterLesson";
+import { gateNodeFor } from "../../charge/gateNode";
 import { Berry } from "../../mascot/Berry";
 import { PathFollower } from "./PathFollower";
 import { PathMascot, PathUnlockContext } from "./PathMascot";
@@ -74,21 +77,19 @@ import { closedCourseTag, isCourseOpen } from "../../app/courses";
 import "./pathway.css";
 import "./pathNames.css";
 import "./pathUnlock.css";
+import "./pathGold.css";
 
 export type NodeState = "done" | "current" | "open" | "review" | "locked";
 
 import {
   checkpointNodeId,
-  economyKindFor,
   hasChallengeRun,
-  isSectionFinal,
   PATHWAY_UNITS,
   unitCheckpointNode,
   unitName,
   unitNumber,
   type PathwayNode as MapNode,
   type PathwayUnit as MapUnit,
-  type PlayableLink as MapPlayableLink,
 } from "../../demo/pathwayMap";
 /* The two title helpers moved to the data, with the checkpoint node that has to
    name itself after its unit. Re-exported because they were exported from here
@@ -98,22 +99,12 @@ import { statusOf, unitLockSaid, unitNote, unitOpenedAfter, unitPassed, waitingO
 import { deriveFreeOrderStates } from "./topicPathway";
 import { isCheckpointUnit, nodePlaces, placeSaid, roadOf, unitShape, type NodePlace, type UnitShape } from "./unitShape";
 import type { TrackMapNode } from "./trail";
-/*
- * THE NODE SHEET, wired here rather than left on the shelf. The attempt-2
- * build shipped src/pathway-sheet/ imported by nothing, so pressing a node
- * opened the Charge sheet directly and the whole "node sheet and guidebook"
- * section of docs/DESIGN-GOALS.md was unreachable from the surface under
- * judgement. The order is now the one the goals draw: press a node, the sheet
- * offers Practice and Challenge, and the CHARGE sheet opens behind START,
- * which is where docs/ECONOMY.md wants the price named (at the door, on
- * entry, once).
- */
-import { NodeSheet } from "../../pathway-sheet/NodeSheet";
-import type { SheetNode } from "../../pathway-sheet/nodeSheetModel";
+import { NodeSheet, type KeyMoney } from "../../pathway-sheet/NodeSheet";
+import { opensAtOnce, type SheetNode } from "../../pathway-sheet/nodeSheetModel";
 import { useWatch } from "../../pathway-sheet/useWatch";
 import { WATCH_INDEX } from "../../pathway-sheet/watchIndex.generated";
 import { guidebookFor } from "../../pathway-sheet/guidebookContent";
-import { checkpointQuestions, difficultyForNode } from "../../pathway-sheet/nodeDifficulty";
+import { checkpointQuestions } from "../../pathway-sheet/nodeDifficulty";
 // Pure label geometry, in its own module so it can be tested without a document.
 // Re-exported because callers and tests have always reached it through this file.
 import { nameSide, revealWords, trackWind, withBreakHints } from "./pathwayLayout";
@@ -123,6 +114,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { openForStaff } from "../../admin/staffUnlock";
 import { useSyllabusMap } from "../../syllabus/useSyllabusMap";
 import { readCelebration, type Celebration } from "./unlockCelebration";
+import { canTurnGold, goldNodes, readGoldShine } from "./gold";
+import { GoldBand } from "./GoldBand";
 import { splitSections, type SectionStop } from "./pathwaySections";
 import { TreasureChest, type ChestState } from "./TreasureChest";
 import { passedTests, sectionTestSize, unitExamId, unitSections, TEST_OUT_UNITS, UNIT_EXAM_SIZE } from "./testOuts";
@@ -133,10 +126,11 @@ import { pathName } from "./pathNames";
 import { PathHelpKey } from "../../tour/PathHelpKey";
 import { browserStorage, hasSavedLesson, nodeOfHref, savedBar } from "../../resume/lessonSave";
 import { SavedRing } from "../../resume/SavedRing";
+import { useTodaysLessons } from "@/lib/studyPlan/today";
 // The written unit guidebook (src/game/guide), opened from the unit card's GUIDEBOOK key.
 import { hasUnitGuide, loadUnitGuide, unitGuideFor, type LessonDoor } from "../../guide";
 import { SECTION_DECK_UNITS } from "../../cards/sections/sectionRoute";
-import { guideInHash } from "../../guide/guideLink";
+import { guideInHash, writeGuideToHash } from "../../guide/guideLink";
 import { plural } from "@/lib/helpers";
 import { AdSlot } from "@/components/ads/AdSlot";
 
@@ -454,22 +448,16 @@ export function NodeSample({ state, badge, side = false }: { readonly state: Nod
 }
 
 /**
- * Entering a node costs charge, so a press opens the Charge sheet before the
- * route changes.
- *
- * WHY THE SHEET AND NOT A STRAIGHT NAVIGATION. docs/ECONOMY.md charges on ENTRY
- * and never per question ("if there was enough to begin, there is enough to
- * finish"), which only works if the student is told the price at the door. A
- * limiter that debits silently and explains later is the one this product is a
- * correction of.
+ * What a press on a node does. The track hands over the node and its charge
+ * node; PathwayTab decides whether that opens the lesson or a sheet.
  *
  * The anchor stays an anchor: it keeps its href for the middle click, the
- * keyboard and the status bar, and the sheet takes over the plain activation.
- * `onClick` is what opens it: a pointer sends it only on release over the
+ * keyboard and the status bar, and the app takes over the plain activation.
+ * `onClick` is what does it: a pointer sends it only on release over the
  * node, so a press that slides off (or a scroll that starts on the node)
  * opens nothing, and a keyboard Enter sends it too. The sink on pointer down
  * is the acknowledgement per CLAUDE.md, and preventDefault is what stops the
- * href from racing the sheet.
+ * href from racing it.
  */
 export type OpenNode = (sheet: SheetNode, charge: ChargeGateNode | null) => void;
 
@@ -501,9 +489,9 @@ function enterHandlers(onOpenNode: OpenNode, sheet: SheetNode, charge: ChargeGat
  * this one". The state already says it is locked, and the model disables START
  * on that; the href only says whether there is content behind the node.
  */
-function sheetNodeFor(node: MapNode, state: NodeState, lockedNote?: string, checkpoint?: SheetNode["checkpoint"], onSyllabus = false): SheetNode {
-  const practiceHref = node.playable === undefined ? null : hrefForPlayable(node.playable);
-  const base = {
+function sheetNodeFor(node: MapNode, state: NodeState, gold: boolean, lockedNote?: string, checkpoint?: SheetNode["checkpoint"], onSyllabus = false): SheetNode {
+  const practiceHref = node.playable === undefined ? null : hrefForLesson(node.id);
+  return {
     id: node.id,
     kind: node.kind,
     state,
@@ -514,12 +502,8 @@ function sheetNodeFor(node: MapNode, state: NodeState, lockedNote?: string, chec
     ...(hasChallengeRun(node) ? {} : { noChallenge: true }),
     ...(checkpoint === undefined ? {} : { checkpoint }),
     ...(onSyllabus ? { onSyllabus } : {}),
+    ...(canTurnGold(node.id) ? { gold } : {}),
   };
-  // The pips are a measurement of the node's own content, not a restatement of
-  // its kind. Null means nothing is authored behind it, and the sheet then
-  // draws no difficulty row at all. See pathway-sheet/nodeDifficulty.ts.
-  const difficulty = difficultyForNode(node.id);
-  return difficulty === null ? base : { ...base, difficulty };
 }
 
 /**
@@ -535,11 +519,20 @@ function Chip({
   badge,
   dim,
   queued = false,
+  gold = false,
+  shine = false,
+  today = false,
   onOpenNode,
   sheetNode,
   gateNode,
 }: {
   readonly state: NodeState;
+  /** On the study plan for today: a thin ring, unless its half-done ring is there already. */
+  readonly today?: boolean;
+  /** Its Challenge was beaten (gold.ts). Only a finished lesson is drawn gold. */
+  readonly gold?: boolean;
+  /** Sweep the band of light across it now: it just turned gold. */
+  readonly shine?: boolean;
   readonly label: string;
   readonly detail: string;
   readonly href: string | null;
@@ -562,7 +555,7 @@ function Chip({
   const isQueued = queued;
   // The hexagon ring (piece "hex"), opt in until it wins: app/ui/hexLook.ts.
   const hex = hexLookOn();
-  const chipClass = `path-node path-node--${state} ${dimmed ? "path-node--dim" : ""} ${isQueued ? "path-node--queued" : ""} ${clickable ? "path-node--press" : ""} ${hex ? "hx-node" : ""}`;
+  const chipClass = `path-node path-node--${state} ${dimmed ? "path-node--dim" : ""} ${isQueued ? "path-node--queued" : ""} ${clickable ? "path-node--press" : ""} ${hex ? "hx-node" : ""} ${gold && state === "done" ? "path-node--gold" : ""}`;
   /*
     The TWO states that carry a mark of their own: done wears the check and
     review this app's own refresh. Rest, current and LOCKED carry no state
@@ -586,7 +579,9 @@ function Chip({
       <span className="path-node__face">
         {hex ? <HexNodeFace aromatic={state !== "locked" && !isQueued} /> : null}
         {stateGlyph !== null ? stateGlyph : badge !== null ? <MotifGlyph badge={badge} /> : null}
+        {shine ? <GoldBand /> : null}
       </span>
+      {today && (href === null || savedBar(browserStorage(), nodeOfHref(href) ?? "") === null) ? <span className="path-today" aria-hidden /> : null}
     </>
   );
   return clickable ? (
@@ -594,7 +589,7 @@ function Chip({
       href={href}
       aria-current={state === "current" ? "step" : undefined}
       aria-label={`${label}. ${detail}`}
-      aria-haspopup="dialog"
+      aria-haspopup={opensAtOnce(sheetNode!) ? undefined : "dialog"}
       className={chipClass}
       {...enterHandlers(onOpenNode, sheetNode!, gateNode)}
     >
@@ -825,10 +820,17 @@ export function TrackSlab({
   aside = null,
   roadId,
   unlock = false,
+  gold = false,
+  shine = false,
+  today = false,
   onOpenNode,
   sheetNode,
   gateNode,
 }: {
+  /** See Chip: beaten its Challenge, just turned gold, on today's plan. */
+  readonly gold?: boolean;
+  readonly shine?: boolean;
+  readonly today?: boolean;
   /** The stop's id on the road, so RoadLine can find the two ends of the unlock glow. */
   readonly roadId?: string;
   /** Plays the unlock celebration on this chip once (unlockCelebration.ts, .path-unlock in pathUnlock.css). */
@@ -934,6 +936,9 @@ export function TrackSlab({
               badge={badge}
               dim={dim}
               queued={queued}
+              gold={gold}
+              shine={shine}
+              today={today}
               onOpenNode={onOpenNode}
               sheetNode={sheetNode}
               gateNode={gateNode}
@@ -1111,7 +1116,15 @@ export function RoadLine({ version, glow = null }: { readonly version: string; r
     };
     measure();
     if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
+    // Only a real change of size measures again. The observer also reports once as it starts, and by then the stops
+    // may be sliding in (app/ui/reveal.ts), where a stop on the move would bend the road.
+    let { width, height } = surface.getBoundingClientRect();
+    const observer = new ResizeObserver(() => {
+      const now = surface.getBoundingClientRect();
+      if (Math.abs(now.width - width) < 0.5 && Math.abs(now.height - height) < 0.5) return;
+      ({ width, height } = now);
+      measure();
+    });
     observer.observe(surface);
     return () => observer.disconnect();
   }, [version, from, to]);
@@ -1281,27 +1294,6 @@ function PlayWaiting() {
   );
 }
 
-/** The trainer deep link for one map node's playable entry. */
-function hrefForPlayable(link: MapPlayableLink): string {
-  // THROUGH routes.ts, NOT BUILT BY HAND. These two hrefs were the only ones
-  // in the game still assembled locally, so they were the only ones that
-  // missed the "#/app" mount prefix when the game moved into the site. The
-  // node sheet still opened, because the map intercepts the click, but the
-  // charge gate's Start then navigated to the raw href: a student paid five
-  // charge and landed on the site's 404. routes.ts owns the prefix precisely
-  // so no call site has to know it exists.
-  //
-  // A beat is not a mechanism and does not belong in the trainer: it gets its
-  // own route, and BeatRunner picks the surface once the node id arrives.
-  if (link.kind === "beat") return hrefForLesson(link.id);
-  const param = link.kind === "reaction" ? "reaction" : link.kind === "sequence" ? "sequence" : "hunt";
-  // INSIDE the hash, not before it. "?reaction=x#/trainer" changes
-  // location.search, which is a document navigation: the whole app reloaded and
-  // replayed its front-door loader for about two seconds every time a student
-  // opened a mechanism. See hashParam in app/routes.ts for the measurement.
-  return `${hrefForTab("trainer")}?${param}=${encodeURIComponent(link.id)}`;
-}
-
 /**
  * The motif a map node's chip is engraved with, per the node-type vocabulary
  * in blueberry_spec-node-types and the four motifs docs/DESIGN-GOALS.md
@@ -1405,16 +1397,16 @@ function mapNodeDetail(
 
 /**
  * Why a unit's checkpoint is shut while its unit is open. pathwayState.ts
- * locks it until every numbered (main-line) lesson in the unit is cleared,
+ * locks it until every main (not side quest) lesson in the unit is cleared,
  * because it is a mix of those lessons and a question may only combine skills
  * a student has already cleared one at a time. Side quests are not on the
- * check, so the sentence counts the numbered lessons only: "every lesson"
+ * check, so the sentence counts the main lessons only: "every lesson"
  * was false while the side quests were unplayed (g9 critic). The count is
  * the unit's own `playable`, never a typed number. Said on the chip and in
  * the sheet.
  */
 function checkWaits(lessons: number): string {
-  return lessons === 1 ? "Opens after you clear the numbered lesson." : `Opens after you clear the ${lessons} numbered lessons.`;
+  return lessons === 1 ? "Opens after you finish this unit's main lesson." : `Opens after you finish this unit's ${lessons} main lessons.`;
 }
 
 /** A node's title by id, inside its own unit, for the "opens when" sentence. */
@@ -1422,19 +1414,20 @@ function titleOf(unit: MapUnit, id: string): string {
   return unit.nodes.find((node) => node.id === id)?.title ?? id;
 }
 
+/**
+ * What the sheet's two keys cost and pay. The XP is the economy's own: a
+ * second clear pays the replay rate, a review stop its flat rate. A quiz pays
+ * by how it went, so its key promises nothing.
+ */
+function keyMoney(charge: ChargeGateNode, cleared: boolean): { readonly review: KeyMoney; readonly challenge: KeyMoney } {
+  const xp = charge.kind === "quiz" || !cleared ? 0 : charge.kind === "review" ? XP_NODE_FIRST_CLEAR.review : XP_REPLAY;
+  const challenge = { ...charge, challenge: true };
+  return { review: { price: entryPrice(charge), xp }, challenge: { price: entryPrice(challenge), xp: xpRewardOf(challenge) } };
+}
+
 /** The ChargeGate node for a playable map node, or null when unpressable. */
-function mapGateNode(node: MapNode, clickable: boolean, place: NodePlace | null = null): ChargeGateNode | null {
-  if (!clickable || node.playable === undefined) return null;
-  return {
-    id: node.id,
-    kind: economyKindFor(node.kind, node.playable),
-    title: node.title,
-    href: hrefForPlayable(node.playable),
-    // A section's closing quiz or the unit checkpoint: the final price (owner 2026-10-20).
-    ...(isSectionFinal(node) ? { final: true } : {}),
-    // "Step 4 of 6": the start sheet says where in the unit this lesson sits.
-    ...(placeSaid(place) !== null && place?.kind === "step" ? { place: placeSaid(place) as string } : {}),
-  };
+function mapGateNode(node: MapNode, clickable: boolean): ChargeGateNode | null {
+  return clickable ? gateNodeFor(node) : null;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -1780,11 +1773,12 @@ function UnitMenu({
  */
 export function SectionDivider({ id, eyebrow, title }: { readonly id: string; readonly eyebrow: string; readonly title: string }) {
   const still = useReducedMotion();
-  // THE HEADER REVEAL on every section title too (owner: "also include the
-  // header reveal"), andliu's per-letter rise, the same one the unit card plays.
-  // It waits until the divider scrolls into view, or it would be spent off
-  // screen. React pattern: a ref to the DOM node plus an effect that sets up an
-  // IntersectionObserver once and flips `shown` the first time the title is
+  // THE TITLE FLIPS IN as soon as its box appears (owner, 28 Dec), and the box
+  // is never empty: until then the title is already there, tilted back and
+  // readable, and the flip only stands it up. The unit card above keeps its
+  // letter by letter reveal; here that left the box bare while the letters came.
+  // React pattern: a ref to the DOM node plus an effect that sets up an
+  // IntersectionObserver once and flips `shown` the first time the box is
   // visible; the observer is disconnected in the effect's cleanup.
   const ref = useRef<HTMLSpanElement | null>(null);
   const [shown, setShown] = useState(false);
@@ -1794,11 +1788,10 @@ export function SectionDivider({ id, eyebrow, title }: { readonly id: string; re
       setShown(true);
       return;
     }
-    // WHOLLY IN VIEW, ABOVE THE TAB BAR (phone overlap pass, 19 Nov). Firing on
-    // the first visible pixel started the rise while the title was still under
-    // the bottom bar, so a phone saw the letters half risen and cut by their
-    // clips ("Adding HX and X2 to d..."). threshold 1 waits for the whole title,
-    // and the bottom margin keeps the bar's band out of the root.
+    // The first pixel of the box, measured from the top of a phone's tab bar:
+    // behind the bar it is not on screen yet, and the flip would be spent there.
+    const bar = document.querySelector("nav.tabbar")?.getBoundingClientRect();
+    const covered = bar !== undefined && bar.top > window.innerHeight / 2 ? Math.max(0, Math.round(window.innerHeight - bar.top)) : 0;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -1806,7 +1799,7 @@ export function SectionDivider({ id, eyebrow, title }: { readonly id: string; re
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -18% 0px", threshold: 1 },
+      { rootMargin: `0px 0px -${covered}px 0px` },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -1814,30 +1807,11 @@ export function SectionDivider({ id, eyebrow, title }: { readonly id: string; re
   return (
     <h3 id={id} className="path-divider">
       <span className="path-divider__rule" aria-hidden />
-      <span className="path-divider__card">
+      <span ref={ref} className="path-divider__card">
         <span className="path-divider__eyebrow">{eyebrow}</span>
         <span className="path-divider__title">
-          {/* The whole title for assistive tech; the split letters are decoration. */}
-          <span className="sr-only">{title}</span>
-          <span
-            ref={ref}
-            className={`path-reveal${still ? " path-reveal--still" : ""}${shown ? "" : " path-reveal--hold"}`}
-            aria-hidden
-          >
-            {revealWords(title).map((word, w) => (
-              <Fragment key={w}>
-                {w > 0 ? " " : null}
-                <span className="path-reveal__word">
-                  {word.map((letter) => (
-                    <span key={letter.index} className="path-reveal__clip">
-                      <span className="path-reveal__ch" style={{ "--i": letter.index } as CSSProperties}>
-                        {letter.text}
-                      </span>
-                    </span>
-                  ))}
-                </span>
-              </Fragment>
-            ))}
+          <span className="path-flip" data-flip={still ? undefined : shown ? "in" : "wait"}>
+            {title}
           </span>
         </span>
       </span>
@@ -1885,9 +1859,15 @@ function OrgoMapTrack({
     reload never replays it. Cleared after it has played (the effect below).
   */
   const [celebrate, setCelebrate] = useState<Celebration | null>(() => readCelebration(PATHWAY_UNITS, journal, browserStorage()));
+  /* The gold lessons, and the one whose light sweeps now: once, on the first
+     return to the path after it was earned (gold.ts). */
+  const gold = useMemo(() => goldNodes(journal), [journal]);
+  const [shine] = useState(() => readGoldShine(gold, browserStorage()));
   /* The unit it played on, kept after the celebration ends (useState with no
      setter: fixed at mount), so the page does not jump back to START's unit. */
-  const [landedUnit] = useState(() => celebrate?.unitId ?? null);
+  const [landedUnit] = useState(() => celebrate?.unitId ?? PATHWAY_UNITS.find((entry) => entry.nodes.some((node) => node.id === shine))?.id ?? null);
+  /* Today's lessons on the study plan, ringed until each is finished. */
+  const todays = useTodaysLessons();
 
   // The frontier: the last unit the gates have opened. `reachable` is a
   // prefix property (pathwayState.ts flips it once, at the first unfinished
@@ -2199,6 +2179,18 @@ function OrgoMapTrack({
       window.clearTimeout(done);
     };
   }, [celebrate]);
+  /* The lesson that just turned gold comes to the middle too, for the same
+     reason and in the same way. An unlock on the same visit goes first. */
+  useEffect(() => {
+    if (shine === null || celebrate !== null) return;
+    const place = window.setTimeout(() => {
+      const target = surfaceRef.current?.querySelector<HTMLElement>(`[data-road-id="${CSS.escape(shine)}"]`) ?? null;
+      if (target !== null && typeof target.scrollIntoView === "function") target.scrollIntoView({ block: "center" });
+    }, 0);
+    return () => window.clearTimeout(place);
+    // Once, when the path opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Only on the celebrated unit's page: browsing elsewhere shows nothing.
   const glow = celebrate !== null && celebrate.unitId === unit.id ? celebrate : null;
 
@@ -2232,23 +2224,33 @@ function OrgoMapTrack({
           ? null
           : `Opens after you clear ${titleOf(unit, waits[waits.length - 1]!)}`;
     const place = places.get(node.id) ?? null;
+    const isGold = gold.has(node.id) && nodeStatus.state === "done";
+    const isToday = todays.has(node.id);
+    const detail = mapNodeDetail(node, nodeStatus.queued, nodeStatus.state === "locked", place, waitNote);
+    // The colour and the ring, said in words for a screen reader.
+    const also = `${isGold ? " Gold." : ""}${isToday ? " On your plan for today." : ""}`;
     return {
       state: nodeStatus.state,
       queued: nodeStatus.queued,
       place,
-      detail: mapNodeDetail(node, nodeStatus.queued, nodeStatus.state === "locked", place, waitNote),
-      href: clickable && playable !== undefined ? hrefForPlayable(playable) : null,
+      detail: also === "" ? detail : `${detail.replace(/\.$/, "")}.${also}`,
+      gold: isGold,
+      shine: isGold && shine === node.id,
+      today: isToday,
+      href: clickable ? hrefForLesson(node.id) : null,
       // A side quest the student's syllabus covers says so on its sheet (STATUS C1).
-      sheetNode: sheetNodeFor(node, nodeStatus.state, waitNote === null ? undefined : `${waitNote}.`, undefined, syllabus?.covered.has(node.id) === true),
-      gateNode: mapGateNode(node, clickable, place),
+      sheetNode: sheetNodeFor(node, nodeStatus.state, isGold, waitNote === null ? undefined : `${waitNote}.`, undefined, syllabus?.covered.has(node.id) === true),
+      gateNode: mapGateNode(node, clickable),
       waitNote: nodeStatus.queued ? "Coming soon" : waitNote,
     };
   };
 
   /*
-    A LINK TO ONE LESSON ("?unit=u9&node=u9-aldol", hrefForPathNode): its sheet opens as if the student had tapped it,
-    locked or not, and its chip sits in the middle of the page behind. "&watch=1" opens its reaction too. A lesson this
-    unit does not have opens nothing. Read once per link, so a later repaint never reopens a sheet the student closed.
+    A LINK TO ONE LESSON ("?unit=u9&node=u9-aldol", hrefForPathNode): its chip comes to the middle of the page, and a
+    finished or locked one opens its sheet. An open lesson only takes the keyboard's focus and a ring: going in spends energy, so
+    that waits for the student's own tap, and Back from the lesson would otherwise throw them straight in again.
+    "&watch=1" opens its reaction too. A lesson this unit does not have opens nothing. Read once per link, so a later
+    repaint never reopens a sheet the student closed.
   */
   const linked = hashParam(PATH_NODE_PARAM);
   const linkedWatch = hashParam(PATH_WATCH_PARAM) === "1";
@@ -2258,7 +2260,7 @@ function OrgoMapTrack({
     if (node === undefined) return;
     const chip = chipFor(node);
     const openLinked = () => {
-      onOpenNode(chip.sheetNode, chip.gateNode);
+      if (!opensAtOnce(chip.sheetNode)) onOpenNode(chip.sheetNode, chip.gateNode);
       if (linkedWatch && WATCH_INDEX[node.id] !== undefined) onWatchLink(node.id);
     };
     // On a first open the loading screen is still up, and a sheet would cover it. index.html says when it is gone.
@@ -2267,8 +2269,16 @@ function OrgoMapTrack({
     else openLinked();
     // On the next task, for the same reason as the celebration's scroll above.
     const place = window.setTimeout(() => {
-      const target = surfaceRef.current?.querySelector<HTMLElement>(`[data-road-id="${CSS.escape(linked)}"]`) ?? null;
+      const target = surfaceRef.current?.querySelector<HTMLElement>(`[data-road-id="${CSS.escape(linked)}"], [data-side-id="${CSS.escape(linked)}"]`) ?? null;
       if (target !== null && typeof target.scrollIntoView === "function") target.scrollIntoView({ block: "center" });
+      if (!opensAtOnce(chip.sheetNode) || target === null) return;
+      // The stop's own chip, never a side quest pinned beside it.
+      const own = [...target.querySelectorAll<HTMLElement>("a.path-node")].find((a) => (a.closest("[data-side-id]") ?? target) === target);
+      if (own === undefined) return;
+      own.focus({ preventScroll: true });
+      // A browser hides the focus ring after a tap, so the stop is marked until the student moves on.
+      own.dataset["linked"] = "";
+      own.addEventListener("blur", () => delete own.dataset["linked"], { once: true });
     }, 0);
     return () => {
       window.clearTimeout(place);
@@ -2309,7 +2319,16 @@ function OrgoMapTrack({
      Runs when the unit changes, not on every render; openUnitGuide reads the
      render it was made in, which is the one this unit just drew. */
   useEffect(() => {
-    if (guideInHash()?.unit === unit.id && hasUnitGuide(unit.id)) openUnitGuide();
+    const spot = guideInHash();
+    if (spot?.unit === unit.id && hasUnitGuide(unit.id)) openUnitGuide();
+    // A link naming a guide that does not exist: take it out of the address, now or when one is typed later.
+    const dropUnknown = () => {
+      const named = guideInHash();
+      if (named !== null && !hasUnitGuide(named.unit)) writeGuideToHash(null);
+    };
+    dropUnknown();
+    window.addEventListener("hashchange", dropUnknown);
+    return () => window.removeEventListener("hashchange", dropUnknown);
   }, [unit.id]);
 
   /* A side quest's chip in its lesson's side lane. dim is false: the lane
@@ -2317,7 +2336,7 @@ function OrgoMapTrack({
   const sideChip = (node: MapNode) => {
     const chip = chipFor(node);
     return (
-      <li key={node.id} className="path-side__item">
+      <li key={node.id} className="path-side__item" data-side-id={node.id}>
         <Chip
           state={chip.state}
           label={node.title}
@@ -2326,6 +2345,9 @@ function OrgoMapTrack({
           badge={badgeForMapNode(node, shape.videoHookId)}
           dim={false}
           queued={chip.queued}
+          gold={chip.gold}
+          shine={chip.shine}
+          today={chip.today}
           onOpenNode={onOpenNode}
           sheetNode={chip.sheetNode}
           gateNode={chip.gateNode}
@@ -2370,6 +2392,9 @@ function OrgoMapTrack({
         */
         dim={row.dim}
         queued={chip.queued}
+        gold={chip.gold}
+        shine={chip.shine}
+        today={chip.today}
         reducedMotion={reducedMotion}
         aside={aside}
         onOpenNode={onOpenNode}
@@ -2492,10 +2517,11 @@ function OrgoMapTrack({
                 </Fragment>
               ))}
             </span>
-            {/* Always drawn, empty until a section is scrolled into, so the sticky
-                card keeps one height and the road under it never jumps. */}
+            {/* Always drawn, so the sticky card keeps one height and the road under
+                it never jumps. Until a section is scrolled into it says the course on
+                a phone, whose card has no course line, and nothing on a wide screen. */}
             <span className="path-unitbar__section" aria-hidden data-empty={passedSection === null ? "" : undefined}>
-              {passedSection ?? " "}
+              {passedSection ?? COURSE_LABEL.orgo_2}
             </span>
           </span>
           <svg viewBox="0 0 24 24" className="path-unitbar__caret" aria-hidden>
@@ -2508,6 +2534,7 @@ function OrgoMapTrack({
           type="button"
           className="path-unitcard__guide"
           aria-label={`Guidebook for ${guideNode.title}`}
+          title="Guidebook"
           onClick={() => {
             // A unit with a written guidebook opens it, with every lesson's door
             // worked out here, where the unlock rules live. Any other unit keeps
@@ -2525,7 +2552,6 @@ function OrgoMapTrack({
             <rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="currentColor" />
             <path d="M8.5 3v18M8.5 16.5h11" fill="none" stroke="var(--bb-primary)" strokeWidth="1.8" />
           </svg>
-          <span className="path-unitcard__guidelabel">Guidebook</span>
         </button>
         </div>
         {/* THE UNIT PROGRESS BAR, owner 2026-10-17: lessons done of the unit's
@@ -2647,8 +2673,9 @@ function OrgoMapTrack({
             <div className="path-section mx-auto flex w-full max-w-md flex-col" role="group" aria-labelledby={headingId} data-section-label={`Section ${section.number} · ${section.title}`}>
               <SectionDivider id={headingId} eyebrow={`Section ${section.number}`} title={section.title} />
               {/* D2: the section's premade flashcards. A plain link built from imports already here, so the
-                  path loads no deck code; every unit with a guide has decks (cards/sections/sectionRoute.ts). */}
-              {SECTION_DECK_UNITS.has(unit.id) ? (
+                  path loads no deck code; every unit with a guide has decks (cards/sections/sectionRoute.ts).
+                  Offered once a stop in the section is finished: before that there is nothing to go over. */}
+              {SECTION_DECK_UNITS.has(unit.id) && section.stops.some((stop) => cleared.has(stop.id)) ? (
                 <div className="flex justify-center">
                   <button
                     type="button"
@@ -2744,7 +2771,7 @@ function OrgoMapTrack({
               const playable = row.node.playable;
               const locked = nodeStatus.state === "locked";
               const clickable = playable !== undefined && !locked;
-              const href = clickable && playable !== undefined ? hrefForPlayable(playable) : null;
+              const href = clickable ? hrefForLesson(row.node.id) : null;
               const isCheck = row === plan.check;
               // Every unit is reachable now (sectionStarts.ts), so a shut check waits only for its own unit's lessons.
               const waitsForLessons = isCheck && locked && !nodeStatus.queued;
@@ -2791,7 +2818,7 @@ function OrgoMapTrack({
                   queued={nodeStatus.queued}
                   reducedMotion={reducedMotion}
                   onOpenNode={onOpenNode}
-                  sheetNode={sheetNodeFor(row.node, nodeStatus.state, lockedNote, stakes)}
+                  sheetNode={sheetNodeFor(row.node, nodeStatus.state, false, lockedNote, stakes)}
                   gateNode={mapGateNode(row.node, clickable)}
                 />
               );
@@ -2862,22 +2889,12 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
   const [gate, setGate] = useState<ChargeGateNode | null>(null);
   /**
    * The node whose SHEET is open, and the charge node standing behind its
-   * START button, or null for both.
-   *
-   * THE ORDER IS THE GOALS' ORDER. docs/DESIGN-GOALS.md, "the node sheet and
-   * the guidebook": tap a node and a bottom sheet offers Practice with its
-   * difficulty pips and Challenge with its stopwatch and double dagger, with
-   * a hamburger to the guidebook. docs/ECONOMY.md charges on ENTRY, so the
-   * Charge sheet is what START opens, not what the node opens: the price is
-   * named at the door, once, after the student has decided which door.
-   *
-   * They are held in ONE piece of state rather than two because they are one
-   * decision. Two useStates would let a render exist in which the sheet is
-   * open for one node and the pending charge belongs to another, which is
-   * exactly the class of bug that ships a student the wrong price.
+   * keys, or null for both. One piece of state rather than two, so no render
+   * can exist where the sheet is open for one node and the charge belongs to
+   * another.
    */
   const [sheet, setSheet] = useState<{ readonly node: SheetNode; readonly charge: ChargeGateNode | null } | null>(null);
-  /** The guidebook page, swapped in from the sheet's hamburger. */
+  /** The page a unit's GUIDEBOOK key opens while that unit has no written guide. */
   const [guidebook, setGuidebook] = useState<SheetNode | null>(null);
   /** The written unit guidebook, with the lesson doors it was opened with, or null. */
   const [unitGuide, setUnitGuide] = useState<{
@@ -2885,33 +2902,21 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
     readonly doors: ReadonlyMap<string, LessonDoor>;
     readonly progress: { readonly done: number; readonly total: number };
   } | null>(null);
-  const openNode: OpenNode = (node, charge) => setSheet({ node, charge });
+  /* ONE TAP INTO A LESSON (owner, 28 Dec): an open, unfinished one goes straight in; the rest open the sheet. */
+  const openNode: OpenNode = (node, charge) => {
+    if (opensAtOnce(node) && charge !== null) enter(charge);
+    else setSheet({ node, charge });
+  };
   /** The lesson's reaction in the player, over the sheet, and its place in the browser's history. */
   const watch = useWatch(() => setSheet(null));
-  /*
-    START and CHALLENGE both leave the sheet and open the charge sheet, at
-    the same price, to two different runs; see the note on onChallenge below. A node with no authored content, or a locked one, has
-    no charge node, so nothing opens and the sheet's own disabled Practice
-    row is the honest end of the press.
-  */
+  /** Into a lesson or a Challenge at once. The charge sheet opens only when there is not enough energy to begin. */
+  const enter = (charge: ChargeGateNode) => {
+    if (!enterLesson(charge)) setGate(charge);
+  };
+  /* Every key on the sheet, and a guide's lesson door, goes straight in. A Challenge's price is on its own key. */
   const startFromSheet = (charge: ChargeGateNode | null) => {
     setSheet(null);
-    if (charge === null) return;
-    /* A review costs no charge, ever (CHARGE_COST.review is 0), so the charge
-       sheet would only be a second START saying "free". The round 1 critic
-       counted three taps to reach a concept check; this makes it two, the
-       node and START, and journals the entry exactly as ChargeGate does. */
-    if (charge.kind === "review") {
-      progress.startNode(charge.id, charge.kind);
-      navigate(charge.href);
-      return;
-    }
-    // A lesson left half done was paid for when it was entered: back in for free, to its resume screen.
-    if (charge.challenge !== true && hasSavedLesson(browserStorage(), charge.href)) {
-      navigate(charge.href);
-      return;
-    }
-    setGate(charge);
+    if (charge !== null) enter(charge);
   };
   const nodes = useMemo(() => (course === null ? [] : derivePathway(course, snapshot)), [course, snapshot]);
   const units = useMemo(() => (course === null ? [] : groupIntoUnits(course, nodes)), [course, nodes]);
@@ -2950,7 +2955,7 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
       <PathStars />
       {/* Bloom following the student down the page and onto the popup (PathFollower.tsx). Before the track and the
           popup on purpose: its stylesheet hides the other drawings of him, and can only reach what comes after it. */}
-      <PathFollower popupOpen={sheet !== null} reducedMotion={reducedMotion} />
+      <PathFollower popup={sheet?.node.id ?? null} reducedMotion={reducedMotion} />
       {/*
         THE COURSE BANNER CARD IS GONE, and its absence is the point.
 
@@ -3058,22 +3063,15 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
         onWatch={(node) => watch.open(node.id)}
         onStart={() => startFromSheet(sheet?.charge ?? null)}
         /*
-          CHALLENGE, 2026-09-30: the same node's charge gate, pointed at the
-          node's Challenge run instead of its Practice run. It costs what the
-          node costs, charged on entry by the same `node_started`, and a pass
-          pays through `challenge_passed`, whose price lives in
-          packages/economy and nowhere here. The old quiz price with its
-          "refunded on a pass" promise is gone for good: nothing ever paid it.
-          The sheet only enables this card on a cleared node that has a
-          Challenge run, so `charge` is never null when it is pressed.
+          THE CHALLENGE, straight from its gold key, which carries the price
+          (owner's rule, 28 Dec: no stop in between). It is charged on entry at
+          the Challenge price and a pass pays through `challenge_passed`; both
+          prices live in packages/economy and nowhere here.
         */
+        {...(sheet?.charge == null ? {} : keyMoney(sheet.charge, sheet.node.state === "done" || sheet.node.state === "review"))}
         onChallenge={(node) => {
           const charge = sheet?.charge ?? null;
           startFromSheet(charge === null ? null : { ...charge, href: hrefForChallenge(node.id), challenge: true });
-        }}
-        onGuidebook={(node) => {
-          setSheet(null);
-          setGuidebook(node);
         }}
         reducedMotion={reducedMotion}
       />

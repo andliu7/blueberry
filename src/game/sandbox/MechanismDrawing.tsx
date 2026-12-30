@@ -6,22 +6,31 @@
  * It keeps no score of its own: the host gets one mark per step and decides what the drawing was worth.
  */
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ANSWER_CHECK_MS } from "@/components/ui/answer-check";
 import { pressClassName } from "../app/ui/Press";
+import { DOUBLE_TAP_MS } from "../beats/AnswerTray";
 import { MechanismTimeline, kindWords, type TeachMarks } from "../cards/wheel/MechanismPlayer";
 import { SkeletalStep } from "../cards/wheel/SkeletalStep";
 import { buildMechanismScenes, padBox, type Box, type SkeletalScene } from "../cards/wheel/skeletalScene";
 import type { WheelMechanism } from "../cards/wheel/types";
+import { keepTabInside } from "../tabs/trainer/engine/keepTabInside";
 import { unaidedQuestion } from "../tabs/trainer/engine/question";
 import type { SandboxMechanism } from "./mechanismTypes";
 import { playbackFor, promptGivesItAway, questionFromMechanism, reactingAtoms, targetCarbons } from "./mechanismQuestion";
 import { markProgress } from "./mechanismProgress";
 import { mechanismColorVars } from "../render/mechanismColors";
-import { WhyButton, WhyMissChip, WhyPosition } from "./why/WhyEntry";
+import { WhyButton, whyFor, WhyMissChip, WhyPosition } from "./why/WhyEntry";
 import "./reactions.css";
 import "./mechanism-mode.css";
 
 const TrainerScreen = lazy(() => import("../tabs/trainer/engine/TrainerScreen").then((m) => ({ default: m.TrainerScreen })));
+
+/**
+ * From a won step to its player. The check must be off the screen first (its first frame can be 100 ms late), and the
+ * sheet, with its Why? key, needs a moment on its own so there is time to reach for it. Any touch keeps the sheet.
+ */
+export const SHEET_ALONE_MS = ANSWER_CHECK_MS + 900;
 
 /** The player's arrows and moving electrons take the brand ink, apart from every charge colour. */
 const PLAYER_ACCENT = { "--rxw-mp-accent": "var(--bb-primary-ink)" } as CSSProperties;
@@ -70,9 +79,11 @@ export interface MechanismDrawingProps {
   readonly onExit: () => void;
   /** The last step was continued past. Fires once, with one mark per step in order. */
   readonly onFinished: (marks: readonly StepMark[]) => void;
+  /** False when watching a step must not be noted in the student's collection (the Orgo I draft). */
+  readonly keepRecord?: boolean;
 }
 
-export default function MechanismDrawing({ mech, assist, showGoal, reducedMotion, onExit, onFinished }: MechanismDrawingProps) {
+export default function MechanismDrawing({ mech, assist, showGoal, reducedMotion, onExit, onFinished, keepRecord = true }: MechanismDrawingProps) {
   const question = useMemo(() => {
     const full = questionFromMechanism(mech);
     return assist === "none" ? unaidedQuestion(full, promptGivesItAway) : full;
@@ -91,9 +102,22 @@ export default function MechanismDrawing({ mech, assist, showGoal, reducedMotion
   // The answer sheet's line while one is up, so a miss at a wrong place can offer that view.
   const [verdictLine, setVerdictLine] = useState<string | null>(null);
 
+  // A won step plays the check mark first, then leaves the answer sheet alone for a moment, then plays its own animation.
+  const playTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(playTimer.current), []);
+  // A press or a key while the check plays means the student is using the answer sheet (Why? is on it), so the player
+  // does not open over it. Replay still opens it.
+  const stayOnSheet = () => window.clearTimeout(playTimer.current);
+  // useCallback keeps one function across renders, so the trainer's effect runs only when its line changes.
+  const hearVerdict = useCallback((line: string | null) => {
+    // Continue pressed before the player opened: the student has moved on, so it stays shut.
+    if (line === null) window.clearTimeout(playTimer.current);
+    setVerdictLine(line);
+  }, []);
+
   return (
-    <div className="mch-drawing" style={ROLE_VARS}>
-      <Suspense fallback={<p className="rxn-wait" role="status">Loading the arrows</p>}>
+    <div className="mch-drawing" style={ROLE_VARS} onPointerDownCapture={stayOnSheet} onKeyDownCapture={stayOnSheet}>
+      <Suspense fallback={<p className="bb-loading rxn-wait" role="status">Loading the arrows</p>}>
         <div className="rxn-trainer">
           <TrainerScreen
             question={question}
@@ -112,17 +136,19 @@ export default function MechanismDrawing({ mech, assist, showGoal, reducedMotion
             recordMistakes={false}
             continueSignal={continueSignal}
             retrySignal={retrySignal}
-            onVerdictLine={setVerdictLine}
+            onVerdictLine={hearVerdict}
             onStepTally={(k, mark) => {
               // A step drawn again after it was won reports again, with its earlier misses still in the count.
               marks.current[k] = mark;
             }}
-            onStepWon={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
+            onStepWon={(k) => {
+              playTimer.current = window.setTimeout(() => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true }), SHEET_ALONE_MS);
+            }}
             onWatch={(k) => setPlayer({ upTo: k + 1, startAt: k, title: playedTitle(k, n), won: true })}
             onGiveUp={(k) => {
               // The give-up plays the step the student is stuck on; their drawing stays for when they close it.
               setPlayer({ upTo: k + 1, startAt: k, title: `Step ${k + 1} of ${n}, shown` });
-              markProgress(mech.id, "watched");
+              if (keepRecord) markProgress(mech.id, "watched");
             }}
             onSolved={() => {
               finished.current = true;
@@ -291,6 +317,11 @@ function GoalChip({ mech }: { readonly mech: SandboxMechanism }) {
   );
 }
 
+/** The room the player keeps for the two keys at its foot (.mch-player__foot). */
+const FOOT_PX = 76;
+/** And the room for "Why this position?" above them, on the reactions that have it. */
+const WHY_PX = 60;
+
 /** The video-style player over steps 1 to `upTo`, opening on `startAt`. Escape closes it. */
 export function StepPlayer({
   mech,
@@ -315,6 +346,10 @@ export function StepPlayer({
   readonly onWhy: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = performance.now();
+  }, []);
   useEffect(() => {
     // Focus the dialog itself, not the close button: with the button focused, Space pressed it and shut the
     // player instead of pausing it.
@@ -340,8 +375,9 @@ export function StepPlayer({
     [mech],
   );
   const step = mech.steps[open.startAt];
+  const hasFoot = onRetry !== undefined || onNext !== undefined;
   return (
-    <div ref={dialogRef} tabIndex={-1} className="rxw-mp mch-player" role="dialog" aria-modal="true" aria-labelledby="mch-player-title" style={PLAYER_ACCENT}>
+    <div ref={dialogRef} tabIndex={-1} className="rxw-mp mch-player" role="dialog" aria-modal="true" aria-labelledby="mch-player-title" style={PLAYER_ACCENT} onKeyDown={keepTabInside}>
       <div className="rxw-mp__inner">
         <header className="rxw-mp-head">
           <div className="rxw-mp-head__text">
@@ -353,27 +389,39 @@ export function StepPlayer({
               {mech.title}
             </h2>
           </div>
-          {onRetry !== undefined ? (
-            <button type="button" className={`${pressClassName({ variant: "secondary" })} mch-player__next`} onClick={onRetry}>
-              Try again
-            </button>
-          ) : null}
-          {onNext !== undefined ? (
-            <button type="button" className={`${pressClassName({ variant: "primary" })} mch-player__next`} onClick={onNext}>
-              {nextLabel(open.startAt, mech.steps.length)}
-            </button>
-          ) : null}
           <button type="button" className="rxw-mp-close" aria-label="Close the player" onClick={onClose}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
               <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
             </svg>
           </button>
         </header>
-        <MechanismTimeline key={`${open.upTo}:${open.startAt}`} mech={shown} reducedMotion={reducedMotion} startAt={open.startAt} teach={teach} video fill ofSteps={mech.steps.length} />
+        <MechanismTimeline key={`${open.upTo}:${open.startAt}`} mech={shown} reducedMotion={reducedMotion} startAt={open.startAt} teach={teach} video fill footPx={(hasFoot ? FOOT_PX : 0) + (whyFor(mech.id, open.startAt) ? WHY_PX : 0)} ofSteps={mech.steps.length} />
         <WhyButton mechId={mech.id} step={open.startAt} onOpen={onWhy} />
         <p className="mch-player__keys" aria-hidden>
           Space play or pause · ← → step · 1-7 speed · Esc close
         </p>
+        {/* At the foot, where the answer sheet's own keys stood. The player opens by itself, so a finger already on its way
+            to Continue would leave a reaction it never saw: a tap in the first moment does nothing. */}
+        {hasFoot ? (
+          <div className="mch-player__foot">
+            {onRetry !== undefined ? (
+              <button type="button" className={`${pressClassName({ variant: "secondary" })} mch-player__next`} onClick={onRetry}>
+                Try again
+              </button>
+            ) : null}
+            {onNext !== undefined ? (
+              <button
+                type="button"
+                className={`${pressClassName({ variant: "primary" })} mch-player__next`}
+                onClick={(event) => {
+                  if (event.detail === 0 || performance.now() - openedAt.current >= DOUBLE_TAP_MS) onNext();
+                }}
+              >
+                {nextLabel(open.startAt, mech.steps.length)}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );

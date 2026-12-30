@@ -42,12 +42,14 @@
  * node_modules at weight 900 with fontTools; the font is the same one the
  * count uses, so the two read as one family.
  *
- * BLOOM HAS MORE THAN ONE MOVE (owner, 2026-10-17: "more variety of
- * reactions"). One 5.4 s cycle of six 900 ms beats: hop, hop, a flip in the
- * air, a wiggle on the spot, a big hop, two little hops. The wrapper
- * (.boot-hop) carries height and turn, the mark squashes and stretches on
- * landing, and the floor shadow shrinks as Bloom rises, all from the same
- * cycle so they never drift apart.
+ * HOW BLOOM MOVES (owner, 29 Dec 2026: "continuous with the rest of them esp
+ * with the eyes", and he did not like the jump and the spin). One loop: a
+ * jump, a look to each side, a little hop straight into a bigger jump. Each
+ * jump is a crouch, a true falling-body arc, a squash and a settle, and a
+ * lower hop is a quicker one, as gravity has it. The spin and the wiggle are
+ * gone. .boot-hop carries the height, the mark leans and squashes about its
+ * feet, and the floor shadow shrinks as Bloom rises, all on one clock. The
+ * keyframes are written by reports/dec29/loading/boot_moves.py.
  *
  * THE COUNT IS REAL, the way andliu.dev's is (andliu-portfolio
  * components/site/loader.tsx): five milestones, each worth part of 100.
@@ -63,13 +65,17 @@
  * that step's end, never to it, so it never shows a step that has not
  * happened. It gets there three ways: files arriving (a PerformanceObserver on
  * 'resource' entries, worth up to half the step, 1 - e^(-files/40)), a quick
- * gear to 40 percent of the step at 80 ms a number, then a steady gear that
+ * gear to 60 percent of the step at 26 ms a number, then a steady gear that
  * spreads what is left over the time remaining before the 15 s mark (30 s
  * once that has fired), at 250 to 700 ms a number. So it ticks at least every
  * 0.7 s until a step is very late, rather than racing and then sitting just
  * under a milestone for seconds. A file arriving only re-plans the count when
  * it would move it forward; re-planning on every file restarted the slow gear
  * before its first tick, which was the real cause of the long freezes.
+ *
+ * THE BAR UNDER BLOOM (owner, 29 Dec 2026: "a blueberry/bloom colored loading
+ * bar") is the same number drawn as a length. It is planned with the count and
+ * stopped with it, so the two always agree.
  *
  * THE COUNT NEVER GOES BACKWARDS. The number is a strip of rows 0 to 100
  * behind a one-row window, moved by one Web Animation per plan (it runs on the
@@ -88,8 +94,8 @@
  * than a loader that never ends. If #root is still empty the field stays up.
  * (Round 5 revealed at 15 s whatever was there, which on a slow phone was an
  * empty #root: a count of 100 over a white screen.) When it does come down,
- * the count runs on to 100 at 15 ms a number, 400 ms at most, holds 200 ms
- * (and at least 900 ms from the start, one full hop), then hands off.
+ * the count runs on to 100 at 5 ms a number, 160 ms at most, holds 50 ms
+ * (and at least 500 ms from the start), then hands off.
  *
  * THE HANDOFF: BLOOM JUMPS, THE CURTAIN LIFTS, BLOOM LANDS (owner,
  * 2026-10-17). The count, the wordmark and the floor shadow fade (140 ms).
@@ -114,7 +120,7 @@
  * stretch after it.
  *
  * 90 ms into the jump the ground lifts off the top like a curtain
- * (520 ms): the ground is drawn on #boot::before, so it can move while Bloom,
+ * (420 ms): the ground is drawn on #boot::before, so it can move while Bloom,
  * a child of #boot, stays free. Because the page underneath has already
  * reported ready and settled, the lift uncovers a finished screen, never bare
  * gradient (that was why an earlier curtain was dropped). The landing aims
@@ -131,15 +137,10 @@
  * (Berry.tsx reads the carried mark on the boot layer), and the real berry
  * under the loader stands exactly at rest too, with no breath yet.
  *
- * THEN ONE FACE BECOMES THE OTHER. The loader's Bloom wears the older face
- * (oval eyes with a catchlight) and the game's wears the newer one (tall
- * capsule eyes). The real berry is shown at once, underneath, and the flying
- * one fades out over it across 130 ms, four frames at 30 a second. The two
- * bodies are the same size in the same place, so the body does not flicker and
- * all a student sees is the eyes settling into their game shape. Before that
- * the flying one was taken away on a single frame, and the face swapped with
- * a 4 px jump (critic, round 9); before that it faded for 200 ms over a berry
- * of a different size, which read as two berries. What is left of the loader
+ * ONE FACE THROUGHOUT (29 Dec 2026). The loader's Bloom wears the game's face
+ * now, tall eyes and small smile, so nothing changes as it lands. The real
+ * berry is shown underneath at once and the flying one fades over it in
+ * 130 ms. The two bodies are the same size in the same place. What is left of the loader
  * fades over the same moment (200 ms). The game berry's hello wave then waits
  * a beat after the landing and its arm grows out over five frames. With no
  * mascot on the screen underneath, Bloom shrinks away while the curtain lifts.
@@ -161,7 +162,7 @@
  *
  * The static SVG in index.html is a copy of BlueberryMark's art with the
  * "curious" face (open eyes, smile, no blush). It is the one place the mascot
- * is drawn outside BlueberryMark.tsx, because it must paint before any script;
+ * is drawn by hand outside BlueberryMark.tsx, because it must paint before any script;
  * change one and change the other, or the swap shows.
  *
  * createPortal is React's escape hatch for rendering a subtree into a DOM node

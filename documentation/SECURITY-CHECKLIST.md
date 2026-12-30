@@ -59,6 +59,7 @@ Signed-out visitors were refused on the private tables. A forged Stripe webhook 
 | No two-step login on staff accounts; leaked-password check is off | Yes | Settings in Supabase, for the owner |
 
 | `npm audit`: 8 packages with known flaws (7 high), nearly all inside the molecule drawing tool (`ketcher-react`) | Mostly slow-down attacks on a person's own browser; not studied one by one | Update when no build is running, then recheck the drawing tool |
+| Evening scan, 29 Dec: `npm audit` now lists 9 packages (7 high, 2 moderate), one more moderate than before. The moderate ones are `fast-uri` and `ua-parser-js`, both pulled in by the drawing tool | `fast-uri` can be tricked by odd web addresses. Whether the drawing tool ever gives it one was not checked | Same package update as the row above |
 | Three small functions callable without signing in (`is_staff`, `current_user_role`, `rls_auto_enable`) | Flagged by Supabase's advisor. The first two only answer about the caller | None yet |
 
 No secrets were found in the tracked files. A scan repeats every 4 hours while the Claude session is open.

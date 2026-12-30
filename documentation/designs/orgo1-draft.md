@@ -43,11 +43,14 @@ Courses page has the same row. Cards, Feed, Focus and Me keep showing Orgo II.
 |---|---|
 | `orgo1/gate.ts` | The switch and the only door |
 | `orgo1/map.generated.ts` | 12 units, their sections, 126 lessons, 30 checkpoints, read from the outline by `scripts/o1_map.py` |
-| `orgo1/reuse.ts` | Which existing question ids each lesson plays |
-| `orgo1/pools.generated.ts` | New questions, written by `scripts/o1_pools.py` |
-| `orgo1/lessons.ts` | Joins the two: what a lesson or checkpoint plays |
+| `orgo1/units/<letter>.generated.ts` | New questions, written by `scripts/o1/unit_<letter>.py` |
+| `orgo1/content/<letter>.ts` | Concept pages, takeaways, reused question ids, order, the drawn reaction |
+| `orgo1/mechanisms/<letter>.generated.ts` | Reactions to draw that the sandbox does not have, by `scripts/o1/mech_<letter>.py` |
+| `orgo1/guides/<letter>.ts` and `.figures.ts` | A unit's guidebook, its drawings by `scripts/o1/guide_<letter>.py` |
+| `orgo1/tools/` | The chair, Newman view, Fischer view and half arrows |
+| `orgo1/lessons.ts` | Finds all of the above by file name: what a lesson, checkpoint or unit exam plays |
 | `beats/mcq/draftFigures.ts` | Where the draft hands its drawings to the live question screens; empty on the live site |
-| `orgo1/Orgo1Path.tsx`, `Orgo1Sheet.tsx`, `Orgo1Run.tsx` | The path, the lesson sheet, the run |
+| `orgo1/Orgo1Path.tsx`, `Orgo1Sheet.tsx`, `Orgo1Concept.tsx`, `Orgo1Run.tsx`, `Orgo1Drawing.tsx` | The path, the lesson sheet, the page before question 1, the run, the reaction drawn after it |
 
 The path draws with the Orgo II path's own pieces (`TrackSlab`, `RoadLine`, `SectionDivider`), which
 only gained the word `export`. Tapping an atom can now name any element (`name` on `AtomTarget`).
@@ -61,16 +64,17 @@ none of its own, so a student has seen them before.
 
 ## New
 
-Units B, C and G only. `scripts/o1_pools.py` works out each answer with RDKit, with the app's pKa table
-(`packages/curriculum/src/pka.ts`), with the app's element data, or with the substitution and
-elimination table already in `scripts/u0_pools.py`. It refuses to write if its answer and the written
-key disagree. Each question says where its answer came from.
+Units B, C and G have a question for every required lesson. Units D, E, H and J have their first new lessons, which show each new
+question type working. Every answer is worked out in the unit's script with RDKit, the app's pKa table
+(`packages/curriculum/src/pka.ts`), the app's element data, or the substitution and elimination table in `scripts/u0_pools.py`.
+The script refuses to write if its answer and the written key disagree. Each question says where its answer came from.
+
+Since 29 Dec 2026 a lesson can have a Concept page, a takeaway and a reaction to draw, each unit has an exam, and the four missing tools
+are built. How to write a unit: `orgo1-build.md`.
 
 ## Missing
 
-- Every "New" lesson outside B, C and G opens a sheet headed "Not written yet" with the skill and the
-  common mistake from the outline.
-- Unit exams. The outline asks for one per unit; the owner asked for lessons and checkpoints.
-- Drawing arrows inside a lesson. Arrow lessons ask about the arrows and link to nothing yet.
-- Chair builder, Newman viewer, Fischer viewer and half arrows, which the outline marks as missing.
-- Guidebooks for Orgo I units.
+- A lesson with no questions opens a sheet headed "Not written yet" with the skill and the common mistake from the outline.
+- 27 lessons in B, C and G have questions but no Concept page. Their content files say `conceptOwed`.
+- A guidebook for every unit but D, and D's covers only its four new lessons.
+- A chemist's check of any of it.

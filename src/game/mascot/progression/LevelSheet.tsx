@@ -20,9 +20,10 @@ import { useReducedMotionPref } from "@/lib/motionPref";
 import { useProgress, useReducedMotion } from "../../app/hooks";
 import { economyOptions } from "../../app/progress";
 import { closeOnBackdrop } from "../../app/ui/dismiss";
+import { noteLadder } from "../../tabs/me/badgeStore";
 import { Berry } from "../Berry";
 import { BlueberryMark } from "../BlueberryMark";
-import { HAT_LEVELS, noteLevel, pickHat, useWornHat, type BloomHat } from "../bloomHats";
+import { HAT_LEVELS, noteLevel, pickHat, useBadgeHats, useWornHat, type BloomHat } from "../bloomHats";
 import { HAT_NAMES } from "../hats/hatNames";
 import "./level-sheet.css";
 
@@ -36,7 +37,7 @@ const hatAt = (level: number): BloomHat | null => HAT_LEVELS.find(([, at]) => at
 /** What the next level brings, in one plain sentence. Never promises a prize that is not there. */
 export function nextBrings(level: number): { readonly hat: BloomHat | null; readonly line: string } {
   const next = HAT_LEVELS.find(([, at]) => at > level);
-  if (next === undefined) return { hat: null, line: "You have every hat. Levels keep counting." };
+  if (next === undefined) return { hat: null, line: "You have every level hat. Levels keep counting." };
   const [hat, at] = next;
   const name = HAT_NAMES[hat].name;
   return { hat, line: at === level + 1 ? `Level ${at} brings a new hat: ${name}.` : `The next hat, ${name}, comes at level ${at}.` };
@@ -54,9 +55,10 @@ export default function LevelSheet({ onClose }: { readonly onClose: () => void }
   const ref = useRef<HTMLDialogElement>(null);
   const reducedDevice = useReducedMotion();
   const reducedMotion = useReducedMotionPref() || reducedDevice;
-  const { journal, course } = useProgress();
+  const { journal, course, economy } = useProgress();
   const xp = useMemo(() => deriveEconomy(journal, new Date().toISOString(), economyOptions(course)).xp, [journal, course]);
   const worn = useWornHat();
+  const badgeHats = useBadgeHats() ?? [];
   const level = xp.stage;
   const into = xp.total - xp.stageStartXp;
   const span = xp.nextStageXp - xp.stageStartXp;
@@ -69,6 +71,8 @@ export default function LevelSheet({ onClose }: { readonly onClose: () => void }
   }, []);
   // Me can open this before any header has drawn.
   useEffect(() => noteLevel(level), [level]);
+  // A badge can be finished without a visit to Me, and its hat belongs on this shelf at once.
+  useEffect(() => noteLadder(journal, economy.xp.total), [journal, economy.xp.total]);
 
   return (
     <dialog ref={ref} className="lvs" aria-labelledby="lvs-title" onClose={onClose} onClick={closeOnBackdrop(ref, onClose)}>
@@ -111,7 +115,8 @@ export default function LevelSheet({ onClose }: { readonly onClose: () => void }
         <fieldset className="lvs-hats">
           <legend className="lvs-h3">Bloom's hats</legend>
           <div className="lvs-grid">
-            {[null, ...HAT_LEVELS].map((row) => {
+            {/* Hats from badges join the shelf once earned. Me shows the ones still to come. */}
+            {[null, ...HAT_LEVELS, ...badgeHats.map((hat) => [hat, 1] as const)].map((row) => {
               const hat = row === null ? null : row[0];
               const at = row === null ? 1 : row[1];
               const earned = level >= at;
@@ -169,7 +174,7 @@ export default function LevelSheet({ onClose }: { readonly onClose: () => void }
             })}
           </ol>
           <p className="lvs-note">
-            Each level takes {XP_STAGE_STEP} XP more than the last. {HAT_LEVELS.filter(([, at]) => level >= at).length} of {HAT_LEVELS.length} hats earned.
+            Each level takes {XP_STAGE_STEP} XP more than the last. {HAT_LEVELS.filter(([, at]) => level >= at).length} of {HAT_LEVELS.length} level hats earned. The badges on Me have more.
           </p>
         </section>
       </div>

@@ -49,10 +49,10 @@ const STAGES: readonly GuideStage[] = [
             quote: "SN2 needs the back of the C-Cl carbon, and here the ring is in the way.",
           },
           {
-            text: "Amines do SNAr too, so N bonds where the halogen was, while the nitro group stays to stabilise the intermediate.",
+            text: "Amines do SNAr too, so N bonds where the halogen was, while the nitro group stays to stabilize the intermediate.",
             mark: "N bonds where the halogen was",
             source: "u4-snar-amine",
-            quote: "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilise the intermediate.",
+            quote: "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilize the intermediate.",
           },
         ],
         example: { source: "u4-snar-meet", quote: "SNAr swaps the halogen for the nucleophile at the same carbon." },
@@ -61,10 +61,10 @@ const STAGES: readonly GuideStage[] = [
         node: "u4-meisenheimer",
         ideas: [
           {
-            text: "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge.",
+            text: "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalized minus charge.",
             mark: "on one sp³ carbon",
             source: "u4-meis-meet",
-            quote: "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge.",
+            quote: "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalized minus charge.",
           },
           {
             text: "The charge sits ortho and para to where the nucleophile added, so an acceptor has to be ortho or para to help.",
@@ -72,15 +72,15 @@ const STAGES: readonly GuideStage[] = [
             quote: "the charge sits ortho and para to where the nucleophile added, so an acceptor has to be ortho or para to help.",
           },
           {
-            text: "The nitro group stabilises the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
+            text: "The nitro group stabilizes the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
             mark: "onto oxygen",
             source: "u4-meis-oxygen",
-            quote: "The nitro group stabilises the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
+            quote: "The nitro group stabilizes the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
           },
           {
             text: "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor.",
             source: "u4-meis-aromatic",
-            quote: "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor to stabilise what forms.",
+            quote: "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor to stabilize what forms.",
           },
         ],
         example: { source: "u4-meis-meet", quote: "Methoxide bonds to the carbon that holds Cl." },
@@ -118,12 +118,6 @@ const STAGES: readonly GuideStage[] = [
             quote: "In SNAr the slow step is addition, so the most electronegative halogen wins and the order is F > Cl > Br > I.",
           },
           {
-            text: "The SNAr order runs F > Cl > Br > I, the reverse of SN2, because addition is the slow step.",
-            mark: "the reverse of SN2",
-            source: "u4-lg-slowest",
-            quote: "The SNAr order runs F > Cl > Br > I, the reverse of SN2. Addition is the slow step, so the halogen that makes its carbon most electron poor reacts fastest.",
-          },
-          {
             text: "Check activation before the halogen order. In 1-bromo-4-fluoro-2-nitrobenzene, Br reacts because it sits ortho to NO₂, which can take the charge.",
             mark: "Check activation before the halogen order",
             source: "u4-lg-bromo-fluoro",
@@ -144,23 +138,23 @@ const STAGES: readonly GuideStage[] = [
         mistake: "Expecting a meta nitro group to activate the halogen.",
         fix: "Only ortho and para acceptors take the charge, so a meta nitro group gives no oxygen form.",
         source: "u4-meis-meta",
-        quote: "A meta acceptor gives no oxygen form, so the anion is barely stabilised and the reaction does not go.",
+        quote: "A meta acceptor gives no oxygen form, so the anion is barely stabilized and the reaction does not go.",
       },
       {
         mistake: "Using the SN2 leaving group order, with iodide fastest.",
-        fix: "In SNAr fluoride is fastest, because addition is the slow step.",
+        fix: "Put fluoride first. It speeds the addition, and leaving comes later.",
         source: "u4-lg-why",
         quote: "Leaving-group ability barely matters in SNAr because the slow step is addition, and F speeds that up.",
       },
       {
         mistake: "Replacing a halogen that has no acceptor ortho or para to it.",
-        fix: "Read each halogen's relation to the acceptor first, because only a halogen ortho or para to it gets swapped.",
+        fix: "Find the NO₂, then check its ortho and para carbons. A halogen anywhere else stays.",
         source: "u4-snar-two-cl",
         quote: "Read each halogen's relation to the acceptor. Only the Cl ortho or para to NO₂ gets swapped, because only its intermediate can push the charge onto the nitro oxygens.",
       },
       {
         mistake: "Moving the new group to a different carbon.",
-        fix: "SNAr keeps the pattern, because the new group takes the halogen's carbon.",
+        fix: "Put it exactly where the halogen was.",
         source: "u4-snar-oh",
         quote: "SNAr keeps the substitution pattern, because the new group takes the halogen's carbon.",
       },
@@ -183,7 +177,7 @@ const STAGES: readonly GuideStage[] = [
             quote: "Without an acceptor there is no SNAr, so a very strong base goes the benzyne way. It eliminates HCl first, then the aryne adds NH₂⁻ and H.",
           },
           {
-            text: "The aryne's two carbons are the old C-Cl carbon and the ortho carbon that lost its H, because the base takes an H next to Cl and chloride leaves from its neighbour.",
+            text: "The aryne's two carbons are the old C-Cl carbon and the ortho carbon that lost its H, because the base takes an H next to Cl and chloride leaves from its neighbor.",
             mark: "the ortho carbon that lost its H",
             source: "u4-bz-aryne",
             quote: "The aryne's two carbons are the old C-Cl carbon and the ortho carbon that lost its H, because the base takes an H next to Cl and chloride leaves from its neighbour.",
@@ -217,8 +211,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "The two ends of benzyne are the same, which splits the label 50:50 between C1 and C2.",
           },
           {
-            text: "A one-step swap keeps every carbon in place, so it gives one labelled product. Seeing two rules it out.",
-            mark: "one labelled product",
+            text: "A one-step swap keeps every carbon in place, so it gives one labeled product. Seeing two rules it out.",
+            mark: "one labeled product",
             source: "u4-iso-direct",
             quote: "A one-step swap keeps every carbon in place, so it predicts one labelled product. Seeing two rules it out.",
           },
@@ -248,11 +242,6 @@ const STAGES: readonly GuideStage[] = [
             source: "u4-reg-why-two-ends",
             quote: "Once the ring carries a group, the aryne's two ends are different carbons.",
           },
-          {
-            text: "These lessons ask which products form, not how much of each.",
-            source: "u4-reg-anisole",
-            quote: "This lesson asks which products form, not how much of each.",
-          },
         ],
         example: { source: "u4-bz-oct", quote: "Only one carbon beside C-Cl has an H, so only one aryne forms." },
       },
@@ -266,7 +255,8 @@ const STAGES: readonly GuideStage[] = [
             quote: "The 340 °C and the pressure are what let hydroxide pull the ring H, a job amide does at -33 °C.",
           },
           {
-            text: "With no acceptor, hot hydroxide goes through benzyne, so two isomers form.",
+            text: "Benzyne has two ends, so a ring that already carries a group gives two isomers.",
+            draw: "ends",
             source: "u4-dow-pbt",
             quote: "Hot hydroxide on an unactivated aryl halide goes through benzyne, so two isomers form.",
           },
@@ -324,7 +314,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Forgetting the second aryne when both ortho carbons carry an H.",
-        fix: "Each ortho C-H gives its own aryne, so draw both, then add to both ends of each.",
+        fix: "Draw one aryne for each ortho H, then add to both ends of each.",
         source: "u4-bz-mct-count",
         quote: "Each of the two ortho C-H gives its own aryne with two ends.",
       },
@@ -371,6 +361,7 @@ const STAGES: readonly GuideStage[] = [
           },
           {
             text: "Cl first directs NO₂ ortho or para. NO₂ first would direct Cl meta, and the swap would never run.",
+            draw: "wrong",
             source: "u4-syn-why-order",
             quote: "only Cl first directs NO₂ there. NO₂ first would direct Cl meta.",
           },
@@ -414,7 +405,7 @@ const STAGES: readonly GuideStage[] = [
     mistakes: [
       {
         mistake: "Treating Br₂/FeBr₃ like a nucleophile and swapping the halogen.",
-        fix: "An electrophile replaces a ring H. Only a nucleophile swaps an activated halogen.",
+        fix: "Br₂/FeBr₃ swaps a ring H and leaves the halogen alone.",
         source: "u4-pred-eas-or-snar",
         quote: "SNAr only happens with a nucleophile.",
       },
@@ -432,7 +423,7 @@ const STAGES: readonly GuideStage[] = [
       },
       {
         mistake: "Thinking the C-F bond breaking sets the rate.",
-        fix: "Addition is the slow step, which is why F beats I.",
+        fix: "The bond breaks after the slow step, so its strength does not hold the reaction back.",
         source: "u4-mech-which-slow",
         quote: "The slow step sets the rate. In SNAr that is the addition",
       },

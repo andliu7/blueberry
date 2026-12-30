@@ -96,121 +96,9 @@ describe("the guidebook figure row composes two across on a phone", () => {
   });
 });
 
-describe("the challenge card's two states read at rest", () => {
-  /*
-     REWRITTEN, and the reason is recorded rather than left to a diff. These
-     four checks were written against the design the round 2 critic REJECTED:
-     a `.ns-card--flat` Challenge card dropped onto the sheet's own ground
-     with a muted heading, and chip depth drawn as `box-shadow: 0 lip 0`
-     collapsing under a whole-button translate. The picture draws the resting
-     Challenge card as the SAME cream card as Practice, and
-     docs/reference/design-goals/BUTTON-MECHANICS.md names the box-shadow
-     version as the wrong answer. So the assertions now hold the corrected
-     shapes, and they are STRICTER than the ones they replace: the old set
-     could not have caught either fault, and the new set fails on the return
-     of either one. Nothing was loosened to make a red test green.
-  */
-  it("the resting Challenge card is the SAME card as Practice, not a second surface", () => {
-    // One class list, used by both: the reference draws one card family.
-    expect(TSX).toContain("ns-card ns-card--rest");
-    // The rejected surface, by name, so it cannot come back quietly.
-    expect(CSS).not.toContain(".ns-card--flat");
-    expect(TSX).not.toContain("ns-card--flat");
-    // And no muted heading on any card in this sheet.
-    expect(CSS).not.toMatch(/\.ns-card[^{]*h3\s*\{[^}]*--bb-muted-foreground/);
-  });
-
-  /*
-     REWRITTEN ON THE OWNER'S DECISION, 2026-09-30, and only this check. It
-     used to forbid a drawn line on the resting card, keeping the reason on
-     the accessible name only; the owner ruled that a card which does nothing
-     when pressed must SAY why where it can be seen. So it now requires the
-     reason drawn on the resting (not yet available) card and forbids it on
-     the enabled (cleared) card, which is the same number of assertions
-     pointing the other way, plus the enabled half the old check never held.
-     The 100 css px floor is kept exactly as it was.
-  */
-  it("the resting card draws its reason as a line, and the enabled card draws none", () => {
-    const resting = TSX.slice(TSX.indexOf("ns-card ns-card--rest"));
-    const cardMarkup = resting.slice(0, resting.indexOf("</section>"));
-    const body = cardMarkup.slice(cardMarkup.indexOf(">"));
-    // The wording is DRAWN exactly once, as a child of the card: a
-    // `{model.challenge.note}` expression between the tags, inside a note line.
-    expect((body.match(/\{model\.challenge\.note\}/g) ?? [])).toHaveLength(1);
-    expect(body).toMatch(/<p className="ns-note[^"]*">\{model\.challenge\.note\}<\/p>/);
-    // And it is not ALSO on the card's own attributes, which would read it
-    // twice to a screen reader: the drawn line is the one place it lives.
-    const attrs = cardMarkup.slice(0, cardMarkup.indexOf(">"));
-    expect(attrs).not.toContain("challenge.note");
-
-    // The enabled card, the branch before the resting one, draws no reason.
-    const enabledAt = TSX.indexOf("model.challenge.enabled ?");
-    expect(enabledAt, "the enabled branch is present").toBeGreaterThanOrEqual(0);
-    const enabled = TSX.slice(enabledAt, TSX.indexOf("ns-card ns-card--rest"));
-    expect(enabled).toContain("ns-card--go");
-    expect(enabled).not.toContain("challenge.note");
-    expect(enabled).not.toContain("ns-note");
-
-    // And the card the picture draws is still at least 100 css px, as before.
-    expect(lengthPx(block(CSS, ".ns-card"), "min-height")).toBe(100);
-  });
-
-  it("the model gives an uncleared node a reason and a cleared one none", async () => {
-    // The markup check above says WHERE the reason is drawn; this says WHEN
-    // there is one. An uncleared node always carries a non-empty reason, and
-    // a cleared node with a Challenge carries none, so the enabled card has
-    // nothing to draw even if a later edit tried.
-    const { nodeSheetModel } = await import("../pathway-sheet/nodeSheetModel");
-    const base = {
-      id: "u1-kvt",
-      kind: "spine" as const,
-      title: "Kinetic vs thermodynamic control",
-      blurb: "",
-      practiceHref: "#/app/lesson/u1-kvt",
-    };
-    for (const state of ["current", "open", "locked"] as const) {
-      const model = nodeSheetModel({ ...base, state });
-      expect(model.challenge.enabled, state).toBe(false);
-      expect(model.challenge.note.length, state).toBeGreaterThan(0);
-    }
-    expect(nodeSheetModel({ ...base, state: "open" }).challenge.note).toBe(
-      "Clear this lesson first to open Challenge.",
-    );
-    for (const state of ["done", "review"] as const) {
-      const model = nodeSheetModel({ ...base, state });
-      expect(model.challenge.enabled, state).toBe(true);
-      expect(model.challenge.note, state).toBe("");
-    }
-  });
-
-  it("chip depth is an EDGE layer under a FACE layer, never a shadow offset on Y", () => {
-    // BUTTON-MECHANICS.md: "a same-hue darker disc offset on Y is a shadow,
-    // and shadows are a sticker-language violation". So no chip in this file
-    // may draw `box-shadow: 0 <lip> 0`, and the depth has to come from the
-    // well's own background plus its bottom padding.
-    expect(CSS).not.toMatch(/box-shadow:\s*0 var\(--ns-lip\) 0/);
-    const chip = block(CSS, ".ns-chip");
-    expect(chip).toMatch(/padding:\s*0 0 var\(--ns-lip\)/);
-    // START left this list in A2 round 2: it is the shared .btn3d key now
-    // (app/ui/press.css), pinned in the START test further down.
-    for (const well of ["button.ns-card--go"]) {
-      expect(block(CSS, well), `${well} paints the edge`).toMatch(/background:\s*var\(--ns-[a-z-]*lip\)/);
-    }
-  });
-
-  it("the press moves ONLY the face, so the chip's painted footprint is unchanged", () => {
-    // The whole point of the layer stack: the well's box is untouched, so
-    // nothing around the chip reflows and the total height does not change.
-    expect(block(CSS, ".ns-chip:active .ns-chip__face")).toMatch(/transform:\s*translateY\(var\(--ns-lip\)\)/);
-    // Nothing may translate the BUTTON itself, which is what changed the
-    // footprint in attempt 2.
-    expect(CSS).not.toMatch(/\.ns-chip:active\s*\{[^}]*transform/);
-    // Transform, never layout: BUTTON-MECHANICS is explicit that top, margin
-    // and height cannot make the 100 ms acknowledgement.
-    const active = block(CSS, ".ns-chip:active .ns-chip__face");
-    expect(active).not.toMatch(/\b(top|margin-top|height):/);
-  });
-
+// CHANGED 28 Dec 2026 (owner): the resting Challenge card is gone, because the Challenge does not exist on screen
+// until the lesson is finished. The keys are the game's shared 3D key, whose depth and press press.css pins.
+describe("the sheet's own notes", () => {
   it("the file cites the mechanics note it is built from", () => {
     // DESIGN-GOALS' "The buttons" says to read BUTTON-MECHANICS.md before
     // building any pressable. Attempt 2 skipped the clause silently, so the
@@ -218,13 +106,10 @@ describe("the challenge card's two states read at rest", () => {
     expect(CSS_RAW).toContain("docs/reference/design-goals/BUTTON-MECHANICS.md");
   });
 
-  it("the pressable card's motion is stilled under reduced motion", () => {
+  it("the sheet's arrival is stilled under reduced motion", () => {
     const reduced = CSS.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*)\}/);
     expect(reduced).not.toBeNull();
-    expect(reduced![1]).toContain("button.ns-card--go");
-    // The ACKNOWLEDGEMENT survives: only the tween is removed.
-    expect(reduced![1]).toContain("transition: none");
-    expect(reduced![1]).not.toMatch(/transform:\s*none/);
+    expect(reduced![1]).toMatch(/\.ns-panel\s*\{\s*animation: none/);
   });
 });
 
@@ -244,7 +129,7 @@ describe("no colour value can drift from the palette", () => {
     // on one screen, the sheet's soft periwinkle pill and the shared key. The
     // pill and its lip tokens are gone; START wears .btn3d--primary, whose
     // colours come from theme.css tokens (press.css), full width.
-    expect(TSX).toMatch(/pressClassName\(\{ variant: "primary", size: "lg", block: true \}\)\} ns-start/);
+    expect(TSX).toMatch(/pressClassName\(\{ variant: model\.offersChallenge \? "secondary" : "primary", size: "lg", block: true \}\)\} ns-start/);
     expect(CSS).not.toContain("--ns-start-face");
   });
 });
@@ -284,30 +169,17 @@ describe("the sheet is the reference's cream bottom sheet", () => {
     expect(lengthPx(panel, "border-radius")).toBeGreaterThanOrEqual(16);
   });
 
-  it("every control the sheet owns clears the 44 px target floor", () => {
-    // START's target is the shared key's (btn3d--lg, 52px), pinned with the key.
-    for (const selector of [".ns-menu"]) {
-      const declarations = block(CSS, selector);
-      const property = declarations.includes("min-height:") ? "min-height" : "height";
-      expect(lengthPx(declarations, property), `${selector} height`).toBeGreaterThanOrEqual(44);
-    }
-    expect(lengthPx(block(CSS, ".ns-menu"), "width")).toBeGreaterThanOrEqual(44);
+  it("every control the sheet owns is the shared key, which clears the 44 px floor (press.css)", () => {
+    const keys = [...TSX.matchAll(/<(?:button|a)\b[\s\S]{0,120}?className=\{([^\n]*)/g)].map((m) => m[1]!);
+    expect(keys.length).toBeGreaterThanOrEqual(4);
+    for (const key of keys) expect(key).toContain("pressClassName(");
   });
 });
 
 describe("the marks are drawn, not typed", () => {
-  // A2 round 3: the Challenge mark is a drawn bolt on an amber disc now (the
-  // bare double dagger read as a broken glyph); the rule it pins is unchanged.
-  it("the Challenge mark is an SVG glyph, never a text character or an emoji", () => {
-    expect(TSX).toContain("ChallengeGlyph");
-    // The literal character would inherit a font's idea of size and weight,
-    // and DESIGN-GOALS puts every in-product icon in SVG.
+  it("no key carries a typed symbol", () => {
+    // A literal character would inherit a font's idea of size and weight.
     expect(TSX).not.toContain("‡");
-  });
-
-  it("the pips are the reference's size and rhythm", () => {
-    expect(lengthPx(block(CSS, ".ns-pip"), "width")).toBeGreaterThanOrEqual(16);
-    expect(lengthPx(block(CSS, ".ns-pips"), "gap")).toBeGreaterThanOrEqual(8);
   });
 });
 

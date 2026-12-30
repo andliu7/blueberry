@@ -24,7 +24,7 @@ import type { ChargeGateNode } from "../charge/chargeGateModel";
 import { unitName, unitNumber, type PathwayUnit } from "../demo/pathwayMap";
 import { loadUnitGuide, type UnitGuide } from "../guide";
 import { guideLessonsOwed, guideProblems, missingFromGuide } from "../guide/guideAudit";
-import { GuideExam, GuideHero, GuideStageFold } from "../guide/UnitGuide";
+import { GuideExam, GuideHero, GuideQuestions, GuideStageFold } from "../guide/UnitGuide";
 import { browserStorage } from "../resume/lessonSave";
 import { GUIDE_REVIEW_FILE, GUIDE_REVIEW_STORE, notesText, REVIEW_UNITS, reviewDoors, setNote, type GuideNote, type GuideNotes } from "./guideReview";
 import { loadTable, saveTable, type SavedTo } from "./signoff";
@@ -244,6 +244,7 @@ const UnitReview = memo(function UnitReview({
               beside={(node) => <ReviewBox id={node} title={doors.get(node)?.title ?? node} start={start[node]} onChange={onChange} />}
             />
           ))}
+          <GuideQuestions guide={guide} doors={doors} />
         </>
       )}
       {problems.length > 0 ? <p className="gr-note gr-note--warn">Not complete yet: {problems.join("; ")}</p> : null}

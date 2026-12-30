@@ -276,7 +276,7 @@ function CostumeFront({ costume, goggles, clipId }: { readonly costume: BerryCos
  * two centres, plus the short dash the eyes become mid blink. The class names
  * are the same as the classic face's, so every mood and reaction rule in the
  * stylesheets still picks the right group; only the drawing differs. The boot
- * loader's berry and the flat marks keep the classic face below.
+ * loader's berry wears these too (owner, 29 Dec 2026); the flat marks keep the classic face below.
  */
 function ReelEyes({ size, irisId }: { readonly size: EyeSize; readonly irisId: string }) {
   const { L, R, Y, w, h, k } = eyeGeometry(size);
@@ -424,7 +424,7 @@ export function BlueberryMark({
   /**
    * Which face to draw. "reel" is the game berry's face since round 6 (small
    * tall capsule eyes, the blink's dash); only a vivid berry draws it. The
-   * boot loader's berry and every other mark keep "classic", byte for byte.
+   * flat marks keep "classic", byte for byte.
    */
   readonly face?: "classic" | "reel";
   /** The game face's eye size (VIVID_FACE.sizes). Only the gallery asks for another; the default is the chosen one. */

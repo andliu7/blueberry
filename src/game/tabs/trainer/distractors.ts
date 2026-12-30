@@ -134,7 +134,7 @@ const DISTRACTORS_BY_STEP: Readonly<Record<string, Readonly<Record<string, Train
       headline: "The methyl group stays out.",
       what: "You pushed the carbonyl pi bond into the C-C bond.",
       why: "That would put a double bond between the carbonyl carbon and the methyl group, and the methyl carbon has three hydrogens and nowhere to put another bond. Resonance in a carboxylate runs across the O-C-O unit only: the two oxygens and the carbon between them share the pair, and the methyl group is a spectator.",
-      lookAt: "O1, the oxygen this pi bond already touches. The whole delocalisation lives on O-C-O.",
+      lookAt: "O1, the oxygen this pi bond already touches. The whole delocalization lives on O-C-O.",
     },
   },
 

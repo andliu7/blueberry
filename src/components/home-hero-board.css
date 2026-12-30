@@ -13,11 +13,48 @@
   background: var(--card); color: var(--foreground);
   rotate: 3deg;
 }
-.home-board__eyebrow { font: 800 .75rem/1.2 var(--site-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
 @keyframes home-board-in { from { opacity: 0; transform: translateY(24px) scale(.88); rotate: -6deg; } }
 html:not([data-motion="reduced"]) .home-board { animation: home-board-in .6s var(--bb-ease-spring) .2s both; }
 /* From 1024 px: the right column's card, top right of the stage, Bloom over its lower left. */
 @media (min-width: 1024px) { .home-board { left: auto; right: 0; width: min(100%, 22rem); } }
-/* Reduced: the card is simply there, tilted; the board inside shows its finished frame
-   (MechanismBoard reads the reduced setting itself). */
-html[data-motion="reduced"] .home-board { animation: none; }
+/* Reduced: the card is simply there, tilted, and the picture inside swaps from the start to the
+   product with nothing sliding or drawing itself. */
+html[data-motion="reduced"] .home-board, html[data-motion="reduced"] .home-board :is(.home-rxn__window, .home-rxn__window > svg) { animation: none !important; }
+html[data-motion="reduced"] .home-board :is(.home-rxn__svg > *, .home-rxn__before, .home-rxn__arrow) { transition: none; }
+
+/* The reaction. `data-beat` says how far it has got: 1 the first arrow, 2 the second, 3 the product,
+   4 the check. Everything that moves is a transform or an opacity. */
+.home-rxn { position: relative; aspect-ratio: 300 / 216; }
+html:not([data-motion="reduced"]) .home-rxn { animation: home-rxn-in .3s ease-out both; }
+@keyframes home-rxn-in { from { opacity: 0; } }
+.home-rxn__svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.home-rxn__svg text { fill: currentColor; stroke: none; font: 800 21px/1 var(--site-display); text-anchor: middle; dominant-baseline: central; }
+.home-rxn__svg .home-rxn__charge { font-size: 24px; }
+.home-rxn { --electrons: var(--primary); }
+.dark .home-rxn { --electrons: color-mix(in srgb, var(--primary) 65%, #ffffff); } /* thin lines on the dark card */
+.home-rxn__blue, .home-rxn__arrow { color: var(--electrons); stroke: var(--electrons); }
+.home-rxn__svg > *, .home-rxn__before { transition: transform .6s var(--bb-ease-ui), opacity .35s ease; }
+.home-rxn__alkyne { transform: translateX(-28px); }
+.home-rxn__after { opacity: 0; }
+.home-rxn__methyl-a, .home-rxn__methyl-b { transform-origin: 190px 130px; }
+.home-rxn:is([data-beat="3"], [data-beat="4"]) .home-rxn__alkyne { transform: none; }
+.home-rxn:is([data-beat="3"], [data-beat="4"]) .home-rxn__sigma { transform: translateX(3px); }
+.home-rxn:is([data-beat="3"], [data-beat="4"]) .home-rxn__methyl-a { transform: rotate(-30deg); }
+.home-rxn:is([data-beat="3"], [data-beat="4"]) .home-rxn__methyl-b { transform: rotate(-60deg); }
+.home-rxn:is([data-beat="3"], [data-beat="4"]) .home-rxn__before { opacity: 0; }
+.home-rxn:is([data-beat="3"], [data-beat="4"]) .home-rxn__after { opacity: 1; transition-delay: .25s; }
+
+.home-rxn__arrow { position: absolute; overflow: hidden; opacity: 0; transition: opacity .25s ease; }
+.home-rxn__window, .home-rxn__window > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home-rxn__window { overflow: hidden; }
+.home-rxn__window > svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.home-rxn:is([data-beat="1"], [data-beat="2"]) .home-rxn__one,
+.home-rxn[data-beat="2"] .home-rxn__two { opacity: 1; }
+.home-rxn[data-beat="1"] .home-rxn__one .home-rxn__window { animation: home-rxn-from-left .5s linear both; }
+.home-rxn[data-beat="1"] .home-rxn__one svg { animation: home-rxn-from-right .5s linear both; }
+.home-rxn[data-beat="2"] .home-rxn__two .home-rxn__window { animation: home-rxn-from-below .5s linear both; }
+.home-rxn[data-beat="2"] .home-rxn__two svg { animation: home-rxn-from-above .5s linear both; }
+@keyframes home-rxn-from-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes home-rxn-from-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes home-rxn-from-below { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes home-rxn-from-above { from { transform: translateY(-100%); } to { transform: none; } }

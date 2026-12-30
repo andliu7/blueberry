@@ -41,8 +41,7 @@ export { BerryLeaf, BerryHands } from "./BerryLeaf";
 export { mountNodeSheet, type NodeSheetController, type NodeSheetHandlers } from "./mount";
 export {
   nodeSheetModel,
-  difficultyFor,
-  PIP_COUNT,
+  opensAtOnce,
   HUMAN_GATE_MARK,
   type NodeSheetModel,
   type SheetNode,

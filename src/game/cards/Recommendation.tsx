@@ -267,7 +267,7 @@ export function journalDistractorFor(mistake: SavedMistake): TrainerDistractor |
  *
  * Tier 2 before Tier 1, per this file's header: the distractor was authored for
  * this exact arrow, the cause was authored for the general case, and CLAUDE.md
- * settles ties in favour of the more specific sentence.
+ * settles ties in favor of the more specific sentence.
  *
  * `distractor` is the LIVE object the trainer matched a tick ago. When it is
  * null the table is asked again from the journal, so a card rebuilt weeks later

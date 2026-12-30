@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import type { Question } from "@/data/types";
 import type { Status } from "@/components/QuestionCard";
 import { MathHtml } from "@/components/ui/math-html";
@@ -442,6 +443,7 @@ export function DeckMatch({
       </div>
       {done ? (
         <div className="rv-card-box p-5">
+          <AnswerCheck />
           <p className="rv-eyebrow">Match</p>
           <p className="mt-1 text-2xl font-extrabold text-[var(--bb-deep)] [font-family:var(--site-display)]">
             {seconds.toFixed(1)} seconds.
@@ -656,6 +658,7 @@ export function DeckWrite({
         ) : (
           <>
             <div className="rv-answer" data-mark={exact ? "right" : undefined}>
+              {exact && <AnswerCheck />}
               <p className="rv-eyebrow">{exact ? "Right" : "The answer"}</p>
               {q.badge && (
                 <span className="rv-badge mt-2 inline-block">{q.badge}</span>

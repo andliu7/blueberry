@@ -14,7 +14,7 @@ vi.mock("../tabs/trainer/engine/TrainerScreen", () => ({
 }));
 
 import { TrainerBeat } from "../beats/BeatRunner";
-import { cleanAlone, drawnAlone, LESSON_ROUNDS_KEY, markDrawnAlone } from "../beats/lessonRounds";
+import { cleanAlone, drawnAlone, drawnWithoutHelp, LESSON_ROUNDS_KEY, markDrawnAlone } from "../beats/lessonRounds";
 import { GOLD_AFTER_MS } from "../sandbox/mechanismProgress";
 import { drawLabel, roundLine, roundResult, shortDate } from "../sandbox/roundCopy";
 import { Suspense } from "react";
@@ -36,14 +36,14 @@ afterEach(() => {
   host.remove();
 });
 
-async function open(rounds = true) {
+async function open(rounds = true, graded = false) {
   const beat = { kind: "mechanism", play: { kind: "reaction", id: "sn2" } } as const;
   await act(async () => {
     root.render(
       createElement(
         Suspense,
         { fallback: null },
-        createElement(TrainerBeat, { beat, node: "u0-sn2", level: 1, rounds, reducedMotion: true, onResult: calls.result, onContinue: calls.next, onExit: calls.exit }),
+        createElement(TrainerBeat, { beat, node: "u0-sn2", level: 1, rounds, graded, reducedMotion: true, onResult: calls.result, onContinue: calls.next, onExit: calls.exit }),
       ),
     );
   });
@@ -86,6 +86,30 @@ describe("a lesson's reaction", () => {
     root = createRoot(host);
     await open();
     expect(host.textContent).toBe("none");
+  });
+
+  it("keeps a second drawing with a wrong arrow for the badge, and still plays both next time", async () => {
+    await open();
+    finish();
+    start();
+    act(() => seen[seen.length - 1]!.onStepTally?.(0, { misses: 2, helped: false }));
+    finish();
+    expect(drawnWithoutHelp()).toEqual(["sn2"]);
+    expect(drawnAlone("sn2")).toBe(false);
+  });
+
+  it("in a review, a wrong arrow means the drawing was not right the first time", async () => {
+    for (const [misses, kind] of [[2, "invalid"], [0, "correct"]] as const) {
+      calls.result.mockClear();
+      await open(true, true);
+      finish();
+      start();
+      act(() => seen[seen.length - 1]!.onStepTally?.(0, { misses, helped: false }));
+      finish();
+      expect(calls.result.mock.calls[0]![0]).toMatchObject({ kind });
+      act(() => root.unmount());
+      root = createRoot(host);
+    }
   });
 
   it("the X leaves from either drawing, and a Challenge is one plain drawing", async () => {

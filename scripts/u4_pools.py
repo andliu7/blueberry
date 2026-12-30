@@ -1091,7 +1091,7 @@ def node_snar() -> None:
          ("nitro", "4-Fluoro-N,N-dimethylaniline", "That swaps out the nitro group, but the nitro group is the acceptor here. Fluoride is the group that leaves."),
          ("none", "No reaction", "A neutral amine is a fine nucleophile here. The para nitro group is enough activation.")],
         key_in(opts, snar(pfnb, "[N](C)C")), "amine",
-        "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilise the intermediate.",
+        "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilize the intermediate.",
         prov("Rule 2: C-F carbon has a para acceptor; F swapped for N(CH3)2", sec),
         structure(pfnb, N4("pfnb"), "1-fluoro-4-nitrobenzene + HN(CH₃)₂"),
         tiles={"amine": nm(opts["amine"], "N,N-dimethyl-4-nitroaniline"), "nitro": nm(opts["nitro"], "4-fluoro-N,N-dimethylaniline"),
@@ -1176,7 +1176,7 @@ def node_meisenheimer() -> None:
          ("ch", "OCH₃ added at a C-H carbon", "Adding there would leave H to depart as hydride, which never leaves. The attack goes to the carbon with the halogen."),
          ("prod", "The finished product", "That is after chloride leaves. The intermediate comes first, with both OCH₃ and Cl still on the ring.")],
         key_in(opts, forms), "right",
-        "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge.",
+        "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalized minus charge.",
         prov("Rule 4: OCH3 bonded to the C-Cl carbon, ring pi pair moved to its neighbour; the walk's forms", sec),
         structure(pcnb, N4("pcnb"), "1-chloro-4-nitrobenzene + ⁻OCH₃"),
         tiles={"right": named(start, "", "Meisenheimer complex A", check=False),
@@ -1210,7 +1210,7 @@ def node_meisenheimer() -> None:
          ("para", "Form with C⁻ next to NO₂", "This is a real form, and the one that leads to the oxygen form, but its charge is still on carbon."),
          ("ortho", "Form with C⁻ beside the sp³ carbon", "A real form too, but its charge sits on a ring carbon, two bonds from the carbon holding NO₂.")],
         key_eq(opts, on_o[0] if len(on_o) == 1 else None), "o",
-        "The nitro group stabilises the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
+        "The nitro group stabilizes the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam.",
         prov("Rule 4 walk: the one form whose moving pair lands on O", sec),
         structure(start, "", "Meisenheimer complex", check=False),
         tiles={"o": named(opts["o"], "", "Form 1", check=False), "para": named(opts["para"], "", "Form 2", check=False),
@@ -1226,7 +1226,7 @@ def node_meisenheimer() -> None:
          ("yes", "Yes, onto a nitro oxygen", "That needs the minus on the carbon bonded to N first. From a meta position it never gets there."),
          ("n", "Only onto the nitrogen", "N in a nitro group already has a plus and four bonds, so a pair can only end on oxygen. Here it does not even reach the group.")],
         reaches, "no",
-        "A meta acceptor gives no oxygen form, so the anion is barely stabilised and the reaction does not go.",
+        "A meta acceptor gives no oxygen form, so the anion is barely stabilized and the reaction does not go.",
         prov(f"Rule 4 walk on the meta isomer: ring relations reached {sorted(meta_info['ring'])}, groups reached {len(meta_info['groups'])}", sec),
         structure(mcnb, N4("mcnb"), "1-chloro-3-nitrobenzene + ⁻OCH₃"), concepts=MEIS_CONCEPTS)
 
@@ -1242,7 +1242,7 @@ def node_meisenheimer() -> None:
          ("none", "None, the ring stays flat", "One carbon must take a fourth group for the nucleophile to add. The ring is not aromatic while it holds it.")],
         "both" if which == "both" else None, "both",
         "Addition makes one sp³ carbon carrying both the nucleophile and the leaving group, so the ring is not aromatic until chloride leaves.",
-        prov("RDKit hybridisation of the complex's ring atoms", sec),
+        prov("RDKit hybridization of the complex's ring atoms", sec),
         structure(start, "", "the complex from 1-chloro-4-nitrobenzene", check=False), concepts=MEIS_CONCEPTS)
 
     arom = "not" if not any(a.GetIsAromatic() for a in cplx.GetAtoms()) else "yes"
@@ -1251,7 +1251,7 @@ def node_meisenheimer() -> None:
          ("yes", "Yes, it keeps six pi electrons", "Six electrons are there, but they cannot circle a ring that has a tetrahedral carbon in it."),
          ("anti", "Antiaromatic", "Antiaromatic needs a full ring of p orbitals with 4n electrons. The sp³ carbon rules out both labels.")],
         arom, "not",
-        "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor to stabilise what forms.",
+        "Addition costs the ring its aromaticity, which is why SNAr needs a strong acceptor to stabilize what forms.",
         prov("RDKit aromaticity perception on the complex", sec),
         structure(start, "", "the Meisenheimer complex", check=False), concepts=("resonance_delocalisation",))
 
@@ -1506,7 +1506,7 @@ def node_isotope() -> None:
     mcq(node, "u4-iso-ratio", "Chlorobenzene-1-¹⁴C and NaNH₂ put the ¹⁴C either on C-N or beside it, in some ratio.",
         [("half", "About half and half", "Without the label the two aryne carbons are identical, so NH₂⁻ adds to each equally often."),
          ("ipso", "Nearly all on the C-NH₂ carbon", "That would mean the nucleophile prefers the old C-Cl end. The aryne's ends are equivalent."),
-         ("ortho", "Nearly all beside C-NH₂", "Nothing favours the unlabelled end either. Equal ends give equal amounts.")],
+         ("ortho", "Nearly all beside C-NH₂", "Nothing favors the unlabelled end either. Equal ends give equal amounts.")],
         "half" if sym else None, "half",
         "The two ends of benzyne are the same, which splits the label 50:50 between C1 and C2.",
         prov("RDKit canonical ranks: the two triple-bond carbons of unlabelled benzyne are equivalent", sec, ISO_CONVENTION),
@@ -1644,7 +1644,7 @@ def node_dow() -> None:
     mcq(node, "u4-dow-salt", "Chlorobenzene and NaOH give phenol plus one salt.",
         [("NaCl", "NaCl", "Cl leaves as chloride, pairing with the sodium from NaOH. Count the atoms; everything else is in phenol."),
          ("NaOCl", "NaOCl", "That would keep an oxygen off the ring. The OH goes onto the ring and no O is left over."),
-         ("HCl", "HCl", "Strong base would neutralise any HCl at once. The leftover atoms are Na and Cl.")],
+         ("HCl", "HCl", "Strong base would neutralize any HCl at once. The leftover atoms are Na and Cl.")],
         salt, "NaCl",
         "Balanced, the equation reads C₆H₅Cl + NaOH gives C₆H₅OH + NaCl, so the one salt is NaCl.",
         prov(f"atom balance from RDKit formulas: leftover {dict(rest)}", sec),
@@ -2431,7 +2431,7 @@ def quiz_a() -> None:
          ("nitro", "Yes, the nitro groups keep it aromatic", "The nitro groups hold the charge, but they cannot give the sp³ carbon a p orbital.")],
         "no" if sp3 and not arom else None, "no",
         "Adding the nucleophile turns one ring carbon sp³, which breaks the loop of p orbitals. That lost aromaticity is why the first step is slow.",
-        prov("RDKit hybridisation and aromaticity perception on the rule 4 complex", sec),
+        prov("RDKit hybridization and aromaticity perception on the rule 4 complex", sec),
         structure(Chem.MolToSmiles(cx), "", "the complex, before F leaves", check=False), level=2, concepts=("resonance_delocalisation",))
 
     mf = "Fc1cccc([N+](=O)[O-])c1"

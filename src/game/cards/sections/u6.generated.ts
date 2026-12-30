@@ -145,7 +145,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u6-cnmr",
     "kind": "slip",
     "front": "Spot the slip: Leaving out carbons with no H in a ¹³C count.",
-    "back": "Count them anyway. ¹³C NMR reads the carbon itself, so a carbon with no H still gives a signal.",
+    "back": "Count them anyway. A C=O and a quaternary carbon each give a ¹³C peak.",
     "why": "have no H, yet they still give a ¹³C signal."
   },
   {
@@ -153,7 +153,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u6-cnmr",
     "kind": "slip",
     "front": "Spot the slip: Expecting the ¹H and ¹³C signal counts to match.",
-    "back": "A quaternary carbon has no H, so it shows in ¹³C but not in ¹H. The two counts need not match.",
+    "back": "A quaternary carbon shows only in ¹³C, so the two counts can differ.",
     "why": "¹H and ¹³C counts can differ, because a quaternary carbon shows only in ¹³C."
   },
   {
@@ -177,7 +177,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u6-hnmr",
     "kind": "slip",
     "front": "Spot the slip: Giving each ethyl group of a symmetric molecule its own signals.",
-    "back": "If a mirror swaps the two groups, then their H sit in identical surroundings and share one signal.",
+    "back": "Look for a mirror first. In pentan-3-one the two ethyls match, so count them once.",
     "why": "Symmetry cuts the signal count"
   },
   {
@@ -201,7 +201,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u6-split",
     "kind": "slip",
     "front": "Spot the slip: Counting a set's own H when you work out its splitting.",
-    "back": "Count only the H on the carbons next door. H in one set never split each other.",
+    "back": "Cover the set you are reading and count only its neighbors.",
     "why": "Count only the H on the neighbouring carbons, never the H of the set itself."
   },
   {
@@ -225,15 +225,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u6-shift",
     "kind": "slip",
     "front": "Spot the slip: Reading downfield as more shielded.",
-    "back": "Downfield is to the left, at larger ppm, where H have less electron density around them.",
+    "back": "Turn it round. Downfield is a larger ppm and a deshielded H.",
     "why": "The ppm scale grows to the left."
   },
   {
     "id": "sec:u6-shift:slip:u6-shift-why-ewg",
     "lesson": "u6-shift",
     "kind": "slip",
-    "front": "Spot the slip: Using shift to count neighbours.",
-    "back": "Shift reads what sits on the carbon. The neighbours' H set the splitting instead.",
+    "front": "Spot the slip: Using shift to count neighbors.",
+    "back": "Shift reads what sits on the carbon. The neighbors' H set the splitting instead.",
     "why": "Shift reads an H's surroundings."
   },
   {
@@ -325,6 +325,21 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "The IR can: the O-H band goes and a C=O band appears."
   },
   {
+    "id": "sec:u6-ms:rx3",
+    "lesson": "u6-ms",
+    "kind": "reaction",
+    "front": "Hexan-2-one, with α cleavage, −C₄H₉•: what forms?",
+    "back": "Acylium ion: m/z 43",
+    "why": "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass.",
+    "fig": 3,
+    "reactants": [
+      "CCCCC(C)=O"
+    ],
+    "products": [
+      "CC#[O+]"
+    ]
+  },
+  {
     "id": "sec:u6-ms:idea:u6-ms-meet-mplus",
     "lesson": "u6-ms",
     "kind": "idea",
@@ -347,6 +362,30 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "Nitrogen's own mass, 14, is even, but each N brings one extra H into the formula, so one N tips the total to odd. That is the nitrogen rule. An odd molecular ion means ____.",
     "back": "an odd number of nitrogens",
     "why": "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-m1",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Each carbon has about a 1% chance of being ¹³C, so ____",
+    "back": "the small M+1 peak grows with the number of carbons.",
+    "why": "Each carbon has about a one percent chance of being ¹³C, so M+1 grows with the carbon count."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-alpha",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "____ breaks a bond to the C=O carbon. The C=O piece keeps the charge as an acylium ion, R-C≡O⁺.",
+    "back": "Alpha cleavage",
+    "why": "Alpha cleavage breaks a bond to the C=O carbon. The C=O piece keeps the charge as an acylium ion, R-C≡O⁺, which resonance holds steady."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-mclafferty",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "____ needs an H three carbons from the C=O. That H moves to the O, the α-β bond breaks, and the enol piece shows at an even m/z.",
+    "back": "McLafferty",
+    "why": "An even-mass fragment from a molecule with no N is the McLafferty sign."
   },
   {
     "id": "sec:u6-uv:idea:u6-uv-meet",
@@ -393,14 +432,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u6-topicity",
     "kind": "slip",
     "front": "Spot the slip: Treating the two H of every CH₂ as one signal.",
-    "back": "Next to a stereocentre they are diastereotopic, and their signals can differ.",
+    "back": "Look for a stereocenter. Beside one, the two H are diastereotopic and can differ.",
     "why": "They are diastereotopic, and their signals can differ."
   },
   {
     "id": "sec:u6-2d:idea:u6-2d-meet-cosy",
     "lesson": "u6-2d",
     "kind": "idea",
-    "front": "COSY pairs up H that couple to each other. Coupling runs between H on neighbouring carbons, so in a chain the pairs are ____.",
+    "front": "COSY pairs up H that couple to each other. Coupling runs between H on neighboring carbons, so in a chain the pairs are ____.",
     "back": "H on bonded carbons",
     "why": "COSY pairs H that couple, which for a chain means H on bonded carbons."
   },

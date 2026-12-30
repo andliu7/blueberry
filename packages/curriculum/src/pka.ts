@@ -201,6 +201,31 @@ export const PKA_TABLE: Readonly<Record<PkaSiteId, PkaEntry>> = Object.freeze({
 });
 
 /**
+ * One compound whose own value is far enough from its class to change an answer.
+ *
+ * `PKA_TABLE` teaches "C-H between two carbonyls" as one rung at 10. That fits
+ * pentane-2,4-dione (about 9) and a beta-keto ester (about 11). It does not fit a
+ * diester: an ester C=O already shares its oxygen's lone pair, so it steadies the
+ * carbanion less, and diethyl malonate sits near 13. Read at 10, its proton
+ * transfer to ethoxide comes out a thousand times too favourable.
+ *
+ * This is not a rung of the ladder, so it is not a `PkaSiteId` and no ranking
+ * question uses it. scripts/u9_pools.py reads it with the table, for every
+ * question about malonate itself.
+ *
+ * Sources: OpenStax Organic Chemistry on LibreTexts, section 22.5, table 22.1
+ * (1,3-diester, 13), and Reusch, Virtual Textbook of Organic Chemistry, acidity
+ * table (diethyl malonate, 13.5),
+ * https://www2.chemistry.msu.edu/faculty/reusch/virttxtjmL/acidity2.htm
+ */
+export const MALONATE_PKA = Object.freeze({
+  id: "malonate_ch",
+  label: "C-H between the two esters of diethyl malonate",
+  pka: 13,
+  source: "standard_reference",
+});
+
+/**
  * The leaving group ceiling the source course teaches, and it is a threshold, not
  * a gradient.
  *

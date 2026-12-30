@@ -344,6 +344,15 @@ export function CloseIcon(props: GlyphProps) {
   );
 }
 
+/** A closed padlock: the card details go to Stripe. */
+export function LockIcon(props: GlyphProps) {
+  return (
+    <Glyph strokeWidth={2.5} {...props}>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M6 10.5h12v9H6z" />
+    </Glyph>
+  );
+}
+
 /**
  * THE WELCOME BEAT'S BACKGROUND WORLD: two overlapping white mounds filling
  * the lower third, a classic Erlenmeyer standing on the rise, and two clouds.

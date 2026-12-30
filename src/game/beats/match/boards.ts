@@ -95,7 +95,7 @@ export const ALKENE_OXIDATION_BOARD: MatchBeat = Object.freeze({
       why:
         "Ozonolysis breaks the C=C rather than adding across it, so each alkene carbon leaves " +
         "as its own carbonyl. Dimethyl sulfide is the reductive workup, which stops the " +
-        "fragments at aldehydes and ketones instead of oxidising on to acids.",
+        "fragments at aldehydes and ketones instead of oxidizing on to acids.",
     },
     {
       id: "dibromide",
@@ -142,10 +142,10 @@ export const PKA_LADDER_BOARD: MatchBeat = Object.freeze({
     {
       id: "malonate",
       left: "Malonic ester C-H",
-      right: "pKa about 10",
+      right: "pKa about 13",
       why:
         "The proton meant here is the one between the two ester carbonyls, so the anion " +
-        "delocalises into both of them. It is why a malonic ester alkylation runs on sodium " +
+        "delocalizes into both of them. It is why a malonic ester alkylation runs on sodium " +
         "ethoxide instead of needing LDA.",
     },
     {
@@ -153,7 +153,7 @@ export const PKA_LADDER_BOARD: MatchBeat = Object.freeze({
       left: "Ethanol O-H",
       right: "pKa about 16",
       why:
-        "An alkoxide has nothing to delocalise into; oxygen's own electronegativity is all that " +
+        "An alkoxide has nothing to delocalize into; oxygen's own electronegativity is all that " +
         "is holding the charge. This is the reference point the other three are read against.",
     },
     {
@@ -161,8 +161,8 @@ export const PKA_LADDER_BOARD: MatchBeat = Object.freeze({
       left: "Acetone alpha C-H",
       right: "pKa about 20",
       why:
-        "One carbonyl to delocalise into, and carbon holds charge worse than oxygen does. " +
-        "Adding a second carbonyl, as the malonic ester has, drops it about ten units further.",
+        "One carbonyl to delocalize into, and carbon holds charge worse than oxygen does. " +
+        "Adding a second carbonyl, as the malonic ester has, drops it about seven units further.",
     },
   ],
   decoys: [

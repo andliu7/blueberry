@@ -2,10 +2,10 @@
  * The decision point and the slideshow, as arithmetic.
  *
  * Two grades kept apart: gradeBranch only speaks once the arrows are right,
- * and then it says whether the route was the favoured one. The strip's
+ * and then it says whether the route was the favored one. The strip's
  * nodes are one per step plus the product, and never reach ahead of the
  * live step. The registry half holds every authored fork to the shape the
- * engine assumes: exactly one favoured route, a named cause on every other,
+ * engine assumes: exactly one favored route, a named cause on every other,
  * and each route's step gradeable against its own arrows.
  */
 
@@ -28,19 +28,19 @@ describe("the registry's forks", () => {
       const fork = item.fork;
       if (fork === undefined) continue;
       describe(`${entry.id} step ${index + 1}`, () => {
-        it("offers two or three routes and exactly one favoured", () => {
+        it("offers two or three routes and exactly one favored", () => {
           expect(fork.routes.length).toBeGreaterThanOrEqual(2);
           expect(fork.routes.length).toBeLessThanOrEqual(3);
-          expect(fork.routes.filter((route) => route.favoured)).toHaveLength(1);
+          expect(fork.routes.filter((route) => route.favored)).toHaveLength(1);
         });
 
-        it("names a cause on every route that is not favoured", () => {
+        it("names a cause on every route that is not favored", () => {
           for (const route of fork.routes) {
-            if (!route.favoured) expect(route.cause, route.id).toBeDefined();
+            if (!route.favored) expect(route.cause, route.id).toBeDefined();
           }
         });
 
-        it("plays the favoured route as the step's own arrows", () => {
+        it("plays the favored route as the step's own arrows", () => {
           expect(favouredRoute(fork).step).toBe(item.step);
         });
 
@@ -65,7 +65,7 @@ describe("gradeBranch", () => {
   const fork = entry.steps.find((step) => step.fork !== undefined)?.fork;
   if (fork === undefined) throw new Error("no fork");
   const winner = favouredRoute(fork);
-  const loser = fork.routes.find((route) => !route.favoured);
+  const loser = fork.routes.find((route) => !route.favored);
   if (loser === undefined) throw new Error("no losing route");
 
   it("says nothing until the arrows are right", () => {
@@ -73,17 +73,17 @@ describe("gradeBranch", () => {
     expect(gradeBranch(fork, loser, { kind: "not_requested", missing: 1, extra: 0, drawn: 1, extras: [] })).toBeNull();
   });
 
-  it("passes the favoured route", () => {
+  it("passes the favored route", () => {
     const verdict = gradeBranch(fork, winner, gradeDrawing(winner.step, winner.step.arrows));
-    expect(verdict).toEqual({ kind: "favoured", route: winner });
+    expect(verdict).toEqual({ kind: "favored", route: winner });
   });
 
-  it("names the cause and the winning route for a branch the conditions do not favour", () => {
+  it("names the cause and the winning route for a branch the conditions do not favor", () => {
     const verdict = gradeBranch(fork, loser, gradeDrawing(loser.step, loser.step.arrows));
     expect(verdict?.kind).toBe("not_favoured");
     if (verdict?.kind !== "not_favoured") return;
     expect(verdict.cause).toBe(loser.cause);
-    expect(verdict.favoured).toBe(winner);
+    expect(verdict.favored).toBe(winner);
   });
 });
 
@@ -98,9 +98,9 @@ describe("the chooser's order says nothing", () => {
     }
   });
 
-  it("does not put the favoured route first in every fork", () => {
+  it("does not put the favored route first in every fork", () => {
     const firsts = forked.flatMap((entry) =>
-      entry.steps.filter((item) => item.fork !== undefined).map((item) => chooserOrder(item.fork!.routes)[0]!.favoured),
+      entry.steps.filter((item) => item.fork !== undefined).map((item) => chooserOrder(item.fork!.routes)[0]!.favored),
     );
     expect(firsts.some((favouredFirst) => !favouredFirst)).toBe(true);
   });

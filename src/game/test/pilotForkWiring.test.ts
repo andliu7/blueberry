@@ -171,7 +171,7 @@ describe("the fork is wired to the screen", () => {
     expect(container.textContent).toMatch(/1 of 2/);
   });
 
-  it("the favoured route wins and the win names the route", () => {
+  it("the favored route wins and the win names the route", () => {
     const { container, store } = mount(forkStep);
     pickRoute(container, "route-capture");
     drawCapture(store());

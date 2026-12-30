@@ -9,7 +9,7 @@
  * HHHHHH2 is "too many tries". Anything else is no class.
  */
 
-import type { ClassPageData, ClassroomsClient, Member, MyClass, Result, Why } from "./client";
+import { readMissed, type ClassPageData, type ClassroomsClient, type Member, type MyClass, type Result, type Why } from "./client";
 
 export const FAKE_CODE = "K7QXM2P";
 export const FAKE_ME = "me";
@@ -26,6 +26,23 @@ const PEOPLE: readonly Member[] = [
   who("t2", "teacher", "Omar Farouk", "Omar F"),
 ];
 
+/** The teacher's own preview has enough students for "Most missed" to have something to say. */
+const MORE_STUDENTS: readonly Member[] = [
+  "Amara Cole", "Dev Shah", "Elena Rossi", "Grace Kim", "Hassan Ali", "Jonah Weiss", "Lucy Tran", "Mateo Cruz", "Nora Beck",
+].map((name, i) => who(`m${i}`, "student", name, null));
+
+/**
+ * What class_most_missed would send for made-up answers from 12 students. The questions, reactions and wrong choices
+ * are real ones from the app; only the counts are made up. The last row has 4 students, and must never reach a screen.
+ */
+const MISSED_ROWS = [
+  { item_kind: "arrow", item_id: "diene-hbr-cold#1", tried: 11, missed: 8, wrong: [{ choice: "2e lp:a11 -> between:a11+a4", count: 5 }, { choice: "2e bond:b3-4 -> between:a2+a3", count: 2 }] },
+  { item_kind: "question", item_id: "mcq-directing-halogen", tried: 12, missed: 7, wrong: [{ choice: "deact-meta", count: 4 }, { choice: "act-op", count: 2 }] },
+  { item_kind: "arrow", item_id: "sn2-bromomethane-hydroxide#0", tried: 10, missed: 5, wrong: [{ choice: "left out 2e bond:b1-2 -> atom:a2", count: 4 }] },
+  { item_kind: "arrow", item_id: "grignard-cyclohexenone#0", tried: 9, missed: 4, wrong: [{ choice: "2e bond:b16-17 -> between:a16+a4", count: 3 }] },
+  { item_kind: "question", item_id: "mcq-phenol-meet", tried: 4, missed: 4, wrong: [{ choice: "cyclohexanol", count: 4 }] },
+];
+
 export function fakeClient(scene: string): ClassroomsClient {
   const teaches = scene === "teacher" || scene === "new-teacher";
   const down: Why | null = scene === "offline" ? "offline" : scene === "not-open" ? "not_ready" : scene === "broken" ? "failed" : null;
@@ -39,7 +56,7 @@ export function fakeClient(scene: string): ClassroomsClient {
   };
   if (scene === "enrolled") add("c1", "Organic Chemistry II", "Spring 2027", [...PEOPLE, me], false);
   if (scene === "teacher") {
-    add("c1", "Organic Chemistry II", "Spring 2027", PEOPLE.map((p) => (p.isOwner ? { ...p, userId: FAKE_ME } : p)), true);
+    add("c1", "Organic Chemistry II", "Spring 2027", [...PEOPLE.map((p) => (p.isOwner ? { ...p, userId: FAKE_ME } : p)), ...MORE_STUDENTS], true);
     add("c2", "Orgo II honors section with a much longer name than usual", "Spring 2027", [who(FAKE_ME, "teacher", "Dana Lee", "Dr Lee", true)], true);
   }
 
@@ -96,6 +113,7 @@ export function fakeClient(scene: string): ClassroomsClient {
       }),
     newCode: (id) => reply(() => (change(id, { code: "R4TVW9B" }), "R4TVW9B")),
     setJoining: (id, on) => reply(() => (change(id, { joinOn: on }), null)),
+    mostMissed: (id) => reply(() => (id === "c1" && scene === "teacher" ? readMissed(MISSED_ROWS) : [])),
     leave: (id) => reply(() => ((mine = mine.filter((c) => c.id !== id)), (pages = pages.filter((p) => p.id !== id)), null)),
   };
 }

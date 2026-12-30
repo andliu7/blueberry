@@ -12,10 +12,14 @@
  *   A wrong pair gets a reason. ./reasons.ts assembles one per pair, authored
  *   copy first, and it names both cards. The reference says nothing at all.
  *
- *   A right pair clears. The two cards travel toward each other and leave the
- *   board, so what remains is exactly what is still unsolved and the last pair
- *   is one card facing one card. The reference keeps all eight on screen to the
- *   end, so the board is at its most crowded when the student is most stuck.
+ *   A right pair clears. The two cards turn green and leave, so what remains is
+ *   exactly what is still unsolved. Their places stay empty, so no other card
+ *   moves. The reference keeps all eight on screen to the end, so the board is
+ *   at its most crowded when the student is most stuck.
+ *
+ *   NOTHING MOVES ON A RIGHT PAIR (owner, 29 Dec 2026). The board is one
+ *   question, so the large check mark plays once, on the press that finishes
+ *   it, and the result takes the board's place in that same frame.
  *
  *   There is progress inside the board. A counter and a track move the instant
  *   a pair lands, and the same sentence goes into the live region. The
@@ -66,8 +70,10 @@ import type { OptionId } from "@blueberry/curriculum";
 import type { BeatResult, MasteryLevel, MatchBeat } from "../types";
 import type { Card } from "../../cards/types";
 import { Press } from "../../app/ui/Press";
+import { DOUBLE_TAP_MS } from "../AnswerTray";
 import { ChipPress } from "../ChipPress";
 import { clearsBeat } from "../types";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { BloomVerdictBerry, type BloomLook } from "../BloomVerdictBerry";
 import { useBerryReactions } from "../../mascot/useBerryReactions";
 import { useReducedMotionPref } from "@/lib/motionPref";
@@ -96,28 +102,12 @@ import { completionLine, progressLine } from "./reasons";
 import { playCorrect } from "../../sound/gameSound";
 import "./match.css";
 
-/**
- * These two numbers MUST match --match-land-ms and --match-shake-ms in
- * match.css. They are the delay before the board settles, and a settle that
- * fires early yanks a card out mid animation. The pair is the reason both
- * numbers are written down in two places with this comment beside each.
- */
+/** How long a right pair stays green before it leaves. Nothing is animating; this is time to see it. */
 const LAND_MS = 340;
+/** MUST match --match-shake-ms in match.css: a settle that fires early cuts the shake off. */
 const SHAKE_MS = 400;
-
-/**
- * Under reduced motion nothing is animating, so the only thing the delay is
- * buying is time to read. A landed pair leaves at once; a rejected pair holds
- * long enough that the amber outline is seen rather than flashed.
- */
-function settleDelayMs(outcome: "landed" | "rejected"): number {
-  const reduced =
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return outcome === "landed" ? 60 : 700;
-  return outcome === "landed" ? LAND_MS : SHAKE_MS;
-}
+/** With less motion there is no shake, so the amber outline holds long enough to be seen. */
+const STILL_MISS_MS = 700;
 
 /**
  * Does this element contain whatever currently has keyboard focus?
@@ -225,6 +215,7 @@ export function Board({
   const reducedMotion = useReducedMotionPref();
   const bloom = useBerryReactions(reducedMotion, "leanIn");
   const bloomReacted = useRef(false);
+  const finishedAt = useRef(0);
 
   // Three refs into the DOM, used only to move focus. A ref on a JSX element is
   // React's escape hatch to the real node: it is set after the browser paints
@@ -232,8 +223,8 @@ export function Board({
   const boardRef = useRef<HTMLElement | null>(null);
   const promptListRef = useRef<HTMLUListElement | null>(null);
   const completionRef = useRef<HTMLDivElement | null>(null);
-  // Read BEFORE the settle, because afterwards the button is already gone and
-  // the answer would always be "focus is on body".
+  // Read BEFORE the cards leave, because afterwards the button is already gone
+  // and the answer would always be "focus is on body".
   const focusWasOnTheBoard = useRef(false);
 
   const total = spec.answer.prompts.length;
@@ -241,9 +232,15 @@ export function Board({
   const complete = landed === total;
 
   const targetOrder = useMemo(() => shuffledTargetIds(spec), [spec]);
-  const prompts = visiblePromptIds(spec, state);
-  const visibleTargets = new Set(visibleTargetIds(spec, state));
-  const targets = targetOrder.filter((id) => visibleTargets.has(id));
+  const promptOrder = useMemo(() => spec.answer.prompts.map((prompt) => prompt.id), [spec]);
+  const onBoard = new Set([...visiblePromptIds(spec, state), ...visibleTargetIds(spec, state)]);
+
+  // The last pair ends the board on the press itself, before any settle, so
+  // focus is read here too.
+  const pick = (side: "prompt" | "target", id: OptionId) => {
+    focusWasOnTheBoard.current = holdsFocus(boardRef.current);
+    dispatch({ kind: "pick", side, id });
+  };
 
   // The settle timer. Cleaning it up on unmount is what the returned function
   // is for; without it a board that closes mid animation dispatches into a
@@ -254,14 +251,14 @@ export function Board({
     const timer = window.setTimeout(() => {
       focusWasOnTheBoard.current = holdsFocus(boardRef.current);
       dispatch({ kind: "settle" });
-    }, settleDelayMs(pending.outcome));
+    }, pending.outcome === "landed" ? LAND_MS : reducedMotion ? STILL_MISS_MS : SHAKE_MS);
     return () => window.clearTimeout(timer);
-  }, [state.pending]);
+  }, [state.pending, reducedMotion]);
 
   // The correct chime, once per pair that lands, as the pair turns green.
   useEffect(() => {
-    if (state.pending?.outcome === "landed") playCorrect();
-  }, [state.pending]);
+    if (landed > 0) playCorrect();
+  }, [landed]);
 
   // Focus repair, run after the settle has already removed the landed cards.
   // The decision is `focusTargetAfterSettle` in ./board.ts and is tested there;
@@ -309,13 +306,13 @@ export function Board({
   useEffect(() => {
     if (!complete || bloomReacted.current) return;
     bloomReacted.current = true;
+    finishedAt.current = performance.now();
     const result = beatResultFor(spec, state, { elapsedMs: 0, at: new Date().toISOString() });
     bloom.react(clearsBeat(result) ? "correct" : "wrong");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [complete]);
 
   const selected = state.selected;
-  const pending = state.pending;
   const hint =
     selected === null
       ? "Pick a card, then pick where it goes."
@@ -344,24 +341,26 @@ export function Board({
           child now and `items-stretch` lets each column's rows share the room
           it gets, so a four pair board reads as a full screen of big tap
           targets rather than as a diagram parked at the top. */}
-      {complete && pending === null ? null : (
+      {complete ? null : (
       <div className="grid min-h-0 flex-1 grid-cols-2 items-stretch gap-2 sm:gap-3">
         <Column
           heading="Cards"
-          ids={prompts}
+          ids={promptOrder}
+          onBoard={onBoard}
           spec={spec}
           state={state}
           side="prompt"
           listRef={promptListRef}
-          onPick={(id) => dispatch({ kind: "pick", side: "prompt", id })}
+          onPick={(id) => pick("prompt", id)}
         />
         <Column
           heading="Where each one goes"
-          ids={targets}
+          ids={targetOrder}
+          onBoard={onBoard}
           spec={spec}
           state={state}
           side="target"
-          onPick={(id) => dispatch({ kind: "pick", side: "target", id })}
+          onPick={(id) => pick("target", id)}
         />
       </div>
       )}
@@ -375,11 +374,14 @@ export function Board({
           an aria-valuenow is announced when a screen reader lands on it, which
           is not the same as being told; "two of four matched" has to arrive at
           the moment the pair lands, in the same breath as the reason it landed.
-          reasons.ts `progressLine` documents this and it has to stay true. */}
+          reasons.ts `progressLine` documents this and it has to stay true.
+
+          On a finished board it is still read out but no longer drawn: the
+          result below holds every pair's reason, the last one included. */}
       <div
         role="status"
         aria-live="polite"
-        className={`flex flex-col gap-1 rounded-xl border px-3 py-2 text-scale-sm ${
+        className={complete ? "sr-only" : `flex flex-col gap-1 rounded-xl border px-3 py-2 text-scale-sm ${
           state.lastMessage === null
             ? "border-bb-border bg-bb-card text-bb-muted-foreground"
             : state.lastMessage.tone === "landed"
@@ -400,11 +402,12 @@ export function Board({
         <p className="text-scale-xs opacity-75">{progressLine(landed, total)}</p>
       </div>
 
-      {complete && pending === null ? (
+      {complete ? (
         <div
           ref={completionRef}
-          className="fade-in flex flex-col gap-3 rounded-2xl border border-good bg-good-soft p-4"
+          className="flex flex-col gap-3 rounded-2xl border border-good bg-good-soft p-4"
         >
+          <AnswerCheck />
           <div className="flex items-center justify-between gap-3">
             <p className="text-scale-base font-semibold text-good-ink">
               {completionLine(total, state.misses.length)}
@@ -422,7 +425,15 @@ export function Board({
               {showWorkings ? "Hide the reasons" : "See every pairing"}
             </Press>
             {onContinue === undefined ? null : (
-              <ChipPress onClick={onContinue}>Continue</ChipPress>
+              <ChipPress
+                onClick={(event) => {
+                  // This key appears where a card was just tapped, so the second half of a double tap is not a decision to go on.
+                  if (event.detail > 0 && performance.now() - finishedAt.current < DOUBLE_TAP_MS) return;
+                  onContinue();
+                }}
+              >
+                Continue
+              </ChipPress>
             )}
           </div>
           {showWorkings ? <Workings spec={spec} state={state} /> : null}
@@ -453,7 +464,7 @@ function Progress({ landed, total }: { readonly landed: number; readonly total: 
         aria-valuenow={landed}
         aria-label="Pairs matched"
       >
-        <div className="match-track-fill h-full rounded-full bg-good" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-good" style={{ width: `${percent}%` }} />
       </div>
       <p className="text-scale-xs font-semibold tabular-nums text-bb-muted-foreground" aria-hidden="true">
         {landed}/{total}
@@ -462,9 +473,15 @@ function Progress({ landed, total }: { readonly landed: number; readonly total: 
   );
 }
 
+/** One row of a column, and the card in it. Shared with the empty place a card leaves. */
+const ROW = "flex min-h-12 max-h-40 flex-1 shrink-0";
+const CARD =
+  "flex h-full min-h-11 w-full items-center break-words hyphens-auto rounded-xl border px-2.5 py-2.5 text-left text-scale-sm leading-snug sm:px-3 sm:py-3";
+
 function Column({
   heading,
   ids,
+  onBoard,
   spec,
   state,
   side,
@@ -473,6 +490,8 @@ function Column({
 }: {
   readonly heading: string;
   readonly ids: readonly OptionId[];
+  /** The cards still in play. The rest leave an empty place, so nothing slides up under a finger. */
+  readonly onBoard: ReadonlySet<OptionId>;
   readonly spec: MatchBoardSpec;
   readonly state: BoardState;
   readonly side: "prompt" | "target";
@@ -500,6 +519,16 @@ function Column({
         ref={listRef}
       >
         {ids.map((id) => {
+          if (!onBoard.has(id)) {
+            // The same box and the same words, unseen, so the place keeps its exact height.
+            return (
+              <li key={id} className={`${ROW} invisible`} aria-hidden>
+                <span className={CARD}>
+                  <CardFace spec={spec} id={id} />
+                </span>
+              </li>
+            );
+          }
           const inPending =
             pending !== null && (side === "prompt" ? pending.promptId : pending.targetId) === id;
           const landing = inPending && pending?.outcome === "landed";
@@ -508,13 +537,7 @@ function Column({
           const gone =
             side === "prompt" ? isPromptLanded(state, id) : isTargetFull(spec, state, id);
 
-          const motion = landing
-            ? side === "prompt"
-              ? "match-landing-left"
-              : "match-landing-right"
-            : rejected
-              ? "match-rejected"
-              : "";
+          const motion = rejected ? "match-rejected" : "";
           const skin = landing
             ? "border-good bg-good-soft text-good-ink"
             : rejected
@@ -524,7 +547,7 @@ function Column({
                 : "border-bb-border bg-bb-card text-bb-foreground";
 
           return (
-            <li key={id} className="flex min-h-12 max-h-40 flex-1 shrink-0">
+            <li key={id} className={ROW}>
               <button
                 type="button"
                 // The press contract: the face sinks on pointer down (:active)
@@ -542,7 +565,7 @@ function Column({
                 }}
                 aria-pressed={held}
                 aria-disabled={gone || undefined}
-                className={`press flex h-full min-h-11 w-full items-center break-words hyphens-auto rounded-xl border px-2.5 py-2.5 text-left text-scale-sm leading-snug sm:px-3 sm:py-3 ${skin} ${motion}`}
+                className={`press ${CARD} ${skin} ${motion}`}
               >
                 <CardFace spec={spec} id={id} />
               </button>

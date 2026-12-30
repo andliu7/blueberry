@@ -56,7 +56,7 @@ import {
 import { layoutState } from "../../../render/layout/layout";
 import { buildStepScene, type StepScene } from "../../../render/layout/stepScene";
 import type { ElectronFlowArrow, MechanismStep } from "@blueberry/chem-core";
-import { createHitTester, type DrawTarget } from "../hitLayout";
+import { bondIdFor, createHitTester, type DrawTarget } from "../hitLayout";
 import { arrowKey, gradeDrawing, type DrawVerdict } from "../grade";
 import { matchDistractor, matchStepMistake } from "../distractors";
 import { playWrongSound } from "../feedbackSound";
@@ -72,10 +72,14 @@ import type { BerryLook, BerryMood } from "../../../mascot/berryMood";
 import type { BerryBehaviour } from "../../../mascot/berryBehaviour";
 import type { BerryState } from "../../../mascot/berryState";
 import { TrainerCanvas, type CanvasMarks } from "./TrainerCanvas";
+import { canvasWords } from "./canvasStops";
+import { keepTabInside } from "./keepTabInside";
 import { arrowPresentation, arrowStyleSetting } from "../../../settings/arrowStyle";
 import { ForkChooser } from "./ForkChooser";
 import { FeedbackSheet, RISE_MS } from "./FeedbackSheet";
+import { stillWhenRight } from "../../../beats/stillWhenRight";
 import { branchSheet, describeStrays, missSheet, winSheet, type SheetContent } from "./sheetCopy";
+import { strayFact } from "./strayFact";
 import { StepStrip } from "./StepStrip";
 import { gradeBranch, stripNodes, type BranchVerdict } from "./forkModel";
 import type { RecordedStep } from "./screenModel";
@@ -178,6 +182,9 @@ export interface TrainerScreenProps {
   readonly retrySignal?: number;
 }
 
+/** The one place on the drawing that Tab reaches (KeyboardStops). */
+const CANVAS_STOP = '[data-stop][tabindex="0"]';
+
 const ROW_KEY: CSSProperties = { flex: "1 1 0", minWidth: "max-content", paddingInline: 8, whiteSpace: "nowrap" };
 
 /** One step's cost: wrong checks, checks that did not pass (wrong or unfinished), and whether any help was shown. */
@@ -245,6 +252,7 @@ export function TrainerScreen({
   continueSignal = 0,
   retrySignal = 0,
 }: TrainerScreenProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const lastIndex = question.steps.length - 1;
   const [stepIndex, setStepIndex] = useState(() => Math.min(Math.max(0, startIndex), lastIndex));
   const current = question.steps[stepIndex];
@@ -253,7 +261,7 @@ export function TrainerScreen({
 
   // At a fork the canvas plays the CHOSEN route's own step; until a route is
   // chosen the intermediate is shown under the chooser and nothing can be
-  // drawn. The step's own arrows are the favoured route, so a step without a
+  // drawn. The step's own arrows are the favored route, so a step without a
   // fork, or a fork not yet chosen, reads exactly as before.
   const fork = current.fork;
   const [chosenRoute, setChosenRoute] = useState<string | null>(null);
@@ -396,6 +404,7 @@ export function TrainerScreen({
     },
     [store, instant],
   );
+  const putMissAway = useRef<() => void>(() => undefined);
   useEffect(() => {
     if (!instant) return;
     const onKey = (e: KeyboardEvent) => {
@@ -404,7 +413,10 @@ export function TrainerScreen({
       if (now.shape === "mechanism" && now.armed !== null) {
         e.preventDefault();
         store.dispatch({ kind: "command", command: { kind: "clearSelection" } });
+        return;
       }
+      // With nothing in hand, Escape is "Got it".
+      putMissAway.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -447,6 +459,14 @@ export function TrainerScreen({
   const [model, setModel] = useState(createScreenState);
   const [verdict, setVerdict] = useState<DrawVerdict | null>(null);
   const [checks, setChecks] = useState(0);
+  // Got it, and Escape: the miss goes away and the keyboard is back on the drawing, which is the thing to fix. Left
+  // where it was, it sat on Check, and one more Enter checked the same wrong arrow again.
+  const gotIt = () => {
+    if (verdict === null) return;
+    setVerdict(null);
+    rootRef.current?.querySelector<SVGElement>(CANVAS_STOP)?.focus({ preventScroll: true });
+  };
+  putMissAway.current = gotIt;
 
   // The answer sheet slides up BEHIND the button rows, so it needs their
   // height to pad its own text clear of them. Measured after each render and
@@ -572,7 +592,7 @@ export function TrainerScreen({
     const result = gradeDrawing(step, mechanism.arrows, route !== null ? route.symmetry : current.symmetry);
     if (fork !== undefined && route !== null) {
       // The second grade. Right arrows on a route the conditions do not
-      // favour is not a win and not an invalid drawing: it is a named cause,
+      // favor is not a win and not an invalid drawing: it is a named cause,
       // advisory, from the same registry a wrong arrow draws on.
       const branch = gradeBranch(fork, route, result);
       if (branch !== null && branch.kind === "not_favoured") {
@@ -767,8 +787,14 @@ export function TrainerScreen({
                     mechanism.arrows.map((a) => matchStepMistake(current.mistakes, a)).find((d) => d !== null) ??
                     null),
                 verdict.kind === "not_requested" ? (describeStrays(step, verdict.extras) ?? undefined) : undefined,
+                verdict.kind === "not_requested" ? strayFact(step, mechanism.arrows, verdict.extras) : null,
               )
             : null;
+  // The check mark plays once per win: a win put away for Replay or an earlier step comes back without it.
+  const [winPutAway, setWinPutAway] = useState(-1);
+  useEffect(() => {
+    if (won && sheet === null) setWinPutAway(checks);
+  }, [won, sheet, checks]);
   // Nothing drawn and nothing picked up means nothing the student can see to take back.
   const undoDisabled = !interactive || !canUndo(machine) || (mechanism.arrows.length === 0 && mechanism.armed === null);
   const checkDisabled = !interactive || mechanism.arrows.length === 0;
@@ -810,6 +836,16 @@ export function TrainerScreen({
   // The strip spans the whole question: a single step reads its own fraction.
   const fraction = (stepIndex + progressFraction(model, mechanism.arrows.length, step.arrows.length)) / question.steps.length;
 
+  // "The ringed atom" is no help to someone who cannot see the ring, so the same line names it for a screen reader.
+  const hintWords = (() => {
+    if (rung === null || rung.atoms.length === 0) return null;
+    const words = canvasWords(step, scene);
+    if (rung.arrow !== null) return ` It goes ${words.arrow(rung.arrow)}.`;
+    const [a, b] = rung.atoms;
+    const bondId = a !== undefined && b !== undefined ? bondIdFor(step, a, b) : null;
+    return ` It is ${bondId !== null ? `the ${words.bond(bondId)}` : words.name(a!)}.`;
+  })();
+
   // The pill: the reagent at rest, the hint ladder's words when climbed, the missed-drop note after a stray release.
   const hintPill = (
     <div
@@ -818,6 +854,7 @@ export function TrainerScreen({
       data-missed-drop={missedDrop ? "" : undefined}
     >
       {missedDrop ? "Drop it on an atom or bond." : rung !== null ? rung.text : current.hint}
+      {missedDrop || hintWords === null ? null : <span className="sr-only">{hintWords}</span>}
     </div>
   );
   // A filled stage shows it on the card's top edge, only where the classic layout shows it under the card.
@@ -828,8 +865,34 @@ export function TrainerScreen({
   const verdictLine = sheet?.headline ?? null;
   useEffect(() => onVerdictLine?.(verdictLine), [verdictLine, onVerdictLine]);
 
+  // This screen covers the page, so it says so and keeps the keyboard. When the button in focus goes away (the one that
+  // opened the screen, Check on a win, the player's own) focus falls to the page underneath, so it is taken back here:
+  // by Continue once the step is won, else by the drawing. On the way in it is the screen itself, so its name is read
+  // first. No dependency list: any render can remove that button.
+  const entered = useRef(false);
+  useEffect(() => {
+    const first = !entered.current;
+    entered.current = true;
+    const at = document.activeElement;
+    // A button that just went grey (Undo, with nothing left to undo) loses focus a moment after this runs.
+    if (at !== null && at !== document.body && !at.matches(":disabled")) return;
+    const root = rootRef.current;
+    const back = first ? null : (root?.querySelector<HTMLElement | SVGElement>("[data-continue]") ?? root?.querySelector<SVGElement>(CANVAS_STOP));
+    (back ?? root)?.focus({ preventScroll: true });
+  });
+
   return (
-    <div className="fixed inset-0 z-40 overflow-hidden" style={{ background: "var(--bb-background)" }} data-pilot-screen>
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={question.title}
+      tabIndex={-1}
+      onKeyDown={keepTabInside}
+      className="fixed inset-0 z-40 overflow-hidden outline-none"
+      style={{ background: "var(--bb-background)" }}
+      data-pilot-screen
+    >
       <div className="mx-auto flex h-full w-full max-w-xl flex-col gap-3 p-4 pb-5">
         <header className="flex items-center gap-3">
           <button type="button" className="lesson-exit" aria-label="Leave this stage" title="Leave this stage" onClick={onExit}>
@@ -866,7 +929,7 @@ export function TrainerScreen({
         </header>
 
         <div ref={stageRef} className="flex min-h-0 flex-1 flex-col gap-3">
-        <p className="bb-title-face text-scale-lg font-semibold leading-snug text-bb-foreground">
+        <p className="bb-title-face text-scale-lg font-semibold leading-snug text-bb-foreground" aria-live="polite">
           {viewed !== undefined ? viewed.prompt : fork !== undefined && !won ? (route !== null ? `${route.label}. Draw the arrows for this route.` : fork.prompt) : current.prompt}
         </p>
 
@@ -986,7 +1049,8 @@ export function TrainerScreen({
             bottomInset={rowsHeight}
             reducedMotion={reducedMotion}
             dataAttributes={branchVerdict !== null ? { "data-branch-verdict": "" } : undefined}
-            companion={<Berry {...berry} costume={costumeForSurface("trainer")} working={false} reducedMotion={reducedMotion} sizePx={48} />}
+            check={winPutAway !== checks}
+            companion={<Berry {...stillWhenRight(berry, reducedMotion)} costume={costumeForSurface("trainer")} working={false} sizePx={48} />}
             /*
              * The one control that still belongs to the student while a
              * verdict is up, at pill weight so the row below stays a single
@@ -1189,7 +1253,7 @@ export function TrainerScreen({
                   </ChipPress>
                 </>
               ) : null}
-              <ChipPress variant={sheet !== null ? "won" : "check"} className="flex-1" onClick={onContinue}>
+              <ChipPress variant={sheet !== null ? "won" : "check"} className="flex-1" onClick={onContinue} data-continue>
                 Continue
               </ChipPress>
             </>
@@ -1198,7 +1262,7 @@ export function TrainerScreen({
               Choose another route
             </ChipPress>
           ) : choosing ? null : sheet !== null ? (
-            <ChipPress variant={sheet.tone === "good" ? "won" : "near"} className="flex-1" onClick={() => setVerdict(null)}>
+            <ChipPress variant={sheet.tone === "good" ? "won" : "near"} className="flex-1" onClick={gotIt}>
               Got it
             </ChipPress>
           ) : (

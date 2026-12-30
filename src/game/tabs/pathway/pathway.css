@@ -388,9 +388,17 @@
   transition-duration: 0s;
 }
 
+/* data-linked: the stop a link pointed at (PathwayTab.tsx). */
+.path-node[data-linked],
 .path-node:focus-visible {
   outline: 3px solid var(--bb-ring);
   outline-offset: 5px;
+}
+
+/* A side quest's name sits close under it, so its ring stays off the words. */
+.path-side .path-node[data-linked],
+.path-side .path-node:focus-visible {
+  outline-offset: 0;
 }
 
 /*
@@ -1145,15 +1153,12 @@
 /*
  * THE CHECKPOINT IS THE HEAVIEST NODE ON THE PAGE, 2026-10-01. It ends the
  * unit, where the deleted arch used to, so it reads as the finish line: larger
- * than a lesson chip (the hub's own 5.1rem is the next size down) and in the
- * challenge gold when it is open or current. LOCKED IS GREY NOW (A1 round 5,
+ * than a lesson chip (the hub's own 5.1rem is the next size down). It wears the
+ * open lesson's blue: gold on this page means already won (29 Dec 2026), and a
+ * gold disc still to do looked like the bigger prize beside a gold lesson. LOCKED IS GREY NOW (A1 round 5,
  * superseding g7): a gold coin under grey locked lessons read as the one
  * thing on the page you could press. It keeps its larger size, so it is still
  * the finish line, and adds the padlock sticker (.path-node__lock).
- *
- * Measured: light, the line #8a5a0c is 5.41:1 on the page and the engraved
- * motif #5c3a05 is 6.25:1 on the face #f5c451. Dark, the line #f5c451 is over
- * 11:1 on the night page and the motif #4a2e04 is 5.88:1 on the face #e0a93a.
  */
 .path-row--check {
   --row-chip-extra: 0.5rem;
@@ -1162,27 +1167,6 @@
   /* Still 16px wider than a lesson chip, so --row-chip-extra holds at 0.5rem. */
   --node-size: 6.5rem;
   --node-face-h: 4.75rem;
-}
-.path-row--check .path-node:not(.path-node--done):not(.path-node--review):not(.path-node--locked) {
-  --node-face: #f5c451;
-  --node-face-press: #e8b23a;
-  --node-edge: #c08a1e;
-  --node-line: #8a5a0c;
-  --node-ink: #3b2603;
-  --node-engrave: #5c3a05;
-  --node-lip-light: rgb(255 255 255 / 0.6);
-  --node-glyph: var(--node-engrave);
-  --node-glyph-lip: var(--node-lip-light);
-  --node-glow: transparent;
-}
-.dark .path-row--check .path-node:not(.path-node--done):not(.path-node--review):not(.path-node--locked) {
-  --node-face: #e0a93a;
-  --node-face-press: #c99630;
-  --node-edge: #8a5a0c;
-  --node-line: #f5c451;
-  --node-ink: #2b1a02;
-  --node-engrave: #4a2e04;
-  --node-lip-light: rgb(255 255 255 / 0.35);
 }
 /* A CHECKPOINT OVER NOTHING WRITTEN (Unit 2, round 3) is not gold: gold
    says "this is the goal ahead", and there is no goal yet. It takes the
@@ -1625,20 +1609,11 @@
 }
 .path-label__text {
   min-width: 0;
-  /* A NAME TAG, round 3 of P1: a solid card under the name, so a star never
-     shows through the text (.path-unit::before) and the name reads as a sign
-     beside its stop on a road that now winds across the whole column. The
-     same card, rim and lip as the section dividers, smaller, so the page has
-     one sign language. */
-  /* A sign, not a banner: a wrapped name would otherwise stretch its card to
-     the whole open side (200px at 1440). Balanced lines keep the card snug. */
+  /* No card since 29 Dec 2026: START above it is the one sign, and this is its caption.
+     Balanced lines, so a name on two lines has no stray last word. */
   max-width: 10.5rem;
   text-wrap: balance;
-  padding: 0.3rem 0.6rem;
-  border: 2px solid var(--bb-border);
-  border-radius: 12px;
-  background: var(--bb-card);
-  box-shadow: 0 3px 0 var(--bb-border);
+  padding: 0.3rem 0.375rem 0;
 }
 /* The guidebook link on the generic track's signpost: a 44px round press,
    the touch floor, sitting at the rule's right end rather than inside the
@@ -2236,35 +2211,13 @@
 /*
  * A CONCEPT CHECK, owner 2026-10-17: the stage quiz or review stop that ends
  * a section (pathwaySections.ts). Round, like every node on the road, so it is
- * plainly a button; amber with a trophy, so it never reads as a lesson or as
- * the gold unit checkpoint at the end. The TREASURE CHEST it earns is a
- * separate drawn object (.path-chest below), not this chip. Contrast for these
- * pairs is measured in pathwayCheckpoints.test.ts.
+ * plainly a button. It wears the open lesson's blue with a trophy; amber went on
+ * 29 Dec 2026, because beside a gold lesson it read as already won. The TREASURE CHEST it earns is a
+ * separate drawn object (.path-chest below), not this chip.
  */
 .path-row--quiz .path-row__slab .path-node__motif {
   width: 2.75rem;
   height: 2.75rem;
-}
-.path-row--quiz .path-row__slab .path-node:not(.path-node--done):not(.path-node--review):not(.path-node--locked) {
-  --node-face: #ffb259;
-  --node-face-press: #f5a142;
-  --node-edge: #b8650f;
-  --node-line: #8a4a06;
-  --node-ink: #3d1f00;
-  --node-engrave: #5a2d00;
-  --node-lip-light: rgb(255 255 255 / 0.55);
-  --node-glyph: var(--node-engrave);
-  --node-glyph-lip: var(--node-lip-light);
-  --node-glow: rgb(255 178 89 / 0.3);
-}
-.dark .path-row--quiz .path-row__slab .path-node:not(.path-node--done):not(.path-node--review):not(.path-node--locked) {
-  --node-face: #f0a043;
-  --node-face-press: #dc8f35;
-  --node-edge: #8a4a06;
-  --node-line: #ffb259;
-  --node-ink: #2b1500;
-  --node-engrave: #3d1f00;
-  --node-lip-light: rgb(255 255 255 / 0.35);
 }
 
 /*
@@ -2438,11 +2391,37 @@
   font-weight: 800;
   letter-spacing: 0.06em;
 }
-/* Not earned yet, and its test-out is open: the tag is violet, not gold. */
+/* Not earned yet, and its test-out is open: plain words under the present, so
+   the only sign near the live lesson is START. Pressing them presses the present. */
 .path-chest__tag--test {
-  border-color: var(--bb-primary);
-  background: var(--bb-card);
-  color: var(--bb-primary);
+  position: static;
+  order: 1;
+  border: 0;
+  background: none;
+  color: var(--bb-primary-ink);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.path-chest:has(> .path-chest__tag--test) {
+  padding-top: 0;
+}
+.path-chest__tag--test + .path-chest__button::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -1.75rem;
+}
+.path-chest__offer,
+.path-chest__said {
+  order: 2;
+}
+/* A present still to earn is smaller than one that is ready to open. */
+.path-chest--locked > .path-chest__button {
+  width: 5.25rem;
+  height: 4.55rem;
+}
+.path-chest--locked .path-chest__padlock {
+  right: -6px;
+  top: 16px;
 }
 /* The test-out offer, a small card under the chest. */
 .path-chest__offer {
@@ -2583,6 +2562,34 @@
   font-weight: 800;
   color: var(--bb-foreground);
 }
+/* A PHONE (29 Dec 2026): the pinned card is the unit, its section and the guide.
+   The course name, the count and the "?" are one tap away, in the unit list
+   the card opens. The bar stays, as a thin line under the card. */
+@media (max-width: 47.99rem) {
+  /* Names may stand in the page's margin, so the strip covers the margin too as they scroll under it. */
+  .path-unitbar {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  .path-unitcard .path-unitbar__course {
+    display: none;
+  }
+  .path-pager:not(.path-pager--menu) :is(.path-unitprog__count, .path-help) {
+    display: none;
+  }
+  .path-unitprog__track {
+    height: 0.5rem;
+    background: color-mix(in srgb, var(--bb-muted-foreground) 25%, transparent);
+  }
+  .path-unitprog__fill::after {
+    display: none;
+  }
+}
+@media (min-width: 48rem) {
+  .path-unitbar__section[data-empty] {
+    visibility: hidden;
+  }
+}
 /* "Free for now." under the card while the unit list is open. Full foreground
    ink on the page ground, the same pair as the count beside the bar. */
 .path-unitbar__free {
@@ -2663,13 +2670,19 @@
   html[data-boot] .path-reveal__ch {
     animation-play-state: paused;
   }
-  /* A section title waits below its clip until it scrolls into view
-     (SectionDivider), then rises like the unit's. Only here, so reduced
-     motion always shows the finished title. */
-  .path-reveal.path-reveal--hold:not(.path-reveal--still) .path-reveal__ch {
-    animation: none;
-    transform: translateY(106%);
+  /* A section title stands tilted back, still readable, until its box is on
+     screen (SectionDivider), then flips up. Its box is never empty, and only
+     here does it tilt, so reduced motion always shows the finished title. */
+  .path-flip {
+    transform-origin: 50% 100%;
+    transition: transform 520ms cubic-bezier(0.4, 1.35, 0.5, 1);
   }
+  .path-flip[data-flip="wait"] {
+    transform: perspective(24rem) rotateX(58deg);
+  }
+}
+.path-flip {
+  display: inline-block;
 }
 @keyframes path-letter-rise {
   from {

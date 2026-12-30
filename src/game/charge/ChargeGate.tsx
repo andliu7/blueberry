@@ -404,7 +404,7 @@ export function ChargeGate({ node, onClose, reducedMotion, onStarted, restartSav
           <div className="sp-words">
             <h2 className="sp-ask">{askOf(model.state)}</h2>
             <p className="sp-name">{model.node.title}</p>
-            {model.node.place === undefined ? null : <p className="sp-place">{model.node.place}</p>}
+            {model.node.challenge === true && model.state !== "empty" ? <p className="sp-place">One miss ends it.</p> : null}
             {meter === null || model.state !== "ready" || model.cost <= 0 ? null : (
               <p className="sp-cost" data-sp-cost>
                 <ChargeMark className="sp-cost-bolt" />

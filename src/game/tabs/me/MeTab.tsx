@@ -17,7 +17,8 @@
  *     and Statistics (day streak, total XP, mastery rank, days studied).
  *   Progress: the streak calendar with today's goal track, and This week (XP
  *     per day for the last seven days, with the goal line).
- *   Achievements: five badges, each a ladder of levels with a meter.
+ *   Achievements: ten badges of three steps each (BadgeList.tsx), the three
+ *     nearest their next step first and the rest behind one tap.
  *   Tools: your tools. Settings closes the nav as a link to its own screen.
  *
  * ONE SOURCE FOR EVERY NUMBER. Round 3 read lesson records the dev beta flag
@@ -45,7 +46,7 @@ import { languageByCode } from "../../app/i18n";
 import { LanguageSheet } from "../../app/ui/LanguagePicker";
 import { TabIcon } from "../../app/ui/TabIcon";
 import { FlameMark } from "../../app/ui/HudIcons";
-import { FLAGGED_TABS, cameFromAdmin, hashParam, hrefForAdmin, hrefForTab, type TabId } from "../../app/routes";
+import { FLAGGED_TABS, cameFromAdmin, hrefForAdmin, hrefForTab, type TabId } from "../../app/routes";
 import { useAuth } from "@/lib/AuthContext";
 import { isStaffRole } from "../../admin/staff";
 import { useHashRoute } from "../../app/useHashRoute";
@@ -60,9 +61,9 @@ import { PathTourSettingRow, TourSettingRow } from "../../tour/TourSettingRow";
 import { FeedbackButton } from "@/components/FeedbackButton";
 import { ChestInventory } from "../../chest/ChestInventory";
 import { PaneIcon, SectionPanes, type PaneSection } from "./SectionPanes";
+import { useSection } from "./useSection";
 import {
   activeCount,
-  badgesFor,
   cleanName,
   examDateFrom,
   goalDaysInMonth,
@@ -72,9 +73,11 @@ import {
   monthGrid,
   monthTitle,
   shiftMonth,
-  studyDays,
-  type Badge,
 } from "./meModel";
+import { badgesFrom, stepsEarned, studyDays, STEPS } from "./badgeLadder";
+import { countLadder, keepLadder, ownerOf, readLadder } from "./badgeStore";
+import { BadgeList } from "./BadgeList";
+import { badgeLinks } from "./badgeLinks";
 import "./me.css";
 import { plural } from "@/lib/helpers";
 import { SlideToggle } from "@/components/ui/slide-toggle";
@@ -120,57 +123,6 @@ function CalendarIcon() {
       <circle cx="11" cy="21" r="2.4" fill="#ffffff" />
       <circle cx="21" cy="21" r="2.4" fill="#ffffff" />
     </svg>
-  );
-}
-
-/** Each badge's emblem, drawn from circles and rounded shapes only. */
-function Emblem({ id }: { readonly id: string }) {
-  const ink = "#ffffff";
-  switch (id) {
-    case "streak":
-      return <path d="M33 14c-1 6-7 8-7 15a7 7 0 0 0 14 0c0-4-2-6-3-8-1 2-2 3-3 3 1-4 0-7-1-10z" fill={ink} />;
-    case "rank":
-      return <path d="M32 15l3.5 7.2 8 1.1-5.8 5.6 1.4 7.9-7.1-3.8-7.1 3.8 1.4-7.9-5.8-5.6 8-1.1z" fill={ink} />;
-    case "clears":
-      return <path d="M22 28l7 7 13-14" fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />;
-    case "cards":
-      return (
-        <>
-          <rect x="21" y="17" width="16" height="21" rx="3" fill={ink} opacity="0.6" transform="rotate(-10 29 27)" />
-          <rect x="27" y="17" width="16" height="21" rx="3" fill={ink} transform="rotate(8 35 27)" />
-        </>
-      );
-    default:
-      return <path d="M34 12 24 28h7l-2 12 11-17h-7l2-11z" fill={ink} />;
-  }
-}
-
-function BadgeArt({ badge }: { readonly badge: Badge }) {
-  const locked = badge.level === 0;
-  // Locked badges are a solid grey with a padlock, so they read as "not yet"
-  // rather than as a blank shape.
-  const face = locked ? "var(--me-locked)" : `var(--ic-${badge.colour})`;
-  const lip = locked ? "var(--me-locked-lip)" : `var(--ic-${badge.colour}-lip)`;
-  // A rounded hexagon over a copy of itself shifted down: the flat lip.
-  const hex = "M32 4c2 0 3.6.5 5.3 1.5l15.4 8.9c3.3 1.9 5.3 5.4 5.3 9.2v17.8c0 3.8-2 7.3-5.3 9.2L37.3 59.5c-3.3 1.9-7.3 1.9-10.6 0L11.3 50.6C8 48.7 6 45.2 6 41.4V23.6c0-3.8 2-7.3 5.3-9.2l15.4-8.9C28.4 4.5 30 4 32 4z";
-  return (
-    <div className="me-badge-art">
-      <svg viewBox="0 0 64 72" aria-hidden>
-        <path d={hex} fill={lip} transform="translate(0 6)" />
-        <path d={hex} fill={face} />
-        <g opacity={locked ? 0.7 : 1}>
-          <Emblem id={badge.id} />
-        </g>
-        {locked ? (
-          <g transform="translate(40 44)">
-            <circle r="12" fill="var(--bb-card)" />
-            <path d="M-4.5-2v-3a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="var(--me-locked-lip)" strokeWidth="2.6" strokeLinecap="round" />
-            <rect x="-6.5" y="-2.5" width="13" height="10" rx="2.5" fill="var(--me-locked-lip)" />
-          </g>
-        ) : null}
-      </svg>
-      <span className="me-badge-level">{locked ? "LOCKED" : `LEVEL ${badge.level}`}</span>
-    </div>
   );
 }
 
@@ -559,40 +511,7 @@ function WeekChart({ days, goalXp }: { readonly days: ReturnType<typeof lastSeve
   );
 }
 
-function Achievements({ badges }: { readonly badges: readonly Badge[] }) {
-  return (
-    <section className="me-card me-slot-badges" aria-labelledby="me-badges-title">
-      <h2 id="me-badges-title" className="me-h2">
-        Achievements
-      </h2>
-      <ul className="me-badges m-0 list-none p-0">
-        {badges.map((badge) => (
-          <li key={badge.id} className="me-badge" data-locked={badge.level === 0}>
-            <BadgeArt badge={badge} />
-            <div className="me-badge-body">
-              <div className="me-badge-title">
-                <span>{badge.title}</span>
-                <span className="me-badge-count">
-                  {badge.countLabel === "" ? "" : `${badge.countLabel} `}
-                  {badge.value}/{badge.target}
-                </span>
-              </div>
-              <Meter value={badge.value} max={badge.target} tone={badge.colour} />
-              <span className="me-badge-line">
-                {badge.line}
-                <span className="me-sr">
-                  . Level {badge.level} of {badge.maxLevel}.
-                </span>
-              </span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function StreakCalendar({ journal, tz, days, today, xpToday, goalXp }: { readonly journal: readonly EconomyEvent[]; readonly tz: string; readonly days: readonly string[]; readonly today: string; readonly xpToday: number; readonly goalXp: number }) {
+function StreakCalendar({ journal, tz, days, today, best, xpToday, goalXp }: { readonly journal: readonly EconomyEvent[]; readonly best: number; readonly tz: string; readonly days: readonly string[]; readonly today: string; readonly xpToday: number; readonly goalXp: number }) {
   const thisMonth = today.slice(0, 7);
   const [month, setMonth] = useState(thisMonth);
   // useMemo: up to 31 derivations, so only when the month or the journal changes.
@@ -653,7 +572,7 @@ function StreakCalendar({ journal, tz, days, today, xpToday, goalXp }: { readonl
           <i className="me-day-key" data-active="true" /> Studied
         </span>
       </div>
-      <p className="me-cal-note m-0">Only goal days grow your streak. A free rest day each week keeps it alive.</p>
+      <p className="me-cal-note m-0">Only goal days grow your streak. A free rest day each week keeps it alive.{best > 0 ? ` Your best is ${plural(best, "day", "days")}.` : ""}</p>
       <div className="me-goal">
         <div className="me-goal-row">
           <span>Today's goal</span>
@@ -843,7 +762,7 @@ function SettingsScreen() {
   const [magnifier, toggleMagnifier] = useStoredFlag("reference.magnifier");
   // Opened from the admin sidebar: the back key returns to the admin, and the Staff
   // row shows even on a dev localhost where the role is not staff (AdminGate lets
-  // that machine in too). Read once per mount, like hashParam("focus") below.
+  // that machine in too). Read once per mount, so it holds still.
   const [fromAdmin] = useState(cameFromAdmin);
   const showStaff = isStaffRole(role) || fromAdmin;
 
@@ -855,13 +774,9 @@ function SettingsScreen() {
     { id: "lessons", label: "Lessons", icon: <PaneIcon name="flask" /> },
     { id: "decks", label: "Reference decks", icon: <PaneIcon name="cards" /> },
   ];
-  // The section to open: the calendar's CHANGE GOAL sends ?focus=goal, and the
-  // pKa and Syllabus screens send ?section=lessons on the way back. Read once.
-  const [section, setSection] = useState(() => {
-    if (hashParam("focus") === "goal") return "goals";
-    const asked = hashParam("section");
-    return sections.some((s) => s.id === asked) ? (asked as string) : (sections[0]?.id ?? "app");
-  });
+  // The calendar's CHANGE GOAL sends ?focus=goal, and the pKa and Syllabus
+  // screens send ?section=lessons on the way back.
+  const [section, setSection] = useSection(sections.map((s) => s.id));
 
   // useEffect with [] runs once, after the screen first paints: open at the top.
   useEffect(() => {
@@ -969,7 +884,7 @@ function AccountScreen() {
     <div className="me me--narrow">
       {/* ?section=account: back lands on the Account pane this page opens from. */}
       <SubHeader title="Account settings" backHref={back} backLabel="Back to Me" />
-      <Suspense fallback={<p className="me-muted font-bold">Loading your account…</p>}>
+      <Suspense fallback={<p className="bb-loading me-muted font-bold">Loading your account…</p>}>
         <AccountSettings backHref={back} />
       </Suspense>
     </div>
@@ -985,7 +900,7 @@ function PkaScreen() {
     <div className="me me--narrow">
       {/* ?section=lessons: back lands on the Lessons pane this row lives in. */}
       <SubHeader title="pKa values" backHref={`${hrefForTab("me", "settings")}?section=lessons`} backLabel="Back to Settings" />
-      <Suspense fallback={<p className="me-muted font-bold">Loading pKa values…</p>}>
+      <Suspense fallback={<p className="bb-loading me-muted font-bold">Loading pKa values…</p>}>
         <PkaSettings />
       </Suspense>
     </div>
@@ -1000,7 +915,7 @@ function SyllabusScreen() {
   return (
     <div className="me me--narrow">
       <SubHeader title="Syllabus" backHref={`${hrefForTab("me", "settings")}?section=lessons`} backLabel="Back to Settings" />
-      <Suspense fallback={<p className="me-muted font-bold">Loading your syllabus…</p>}>
+      <Suspense fallback={<p className="bb-loading me-muted font-bold">Loading your syllabus…</p>}>
         <SyllabusSettings />
       </Suspense>
     </div>
@@ -1020,8 +935,17 @@ function ProfileScreen() {
   const today = localDate(Date.now(), economy.tz);
   // useMemo: re-derive the week only when the journal changes, not on every render.
   const week = useMemo(() => lastSevenDaysXp(journal, economy.tz, Date.now()), [journal, economy.tz]);
-  const days = useMemo(() => studyDays(journal), [journal]);
-  const badges = useMemo(() => badgesFor(economy, journal), [economy, journal]);
+  // The saved ladder, raised by what is counted now, so it never drops. Read again when another account takes the
+  // device while Me is open, or one student's stars would be saved onto the next.
+  const owner = ownerOf();
+  const saved = useMemo(() => ({ owner, ladder: readLadder() }), [owner]);
+  const ladder = useMemo(() => countLadder(saved.ladder, journal, economy.xp.total), [saved, journal, economy.xp.total]);
+  const badges = useMemo(() => badgesFrom(ladder.best), [ladder]);
+  // The same days the Steady State badge counts, so Me never shows two numbers for one thing.
+  const days = useMemo(() => studyDays(journal, ladder.days), [journal, ladder]);
+  const [looked, setLooked] = useState({ owner, seen: saved.ladder.seen });
+  const seen = looked.owner === owner ? looked.seen : saved.ladder.seen;
+  useEffect(() => keepLadder({ ...ladder, seen }), [ladder, seen]);
   const joined = useMemo(() => joinedLabel(journal), [journal]);
   const course = snapshot.course === null ? null : (COURSE_LABEL[snapshot.course] ?? null);
   // Messages is listed on its own row below, so it is left out here.
@@ -1035,22 +959,18 @@ function ProfileScreen() {
   // The dashboard in panes (owner, 19 Nov): Overview holds the identity band,
   // the saved chests and the four numbers; Progress the streak calendar and the
   // week; then Achievements and Tools. Settings is a link, not a tab, because
-  // it opens its own screen. Every visit opens on Overview, so the chest banner
+  // it opens its own screen. A new visit opens on Overview, so the chest banner
   // ("Saved chests wait in Me") is always the first thing seen.
   // ?section=<id> opens a pane directly: the header streak popup links to
   // ?section=progress for the full calendar (owner, 1 Dec 2026).
-  const [section, setSection] = useState(() => {
-    const asked = hashParam("section");
-    return asked === "progress" || asked === "achievements" || asked === "tools" || asked === "account" ? asked : "overview";
-  });
-  const unlocked = badges.filter((badge) => badge.level > 0).length;
   const sections: PaneSection[] = [
     { id: "overview", label: "Overview", icon: <PaneIcon name="person" />, title: null },
     { id: "progress", label: "Progress", icon: <PaneIcon name="chart" /> },
-    { id: "achievements", label: "Achievements", icon: <PaneIcon name="medal" />, meta: `${unlocked}/${badges.length}`, title: null },
+    { id: "achievements", label: "Achievements", icon: <PaneIcon name="medal" />, meta: `${stepsEarned(badges)}/${badges.length * STEPS}`, title: null },
     { id: "tools", label: "Tools", icon: <PaneIcon name="tools" />, title: "Your tools" },
     { id: "account", label: "Account", icon: <PaneIcon name="key" /> },
   ];
+  const [section, setSection] = useSection(sections.map((s) => s.id));
 
   return (
     <div className="me me--panes">
@@ -1091,12 +1011,12 @@ function ProfileScreen() {
 
         {section === "progress" ? (
           <div className="me-progress">
-            <StreakCalendar journal={journal} tz={economy.tz} days={days} today={today} xpToday={economy.xp.today} goalXp={economy.xp.goalXp} />
+            <StreakCalendar journal={journal} tz={economy.tz} days={days} today={today} best={economy.streak.best} xpToday={economy.xp.today} goalXp={economy.xp.goalXp} />
             <WeekChart days={week} goalXp={economy.xp.goalXp} />
           </div>
         ) : null}
 
-        {section === "achievements" ? <Achievements badges={badges} /> : null}
+        {section === "achievements" ? <BadgeList key={owner} badges={badges} links={badgeLinks(journal)} seen={seen} onSeen={() => setLooked({ owner, seen: ladder.best.steps })} /> : null}
 
         {section === "tools" ? (
           <div className="me-rows">
@@ -1112,7 +1032,7 @@ function ProfileScreen() {
         ) : null}
 
         {section === "account" ? (
-          <Suspense fallback={<p className="me-muted font-bold">Loading your account…</p>}>
+          <Suspense fallback={<p className="bb-loading me-muted font-bold">Loading your account…</p>}>
             <AccountPane />
           </Suspense>
         ) : null}

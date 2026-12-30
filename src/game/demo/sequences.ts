@@ -55,7 +55,7 @@ export interface TrainerSequence {
     readonly toHints: LayoutHints;
     /**
      * A decision point at this step's intermediate. The step's own arrows are
-     * the favoured route; the fork lists every route, favoured one included,
+     * the favored route; the fork lists every route, favored one included,
      * so the chooser draws them all from one list.
      */
     readonly fork?: StepFork;
@@ -222,7 +222,7 @@ const bromideSn1 = createSpecies({
   bonds: [],
 });
 
-const IONISATION: MechanismStep = createStep({
+const IONIZATION: MechanismStep = createStep({
   id: "sn1-ionisation",
   from: createState({ id: "sn1a-before", members: [{ species: tButylBromide, role: "substrate" }] }),
   to: createState({
@@ -233,7 +233,7 @@ const IONISATION: MechanismStep = createStep({
     ],
   }),
   identity: { elementaryStep: "bond_heterolysis", route: "sn1", reactionCenters: ["c0"] },
-  arrows: [createArrow({ id: "a-ionise", source: fromBond("b-0br"), sink: toAtom("br1") })],
+  arrows: [createArrow({ id: "a-ionize", source: fromBond("b-0br"), sink: toAtom("br1") })],
 });
 
 const waterNu = createSpecies({
@@ -406,7 +406,7 @@ const SN1_FORK_WATER: StepFork = {
       step: CAPTURE,
       fromHints: SN1_CAPTURE_FROM_HINTS,
       toHints: SN1_CAPTURE_TO_HINTS,
-      favoured: true,
+      favored: true,
       why: "Water is a weak base and a willing nucleophile, and without heat it reaches the empty carbon faster than it takes a proton.",
     },
     {
@@ -416,7 +416,7 @@ const SN1_FORK_WATER: StepFork = {
       step: SN1_E1,
       fromHints: SN1_E1_FROM_HINTS,
       toHints: SN1_E1_TO_HINTS,
-      favoured: false,
+      favored: false,
       cause: "elimination_not_favoured_under_conditions",
       why: "Losing a proton is a real exit, and the one heat pushes toward. Without heat, water captures faster than it takes a proton.",
     },
@@ -661,7 +661,7 @@ const ALDOL_ATTACK: MechanismStep = createStep({
 });
 
 /* ================= EAS nitration: attack, then rearomatize ================= */
-/* One Kekule structure, written localised, the same convention the fixture
+/* One Kekule structure, written localized, the same convention the fixture
  * corpus uses for the benzenonium sigma complex (see the adjudication notes
  * in STATUS.md: the sp3 carbon reads as a stereocentre to RDKit only because
  * one resonance form is drawn; here nothing is chiral and the ring is plain). */
@@ -1195,8 +1195,8 @@ const DIENE_FORK_WARM: StepFork = {
   prompt: "Step 2 · Bromide has two carbons to choose from. Which one, at 40 °C?",
   conditions: "HBr, 1 equivalent, 40 °C, allowed to equilibrate",
   routes: [
-    { ...DIENE_ROUTE_14, favoured: true, why: "Warm and given time, the first product reverts and the more substituted alkene accumulates: the thermodynamic product." },
-    { ...DIENE_ROUTE_12, favoured: false, cause: "kinetic_product_under_thermodynamic_control", why: "Forms fastest, and at 40 °C it goes back to the cation, so it ends as the minor product." },
+    { ...DIENE_ROUTE_14, favored: true, why: "Warm and given time, the first product reverts and the more substituted alkene accumulates: the thermodynamic product." },
+    { ...DIENE_ROUTE_12, favored: false, cause: "kinetic_product_under_thermodynamic_control", why: "Forms fastest, and at 40 °C it goes back to the cation, so it ends as the minor product." },
   ],
 };
 
@@ -1205,8 +1205,8 @@ const DIENE_FORK_COLD: StepFork = {
   prompt: "Step 2 · Bromide has two carbons to choose from. Which one, at minus 78 °C?",
   conditions: "HBr, 1 equivalent, minus 78 °C",
   routes: [
-    { ...DIENE_ROUTE_12, favoured: true, why: "In the cold nothing reverts, so the product that forms fastest, bromide on the carbon where the charge first sat, is the one you keep." },
-    { ...DIENE_ROUTE_14, favoured: false, cause: "thermodynamic_product_under_kinetic_control", why: "More stable, but at minus 78 °C the 1,2 product cannot revert to the cation, so the 1,4 product stays the minor one." },
+    { ...DIENE_ROUTE_12, favored: true, why: "In the cold nothing reverts, so the product that forms fastest, bromide on the carbon where the charge first sat, is the one you keep." },
+    { ...DIENE_ROUTE_14, favored: false, cause: "thermodynamic_product_under_kinetic_control", why: "More stable, but at minus 78 °C the 1,2 product cannot revert to the cation, so the 1,4 product stays the minor one." },
   ],
 };
 
@@ -1214,7 +1214,7 @@ const DIENE_FORK_COLD: StepFork = {
 /* ================= SNAr: the Meisenheimer, then the expulsion ================= */
 /* 1-fluoro-4-nitrobenzene + methoxide. The charge relay INTO the para nitro
  * group is the whole exam question, so both steps carry it explicitly:
- * four arrows in, four arrows out. One localised Kekule form throughout. */
+ * four arrows in, four arrows out. One localized Kekule form throughout. */
 
 const fluoronitrobenzene = createSpecies({
   id: "sp-fnb",
@@ -5337,7 +5337,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-tautomer",
     title: "Keto–enol tautomerism · 2 steps",
     brief: "Base takes the α-proton, then the enolate protonates on OXYGEN: same atoms, new tautomer.",
-    successLine: "Tautomerism whole: deprotonate at carbon, reprotonate at oxygen. The enolate in the middle is an ambident nucleophile, and which end takes the proton decides which tautomer you get: the equilibrium favours the ketone, but the enol is how half of Unit 9 happens.",
+    successLine: "Tautomerism whole: deprotonate at carbon, reprotonate at oxygen. The enolate in the middle is an ambident nucleophile, and which end takes the proton decides which tautomer you get: the equilibrium favors the ketone, but the enol is how half of Unit 9 happens.",
     steps: [
       {
         step: TAU_DEPROTONATE,
@@ -5790,10 +5790,10 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-sn1",
     title: "tert-Butyl bromide in water · 2 steps",
     brief: "The bromide leaves on its own; then decide what water does with the cation.",
-    successLine: "That is the heart of SN1: ionisation makes the flat tertiary cation, and water arrives on either face, which is why SN1 scrambles stereochemistry where SN2 inverts it. One last proton transfer to water gives tert-butanol.",
+    successLine: "That is the heart of SN1: ionization makes the flat tertiary cation, and water arrives on either face, which is why SN1 scrambles stereochemistry where SN2 inverts it. One last proton transfer to water gives tert-butanol.",
     steps: [
       {
-        step: IONISATION,
+        step: IONIZATION,
         stepBrief: "Step 1 · Send the C–Br electrons onto bromine. Nothing pushes them; the cation's stability pulls.",
         wonLine: "Bromine left with the pair.",
         fromHints: {
@@ -6387,7 +6387,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-malonic",
     title: "Malonic ester synthesis · 2 steps",
     brief: "Two esters make one proton cheap. Take it, then alkylate the carbanion. The decarboxylation comes later, free.",
-    successLine: "Ethoxide took the doubly activated proton, and the stabilised carbanion did a clean SN2 on the halide. Hydrolyse and warm it later and CO2 walks away, leaving exactly the acetic acid you designed.",
+    successLine: "Ethoxide took the doubly activated proton, and the stabilized carbanion did a clean SN2 on the halide. Hydrolyse and warm it later and CO2 walks away, leaving exactly the acetic acid you designed.",
     steps: [
       {
         step: MALONIC_DEPROT,
@@ -7125,7 +7125,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-fc-acyl",
     title: "Friedel-Crafts acylation · 2 steps",
     brief: "The acylium cannot rearrange, so what you aim is what you get. The reason acylation beats alkylation.",
-    successLine: "The ring took the acylium's carbon and chloride cleaned up the proton: acetophenone. The acylium is resonance-stabilised and cannot shift the way alkyl cations do, and the ketone it leaves deactivates the ring against a second hit.",
+    successLine: "The ring took the acylium's carbon and chloride cleaned up the proton: acetophenone. The acylium is resonance-stabilized and cannot shift the way alkyl cations do, and the ketone it leaves deactivates the ring against a second hit.",
     steps: [
       {
         step: FC_ATTACK,

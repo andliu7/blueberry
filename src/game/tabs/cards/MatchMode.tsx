@@ -9,7 +9,9 @@
  */
 
 import { useEffect, useMemo, useState } from "react";
+import { AnswerCheck } from "@/components/ui/answer-check";
 import { Berry } from "../../mascot/Berry";
+import { noteCardWorked } from "../../cards/cardLog";
 import type { Card } from "../../cards/types";
 import { DefinitionSide, TermSide } from "./CardSides";
 import { formatSeconds, isPair, matchBoard, MISS_PENALTY_MS, readBestMatch, writeBestMatch, type MatchTile } from "./studyModel";
@@ -17,11 +19,9 @@ import { formatSeconds, isPair, matchBoard, MISS_PENALTY_MS, readBestMatch, writ
 export function MatchMode({
   deckId,
   cards,
-  reducedMotion,
 }: {
   readonly deckId: string;
   readonly cards: readonly Card[];
-  readonly reducedMotion: boolean;
 }) {
   const [seed, setSeed] = useState(() => Date.now() % 100000);
   const tiles = useMemo(() => matchBoard(cards, seed), [cards, seed]);
@@ -79,6 +79,7 @@ export function MatchMode({
       return;
     }
     if (isPair(selected, tile)) {
+      noteCardWorked("match", tile.cardId);
       const next = new Set(cleared);
       next.add(selected.key);
       next.add(tile.key);
@@ -103,7 +104,9 @@ export function MatchMode({
     const isBest = best === finalMs;
     return (
       <section className="ct-panel ct-done" aria-label="Match results">
-        <Berry mood="cheer" behaviour="celebrate" sizePx={88} reducedMotion={reducedMotion} />
+        {/* The last pair is a right answer, so the check plays and Bloom only smiles beside it. */}
+        <AnswerCheck />
+        <Berry mood="cheer" sizePx={88} reducedMotion />
         <h2 className="ct-done__title">{isBest ? "New best time!" : "All matched."}</h2>
         <div className="ct-tiles">
           <div className="ct-stat">

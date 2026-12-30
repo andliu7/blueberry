@@ -26,9 +26,11 @@ from __future__ import annotations
 import sys
 
 from rdkit import Chem
+from rdkit.Chem import Descriptors
 
+import u6_dec04 as dec04
 import u6_pools as u6
-from guide_kit import canon, focus, header, named, run
+from guide_kit import draw, only, react, arrow, canon, focus, header, mol, named, run, show_pairs
 
 BREAK = {"kind": "break"}
 
@@ -89,7 +91,7 @@ def build() -> dict:
     chloroethane_ = "CCCl"
     acetate = "CC(=O)OCC"
     ex["u6-split"] = {
-        "caption": "Count the H on the carbons next door, never the set's own, then add one. A C=O carbon with no H leaves its neighbour a singlet.",
+        "caption": "Count the H on the carbons next door, never the set's own, then add one. A C=O carbon with no H leaves its neighbor a singlet.",
         "panels": [
             focus(named(chloroethane_, "Chloroethane", f"CH₃ is a {u6.split(chloroethane_, 0).lower()}", hi=("[CH3]",))),
             BREAK,
@@ -180,14 +182,24 @@ def build() -> dict:
 
     bromomethane, chloroethane, amine = "CBr", "CCCl", "CCCN"
     assert u6.m_plus(amine) % 2 == 1
+    # Alpha cleavage: the lighter acylium is the one u6-ms-alpha asks for. The ion drawn has to weigh what the pool's own cut gives.
+    dec04._bind(u6)
+    hexanone = "CCCCC(C)=O"
+    acyl_mz = min(dec04.alpha_ions(hexanone))
+    acylium = canon("CC#[O+]")
+    assert round(Descriptors.ExactMolWt(u6.mol(acylium))) == acyl_mz, acyl_mz
     ex["u6-ms"] = {
-        "caption": "One Br gives two molecular ion peaks two units apart, nearly the same height. One Cl gives an M+2 about a third of M. One N makes M odd.",
+        "caption": "One Br gives two molecular ion peaks two units apart, nearly the same height. One Cl gives an M+2 about a third of M. One N makes M odd. Hexan-2-one loses its butyl by alpha cleavage and leaves CH₃C≡O⁺.",
         "panels": [
             focus(named(bromomethane, "Bromomethane", u6.two_tallest(bromomethane), hi=("Br",))),
             BREAK,
             focus(named(chloroethane, "Chloroethane", u6.m2_pattern(chloroethane), hi=("Cl",))),
             BREAK,
             focus(named(amine, "Propan-1-amine", f"M⁺ at m/z {u6.m_plus(amine)}", hi=("N",))),
+            BREAK,
+            named(hexanone, "Hexan-2-one"),
+            arrow("α cleavage", "−C₄H₉•"),
+            focus(show_pairs(mol(acylium, f"Acylium ion: m/z {acyl_mz}", hi=("C#[O+]",)), "[O+]")),
         ],
     }
 
@@ -215,6 +227,41 @@ def build() -> dict:
         "panels": panels[:-1],
     }
     assert not u6.FAILURES, u6.FAILURES
+    return add_draws(ex)
+
+
+def acid_pair() -> dict:
+    """Two acetic acids held by two hydrogen bonds: the eight-membered ring they
+    make is laid out as a ring, and the two held contacts are drawn dashed."""
+    from rdkit.Chem import rdDepictor
+    from guide_kit import mol_panel
+
+    keep = Chem.SmilesParserParams()
+    keep.removeHs = False
+    two = Chem.MolFromSmiles("CC(=O)O[H].CC(=O)O[H]", keep)
+    keto = [m[0] for m in two.GetSubstructMatches(Chem.MolFromSmarts("[OX1]"))]
+    acid = [m[0] for m in two.GetSubstructMatches(Chem.MolFromSmarts("[#1]"))]
+    links = ((acid[0], keto[1]), (acid[1], keto[0]))
+    ring = Chem.RWMol(two)
+    for a, b in links:
+        ring.AddBond(a, b, Chem.BondType.SINGLE)
+    ring = ring.GetMol()
+    ring.UpdatePropertyCache(strict=False)
+    Chem.FastFindRings(ring)
+    rdDepictor.SetPreferCoordGen(False)
+    rdDepictor.Compute2DCoords(ring)
+    pts = ring.GetConformer().GetPositions()[:, :2].copy()
+    pts[:, 1] *= -1
+    return mol_panel("CC(=O)O.CC(=O)O", "Two acetic acids, held by two H bonds", pts, source=two, links=links, ester_label=False)[0]
+
+
+def add_draws(ex: dict) -> dict:
+    """The drawings behind "More on this": each ion, step or product an idea names and the main drawing leaves out."""
+    hexanone = "CCCCC(C)=O"
+    enol = only(react("[CX3:1](=[OX1:2])-[CH2:3]-[CH2:4]-[CH2:5]>>[C:1](-[O:2])=[C:3]", hexanone))
+    draw(ex, "u6-ms", "mclafferty", named(hexanone, "Hexan-2-one", hi=("[CH2:1][CH2]CC=O",)), arrow("McLafferty", "−propene"), focus(named(enol, "Prop-1-en-2-ol", f"the enol piece, m/z {u6.m_plus(enol)}", hi=("C=C[OH]",))))
+    draw(ex, "u6-split", "sextet", named("CCCCl", "1-Chloropropane", "the middle CH₂ has six lines", hi=("[CH3:1]-[CH2:2]-[CH2]",)))
+    draw(ex, "u6-ir", "pair", acid_pair())
     return ex
 
 

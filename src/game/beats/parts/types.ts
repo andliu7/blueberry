@@ -64,7 +64,7 @@ export type LessonPartName = "starter" | "learn" | "practice" | "wrap";
 
 /** The part names a student sees on the progress bar (owner decision 15). */
 export const PART_LABEL: Readonly<Record<LessonPartName, string>> = Object.freeze({
-  starter: "Starter",
+  starter: "Warm-up",
   learn: "Learn",
   practice: "Practice",
   wrap: "Wrap",

@@ -31,6 +31,7 @@ import type { ArrowLegalityRuleId, ElectronFlowArrow, MechanismState, MechanismS
 import type { DrawVerdict } from "../grade";
 import type { TrainerDistractor } from "../distractors";
 import type { BranchVerdict } from "./forkModel";
+import type { StrayFact } from "./strayFact";
 
 /** The sheet's colour family. No red anywhere: a miss is neutral, a near miss is the amber family. */
 export type SheetTone = "good" | "wrong" | "nearMiss" | "partial";
@@ -374,9 +375,10 @@ export function describeStrays(step: MechanismStep, extras: readonly ElectronFlo
  * The sheet for a drawing the grader did not accept. `distractor` is the
  * authored copy for the arrow the grader flagged, when an instructor wrote
  * one. `strays` are the student's own extra arrows already put into words
- * (describeStrays), so the near-miss sheet can point at them by name.
+ * (describeStrays), so the near-miss sheet can point at them by name. `fact` is what the drawing leaves behind
+ * (strayFact), when there is one plain thing wrong with it.
  */
-export function missSheet(verdict: Exclude<DrawVerdict, { kind: "correct" }>, distractor: TrainerDistractor | null, strays?: readonly string[]): SheetContent {
+export function missSheet(verdict: Exclude<DrawVerdict, { kind: "correct" }>, distractor: TrainerDistractor | null, strays?: readonly string[], fact: StrayFact | null = null): SheetContent {
   if (distractor !== null) return distractorSheet(distractor);
   switch (verdict.kind) {
     case "invalid": {
@@ -408,15 +410,16 @@ export function missSheet(verdict: Exclude<DrawVerdict, { kind: "correct" }>, di
               ? `${all ? "The stray one is" : "One of the strays is"} your push ${list}. `
               : `${all ? "The stray ones are" : "Among the strays are"} your pushes ${list}. `;
       }
+      if (fact !== null) return factSheet(fact, named);
       if (verdict.missing > 0) parts.push(`${capitalise(spell(verdict.missing))} of the pushes this step needs ${verdict.missing === 1 ? "is" : "are"} not drawn yet.`);
       if (verdict.extra > 0 && named === "") parts.push(`${capitalise(spell(verdict.extra))} of yours ${verdict.extra === 1 ? "goes" : "go"} somewhere this step does not.`);
       return {
         tone: "nearMiss",
-        headline: "Legal, but a different change.",
+        headline: "That is a different change.",
         layers: [
           {
             label: "What's off",
-            text: `${named}Every arrow you drew is legal on its own: each starts on real electrons and ends on an atom or bond that touches where it started. Together they describe a different change from the one this step asks for. ${parts.join(" ")}`.trim(),
+            text: `${named}Every arrow you drew starts on real electrons. Together they describe a different change from the one this step asks for. ${parts.join(" ")}`.trim(),
           },
           {
             label: "Where to look",
@@ -449,14 +452,44 @@ export function missSheet(verdict: Exclude<DrawVerdict, { kind: "correct" }>, di
   }
 }
 
-/** The sheet for right arrows on a route the conditions do not favour. */
+/** The sheet for a drawing with one plain thing wrong with it. The numbers come from strayFact, never from here. */
+function factSheet(fact: StrayFact, named: string): SheetContent {
+  if (fact.kind === "resonance") {
+    return {
+      tone: "nearMiss",
+      headline: "That is a resonance move.",
+      layers: [
+        { label: "What's off", text: `${named}It leaves every atom joined to the same atoms, so it is the same molecule drawn another way. This step has to make or break a bond between two atoms.` },
+        { label: "Where to look", text: "Read the step at the top again and find the two atoms it joins or pulls apart. An arrow has to start or end there." },
+      ],
+    };
+  }
+  const name = ELEMENT_NAMES[fact.element] ?? fact.element;
+  const pairs = (n: number) => `${spell(n)} pair${n === 1 ? "" : "s"}`;
+  const many = fact.kind === "tooMany";
+  return {
+    tone: "wrong",
+    headline: many ? `${capitalise(name)} has no room for it.` : `That leaves ${name} short.`,
+    layers: [
+      { label: "What's off", text: `${named}${capitalise(name)} ${many ? "can hold" : "needs"} ${pairs(fact.holds)} of electrons, counting its bonds. As drawn, it would have ${spell(fact.pairs)}.` },
+      {
+        label: "Where to look",
+        text: many
+          ? "Look for an atom that is short of electrons, or one that gives a pair away in this same step. That is where a new pair can go."
+          : `Count the pairs around ${name} before and after your arrows. If one leaves, another has to come in.`,
+      },
+    ],
+  };
+}
+
+/** The sheet for right arrows on a route the conditions do not favor. */
 export function branchSheet(verdict: Extract<BranchVerdict, { kind: "not_favoured" }>): SheetContent {
   const copy = causeCopyEntry(verdict.cause);
   return {
     tone: "nearMiss",
     headline: "Arrows right, not this route.",
     layers: [
-      { label: "Why not this route", text: `Under these conditions the favored route is "${verdict.favoured.label}". ${verdict.route.why}` },
+      { label: "Why not this route", text: `Under these conditions the favored route is "${verdict.favored.label}". ${verdict.route.why}` },
       { label: "The rule", text: copy.why },
       { label: "Where to look", text: copy.lookAt },
     ],

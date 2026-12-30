@@ -18,6 +18,7 @@
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
+import { ANSWER_CHECK_MS, AnswerCheck } from "@/components/ui/answer-check";
 import { pressClassName } from "../app/ui/Press";
 import { hashParam, hrefForSandbox } from "../app/routes";
 import { navigate } from "../app/useHashRoute";
@@ -52,6 +53,7 @@ import {
 import { modelAtoms } from "./sandboxModel";
 import { clampZoom, SandboxModel3D, type Mark, type Turn } from "./SandboxModel3D";
 import { mechanismFor } from "./mechanismLink";
+import { useSuggestions } from "./useSuggestions";
 import "./reactions.css";
 
 const DrawEditor = lazy(() => import("../beats/draw/DrawEditor"));
@@ -102,21 +104,29 @@ function EquationBar({ substrateId, reagentId, onRun }: { readonly substrateId: 
   const [text, setText] = useState(`${sub.name} + ${plain(rea.label)}`);
   const [problem, setProblem] = useState<string | null>(null);
   const reacting = new Set(reagentsThatReact(substrateId));
+  const list = useSuggestions<HTMLElement>();
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const eq = readEquation(text);
     if (eq.problem !== null || eq.substrate === null || eq.reagent === null) return setProblem(eq.problem);
     setProblem(null);
+    list.hide();
     onRun(eq.substrate, eq.reagent);
   };
   return (
-    <section className="sbx-card sbx-bar" aria-label="Equation">
+    <section ref={list.box} className="sbx-card sbx-bar" aria-label="Equation">
       <form className="sbx-bar__row" onSubmit={submit}>
         <label className="sbx-bar__field">
           <span className="sr-only">Type an equation</span>
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
+            onFocus={list.show}
+            onClick={list.show}
+            aria-expanded={list.open}
+            aria-controls="rxn-suggestions"
+            role="combobox"
+            aria-autocomplete="none"
             placeholder="2-bromobutane + NaCN"
             spellCheck={false}
             autoCapitalize="off"
@@ -136,6 +146,7 @@ function EquationBar({ substrateId, reagentId, onRun }: { readonly substrateId: 
           {problem}
         </p>
       )}
+      <div id="rxn-suggestions" className="sbx-suggest" hidden={!list.open}>
       <div className="rxn-pick">
         <span className="rxn-pick__label">Start with</span>
         <div className="sbx-chips" role="list">
@@ -164,6 +175,7 @@ function EquationBar({ substrateId, reagentId, onRun }: { readonly substrateId: 
               </button>
             ))}
         </div>
+      </div>
       </div>
     </section>
   );
@@ -309,6 +321,7 @@ function Morph({
   reducedMotion,
   autoPlay,
   hold = false,
+  waitMs = 250,
 }: {
   readonly pair: RxPair;
   readonly outcome: RxOutcome;
@@ -317,6 +330,8 @@ function Morph({
   readonly autoPlay: boolean;
   /** Push it: stay on the reactants until the student has answered. */
   readonly hold?: boolean;
+  /** How long the reactants stand still before it plays by itself. */
+  readonly waitMs?: number;
 }) {
   const scene = useMemo(() => buildScene(pair, outcome, form), [pair, outcome, form]);
   const [t, setT] = useState(hold || !autoPlay ? 0 : reducedMotion ? 1 : 0);
@@ -338,7 +353,7 @@ function Morph({
   };
   useEffect(() => {
     if (autoPlay && !hold) {
-      const wait = window.setTimeout(play, reducedMotion ? 0 : 250);
+      const wait = window.setTimeout(play, reducedMotion ? 0 : waitMs);
       return () => {
         window.clearTimeout(wait);
         cancelAnimationFrame(raf.current);
@@ -612,7 +627,7 @@ function PushIt({ pair, reducedMotion, onShow }: { readonly pair: RxPair; readon
     <>
       <section className="sbx-card rxn-result" aria-label="React it yourself">
         <Equation pair={pair} outcome={main} hideProduct={!done} />
-        <Morph key={String(done)} pair={pair} outcome={main} form={0} reducedMotion={reducedMotion} autoPlay={done} hold={!done} />
+        <Morph key={String(done)} pair={pair} outcome={main} form={0} reducedMotion={reducedMotion} autoPlay={done} hold={!done} waitMs={verdict === "right" ? ANSWER_CHECK_MS : 250} />
         {done && <Explain pairId={pair.id} outcome={main} />}
       </section>
       <section className="sbx-card rxn-push" aria-live="polite">
@@ -636,6 +651,7 @@ function PushIt({ pair, reducedMotion, onShow }: { readonly pair: RxPair; readon
             Draw the product
           </button>
         </div>
+        {verdict === "right" ? <AnswerCheck /> : null}
         {verdict !== null && <p className={`sbx-verdict ${verdict === "right" ? "is-right" : "is-wrong"}`}>{DRAW_WORDS[verdict]}</p>}
         {solved && <p className="sbx-verdict is-right">Arrows done. Here is what they make.</p>}
         {!done && (
@@ -654,7 +670,7 @@ function PushIt({ pair, reducedMotion, onShow }: { readonly pair: RxPair; readon
         />
       )}
       {trainer && question !== null && (
-        <Suspense fallback={<p className="rxn-wait" role="status">Loading the arrows</p>}>
+        <Suspense fallback={<p className="bb-loading rxn-wait" role="status">Loading the arrows</p>}>
           <div className="rxn-trainer">
             <TrainerScreen
               question={question}
@@ -694,7 +710,7 @@ function DrawSheet({ onClose, onInchi }: { readonly onClose: () => void; readonl
           </button>
         </div>
         <div className="draw-beat__canvas sbx-sheet__board">
-          <Suspense fallback={<p className="draw-beat__wait" role="status">Loading the drawing board</p>}>
+          <Suspense fallback={<p className="bb-loading draw-beat__wait" role="status">Loading the drawing board</p>}>
             <DrawEditor
               stereo
               onReady={(r) => {

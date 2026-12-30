@@ -2,6 +2,9 @@
  * The priming preview a Unit 1 lesson opens on (U1-P2, Justin Sung's
  * "priming"). Round 4:
  *
+ *   0. THE CONCEPT PAGE COMES FIRST (owner, 28 Dec 2026): a tap on the path
+ *      lands on the intro (2 below), and Continue goes straight to the lesson.
+ *      The guess (1) is an optional warm-up behind a quiet key on that page.
  *   1. GUESS. Bloom asks the lesson's question in one line, then one real
  *      question from this lesson, with its drawing. The student picks, presses
  *      Check, and the tray says right or wrong with the lesson's own explanation, then
@@ -19,8 +22,8 @@
  *
  * Every Orgo II lesson has an intro (beats/priming.ts introFor, rows generated
  * by scripts/gen_lesson_intro.py). Only lessons with a priming row (Units 1
- * to 3) have the guess before it; the rest open straight on the intro.
- * Skippable at every point: SKIP passes the guess, START is always live.
+ * to 3) have the guess; the rest have no warm-up here, or their Starter.
+ * Skippable at every point: SKIP passes the guess, Continue is always live.
  * The guess content and its no-new-chemistry rule live in content/u1/priming.ts.
  *
  * It reuses the lesson chrome: the same X, the lesson bar (at zero), the
@@ -35,6 +38,8 @@ import { pathwayNode } from "../demo/pathwayMap";
 import { bounceIn } from "../tabs/pathway/pathFollow";
 import { ChipPress } from "./ChipPress";
 import { ExitMark } from "./chromeIcons";
+import { ChargeMark } from "../app/ui/HudIcons";
+import { warmUpGiven } from "./warmUp";
 import { AnswerTray, TrayAnswer, TrayWhy } from "./AnswerTray";
 import { GuessOptions, focusWhenLive, halogenSubscripts } from "./primerParts";
 import { IntroScheme } from "./IntroScheme";
@@ -51,25 +56,36 @@ export interface LessonPreviewProps {
   /** The lesson bar, at zero. */
   readonly strip: ReactNode;
   readonly reducedMotion: boolean;
-  /** START. `guess` is the option the student tapped, or null if they skipped. */
+  /** Continue. `guess` is the option the student tapped, or null if they skipped. */
   readonly onStart: (guess: string | null) => void;
   readonly onExit: () => void;
   /** Switches that leave Learn or the Starter out, for a student who may choose (parts/plan.ts skipOffer). */
   readonly choose?: ReactNode;
-  /** The start key's words. "Start lesson" unless the choice above changes what starts. */
+  /** The main key's words. "Continue" unless the choice above changes what starts. */
   readonly startLabel?: string;
+  /** The energy starting costs, on the main key. 0 or left out prints nothing: opening this page was free. */
+  readonly price?: number;
+  /** A warm-up that is not the guess: a parts lesson's Starter. Starts the lesson on it. */
+  readonly onWarmUp?: () => void;
 }
+
+/** Br₂ and sp³, written as a chemist writes them. The rows hold them as plain text. */
+const scripts = (text: string) => halogenSubscripts(text).replace(/\bsp([23])\b/g, (_, n: string) => (n === "2" ? "sp²" : "sp³"));
 
 /** How far above his spot he starts, and how far to the right: he leapt off the Start card, which is up there. */
 const DROP = { x: 70, y: -170 } as const;
 
 type Phase = "guess" | "answered" | "intro";
 
-export function LessonPreview({ node, priming, intro, strip, reducedMotion, onStart, onExit, choose, startLabel = "Start lesson" }: LessonPreviewProps) {
+export function LessonPreview({ node, priming, intro, strip, reducedMotion, onStart, onExit, choose, startLabel = "Continue", price = 0, onWarmUp }: LessonPreviewProps) {
   const title = pathwayNode(node)?.title ?? "";
-  const guess = priming === null ? null : guessFor(node);
+  const guess = priming === null || warmUpGiven(node) ? null : guessFor(node);
 
-  const [phase, setPhase] = useState<Phase>(guess === null ? "intro" : "guess");
+  const [phase, setPhase] = useState<Phase>("intro");
+  // "How it works" and its background ideas wait behind one key: the page opens on one idea (critic, 28 Dec 2026).
+  const [howOpen, setHowOpen] = useState(false);
+  // The lesson's own topic is not background for itself.
+  const keep = intro.keep.filter((idea) => idea.label.toLowerCase() !== title.toLowerCase());
   // The "Keep in mind" chip whose refresher is open, or null.
   const [openKeep, setOpenKeep] = useState<string | null>(null);
   // The guess, or null until one is tapped (a skip leaves it null at START).
@@ -117,7 +133,9 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
     stageRef.current?.scrollTo({ top: 0 });
   }, [phase]);
 
-  // On the intro, START is the main thing to do: put the keyboard on it.
+  const warmUp = guess !== null ? () => setPhase("guess") : onWarmUp;
+
+  // On the intro, Continue is the main thing to do: put the keyboard on it.
   useEffect(() => {
     if (phase !== "intro") return;
     return focusWhenLive(startRef.current);
@@ -147,7 +165,7 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
           <div className="lesson-preview__coach">
             {/* While he is talking he looks at the student and stays there; he still blinks (owner, 17 Dec). */}
             <span ref={bloomRef} className="lesson-preview__bloom">
-            <Berry mood={payoff?.right === true ? "cheer" : "curious"} behaviour="idle" lookAt={LOOK_AHEAD} vivid={phase === "answered" ? "nod" : undefined} sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
+            <Berry mood={payoff?.right === true ? "cheer" : "curious"} behaviour="idle" lookAt={LOOK_AHEAD} vivid={payoff?.right === false ? "nod" : undefined} sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
             </span>
             <div className="lesson-preview__bubble">
               {/* r3 (critic r2): on the intro the lesson's name is the heading, not small grey text. */}
@@ -168,7 +186,7 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
 
           {guess !== null && phase !== "intro" ? (
             <section className="primer-guess" aria-labelledby="primer-guess-q">
-              <p className="lesson-preview__label">Guess first. This one won't count.</p>
+              <p className="lesson-preview__label">Warm-up. This one doesn't count.</p>
               <h3 id="primer-guess-q" className="primer-guess__q">
                 {halogenSubscripts(guess.prompt)}
               </h3>
@@ -195,23 +213,28 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
                 </h3>
                 <ul className="lesson-intro__learn" aria-labelledby="lesson-intro-learn">
                   {intro.learn.map((item) => (
-                    <li key={item}>{halogenSubscripts(item)}</li>
+                    <li key={item}>{scripts(item)}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="lesson-intro__part">
-                <h3 className="lesson-preview__label">How it works</h3>
-                <p className="lesson-intro__how">{halogenSubscripts(intro.how)}</p>
+              <button type="button" className="lesson-intro__more" aria-expanded={howOpen} aria-controls="lesson-intro-how" onClick={() => setHowOpen(!howOpen)}>
+                How it works
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden>
+                  <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <div id="lesson-intro-how" className="lesson-intro__part" hidden={!howOpen}>
+                <p className="lesson-intro__how">{scripts(intro.how)}</p>
               </div>
 
-              {intro.keep.length > 0 ? (
+              {howOpen && keep.length > 0 ? (
                 <div className="lesson-intro__part">
                   <h3 id="lesson-intro-keep" className="lesson-preview__label">
                     Keep in mind
                   </h3>
                   <div className="lesson-intro__keep" role="group" aria-labelledby="lesson-intro-keep">
-                    {intro.keep.map((idea) => (
+                    {keep.map((idea) => (
                       <button
                         key={idea.id}
                         type="button"
@@ -227,7 +250,7 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
                   </div>
                   {/* One refresher line at a time, under the row; polite so a screen reader hears it. */}
                   <p id="lesson-intro-refresher" className="lesson-intro__refresher" aria-live="polite" data-open={openKeep === null ? undefined : "true"}>
-                    {openKeep === null ? "Tap one for a quick refresher." : intro.keep.find((idea) => idea.id === openKeep)?.line}
+                    {openKeep === null ? "Tap one for a quick refresher." : scripts(keep.find((idea) => idea.id === openKeep)?.line ?? "")}
                   </p>
                 </div>
               ) : null}
@@ -242,7 +265,7 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
           title={payoff.right ? "Nice" : "Not quite"}
           {...(payoff.right ? {} : { badge: "First tries don't count" })}
           actionLabel="Continue"
-          onAction={() => setPhase("intro")}
+          onAction={() => onStart(picked)}
         >
           {payoff.right ? null : (
             <TrayAnswer>{halogenSubscripts(payoff.answer)}</TrayAnswer>
@@ -256,7 +279,7 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
             answer rows' edges exactly (round 3: they overhung by 24px). */}
         {phase === "guess" ? (
           <div className="primer-foot mx-auto flex w-full max-w-[33rem] gap-3">
-            <ChipPress variant="quiet" className="primer-foot__skip" onClick={() => setPhase("intro")}>
+            <ChipPress variant="quiet" className="primer-foot__skip" onClick={() => onStart(null)}>
               Skip
             </ChipPress>
             <ChipPress className="mcq-hint__check" disabled={picked === null} onClick={() => setPhase("answered")}>
@@ -264,10 +287,22 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
             </ChipPress>
           </div>
         ) : (
-          <div className="mx-auto w-full max-w-[33rem]">
-            <ChipPress ref={startRef} className="w-full" data-track="lesson.preview_start" data-cta onClick={() => onStart(picked)}>
+          <div className="mx-auto flex w-full max-w-[33rem] flex-col gap-2">
+            <ChipPress ref={startRef} className="w-full" data-track="lesson.preview_start" data-cta onClick={() => onStart(picked)} aria-label={price > 0 ? `${startLabel}. Costs ${price} energy.` : startLabel}>
               {startLabel}
+              {price > 0 ? (
+                <span className="lesson-preview__price">
+                  <ChargeMark className="lesson-preview__bolt" />
+                  {price}
+                </span>
+              ) : null}
             </ChipPress>
+            {/* Optional, so it is a line of text under the one main key, not a second key above it. */}
+            {warmUp === undefined ? null : (
+              <button type="button" className="lesson-preview__warm" onClick={warmUp}>
+                Warm up first
+              </button>
+            )}
           </div>
         )}
       </div>

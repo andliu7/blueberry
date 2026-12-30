@@ -19,6 +19,7 @@ import { REACTIONS, type ChemicalClass, type Reaction } from "@blueberry/curricu
 import { resolvedLadder, type PkaSettingsSnapshot, type ResolvedPka } from "../settings/pka";
 import { GLOSSARY_DATA } from "./glossary.generated";
 import { slug } from "./slug";
+import { GLOSSARY_WORDS } from "./words";
 import type {
   FamilyId,
   GlossaryCompound,
@@ -287,7 +288,8 @@ function noteEntries(): NoteEntry[] {
       families: ["aromatics"],
     },
   ];
-  return notes.map((note) => ({
+  const words = GLOSSARY_WORDS.map(({ id, title, text }) => ({ id, title, text, families: [] as FamilyId[] }));
+  return [...notes, ...words].map((note: (typeof notes)[number]) => ({
     kind: "note",
     id: note.id,
     section: "names",

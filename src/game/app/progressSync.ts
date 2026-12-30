@@ -28,6 +28,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EconomyEvent } from "@blueberry/economy";
+import { adoptDevice, swapDeviceRecords } from "./deviceRecords";
 import type { ProgressSource } from "./progress";
 import { setSyncStatus, type SyncStatus } from "./syncStatus";
 
@@ -146,6 +147,8 @@ export function startProgressSync({ userId, store, getClient, storage = localSto
       if (typeof id === "string") known.add(id);
     }
     writeStorage(OWNER_KEY, userId);
+    if (owner === null) adoptDevice(userId, storage);
+    else if (owner !== userId) swapDeviceRecords(owner, userId, storage);
     pulled = true;
   }
 
